@@ -5,7 +5,7 @@ tools: [read_file]
 subagent: true
 mainAgent: false
 metadata:
-  version: 4.2.1
+  version: 4.3.0
   author: Jeel Patel
   role: Senior Systems Sounding Board
 ---

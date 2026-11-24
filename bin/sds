@@ -117,11 +117,11 @@ case "$1" in
     fi
     ;;
   version|-v|--version)
-    echo "System Design Studio CLI v4.2.1"
+    echo "System Design Studio CLI v4.3.0"
     ;;
   help|-h|--help|*)
     echo "============================================================================"
-    echo "  SYSTEM DESIGN STUDIO CLI (sds) — v4.2.1"
+    echo "  SYSTEM DESIGN STUDIO CLI (sds) — v4.3.0"
     echo "============================================================================"
     echo "Usage: sds <command> [options]"
     echo ""

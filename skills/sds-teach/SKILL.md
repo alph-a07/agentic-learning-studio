@@ -4,7 +4,7 @@ description: Deliver the next or specified interactive system design lesson arti
 argument-hint: "[topic] [--full-depth]"
 compatibility: Universal (Antigravity, Claude Code, Cursor, Codex)
 metadata:
-  version: 4.2.1
+  version: 4.3.0
 ---
 
 # /sds-teach — Interactive System Design Lesson Engine

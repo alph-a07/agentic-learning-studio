@@ -3,7 +3,7 @@ name: sds-curriculum
 description: Inspect, customize, or reorder curriculum tracks or import BYO syllabus in System Design Studio.
 compatibility: Universal (Antigravity, Claude Code, Cursor, Codex)
 metadata:
-  version: 4.3.0
+  version: 4.4.0
 ---
 
 # /sds-curriculum

@@ -5,7 +5,7 @@ tools: [read_file, write_file, edit_file, run_command]
 subagent: true
 mainAgent: false
 metadata:
-  version: 4.3.0
+  version: 4.4.0
   author: Jeel Patel
   role: Contextual Notes Crafter
 ---

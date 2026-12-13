@@ -3,7 +3,7 @@ name: sds-rollback
 description: Safely roll back or restore learning state, topic completions, or curriculum mutations to a previous atomic checkpoint or Git commit.
 compatibility: Universal (Antigravity, Claude Code, Cursor, Codex)
 metadata:
-  version: 4.3.0
+  version: 4.4.0
 ---
 
 # /sds-rollback

@@ -109,21 +109,63 @@ class EditorialLeadNode(Node):
         return f'<div class="editorial-lead">\n  {lead}\n</div>\n'
 
 
+def _normalize_jargons(jargons: Optional[Dict[str, Any]]) -> Dict[str, Dict[str, str]]:
+    """Normalizes jargon dicts or tuples into {key: {term, category, definition}}."""
+    out: Dict[str, Dict[str, str]] = {}
+    if not jargons:
+        return out
+    for k, v in jargons.items():
+        if isinstance(v, (list, tuple)) and len(v) >= 3:
+            out[k] = {"term": v[0], "category": v[1], "definition": v[2]}
+        elif isinstance(v, dict):
+            out[k] = {
+                "term": v.get("term") or k,
+                "category": v.get("category") or "Concept",
+                "definition": v.get("definition") or v.get("body") or ""
+            }
+    return out
+
+
+def _expand_jargons_markdown(text: str, jargons: Dict[str, Dict[str, str]], context: Dict[str, Any]) -> str:
+    """Substitutes {{jargon:key}} tokens with bold terms and registers them in section/global glossaries."""
+    md_text = text
+    section_glossary = context.setdefault("current_section_glossary", {})
+    all_glossary = context.setdefault("all_glossary", {})
+    for k, j in jargons.items():
+        token = f"{{{{jargon:{k}}}}}"
+        if token in md_text:
+            md_text = md_text.replace(token, f"**{j['term']}**")
+        section_glossary[j["term"]] = j
+        all_glossary[j["term"]] = j
+    return md_text
+
+
+def _expand_jargons_html(text: str, jargons: Dict[str, Dict[str, str]]) -> str:
+    """Substitutes {{jargon:key}} tokens with inline interactive tooltip spans."""
+    html_text = text
+    for k, j in jargons.items():
+        token = f"{{{{jargon:{k}}}}}"
+        tip_html = (
+            f'<span class="jargon-tooltip-wrapper">'
+            f'<span class="jargon-inline-cue" onclick="toggleJargonTooltip(this, event)">{html.escape(j["term"])}</span>'
+            f'<span class="jargon-popover-card">'
+            f'<span class="jargon-popover-header">'
+            f'<span class="jargon-popover-title">💡 {html.escape(j["term"])}</span>'
+            f'<span class="jargon-popover-badge">{html.escape(j["category"])}</span>'
+            f'</span>'
+            f'<span class="jargon-popover-body"><span class="jargon-popover-desc">{html.escape(j["definition"])}</span></span>'
+            f'</span>'
+            f'</span>'
+        )
+        html_text = html_text.replace(token, tip_html)
+    return html_text
+
+
 class ParagraphNode(Node):
     def __init__(self, text: str, jargons: Optional[Dict[str, Any]] = None):
         self.text = text.strip()
         # jargons format: { "key": {"term": "...", "category": "...", "definition": "..."} }
-        self.jargons: Dict[str, Dict[str, str]] = {}
-        if jargons:
-            for k, v in jargons.items():
-                if isinstance(v, (list, tuple)) and len(v) >= 3:
-                    self.jargons[k] = {"term": v[0], "category": v[1], "definition": v[2]}
-                elif isinstance(v, dict):
-                    self.jargons[k] = {
-                        "term": v.get("term") or k,
-                        "category": v.get("category") or "Concept",
-                        "definition": v.get("definition") or v.get("body") or ""
-                    }
+        self.jargons: Dict[str, Dict[str, str]] = _normalize_jargons(jargons)
 
     def to_dict(self) -> Dict[str, Any]:
         d = {"type": "paragraph", "text": self.text}
@@ -132,17 +174,7 @@ class ParagraphNode(Node):
         return d
 
     def render_markdown(self, context: Dict[str, Any]) -> str:
-        md_text = self.text
-        # Substitute {{jargon:key}} tokens with clean bold term and register in context
-        section_glossary = context.setdefault("current_section_glossary", {})
-        all_glossary = context.setdefault("all_glossary", {})
-
-        for k, j in self.jargons.items():
-            token = f"{{{{jargon:{k}}}}}"
-            if token in md_text:
-                md_text = md_text.replace(token, f"**{j['term']}**")
-            section_glossary[j['term']] = j
-            all_glossary[j['term']] = j
+        md_text = _expand_jargons_markdown(self.text, self.jargons, context)
 
         # If raw HTML tooltips or tags were passed directly, clean them for Markdown
         if "jargon-tooltip-wrapper" in md_text or ("<span" in md_text and "jargon" in md_text):
@@ -159,23 +191,7 @@ class ParagraphNode(Node):
         return f"{md_text}\n\n"
 
     def render_html(self, context: Dict[str, Any]) -> str:
-        html_text = self.text
-        for k, j in self.jargons.items():
-            token = f"{{{{jargon:{k}}}}}"
-            tip_html = (
-                f'<span class="jargon-tooltip-wrapper">'
-                f'<span class="jargon-inline-cue" onclick="toggleJargonTooltip(this, event)">{html.escape(j["term"])}</span>'
-                f'<span class="jargon-popover-card">'
-                f'<span class="jargon-popover-header">'
-                f'<span class="jargon-popover-title">💡 {html.escape(j["term"])}</span>'
-                f'<span class="jargon-popover-badge">{html.escape(j["category"])}</span>'
-                f'</span>'
-                f'<span class="jargon-popover-body"><span class="jargon-popover-desc">{html.escape(j["definition"])}</span></span>'
-                f'</span>'
-                f'</span>'
-            )
-            html_text = html_text.replace(token, tip_html)
-
+        html_text = _expand_jargons_html(self.text, self.jargons)
         return f"<p>\n  {html_text}\n</p>\n"
 
 
@@ -312,38 +328,47 @@ class DilemmaNode(Node):
         return "\n".join(lines) + "\n\n"
 
     def render_html(self, context: Dict[str, Any]) -> str:
-        items = []
-        for ext in self.extremes:
+        cards = []
+        for idx, ext in enumerate(self.extremes):
             metric_val = ext.get("metric", "")
-            metric_html = f'<br/><span class="text-amber-400 font-mono font-bold">Physical Limit / Math:</span> {metric_val if ("<span" in metric_val or "<code" in metric_val) else html.escape(metric_val)}' if metric_val else ""
+            metric_html = (
+                f'<div class="mt-2 pt-2 border-t border-[var(--border)] text-[11px] font-mono text-amber-400 font-bold">'
+                f'{metric_val if ("<span" in metric_val or "<code" in metric_val) else html.escape(metric_val)}'
+                f'</div>'
+            ) if metric_val else ""
             desc = ext.get("description", "")
             if not ("<span" in desc or "<div" in desc or "<code" in desc or "<strong" in desc or "<em" in desc):
                 desc = html.escape(desc)
             label = ext.get("label", "")
             if not ("<span" in label or "<code" in label):
                 label = html.escape(label)
-            items.append(
-                f'    <li><strong>{label}:</strong> {desc}\n'
+            accent = "border-amber-500/35 bg-amber-500/5" if idx == 0 else "border-rose-500/35 bg-rose-500/5"
+            title_col = "text-amber-400" if idx == 0 else "text-rose-400"
+            cards.append(
+                f'    <div class="p-3.5 rounded-xl border {accent} space-y-1.5">\n'
+                f'      <div class="text-xs font-mono font-bold {title_col}">{label}</div>\n'
+                f'      <p class="text-xs text-[var(--muted-foreground)] m-0 leading-relaxed">{desc}</p>\n'
                 f'      {metric_html}\n'
-                f'    </li>'
+                f'    </div>'
             )
-        items_block = "\n".join(items)
+        cards_block = "\n".join(cards)
+        grid_cls = "grid grid-cols-1 md:grid-cols-2 gap-3 mt-3" if len(cards) >= 2 else "space-y-2 mt-3"
         res_preview = self.resolution_preview
         if res_preview and not ("<span" in res_preview or "<code" in res_preview):
             res_preview = html.escape(res_preview)
-        preview_block = f'<p class="text-xs text-amber-300 font-mono mt-3 mb-0"><strong>Resolution Path:</strong> {res_preview}</p>' if res_preview else ""
+        preview_block = f'<p class="text-xs text-[var(--muted-foreground)] mt-3 mb-0"><strong>The Hidden Trap:</strong> {res_preview}</p>' if res_preview else ""
 
         lead_text = self.lead
         if not ("<span" in lead_text or "<div" in lead_text or "<code" in lead_text or "<strong" in lead_text or "<em" in lead_text):
             lead_text = html.escape(lead_text)
 
         return (
-            f'<div class="callout-box callout-dilemma my-4">\n'
-            f'  <div class="text-xs font-mono font-bold text-amber-400 uppercase tracking-wider mb-1">⚡ {html.escape(self.title)}</div>\n'
+            f'<div class="picture-frame border-l-4 border-l-rose-500">\n'
+            f'  <div class="text-xs font-mono font-bold text-rose-400 uppercase tracking-wider mb-1">⚡ {html.escape(self.title)}</div>\n'
             f'  <p class="text-sm text-[var(--foreground)] m-0 leading-relaxed">\n    {lead_text}\n  </p>\n'
-            f'  <ul class="text-xs text-[var(--muted-foreground)] mt-2 mb-0 space-y-1.5 list-disc pl-4">\n'
-            f'{items_block}\n'
-            f'  </ul>\n'
+            f'  <div class="{grid_cls}">\n'
+            f'{cards_block}\n'
+            f'  </div>\n'
             f'{preview_block}\n'
             f'</div>\n'
         )
@@ -501,19 +526,19 @@ class StepTraceNode(Node):
         rows = []
         for s in self.steps:
             rows.append(
-                f'<tr class="border-b border-stone-800 hover:bg-stone-900/50">'
-                f'<td class="p-2 font-mono text-amber-400 font-bold whitespace-nowrap">{html.escape(s.get("time",""))}</td>'
-                f'<td class="p-2 font-semibold text-stone-200">{html.escape(s.get("actor",""))}</td>'
-                f'<td class="p-2 text-stone-300">{html.escape(s.get("action",""))}</td>'
-                f'<td class="p-2 text-stone-400 font-mono text-[11px]">{html.escape(s.get("consequence",""))}</td>'
+                f'<tr class="border-b border-[var(--border)]">'
+                f'<td class="p-2.5 font-mono text-amber-400 font-bold whitespace-nowrap">{html.escape(s.get("time",""))}</td>'
+                f'<td class="p-2.5 font-semibold text-[var(--foreground)]">{html.escape(s.get("actor",""))}</td>'
+                f'<td class="p-2.5 text-[var(--foreground)]">{html.escape(s.get("action",""))}</td>'
+                f'<td class="p-2.5 text-[var(--muted-foreground)] font-mono text-[11px]">{html.escape(s.get("consequence",""))}</td>'
                 f'</tr>'
             )
         return (
-            f'<div class="my-6 p-4 rounded-xl bg-stone-900/90 border border-stone-800">\n'
-            f'  <div class="text-xs font-mono font-bold text-amber-400 uppercase tracking-wider mb-2">⏱️ Causal Execution Trace: {html.escape(self.title)}</div>\n'
+            f'<div class="picture-frame">\n'
+            f'  <div class="text-xs font-mono font-bold text-amber-400 uppercase tracking-wider mb-3">⏱️ Causal Execution Trace: {html.escape(self.title)}</div>\n'
             f'  <div class="overflow-x-auto">\n'
             f'    <table class="w-full text-xs text-left border-collapse">\n'
-            f'      <thead><tr class="text-[11px] font-mono text-stone-400 uppercase border-b border-stone-700 bg-stone-950/60"><th class="p-2">Time / Step</th><th class="p-2">Actor</th><th class="p-2">Action</th><th class="p-2">Consequence</th></tr></thead>\n'
+            f'      <thead><tr class="text-[11px] font-mono text-[var(--muted-foreground)] uppercase border-b border-[var(--border)] bg-[var(--background)]"><th class="p-2.5">Time / Step</th><th class="p-2.5">Actor</th><th class="p-2.5">Action</th><th class="p-2.5">Consequence</th></tr></thead>\n'
             f'      <tbody>\n' + "\n".join(rows) + '\n      </tbody>\n'
             f'    </table>\n'
             f'  </div>\n'
@@ -549,21 +574,21 @@ class ComparisonMatrixNode(Node):
         return "\n".join(lines) + "\n\n"
 
     def render_html(self, context: Dict[str, Any]) -> str:
-        th = "".join([f'<th class="p-2 text-left font-mono text-stone-300">{html.escape(h)}</th>' for h in self.headers])
+        th = "".join([f'<th class="p-2.5 text-left font-mono text-[var(--muted-foreground)]">{html.escape(h)}</th>' for h in self.headers])
         tbody = []
         for r in self.rows:
             if isinstance(r, dict):
-                td = "".join([f'<td class="p-2 border-t border-stone-800">{html.escape(str(v))}</td>' for v in r.values()])
+                td = "".join([f'<td class="p-2.5 border-t border-[var(--border)]">{html.escape(str(v))}</td>' for v in r.values()])
             else:
-                td = "".join([f'<td class="p-2 border-t border-stone-800">{html.escape(str(c))}</td>' for c in r])
-            tbody.append(f'<tr class="hover:bg-stone-900/60">{td}</tr>')
+                td = "".join([f'<td class="p-2.5 border-t border-[var(--border)]">{html.escape(str(c))}</td>' for c in r])
+            tbody.append(f'<tr>{td}</tr>')
 
         return (
-            f'<div class="my-6 p-4 rounded-xl bg-stone-900/80 border border-stone-800">\n'
-            f'  <div class="text-xs font-mono font-bold text-amber-400 uppercase tracking-wider mb-2">📊 {html.escape(self.title)}</div>\n'
+            f'<div class="picture-frame">\n'
+            f'  <div class="text-xs font-mono font-bold text-amber-400 uppercase tracking-wider mb-3">📊 {html.escape(self.title)}</div>\n'
             f'  <div class="overflow-x-auto">\n'
             f'    <table class="w-full text-xs text-left border-collapse">\n'
-            f'      <thead><tr class="bg-stone-950/80 border-b border-stone-700">{th}</tr></thead>\n'
+            f'      <thead><tr class="bg-[var(--background)] border-b border-[var(--border)]">{th}</tr></thead>\n'
             f'      <tbody>\n' + "\n".join(tbody) + '\n      </tbody>\n'
             f'    </table>\n'
             f'  </div>\n'
@@ -616,16 +641,16 @@ class FormulaNode(Node):
         return "\n".join(lines) + "\n\n"
 
     def render_html(self, context: Dict[str, Any]) -> str:
-        vars_html = "".join([f'<li><code class="text-amber-300 font-bold">{html.escape(k)}</code>: {html.escape(v)}</li>' for k, v in self.variables.items()])
-        vars_block = f'<ul class="text-xs text-[var(--muted-foreground)] space-y-1 list-disc pl-4 my-2">{vars_html}</ul>' if vars_html else ""
+        vars_html = "".join([f'<span class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] text-[11px] font-mono"><code class="text-amber-400 font-bold">{html.escape(k)}</code>: {html.escape(v)}</span>' for k, v in self.variables.items()])
+        vars_block = f'<div class="flex flex-wrap gap-1.5 my-2">{vars_html}</div>' if vars_html else ""
         deriv_html = "".join([f'<li>{html.escape(d)}</li>' for d in self.derivation])
-        deriv_block = f'<ol class="text-xs text-stone-300 space-y-1 list-decimal pl-4 my-2">{deriv_html}</ol>' if deriv_html else ""
-        conc_block = f'<div class="mt-2 text-xs font-mono font-bold text-emerald-400">Result: {html.escape(self.conclusion)}</div>' if self.conclusion else ""
+        deriv_block = f'<ol class="text-xs text-[var(--muted-foreground)] space-y-1 list-decimal pl-4 my-2 font-mono">{deriv_html}</ol>' if deriv_html else ""
+        conc_block = f'<div class="mt-2 pt-2 border-t border-[var(--border)] text-xs font-mono font-bold text-emerald-400">Result: {html.escape(self.conclusion)}</div>' if self.conclusion else ""
 
         return (
-            f'<div class="p-4 rounded-xl bg-stone-900 border border-stone-800 my-4">\n'
+            f'<div class="picture-frame my-4">\n'
             f'  <div class="text-xs font-mono font-bold text-amber-400 uppercase tracking-wider mb-1">📐 {html.escape(self.name)}</div>\n'
-            f'  <div class="font-mono text-sm text-amber-300 p-2.5 rounded bg-stone-950 border border-stone-800 my-2">{html.escape(self.expression)}</div>\n'
+            f'  <div class="font-mono text-sm text-amber-400 p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] my-2">{html.escape(self.expression)}</div>\n'
             f'  {vars_block}\n'
             f'  {deriv_block}\n'
             f'  {conc_block}\n'
@@ -802,18 +827,18 @@ class DefenseChallengeNode(Node):
             )
         prompts_block = "\n".join(prompts_html)
         constraints_html = "".join([f'<li>{html.escape(c)}</li>' for c in self.constraints])
-        constraints_block = f'<div class="my-2 p-2.5 rounded bg-stone-950 border border-stone-800 text-xs font-mono text-amber-300"><div class="font-bold uppercase text-[10px] text-stone-400 mb-1">Constraints:</div><ul class="list-disc pl-4 space-y-0.5">{constraints_html}</ul></div>' if constraints_html else ""
+        constraints_block = f'<div class="my-2 p-2.5 rounded bg-[var(--background)] border border-[var(--border)] text-xs font-mono text-amber-400"><div class="font-bold uppercase text-[10px] text-[var(--muted-foreground)] mb-1">Constraints:</div><ul class="list-disc pl-4 space-y-0.5">{constraints_html}</ul></div>' if constraints_html else ""
 
         return (
             f'<div class="p-5 rounded-2xl bg-[var(--card)] border border-amber-500/40 my-6 space-y-4">\n'
             f'  <div class="flex items-center gap-2">\n'
-            f'    <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-700">SELF EVALUATION SCENARIO</span>\n'
+            f'    <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-400 border border-amber-500/30">SELF EVALUATION SCENARIO</span>\n'
             f'  </div>\n'
             f'  <p class="text-sm text-[var(--foreground)] leading-relaxed m-0">\n'
             f'    {html.escape(self.scenario)}\n'
             f'  </p>\n'
             f'  {constraints_block}\n'
-            f'  <div class="p-4 rounded-xl bg-stone-900 border border-stone-800 space-y-3">\n'
+            f'  <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-3">\n'
             f'    <div class="text-xs font-mono font-bold text-amber-400 uppercase">Self Evaluation Prompts (Conclude on Your Terms):</div>\n'
             f'    <ol class="text-xs text-[var(--foreground)] space-y-2.5 list-decimal pl-4 m-0 leading-relaxed">\n'
             f'{prompts_block}\n'
@@ -842,7 +867,7 @@ class MentalModelNode(Node):
 
     def render_html(self, context: Dict[str, Any]) -> str:
         return (
-            f'<div class="p-4 rounded-xl bg-stone-900 border border-stone-800 my-6">\n'
+            f'<div class="picture-frame border-l-4 border-l-amber-500">\n'
             f'  <div class="text-xs font-mono font-bold text-amber-400 uppercase tracking-wider mb-2">\n'
             f'    The Architectural Mental Model\n'
             f'  </div>\n'
@@ -853,6 +878,187 @@ class MentalModelNode(Node):
             f'    {html.escape(self.explanation)}\n'
             f'  </p>\n'
             f'</div>\n'
+        )
+
+
+class DiagramNode(Node):
+    """
+    Visual / Animated SVG Diagram Node (ByteByteGo-style pictorial explanation).
+    Supports static SVGs as well as ambiently animated SVGs with a single
+    2-3 state mode switcher (.seg-group) and lightweight scoped JS.
+    """
+    def __init__(
+        self,
+        title: str = "",
+        svg: str = "",
+        caption: str = "",
+        jargons: Optional[Dict[str, Any]] = None,
+        modes: Optional[List[Dict[str, Any]]] = None,
+        script: str = "",
+        alt_markdown: str = "",
+        diagram_id: str = "",
+        html_content: str = "",
+        **kwargs
+    ):
+        self.title = title.strip()
+        self.svg = (svg or kwargs.get("markup", "")).strip()
+        self.html_content = (html_content or kwargs.get("html", "")).strip()
+        self.caption = caption.strip()
+        self.jargons = _normalize_jargons(jargons)
+        self.modes: List[Dict[str, Any]] = modes or []
+        self.script = script.strip()
+        self.alt_markdown = alt_markdown.strip()
+        self.diagram_id = diagram_id.strip()
+
+    def to_dict(self) -> Dict[str, Any]:
+        d: Dict[str, Any] = {"type": "diagram"}
+        if self.title:
+            d["title"] = self.title
+        if self.svg:
+            d["svg"] = self.svg
+        if self.html_content:
+            d["html_content"] = self.html_content
+        if self.caption:
+            d["caption"] = self.caption
+        if self.jargons:
+            d["jargons"] = self.jargons
+        if self.modes:
+            d["modes"] = self.modes
+        if self.script:
+            d["script"] = self.script
+        if self.alt_markdown:
+            d["alt_markdown"] = self.alt_markdown
+        if self.diagram_id:
+            d["diagram_id"] = self.diagram_id
+        return d
+
+    def render_markdown(self, context: Dict[str, Any]) -> str:
+        lines = []
+        if self.title:
+            t_md = _expand_jargons_markdown(self.title, self.jargons, context)
+            lines.append(f"### 🖼️ {re.sub(r'<[^>]+>', '', t_md)}\n")
+        if self.alt_markdown:
+            lines.append(self.alt_markdown + "\n")
+        if self.caption:
+            cap_md = _expand_jargons_markdown(self.caption, self.jargons, context)
+            lines.append(cap_md + "\n")
+        return "\n".join(lines) + "\n"
+
+    def render_html(self, context: Dict[str, Any]) -> str:
+        title_html = _expand_jargons_html(self.title, self.jargons) if self.title else ""
+        modes_html = ""
+        if self.modes:
+            btns = []
+            for idx, m in enumerate(self.modes[:3]):
+                bid = html.escape(str(m.get("id", f"diag-mode-{idx}")))
+                label = html.escape(str(m.get("label", f"Mode {idx + 1}")))
+                active_cls = " is-active" if m.get("active", idx == 0) else ""
+                btns.append(f'<button type="button" id="{bid}" class="seg-btn{active_cls}">{label}</button>')
+            modes_html = f'<div class="seg-group">{"".join(btns)}</div>'
+
+        header_html = ""
+        if title_html or modes_html:
+            header_html = (
+                f'  <div class="flex flex-wrap items-center justify-between gap-2 mb-3">\n'
+                f'    <span class="text-xs font-semibold text-[var(--foreground)]">{title_html}</span>\n'
+                f'    {modes_html}\n'
+                f'  </div>\n'
+            )
+
+        visual_body = self.svg or self.html_content
+        caption_html = ""
+        if self.caption:
+            cap = _expand_jargons_html(self.caption, self.jargons)
+            caption_html = f'  <div class="text-xs text-[var(--muted-foreground)] mt-2 pt-2 border-t border-[var(--border)]">{cap}</div>\n'
+
+        id_attr = f' id="{html.escape(self.diagram_id)}"' if self.diagram_id else ""
+        return (
+            f'<div{id_attr} class="picture-frame">\n'
+            f'{header_html}'
+            f'  {visual_body}\n'
+            f'{caption_html}'
+            f'</div>\n'
+        )
+
+
+class ContrastGridNode(Node):
+    """
+    Side-by-side ByteByteGo-style pictorial comparison grid (2 or 3 columns).
+    Each card carries a concise title, optional mini SVG, and 1-2 sentence caption.
+    """
+    TONE_CLASSES = {
+        "blue": ("border-l-4 border-l-blue-500", "text-blue-400"),
+        "emerald": ("border-l-4 border-l-emerald-500", "text-emerald-400"),
+        "amber": ("border-l-4 border-l-amber-500", "text-amber-400"),
+        "rose": ("border-l-4 border-l-rose-500", "text-rose-400"),
+        "neutral": ("", "text-[var(--foreground)]"),
+    }
+
+    def __init__(
+        self,
+        title: str = "",
+        cards: Optional[List[Dict[str, Any]]] = None,
+        columns: int = 2,
+        intro: str = "",
+        **kwargs
+    ):
+        self.title = title.strip()
+        self.cards: List[Dict[str, Any]] = cards or []
+        self.columns = max(1, min(3, int(columns or 2)))
+        self.intro = intro.strip()
+
+    def to_dict(self) -> Dict[str, Any]:
+        d: Dict[str, Any] = {"type": "contrast_grid", "columns": self.columns, "cards": self.cards}
+        if self.title:
+            d["title"] = self.title
+        if self.intro:
+            d["intro"] = self.intro
+        return d
+
+    def render_markdown(self, context: Dict[str, Any]) -> str:
+        lines = []
+        if self.title:
+            lines.append(f"### {self.title}\n")
+        if self.intro:
+            lines.append(f"{self.intro}\n")
+        for c in self.cards:
+            jargons = _normalize_jargons(c.get("jargons"))
+            c_title = _expand_jargons_markdown(str(c.get("title", "")), jargons, context)
+            c_sub = str(c.get("subtitle", "")).strip()
+            c_text = _expand_jargons_markdown(str(c.get("text", "")), jargons, context)
+            sub_str = f" *({c_sub})*" if c_sub else ""
+            lines.append(f"- **{c_title}**{sub_str}: {c_text}")
+        return "\n".join(lines) + "\n\n"
+
+    def render_html(self, context: Dict[str, Any]) -> str:
+        col_cls = "grid-cols-1 md:grid-cols-3" if self.columns == 3 else ("grid-cols-1 md:grid-cols-2" if self.columns == 2 else "grid-cols-1")
+        cards_html = []
+        for c in self.cards:
+            jargons = _normalize_jargons(c.get("jargons"))
+            tone = str(c.get("tone", "neutral")).lower()
+            border_cls, title_col = self.TONE_CLASSES.get(tone, self.TONE_CLASSES["neutral"])
+            c_title = _expand_jargons_html(str(c.get("title", "")), jargons)
+            c_sub = str(c.get("subtitle", "")).strip()
+            sub_html = f'<span class="text-[10px] font-mono text-[var(--muted-foreground)] ml-1.5">{html.escape(c_sub)}</span>' if c_sub else ""
+            c_svg = str(c.get("svg", "")).strip()
+            svg_block = f'  <div class="my-2">{c_svg}</div>\n' if c_svg else ""
+            c_text = _expand_jargons_html(str(c.get("text", "")), jargons)
+            cards_html.append(
+                f'  <div class="picture-frame my-0 {border_cls} space-y-1.5">\n'
+                f'    <div class="text-xs font-mono font-bold {title_col}">{c_title}{sub_html}</div>\n'
+                f'{svg_block}'
+                f'    <p class="text-xs text-[var(--muted-foreground)] m-0 leading-relaxed">{c_text}</p>\n'
+                f'  </div>'
+            )
+
+        title_block = f'<div class="text-xs font-mono font-bold text-amber-400 uppercase tracking-wider mb-2">{html.escape(self.title)}</div>\n' if self.title else ""
+        intro_block = f'<p class="text-xs text-[var(--muted-foreground)] mb-3">{html.escape(self.intro)}</p>\n' if self.intro else ""
+        return (
+            f'<div class="my-4">\n'
+            f'{title_block}{intro_block}'
+            f'<div class="grid {col_cls} gap-4">\n'
+            + "\n".join(cards_html) +
+            f'\n</div>\n</div>\n'
         )
 
 
@@ -910,6 +1116,8 @@ NODE_CLASSES = {
     "simulator_html": SimulatorHtmlNode,
     "defense_challenge": DefenseChallengeNode,
     "mental_model": MentalModelNode,
+    "diagram": DiagramNode,
+    "contrast_grid": ContrastGridNode,
     "raw_html": RawHtmlNode
 }
 
@@ -1090,8 +1298,43 @@ class LessonDocument:
     def add_mental_model(self, statement: str, explanation: str) -> "LessonDocument":
         return self.add_node(MentalModelNode(statement, explanation))
 
+    def add_diagram(
+        self,
+        title: str = "",
+        svg: str = "",
+        caption: str = "",
+        jargons: Optional[Dict[str, Any]] = None,
+        modes: Optional[List[Dict[str, Any]]] = None,
+        script: str = "",
+        alt_markdown: str = "",
+        diagram_id: str = "",
+        html_content: str = ""
+    ) -> "LessonDocument":
+        """Embeds a ByteByteGo-style static or ambiently animated SVG diagram."""
+        self._append_script(script)
+        return self.add_node(DiagramNode(
+            title=title, svg=svg, caption=caption, jargons=jargons,
+            modes=modes, script=script, alt_markdown=alt_markdown,
+            diagram_id=diagram_id, html_content=html_content
+        ))
+
+    def add_contrast_grid(
+        self,
+        cards: List[Dict[str, Any]],
+        title: str = "",
+        columns: int = 2,
+        intro: str = ""
+    ) -> "LessonDocument":
+        """Embeds a side-by-side pictorial comparison grid."""
+        return self.add_node(ContrastGridNode(title=title, cards=cards, columns=columns, intro=intro))
+
     def add_raw_html(self, raw_html: str) -> "LessonDocument":
         return self.add_node(RawHtmlNode(raw_html=raw_html))
+
+    def _append_script(self, script: str) -> None:
+        clean = (script or "").strip()
+        if clean and clean not in self.embedded_javascript:
+            self.embedded_javascript = f"{self.embedded_javascript}\n\n{clean}".strip() if self.embedded_javascript else clean
 
     def set_javascript(self, js: str) -> "LessonDocument":
         self.embedded_javascript = js.strip()
@@ -1143,7 +1386,10 @@ class LessonDocument:
         if "nodes" in data and isinstance(data["nodes"], list):
             for nd in data["nodes"]:
                 if isinstance(nd, dict):
-                    doc.add_node(node_from_dict(nd))
+                    node = node_from_dict(nd)
+                    doc.add_node(node)
+                    if isinstance(node, (DiagramNode, SimulatorHtmlNode)) and node.script:
+                        doc._append_script(node.script)
         else:
             # Legacy conversion from SECTION_1_BODY..SECTION_5_BODY
             default_badges = [
@@ -1336,7 +1582,7 @@ class LessonDocument:
                     badge = f"Stage {i}"
             
             header_badge_color = "text-amber-500" if is_last else "text-[var(--primary)]"
-            header_badge_text = f"Stage {i} · {badge}"
+            header_badge_text = badge if badge.lower().startswith(f"stage {i}") else f"Stage {i} · {badge}"
 
             # Navigation buttons
             if idx > 0:
@@ -1393,20 +1639,30 @@ class LessonDocument:
         return tabs_str, panes_str
 
     def validate(self) -> Tuple[bool, List[str], Dict[str, Any]]:
-        """Validates payload against pedagogical quality gates."""
+        """Validates payload against visual-first + causal quality gates."""
         warnings = []
         metrics = {}
 
-        # 1. Word count
+        # 1. Word count (concise narrative floor; no essay padding)
         md_text = self.to_markdown()
         clean_words = re.findall(r"\b[A-Za-z0-9_-]+\b", re.sub(r"<[^>]+>", " ", md_text))
         word_count = len(clean_words)
         metrics["word_count"] = word_count
 
-        min_words = 3500 if self.full_depth else 1800
+        min_words = 1000 if self.full_depth else 550
         if word_count < min_words:
             mode = "Full-Depth Mechanical Closure" if self.full_depth else "Standard"
             warnings.append(f"Word count is {word_count} (< {min_words} words for {mode} mode).")
+
+        # 1b. Visual explanation coverage
+        visual_count = sum(
+            1 for n in self.nodes
+            if isinstance(n, (DiagramNode, ContrastGridNode, SimulatorHtmlNode))
+            or (isinstance(n, RawHtmlNode) and ("<svg" in n.raw_html or "picture-frame" in n.raw_html))
+        )
+        metrics["visual_count"] = visual_count
+        if visual_count < 2:
+            warnings.append(f"Only {visual_count} visual/diagram nodes present (< 2 required for visual-first delivery).")
 
         # 2. Dilemma presence
         has_dilemma = any(isinstance(n, DilemmaNode) for n in self.nodes)
@@ -1419,9 +1675,11 @@ class LessonDocument:
             warnings.append("No DefenseChallengeNode present in document AST.")
 
         # 4. Jargon unpacking density
-        jargon_count = sum(len(n.jargons) for n in self.nodes if isinstance(n, ParagraphNode))
+        jargon_count = sum(len(n.jargons) for n in self.nodes if isinstance(n, (ParagraphNode, DiagramNode)))
         for n in self.nodes:
-            if isinstance(n, RawHtmlNode):
+            if isinstance(n, ContrastGridNode):
+                jargon_count += sum(len(_normalize_jargons(c.get("jargons"))) for c in n.cards)
+            elif isinstance(n, RawHtmlNode):
                 jargon_count += len(re.findall(r'class=["\'][^"\']*(?:jargon-card|jargon-tooltip-wrapper)[^"\']*["\']', n.raw_html))
         metrics["jargon_count"] = jargon_count
         min_jargons = 6 if self.full_depth else 3

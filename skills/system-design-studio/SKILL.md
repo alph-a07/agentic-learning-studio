@@ -9,7 +9,7 @@ description: >-
   systems, architect backend or mobile infrastructure, advance through the system design curriculum, or inspect learning progress.
 compatibility: Universal (Antigravity, Claude Code, Cursor, Codex, Gemini CLI)
 metadata:
-  version: 4.3.0
+  version: 4.4.0
   author: Jeel Patel
   license: MIT
 ---
@@ -35,12 +35,12 @@ System Design Studio organizes cognitive labor into a high-ROI agentic topology 
 ### 1. The Division of Cognitive & Mechanical Labor
 | Task Area | Implementation | Rationale & Token/Latency ROI |
 |---|---|---|
-| **Content Generation** | **`sds-lesson-crafter` (LLM Subagent)** | High ROI. Authors 2,500+ word (3,500+ in full-depth mode) first-principles systems lessons using `lesson_builder.py` with physical dilemmas, mechanics, inline tooltips, and simulator specifications without polluting coordinator context. |
-| **Content Review** | **`sds-pedagogy-auditor` (LLM Subagent)** | High ROI. Adversarial gatekeeper enforcing the 7 Hard Pre-Flight Checks (recomputing derived math, verifying jargon ordering, banning unhedged absolutes, and auditing gate alignment). |
+| **Content Generation** | **`sds-lesson-crafter` (LLM Subagent)** | High ROI. Authors visual-first ByteByteGo-style lessons (ambient animated SVGs, pictorial contrast grids, concise prose, callouts, tables, and 1–2 simulators) using `lesson_builder.py` without polluting coordinator context. |
+| **Content Review** | **`sds-pedagogy-auditor` (LLM Subagent)** | High ROI. Adversarial gatekeeper enforcing the 8 Hard Pre-Flight Checks (math, visual coverage, prose breathability, jargon ordering, scoped claims, DOM/JS integrity, and gate alignment). |
 | **Dialectic Challenge** | **`sds-dialectic-challenger` (LLM Subagent)** | High ROI. Socratic Staff+ Architect injecting concrete failure modes (queue drops, network partitions, fsync ceilings) cold in chat during dialectic defense. |
 | **Context Analysis** | **Inlined in Coordinator (Local Disk Tool)** | Dropped as subagent. Coordinator reads `CURSOR.md` and `settings.json` in 5ms via `read_file`. Delegating would waste ~3,000 tokens and 5s latency with zero upside. |
 | **Content Rendering** | **`render-lesson.py` (Deterministic Script)** | Dropped as subagent. Compiles HTML/Markdown and injects interactive JS simulator engines in <50ms with 0 tokens. Eliminates syntax hallucinations. |
-| **Rendering Review** | **`render-lesson.py` (AST/Regex Assertions)** | Dropped as subagent. Automated Python checks verify word counts, jargon density, and interactive tags in 10ms with 0 tokens. |
+| **Rendering Review** | **`render-lesson.py` (AST/Regex Assertions)** | Dropped as subagent. Automated Python checks verify visual/diagram coverage, prose breathability, jargon density, and JS/DOM integrity in 10ms with 0 tokens. |
 | **Notes & Revisions** | **`compile-notes.py` & `update-revisions.py`** | Dropped as subagent. Automatically synthesizes study notes and ADR flashcards on sign-off in 15ms with 0 token overhead. |
 
 ### 2. Dual-Mode Universal Execution
@@ -121,7 +121,7 @@ Every lesson authored in System Design Studio is delivered as an authoritative i
 ### Interactive HTML Edition (`<topic-slug>.html`)
 - Renders to `.system-design/lessons/<topic-slug>.html`.
 - Responsive two-column layout with an independent vertical sidebar featuring section navigation and a slide-over Key Terms Glossary.
-- Tactile direct-manipulation simulators and state machine failure injectors.
+- ByteByteGo-style SVG diagrams & ambient animated visuals (1–2 with simple mode toggles) plus 1–2 focused tactile simulators.
 - Non-disruptive inline jargon cues with interactive floating popovers (definitions on hover/click without breaking reading flow).
 - Auto-staged to `<appDataDir>/brain/<conversation-id>/<topic>.html` in Antigravity for side-pane viewing.
 - Study notes are synthesized and preserved as clean GitHub Flavored Markdown in `notesDir`.

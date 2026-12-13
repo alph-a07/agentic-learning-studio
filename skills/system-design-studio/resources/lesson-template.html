@@ -645,6 +645,50 @@
     #glossary-drawer.is-open {
       transform: translateX(0);
     }
+
+    /* Calm Pictorial Visual Frame & Minimal Mode Switcher (ByteByteGo-style) */
+    .picture-frame {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.25rem;
+      margin: 1.25rem 0;
+    }
+    .seg-group {
+      display: inline-flex;
+      padding: 0.2rem;
+      border-radius: 0.6rem;
+      background: rgba(148, 163, 184, 0.1);
+      border: 1px solid var(--border);
+      gap: 0.2rem;
+    }
+    .seg-btn {
+      padding: 0.3rem 0.75rem;
+      border-radius: 0.45rem;
+      font-size: 0.74rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+      color: var(--muted-foreground);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg-btn:hover { color: var(--foreground); }
+    .seg-btn.is-active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* High-Contrast Light Mode Fallback (Standalone & Light Themes) */
+    html:not(.dark) .text-amber-300,
+    html:not(.dark) .text-amber-400 { color: #b45309 !important; }
+    html:not(.dark) .text-blue-300,
+    html:not(.dark) .text-blue-400 { color: #1d4ed8 !important; }
+    html:not(.dark) .text-emerald-300,
+    html:not(.dark) .text-emerald-400 { color: #047857 !important; }
+    html:not(.dark) .text-rose-300,
+    html:not(.dark) .text-rose-400 { color: #be123c !important; }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] font-sans antialiased">

@@ -4,7 +4,7 @@ description: Deliver the next or specified interactive system design lesson arti
 argument-hint: "[topic] [--full-depth]"
 compatibility: Universal (Antigravity, Claude Code, Cursor, Codex)
 metadata:
-  version: 4.3.0
+  version: 4.4.0
 ---
 
 # /sds-teach — Interactive System Design Lesson Engine
@@ -28,10 +28,10 @@ To ensure the highest cognitive quality without polluting coordinator dialog his
                 ▼                        │
 ┌──────────────────────────────┐         │
 │      sds-lesson-crafter      │         │
-│   • 2,500+ word deep essay   │         │
-│   • Dilemma-resolution trace │         │
-│   • Inline jargon tooltips   │         │
-│   • Tactile simulator spec   │         │
+│   • Visual-first ByteByteGo  │         │
+│     diagrams & ambient SVGs  │         │
+│   • Concise prose + callouts │         │
+│   • 1-2 focused simulators   │         │
 │   • Writes .generated-*.json │         │
 └───────────────┬──────────────┘         │
                 │                        │
@@ -56,7 +56,7 @@ To ensure the highest cognitive quality without polluting coordinator dialog his
 ### Token-Efficiency & Architectural Pruning Rationale
 
 To prevent token waste and latency degradation, tasks are partitioned strictly by cognitive ROI:
-- **`sds-lesson-crafter` (KEPT - LLM Subagent)**: High-ROI creative & causal authoring. Writes the 2,500+ word JSON payload directly to `.system-design/lessons/.generated-<slug>.json`, keeping massive raw JSON strings out of the coordinator's dialog context.
+- **`sds-lesson-crafter` (KEPT - LLM Subagent)**: High-ROI creative & causal authoring. Writes the visual-first JSON payload (ByteByteGo-style SVGs, ambient animated diagrams, concise prose, callouts, tables, and 1–2 simulators) directly to `.system-design/lessons/.generated-<slug>.json`, keeping large JSON payloads out of the coordinator's dialog context.
 - **`sds-pedagogy-auditor` (KEPT - LLM Subagent)**: High-ROI adversarial critique. Prevents authoring confirmation bias by verifying math, term ordering, and gate alignment directly against the file on disk.
 - **Context Analyzer (DROPPED - Inlined in Coordinator)**: Reading `CURSOR.md` and `settings.json` takes 5ms via `read_file`. Delegating to a subagent would waste ~3,000 tokens and 5s latency.
 - **Content Renderer & Reviewer (DROPPED - Script-Automated)**: `render-lesson.py` compiles the interactive HTML lesson deterministically in <50ms with 0 token cost.
@@ -110,10 +110,11 @@ To prevent token waste and latency degradation, tasks are partitioned strictly b
    - Plain English FIRST, systems label second: Describe the concept in intuitive everyday terms before stamping it with its formal technical term.
    - Eliminate melodramatic purple prose (*"blistering"*, *"into the void"*, *"worthless garbage"*); maintain a clear, authoritative, lucid tone.
 
-5. **ANTI-COMPRESSION & EXPLAINER DEPTH INVARIANT (BAN THE CHEAT SHEET)**:
-   - A lesson must NEVER read like a compressed engineer's cheat sheet, summary table, or bullet-point review.
-   - **Standard Mode**: 2,500–3,500 words of progressive, unfolding narrative prose. Concepts must have breathing room: physical dilemma ➔ mental model ➔ internal mechanics & step-by-step trace ➔ failure modes & costs ➔ production reality ➔ self evaluation gate.
-   - **Full-Depth Mode (`--full-depth`)**: When requested on-demand, go to the absolute internal bottom depth of the topic: trace every abstraction down to OS kernel buffer queues, POSIX syscalls (`read()`, `write()`, `epoll()`, `fsync()`), memory registers, hardware flash/silicon layers, and physical wire propagation limits. Target 3,500–5,000+ words.
+5. **VISUAL-FIRST & CONCISE NARRATIVE INVARIANT (BYTEBYTEGO-STYLE CLARITY)**:
+   - Replace walls of text with **clean SVG diagrams (`add_diagram`), pictorial contrast cards (`add_contrast_grid`), callouts, and scannable tables**, connected by **1–3 sentence** narrative beats.
+   - **Ambient Animated Diagrams**: Strongly encourage **1–2 gently animated SVG diagrams** with a single 2–3 state switcher (`Smooth` vs `Chaos`) so the learner sees motion-heavy mechanics effortlessly with minimal attention demand.
+   - **Standard Mode**: ~650–1,500 words of crisp explanation alongside `>= 2` visual/diagram blocks covering the full causal chain: Physical Dilemma ➔ System Architecture ➔ Internal Mechanics & Simulator ➔ Production Reality ➔ Self Evaluation.
+   - **Full-Depth Mode (`--full-depth`)**: ~1,200–2,200 words + `>= 3` visual diagrams tracing OS kernel buffer queues, POSIX syscalls (`read()`, `write()`, `epoll()`, `fsync()`), hardware/cache limits, and wire propagation bounds.
 
 6. **THE DILEMMA-RESOLUTION & COGNITIVE CLOSURE LAW**:
    - Section 1 must introduce a tangible engineering friction/dilemma (e.g., Stop-and-Wait vs Blasting; synchronous disk writes vs durability; polling overhead vs idle connection limits).
@@ -145,9 +146,9 @@ To prevent token waste and latency degradation, tasks are partitioned strictly b
    - You MUST NOT deliver abstract or mad-libs template text (such as *"The system maintains dual kernel/storage states"*).
    - Every lesson MUST be deeply grounded in the physical reality of the topic: exact protocol headers, byte sizes, physical network propagation limits, kernel queue boundaries, OS socket syscalls, and hardware invariants.
 
-10. **TACTILE INTERACTIVE SIMULATOR CONTRACT (HTML MODE)**:
-   - In HTML mode, the simulator MUST NOT be a passive 3-click mock.
-   - It MUST provide real-time interactive manipulation of the topic's core failure mode (e.g., toggling packet drops to demonstrate Head-of-Line blocking in the kernel receive queue, comparing TCP stalls vs UDP pass-through, and visualizing P99 tail latency).
+10. **FOCUSED SIMULATOR & AMBIENT ANIMATED DIAGRAM CONTRACT (HTML MODE)**:
+   - Keep the canvas calm: deliver **1 flagship interactive simulator** in Section 3 (2 max across the lesson), avoiding noisy multi-widget dashboards across every pane.
+   - Pair it with **1–2 ambient animated SVG diagrams** (with 1 simple 2–3 state toggle) so concepts feel alive and effortless to follow, with opaque node shapes so moving tokens never cover labels.
 
 11. **HYPOTHESIS-FIRST ACTIVE LEARNING GATE**:
    - In your initial chat response, you MUST prompt the learner for their working mental model before handing over the solution:
@@ -156,11 +157,11 @@ To prevent token waste and latency degradation, tasks are partitioned strictly b
 
 12. **AUTOMATED PRE-FLIGHT QUALITY AUDIT (ZERO-REGRESSION GATEWAY)**:
    - Every compiled lesson artifact is audited automatically by `render-lesson.py`:
-     1. Narrative word count (>= 2,000 words; blocks premature compression).
-     2. Jargon unpacking density (>= 3 `<div class="jargon-card">` callouts).
+     1. Visual explanation coverage (`>= 2` SVG/diagram/pictorial blocks) & prose breathability (no `> 180`-word walls of text).
+     2. Jargon unpacking density (`>= 3` jargon callouts/tooltips).
      3. Section 1 dilemma presence & Section 3 mechanical resolution.
      4. Curriculum sign-off gate alignment against `CURRICULUM.md`.
-     5. Rejection of melodramatic fluff or leaked template tokens.
+     5. DOM-to-JS coherence, headless JS syntax check, and rejection of melodramatic fluff or leaked template tokens.
 
 13. **SINGLE-SOURCE REPOSITORY ENGINE**:
    - Dispatch scripts located at `~/.system-design-studio/skills/system-design-studio/scripts/` (or repository-local scripts if working inside the studio repo).
@@ -225,7 +226,7 @@ When executing `/sds-teach`:
     "Prompt": "<Comprehensive prompt containing topic details, curriculum track, full_depth flag (if --full-depth requested), completed topics to reference (from active project ONLY), and instructions to use lesson_builder.py. Instruct subagent to write JSON directly to .system-design/lessons/.generated-<slug>.json>"
   }
   ```
-- The subagent crafts a completely fresh structured lesson payload (2,500+ words standard, or 3,500–5,000+ words if `--full-depth`) using the shipped builder script (`from lesson_builder import LessonBuilder...`), unpacking jargons primarily as inline tooltips, and saves it directly to `.system-design/lessons/.generated-<slug>.json`.
+- The subagent crafts a completely fresh visual-first lesson payload (`add_diagram`, `add_contrast_grid`, concise prose beats, callouts, tables, and 1–2 focused simulators) using the shipped builder script (`from lesson_builder import LessonBuilder...`), unpacking jargons primarily as inline tooltips, and saves it directly to `.system-design/lessons/.generated-<slug>.json`.
 - The subagent returns a concise status message with word count, file path, and the central dilemma.
 
 ### Step 3: Adversarial Pedagogical Audit (`sds-pedagogy-auditor`)

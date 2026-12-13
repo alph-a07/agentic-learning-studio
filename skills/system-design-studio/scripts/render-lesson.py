@@ -783,23 +783,54 @@ def audit_lesson_payload(data, topic_id=None, inst_dir=None, full_depth=False, p
     audit_passes = []
     audit_warnings = []
 
-    # 1. Word count & Anti-Compression check
+    # 1. Visual-First Coverage & Concise Narrative Depth Check
     narrative_text = " ".join([
         str(v) for k, v in sorted(data.items()) if re.match(r"^SECTION_\d+_BODY$", k) and v
     ])
     clean_words = re.findall(r"\b[A-Za-z0-9_-]+\b", re.sub(r"<[^>]+>", " ", narrative_text))
     word_count = len(clean_words)
 
-    min_words = 3500 if full_depth else 1800
+    min_words = 1000 if full_depth else 550
     if word_count < min_words:
         mode_desc = "Full-Depth Mechanical Closure" if full_depth else "Standard"
         audit_warnings.append(
-            f"Premature Compression / Cheat Sheet Risk ({mode_desc} Mode): Word count is {word_count} (< {min_words} words). "
-            "Expand explanations, step-by-step traces, and analogies with full breathing room."
+            f"Thin Explanation ({mode_desc} Mode): Word count is {word_count} (< {min_words} words). "
+            "Ensure each visual diagram and mechanism still carries crisp causal explanations and physical numbers."
         )
     else:
         mode_desc = "Full-Depth Mechanical Closure" if full_depth else "Standard"
-        audit_passes.append(f"Depth & Anti-Compression ({mode_desc}): Robust narrative ({word_count} words)")
+        audit_passes.append(f"Concise Narrative Depth ({mode_desc}): {word_count} words with visual-first pacing")
+
+    # 1b. Pictorial / SVG Visual Coverage & Wall-of-Text Guardrail
+    visual_hits = len(re.findall(r"<svg\b|class=[\"'][^\"']*picture-frame[^\"']*[\"']", narrative_text, re.IGNORECASE))
+    if raw_data and isinstance(raw_data, dict):
+        ast_visuals = sum(
+            1 for n in raw_data.get("nodes", [])
+            if isinstance(n, dict) and n.get("type") in ("diagram", "contrast_grid")
+        )
+        visual_hits = max(visual_hits, ast_visuals)
+
+    min_visuals = 3 if full_depth else 2
+    if visual_hits < min_visuals:
+        audit_warnings.append(
+            f"Low Visual Explanation Coverage: Found {visual_hits} diagram/pictorial blocks (< {min_visuals} required). "
+            "Replace dense paragraph blocks with clean ByteByteGo-style SVGs or ambient animated diagrams."
+        )
+    else:
+        audit_passes.append(f"Visual Explanation Coverage: {visual_hits} pictorial/SVG explanation blocks present")
+
+    long_paragraphs = [
+        len(re.findall(r"\b[A-Za-z0-9_-]+\b", re.sub(r"<[^>]+>", " ", p_m)))
+        for p_m in re.findall(r"<p\b[^>]*>([\s\S]*?)</p>", narrative_text, re.IGNORECASE)
+    ]
+    max_para_words = max(long_paragraphs) if long_paragraphs else 0
+    if max_para_words > 180:
+        audit_warnings.append(
+            f"Wall-of-Text Risk: Detected a {max_para_words}-word paragraph (> 180 words). "
+            "Split dense prose into shorter 1-3 sentence beats paired with a diagram, callout, or table."
+        )
+    else:
+        audit_passes.append(f"Prose Breathability: Max paragraph length is {max_para_words} words (calm, scannable beats)")
 
     # 2. Jargon Unpacking Check
     min_jargons = 6 if full_depth else 3
@@ -1068,6 +1099,17 @@ def audit_lesson_payload(data, topic_id=None, inst_dir=None, full_depth=False, p
                     audit_passes.append(f"Script Integrity: Script verified ({len(sim_js)} bytes)")
             else:
                 audit_passes.append(f"Script Integrity: Script present ({len(sim_js)} bytes)")
+
+        if raw_data and isinstance(raw_data, dict):
+            sim_node_count = sum(
+                1 for n in raw_data.get("nodes", [])
+                if isinstance(n, dict) and n.get("type") in ("simulator", "simulator_html")
+            )
+            if sim_node_count > 2:
+                audit_warnings.append(
+                    f"Simulator Overload: Found {sim_node_count} full simulators (> 2 max). "
+                    "Keep 1-2 focused simulators and use calm ambient animated SVG diagrams for other concepts."
+                )
 
         # E. Causal Event Log & Reactive Telemetry Check
         has_log = "sim-log" in combined_html or "event-stream" in combined_html

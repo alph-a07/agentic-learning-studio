@@ -3,7 +3,7 @@ name: sds-update
 description: Check on-demand for System Design Studio updates without background telemetry.
 compatibility: Universal (Antigravity, Claude Code, Cursor, Codex)
 metadata:
-  version: 4.4.0
+  version: 4.4.1
 ---
 
 # /sds-update

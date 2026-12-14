@@ -4,7 +4,7 @@ description: Deliver the next or specified interactive system design lesson arti
 argument-hint: "[topic] [--full-depth]"
 compatibility: Universal (Antigravity, Claude Code, Cursor, Codex)
 metadata:
-  version: 4.4.0
+  version: 4.4.1
 ---
 
 # /sds-teach — Interactive System Design Lesson Engine
@@ -112,7 +112,8 @@ To prevent token waste and latency degradation, tasks are partitioned strictly b
 
 5. **VISUAL-FIRST & CONCISE NARRATIVE INVARIANT (BYTEBYTEGO-STYLE CLARITY)**:
    - Replace walls of text with **clean SVG diagrams (`add_diagram`), pictorial contrast cards (`add_contrast_grid`), callouts, and scannable tables**, connected by **1–3 sentence** narrative beats.
-   - **Ambient Animated Diagrams**: Strongly encourage **1–2 gently animated SVG diagrams** with a single 2–3 state switcher (`Smooth` vs `Chaos`) so the learner sees motion-heavy mechanics effortlessly with minimal attention demand.
+   - **Ambient Animated Diagrams & Observable Speed Standard**: Strongly encourage **1–2 calmly animated SVG diagrams** with a single 2–3 state switcher (`Smooth` vs `Chaos`). All ambient SVG loops MUST run at a fixed **`~9–10 s` per full cycle** (`requestAnimationFrame` delta timing), and interactive simulators MUST dwell **`>= 400 ms` per step** (or `1,200–1,600 ms` per major failure/stall stage) so motion is effortlessly observable.
+   - **Responsive SVGs & Zero Overflow**: Every SVG MUST scale cleanly (`viewBox` + `w-full max-w-full h-auto block`) inside `min-w-0` grid cards, with `.seg-group` wrapping and strict box sizing (`rectWidth >= chars * fontSize * 0.65 + 18`) so text labels never clip or collide.
    - **Standard Mode**: ~650–1,500 words of crisp explanation alongside `>= 2` visual/diagram blocks covering the full causal chain: Physical Dilemma ➔ System Architecture ➔ Internal Mechanics & Simulator ➔ Production Reality ➔ Self Evaluation.
    - **Full-Depth Mode (`--full-depth`)**: ~1,200–2,200 words + `>= 3` visual diagrams tracing OS kernel buffer queues, POSIX syscalls (`read()`, `write()`, `epoll()`, `fsync()`), hardware/cache limits, and wire propagation bounds.
 

@@ -653,9 +653,26 @@
       border-radius: 1rem;
       padding: 1.25rem;
       margin: 1.25rem 0;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .picture-frame svg,
+    .sim-container svg {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-scroll {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
     }
     .seg-group {
       display: inline-flex;
+      flex-wrap: wrap;
+      max-width: 100%;
       padding: 0.2rem;
       border-radius: 0.6rem;
       background: rgba(148, 163, 184, 0.1);
@@ -762,7 +779,7 @@
     </aside>
 
     <!-- MAIN VIEWPORT (INDEPENDENT SCROLL) -->
-    <main class="lesson-main-viewport flex-1 h-full p-6 md:p-10 lg:p-12 max-w-5xl mx-auto w-full overflow-y-auto">
+    <main class="lesson-main-viewport flex-1 min-w-0 h-full p-6 md:p-10 lg:p-12 max-w-5xl mx-auto w-full overflow-y-auto">
 {{SECTION_PANES_HTML}}
     </main>
 

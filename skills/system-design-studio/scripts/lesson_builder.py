@@ -966,6 +966,8 @@ class DiagramNode(Node):
             )
 
         visual_body = self.svg or self.html_content
+        if "<svg" in visual_body.lower():
+            visual_body = f'<div class="svg-scroll">{visual_body}</div>'
         caption_html = ""
         if self.caption:
             cap = _expand_jargons_html(self.caption, self.jargons)
@@ -1041,10 +1043,10 @@ class ContrastGridNode(Node):
             c_sub = str(c.get("subtitle", "")).strip()
             sub_html = f'<span class="text-[10px] font-mono text-[var(--muted-foreground)] ml-1.5">{html.escape(c_sub)}</span>' if c_sub else ""
             c_svg = str(c.get("svg", "")).strip()
-            svg_block = f'  <div class="my-2">{c_svg}</div>\n' if c_svg else ""
+            svg_block = f'  <div class="my-2 svg-scroll">{c_svg}</div>\n' if c_svg else ""
             c_text = _expand_jargons_html(str(c.get("text", "")), jargons)
             cards_html.append(
-                f'  <div class="picture-frame my-0 {border_cls} space-y-1.5">\n'
+                f'  <div class="picture-frame my-0 min-w-0 {border_cls} space-y-1.5">\n'
                 f'    <div class="text-xs font-mono font-bold {title_col}">{c_title}{sub_html}</div>\n'
                 f'{svg_block}'
                 f'    <p class="text-xs text-[var(--muted-foreground)] m-0 leading-relaxed">{c_text}</p>\n'

@@ -5,7 +5,7 @@ tools: [read_file, write_file, edit_file, run_command]
 subagent: true
 mainAgent: false
 metadata:
-  version: 4.4.0
+  version: 4.4.1
   author: Jeel Patel
   role: Adversarial Systems Review Auditor
 ---
@@ -65,7 +65,8 @@ You eliminate authoring confirmation bias by enforcing the 8 Hard Pre-Flight Che
    - Verify **1–2 focused simulators max** (do NOT allow noisy sliders, logs, or mini-quizzes crammed into every section).
    - Verify direct manipulation controls on the main simulator: an Action Trigger (`Play`/`Transmit`/`Step`), a genuine **Failure Injection Toggle**, and `Reset`.
    - Verify 100% DOM-to-JS identifier coherence across BOTH simulator and animated diagram scripts, and verify headless JS syntax (`node -e`) passes with zero errors.
-   - Verify SVG label clarity: animated tokens/packets must NOT obscure router or node text labels (check z-order / opaque node shapes or external labels).
+   - Verify SVG responsiveness and zero label overflow: every `<svg>` scales cleanly (`viewBox` + `w-full max-w-full h-auto`), grid cards allow shrinking (`min-w-0`), animated tokens/packets never obscure router/node text labels, and NO `<text>` overflows or crowds its enclosing `<rect>` (`rectWidth >= chars * fontSize * 0.65 + 18`).
+   - Verify observable fixed animation pacing: ambient animated SVGs MUST run on a calm fixed `~9–10 s` cycle (`requestAnimationFrame` delta timing `CYCLE_MS >= 9000` or equivalent calm loop, never `45 ms` / `3 s` sprints), and interactive simulator phases MUST dwell `>= 400 ms/step` (or `>= 1,000 ms` per stage transition) so learners can follow every state change calmly.
 
 ## Notes Audit Mode (Invoked on `/sds-complete` for `.system-design/.generated-note-<slug>.json`)
 

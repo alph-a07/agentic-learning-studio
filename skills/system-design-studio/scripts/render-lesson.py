@@ -1123,6 +1123,46 @@ def audit_lesson_payload(data, topic_id=None, inst_dir=None, full_depth=False, p
         if has_telem:
             audit_passes.append("Live Telemetry Gauges: Quantitative metric counters defined in simulator canvas")
 
+        # F. Responsive SVG Text-to-Box Fit Audit
+        from html import unescape as _unescape
+        svg_overflows = []
+        for svg_block in re.findall(r"<svg\b[\s\S]*?</svg>", combined_html, re.IGNORECASE):
+            for rm in re.finditer(
+                r'<rect\b[^>]*\bwidth=["\'](\d+(?:\.\d+)?)["\'][^>]*/>\s*<text\b([^>]*)>([^<]+)</text>',
+                svg_block,
+                re.IGNORECASE
+            ):
+                rw = float(rm.group(1))
+                t_attrs = rm.group(2)
+                t_label = _unescape(rm.group(3)).strip()
+                fs_m = re.search(r'font-size=["\'](\d+(?:\.\d+)?)["\']', t_attrs)
+                fs = float(fs_m.group(1)) if fs_m else 10.0
+                factor = 0.62 if "monospace" in t_attrs else 0.54
+                est_w = len(t_label) * fs * factor
+                if rw < 260 and est_w > rw - 2:
+                    svg_overflows.append(f"'{t_label}' (~{int(est_w)}px) in {int(rw)}px box")
+        if svg_overflows:
+            audit_warnings.append(
+                f"SVG Label Overflow Risk: Detected text wider than enclosing <rect>: {svg_overflows[:3]}. "
+                "Widen viewBox and boxes (rectWidth >= chars * fontSize * 0.65 + 18) so labels never clip or overlap."
+            )
+        elif "<svg" in combined_html.lower():
+            audit_passes.append("SVG Box Sizing: All labeled SVG rects fit their text labels without overflow")
+
+        # G. Observable Fixed Animation Speed Standard Check
+        fast_intervals = []
+        for iv_m in re.finditer(r'setInterval\s*\([^;]{0,300}?,\s*(\d+)\s*\)', sim_js, re.DOTALL):
+            ms = int(iv_m.group(1))
+            if ms < 60:
+                fast_intervals.append(f"{ms}ms")
+        if fast_intervals:
+            audit_warnings.append(
+                f"Fast Animation Timing: Found setInterval < 60ms ({fast_intervals[:3]}). "
+                "Use requestAnimationFrame with a fixed ~10,000 ms (10s) ambient loop or >= 400 ms simulator steps so learners can track motion calmly."
+            )
+        elif sim_js.strip():
+            audit_passes.append("Animation Cadence: Calm observable animation/simulation pacing verified")
+
     print("\n" + "-" * 60)
     print("🎓 PEDAGOGICAL QUALITY AUDIT (THE EXPLAINER'S CONTRACT)")
     print("-" * 60)
@@ -1301,6 +1341,8 @@ def main():
     # Allow CLI overrides
     if args.title:
         data["LESSON_TITLE"] = args.title
+    if not data.get("PAGE_TITLE"):
+        data["PAGE_TITLE"] = data.get("LESSON_TITLE", "System Design Studio")
     if args.tier:
         data["TIER_BADGE"] = args.tier
     if args.cluster:

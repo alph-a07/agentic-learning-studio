@@ -1,0 +1,239 @@
+#!/usr/bin/env python3
+"""
+als — Agentic Learning Studio v5.0 CLI Entrypoint
+Primary interface for workspace management, onboarding, and skill dispatch.
+"""
+
+from __future__ import annotations
+import argparse
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Paths
+# ──────────────────────────────────────────────────────────────────────────────
+
+REPO_ROOT = Path(__file__).parent.parent
+SKILLS_DIR = REPO_ROOT / "skills"
+SCRIPTS_DIR = SKILLS_DIR / "agentic-learning-studio" / "scripts"
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Helpers
+# ──────────────────────────────────────────────────────────────────────────────
+
+def run_script(script_name: str, args: list[str]) -> int:
+    """Run a Python script from the scripts directory."""
+    script_path = SCRIPTS_DIR / script_name
+    if not script_path.exists():
+        script_path = script_path.with_suffix('.py')
+    if not script_path.exists():
+        print(f"Script not found: {script_name}", file=sys.stderr)
+        return 1
+    return subprocess.run([sys.executable, str(script_path)] + args).returncode
+
+
+def run_module(module: str, args: list[str]) -> int:
+    """Run a Python module with the scripts directory in PYTHONPATH."""
+    env = os.environ.copy()
+    env['PYTHONPATH'] = str(SCRIPTS_DIR) + ':' + env.get('PYTHONPATH', '')
+    return subprocess.run([sys.executable, '-m', module] + args, env=env).returncode
+
+
+def ensure_global_dir() -> Path:
+    """Ensure ~/.learning-studio exists with defaults."""
+    global_dir = Path.home() / ".learning-studio"
+    global_dir.mkdir(parents=True, exist_ok=True)
+
+    # USER-INSTRUCTIONS.md
+    user_inst = global_dir / "USER-INSTRUCTIONS.md"
+    if not user_inst.exists():
+        user_inst.write_text(
+            "# User Global Custom Instructions\n\n"
+            "> Applies to ALL projects across this machine.\n"
+            "> Edit via `als instructions global` or directly.\n\n"
+            "## Global\n\n"
+            "## Curriculum & Pacing\n\n"
+            "## Lesson Crafter\n\n"
+            "## Visuals & Formatting\n\n"
+            "## Verification & Sounding Board\n\n"
+            "## Study Notes\n",
+            encoding="utf-8"
+        )
+
+    # settings.json
+    settings = global_dir / "settings.json"
+    if not settings.exists():
+        settings.write_text(json.dumps({
+            "schemaVersion": "5.0",
+            "artifactStyle": "html",
+            "typographyPreset": "technical-sans",
+            "deliveryChannel": "artifact-first-html",
+            "notesStructure": "per-topic",
+            "themeId": "slate-clean",
+            "autoCommit": True,
+            "offlineMode": True,
+        }, indent=2), encoding="utf-8")
+
+    return global_dir
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Commands
+# ──────────────────────────────────────────────────────────────────────────────
+
+def cmd_init(args: argparse.Namespace) -> int:
+    """Initialize a new workspace (legacy: use onboard for guided setup)."""
+    workspace = Path(args.path).resolve() if args.path else Path.cwd()
+    ws_dir = workspace / ".learning-studio"
+
+    if ws_dir.exists():
+        print(f"Workspace already exists at {ws_dir}", file=sys.stderr)
+        return 1
+
+    print(f"Initializing workspace at {workspace}")
+    print("Use `als onboard` for guided curriculum generation.")
+    return 0
+
+
+def cmd_onboard(args: argparse.Namespace) -> int:
+    """Guided onboarding: intake → curriculum generation → preview → compile."""
+    # This will be invoked via the skill system
+    # For now, delegate to the ingestion script for direct CLI use
+    if args.text:
+        return run_script("ingest_curriculum_source.py", ["--text", args.text] + (["--output", str(args.output)] if args.output else []))
+    elif args.file:
+        return run_script("ingest_curriculum_source.py", ["--file", str(args.file)] + (["--output", str(args.output)] if args.output else []))
+    elif args.goal:
+        return run_script("ingest_curriculum_source.py", ["--text", args.goal] + (["--output", str(args.output)] if args.output else []))
+    elif args.repo_scan:
+        return run_script("ingest_curriculum_source.py", ["--repo-scan", "--workspace", str(Path.cwd())] + (["--output", str(args.output)] if args.output else []))
+    else:
+        print("Usage: als onboard [--text|--file|--goal|--repo-scan] [--output <file>]", file=sys.stderr)
+        return 1
+
+
+def cmd_teach(args: argparse.Namespace) -> int:
+    """Generate and deliver a lesson."""
+    # Placeholder - will be implemented via skill system
+    print("Use /als-teach in chat or implement skill dispatch")
+    return 0
+
+
+def cmd_compile(args: argparse.Namespace) -> int:
+    """Compile generated curriculum into workspace."""
+    return run_script("compile_curriculum.py", [
+        "--generated", str(args.generated),
+        "--workspace", str(args.workspace),
+    ] + (["--learner-profile", str(args.learner_profile)] if args.learner_profile else []))
+
+
+def cmd_instructions(args: argparse.Namespace) -> int:
+    """Manage custom instructions."""
+    return run_script("resolve_instructions.py", [args.command] + (["--global"] if args.global_scope else []) + (args.args or []))
+
+
+def cmd_profile(args: argparse.Namespace) -> int:
+    """Inspect/recalibrate profile."""
+    print("Profile management - use /als-profile in chat")
+    return 0
+
+
+def cmd_dashboard(args: argparse.Namespace) -> int:
+    """Launch localhost workbench."""
+    serve_script = REPO_ROOT / "skills" / "system-design-studio" / "scripts" / "serve-dashboard.py"
+    if serve_script.exists():
+        return subprocess.run([sys.executable, str(serve_script), "--port", str(args.port)]).returncode
+    else:
+        print("Dashboard not yet implemented for ALS v5.0", file=sys.stderr)
+        return 1
+
+
+def cmd_export(args: argparse.Namespace) -> int:
+    """Export workspace (Obsidian, Anki, static course)."""
+    print("Export not yet implemented")
+    return 0
+
+
+def cmd_migrate(args: argparse.Namespace) -> int:
+    """Migrate from .system-design/ to .learning-studio/ (not needed in clean-break mode)."""
+    print("Clean-break mode: no migration needed. Start fresh with `als onboard`.")
+    return 0
+
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Main
+# ──────────────────────────────────────────────────────────────────────────────
+
+def main() -> int:
+    # Ensure global dir exists
+    ensure_global_dir()
+
+    parser = argparse.ArgumentParser(
+        prog="als",
+        description="Agentic Learning Studio v5.0 — Universal Adaptive Learning"
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    # init
+    p_init = sub.add_parser("init", help="Initialize empty workspace (use onboard for guided)")
+    p_init.add_argument("path", nargs="?", help="Workspace directory (default: cwd)")
+    p_init.set_defaults(func=cmd_init)
+
+    # onboard
+    p_onboard = sub.add_parser("onboard", help="Guided onboarding & curriculum generation")
+    p_onboard.add_argument("--text", help="Raw input text (single topic, list, goal)")
+    p_onboard.add_argument("--file", type=Path, help="Input file (MD, JSON, YAML, CSV, TXT)")
+    p_onboard.add_argument("--goal", help="Goal/job description prompt")
+    p_onboard.add_argument("--repo-scan", action="store_true", help="Scan repo for manifests")
+    p_onboard.add_argument("--output", type=Path, help="Output seed bundle JSON")
+    p_onboard.set_defaults(func=cmd_onboard)
+
+    # teach
+    p_teach = sub.add_parser("teach", help="Generate and deliver a lesson")
+    p_teach.add_argument("topic", nargs="?", help="Topic ID or slug")
+    p_teach.set_defaults(func=cmd_teach)
+
+    # compile
+    p_compile = sub.add_parser("compile", help="Compile generated curriculum into workspace")
+    p_compile.add_argument("--generated", type=Path, required=True, help="Path to .generated-curriculum.json")
+    p_compile.add_argument("--workspace", type=Path, default=Path.cwd(), help="Workspace root")
+    p_compile.add_argument("--learner-profile", type=Path, help="Path to learner-profile.json")
+    p_compile.set_defaults(func=cmd_compile)
+
+    # instructions
+    p_inst = sub.add_parser("instructions", help="Manage custom instructions")
+    p_inst.add_argument("command", choices=["show", "add", "edit"], help="Subcommand")
+    p_inst.add_argument("args", nargs="*", help="Arguments for subcommand")
+    p_inst.add_argument("--global", dest="global_scope", action="store_true", help="User-global scope")
+    p_inst.set_defaults(func=cmd_instructions)
+
+    # profile
+    p_profile = sub.add_parser("profile", help="Inspect/recalibrate learner profile")
+    p_profile.add_argument("action", nargs="?", choices=["show", "recalibrate"], default="show")
+    p_profile.set_defaults(func=cmd_profile)
+
+    # dashboard
+    p_dash = sub.add_parser("dashboard", help="Launch localhost workbench")
+    p_dash.add_argument("--port", type=int, default=8420, help="Port (default: 8420)")
+    p_dash.set_defaults(func=cmd_dashboard)
+
+    # export
+    p_export = sub.add_parser("export", help="Export workspace")
+    p_export.add_argument("--format", choices=["obsidian", "anki", "static-course"], required=True)
+    p_export.add_argument("--out", type=Path, required=True)
+    p_export.set_defaults(func=cmd_export)
+
+    # migrate
+    p_migrate = sub.add_parser("migrate", help="Migrate from v4 (not needed in clean-break)")
+    p_migrate.set_defaults(func=cmd_migrate)
+
+    args = parser.parse_args()
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

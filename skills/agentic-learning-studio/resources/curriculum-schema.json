@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentic-learning-studio.dev/schemas/curriculum-5.0.json",
+  "title": "Curriculum Manifest v5.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schemaVersion", "courseTitle", "domainPack", "totalEstimatedMinutes", "tiers"],
+  "properties": {
+    "$schemaVersion": {
+      "type": "string",
+      "const": "5.0"
+    },
+    "courseTitle": { "type": "string" },
+    "domainPack": { "type": "string" },
+    "totalEstimatedMinutes": { "type": "integer", "minimum": 1 },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "tiers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["tierNumber", "title", "clusters"],
+        "additionalProperties": false,
+        "properties": {
+          "tierNumber": { "type": "integer", "minimum": 1 },
+          "title": { "type": "string" },
+          "description": { "type": "string" },
+          "clusters": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["clusterNumber", "code", "title", "topics"],
+              "additionalProperties": false,
+              "properties": {
+                "clusterNumber": { "type": "integer", "minimum": 1 },
+                "code": { "type": "string", "pattern": "^[A-Z]{2,4}$" },
+                "title": { "type": "string" },
+                "description": { "type": "string" },
+                "topics": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": ["topicId", "title", "understandSpec", "signOffGate", "estimatedMinutes", "epistemicType", "recommendedWidget", "prerequisiteTopicIds"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "topicId": { "type": "string", "pattern": "^topic\\.[0-9]+(\\.[0-9]+)+$" },
+                      "title": { "type": "string" },
+                      "understandSpec": { "type": "string" },
+                      "signOffGate": { "type": "string" },
+                      "estimatedMinutes": { "type": "integer", "minimum": 5, "maximum": 180 },
+                      "epistemicType": {
+                        "type": "string",
+                        "enum": ["mechanistic-systems", "procedural-code", "formal-math", "empirical-causal", "conceptual-framework"]
+                      },
+                      "recommendedWidget": {
+                        "type": "string",
+                        "enum": ["fault-injection-simulator", "interactive-code-workbench", "parameter-intuition-sandbox", "step-through-execution-tracer", "branching-scenario-simulator", "diagram-only", "none-calm-reader"]
+                      },
+                      "prerequisiteTopicIds": {
+                        "type": "array",
+                        "items": { "type": "string", "pattern": "^topic\\.[0-9]+(\\.[0-9]+)+$" }
+                      },
+                      "isBridge": { "type": "boolean", "default": false },
+                      "bridgeForTopicId": { "type": ["string", "null"], "pattern": "^topic\\.[0-9]+(\\.[0-9]+)+$" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

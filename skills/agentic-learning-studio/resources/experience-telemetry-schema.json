@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentic-learning-studio.dev/schemas/experience-telemetry-5.0.json",
+  "title": "Experience Telemetry v5.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schemaVersion", "completedCount", "firstTryClosureStreak", "averageActualMinutesPerTopic", "highlightNodeDistribution", "events", "pendingDriftFlags"],
+  "properties": {
+    "$schemaVersion": {
+      "type": "string",
+      "const": "5.0"
+    },
+    "completedCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "firstTryClosureStreak": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "averageActualMinutesPerTopic": {
+      "type": "number",
+      "minimum": 0
+    },
+    "highlightNodeDistribution": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0 },
+      "properties": {
+        "code_block": { "type": "integer", "minimum": 0 },
+        "diagram": { "type": "integer", "minimum": 0 },
+        "paragraph": { "type": "integer", "minimum": 0 },
+        "formula": { "type": "integer", "minimum": 0 },
+        "analogy": { "type": "integer", "minimum": 0 },
+        "comparison_matrix": { "type": "integer", "minimum": 0 },
+        "worked_example": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["timestamp", "topicId", "type"],
+        "properties": {
+          "timestamp": { "type": "string", "format": "date-time" },
+          "topicId": { "type": "string", "pattern": "^topic\\.[0-9]+(\\.[0-9]+)+$" },
+          "type": { "type": "string", "enum": ["topic_completed", "topic_failed", "explicit_friction", "modality_engagement", "drift_detected", "profile_updated"] },
+          "turnsToClosure": { "type": ["integer", "null"], "minimum": 1 },
+          "signals": { "type": "array", "items": { "type": "string" } },
+          "details": { "type": "object" }
+        }
+      }
+    },
+    "pendingDriftFlags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "severity", "message", "detectedAt"],
+        "properties": {
+          "type": { "type": "string", "enum": ["pacing-overrun", "mastery-streak", "modality-shift", "explicit-friction"] },
+          "severity": { "type": "integer", "minimum": 1, "maximum": 3 },
+          "message": { "type": "string" },
+          "detectedAt": { "type": "string", "format": "date-time" },
+          "autoAdjusted": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

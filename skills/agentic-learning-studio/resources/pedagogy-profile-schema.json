@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentic-learning-studio.dev/schemas/pedagogy-profile-5.0.json",
+  "title": "Pedagogy Profile v5.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schemaVersion", "computedBy", "lastCalibratedAt", "calibrationRationale", "defaults"],
+  "properties": {
+    "$schemaVersion": {
+      "type": "string",
+      "const": "5.0"
+    },
+    "computedBy": {
+      "type": "string",
+      "const": "als-pedagogy-analyzer"
+    },
+    "lastCalibratedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "calibrationRationale": {
+      "type": "string",
+      "description": "Human-readable explanation of why these defaults were chosen"
+    },
+    "defaults": {
+      "type": "object",
+      "required": ["pedagogicalArchetype", "persona", "analogyAnchorDomains", "jargonTooltipPolicy", "wordCountBand", "maxParagraphWords", "minVisualBlocks", "defaultWidgetClass", "deliveryChannel", "recommendedThemeId", "typographyPreset", "verificationMode", "masteryLogFormat", "notesDensity"],
+      "additionalProperties": false,
+      "properties": {
+        "pedagogicalArchetype": {
+          "type": "string",
+          "enum": ["first-principles-mechanistic", "code-craft-iterative", "feynman-intuitive", "causal-pathway-explorer", "case-method-adversarial", "pareto-sprint-brief"]
+        },
+        "persona": {
+          "type": "string",
+          "enum": ["pragmatic-staff-mentor", "patient-professor", "senior-peer", "rigorous-examiner", "concise-architect"]
+        },
+        "analogyAnchorDomains": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "jargonTooltipPolicy": {
+          "type": "string",
+          "enum": ["unpack-everything", "domain-novelties-only", "acronyms-only", "none-minimalist"]
+        },
+        "wordCountBand": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "integer", "minimum": 100 }
+        },
+        "maxParagraphWords": {
+          "type": "integer",
+          "minimum": 50,
+          "maximum": 300
+        },
+        "minVisualBlocks": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "defaultWidgetClass": {
+          "type": "string",
+          "enum": ["fault-injection-simulator", "interactive-code-workbench", "parameter-intuition-sandbox", "step-through-execution-tracer", "branching-scenario-simulator", "diagram-only", "none-calm-reader"]
+        },
+        "deliveryChannel": {
+          "type": "string",
+          "enum": ["artifact-first-html", "markdown-with-embeds", "chat-interleaved"]
+        },
+        "recommendedThemeId": {
+          "type": "string",
+          "enum": ["slate-clean", "editorial-paper", "midnight-neon", "nordic-frost", "warm-amber", "solarized-ink", "forest-zen"]
+        },
+        "typographyPreset": {
+          "type": "string",
+          "enum": ["technical-sans", "editorial-serif", "focus-readable"]
+        },
+        "verificationMode": {
+          "type": "string",
+          "enum": ["practical-micro-task", "socratic-probe", "interview-grill", "autonomous-reflection", "zero-gate-reading"]
+        },
+        "masteryLogFormat": {
+          "type": "string",
+          "enum": ["adr", "derivation-card", "pattern-card", "case-rubric"]
+        },
+        "notesDensity": {
+          "type": "string",
+          "enum": ["compact-scannable", "comprehensive-narrative", "visual-heavy"]
+        }
+      }
+    },
+    "epistemicOverrides": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "defaultWidgetClass": { "type": "string" },
+          "pedagogicalArchetype": { "type": "string" },
+          "wordCountBand": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 }
+        }
+      }
+    }
+  }
+}

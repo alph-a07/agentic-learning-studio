@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentic-learning-studio.dev/schemas/learner-profile-5.0.json",
+  "title": "Learner Profile v5.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schemaVersion", "createdAt", "updatedAt", "domainSubject", "domainPack", "immediateGoal", "timeEnvelope", "learnerBaseline", "learningPreferences"],
+  "properties": {
+    "$schemaVersion": {
+      "type": "string",
+      "const": "5.0"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "domainSubject": {
+      "type": "string",
+      "description": "Human-readable subject name for display"
+    },
+    "domainPack": {
+      "type": "string",
+      "description": "Domain pack identifier (e.g., 'system-design', 'rust-internals', 'ml-theory', 'algorithms', 'byoc')"
+    },
+    "immediateGoal": {
+      "type": "string",
+      "enum": ["interview-oral", "ship-project", "deep-mastery", "quick-unblock", "exam-spec-deep-dive"]
+    },
+    "goalContext": {
+      "type": "string",
+      "description": "Free-form context about the specific goal (e.g., 'Building a low-latency WebSocket multiplexer in Tokio')"
+    },
+    "timeEnvelope": {
+      "type": "object",
+      "required": ["mode", "totalBudgetMinutes", "sessionMinutes"],
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": ["time-boxed", "open-ended", "deadline-driven"]
+        },
+        "totalBudgetMinutes": {
+          "type": "integer",
+          "minimum": 15
+        },
+        "sessionMinutes": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 180
+        },
+        "deadlineDate": {
+          "type": ["string", "null"],
+          "format": "date"
+        }
+      }
+    },
+    "learnerBaseline": {
+      "type": "object",
+      "required": ["familiarityLevel", "knownAnchors", "explicitSkips"],
+      "additionalProperties": false,
+      "properties": {
+        "familiarityLevel": {
+          "type": "string",
+          "enum": ["brand-new", "adjacent-expert", "intermediate-gaps", "advanced-stress-test"]
+        },
+        "knownAnchors": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Concepts/technologies the learner knows well; used for analogies"
+        },
+        "explicitSkips": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Topics the learner explicitly wants to skip"
+        }
+      }
+    },
+    "learningPreferences": {
+      "type": "object",
+      "required": ["readingStyle", "visualDensity", "verificationPreference", "preferredCodeLanguage"],
+      "additionalProperties": false,
+      "properties": {
+        "readingStyle": {
+          "type": "string",
+          "enum": ["visual-diagrams", "code-first", "narrative-essays", "math-derivations", "high-density-brief"]
+        },
+        "visualDensity": {
+          "type": "string",
+          "enum": ["low", "medium", "high", "maximum"]
+        },
+        "verificationPreference": {
+          "type": "string",
+          "enum": ["autonomous-reflection", "socratic-coach", "tough-interviewer", "hands-on-micro-task", "zero-gate-reading"]
+        },
+        "preferredCodeLanguage": {
+          "type": "string",
+          "description": "Preferred language for code examples (e.g., 'rust', 'python', 'go', 'typescript')"
+        }
+      }
+    }
+  }
+}

@@ -774,6 +774,840 @@ def load_settings(settings_path=None):
 
     return {}, None
 
+def _extract_svg_box_text_issues(combined_html, sim_js=""):
+    """Checks EVERY <rect> + <text> pair (including multi-line labels inside <g> and JS dynamic updates) for box overflow."""
+    from html import unescape as _unescape
+    issues = []
+
+    # Collect dynamic text assignments to element IDs in sim_js (e.g. el.textContent = '...')
+    id_to_var = {}
+    for m in re.finditer(r'(?:var|let|const)\s+([A-Za-z_$][\w$]*)\s*=\s*document\.getElementById\s*\(\s*[\'"]([^\'"]+)[\'"]\s*\)', sim_js or ""):
+        id_to_var[m.group(1)] = m.group(2)
+
+    dynamic_texts = {}
+    for var_name, el_id in id_to_var.items():
+        for tm in re.finditer(rf'\b{re.escape(var_name)}\.(?:textContent|innerText)\s*=\s*[\'"]([^\'"]+)[\'"]', sim_js or ""):
+            dynamic_texts.setdefault(el_id, []).append(tm.group(1))
+    for dm in re.finditer(r'document\.getElementById\s*\(\s*[\'"]([^\'"]+)[\'"]\s*\)\.(?:textContent|innerText)\s*=\s*[\'"]([^\'"]+)[\'"]', sim_js or ""):
+        dynamic_texts.setdefault(dm.group(1), []).append(dm.group(2))
+
+    def _check_label(rw, t_attrs, raw_label):
+        t_label = _unescape(raw_label).strip()
+        if not t_label:
+            return
+        fs_m = re.search(r'font-size=["\'](\d+(?:\.\d+)?)["\']', t_attrs)
+        fs = float(fs_m.group(1)) if fs_m else 10.0
+        factor = 0.62 if "monospace" in t_attrs else 0.54
+        est_w = len(t_label) * fs * factor
+        if rw < 260 and est_w > rw - 10:
+            issues.append(f"'{t_label}' (~{int(est_w)}px) in {int(rw)}px box")
+
+    for svg_block in re.findall(r"<svg\b[\s\S]*?</svg>", combined_html or "", re.IGNORECASE):
+        # 1. Check <g> containers that pair a <rect> with one or more <text> elements
+        for g_m in re.finditer(r"<g\b[^>]*>([\s\S]*?)</g>", svg_block, re.IGNORECASE):
+            g_inner = g_m.group(1)
+            if "<g" in g_inner.lower():
+                continue  # outer layer <g>; inner <g>s are scanned individually
+            rect_m = re.search(r'<rect\b([^>]*)>', g_inner, re.IGNORECASE)
+            if not rect_m:
+                continue
+            w_m = re.search(r'(?<![a-zA-Z0-9_-])width=["\'](\d+(?:\.\d+)?)["\']', rect_m.group(1))
+            if not w_m:
+                continue
+            rw = float(w_m.group(1))
+            for tm in re.finditer(r'<text\b([^>]*)>([^<]+)</text>', g_inner, re.IGNORECASE):
+                t_attrs = tm.group(1)
+                _check_label(rw, t_attrs, tm.group(2))
+                id_m = re.search(r'\bid=["\']([^"\']+)["\']', t_attrs)
+                if id_m and id_m.group(1) in dynamic_texts:
+                    for dyn_lbl in dynamic_texts[id_m.group(1)]:
+                        _check_label(rw, t_attrs, dyn_lbl)
+
+        # 2. Check standalone <rect .../><text ...> pairs outside <g>
+        for rm in re.finditer(
+            r'<rect\b[^>]*?(?<![a-zA-Z0-9_-])width=["\'](\d+(?:\.\d+)?)["\'][^>]*/>\s*<text\b([^>]*)>([^<]+)</text>',
+            svg_block,
+            re.IGNORECASE
+        ):
+            _check_label(float(rm.group(1)), rm.group(2), rm.group(3))
+
+    # Deduplicate preserving order
+    seen = set()
+    unique = []
+    for item in issues:
+        if item not in seen:
+            seen.add(item)
+            unique.append(item)
+    return unique
+
+
+_HEADLESS_KINEMATIC_HARNESS_JS = r"""
+const fs = require('fs');
+const payload = JSON.parse(fs.readFileSync(0, 'utf8'));
+const html = payload.html || '';
+const jsCode = payload.js || '';
+
+function parseAttrs(attrStr) {
+  const attrs = {};
+  const re = /([a-zA-Z_:][\w:.-]*)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
+  let m;
+  while ((m = re.exec(attrStr)) !== null) {
+    attrs[m[1]] = m[2] !== undefined ? m[2] : (m[3] || '');
+  }
+  return attrs;
+}
+
+function parseTransform(tr) {
+  if (!tr) return { x: 0, y: 0 };
+  const m = /translate\(\s*([+-]?\d*\.?\d+)(?:[\s,]+([+-]?\d*\.?\d+))?\s*\)/.exec(tr);
+  if (m) return { x: parseFloat(m[1]) || 0, y: parseFloat(m[2] || 0) };
+  return { x: 0, y: 0 };
+}
+
+// Parse SVGs and HTML controls
+const svgs = [];
+const svgRegex = /<svg\b([^>]*)>([\s\S]*?)<\/svg>/gi;
+let sm;
+while ((sm = svgRegex.exec(html)) !== null) {
+  const svgAttrs = parseAttrs(sm[1]);
+  const vbParts = (svgAttrs.viewBox || '0 0 720 200').trim().split(/[\s,]+/).map(Number);
+  const vb = { x: vbParts[0] || 0, y: vbParts[1] || 0, w: vbParts[2] || 720, h: vbParts[3] || 200 };
+  const body = sm[2];
+  const elements = [];
+  const opaqueBoxes = [];
+  const tagRe = /<(\/?)(g|rect|text|path|line|circle|ellipse)\b([^>]*?)(\/?)>/gi;
+  let tm;
+  const gStack = [];
+  let domIdx = 0;
+
+  while ((tm = tagRe.exec(body)) !== null) {
+    const isClose = tm[1] === '/';
+    const tag = tm[2].toLowerCase();
+    const attrStr = tm[3];
+    const selfClose = tm[4] === '/';
+    if (isClose) {
+      if (tag === 'g' && gStack.length) gStack.pop();
+      continue;
+    }
+    const attrs = parseAttrs(attrStr);
+    const idx = domIdx++;
+    let innerText = '';
+    if (tag === 'text' && !selfClose) {
+      const endText = body.indexOf('</text>', tagRe.lastIndex);
+      if (endText !== -1) {
+        innerText = body.slice(tagRe.lastIndex, endText).replace(/<[^>]+>/g, '').trim();
+        tagRe.lastIndex = endText + 7;
+      }
+    }
+    const elObj = {
+      svgIndex: svgs.length,
+      tag,
+      attrs,
+      domIndex: idx,
+      parentGroup: gStack.length ? gStack[gStack.length - 1] : null,
+      text: innerText
+    };
+    elements.push(elObj);
+
+    if (tag === 'rect') {
+      const rw = parseFloat(attrs.width || 0);
+      const rh = parseFloat(attrs.height || 0);
+      const rx = parseFloat(attrs.x || 0);
+      const ry = parseFloat(attrs.y || 0);
+      const fill = (attrs.fill || '').toLowerCase();
+      const fop = attrs['fill-opacity'] !== undefined ? parseFloat(attrs['fill-opacity']) : 1;
+      if (rw >= 45 && rh >= 32 && fill !== 'none' && fill !== 'transparent' && fop >= 0.5) {
+        opaqueBoxes.push({ rx, ry, rw, rh, domIndex: idx, svgIndex: svgs.length });
+      }
+      if (elObj.parentGroup && !elObj.parentGroup.childRect) {
+        elObj.parentGroup.childRect = { rx, ry, rw, rh, fill };
+      }
+    }
+    if (tag === 'text' && elObj.parentGroup) {
+      elObj.parentGroup.childTexts.push(innerText);
+    }
+
+    if (tag === 'g' && !selfClose) {
+      gStack.push({
+        id: attrs.id || null,
+        attrs,
+        domIndex: idx,
+        childRect: null,
+        childTexts: [],
+        svgIndex: svgs.length
+      });
+      elObj.groupMeta = gStack[gStack.length - 1];
+    }
+  }
+
+  // Locate mode buttons immediately preceding this SVG inside same .picture-frame
+  const beforeHtml = html.slice(0, sm.index);
+  const lastFrameIdx = beforeHtml.lastIndexOf('picture-frame');
+  const framePrefix = lastFrameIdx !== -1 ? beforeHtml.slice(lastFrameIdx) : '';
+  const modeBtns = [];
+  const btnRe = /<button\b([^>]*)>([\s\S]*?)<\/button>/gi;
+  let bm;
+  while ((bm = btnRe.exec(framePrefix)) !== null) {
+    const ba = parseAttrs(bm[1]);
+    if (ba.id) {
+      modeBtns.push({ id: ba.id, label: bm[2].replace(/<[^>]+>/g, '').trim(), active: (ba['class'] || '').includes('is-active') });
+    }
+  }
+
+  svgs.push({
+    index: svgs.length,
+    viewBox: vb,
+    rawPos: sm.index,
+    elements,
+    opaqueBoxes,
+    modeBtns
+  });
+}
+
+// Parse all buttons, selects, and IDs across combined HTML
+const allControls = [];
+const allIds = {};
+const idTagRe = /<([a-zA-Z0-9-]+)\b([^>]*\bid\s*=\s*(?:"[^"]+"|'[^']+')[^>]*)>/gi;
+let im;
+while ((im = idTagRe.exec(html)) !== null) {
+  const tag = im[1].toLowerCase();
+  const attrs = parseAttrs(im[2]);
+  if (attrs.id) {
+    allIds[attrs.id] = { tag, attrs, pos: im.index };
+    if (tag === 'button' || tag === 'select') {
+      allControls.push({ id: attrs.id, tag, attrs, pos: im.index });
+    }
+  }
+}
+
+// Parse <select> options
+const selectOptions = {};
+const selRe = /<select\b([^>]*)>([\s\S]*?)<\/select>/gi;
+let selM;
+while ((selM = selRe.exec(html)) !== null) {
+  const sa = parseAttrs(selM[1]);
+  if (!sa.id) continue;
+  const opts = [];
+  const optRe = /<option\b([^>]*)>([\s\S]*?)<\/option>/gi;
+  let om;
+  while ((om = optRe.exec(selM[2])) !== null) {
+    const oa = parseAttrs(om[1]);
+    opts.push({ value: oa.value !== undefined ? oa.value : om[2].trim(), selected: 'selected' in oa || om[1].includes('selected') });
+  }
+  selectOptions[sa.id] = opts;
+}
+
+function createHarness() {
+  let nowMs = 0;
+  let rafId = 0;
+  let timerId = 0;
+  let rafQueue = [];
+  const timers = [];
+  const intervals = [];
+  const domListeners = {};
+  const winListeners = {};
+  const elementsById = {};
+  const svgAnimatedMeta = {};
+  const mutatedByInterval = new Set();
+  const textChangeEvents = [];
+
+  function makeElement(id, tag, attrs, initText) {
+    const classes = new Set((attrs['class'] || '').split(/\s+/).filter(Boolean));
+    const attrMap = Object.assign({}, attrs);
+    let _text = initText || '';
+    let _html = '';
+    const listeners = {};
+    const el = {
+      id: id || '',
+      tagName: (tag || 'div').toUpperCase(),
+      style: {},
+      value: '',
+      scrollTop: 0,
+      scrollHeight: 100,
+      _mutateCount: 0,
+      classList: {
+        add: (...cls) => cls.forEach(c => classes.add(c)),
+        remove: (...cls) => cls.forEach(c => classes.delete(c)),
+        toggle: (c, force) => {
+          if (force === undefined) {
+            if (classes.has(c)) { classes.delete(c); return false; }
+            classes.add(c); return true;
+          }
+          if (force) classes.add(c); else classes.delete(c);
+          return !!force;
+        },
+        contains: (c) => classes.has(c)
+      },
+      get className() { return Array.from(classes).join(' '); },
+      set className(v) {
+        classes.clear();
+        String(v || '').split(/\s+/).filter(Boolean).forEach(c => classes.add(c));
+      },
+      get textContent() { return _text; },
+      set textContent(v) {
+        _text = String(v);
+        el._mutateCount++;
+        if (id) textChangeEvents.push({ t: nowMs, id, text: _text });
+      },
+      get innerText() { return _text; },
+      set innerText(v) {
+        _text = String(v);
+        el._mutateCount++;
+        if (id) textChangeEvents.push({ t: nowMs, id, text: _text });
+      },
+      get innerHTML() { return _html; },
+      set innerHTML(v) {
+        _html = String(v);
+        el._mutateCount++;
+        if (id) textChangeEvents.push({ t: nowMs, id, text: _html });
+      },
+      setAttribute: (k, v) => {
+        attrMap[k] = String(v);
+        el._mutateCount++;
+        if (svgAnimatedMeta[id]) {
+          if (k === 'transform') {
+            const pt = parseTransform(v);
+            svgAnimatedMeta[id].x = pt.x;
+            svgAnimatedMeta[id].y = pt.y;
+            svgAnimatedMeta[id].moved = true;
+          } else if (k === 'x') {
+            svgAnimatedMeta[id].x = parseFloat(v) || 0;
+            svgAnimatedMeta[id].moved = true;
+          } else if (k === 'y') {
+            svgAnimatedMeta[id].y = parseFloat(v) || 0;
+            svgAnimatedMeta[id].moved = true;
+          } else if (k === 'opacity') {
+            svgAnimatedMeta[id].opacity = parseFloat(v);
+          } else if (k === 'fill') {
+            svgAnimatedMeta[id].fill = String(v).toLowerCase();
+          }
+        }
+      },
+      getAttribute: (k) => (k in attrMap ? attrMap[k] : null),
+      addEventListener: (evt, fn) => {
+        if (!listeners[evt]) listeners[evt] = [];
+        listeners[evt].push(fn);
+      },
+      appendChild: (child) => {
+        el._mutateCount++;
+        if (child && child.textContent && id) {
+          textChangeEvents.push({ t: nowMs, id, text: child.textContent });
+        }
+        return child;
+      },
+      querySelector: () => null,
+      querySelectorAll: () => [],
+      closest: () => null,
+      _trigger: (evt, extra) => {
+        const e = Object.assign({ type: evt, target: el, stopPropagation: () => {}, preventDefault: () => {} }, extra || {});
+        if (typeof el['on' + evt] === 'function') el['on' + evt](e);
+        if (listeners[evt]) listeners[evt].forEach(fn => fn(e));
+      }
+    };
+    if (tag === 'select' && selectOptions[id]) {
+      const selOpt = selectOptions[id].find(o => o.selected) || selectOptions[id][0];
+      if (selOpt) el.value = selOpt.value;
+    }
+    return el;
+  }
+
+  for (const [id, info] of Object.entries(allIds)) {
+    elementsById[id] = makeElement(id, info.tag, info.attrs, '');
+  }
+
+  // Register SVG elements with geometry & parent rect fill
+  for (const svg of svgs) {
+    for (const el of svg.elements) {
+      if (!el.attrs.id) continue;
+      const id = el.attrs.id;
+      if (!elementsById[id]) elementsById[id] = makeElement(id, el.tag, el.attrs, el.text);
+      elementsById[id].textContent = el.text || '';
+      const pt = parseTransform(el.attrs.transform);
+      let w = parseFloat(el.attrs.width || 0);
+      let h = parseFloat(el.attrs.height || 0);
+      let x = el.tag === 'g' ? pt.x : parseFloat(el.attrs.x || 0);
+      let y = el.tag === 'g' ? pt.y : parseFloat(el.attrs.y || 0);
+      let fill = (el.attrs.fill || '').toLowerCase();
+      let label = el.text || '';
+      if (el.tag === 'g' && el.groupMeta) {
+        if (el.groupMeta.childRect) {
+          w = el.groupMeta.childRect.rw || 34;
+          h = el.groupMeta.childRect.rh || 26;
+          fill = el.groupMeta.childRect.fill || fill;
+        }
+        if (el.groupMeta.childTexts.length) {
+          label = el.groupMeta.childTexts.join(' ').trim();
+        }
+      }
+      // Also resolve parent <g> if this is a child <rect> like d1-pkt-2-rect
+      const parentGroupId = el.parentGroup ? el.parentGroup.id : null;
+      if (el.tag === 'rect' && parentGroupId && svgAnimatedMeta[parentGroupId]) {
+        svgAnimatedMeta[id] = {
+          id, tag: el.tag, svgIndex: svg.index, x, y, w, h,
+          opacity: 1, fill, label, domIndex: el.domIndex, moved: false,
+          parentId: parentGroupId
+        };
+      } else {
+        svgAnimatedMeta[id] = {
+          id, tag: el.tag, svgIndex: svg.index, x, y, w, h,
+          opacity: el.attrs.opacity !== undefined ? parseFloat(el.attrs.opacity) : 1,
+          fill, label, domIndex: el.domIndex, moved: false, parentId: parentGroupId
+        };
+      }
+    }
+  }
+
+  const doc = {
+    getElementById: (id) => elementsById[id] || null,
+    querySelector: (sel) => {
+      if (sel && sel.startsWith('#')) return elementsById[sel.slice(1)] || null;
+      return null;
+    },
+    querySelectorAll: () => [],
+    createElement: (tag) => makeElement('', tag, {}, ''),
+    addEventListener: (evt, fn) => {
+      if (!domListeners[evt]) domListeners[evt] = [];
+      domListeners[evt].push(fn);
+    }
+  };
+  const win = {
+    addEventListener: (evt, fn) => {
+      if (!winListeners[evt]) winListeners[evt] = [];
+      winListeners[evt].push(fn);
+    },
+    getSelection: () => ({ toString: () => '', isCollapsed: true, rangeCount: 0 }),
+    innerWidth: 1280,
+    innerHeight: 800
+  };
+  const perf = { now: () => nowMs };
+
+  function reqRAF(cb) {
+    const id = ++rafId;
+    rafQueue.push({ id, cb });
+    return id;
+  }
+  function cancelRAF(id) {
+    rafQueue = rafQueue.filter(r => r.id !== id);
+  }
+  function sTimeout(cb, delay) {
+    const id = ++timerId;
+    timers.push({ id, cb, due: nowMs + Math.max(0, Number(delay) || 0), delay: Number(delay) || 0 });
+    return id;
+  }
+  function cTimeout(id) {
+    for (let i = timers.length - 1; i >= 0; i--) {
+      if (timers[i].id === id) timers.splice(i, 1);
+    }
+  }
+  function sInterval(cb, delay) {
+    const id = ++timerId;
+    const d = Math.max(1, Number(delay) || 16);
+    intervals.push({ id, cb, delay: d, nextDue: nowMs + d });
+    return id;
+  }
+  function cInterval(id) {
+    for (let i = intervals.length - 1; i >= 0; i--) {
+      if (intervals[i].id === id) intervals.splice(i, 1);
+    }
+  }
+
+  let runtimeError = null;
+  try {
+    const fn = new Function(
+      'window', 'document', 'performance',
+      'requestAnimationFrame', 'cancelAnimationFrame',
+      'setTimeout', 'clearTimeout', 'setInterval', 'clearInterval',
+      jsCode
+    );
+    fn(win, doc, perf, reqRAF, cancelRAF, sTimeout, cTimeout, sInterval, cInterval);
+    if (winListeners['DOMContentLoaded']) winListeners['DOMContentLoaded'].forEach(f => f({}));
+    if (domListeners['DOMContentLoaded']) domListeners['DOMContentLoaded'].forEach(f => f({}));
+  } catch (err) {
+    runtimeError = err.message || String(err);
+  }
+
+  function tick(dtMs) {
+    nowMs += dtMs;
+    // Fire due timeouts
+    timers.sort((a, b) => a.due - b.due);
+    while (timers.length && timers[0].due <= nowMs) {
+      const tObj = timers.shift();
+      try { tObj.cb(); } catch (e) { runtimeError = runtimeError || e.message; }
+    }
+    // Fire due intervals (Track if interval mutates SVG positions)
+    for (const iv of intervals) {
+      while (iv.nextDue <= nowMs) {
+        iv.nextDue += iv.delay;
+        const beforePos = {};
+        for (const [k, m] of Object.entries(svgAnimatedMeta)) beforePos[k] = m.x + ',' + m.y;
+        try { iv.cb(); } catch (e) { runtimeError = runtimeError || e.message; }
+        for (const [k, m] of Object.entries(svgAnimatedMeta)) {
+          if (beforePos[k] !== (m.x + ',' + m.y)) mutatedByInterval.add(iv.delay);
+        }
+      }
+    }
+    // Fire one RAF generation
+    const batch = rafQueue.splice(0, rafQueue.length);
+    for (const item of batch) {
+      try { item.cb(nowMs); } catch (e) { runtimeError = runtimeError || e.message; }
+    }
+  }
+
+  return {
+    tick,
+    now: () => nowMs,
+    elementsById,
+    svgAnimatedMeta,
+    hasRAF: () => rafQueue.length > 0,
+    mutatedByInterval,
+    textChangeEvents,
+    getRuntimeError: () => runtimeError
+  };
+}
+
+const warnings = [];
+const passes = [];
+
+// 1. Check runtime errors & RAF delta-timing independence (60fps vs 120fps)
+const h60 = createHarness();
+if (h60.getRuntimeError()) {
+  warnings.push('Headless JS Execution Error: ' + h60.getRuntimeError());
+}
+for (let t = 0; t < 2000; t += 16.6667) h60.tick(16.6667);
+if (h60.mutatedByInterval.size > 0) {
+  const fastIv = Array.from(h60.mutatedByInterval).filter(d => d < 200);
+  if (fastIv.length) {
+    warnings.push(
+      'SVG Animation Uses setInterval(' + fastIv.join('ms, ') + 'ms): Animate SVGs with delta-timed requestAnimationFrame (CYCLE_MS >= 9000) instead of setInterval so motion is smooth and display-independent.'
+    );
+  }
+}
+
+if (h60.hasRAF()) {
+  const h120 = createHarness();
+  for (let t = 0; t < 2000; t += 8.3333) h120.tick(8.3333);
+  for (const [id, m60] of Object.entries(h60.svgAnimatedMeta)) {
+    const m120 = h120.svgAnimatedMeta[id];
+    if (m60.moved && m120) {
+      const diff = Math.hypot(m60.x - m120.x, m60.y - m120.y);
+      if (diff > 22) {
+        warnings.push(
+          `Frame-Rate Dependent Animation: '${id}' shifted by ${Math.round(diff)}px between 60Hz and 120Hz displays; compute elapsed delta dt from performance.now().`
+        );
+        break;
+      }
+    }
+  }
+}
+
+// 2. Sample every animated SVG across Baseline and each Mode toggle
+function isOccluded(svg, x, y, w, h, domIndex) {
+  for (const box of svg.opaqueBoxes) {
+    if (box.domIndex <= domIndex) continue;
+    const ox = Math.max(0, Math.min(x + w, box.rx + box.rw) - Math.max(x, box.rx));
+    const oy = Math.max(0, Math.min(y + h, box.ry + box.rh) - Math.max(y, box.ry));
+    const area = Math.max(1, w * h);
+    if ((ox * oy) / area >= 0.65) return true;
+  }
+  return false;
+}
+
+function getEffectiveFill(meta, harness) {
+  let fill = meta.fill || '';
+  for (const [cid, cm] of Object.entries(harness.svgAnimatedMeta)) {
+    if (cm.parentId === meta.id && cm.fill) fill = cm.fill;
+  }
+  return fill;
+}
+
+function analyzeSvgMode(svg, btnToClick) {
+  const h = createHarness();
+  if (btnToClick && h.elementsById[btnToClick.id]) {
+    h.elementsById[btnToClick.id]._trigger('click');
+  }
+  const modeLabel = btnToClick ? btnToClick.label : (svg.modeBtns.find(b => b.active)?.label || 'Baseline');
+  const tracks = {};
+  for (const [id, meta] of Object.entries(h.svgAnimatedMeta)) {
+    if (meta.svgIndex === svg.index && (meta.tag === 'g' || meta.tag === 'circle' || !meta.parentId)) {
+      tracks[id] = [];
+    }
+  }
+  const STEP = 50;
+  const TOTAL = 11000;
+  for (let ms = 0; ms <= TOTAL; ms += STEP) {
+    for (const id of Object.keys(tracks)) {
+      const m = h.svgAnimatedMeta[id];
+      const effFill = getEffectiveFill(m, h);
+      const occ = isOccluded(svg, m.x, m.y, m.w || 34, m.h || 26, m.domIndex);
+      tracks[id].push({
+        t: ms, x: m.x, y: m.y, w: m.w || 34, h: m.h || 26,
+        opacity: m.opacity, fill: effFill, occluded: occ, moved: m.moved, label: m.label
+      });
+    }
+    h.tick(STEP);
+  }
+
+  const movingIds = Object.keys(tracks).filter(id => {
+    const pts = tracks[id];
+    const xs = pts.map(p => p.x);
+    const ys = pts.map(p => p.y);
+    return (Math.max(...xs) - Math.min(...xs) > 15) || (Math.max(...ys) - Math.min(...ys) > 15);
+  });
+  if (!movingIds.length) return;
+
+  // Compute global wire horizontal bounds across moving elements
+  const allXs = movingIds.flatMap(id => tracks[id].map(p => p.x));
+  const minX = Math.min(...allXs);
+  const maxX = Math.max(...allXs);
+  const spanX = Math.max(1, maxX - minX);
+  const targetX = minX + 0.72 * spanX;
+
+  // 2a. Check mid-wire teleportation & hyper-fast speed
+  for (const id of movingIds) {
+    const pts = tracks[id];
+    const speeds = [];
+    let teleported = false;
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i];
+      const dist = Math.hypot(b.x - a.x, b.y - a.y);
+      const isEndWrap = a.x > minX + 0.65 * spanX && b.x < minX + 0.35 * spanX;
+      if (!isEndWrap && dist < 120) {
+        speeds.push(dist / (STEP / 1000));
+      }
+      if (!a.occluded && !b.occluded && a.opacity > 0.35 && b.opacity > 0.35 && !isEndWrap) {
+        if (Math.abs(b.y - a.y) > 18 || dist > 75) {
+          warnings.push(
+            `SVG Animation Jump/Teleport (${modeLabel}): '${id}' snapped ${Math.round(dist)}px (dy=${Math.round(b.y - a.y)}px) in 50ms at t=${b.t}ms while visible on wire.`
+          );
+          teleported = true;
+          break;
+        }
+      }
+    }
+    if (!teleported && speeds.length > 10) {
+      const activeSpeeds = speeds.filter(s => s > 5).sort((a, b) => a - b);
+      if (activeSpeeds.length > 5) {
+        const med = activeSpeeds[Math.floor(activeSpeeds.length / 2)];
+        if (med > svg.viewBox.w / 2.2) {
+          warnings.push(
+            `SVG Animation Too Fast (${modeLabel}): '${id}' traverses at ~${Math.round(med)}px/s (< 2.2s across canvas); slow to a calm ~9-10s cycle.`
+          );
+        }
+      }
+    }
+  }
+
+  // 2b. Check occluded drop / ghosting through intermediate node boxes
+  const sortedBoxes = svg.opaqueBoxes.slice().sort((a, b) => a.rx - b.rx);
+  const intermediateBoxes = sortedBoxes.length > 2 ? sortedBoxes.slice(1, -1) : [];
+  for (const id of movingIds) {
+    const pts = tracks[id];
+    const baseY = pts[0].y;
+    const dropFrames = pts.filter(p => p.opacity > 0.03 && (p.opacity < 0.92 || ((p.fill.includes('f43f5e') || p.fill.includes('ef4444')) && p.y > baseY + 8)));
+    if (dropFrames.length >= 4) {
+      const hiddenCount = dropFrames.filter(p => p.occluded).length;
+      if (hiddenCount / dropFrames.length > 0.55) {
+        warnings.push(
+          `Occluded Drop Animation (${modeLabel}): '${id}' fades/drops while ${Math.round((hiddenCount / dropFrames.length) * 100)}% hidden behind an opaque node box.`
+        );
+      }
+    }
+    // Check red/faded ghost sliding hidden behind intermediate node boxes
+    let ghostConsec = 0;
+    for (const p of pts) {
+      const isLostAppearance = p.opacity < 0.75 || p.fill.includes('f43f5e') || p.fill.includes('ef4444');
+      const inIntermediate = intermediateBoxes.some(box => {
+        const ox = Math.max(0, Math.min(p.x + p.w, box.rx + box.rw) - Math.max(p.x, box.rx));
+        const oy = Math.max(0, Math.min(p.y + p.h, box.ry + box.rh) - Math.max(p.y, box.ry));
+        return (ox * oy) / Math.max(1, p.w * p.h) >= 0.65;
+      });
+      if (isLostAppearance && inIntermediate && p.opacity > 0.05) {
+        ghostConsec++;
+        if (ghostConsec >= 4) {
+          warnings.push(
+            `Ghost Packet Sliding Through Node (${modeLabel}): '${id}' keeps sliding hidden behind an intermediate node box while marked lost/faded.`
+          );
+          break;
+        }
+      } else {
+        ghostConsec = 0;
+      }
+    }
+  }
+
+  // 2c. Packet Sequence Ordering & Overtake / Reconstruction Timing
+  // Group numbered packets sharing a prefix on the same horizontal track
+  const seqGroups = {};
+  for (const id of movingIds) {
+    const m = /^([a-zA-Z0-9_-]*?)(\d+)$/.exec(id);
+    if (m) {
+      const prefix = m[1];
+      const num = parseInt(m[2], 10);
+      if (!seqGroups[prefix]) seqGroups[prefix] = [];
+      seqGroups[prefix].push({ id, num, y0: tracks[id][0].y });
+    }
+  }
+
+  // Collect all status/text content inside this SVG after clicking mode
+  const svgTexts = [];
+  for (const el of svg.elements) {
+    if (el.attrs.id && h.elementsById[el.attrs.id]) {
+      svgTexts.push(h.elementsById[el.attrs.id].textContent || '');
+    } else if (el.text) {
+      svgTexts.push(el.text);
+    }
+  }
+  const modeNarrative = (modeLabel + ' ' + svgTexts.join(' ')).toLowerCase();
+  const isChaosOrLossMode = /chaos|loss|drop|detour|reorder|behind|gap|partition|stall/.test(modeNarrative);
+
+  for (const [prefix, items] of Object.entries(seqGroups)) {
+    if (items.length < 2) continue;
+    items.sort((a, b) => a.num - b.num);
+    // Only compare packets sharing the same horizontal baseline track (within 25px at start or steady travel)
+    const minYs = items.map(it => Math.min(...tracks[it.id].map(p => p.y)));
+    if (Math.max(...minYs) - Math.min(...minYs) > 25) continue;
+
+    // First time each packet crosses targetX moving forward cleanly (not dropped)
+    const crossTime = {};
+    for (const it of items) {
+      const pts = tracks[it.id];
+      for (let i = 1; i < pts.length; i++) {
+        if (pts[i].opacity > 0.35 && pts[i - 1].x < targetX && pts[i].x >= targetX) {
+          crossTime[it.num] = pts[i].t;
+          break;
+        }
+      }
+    }
+
+    if (!isChaosOrLossMode) {
+      // Smooth / Normal mode: strictly #1 before #2 before #3...
+      const orderedNums = items.map(it => it.num).filter(n => crossTime[n] !== undefined);
+      for (let i = 1; i < orderedNums.length; i++) {
+        const prevN = orderedNums[i - 1];
+        const currN = orderedNums[i];
+        if (crossTime[currN] < crossTime[prevN]) {
+          warnings.push(
+            `Packet Sequence Reversal (${modeLabel}): Packet #${currN} arrives at destination (${crossTime[currN]}ms) BEFORE Packet #${prevN} (${crossTime[prevN]}ms) in smooth/normal mode.`
+          );
+          break;
+        }
+      }
+    } else {
+      // Chaos / Detour overtake check: if narrative says "#3 ... behind #4" or "1, 4, 3"
+      const behindMatch = /#(\d+)\s+[^.;#]{0,50}?\bbehind\s+#(\d+)/i.exec(modeNarrative);
+      if (behindMatch) {
+        const slower = parseInt(behindMatch[1], 10);
+        const faster = parseInt(behindMatch[2], 10);
+        if (crossTime[slower] !== undefined && crossTime[faster] !== undefined && crossTime[faster] >= crossTime[slower]) {
+          warnings.push(
+            `Overtake Timing Mismatch (${modeLabel}): Caption states #${slower} travels behind #${faster}, yet #${slower} arrives at ${crossTime[slower]}ms while #${faster} arrives at ${crossTime[faster]}ms.`
+          );
+        }
+      }
+      // Reconstruction check: if narrative mentions "rebuilt from #N" or "FEC", dropped packet must not turn emerald BEFORE parity packet reaches recovery stage
+      const rebuiltMatch = /rebuilt\s+from\s+#(\d+)/i.exec(modeNarrative);
+      if (rebuiltMatch) {
+        const helperNum = parseInt(rebuiltMatch[1], 10);
+        const helperItem = items.find(it => it.num === helperNum);
+        const targetItem = items.find(it => it.num === helperNum - 1);
+        if (helperItem && targetItem && sortedBoxes.length >= 3) {
+          const recBox = sortedBoxes[sortedBoxes.length - 2]; // e.g., FEC / PLC box before Speaker
+          const helperArrive = tracks[helperItem.id].find(p => p.x + (p.w || 34) >= recBox.rx);
+          const targetGreen = tracks[targetItem.id].find(p => p.t > 200 && p.fill.includes('10b981') && p.opacity > 0.8);
+          if (targetGreen && (!helperArrive || targetGreen.t < helperArrive.t)) {
+            warnings.push(
+              `Premature FEC Reconstruction (${modeLabel}): '${targetItem.id}' turns reconstructed green at t=${targetGreen.t}ms BEFORE '#${helperNum}' arrives at recovery box (t=${helperArrive ? helperArrive.t : 'never'}ms).`
+            );
+          }
+        }
+      }
+    }
+  }
+}
+
+for (const svg of svgs) {
+  analyzeSvgMode(svg, null);
+  for (const btn of svg.modeBtns) {
+    if (!btn.active) analyzeSvgMode(svg, btn);
+  }
+}
+
+// 3. Interactive Simulator Execution & RTT Scaling Check
+const simActionBtn = allControls.find(c =>
+  c.tag === 'button' &&
+  !svgs.some(s => s.modeBtns.some(mb => mb.id === c.id)) &&
+  /sim-|btn-/.test(c.id) &&
+  !/reset|drop|tcp|udp|recover|mask|skip|fail|corrupt|partition/i.test(c.id)
+);
+if (simActionBtn) {
+  const sh = createHarness();
+  const btnEl = sh.elementsById[simActionBtn.id];
+  if (btnEl) {
+    btnEl._trigger('click');
+    for (let ms = 0; ms <= 8000; ms += 100) sh.tick(100);
+    if (sh.getRuntimeError()) {
+      warnings.push('Simulator Runtime Error on Action Trigger: ' + sh.getRuntimeError());
+    }
+    const simTextTimes = Array.from(new Set(sh.textChangeEvents.filter(e => /tel-|sim-log|sim-stage/.test(e.id)).map(e => e.t))).sort((a, b) => a - b);
+    if (simTextTimes.length >= 2) {
+      let maxGap = 0;
+      for (let i = 1; i < simTextTimes.length; i++) {
+        maxGap = Math.max(maxGap, simTextTimes[i] - simTextTimes[i - 1]);
+      }
+      if (maxGap < 350) {
+        warnings.push(`Simulator Phase Dwell Too Short: Steps fired within ${maxGap}ms (< 350ms minimum readable interval).`);
+      }
+    }
+
+    // Check RTT / Latency select responsiveness if present
+    const rttCtrl = allControls.find(c => c.tag === 'select' && /rtt|latency|delay/i.test(c.id));
+    if (rttCtrl && selectOptions[rttCtrl.id] && selectOptions[rttCtrl.id].length >= 2) {
+      const sh2 = createHarness();
+      const selEl = sh2.elementsById[rttCtrl.id];
+      const opts = selectOptions[rttCtrl.id];
+      const altOpt = opts[opts.length - 1];
+      if (selEl && altOpt && selEl.value !== altOpt.value) {
+        selEl.value = altOpt.value;
+        selEl._trigger('change');
+        sh2.elementsById[simActionBtn.id]._trigger('click');
+        for (let ms = 0; ms <= 10000; ms += 100) sh2.tick(100);
+        const lastLog1 = sh.textChangeEvents.filter(e => e.id.startsWith('tel-')).map(e => e.text).join('|');
+        const lastLog2 = sh2.textChangeEvents.filter(e => e.id.startsWith('tel-')).map(e => e.text).join('|');
+        const maxT1 = Math.max(0, ...sh.textChangeEvents.filter(e => /tel-|sim-log/.test(e.id)).map(e => e.t));
+        const maxT2 = Math.max(0, ...sh2.textChangeEvents.filter(e => /tel-|sim-log/.test(e.id)).map(e => e.t));
+        if (lastLog1 === lastLog2 && maxT1 === maxT2) {
+          warnings.push(`Unwired Latency Selector: Changing '${rttCtrl.id}' to '${altOpt.value}' had no effect on simulator telemetry or timing.`);
+        }
+      }
+    }
+  }
+}
+
+console.log(JSON.stringify({ warnings, passes }));
+"""
+
+
+def _audit_animations_headless(combined_html, sim_js, node_bin):
+    """Runs the headless Node.js kinematic, ordering, occlusion, and simulator verification harness."""
+    if not node_bin or not sim_js or not sim_js.strip():
+        return [], []
+    try:
+        proc = subprocess.run(
+            [node_bin, "-e", _HEADLESS_KINEMATIC_HARNESS_JS],
+            input=json.dumps({"html": combined_html, "js": sim_js}),
+            capture_output=True,
+            text=True,
+            timeout=10
+        )
+        if proc.returncode != 0:
+            err = proc.stderr.strip().splitlines()[0] if proc.stderr else "Headless kinematic check failed"
+            return [], [f"Headless Animation Verifier Error: {err}"]
+        res = json.loads(proc.stdout.strip() or "{}")
+        return res.get("passes", []), res.get("warnings", [])
+    except Exception as e:
+        return [], [f"Headless Animation Verifier Exception: {e}"]
+
+
 def audit_lesson_payload(data, topic_id=None, inst_dir=None, full_depth=False, panes_html="", js_code=None, raw_data=None):
     """
     Automated pre-flight pedagogical quality linter.
@@ -1123,44 +1957,72 @@ def audit_lesson_payload(data, topic_id=None, inst_dir=None, full_depth=False, p
         if has_telem:
             audit_passes.append("Live Telemetry Gauges: Quantitative metric counters defined in simulator canvas")
 
-        # F. Responsive SVG Text-to-Box Fit Audit
-        from html import unescape as _unescape
-        svg_overflows = []
-        for svg_block in re.findall(r"<svg\b[\s\S]*?</svg>", combined_html, re.IGNORECASE):
-            for rm in re.finditer(
-                r'<rect\b[^>]*\bwidth=["\'](\d+(?:\.\d+)?)["\'][^>]*/>\s*<text\b([^>]*)>([^<]+)</text>',
-                svg_block,
-                re.IGNORECASE
-            ):
-                rw = float(rm.group(1))
-                t_attrs = rm.group(2)
-                t_label = _unescape(rm.group(3)).strip()
-                fs_m = re.search(r'font-size=["\'](\d+(?:\.\d+)?)["\']', t_attrs)
-                fs = float(fs_m.group(1)) if fs_m else 10.0
-                factor = 0.62 if "monospace" in t_attrs else 0.54
-                est_w = len(t_label) * fs * factor
-                if rw < 260 and est_w > rw - 2:
-                    svg_overflows.append(f"'{t_label}' (~{int(est_w)}px) in {int(rw)}px box")
+        # F. Responsive SVG Text-to-Box Fit Audit (all <g> text lines + dynamic JS labels)
+        svg_overflows = _extract_svg_box_text_issues(combined_html, sim_js)
         if svg_overflows:
             audit_warnings.append(
-                f"SVG Label Overflow Risk: Detected text wider than enclosing <rect>: {svg_overflows[:3]}. "
+                f"SVG Label Overflow Risk: Detected text wider than enclosing <rect>: {svg_overflows[:4]}. "
                 "Widen viewBox and boxes (rectWidth >= chars * fontSize * 0.65 + 18) so labels never clip or overlap."
             )
         elif "<svg" in combined_html.lower():
-            audit_passes.append("SVG Box Sizing: All labeled SVG rects fit their text labels without overflow")
+            audit_passes.append("SVG Box Sizing: All labeled SVG rects (static & dynamic) fit their text labels without overflow")
 
-        # G. Observable Fixed Animation Speed Standard Check
+        # G & H. Observable Fixed Animation Speed + Headless Kinematic, Ordering & Simulator Audit
         fast_intervals = []
-        for iv_m in re.finditer(r'setInterval\s*\([^;]{0,300}?,\s*(\d+)\s*\)', sim_js, re.DOTALL):
-            ms = int(iv_m.group(1))
-            if ms < 60:
-                fast_intervals.append(f"{ms}ms")
+        for iv_m in re.finditer(r'\bsetInterval\s*\(', sim_js):
+            pos = iv_m.end()
+            depth = 1
+            in_str = None
+            esc = False
+            last_comma = -1
+            while pos < len(sim_js) and depth > 0:
+                ch = sim_js[pos]
+                if esc:
+                    esc = False
+                elif ch == '\\':
+                    esc = True
+                elif in_str:
+                    if ch == in_str:
+                        in_str = None
+                elif ch in ('"', "'", '`'):
+                    in_str = ch
+                elif ch == '(':
+                    depth += 1
+                elif ch == ')':
+                    depth -= 1
+                elif ch == ',' and depth == 1:
+                    last_comma = pos
+                pos += 1
+            if depth == 0 and last_comma != -1:
+                delay_arg = sim_js[last_comma + 1:pos - 1].strip()
+                if delay_arg.isdigit() and int(delay_arg) < 60:
+                    fast_intervals.append(f"{delay_arg}ms")
+        short_cycles = []
+        for cy_m in re.finditer(r'(?:CYCLE_MS|cycleMs|CYCLE_DURATION|periodMs)\s*=\s*(\d+)', sim_js):
+            c_ms = int(cy_m.group(1))
+            if c_ms < 7000:
+                short_cycles.append(f"{c_ms}ms")
+
+        _kin_warnings = []
+        if sim_js.strip():
+            _node_bin = shutil.which("node")
+            _kin_passes, _kin_warnings = _audit_animations_headless(combined_html, sim_js, _node_bin)
+            if _kin_warnings:
+                audit_warnings.extend(_kin_warnings)
+            elif _node_bin and "<svg" in combined_html.lower():
+                audit_passes.append("Headless Kinematic & Spatial Audit: Packet ordering, delta-timing, drop visibility, and simulator steps verified")
+
         if fast_intervals:
             audit_warnings.append(
                 f"Fast Animation Timing: Found setInterval < 60ms ({fast_intervals[:3]}). "
                 "Use requestAnimationFrame with a fixed ~10,000 ms (10s) ambient loop or >= 400 ms simulator steps so learners can track motion calmly."
             )
-        elif sim_js.strip():
+        elif short_cycles:
+            audit_warnings.append(
+                f"Fast Ambient Animation Cycle: Found cycle duration < 7000ms ({short_cycles[:3]}). "
+                "Use a calm fixed ~9,000-10,000 ms full cycle so learners can track motion effortlessly."
+            )
+        elif sim_js.strip() and not any("Timing" in w or "Too Fast" in w or "setInterval" in w or "Frame-Rate" in w for w in _kin_warnings):
             audit_passes.append("Animation Cadence: Calm observable animation/simulation pacing verified")
 
     print("\n" + "-" * 60)

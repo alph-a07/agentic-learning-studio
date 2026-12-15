@@ -231,8 +231,8 @@ When executing `/sds-teach`:
 - The subagent returns a concise status message with word count, file path, and the central dilemma.
 
 ### Step 3: Adversarial Pedagogical Audit (`sds-pedagogy-auditor`)
-- Invoke `sds-pedagogy-auditor` pointing to `.system-design/lessons/.generated-<slug>.json` to verify derived math, term ordering, inline tooltip usage, and 1:1 sign-off gate alignment.
-- Crafter amends payload file on disk if any flaws are flagged until `APPROVED`.
+- Invoke `sds-pedagogy-auditor` pointing to `.system-design/lessons/.generated-<slug>.json` to verify derived math, term ordering, inline tooltip usage, 1:1 sign-off gate alignment, **AND animated illustration / simulator kinematics** (packet sequence order, visible failure drops, detour overtaking, `requestAnimationFrame` delta timing, and simulator RTT/step timing).
+- `sds-pedagogy-auditor` MUST run `render-lesson.py --topic-id <topic-id> --data-file <json> --audit-only` as a hard pre-flight gate; crafter amends the payload file on disk if any flaws or audit warnings are flagged until `APPROVED` (`--audit-only` exits `0`).
 
 ### Step 4: Deterministic Compilation (`render-lesson.py`)
 - Compile via `render-lesson.py` (which emits the interactive HTML lesson artifact with tactile simulators and HUD, applies full-depth badges if requested, and syncs cursor status to `delivered`):

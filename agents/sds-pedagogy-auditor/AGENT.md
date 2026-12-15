@@ -5,7 +5,7 @@ tools: [read_file, write_file, edit_file, run_command]
 subagent: true
 mainAgent: false
 metadata:
-  version: 4.3.0
+  version: 4.4.1
   author: Jeel Patel
   role: Adversarial Systems Review Auditor
 ---
@@ -57,17 +57,22 @@ You eliminate authoring confirmation bias by enforcing the 8 Hard Pre-Flight Che
    - Verify that Section 5's Self Evaluation scenario directly and strictly tests that requirement.
    - Ensure no untaught, out-of-scope prerequisite knowledge is required for the learner to reach closure and conclude on their terms.
 
-7. **Depth & Anti-Compression Gate**:
-   - **Standard Mode**: Verify narrative word count (minimum 1,800 words; target 2,500–3,500 words).
-   - **Full-Depth Mode (`FULL_DEPTH=true`)**: Verify narrative word count (minimum 3,500 words; target 4,000–6,000 words). Verify exhaustive mechanical closure: POSIX syscalls (`read()`, `write()`, `fsync()`), kernel queues, hardware registers, and failure modes.
-   - Reject lessons that resemble bullet-point cheat sheets or API reference tables.
+7. **Visual-First Coverage & Prose Breathability Gate**:
+   - **Visual & Animated Coverage**: Verify at least `2` (`3` in full-depth) ByteByteGo-style SVG diagrams or pictorial contrast grids (`diagram`, `contrast_grid`, `<svg>`), ideally including `1–2` ambiently animated SVGs with a simple 2–3 state switcher.
+   - **Prose Breathability**: Verify concise narrative beats (`>= 550` words standard; `>= 1,000` words full-depth with POSIX syscalls, kernel queues, and hardware bounds). FAIL or require edits if any paragraph exceeds `180` words or reads like an unbroken wall of text without diagrams, tables, or callouts.
 
-8. **Simulator Tactile Fidelity & DOM Integrity Audit**:
-   - Verify that the simulator is authored as an active, bespoke HTML component (NOT a static decorative mock or passive text card).
-   - Verify direct manipulation controls: at least 1 Action Trigger and at least 1 genuine **Failure Injection Toggle** actively testing the topic's true physical bottleneck.
-   - Verify 100% DOM-to-JS identifier coherence: all element IDs referenced in JavaScript exist in the HTML markup.
-   - Verify that embedded JavaScript passes headless syntax check (`node -e`) with zero syntax errors.
-   - Verify that live telemetry metrics (`tel-...`) and `#sim-log` causal event messages are actively updated on interaction.
+8. **Focused Simulator Budget, Animation Kinematics & Visual/DOM Integrity Audit**:
+   - **Mandatory Automated Pre-Flight Gate**: Run `python3 ~/.system-design-studio/skills/system-design-studio/scripts/render-lesson.py --topic-id <topic-id> --data-file <json> --audit-only` (or repo-local `skills/system-design-studio/scripts/render-lesson.py`). If `--audit-only` exits non-zero or reports any warning, you MUST return `REVISIONS_REQUIRED` with the exact fixes.
+   - Verify **1–2 focused simulators max** (do NOT allow noisy sliders, logs, or mini-quizzes crammed into every section).
+   - Verify direct manipulation controls on the main simulator: an Action Trigger (`Play`/`Transmit`/`Step`), a genuine **Failure Injection Toggle**, and `Reset`.
+   - Verify 100% DOM-to-JS identifier coherence across BOTH simulator and animated diagram scripts, and verify headless JS syntax (`node -e`) passes with zero errors.
+   - Verify SVG responsiveness and zero label overflow: every `<svg>` scales cleanly (`viewBox` + `w-full max-w-full h-auto`), grid cards allow shrinking (`min-w-0`), animated tokens/packets never obscure router/node text labels, and NO `<text>` (static OR dynamically updated via JS) overflows or crowds its enclosing `<rect>` (`rectWidth >= chars * fontSize * 0.65 + 18`).
+   - Verify **Animation Timing, Ordering & Movement Fidelity**:
+     - Ambient animated SVGs MUST use `performance.now()` delta timing (`CYCLE_MS >= 9000`, never `setInterval` or frame-count increments) and render initial `t=0` coordinates matching the static SVG markup (zero frame-1 teleports/jumps).
+     - **Strict Packet/Token Order**: In smooth/baseline modes, sequentially numbered tokens (`#1`, `#2`, `#3`, ...) MUST depart and arrive in strict `1 -> 2 -> 3` order.
+     - **Visible Failure Drops & No Ghosting**: Dropped/lost packets MUST drop visibly in open wire/canvas space (NOT hidden behind an opaque router/buffer `<rect>`) and NEVER keep ghost-sliding through subsequent pipeline boxes while marked lost.
+     - **Causal Detour & Recovery Accuracy**: If a mode states `#3` takes a slower detour behind `#4`, `#4` MUST physically overtake `#3` and arrive first; if a packet is rebuilt via FEC parity from `#3+P`, reconstruction MUST occur inside/after the FEC stage once `#3+P` arrives, never before.
+     - **Interactive Simulator Timing**: Simulator phases MUST dwell `>= 400 ms/step` (`>= 1,000 ms` per major failure/stall transition), clear/update intermediate wire stages cleanly as packets move, and scale timing/telemetry accurately with any RTT/latency selector.
 
 ## Notes Audit Mode (Invoked on `/sds-complete` for `.system-design/.generated-note-<slug>.json`)
 

@@ -1,0 +1,705 @@
+{
+  "courseTitle": "Product Strategy Starter",
+  "domainPack": "product-strategy",
+  "tiers": [
+    {
+      "tierNumber": 1,
+      "title": "Discovery Foundations",
+      "description": "Tier 1 of Product Strategy Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "1.1",
+          "title": "Problem Framing",
+          "description": "Problem Framing within Discovery Foundations: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.1.jobs-to-be-done-interviews",
+              "title": "Jobs-to-Be-Done Interviews",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for jobs-to-Be-Done Interviews",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": []
+            },
+            {
+              "topicId": "topic.1.1.opportunity-solution-trees",
+              "title": "Opportunity Solution Trees",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for opportunity Solution Trees",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 35,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.1.jobs-to-be-done-interviews"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.problem-statements-outcomes",
+              "title": "Problem Statements & Outcomes",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for problem Statements & Outcomes",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 35,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.1.opportunity-solution-trees"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.stakeholder-mapping",
+              "title": "Stakeholder Mapping",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for stakeholder Mapping",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 35,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.1.problem-statements-outcomes"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "1.2",
+          "title": "Evidence & Research",
+          "description": "Evidence & Research within Discovery Foundations: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.2.continuous-discovery-habits",
+              "title": "Continuous Discovery Habits",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind continuous Discovery Habits",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 35,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.1.stakeholder-mapping"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.usability-studies-that-convince",
+              "title": "Usability Studies That Convince",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind usability Studies That Convince",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 40,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.2.continuous-discovery-habits"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.quantitative-signal-triangulation",
+              "title": "Quantitative Signal Triangulation",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind quantitative Signal Triangulation",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 35,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.2.usability-studies-that-convince"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.research-repository-hygiene",
+              "title": "Research Repository Hygiene",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind research Repository Hygiene",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 35,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.2.quantitative-signal-triangulation"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "1.3",
+          "title": "Assumption Testing",
+          "description": "Assumption Testing within Discovery Foundations: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.3.riskiest-assumption-identification",
+              "title": "Riskiest Assumption Identification",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for riskiest Assumption Identification",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.2.research-repository-hygiene"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.concierge-wizard-of-oz-tests",
+              "title": "Concierge & Wizard-of-Oz Tests",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for concierge & Wizard-of-Oz Tests",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 35,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.3.riskiest-assumption-identification"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.landing-page-pricing-tests",
+              "title": "Landing Page & Pricing Tests",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for landing Page & Pricing Tests",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.3.concierge-wizard-of-oz-tests"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.kill-criteria-pivot-signals",
+              "title": "Kill Criteria & Pivot Signals",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for kill Criteria & Pivot Signals",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.3.landing-page-pricing-tests"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 2,
+      "title": "Strategy & Roadmapping",
+      "description": "Tier 2 of Product Strategy Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "2.1",
+          "title": "Strategy & Positioning",
+          "description": "Strategy & Positioning within Strategy & Roadmapping: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.1.where-to-play-choices",
+              "title": "Where-to-Play Choices",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for where-to-Play Choices",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 35,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.3.kill-criteria-pivot-signals"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.positioning-against-alternatives",
+              "title": "Positioning Against Alternatives",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for positioning Against Alternatives",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 35,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.2.1.where-to-play-choices"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.moats-defensibility",
+              "title": "Moats & Defensibility",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for moats & Defensibility",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 45,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.1.positioning-against-alternatives"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.build-buy-partner-decisions",
+              "title": "Build Buy Partner Decisions",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for build Buy Partner Decisions",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 45,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.2.1.moats-defensibility"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "2.2",
+          "title": "Roadmapping",
+          "description": "Roadmapping within Strategy & Roadmapping: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.2.now-next-later-roadmaps",
+              "title": "Now/Next/Later Roadmaps",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for now/Next/Later Roadmaps",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 45,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.1.build-buy-partner-decisions"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.bet-scoring-opportunity-cost",
+              "title": "Bet Scoring & Opportunity Cost",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for bet Scoring & Opportunity Cost",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 45,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.2.2.now-next-later-roadmaps"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.sequencing-by-dependency",
+              "title": "Sequencing by Dependency",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for sequencing by Dependency",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 40,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.2.bet-scoring-opportunity-cost"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.saying-no-with-a-rubric",
+              "title": "Saying No with a Rubric",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for saying No with a Rubric",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 45,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.2.2.sequencing-by-dependency"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "2.3",
+          "title": "Prioritization Frameworks",
+          "description": "Prioritization Frameworks within Strategy & Roadmapping: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.3.rice-wsjf-scoring",
+              "title": "RICE & WSJF Scoring",
+              "understandSpec": "the intuition, formal core, and boundary cases of RICE & WSJF Scoring",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 45,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.2.saying-no-with-a-rubric"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.cost-of-delay-estimation",
+              "title": "Cost of Delay Estimation",
+              "understandSpec": "the intuition, formal core, and boundary cases of cost of Delay Estimation",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.2.3.rice-wsjf-scoring"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.kano-value-effort-mapping",
+              "title": "Kano & Value-Effort Mapping",
+              "understandSpec": "the intuition, formal core, and boundary cases of kano & Value-Effort Mapping",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 55,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.3.cost-of-delay-estimation"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.portfolio-balance",
+              "title": "Portfolio Balance",
+              "understandSpec": "the intuition, formal core, and boundary cases of portfolio Balance",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.2.3.kano-value-effort-mapping"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 3,
+      "title": "Metrics & Measurement",
+      "description": "Tier 3 of Product Strategy Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "3.1",
+          "title": "Metric Systems",
+          "description": "Metric Systems within Metrics & Measurement: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.1.north-star-input-metrics",
+              "title": "North Star & Input Metrics",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind north Star & Input Metrics",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 50,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.3.portfolio-balance"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.metric-trees-drivers",
+              "title": "Metric Trees & Drivers",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind metric Trees & Drivers",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 55,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.1.north-star-input-metrics"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.guardrail-metrics",
+              "title": "Guardrail Metrics",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind guardrail Metrics",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 55,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.1.metric-trees-drivers"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.anti-gaming-metric-design",
+              "title": "Anti-Gaming Metric Design",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind anti-Gaming Metric Design",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 45,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.1.guardrail-metrics"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "3.2",
+          "title": "Experimentation",
+          "description": "Experimentation within Metrics & Measurement: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.2.a-b-testing-for-product",
+              "title": "A/B Testing for Product",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind A/B Testing for Product",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 55,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.1.anti-gaming-metric-design"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.holdouts-long-term-effects",
+              "title": "Holdouts & Long-Term Effects",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind holdouts & Long-Term Effects",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 45,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.2.a-b-testing-for-product"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.feature-flag-hygiene",
+              "title": "Feature Flag Hygiene",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind feature Flag Hygiene",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 50,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.2.holdouts-long-term-effects"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.reading-experiment-results",
+              "title": "Reading Experiment Results",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind reading Experiment Results",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 50,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.2.feature-flag-hygiene"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "3.3",
+          "title": "Pricing & Packaging",
+          "description": "Pricing & Packaging within Metrics & Measurement: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.3.value-based-pricing",
+              "title": "Value-Based Pricing",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for value-Based Pricing",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.2.reading-experiment-results"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.tier-packaging-design",
+              "title": "Tier & Packaging Design",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for tier & Packaging Design",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 60,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.3.value-based-pricing"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.freemium-conversion-mechanics",
+              "title": "Freemium Conversion Mechanics",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for freemium Conversion Mechanics",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.3.tier-packaging-design"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.price-testing-ethically",
+              "title": "Price Testing Ethically",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for price Testing Ethically",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.3.freemium-conversion-mechanics"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 4,
+      "title": "Execution & Cases",
+      "description": "Tier 4 of Product Strategy Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "4.1",
+          "title": "Go-to-Market",
+          "description": "Go-to-Market within Execution & Cases: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.1.launch-sequencing",
+              "title": "Launch Sequencing",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for launch Sequencing",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.3.price-testing-ethically"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.adoption-activation-loops",
+              "title": "Adoption & Activation Loops",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for adoption & Activation Loops",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 70,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.1.launch-sequencing"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.churn-drivers-retention-curves",
+              "title": "Churn Drivers & Retention Curves",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for churn Drivers & Retention Curves",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 60,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.1.adoption-activation-loops"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.expansion-revenue-mechanics",
+              "title": "Expansion Revenue Mechanics",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for expansion Revenue Mechanics",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.1.churn-drivers-retention-curves"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "4.2",
+          "title": "Product Org",
+          "description": "Product Org within Execution & Cases: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.2.cross-functional-team-topology",
+              "title": "Cross-Functional Team Topology",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for cross-Functional Team Topology",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 60,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.1.expansion-revenue-mechanics"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.decision-rights-rfcs",
+              "title": "Decision Rights & RFCs",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for decision Rights & RFCs",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.2.cross-functional-team-topology"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.release-trains-vs-continuous-delivery",
+              "title": "Release Trains vs Continuous Delivery",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for release Trains vs Continuous Delivery",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.decision-rights-rfcs"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.stakeholder-communication",
+              "title": "Stakeholder Communication",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for stakeholder Communication",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.2.release-trains-vs-continuous-delivery"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "4.3",
+          "title": "Case Studies",
+          "description": "Case Studies within Execution & Cases: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.3.pivot-case-analysis",
+              "title": "Pivot Case Analysis",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for pivot Case Analysis",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.stakeholder-communication"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.platform-envelopment-case",
+              "title": "Platform Envelopment Case",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for platform Envelopment Case",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 60,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.3.pivot-case-analysis"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.pricing-change-case",
+              "title": "Pricing Change Case",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for pricing Change Case",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 75,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.3.platform-envelopment-case"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.failed-launch-postmortem",
+              "title": "Failed Launch Postmortem",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for failed Launch Postmortem",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 50,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.3.pricing-change-case"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "totalEstimatedMinutes": 2280
+}

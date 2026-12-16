@@ -113,6 +113,29 @@ class TestByocCompiler(unittest.TestCase):
         self.assertTrue((self.ws / ".learning-studio" / "CURSOR.md").exists())
         self.assertTrue((self.ws / ".learning-studio" / "settings.json").exists())
 
+    def test_all_starter_packs_compile(self):
+        packs_dir = REPO_ROOT / "skills" / "agentic-learning-studio" / "resources" / "starter-packs"
+        pack_files = sorted(packs_dir.glob("*.json"))
+        self.assertGreaterEqual(len(pack_files), 15)
+        valid_widgets = {
+            "fault-injection-simulator", "interactive-code-workbench",
+            "parameter-intuition-sandbox", "step-through-execution-tracer",
+            "branching-scenario-simulator", "diagram-only", "none-calm-reader",
+        }
+        for pack_file in pack_files:
+            with self.subTest(pack=pack_file.stem):
+                data = json.loads(pack_file.read_text(encoding="utf-8"))
+                ws = Path(self.tmp) / ("ws-" + pack_file.stem)
+                ws.mkdir(parents=True, exist_ok=True)
+                result = subprocess.run(
+                    [sys.executable, str(COMPILE), "--generated", str(pack_file), "--workspace", str(ws)],
+                    capture_output=True, text=True, cwd=str(REPO_ROOT))
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                manifest = json.loads((ws / ".learning-studio" / "manifest.json").read_text(encoding="utf-8"))
+                topics = [t for tier in manifest["tiers"] for c in tier["clusters"] for t in c["topics"]]
+                self.assertGreaterEqual(len(topics), 40, "starter packs must be comprehensive curricula (flagship-depth), not stubs")
+                self.assertTrue(all(t["recommendedWidget"] in valid_widgets for t in topics))
+
     def test_splice_bridge_preserves_completion(self):
         self.compile()
         # Mark first topic completed, then splice a bridge before the second.

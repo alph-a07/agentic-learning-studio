@@ -4,34 +4,172 @@
   "tiers": [
     {
       "tierNumber": 1,
-      "title": "Training Foundations",
-      "description": "How models are trained and versioned before they ever serve a request.",
+      "title": "ML Platform Foundations",
+      "description": "Tier 1 of AI/ML Systems Starter: prerequisite-ordered depth from first principles to production cases.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "1.1",
-          "title": "Training Pipelines & Data",
-          "description": "Feature pipelines, reproducibility, and training/serving skew.",
+          "title": "Data & Features",
+          "description": "Data & Features within ML Platform Foundations: core mechanisms, failure modes, and trade-offs.",
           "topics": [
             {
-              "topicId": "topic.1.1.training-pipelines",
-              "title": "Training Pipelines & Feature Stores",
-              "understandSpec": "Batch/online feature parity, point-in-time correctness, and backfill semantics.",
-              "signOffGate": "Explains one training-serving skew bug and how point-in-time joins prevent it",
-              "estimatedMinutes": 45,
+              "topicId": "topic.1.1.feature-stores-point-in-time-correctness",
+              "title": "Feature Stores & Point-in-Time Correctness",
+              "understandSpec": "how feature Stores & Point-in-Time Correctness works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
               "epistemicType": "mechanistic-systems",
               "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": []
             },
             {
-              "topicId": "topic.1.1.experiment-tracking",
-              "title": "Experiment Tracking & Model Registry",
-              "understandSpec": "Lineage, artifacts, and promotion criteria from experiment to production model.",
-              "signOffGate": "Walks a model from experiment to registry promotion with rollback criteria",
+              "topicId": "topic.1.1.training-serving-skew",
+              "title": "Training-Serving Skew",
+              "understandSpec": "how training-Serving Skew works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.1.feature-stores-point-in-time-correctness"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.data-validation-drift-detection",
+              "title": "Data Validation & Drift Detection",
+              "understandSpec": "how data Validation & Drift Detection works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
               "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.1.training-serving-skew"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.feature-backfills-at-scale",
+              "title": "Feature Backfills at Scale",
+              "understandSpec": "how feature Backfills at Scale works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.1.data-validation-drift-detection"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "1.2",
+          "title": "Training Systems",
+          "description": "Training Systems within ML Platform Foundations: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.2.distributed-training-parallelism",
+              "title": "Distributed Training Parallelism",
+              "understandSpec": "how distributed Training Parallelism works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 20,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.1.feature-backfills-at-scale"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.checkpointing-fault-recovery",
+              "title": "Checkpointing & Fault Recovery",
+              "understandSpec": "how checkpointing & Fault Recovery works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.2.distributed-training-parallelism"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.hyperparameter-search-economics",
+              "title": "Hyperparameter Search Economics",
+              "understandSpec": "how hyperparameter Search Economics works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.2.checkpointing-fault-recovery"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.experiment-tracking-lineage",
+              "title": "Experiment Tracking & Lineage",
+              "understandSpec": "how experiment Tracking & Lineage works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.2.hyperparameter-search-economics"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "1.3",
+          "title": "Model Lifecycle",
+          "description": "Model Lifecycle within ML Platform Foundations: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.3.model-registry-promotion",
+              "title": "Model Registry & Promotion",
+              "understandSpec": "the idiomatic pattern for model Registry & Promotion, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 30,
               "epistemicType": "procedural-code",
               "recommendedWidget": "interactive-code-workbench",
-              "prerequisiteTopicIds": ["topic.1.1.training-pipelines"]
+              "prerequisiteTopicIds": [
+                "topic.1.2.experiment-tracking-lineage"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.shadow-canary-deployment",
+              "title": "Shadow & Canary Deployment",
+              "understandSpec": "the idiomatic pattern for shadow & Canary Deployment, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.3.model-registry-promotion"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.rollback-incident-response-for-models",
+              "title": "Rollback & Incident Response for Models",
+              "understandSpec": "the idiomatic pattern for rollback & Incident Response for Models, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 45,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.3.shadow-canary-deployment"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.cost-accounting-per-model",
+              "title": "Cost Accounting per Model",
+              "understandSpec": "the idiomatic pattern for cost Accounting per Model, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.3.rollback-incident-response-for-models"
+              ]
             }
           ]
         }
@@ -39,38 +177,529 @@
     },
     {
       "tierNumber": 2,
-      "title": "Inference in Production",
-      "description": "Serving mechanics: batching, caching, and SLOs under load.",
+      "title": "Inference Mechanics",
+      "description": "Tier 2 of AI/ML Systems Starter: prerequisite-ordered depth from first principles to production cases.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "2.1",
-          "title": "Inference Serving",
-          "description": "Continuous batching, KV-cache memory, and latency budgets.",
+          "title": "Inference Engines",
+          "description": "Inference Engines within Inference Mechanics: core mechanisms, failure modes, and trade-offs.",
           "topics": [
             {
               "topicId": "topic.2.1.continuous-batching",
-              "title": "Continuous Batching & KV-Cache Memory",
-              "understandSpec": "Iteration-level scheduling and why KV-cache capacity bounds concurrent sequences.",
-              "signOffGate": "Computes KV-cache footprint for a given model and sequence budget",
+              "title": "Continuous Batching",
+              "understandSpec": "how continuous Batching works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.3.cost-accounting-per-model"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.kv-cache-memory-management",
+              "title": "KV-Cache Memory Management",
+              "understandSpec": "how KV-Cache Memory Management works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
               "estimatedMinutes": 45,
               "epistemicType": "mechanistic-systems",
               "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": ["topic.1.1.experiment-tracking"]
+              "prerequisiteTopicIds": [
+                "topic.2.1.continuous-batching"
+              ]
             },
             {
-              "topicId": "topic.2.1.serving-slos",
-              "title": "Serving SLOs & Fallback Strategies",
-              "understandSpec": "TTFT/TPOT budgets, load shedding, speculative-decoding trade-offs, and cache fallbacks.",
-              "signOffGate": "Designs a shedding policy that protects p99 latency under a 3x traffic spike",
+              "topicId": "topic.2.1.quantization-kernel-fusion",
+              "title": "Quantization & Kernel Fusion",
+              "understandSpec": "how quantization & Kernel Fusion works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
               "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.1.kv-cache-memory-management"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.speculative-decoding",
+              "title": "Speculative Decoding",
+              "understandSpec": "how speculative Decoding works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.1.quantization-kernel-fusion"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "2.2",
+          "title": "Serving Architecture",
+          "description": "Serving Architecture within Inference Mechanics: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.2.stateless-inference-replicas",
+              "title": "Stateless Inference Replicas",
+              "understandSpec": "how stateless Inference Replicas works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.1.speculative-decoding"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.autoscaling-on-gpu-signals",
+              "title": "Autoscaling on GPU Signals",
+              "understandSpec": "how autoscaling on GPU Signals works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.2.stateless-inference-replicas"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.request-routing-load-shedding",
+              "title": "Request Routing & Load Shedding",
+              "understandSpec": "how request Routing & Load Shedding works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 55,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.2.autoscaling-on-gpu-signals"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.multi-model-hosting",
+              "title": "Multi-Model Hosting",
+              "understandSpec": "how multi-Model Hosting works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.2.request-routing-load-shedding"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "2.3",
+          "title": "Inference Performance",
+          "description": "Inference Performance within Inference Mechanics: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.3.ttft-tpot-budgets",
+              "title": "TTFT & TPOT Budgets",
+              "understandSpec": "the intuition, formal core, and boundary cases of TTFT & TPOT Budgets",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 45,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.2.multi-model-hosting"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.prefix-caching",
+              "title": "Prefix Caching",
+              "understandSpec": "the intuition, formal core, and boundary cases of prefix Caching",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 45,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.2.3.ttft-tpot-budgets"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.disaggregated-prefill-decode",
+              "title": "Disaggregated Prefill/Decode",
+              "understandSpec": "the intuition, formal core, and boundary cases of disaggregated Prefill/Decode",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 40,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.3.prefix-caching"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.benchmarking-harnesses",
+              "title": "Benchmarking Harnesses",
+              "understandSpec": "the intuition, formal core, and boundary cases of benchmarking Harnesses",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 40,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.2.3.disaggregated-prefill-decode"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 3,
+      "title": "Quality & Safety in Production",
+      "description": "Tier 3 of AI/ML Systems Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "3.1",
+          "title": "Evaluation & Monitoring",
+          "description": "Evaluation & Monitoring within Quality & Safety in Production: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.1.offline-to-online-metric-gaps",
+              "title": "Offline-to-Online Metric Gaps",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind offline-to-Online Metric Gaps",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 45,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.3.benchmarking-harnesses"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.prediction-drift-data-drift",
+              "title": "Prediction Drift & Data Drift",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind prediction Drift & Data Drift",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 50,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.1.offline-to-online-metric-gaps"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.slice-based-quality-analysis",
+              "title": "Slice-Based Quality Analysis",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind slice-Based Quality Analysis",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 50,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.1.prediction-drift-data-drift"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.human-feedback-loops",
+              "title": "Human Feedback Loops",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind human Feedback Loops",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 40,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.1.slice-based-quality-analysis"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "3.2",
+          "title": "Safety & Governance",
+          "description": "Safety & Governance within Quality & Safety in Production: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.2.prompt-injection-tool-safety",
+              "title": "Prompt Injection & Tool Safety",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for prompt Injection & Tool Safety",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 50,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "branching-scenario-simulator",
-              "prerequisiteTopicIds": ["topic.2.1.continuous-batching"]
+              "prerequisiteTopicIds": [
+                "topic.3.1.human-feedback-loops"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.pii-handling-in-ml-pipelines",
+              "title": "PII Handling in ML Pipelines",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for PII Handling in ML Pipelines",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 45,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.2.prompt-injection-tool-safety"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.audit-trails-for-model-decisions",
+              "title": "Audit Trails for Model Decisions",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for audit Trails for Model Decisions",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 50,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.2.pii-handling-in-ml-pipelines"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.red-teaming-serving-systems",
+              "title": "Red-Teaming Serving Systems",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for red-Teaming Serving Systems",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.2.audit-trails-for-model-decisions"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "3.3",
+          "title": "Service Reliability",
+          "description": "Service Reliability within Quality & Safety in Production: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.3.fallback-degraded-modes",
+              "title": "Fallback & Degraded Modes",
+              "understandSpec": "how fallback & Degraded Modes works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.2.red-teaming-serving-systems"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.rate-limiting-per-tenant",
+              "title": "Rate Limiting Per Tenant",
+              "understandSpec": "how rate Limiting Per Tenant works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.3.fallback-degraded-modes"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.queueing-under-burst-load",
+              "title": "Queueing Under Burst Load",
+              "understandSpec": "how queueing Under Burst Load works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 55,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.3.rate-limiting-per-tenant"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.slo-design-for-ml-services",
+              "title": "SLO Design for ML Services",
+              "understandSpec": "how SLO Design for ML Services works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 50,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.3.queueing-under-burst-load"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 4,
+      "title": "Advanced ML Systems",
+      "description": "Tier 4 of AI/ML Systems Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "4.1",
+          "title": "Scaling Frontiers",
+          "description": "Scaling Frontiers within Advanced ML Systems: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.1.mixture-of-experts-serving",
+              "title": "Mixture-of-Experts Serving",
+              "understandSpec": "how mixture-of-Experts Serving works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 60,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.3.slo-design-for-ml-services"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.vector-search-at-scale",
+              "title": "Vector Search at Scale",
+              "understandSpec": "how vector Search at Scale works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 65,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.4.1.mixture-of-experts-serving"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.fine-tuning-as-a-service",
+              "title": "Fine-Tuning as a Service",
+              "understandSpec": "how fine-Tuning as a Service works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 60,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.1.vector-search-at-scale"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.llm-evaluation-pipelines",
+              "title": "LLM Evaluation Pipelines",
+              "understandSpec": "how LLM Evaluation Pipelines works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 50,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.4.1.fine-tuning-as-a-service"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "4.2",
+          "title": "Cost & Capacity",
+          "description": "Cost & Capacity within Advanced ML Systems: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.2.gpu-capacity-planning",
+              "title": "GPU Capacity Planning",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for GPU Capacity Planning",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.1.llm-evaluation-pipelines"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.spot-preemptible-training-allocations",
+              "title": "Spot & Preemptible Training Allocations",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for spot & Preemptible Training Allocations",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 70,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.2.gpu-capacity-planning"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.inference-cost-per-million-tokens",
+              "title": "Inference Cost per Million Tokens",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for inference Cost per Million Tokens",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.spot-preemptible-training-allocations"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.build-vs-buy-platform-choices",
+              "title": "Build-vs-Buy Platform Choices",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for build-vs-Buy Platform Choices",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.2.inference-cost-per-million-tokens"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "4.3",
+          "title": "Production Case Studies",
+          "description": "Production Case Studies within Advanced ML Systems: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.3.recommendation-ranking-at-scale",
+              "title": "Recommendation Ranking at Scale",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for recommendation Ranking at Scale",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.build-vs-buy-platform-choices"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.real-time-fraud-scoring",
+              "title": "Real-Time Fraud Scoring",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for real-Time Fraud Scoring",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 70,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.3.recommendation-ranking-at-scale"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.search-ranking-infrastructure",
+              "title": "Search Ranking Infrastructure",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for search Ranking Infrastructure",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.3.real-time-fraud-scoring"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.llm-support-copilot-architecture",
+              "title": "LLM Support Copilot Architecture",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for LLM Support Copilot Architecture",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 50,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.3.search-ranking-infrastructure"
+              ]
             }
           ]
         }
       ]
     }
-  ]
+  ],
+  "totalEstimatedMinutes": 2200
 }

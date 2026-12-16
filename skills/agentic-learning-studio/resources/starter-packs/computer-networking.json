@@ -1,0 +1,705 @@
+{
+  "courseTitle": "Computer Networking Starter",
+  "domainPack": "computer-networking",
+  "tiers": [
+    {
+      "tierNumber": 1,
+      "title": "Protocol Foundations",
+      "description": "Tier 1 of Computer Networking Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "1.1",
+          "title": "Naming & Addressing",
+          "description": "Naming & Addressing within Protocol Foundations: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.1.ip-addressing-subnetting",
+              "title": "IP Addressing & Subnetting",
+              "understandSpec": "how IP Addressing & Subnetting works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": []
+            },
+            {
+              "topicId": "topic.1.1.dns-resolution-caching",
+              "title": "DNS Resolution & Caching",
+              "understandSpec": "how DNS Resolution & Caching works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.1.ip-addressing-subnetting"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.nat-port-translation",
+              "title": "NAT & Port Translation",
+              "understandSpec": "how NAT & Port Translation works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.1.dns-resolution-caching"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.ipv6-transition-mechanisms",
+              "title": "IPv6 Transition Mechanisms",
+              "understandSpec": "how IPv6 Transition Mechanisms works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.1.nat-port-translation"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "1.2",
+          "title": "Transport Protocols",
+          "description": "Transport Protocols within Protocol Foundations: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.2.tcp-handshake-flow-control",
+              "title": "TCP Handshake & Flow Control",
+              "understandSpec": "how TCP Handshake & Flow Control works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 20,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.1.ipv6-transition-mechanisms"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.congestion-control-algorithms",
+              "title": "Congestion Control Algorithms",
+              "understandSpec": "how congestion Control Algorithms works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.2.tcp-handshake-flow-control"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.udp-datagrams-quic-streams",
+              "title": "UDP Datagrams & QUIC Streams",
+              "understandSpec": "how UDP Datagrams & QUIC Streams works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.2.congestion-control-algorithms"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.tls-1-3-handshake-optimization",
+              "title": "TLS 1.3 Handshake Optimization",
+              "understandSpec": "how TLS 1.3 Handshake Optimization works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.2.udp-datagrams-quic-streams"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "1.3",
+          "title": "Link & Routing Basics",
+          "description": "Link & Routing Basics within Protocol Foundations: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.3.ethernet-switching-arp",
+              "title": "Ethernet Switching & ARP",
+              "understandSpec": "the intuition, formal core, and boundary cases of ethernet Switching & ARP",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 20,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.2.tls-1-3-handshake-optimization"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.shortest-path-routing-intuition",
+              "title": "Shortest-Path Routing Intuition",
+              "understandSpec": "the intuition, formal core, and boundary cases of shortest-Path Routing Intuition",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 40,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.3.ethernet-switching-arp"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.bgp-policy-basics",
+              "title": "BGP Policy Basics",
+              "understandSpec": "the intuition, formal core, and boundary cases of BGP Policy Basics",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.3.shortest-path-routing-intuition"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.anycast-geo-routing",
+              "title": "Anycast & Geo Routing",
+              "understandSpec": "the intuition, formal core, and boundary cases of anycast & Geo Routing",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.3.bgp-policy-basics"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 2,
+      "title": "The Modern Web",
+      "description": "Tier 2 of Computer Networking Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "2.1",
+          "title": "HTTP Evolution",
+          "description": "HTTP Evolution within The Modern Web: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.1.http-1-1-connection-reuse",
+              "title": "HTTP/1.1 Connection Reuse",
+              "understandSpec": "how HTTP/1.1 Connection Reuse works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.3.anycast-geo-routing"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.http-2-multiplexing-hpack",
+              "title": "HTTP/2 Multiplexing & HPACK",
+              "understandSpec": "how HTTP/2 Multiplexing & HPACK works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 50,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.1.http-1-1-connection-reuse"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.http-3-over-quic",
+              "title": "HTTP/3 over QUIC",
+              "understandSpec": "how HTTP/3 over QUIC works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.1.http-2-multiplexing-hpack"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.websockets-server-push-patterns",
+              "title": "WebSockets & Server Push Patterns",
+              "understandSpec": "how webSockets & Server Push Patterns works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.1.http-3-over-quic"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "2.2",
+          "title": "CDNs & Caching",
+          "description": "CDNs & Caching within The Modern Web: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.2.edge-caching-rules",
+              "title": "Edge Caching Rules",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind edge Caching Rules",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 40,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.1.websockets-server-push-patterns"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.cache-control-semantics",
+              "title": "Cache-Control Semantics",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind cache-Control Semantics",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 50,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.2.edge-caching-rules"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.stale-while-revalidate",
+              "title": "Stale-While-Revalidate",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind stale-While-Revalidate",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 50,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.2.cache-control-semantics"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.pop-selection-latency",
+              "title": "PoP Selection & Latency",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind poP Selection & Latency",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 45,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.2.stale-while-revalidate"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "2.3",
+          "title": "Load Balancing",
+          "description": "Load Balancing within The Modern Web: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.3.l4-vs-l7-balancing",
+              "title": "L4 vs L7 Balancing",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for L4 vs L7 Balancing",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 40,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.2.pop-selection-latency"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.health-checks-failover",
+              "title": "Health Checks & Failover",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for health Checks & Failover",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 35,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.2.3.l4-vs-l7-balancing"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.consistent-hashing-for-stickiness",
+              "title": "Consistent Hashing for Stickiness",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for consistent Hashing for Stickiness",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 45,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.3.health-checks-failover"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.global-server-load-balancing",
+              "title": "Global Server Load Balancing",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for global Server Load Balancing",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.2.3.consistent-hashing-for-stickiness"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 3,
+      "title": "Network Operations",
+      "description": "Tier 3 of Computer Networking Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "3.1",
+          "title": "Diagnostics",
+          "description": "Diagnostics within Network Operations: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.1.packet-capture-workflows",
+              "title": "Packet Capture Workflows",
+              "understandSpec": "the idiomatic pattern for packet Capture Workflows, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 40,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.2.3.global-server-load-balancing"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.traceroute-path-mtu",
+              "title": "Traceroute & Path MTU",
+              "understandSpec": "the idiomatic pattern for traceroute & Path MTU, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 50,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.1.packet-capture-workflows"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.latency-loss-measurement",
+              "title": "Latency & Loss Measurement",
+              "understandSpec": "the idiomatic pattern for latency & Loss Measurement, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 60,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.1.traceroute-path-mtu"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.retransmission-analysis",
+              "title": "Retransmission Analysis",
+              "understandSpec": "the idiomatic pattern for retransmission Analysis, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 55,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.1.latency-loss-measurement"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "3.2",
+          "title": "Network Security",
+          "description": "Network Security within Network Operations: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.2.tls-configuration-hardening",
+              "title": "TLS Configuration Hardening",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for TLS Configuration Hardening",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.1.retransmission-analysis"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.ddos-mitigation-layers",
+              "title": "DDoS Mitigation Layers",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for DDoS Mitigation Layers",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.2.tls-configuration-hardening"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.bgp-hijack-defense",
+              "title": "BGP Hijack Defense",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for BGP Hijack Defense",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 60,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.2.ddos-mitigation-layers"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.zero-trust-network-access",
+              "title": "Zero Trust Network Access",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for zero Trust Network Access",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 45,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.2.bgp-hijack-defense"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "3.3",
+          "title": "Programmable Networks",
+          "description": "Programmable Networks within Network Operations: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.3.sdn-controllers-flow-tables",
+              "title": "SDN Controllers & Flow Tables",
+              "understandSpec": "the idiomatic pattern for SDN Controllers & Flow Tables, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 45,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.2.zero-trust-network-access"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.ebpf-packet-processing",
+              "title": "eBPF Packet Processing",
+              "understandSpec": "the idiomatic pattern for eBPF Packet Processing, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 55,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.3.sdn-controllers-flow-tables"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.smart-nics-offloads",
+              "title": "Smart NICs & Offloads",
+              "understandSpec": "the idiomatic pattern for smart NICs & Offloads, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 55,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.3.ebpf-packet-processing"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.network-telemetry-streaming",
+              "title": "Network Telemetry Streaming",
+              "understandSpec": "the idiomatic pattern for network Telemetry Streaming, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 55,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.3.smart-nics-offloads"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 4,
+      "title": "Advanced Networking",
+      "description": "Tier 4 of Computer Networking Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "4.1",
+          "title": "Datacenter Fabrics",
+          "description": "Datacenter Fabrics within Advanced Networking: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.1.clos-fat-tree-topologies",
+              "title": "Clos/Fat-Tree Topologies",
+              "understandSpec": "how clos/Fat-Tree Topologies works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 50,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.3.network-telemetry-streaming"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.ecmp-congestion-in-fabrics",
+              "title": "ECMP & Congestion in Fabrics",
+              "understandSpec": "how ECMP & Congestion in Fabrics works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 55,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.4.1.clos-fat-tree-topologies"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.rdma-lossless-ethernet",
+              "title": "RDMA & Lossless Ethernet",
+              "understandSpec": "how RDMA & Lossless Ethernet works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 60,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.1.ecmp-congestion-in-fabrics"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.collectives-for-ml-training",
+              "title": "Collectives for ML Training",
+              "understandSpec": "how collectives for ML Training works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 65,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.4.1.rdma-lossless-ethernet"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "4.2",
+          "title": "Edge & Mobile Networks",
+          "description": "Edge & Mobile Networks within Advanced Networking: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.2.5gran-scheduling-basics",
+              "title": "5GRAN Scheduling Basics",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind 5GRAN Scheduling Basics",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 65,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.4.1.collectives-for-ml-training"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.quic-migration-on-handover",
+              "title": "QUIC Migration on Handover",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind QUIC Migration on Handover",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 65,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.2.5gran-scheduling-basics"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.satellite-link-budgets",
+              "title": "Satellite Link Budgets",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind satellite Link Budgets",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 70,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.4.2.quic-migration-on-handover"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.mesh-routing-trade-offs",
+              "title": "Mesh Routing Trade-offs",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind mesh Routing Trade-offs",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 65,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.2.satellite-link-budgets"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "4.3",
+          "title": "Production Case Studies",
+          "description": "Production Case Studies within Advanced Networking: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.3.outage-from-bgp-leak",
+              "title": "Outage from BGP Leak",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for outage from BGP Leak",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 50,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.mesh-routing-trade-offs"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.tls-rollout-at-scale",
+              "title": "TLS Rollout at Scale",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for TLS Rollout at Scale",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.3.outage-from-bgp-leak"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.quic-adoption-postmortem",
+              "title": "QUIC Adoption Postmortem",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for QUIC Adoption Postmortem",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 60,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.3.tls-rollout-at-scale"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.cdn-cache-stampede",
+              "title": "CDN Cache Stampede",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for CDN Cache Stampede",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 60,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.3.quic-adoption-postmortem"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "totalEstimatedMinutes": 2200
+}

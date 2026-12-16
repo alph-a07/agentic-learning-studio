@@ -1,0 +1,705 @@
+{
+  "courseTitle": "Software Architecture Starter",
+  "domainPack": "software-architecture",
+  "tiers": [
+    {
+      "tierNumber": 1,
+      "title": "Architecture Foundations",
+      "description": "Tier 1 of Software Architecture Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "1.1",
+          "title": "Modularity & Boundaries",
+          "description": "Modularity & Boundaries within Architecture Foundations: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.1.cohesion-coupling-dependency-direction",
+              "title": "Cohesion, Coupling & Dependency Direction",
+              "understandSpec": "the idiomatic pattern for cohesion, Coupling & Dependency Direction, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": []
+            },
+            {
+              "topicId": "topic.1.1.package-module-boundaries",
+              "title": "Package & Module Boundaries",
+              "understandSpec": "the idiomatic pattern for package & Module Boundaries, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 40,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.1.cohesion-coupling-dependency-direction"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.anti-corruption-layers",
+              "title": "Anti-Corruption Layers",
+              "understandSpec": "the idiomatic pattern for anti-Corruption Layers, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 40,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.1.package-module-boundaries"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.strangler-migrations",
+              "title": "Strangler Migrations",
+              "understandSpec": "the idiomatic pattern for strangler Migrations, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 20,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.1.anti-corruption-layers"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "1.2",
+          "title": "Architecture Decisions",
+          "description": "Architecture Decisions within Architecture Foundations: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.2.adr-writing-review",
+              "title": "ADR Writing & Review",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for ADR Writing & Review",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 20,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.1.strangler-migrations"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.context-maps-bounded-contexts",
+              "title": "Context Maps & Bounded Contexts",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for context Maps & Bounded Contexts",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 40,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.2.adr-writing-review"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.trade-off-analysis-atam-style",
+              "title": "Trade-off Analysis (ATAM-Style)",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for trade-off Analysis (ATAM-Style)",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 45,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.2.context-maps-bounded-contexts"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.revisiting-decisions-safely",
+              "title": "Revisiting Decisions Safely",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for revisiting Decisions Safely",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 35,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.2.trade-off-analysis-atam-style"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "1.3",
+          "title": "Quality Attributes",
+          "description": "Quality Attributes within Architecture Foundations: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.3.availability-fault-tolerance-budgets",
+              "title": "Availability & Fault Tolerance Budgets",
+              "understandSpec": "the intuition, formal core, and boundary cases of availability & Fault Tolerance Budgets",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.2.revisiting-decisions-safely"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.performance-budgets-by-tier",
+              "title": "Performance Budgets by Tier",
+              "understandSpec": "the intuition, formal core, and boundary cases of performance Budgets by Tier",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 40,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.3.availability-fault-tolerance-budgets"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.security-as-an-architecture-attribute",
+              "title": "Security as an Architecture Attribute",
+              "understandSpec": "the intuition, formal core, and boundary cases of security as an Architecture Attribute",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.3.performance-budgets-by-tier"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.modifiability-measurement",
+              "title": "Modifiability Measurement",
+              "understandSpec": "the intuition, formal core, and boundary cases of modifiability Measurement",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.3.security-as-an-architecture-attribute"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 2,
+      "title": "Data Architecture",
+      "description": "Tier 2 of Software Architecture Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "2.1",
+          "title": "Data Ownership",
+          "description": "Data Ownership within Data Architecture: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.1.database-per-service-trade-offs",
+              "title": "Database per Service Trade-offs",
+              "understandSpec": "how database per Service Trade-offs works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.3.modifiability-measurement"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.shared-database-anti-patterns",
+              "title": "Shared Database Anti-Patterns",
+              "understandSpec": "how shared Database Anti-Patterns works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.1.database-per-service-trade-offs"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.cqrs-read-models",
+              "title": "CQRS Read Models",
+              "understandSpec": "how CQRS Read Models works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.1.shared-database-anti-patterns"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.event-sourcing-honestly",
+              "title": "Event Sourcing Honestly",
+              "understandSpec": "how event Sourcing Honestly works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.1.cqrs-read-models"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "2.2",
+          "title": "Integration Patterns",
+          "description": "Integration Patterns within Data Architecture: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.2.synchronous-vs-asynchronous-apis",
+              "title": "Synchronous vs Asynchronous APIs",
+              "understandSpec": "how synchronous vs Asynchronous APIs works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.1.event-sourcing-honestly"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.message-brokers-delivery-semantics",
+              "title": "Message Brokers & Delivery Semantics",
+              "understandSpec": "how message Brokers & Delivery Semantics works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.2.synchronous-vs-asynchronous-apis"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.api-gateway-bff-patterns",
+              "title": "API Gateway & BFF Patterns",
+              "understandSpec": "how API Gateway & BFF Patterns works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 50,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.2.message-brokers-delivery-semantics"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.transactional-outbox",
+              "title": "Transactional Outbox",
+              "understandSpec": "how transactional Outbox works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.2.api-gateway-bff-patterns"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "2.3",
+          "title": "Consistency Design",
+          "description": "Consistency Design within Data Architecture: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.3.cap-pacelc-reasoning",
+              "title": "CAP & PACELC Reasoning",
+              "understandSpec": "the intuition, formal core, and boundary cases of CAP & PACELC Reasoning",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 40,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.2.transactional-outbox"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.strong-vs-eventual-per-data-class",
+              "title": "Strong vs Eventual per Data Class",
+              "understandSpec": "the intuition, formal core, and boundary cases of strong vs Eventual per Data Class",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 40,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.2.3.cap-pacelc-reasoning"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.crdt-choices",
+              "title": "CRDT Choices",
+              "understandSpec": "the intuition, formal core, and boundary cases of CRDT Choices",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 40,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.3.strong-vs-eventual-per-data-class"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.consensus-where-it-pays",
+              "title": "Consensus Where It Pays",
+              "understandSpec": "the intuition, formal core, and boundary cases of consensus Where It Pays",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 45,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.2.3.crdt-choices"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 3,
+      "title": "Resilience & Scale",
+      "description": "Tier 3 of Software Architecture Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "3.1",
+          "title": "Failure Design",
+          "description": "Failure Design within Resilience & Scale: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.1.timeouts-retries-backoff",
+              "title": "Timeouts, Retries & Backoff",
+              "understandSpec": "how timeouts, Retries & Backoff works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 55,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.3.consensus-where-it-pays"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.circuit-breakers-bulkheads",
+              "title": "Circuit Breakers & Bulkheads",
+              "understandSpec": "how circuit Breakers & Bulkheads works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.1.timeouts-retries-backoff"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.backpressure-load-shedding",
+              "title": "Backpressure & Load Shedding",
+              "understandSpec": "how backpressure & Load Shedding works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 50,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.1.circuit-breakers-bulkheads"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.graceful-degradation-design",
+              "title": "Graceful Degradation Design",
+              "understandSpec": "how graceful Degradation Design works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 55,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.1.backpressure-load-shedding"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "3.2",
+          "title": "Scaling Patterns",
+          "description": "Scaling Patterns within Resilience & Scale: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.2.stateless-tier-scaling",
+              "title": "Stateless Tier Scaling",
+              "understandSpec": "how stateless Tier Scaling works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 50,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.1.graceful-degradation-design"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.sharding-partition-keys",
+              "title": "Sharding & Partition Keys",
+              "understandSpec": "how sharding & Partition Keys works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 50,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.2.stateless-tier-scaling"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.read-scaling-caching-layers",
+              "title": "Read Scaling & Caching Layers",
+              "understandSpec": "how read Scaling & Caching Layers works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 55,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.2.sharding-partition-keys"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.multi-region-active-passive",
+              "title": "Multi-Region Active-Passive",
+              "understandSpec": "how multi-Region Active-Passive works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 55,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.2.read-scaling-caching-layers"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "3.3",
+          "title": "Evolutionary Architecture",
+          "description": "Evolutionary Architecture within Resilience & Scale: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.3.fitness-functions",
+              "title": "Fitness Functions",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for fitness Functions",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 45,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.2.multi-region-active-passive"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.canary-shadow-releases",
+              "title": "Canary & Shadow Releases",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for canary & Shadow Releases",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 45,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.3.fitness-functions"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.backward-compatibility-discipline",
+              "title": "Backward Compatibility Discipline",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for backward Compatibility Discipline",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.3.canary-shadow-releases"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.decommissioning-legacy-safely",
+              "title": "Decommissioning Legacy Safely",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for decommissioning Legacy Safely",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 45,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.3.backward-compatibility-discipline"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 4,
+      "title": "Architecture in Practice",
+      "description": "Tier 4 of Software Architecture Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "4.1",
+          "title": "Deployment Architecture",
+          "description": "Deployment Architecture within Architecture in Practice: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.1.immutable-infrastructure",
+              "title": "Immutable Infrastructure",
+              "understandSpec": "the idiomatic pattern for immutable Infrastructure, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 50,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.3.decommissioning-legacy-safely"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.blue-green-canary-deploys",
+              "title": "Blue-Green & Canary Deploys",
+              "understandSpec": "the idiomatic pattern for blue-Green & Canary Deploys, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 70,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.1.immutable-infrastructure"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.feature-flag-architecture",
+              "title": "Feature Flag Architecture",
+              "understandSpec": "the idiomatic pattern for feature Flag Architecture, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 65,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.4.1.blue-green-canary-deploys"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.observability-by-design",
+              "title": "Observability by Design",
+              "understandSpec": "the idiomatic pattern for observability by Design, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 65,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.1.feature-flag-architecture"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "4.2",
+          "title": "Team Topologies",
+          "description": "Team Topologies within Architecture in Practice: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.2.team-types-interaction-modes",
+              "title": "Team Types & Interaction Modes",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for team Types & Interaction Modes",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 60,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.1.observability-by-design"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.platform-teams-internal",
+              "title": "Platform Teams Internal",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for platform Teams Internal",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 70,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.2.team-types-interaction-modes"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.architecture-guilds",
+              "title": "Architecture Guilds",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for architecture Guilds",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 75,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.platform-teams-internal"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.decision-escalation-paths",
+              "title": "Decision Escalation Paths",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for decision Escalation Paths",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.2.architecture-guilds"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "4.3",
+          "title": "Case Studies",
+          "description": "Case Studies within Architecture in Practice: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.3.monolith-to-services-case",
+              "title": "Monolith-to-Services Case",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for monolith-to-Services Case",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.decision-escalation-paths"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.event-driven-redesign-case",
+              "title": "Event-Driven Redesign Case",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for event-Driven Redesign Case",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.3.monolith-to-services-case"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.multi-region-failover-case",
+              "title": "Multi-Region Failover Case",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for multi-Region Failover Case",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 70,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.3.event-driven-redesign-case"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.architecture-review-board-case",
+              "title": "Architecture Review Board Case",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for architecture Review Board Case",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 60,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.3.multi-region-failover-case"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "totalEstimatedMinutes": 2240
+}

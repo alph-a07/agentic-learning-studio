@@ -5,33 +5,171 @@
     {
       "tierNumber": 1,
       "title": "From Source to Machine",
-      "description": "How programs become executable artifacts.",
+      "description": "Tier 1 of Language & Runtime Internals Starter: prerequisite-ordered depth from first principles to production cases.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "1.1",
           "title": "Compilation Pipeline",
-          "description": "Lexing, parsing, ASTs, and intermediate representations.",
+          "description": "Compilation Pipeline within From Source to Machine: core mechanisms, failure modes, and trade-offs.",
           "topics": [
             {
-              "topicId": "topic.1.1.ast-and-ir",
-              "title": "ASTs & Intermediate Representations",
-              "understandSpec": "Why compilers lower through IRs instead of translating source directly to machine code.",
-              "signOffGate": "Traces a small expression through AST, IR, and assembly by hand",
-              "estimatedMinutes": 40,
+              "topicId": "topic.1.1.lexing-tokenization",
+              "title": "Lexing & Tokenization",
+              "understandSpec": "the idiomatic pattern for lexing & Tokenization, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 25,
               "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": []
             },
             {
-              "topicId": "topic.1.1.bytecode-vms",
-              "title": "Bytecode & Virtual Machines",
-              "understandSpec": "Stack vs register bytecode, dispatch loops, and interpreter overhead sources.",
-              "signOffGate": "Predicts bytecode for a loop and estimates dispatch cost vs native code",
+              "topicId": "topic.1.1.parsing-ast-construction",
+              "title": "Parsing & AST Construction",
+              "understandSpec": "the idiomatic pattern for parsing & AST Construction, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.1.lexing-tokenization"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.asts-intermediate-representations",
+              "title": "ASTs & Intermediate Representations",
+              "understandSpec": "the idiomatic pattern for ASTs & Intermediate Representations, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 45,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.1.parsing-ast-construction"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.code-generation-register-allocation",
+              "title": "Code Generation & Register Allocation",
+              "understandSpec": "the idiomatic pattern for code Generation & Register Allocation, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.1.asts-intermediate-representations"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "1.2",
+          "title": "Bytecode & VMs",
+          "description": "Bytecode & VMs within From Source to Machine: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.2.stack-vs-register-bytecode",
+              "title": "Stack vs Register Bytecode",
+              "understandSpec": "how stack vs Register Bytecode works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.1.code-generation-register-allocation"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.dispatch-loop-costs",
+              "title": "Dispatch Loop Costs",
+              "understandSpec": "how dispatch Loop Costs works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
               "estimatedMinutes": 40,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "step-through-execution-tracer",
-              "prerequisiteTopicIds": ["topic.1.1.ast-and-ir"]
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.2.stack-vs-register-bytecode"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.interpreters-tree-walking-overhead",
+              "title": "Interpreters & Tree-Walking Overhead",
+              "understandSpec": "how interpreters & Tree-Walking Overhead works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.2.dispatch-loop-costs"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.tail-calls-frame-layout",
+              "title": "Tail Calls & Frame Layout",
+              "understandSpec": "how tail Calls & Frame Layout works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.2.interpreters-tree-walking-overhead"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "1.3",
+          "title": "Type Systems Runtime",
+          "description": "Type Systems Runtime within From Source to Machine: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.3.static-vs-dynamic-dispatch",
+              "title": "Static vs Dynamic Dispatch",
+              "understandSpec": "the intuition, formal core, and boundary cases of static vs Dynamic Dispatch",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.2.tail-calls-frame-layout"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.monomorphization-generics",
+              "title": "Monomorphization & Generics",
+              "understandSpec": "the intuition, formal core, and boundary cases of monomorphization & Generics",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 40,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.3.static-vs-dynamic-dispatch"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.type-erasure-consequences",
+              "title": "Type Erasure Consequences",
+              "understandSpec": "the intuition, formal core, and boundary cases of type Erasure Consequences",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.3.monomorphization-generics"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.method-resolution-vtables",
+              "title": "Method Resolution & vtables",
+              "understandSpec": "the intuition, formal core, and boundary cases of method Resolution & vtables",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.3.type-erasure-consequences"
+              ]
             }
           ]
         }
@@ -40,37 +178,528 @@
     {
       "tierNumber": 2,
       "title": "Runtime Behavior",
-      "description": "Memory management and adaptive optimization at runtime.",
+      "description": "Tier 2 of Language & Runtime Internals Starter: prerequisite-ordered depth from first principles to production cases.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "2.1",
-          "title": "Garbage Collection & JIT",
-          "description": "GC roots, generations, and tiered JIT compilation triggers.",
+          "title": "Memory Management",
+          "description": "Memory Management within Runtime Behavior: core mechanisms, failure modes, and trade-offs.",
           "topics": [
             {
-              "topicId": "topic.2.1.gc-generations",
+              "topicId": "topic.2.1.reference-counting-pitfalls-cycles",
+              "title": "Reference Counting Pitfalls & Cycles",
+              "understandSpec": "how reference Counting Pitfalls & Cycles works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.3.method-resolution-vtables"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.generational-garbage-collection",
               "title": "Generational Garbage Collection",
-              "understandSpec": "Minor/major collections, write barriers, and why most objects die young.",
-              "signOffGate": "Explains a long GC pause from allocation and survivor data",
+              "understandSpec": "how generational Garbage Collection works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 50,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.1.reference-counting-pitfalls-cycles"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.mark-sweep-compaction",
+              "title": "Mark-Sweep & Compaction",
+              "understandSpec": "how mark-Sweep & Compaction works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 55,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.1.generational-garbage-collection"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.allocation-hot-paths",
+              "title": "Allocation Hot Paths",
+              "understandSpec": "how allocation Hot Paths works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.1.mark-sweep-compaction"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "2.2",
+          "title": "JIT Compilation",
+          "description": "JIT Compilation within Runtime Behavior: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.2.tiered-jit-profiling-counters",
+              "title": "Tiered JIT & Profiling Counters",
+              "understandSpec": "how tiered JIT & Profiling Counters works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.1.allocation-hot-paths"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.inlining-budgets",
+              "title": "Inlining Budgets",
+              "understandSpec": "how inlining Budgets works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.2.tiered-jit-profiling-counters"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.on-stack-replacement",
+              "title": "On-Stack Replacement",
+              "understandSpec": "how on-Stack Replacement works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.2.inlining-budgets"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.deoptimization-recovery",
+              "title": "Deoptimization Recovery",
+              "understandSpec": "how deoptimization Recovery works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
               "estimatedMinutes": 45,
               "epistemicType": "mechanistic-systems",
               "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": ["topic.1.1.bytecode-vms"]
-            },
+              "prerequisiteTopicIds": [
+                "topic.2.2.on-stack-replacement"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "2.3",
+          "title": "Concurrency Runtimes",
+          "description": "Concurrency Runtimes within Runtime Behavior: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
             {
-              "topicId": "topic.2.1.tiered-jit",
-              "title": "Tiered JIT Compilation",
-              "understandSpec": "Profiling counters, OSR, inlining budgets, and deoptimization fallbacks.",
-              "signOffGate": "Predicts when a hot loop promotes tiers and what forces a deopt",
+              "topicId": "topic.2.3.green-threads-fibers",
+              "title": "Green Threads & Fibers",
+              "understandSpec": "the idiomatic pattern for green Threads & Fibers, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
               "estimatedMinutes": 40,
               "epistemicType": "procedural-code",
               "recommendedWidget": "interactive-code-workbench",
-              "prerequisiteTopicIds": ["topic.2.1.gc-generations"]
+              "prerequisiteTopicIds": [
+                "topic.2.2.deoptimization-recovery"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.async-runtime-scheduling",
+              "title": "Async Runtime Scheduling",
+              "understandSpec": "the idiomatic pattern for async Runtime Scheduling, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.3.green-threads-fibers"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.data-race-detection",
+              "title": "Data Race Detection",
+              "understandSpec": "the idiomatic pattern for data Race Detection, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 55,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.2.3.async-runtime-scheduling"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.structured-concurrency",
+              "title": "Structured Concurrency",
+              "understandSpec": "the idiomatic pattern for structured Concurrency, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 40,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.3.data-race-detection"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 3,
+      "title": "Advanced Internals",
+      "description": "Tier 3 of Language & Runtime Internals Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "3.1",
+          "title": "Compiler Optimizations",
+          "description": "Compiler Optimizations within Advanced Internals: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.1.constant-folding-dead-code-elimination",
+              "title": "Constant Folding & Dead Code Elimination",
+              "understandSpec": "the intuition, formal core, and boundary cases of constant Folding & Dead Code Elimination",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 40,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.3.structured-concurrency"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.loop-invariant-motion",
+              "title": "Loop Invariant Motion",
+              "understandSpec": "the intuition, formal core, and boundary cases of loop Invariant Motion",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 50,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.1.constant-folding-dead-code-elimination"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.escape-analysis-scalar-replacement",
+              "title": "Escape Analysis & Scalar Replacement",
+              "understandSpec": "the intuition, formal core, and boundary cases of escape Analysis & Scalar Replacement",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 50,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.1.loop-invariant-motion"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.profile-guided-optimization",
+              "title": "Profile-Guided Optimization",
+              "understandSpec": "the intuition, formal core, and boundary cases of profile-Guided Optimization",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 55,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.1.escape-analysis-scalar-replacement"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "3.2",
+          "title": "Runtime Performance",
+          "description": "Runtime Performance within Advanced Internals: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.2.branch-prediction-cache-effects",
+              "title": "Branch Prediction & Cache Effects",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind branch Prediction & Cache Effects",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 45,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.1.profile-guided-optimization"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.function-call-overhead",
+              "title": "Function Call Overhead",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind function Call Overhead",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 55,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.2.branch-prediction-cache-effects"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.simd-vectorization",
+              "title": "SIMD & Vectorization",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind SIMD & Vectorization",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 50,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.2.function-call-overhead"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.benchmarking-without-lying-to-yourself",
+              "title": "Benchmarking Without Lying to Yourself",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind benchmarking Without Lying to Yourself",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 50,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.2.simd-vectorization"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "3.3",
+          "title": "Language Implementation",
+          "description": "Language Implementation within Advanced Internals: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.3.build-a-tree-walking-interpreter",
+              "title": "Build a Tree-Walking Interpreter",
+              "understandSpec": "the idiomatic pattern for build a Tree-Walking Interpreter, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 40,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.2.benchmarking-without-lying-to-yourself"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.add-bytecode-compilation",
+              "title": "Add Bytecode Compilation",
+              "understandSpec": "the idiomatic pattern for add Bytecode Compilation, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 45,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.3.build-a-tree-walking-interpreter"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.implement-closure-conversion",
+              "title": "Implement Closure Conversion",
+              "understandSpec": "the idiomatic pattern for implement Closure Conversion, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 50,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.3.add-bytecode-compilation"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.garbage-collector-mini-lab",
+              "title": "Garbage Collector Mini-Lab",
+              "understandSpec": "the idiomatic pattern for garbage Collector Mini-Lab, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 50,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.3.implement-closure-conversion"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 4,
+      "title": "Ecosystems & Cases",
+      "description": "Tier 4 of Language & Runtime Internals Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "4.1",
+          "title": "Runtime Case Studies",
+          "description": "Runtime Case Studies within Ecosystems & Cases: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.1.v8-hidden-classes-case",
+              "title": "V8 Hidden Classes Case",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for V8 Hidden Classes Case",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 60,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.3.garbage-collector-mini-lab"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.jvm-generational-tuning-case",
+              "title": "JVM Generational Tuning Case",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for JVM Generational Tuning Case",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.1.v8-hidden-classes-case"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.go-gc-latency-case",
+              "title": "Go GC Latency Case",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for go GC Latency Case",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 70,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.1.jvm-generational-tuning-case"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.rust-ownership-runtime-costs-case",
+              "title": "Rust Ownership Runtime Costs Case",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for rust Ownership Runtime Costs Case",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.1.go-gc-latency-case"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "4.2",
+          "title": "Tooling Internals",
+          "description": "Tooling Internals within Ecosystems & Cases: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.2.debugger-stack-unwinding",
+              "title": "Debugger & Stack Unwinding",
+              "understandSpec": "the idiomatic pattern for debugger & Stack Unwinding, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 60,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.4.1.rust-ownership-runtime-costs-case"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.profilers-sampling-vs-instrumentation",
+              "title": "Profilers & Sampling vs Instrumentation",
+              "understandSpec": "the idiomatic pattern for profilers & Sampling vs Instrumentation, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 70,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.2.debugger-stack-unwinding"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.coverage-instrumentation-costs",
+              "title": "Coverage Instrumentation Costs",
+              "understandSpec": "the idiomatic pattern for coverage Instrumentation Costs, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 70,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.4.2.profilers-sampling-vs-instrumentation"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.sanitizers-asan-tsan",
+              "title": "Sanitizers (ASan/TSan)",
+              "understandSpec": "the idiomatic pattern for sanitizers (ASan/TSan), its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 60,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.2.coverage-instrumentation-costs"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "4.3",
+          "title": "Capstone Projects",
+          "description": "Capstone Projects within Ecosystems & Cases: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.3.tiny-language-end-to-end",
+              "title": "Tiny Language End-to-End",
+              "understandSpec": "the idiomatic pattern for tiny Language End-to-End, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 50,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.4.2.sanitizers-asan-tsan"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.mark-sweep-gc-implementation",
+              "title": "Mark-Sweep GC Implementation",
+              "understandSpec": "the idiomatic pattern for mark-Sweep GC Implementation, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 55,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.3.tiny-language-end-to-end"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.jit-simulator",
+              "title": "JIT Simulator",
+              "understandSpec": "the idiomatic pattern for JIT Simulator, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 65,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.4.3.mark-sweep-gc-implementation"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.language-design-rfc",
+              "title": "Language Design RFC",
+              "understandSpec": "the idiomatic pattern for language Design RFC, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 65,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.3.jit-simulator"
+              ]
             }
           ]
         }
       ]
     }
-  ]
+  ],
+  "totalEstimatedMinutes": 2210
 }

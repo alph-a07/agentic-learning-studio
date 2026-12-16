@@ -1,0 +1,705 @@
+{
+  "courseTitle": "Database Internals Starter",
+  "domainPack": "databases-internals",
+  "tiers": [
+    {
+      "tierNumber": 1,
+      "title": "Storage Engines",
+      "description": "Tier 1 of Database Internals Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "1.1",
+          "title": "B-Trees & LSM-Trees",
+          "description": "B-Trees & LSM-Trees within Storage Engines: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.1.b-tree-page-layout-splits",
+              "title": "B-Tree Page Layout & Splits",
+              "understandSpec": "how B-Tree Page Layout & Splits works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": []
+            },
+            {
+              "topicId": "topic.1.1.lsm-compaction-strategies",
+              "title": "LSM Compaction Strategies",
+              "understandSpec": "how LSM Compaction Strategies works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.1.b-tree-page-layout-splits"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.read-write-amplification-accounting",
+              "title": "Read/Write Amplification Accounting",
+              "understandSpec": "how read/Write Amplification Accounting works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.1.lsm-compaction-strategies"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.bloom-filters-point-lookups",
+              "title": "Bloom Filters & Point Lookups",
+              "understandSpec": "how bloom Filters & Point Lookups works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.1.read-write-amplification-accounting"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "1.2",
+          "title": "WAL & Recovery",
+          "description": "WAL & Recovery within Storage Engines: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.2.write-ahead-logging",
+              "title": "Write-Ahead Logging",
+              "understandSpec": "how write-Ahead Logging works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.1.bloom-filters-point-lookups"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.fsync-ordering-group-commit",
+              "title": "fsync Ordering & Group Commit",
+              "understandSpec": "how fsync Ordering & Group Commit works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.2.write-ahead-logging"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.checkpointing-strategies",
+              "title": "Checkpointing Strategies",
+              "understandSpec": "how checkpointing Strategies works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.2.fsync-ordering-group-commit"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.crash-recovery-redo-undo",
+              "title": "Crash Recovery Redo & Undo",
+              "understandSpec": "how crash Recovery Redo & Undo works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.2.checkpointing-strategies"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "1.3",
+          "title": "Buffer Management",
+          "description": "Buffer Management within Storage Engines: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.3.buffer-pool-replacement",
+              "title": "Buffer Pool Replacement",
+              "understandSpec": "the intuition, formal core, and boundary cases of buffer Pool Replacement",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.2.crash-recovery-redo-undo"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.working-set-cache-locality",
+              "title": "Working Set & Cache Locality",
+              "understandSpec": "the intuition, formal core, and boundary cases of working Set & Cache Locality",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.3.buffer-pool-replacement"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.huge-pages-for-buffers",
+              "title": "Huge Pages for Buffers",
+              "understandSpec": "the intuition, formal core, and boundary cases of huge Pages for Buffers",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 40,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.3.working-set-cache-locality"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.io-scheduling-for-databases",
+              "title": "IO Scheduling for Databases",
+              "understandSpec": "the intuition, formal core, and boundary cases of IO Scheduling for Databases",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.3.huge-pages-for-buffers"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 2,
+      "title": "Transactions & Concurrency",
+      "description": "Tier 2 of Database Internals Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "2.1",
+          "title": "Isolation & MVCC",
+          "description": "Isolation & MVCC within Transactions & Concurrency: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.1.dirty-reads-phantom-phenomena",
+              "title": "Dirty Reads & Phantom Phenomena",
+              "understandSpec": "the intuition, formal core, and boundary cases of dirty Reads & Phantom Phenomena",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 45,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.3.io-scheduling-for-databases"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.mvcc-version-chains",
+              "title": "MVCC Version Chains",
+              "understandSpec": "the intuition, formal core, and boundary cases of MVCC Version Chains",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 50,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.2.1.dirty-reads-phantom-phenomena"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.snapshot-isolation-anomalies",
+              "title": "Snapshot Isolation Anomalies",
+              "understandSpec": "the intuition, formal core, and boundary cases of snapshot Isolation Anomalies",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 40,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.1.mvcc-version-chains"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.serializable-validation",
+              "title": "Serializable Validation",
+              "understandSpec": "the intuition, formal core, and boundary cases of serializable Validation",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 45,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.2.1.snapshot-isolation-anomalies"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "2.2",
+          "title": "Locking & Deadlocks",
+          "description": "Locking & Deadlocks within Transactions & Concurrency: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.2.row-vs-table-locks",
+              "title": "Row vs Table Locks",
+              "understandSpec": "how row vs Table Locks works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.1.serializable-validation"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.lock-lock-ordering-prevention",
+              "title": "Lock Lock Ordering & Prevention",
+              "understandSpec": "how lock Lock Ordering & Prevention works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 50,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.2.row-vs-table-locks"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.deadlock-detection-victim-choice",
+              "title": "Deadlock Detection & Victim Choice",
+              "understandSpec": "how deadlock Detection & Victim Choice works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 50,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.2.lock-lock-ordering-prevention"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.optimistic-concurrency-control",
+              "title": "Optimistic Concurrency Control",
+              "understandSpec": "how optimistic Concurrency Control works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.2.deadlock-detection-victim-choice"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "2.3",
+          "title": "Distributed Transactions",
+          "description": "Distributed Transactions within Transactions & Concurrency: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.3.two-phase-commit-costs",
+              "title": "Two-Phase Commit Costs",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for two-Phase Commit Costs",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 40,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.2.optimistic-concurrency-control"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.saga-compensation-patterns",
+              "title": "Saga Compensation Patterns",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for saga Compensation Patterns",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 45,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.2.3.two-phase-commit-costs"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.outbox-pattern",
+              "title": "Outbox Pattern",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for outbox Pattern",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 50,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.3.saga-compensation-patterns"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.exactly-once-delivery-illusions",
+              "title": "Exactly-Once Delivery Illusions",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for exactly-Once Delivery Illusions",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 45,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.2.3.outbox-pattern"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 3,
+      "title": "Query Processing",
+      "description": "Tier 3 of Database Internals Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "3.1",
+          "title": "Planning & Optimization",
+          "description": "Planning & Optimization within Query Processing: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.1.cost-based-optimization",
+              "title": "Cost-Based Optimization",
+              "understandSpec": "the intuition, formal core, and boundary cases of cost-Based Optimization",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 55,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.3.exactly-once-delivery-illusions"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.join-order-dynamic-programming",
+              "title": "Join Order & Dynamic Programming",
+              "understandSpec": "the intuition, formal core, and boundary cases of join Order & Dynamic Programming",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 45,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.1.cost-based-optimization"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.statistics-cardinality-estimation",
+              "title": "Statistics & Cardinality Estimation",
+              "understandSpec": "the intuition, formal core, and boundary cases of statistics & Cardinality Estimation",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 65,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.1.join-order-dynamic-programming"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.plan-flapping-causes",
+              "title": "Plan Flapping Causes",
+              "understandSpec": "the intuition, formal core, and boundary cases of plan Flapping Causes",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 40,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.1.statistics-cardinality-estimation"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "3.2",
+          "title": "Index Design",
+          "description": "Index Design within Query Processing: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.2.composite-covering-indexes",
+              "title": "Composite & Covering Indexes",
+              "understandSpec": "the idiomatic pattern for composite & Covering Indexes, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 40,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.1.plan-flapping-causes"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.partial-expression-indexes",
+              "title": "Partial & Expression Indexes",
+              "understandSpec": "the idiomatic pattern for partial & Expression Indexes, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 45,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.2.composite-covering-indexes"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.index-only-scans",
+              "title": "Index-Only Scans",
+              "understandSpec": "the idiomatic pattern for index-Only Scans, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 50,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.2.partial-expression-indexes"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.unused-index-hunts",
+              "title": "Unused Index Hunts",
+              "understandSpec": "the idiomatic pattern for unused Index Hunts, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 50,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.2.index-only-scans"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "3.3",
+          "title": "Execution Engines",
+          "description": "Execution Engines within Query Processing: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.3.vectorized-execution",
+              "title": "Vectorized Execution",
+              "understandSpec": "how vectorized Execution works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.2.unused-index-hunts"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.parallel-query-execution",
+              "title": "Parallel Query Execution",
+              "understandSpec": "how parallel Query Execution works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.3.vectorized-execution"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.hash-vs-sort-merge-joins",
+              "title": "Hash vs Sort-Merge Joins",
+              "understandSpec": "how hash vs Sort-Merge Joins works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 50,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.3.parallel-query-execution"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.spilling-external-sorts",
+              "title": "Spilling & External Sorts",
+              "understandSpec": "how spilling & External Sorts works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.3.hash-vs-sort-merge-joins"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 4,
+      "title": "Distributed Databases",
+      "description": "Tier 4 of Database Internals Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "4.1",
+          "title": "Replication & Consistency",
+          "description": "Replication & Consistency within Distributed Databases: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.1.leader-follower-replication-lag",
+              "title": "Leader-Follower Replication Lag",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for leader-Follower Replication Lag",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.3.spilling-external-sorts"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.quorum-reads-writes",
+              "title": "Quorum Reads & Writes",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for quorum Reads & Writes",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 60,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.1.leader-follower-replication-lag"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.conflict-resolution-strategies",
+              "title": "Conflict Resolution Strategies",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for conflict Resolution Strategies",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 70,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.1.quorum-reads-writes"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.multi-leader-failure-modes",
+              "title": "Multi-Leader Failure Modes",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for multi-Leader Failure Modes",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 60,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.1.conflict-resolution-strategies"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "4.2",
+          "title": "Partitioning",
+          "description": "Partitioning within Distributed Databases: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.2.range-vs-hash-partitioning",
+              "title": "Range vs Hash Partitioning",
+              "understandSpec": "how range vs Hash Partitioning works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 60,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.1.multi-leader-failure-modes"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.hot-partition-detection",
+              "title": "Hot Partition Detection",
+              "understandSpec": "how hot Partition Detection works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 70,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.4.2.range-vs-hash-partitioning"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.rebalancing-without-downtime",
+              "title": "Rebalancing Without Downtime",
+              "understandSpec": "how rebalancing Without Downtime works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 60,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.hot-partition-detection"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.cross-shard-join-costs",
+              "title": "Cross-Shard Join Costs",
+              "understandSpec": "how cross-Shard Join Costs works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 60,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.4.2.rebalancing-without-downtime"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "4.3",
+          "title": "Production Case Studies",
+          "description": "Production Case Studies within Distributed Databases: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.3.write-stall-postmortem",
+              "title": "Write Stall Postmortem",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for write Stall Postmortem",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 60,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.cross-shard-join-costs"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.slow-query-war-room",
+              "title": "Slow Query War Room",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for slow Query War Room",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 70,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.3.write-stall-postmortem"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.replication-lag-incident",
+              "title": "Replication Lag Incident",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for replication Lag Incident",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 60,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.3.slow-query-war-room"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.storage-engine-migration",
+              "title": "Storage Engine Migration",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for storage Engine Migration",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 50,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.3.replication-lag-incident"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "totalEstimatedMinutes": 2250
+}

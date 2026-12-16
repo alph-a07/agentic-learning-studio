@@ -1,0 +1,705 @@
+{
+  "courseTitle": "Cybersecurity Starter",
+  "domainPack": "cybersecurity",
+  "tiers": [
+    {
+      "tierNumber": 1,
+      "title": "Threat Foundations",
+      "description": "Tier 1 of Cybersecurity Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "1.1",
+          "title": "Threat Modeling",
+          "description": "Threat Modeling within Threat Foundations: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.1.assets-trust-boundaries",
+              "title": "Assets & Trust Boundaries",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for assets & Trust Boundaries",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": []
+            },
+            {
+              "topicId": "topic.1.1.stride-style-analysis",
+              "title": "STRIDE-Style Analysis",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for STRIDE-Style Analysis",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.1.assets-trust-boundaries"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.attack-trees-abuse-cases",
+              "title": "Attack Trees & Abuse Cases",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for attack Trees & Abuse Cases",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 40,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.1.stride-style-analysis"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.threat-modeling-a-login-flow",
+              "title": "Threat Modeling a Login Flow",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for threat Modeling a Login Flow",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 20,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.1.attack-trees-abuse-cases"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "1.2",
+          "title": "Adversary Mechanics",
+          "description": "Adversary Mechanics within Threat Foundations: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.2.reconnaissance-enumeration",
+              "title": "Reconnaissance & Enumeration",
+              "understandSpec": "how reconnaissance & Enumeration works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 20,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.1.threat-modeling-a-login-flow"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.exploit-development-basics",
+              "title": "Exploit Development Basics",
+              "understandSpec": "how exploit Development Basics works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.2.reconnaissance-enumeration"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.privilege-escalation-paths",
+              "title": "Privilege Escalation Paths",
+              "understandSpec": "how privilege Escalation Paths works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.2.exploit-development-basics"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.lateral-movement-patterns",
+              "title": "Lateral Movement Patterns",
+              "understandSpec": "how lateral Movement Patterns works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.2.privilege-escalation-paths"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "1.3",
+          "title": "Cryptography Essentials",
+          "description": "Cryptography Essentials within Threat Foundations: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.3.hashing-salts-password-storage",
+              "title": "Hashing, Salts & Password Storage",
+              "understandSpec": "the intuition, formal core, and boundary cases of hashing, Salts & Password Storage",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.2.lateral-movement-patterns"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.symmetric-vs-asymmetric-encryption",
+              "title": "Symmetric vs Asymmetric Encryption",
+              "understandSpec": "the intuition, formal core, and boundary cases of symmetric vs Asymmetric Encryption",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.3.hashing-salts-password-storage"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.tls-certificate-transparency",
+              "title": "TLS & Certificate Transparency",
+              "understandSpec": "the intuition, formal core, and boundary cases of TLS & Certificate Transparency",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 40,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.3.symmetric-vs-asymmetric-encryption"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.token-signing-verification",
+              "title": "Token Signing & Verification",
+              "understandSpec": "the intuition, formal core, and boundary cases of token Signing & Verification",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 20,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.3.tls-certificate-transparency"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 2,
+      "title": "Offense Literacy",
+      "description": "Tier 2 of Cybersecurity Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "2.1",
+          "title": "Web Application Attacks",
+          "description": "Web Application Attacks within Offense Literacy: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.1.injection-attacks-parameterization",
+              "title": "Injection Attacks & Parameterization",
+              "understandSpec": "the idiomatic pattern for injection Attacks & Parameterization, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.3.token-signing-verification"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.cross-site-scripting-variants",
+              "title": "Cross-Site Scripting Variants",
+              "understandSpec": "the idiomatic pattern for cross-Site Scripting Variants, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 40,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.1.injection-attacks-parameterization"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.csrf-samesite-cookies",
+              "title": "CSRF & SameSite Cookies",
+              "understandSpec": "the idiomatic pattern for CSRF & SameSite Cookies, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 55,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.2.1.cross-site-scripting-variants"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.ssrf-unsafe-redirects",
+              "title": "SSRF & Unsafe Redirects",
+              "understandSpec": "the idiomatic pattern for SSRF & Unsafe Redirects, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 45,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.1.csrf-samesite-cookies"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "2.2",
+          "title": "Authentication Attacks",
+          "description": "Authentication Attacks within Offense Literacy: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.2.credential-stuffing-spraying",
+              "title": "Credential Stuffing & Spraying",
+              "understandSpec": "how credential Stuffing & Spraying works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.1.ssrf-unsafe-redirects"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.session-fixation-hijacking",
+              "title": "Session Fixation & Hijacking",
+              "understandSpec": "how session Fixation & Hijacking works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.2.credential-stuffing-spraying"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.mfa-fatigue-phishing-kits",
+              "title": "MFA Fatigue & Phishing Kits",
+              "understandSpec": "how MFA Fatigue & Phishing Kits works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 55,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.2.session-fixation-hijacking"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.passkeys-webauthn-defense",
+              "title": "Passkeys & WebAuthn Defense",
+              "understandSpec": "how passkeys & WebAuthn Defense works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.2.mfa-fatigue-phishing-kits"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "2.3",
+          "title": "Infrastructure Attacks",
+          "description": "Infrastructure Attacks within Offense Literacy: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.3.subnet-port-exposure",
+              "title": "Subnet & Port Exposure",
+              "understandSpec": "how subnet & Port Exposure works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.2.passkeys-webauthn-defense"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.cloud-metadata-ssrf",
+              "title": "Cloud Metadata SSRF",
+              "understandSpec": "how cloud Metadata SSRF works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 50,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.3.subnet-port-exposure"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.container-escape-basics",
+              "title": "Container Escape Basics",
+              "understandSpec": "how container Escape Basics works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 55,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.3.cloud-metadata-ssrf"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.supply-chain-compromise-patterns",
+              "title": "Supply-Chain Compromise Patterns",
+              "understandSpec": "how supply-Chain Compromise Patterns works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.3.container-escape-basics"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 3,
+      "title": "Defense Engineering",
+      "description": "Tier 3 of Cybersecurity Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "3.1",
+          "title": "Identity Defense",
+          "description": "Identity Defense within Defense Engineering: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.1.phishing-resistant-mfa",
+              "title": "Phishing-Resistant MFA",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for phishing-Resistant MFA",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 50,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.3.supply-chain-compromise-patterns"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.conditional-access-policies",
+              "title": "Conditional Access Policies",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for conditional Access Policies",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 60,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.1.phishing-resistant-mfa"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.privileged-access-management",
+              "title": "Privileged Access Management",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for privileged Access Management",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 50,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.1.conditional-access-policies"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.joiner-mover-leaver-automation",
+              "title": "Joiner-Mover-Leaver Automation",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for joiner-Mover-Leaver Automation",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 50,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.1.privileged-access-management"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "3.2",
+          "title": "Detection Engineering",
+          "description": "Detection Engineering within Defense Engineering: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.2.detection-rules-sigma-style-logic",
+              "title": "Detection Rules & Sigma-Style Logic",
+              "understandSpec": "the idiomatic pattern for detection Rules & Sigma-Style Logic, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 55,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.1.joiner-mover-leaver-automation"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.log-sources-that-matter",
+              "title": "Log Sources That Matter",
+              "understandSpec": "the idiomatic pattern for log Sources That Matter, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 60,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.2.detection-rules-sigma-style-logic"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.alert-triage-tuning",
+              "title": "Alert Triage & Tuning",
+              "understandSpec": "the idiomatic pattern for alert Triage & Tuning, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 55,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.2.log-sources-that-matter"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.threat-hunting-hypotheses",
+              "title": "Threat Hunting Hypotheses",
+              "understandSpec": "the idiomatic pattern for threat Hunting Hypotheses, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 45,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.2.alert-triage-tuning"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "3.3",
+          "title": "Hardening Baseline",
+          "description": "Hardening Baseline within Defense Engineering: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.3.patch-prioritization-by-exploitability",
+              "title": "Patch Prioritization by Exploitability",
+              "understandSpec": "how patch Prioritization by Exploitability works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 50,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.2.threat-hunting-hypotheses"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.secure-defaults-baselining",
+              "title": "Secure Defaults & Baselining",
+              "understandSpec": "how secure Defaults & Baselining works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.3.patch-prioritization-by-exploitability"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.network-segmentation",
+              "title": "Network Segmentation",
+              "understandSpec": "how network Segmentation works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 50,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.3.secure-defaults-baselining"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.secrets-hygiene",
+              "title": "Secrets Hygiene",
+              "understandSpec": "how secrets Hygiene works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 55,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.3.network-segmentation"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 4,
+      "title": "Response & Governance",
+      "description": "Tier 4 of Cybersecurity Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "4.1",
+          "title": "Incident Response",
+          "description": "Incident Response within Response & Governance: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.1.detection-triage-playbooks",
+              "title": "Detection & Triage Playbooks",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for detection & Triage Playbooks",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 50,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.3.secrets-hygiene"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.containment-eradication",
+              "title": "Containment & Eradication",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for containment & Eradication",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 60,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.1.detection-triage-playbooks"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.recovery-lessons-learned",
+              "title": "Recovery & Lessons Learned",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for recovery & Lessons Learned",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 70,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.1.containment-eradication"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.tabletop-exercise-design",
+              "title": "Tabletop Exercise Design",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for tabletop Exercise Design",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 50,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.1.recovery-lessons-learned"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "4.2",
+          "title": "Risk & Compliance",
+          "description": "Risk & Compliance within Response & Governance: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.2.risk-quantification-basics",
+              "title": "Risk Quantification Basics",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for risk Quantification Basics",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 60,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.1.tabletop-exercise-design"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.control-mapping-to-frameworks",
+              "title": "Control Mapping to Frameworks",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for control Mapping to Frameworks",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 60,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.2.risk-quantification-basics"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.vendor-risk-management",
+              "title": "Vendor Risk Management",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for vendor Risk Management",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 70,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.control-mapping-to-frameworks"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.audit-evidence-automation",
+              "title": "Audit Evidence Automation",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for audit Evidence Automation",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.2.vendor-risk-management"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "4.3",
+          "title": "Production Case Studies",
+          "description": "Production Case Studies within Response & Governance: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.3.ransomware-tabletop",
+              "title": "Ransomware Tabletop",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for ransomware Tabletop",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.audit-evidence-automation"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.cloud-credential-leak-response",
+              "title": "Cloud Credential Leak Response",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for cloud Credential Leak Response",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.3.ransomware-tabletop"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.api-abuse-at-scale",
+              "title": "API Abuse at Scale",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for API Abuse at Scale",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 70,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.3.cloud-credential-leak-response"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.insider-threat-investigation",
+              "title": "Insider Threat Investigation",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for insider Threat Investigation",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 50,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.3.api-abuse-at-scale"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "totalEstimatedMinutes": 2225
+}

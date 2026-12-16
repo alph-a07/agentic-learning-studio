@@ -1,0 +1,705 @@
+{
+  "courseTitle": "Statistics & Probability Starter",
+  "domainPack": "statistics-and-probability",
+  "tiers": [
+    {
+      "tierNumber": 1,
+      "title": "Probability Foundations",
+      "description": "Tier 1 of Statistics & Probability Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "1.1",
+          "title": "Random Variables",
+          "description": "Random Variables within Probability Foundations: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.1.sample-spaces-events",
+              "title": "Sample Spaces & Events",
+              "understandSpec": "the intuition, formal core, and boundary cases of sample Spaces & Events",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": []
+            },
+            {
+              "topicId": "topic.1.1.discrete-continuous-distributions",
+              "title": "Discrete & Continuous Distributions",
+              "understandSpec": "the intuition, formal core, and boundary cases of discrete & Continuous Distributions",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 40,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.1.sample-spaces-events"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.expectation-variance",
+              "title": "Expectation & Variance",
+              "understandSpec": "the intuition, formal core, and boundary cases of expectation & Variance",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 40,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.1.discrete-continuous-distributions"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.joint-conditional-distributions",
+              "title": "Joint & Conditional Distributions",
+              "understandSpec": "the intuition, formal core, and boundary cases of joint & Conditional Distributions",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.1.expectation-variance"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "1.2",
+          "title": "Core Theorems",
+          "description": "Core Theorems within Probability Foundations: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.2.law-of-large-numbers",
+              "title": "Law of Large Numbers",
+              "understandSpec": "the intuition, formal core, and boundary cases of law of Large Numbers",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 20,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.1.joint-conditional-distributions"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.central-limit-theorem",
+              "title": "Central Limit Theorem",
+              "understandSpec": "the intuition, formal core, and boundary cases of central Limit Theorem",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.2.law-of-large-numbers"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.bayes-theorem",
+              "title": "Bayes Theorem",
+              "understandSpec": "the intuition, formal core, and boundary cases of bayes Theorem",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.2.central-limit-theorem"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.markov-chains-intuition",
+              "title": "Markov Chains Intuition",
+              "understandSpec": "the intuition, formal core, and boundary cases of markov Chains Intuition",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.2.bayes-theorem"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "1.3",
+          "title": "Simulation",
+          "description": "Simulation within Probability Foundations: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.3.monte-carlo-estimation",
+              "title": "Monte Carlo Estimation",
+              "understandSpec": "the idiomatic pattern for monte Carlo Estimation, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.2.markov-chains-intuition"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.bootstrap-resampling",
+              "title": "Bootstrap Resampling",
+              "understandSpec": "the idiomatic pattern for bootstrap Resampling, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.3.monte-carlo-estimation"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.permutation-tests",
+              "title": "Permutation Tests",
+              "understandSpec": "the idiomatic pattern for permutation Tests, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.3.bootstrap-resampling"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.random-number-generation-quality",
+              "title": "Random Number Generation Quality",
+              "understandSpec": "the idiomatic pattern for random Number Generation Quality, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 20,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.3.permutation-tests"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 2,
+      "title": "Inference",
+      "description": "Tier 2 of Statistics & Probability Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "2.1",
+          "title": "Estimation",
+          "description": "Estimation within Inference: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.1.maximum-likelihood-estimation",
+              "title": "Maximum Likelihood Estimation",
+              "understandSpec": "the intuition, formal core, and boundary cases of maximum Likelihood Estimation",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.3.random-number-generation-quality"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.method-of-moments",
+              "title": "Method of Moments",
+              "understandSpec": "the intuition, formal core, and boundary cases of method of Moments",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 40,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.2.1.maximum-likelihood-estimation"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.standard-errors",
+              "title": "Standard Errors",
+              "understandSpec": "the intuition, formal core, and boundary cases of standard Errors",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 55,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.1.method-of-moments"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.confidence-intervals",
+              "title": "Confidence Intervals",
+              "understandSpec": "the intuition, formal core, and boundary cases of confidence Intervals",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.2.1.standard-errors"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "2.2",
+          "title": "Hypothesis Testing",
+          "description": "Hypothesis Testing within Inference: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.2.p-values-significance",
+              "title": "p-Values & Significance",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind p-Values & Significance",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 45,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.1.confidence-intervals"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.type-i-ii-errors-power",
+              "title": "Type I/II Errors & Power",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind type I/II Errors & Power",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 35,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.2.p-values-significance"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.multiple-comparisons",
+              "title": "Multiple Comparisons",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind multiple Comparisons",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 40,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.2.type-i-ii-errors-power"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.effect-sizes-vs-significance",
+              "title": "Effect Sizes vs Significance",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind effect Sizes vs Significance",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.2.multiple-comparisons"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "2.3",
+          "title": "Regression",
+          "description": "Regression within Inference: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.3.simple-multiple-regression",
+              "title": "Simple & Multiple Regression",
+              "understandSpec": "the intuition, formal core, and boundary cases of simple & Multiple Regression",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.2.effect-sizes-vs-significance"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.confounding-simpson-paradox",
+              "title": "Confounding & Simpson Paradox",
+              "understandSpec": "the intuition, formal core, and boundary cases of confounding & Simpson Paradox",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 40,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.2.3.simple-multiple-regression"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.logistic-regression",
+              "title": "Logistic Regression",
+              "understandSpec": "the intuition, formal core, and boundary cases of logistic Regression",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 55,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.3.confounding-simpson-paradox"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.model-diagnostics",
+              "title": "Model Diagnostics",
+              "understandSpec": "the intuition, formal core, and boundary cases of model Diagnostics",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.2.3.logistic-regression"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 3,
+      "title": "Applied Statistics",
+      "description": "Tier 3 of Statistics & Probability Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "3.1",
+          "title": "Experimentation",
+          "description": "Experimentation within Applied Statistics: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.1.a-b-test-design",
+              "title": "A/B Test Design",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind A/B Test Design",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 55,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.3.model-diagnostics"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.sequential-testing-pitfalls",
+              "title": "Sequential Testing Pitfalls",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind sequential Testing Pitfalls",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 60,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.1.a-b-test-design"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.variance-reduction-cuped",
+              "title": "Variance Reduction (CUPED)",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind variance Reduction (CUPED)",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 60,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.1.sequential-testing-pitfalls"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.interference-network-effects",
+              "title": "Interference & Network Effects",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind interference & Network Effects",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 50,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.1.variance-reduction-cuped"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "3.2",
+          "title": "Bayesian Methods",
+          "description": "Bayesian Methods within Applied Statistics: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.2.prior-elicitation",
+              "title": "Prior Elicitation",
+              "understandSpec": "the intuition, formal core, and boundary cases of prior Elicitation",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 45,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.1.interference-network-effects"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.posterior-computation-intuition",
+              "title": "Posterior Computation Intuition",
+              "understandSpec": "the intuition, formal core, and boundary cases of posterior Computation Intuition",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 60,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.2.prior-elicitation"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.credible-intervals",
+              "title": "Credible Intervals",
+              "understandSpec": "the intuition, formal core, and boundary cases of credible Intervals",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 60,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.2.posterior-computation-intuition"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.hierarchical-models",
+              "title": "Hierarchical Models",
+              "understandSpec": "the intuition, formal core, and boundary cases of hierarchical Models",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 55,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.2.credible-intervals"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "3.3",
+          "title": "Time Series Basics",
+          "description": "Time Series Basics within Applied Statistics: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.3.stationarity-autocorrelation",
+              "title": "Stationarity & Autocorrelation",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind stationarity & Autocorrelation",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 50,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.2.hierarchical-models"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.decomposition-seasonality",
+              "title": "Decomposition & Seasonality",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind decomposition & Seasonality",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 60,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.3.stationarity-autocorrelation"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.forecasting-baselines",
+              "title": "Forecasting Baselines",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind forecasting Baselines",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 55,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.3.decomposition-seasonality"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.change-point-detection",
+              "title": "Change-Point Detection",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind change-Point Detection",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 50,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.3.forecasting-baselines"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 4,
+      "title": "Statistics in Practice",
+      "description": "Tier 4 of Statistics & Probability Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "4.1",
+          "title": "Causal Inference Intro",
+          "description": "Causal Inference Intro within Statistics in Practice: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.1.randomization-as-identification",
+              "title": "Randomization as Identification",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for randomization as Identification",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.3.change-point-detection"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.backdoor-frontdoor-intuition",
+              "title": "Backdoor & Frontdoor Intuition",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for backdoor & Frontdoor Intuition",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.1.randomization-as-identification"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.difference-in-differences",
+              "title": "Difference-in-Differences",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for difference-in-Differences",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.1.backdoor-frontdoor-intuition"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.instrumental-variables-sketch",
+              "title": "Instrumental Variables Sketch",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for instrumental Variables Sketch",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.1.difference-in-differences"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "4.2",
+          "title": "Statistical Pitfalls",
+          "description": "Statistical Pitfalls within Statistics in Practice: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.2.survivorship-bias",
+              "title": "Survivorship Bias",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for survivorship Bias",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.1.instrumental-variables-sketch"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.regression-to-the-mean",
+              "title": "Regression to the Mean",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for regression to the Mean",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.2.survivorship-bias"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.base-rate-neglect",
+              "title": "Base-Rate Neglect",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for base-Rate Neglect",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.regression-to-the-mean"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.goodhart-effects-in-metrics",
+              "title": "Goodhart Effects in Metrics",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for goodhart Effects in Metrics",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.2.base-rate-neglect"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "4.3",
+          "title": "Capstone Analyses",
+          "description": "Capstone Analyses within Statistics in Practice: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.3.eda-report",
+              "title": "EDA Report",
+              "understandSpec": "the idiomatic pattern for EDA Report, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 60,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.4.2.goodhart-effects-in-metrics"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.a-b-test-readout",
+              "title": "A/B Test Readout",
+              "understandSpec": "the idiomatic pattern for A/B Test Readout, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 55,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.3.eda-report"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.regression-study",
+              "title": "Regression Study",
+              "understandSpec": "the idiomatic pattern for regression Study, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 60,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.4.3.a-b-test-readout"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.bayesian-decision-memo",
+              "title": "Bayesian Decision Memo",
+              "understandSpec": "the idiomatic pattern for bayesian Decision Memo, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 60,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.3.regression-study"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "totalEstimatedMinutes": 2230
+}

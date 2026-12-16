@@ -5,33 +5,171 @@
     {
       "tierNumber": 1,
       "title": "Thinking in Invariants",
-      "description": "Correctness first: loop invariants, recursion, and state compression.",
+      "description": "Tier 1 of Algorithms Intuition Starter: prerequisite-ordered depth from first principles to production cases.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "1.1",
-          "title": "Invariants & Recursion",
-          "description": "Prove loops correct; decompose problems recursively.",
+          "title": "Correctness First",
+          "description": "Correctness First within Thinking in Invariants: core mechanisms, failure modes, and trade-offs.",
           "topics": [
             {
               "topicId": "topic.1.1.loop-invariants",
               "title": "Loop Invariants",
-              "understandSpec": "Initialization, maintenance, and termination arguments for iterative algorithms.",
-              "signOffGate": "Proves binary search correct with an explicit invariant, including the empty-range case",
+              "understandSpec": "the intuition, formal core, and boundary cases of loop Invariants",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
               "estimatedMinutes": 35,
               "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": []
             },
             {
-              "topicId": "topic.1.1.recursion-dp",
-              "title": "Recursion to Dynamic Programming",
-              "understandSpec": "Overlapping subproblems, memoization, and table-driven iteration order.",
-              "signOffGate": "Converts a recursive Fibonacci into memoized and tabulated forms and compares costs",
+              "topicId": "topic.1.1.binary-search-edge-cases",
+              "title": "Binary Search Edge Cases",
+              "understandSpec": "the intuition, formal core, and boundary cases of binary Search Edge Cases",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.1.loop-invariants"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.two-pointer-patterns",
+              "title": "Two-Pointer Patterns",
+              "understandSpec": "the intuition, formal core, and boundary cases of two-Pointer Patterns",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.1.binary-search-edge-cases"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.sliding-window-invariants",
+              "title": "Sliding Window Invariants",
+              "understandSpec": "the intuition, formal core, and boundary cases of sliding Window Invariants",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.1.two-pointer-patterns"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "1.2",
+          "title": "Recursion & Induction",
+          "description": "Recursion & Induction within Thinking in Invariants: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.2.recursive-decomposition",
+              "title": "Recursive Decomposition",
+              "understandSpec": "the intuition, formal core, and boundary cases of recursive Decomposition",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.1.sliding-window-invariants"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.inheritance-of-correctness-by-induction",
+              "title": "Inheritance of Correctness by Induction",
+              "understandSpec": "the intuition, formal core, and boundary cases of inheritance of Correctness by Induction",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 40,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.2.recursive-decomposition"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.recursion-depth-tail-calls",
+              "title": "Recursion Depth & Tail Calls",
+              "understandSpec": "the intuition, formal core, and boundary cases of recursion Depth & Tail Calls",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.2.inheritance-of-correctness-by-induction"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.divide-and-conquer",
+              "title": "Divide and Conquer",
+              "understandSpec": "the intuition, formal core, and boundary cases of divide and Conquer",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.2.recursion-depth-tail-calls"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "1.3",
+          "title": "Complexity Literacy",
+          "description": "Complexity Literacy within Thinking in Invariants: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.3.growth-rate-intuition",
+              "title": "Growth Rate Intuition",
+              "understandSpec": "the intuition, formal core, and boundary cases of growth Rate Intuition",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.2.divide-and-conquer"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.amortized-analysis",
+              "title": "Amortized Analysis",
+              "understandSpec": "the intuition, formal core, and boundary cases of amortized Analysis",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.3.growth-rate-intuition"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.master-theorem-patterns",
+              "title": "Master Theorem Patterns",
+              "understandSpec": "the intuition, formal core, and boundary cases of master Theorem Patterns",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
               "estimatedMinutes": 45,
               "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": ["topic.1.1.loop-invariants"]
+              "prerequisiteTopicIds": [
+                "topic.1.3.amortized-analysis"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.space-time-trade-off-reading",
+              "title": "Space-Time Trade-off Reading",
+              "understandSpec": "the intuition, formal core, and boundary cases of space-Time Trade-off Reading",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 20,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.3.master-theorem-patterns"
+              ]
             }
           ]
         }
@@ -39,38 +177,529 @@
     },
     {
       "tierNumber": 2,
-      "title": "Graphs & Cost Models",
-      "description": "Traversal, shortest paths, and honest complexity accounting.",
+      "title": "Core Structures",
+      "description": "Tier 2 of Algorithms Intuition Starter: prerequisite-ordered depth from first principles to production cases.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "2.1",
-          "title": "Graph Algorithms",
-          "description": "BFS/DFS structure, Dijkstra preconditions, and union-find.",
+          "title": "Arrays, Strings & Hashing",
+          "description": "Arrays, Strings & Hashing within Core Structures: core mechanisms, failure modes, and trade-offs.",
           "topics": [
             {
-              "topicId": "topic.2.1.bfs-dfs",
-              "title": "BFS vs DFS Traversal Structure",
-              "understandSpec": "Frontier discipline, visited semantics, and when order matters more than reachability.",
-              "signOffGate": "Chooses BFS or DFS for three scenarios and defends each choice",
-              "estimatedMinutes": 40,
+              "topicId": "topic.2.1.hash-table-collisions",
+              "title": "Hash Table Collisions",
+              "understandSpec": "the idiomatic pattern for hash Table Collisions, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 35,
               "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
-              "prerequisiteTopicIds": ["topic.1.1.recursion-dp"]
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.3.space-time-trade-off-reading"
+              ]
             },
             {
-              "topicId": "topic.2.1.dijkstra-preconditions",
-              "title": "Dijkstra Preconditions & Failure Modes",
-              "understandSpec": "Why negative edges break the greedy invariant, with a minimal counterexample.",
-              "signOffGate": "Constructs a negative-edge counterexample where Dijkstra returns a wrong path",
+              "topicId": "topic.2.1.prefix-sums-difference-arrays",
+              "title": "Prefix Sums & Difference Arrays",
+              "understandSpec": "the idiomatic pattern for prefix Sums & Difference Arrays, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 50,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.1.hash-table-collisions"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.two-sum-family-patterns",
+              "title": "Two-Sum Family Patterns",
+              "understandSpec": "the idiomatic pattern for two-Sum Family Patterns, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 55,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.2.1.prefix-sums-difference-arrays"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.string-matching-intuition",
+              "title": "String Matching Intuition",
+              "understandSpec": "the idiomatic pattern for string Matching Intuition, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.1.two-sum-family-patterns"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "2.2",
+          "title": "Trees & Heaps",
+          "description": "Trees & Heaps within Core Structures: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.2.binary-search-tree-invariants",
+              "title": "Binary Search Tree Invariants",
+              "understandSpec": "how binary Search Tree Invariants works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.1.string-matching-intuition"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.heap-operations-priority-queues",
+              "title": "Heap Operations & Priority Queues",
+              "understandSpec": "how heap Operations & Priority Queues works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.2.binary-search-tree-invariants"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.trie-structure",
+              "title": "Trie Structure",
+              "understandSpec": "how trie Structure works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 50,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.2.heap-operations-priority-queues"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.segment-tree-queries",
+              "title": "Segment Tree Queries",
+              "understandSpec": "how segment Tree Queries works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.2.trie-structure"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "2.3",
+          "title": "Graphs Representations",
+          "description": "Graphs Representations within Core Structures: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.3.adjacency-lists-vs-matrices",
+              "title": "Adjacency Lists vs Matrices",
+              "understandSpec": "how adjacency Lists vs Matrices works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.2.segment-tree-queries"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.graph-traversal-state",
+              "title": "Graph Traversal State",
+              "understandSpec": "how graph Traversal State works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.3.adjacency-lists-vs-matrices"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.connected-components",
+              "title": "Connected Components",
+              "understandSpec": "how connected Components works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.3.graph-traversal-state"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.topological-ordering",
+              "title": "Topological Ordering",
+              "understandSpec": "how topological Ordering works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.3.connected-components"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 3,
+      "title": "Algorithms in Depth",
+      "description": "Tier 3 of Algorithms Intuition Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "3.1",
+          "title": "Searching & Sorting",
+          "description": "Searching & Sorting within Algorithms in Depth: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.1.comparison-sort-lower-bounds",
+              "title": "Comparison Sort Lower Bounds",
+              "understandSpec": "the intuition, formal core, and boundary cases of comparison Sort Lower Bounds",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 40,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.3.topological-ordering"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.quicksort-partitioning",
+              "title": "Quicksort Partitioning",
+              "understandSpec": "the intuition, formal core, and boundary cases of quicksort Partitioning",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 55,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.1.comparison-sort-lower-bounds"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.merge-sort-stability",
+              "title": "Merge Sort Stability",
+              "understandSpec": "the intuition, formal core, and boundary cases of merge Sort Stability",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 50,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.1.quicksort-partitioning"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.counting-radix-intuition",
+              "title": "Counting & Radix Intuition",
+              "understandSpec": "the intuition, formal core, and boundary cases of counting & Radix Intuition",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 50,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.1.merge-sort-stability"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "3.2",
+          "title": "Dynamic Programming",
+          "description": "Dynamic Programming within Algorithms in Depth: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.2.overlapping-subproblems",
+              "title": "Overlapping Subproblems",
+              "understandSpec": "the intuition, formal core, and boundary cases of overlapping Subproblems",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 55,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.1.counting-radix-intuition"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.memoization-to-tabulation",
+              "title": "Memoization to Tabulation",
+              "understandSpec": "the intuition, formal core, and boundary cases of memoization to Tabulation",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 50,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.2.overlapping-subproblems"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.knapsack-family",
+              "title": "Knapsack Family",
+              "understandSpec": "the intuition, formal core, and boundary cases of knapsack Family",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 65,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.2.memoization-to-tabulation"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.edit-distance-dp",
+              "title": "Edit Distance DP",
+              "understandSpec": "the intuition, formal core, and boundary cases of edit Distance DP",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
               "estimatedMinutes": 40,
               "epistemicType": "formal-math",
               "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": ["topic.2.1.bfs-dfs"]
+              "prerequisiteTopicIds": [
+                "topic.3.2.knapsack-family"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "3.3",
+          "title": "Greedy & Shortest Paths",
+          "description": "Greedy & Shortest Paths within Algorithms in Depth: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.3.greedy-choice-proofs",
+              "title": "Greedy Choice Proofs",
+              "understandSpec": "the intuition, formal core, and boundary cases of greedy Choice Proofs",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 40,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.2.edit-distance-dp"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.dijkstra-preconditions-counterexamples",
+              "title": "Dijkstra Preconditions & Counterexamples",
+              "understandSpec": "the intuition, formal core, and boundary cases of dijkstra Preconditions & Counterexamples",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 45,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.3.greedy-choice-proofs"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.bellman-ford-relaxation",
+              "title": "Bellman-Ford Relaxation",
+              "understandSpec": "the intuition, formal core, and boundary cases of bellman-Ford Relaxation",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 65,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.3.dijkstra-preconditions-counterexamples"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.minimum-spanning-trees",
+              "title": "Minimum Spanning Trees",
+              "understandSpec": "the intuition, formal core, and boundary cases of minimum Spanning Trees",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 50,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.3.bellman-ford-relaxation"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 4,
+      "title": "Advanced & Practice",
+      "description": "Tier 4 of Algorithms Intuition Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "4.1",
+          "title": "Advanced Patterns",
+          "description": "Advanced Patterns within Advanced & Practice: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.1.union-find-with-path-compression",
+              "title": "Union-Find with Path Compression",
+              "understandSpec": "the idiomatic pattern for union-Find with Path Compression, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 50,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.3.minimum-spanning-trees"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.backtracking-search",
+              "title": "Backtracking Search",
+              "understandSpec": "the idiomatic pattern for backtracking Search, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 70,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.1.union-find-with-path-compression"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.binary-lifting",
+              "title": "Binary Lifting",
+              "understandSpec": "the idiomatic pattern for binary Lifting, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 70,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.4.1.backtracking-search"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.monotonic-stack-patterns",
+              "title": "Monotonic Stack Patterns",
+              "understandSpec": "the idiomatic pattern for monotonic Stack Patterns, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 50,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.1.binary-lifting"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "4.2",
+          "title": "Algorithm Design Process",
+          "description": "Algorithm Design Process within Advanced & Practice: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.2.restate-plan-code-test-loop",
+              "title": "Restate-Plan-Code-Test Loop",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for restate-Plan-Code-Test Loop",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.1.monotonic-stack-patterns"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.brute-force-first-then-optimize",
+              "title": "Brute Force First, Then Optimize",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for brute Force First, Then Optimize",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.2.restate-plan-code-test-loop"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.pattern-recognition-drills",
+              "title": "Pattern Recognition Drills",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for pattern Recognition Drills",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 70,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.brute-force-first-then-optimize"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.timed-practice-review",
+              "title": "Timed Practice & Review",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for timed Practice & Review",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.2.pattern-recognition-drills"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "4.3",
+          "title": "Capstone Problems",
+          "description": "Capstone Problems within Advanced & Practice: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.3.lru-cache-implementation",
+              "title": "LRU Cache Implementation",
+              "understandSpec": "the idiomatic pattern for LRU Cache Implementation, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 50,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.4.2.timed-practice-review"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.shortest-path-service-design",
+              "title": "Shortest Path Service Design",
+              "understandSpec": "the idiomatic pattern for shortest Path Service Design, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 55,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.3.lru-cache-implementation"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.scheduling-optimizer",
+              "title": "Scheduling Optimizer",
+              "understandSpec": "the idiomatic pattern for scheduling Optimizer, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 60,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.4.3.shortest-path-service-design"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.interview-circuit-practice",
+              "title": "Interview Circuit Practice",
+              "understandSpec": "the idiomatic pattern for interview Circuit Practice, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 60,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.3.scheduling-optimizer"
+              ]
             }
           ]
         }
       ]
     }
-  ]
+  ],
+  "totalEstimatedMinutes": 2185
 }

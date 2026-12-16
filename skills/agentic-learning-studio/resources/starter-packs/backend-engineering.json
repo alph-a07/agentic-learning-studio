@@ -1,0 +1,705 @@
+{
+  "courseTitle": "Backend Engineering Starter",
+  "domainPack": "backend-engineering",
+  "tiers": [
+    {
+      "tierNumber": 1,
+      "title": "API Foundations",
+      "description": "Tier 1 of Backend Engineering Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "1.1",
+          "title": "API Design & Contracts",
+          "description": "API Design & Contracts within API Foundations: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.1.rest-resource-design",
+              "title": "REST Resource Design",
+              "understandSpec": "the idiomatic pattern for REST Resource Design, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 20,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": []
+            },
+            {
+              "topicId": "topic.1.1.idempotent-writes",
+              "title": "Idempotent Writes",
+              "understandSpec": "the idiomatic pattern for idempotent Writes, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.1.rest-resource-design"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.api-error-models",
+              "title": "API Error Models",
+              "understandSpec": "the idiomatic pattern for API Error Models, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.1.idempotent-writes"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.versioning-deprecation",
+              "title": "Versioning & Deprecation",
+              "understandSpec": "the idiomatic pattern for versioning & Deprecation, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 20,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.1.api-error-models"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "1.2",
+          "title": "AuthN/AuthZ for APIs",
+          "description": "AuthN/AuthZ for APIs within API Foundations: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.2.oauth2-oidc-flows",
+              "title": "OAuth2 & OIDC Flows",
+              "understandSpec": "how OAuth2 & OIDC Flows works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.1.versioning-deprecation"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.api-key-rotation",
+              "title": "API Key Rotation",
+              "understandSpec": "how API Key Rotation works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.2.oauth2-oidc-flows"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.scoped-authorization",
+              "title": "Scoped Authorization",
+              "understandSpec": "how scoped Authorization works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.2.api-key-rotation"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.rate-limiting-by-client",
+              "title": "Rate Limiting by Client",
+              "understandSpec": "how rate Limiting by Client works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.2.scoped-authorization"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "1.3",
+          "title": "API Performance",
+          "description": "API Performance within API Foundations: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.3.cursor-pagination-patterns",
+              "title": "Cursor Pagination Patterns",
+              "understandSpec": "how cursor Pagination Patterns works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.2.rate-limiting-by-client"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.request-validation",
+              "title": "Request Validation",
+              "understandSpec": "how request Validation works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.3.cursor-pagination-patterns"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.compression-caching-headers",
+              "title": "Compression & Caching Headers",
+              "understandSpec": "how compression & Caching Headers works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.3.request-validation"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.bff-aggregation-patterns",
+              "title": "BFF Aggregation Patterns",
+              "understandSpec": "how BFF Aggregation Patterns works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 20,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.3.compression-caching-headers"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 2,
+      "title": "Data Layer",
+      "description": "Tier 2 of Backend Engineering Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "2.1",
+          "title": "OLTP Data Modeling",
+          "description": "OLTP Data Modeling within Data Layer: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.1.sql-modeling-for-oltp",
+              "title": "SQL Modeling for OLTP",
+              "understandSpec": "how SQL Modeling for OLTP works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.3.bff-aggregation-patterns"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.indexing-strategies",
+              "title": "Indexing Strategies",
+              "understandSpec": "how indexing Strategies works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 50,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.1.sql-modeling-for-oltp"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.transactions-isolation-levels",
+              "title": "Transactions & Isolation Levels",
+              "understandSpec": "how transactions & Isolation Levels works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 55,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.1.indexing-strategies"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.n-1-query-discipline",
+              "title": "N+1 & Query Discipline",
+              "understandSpec": "how N+1 & Query Discipline works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.1.transactions-isolation-levels"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "2.2",
+          "title": "Caching Systems",
+          "description": "Caching Systems within Data Layer: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.2.cache-aside-ttl-design",
+              "title": "Cache-Aside & TTL Design",
+              "understandSpec": "how cache-Aside & TTL Design works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.1.n-1-query-discipline"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.cache-stampede-protection",
+              "title": "Cache Stampede Protection",
+              "understandSpec": "how cache Stampede Protection works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.2.cache-aside-ttl-design"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.distributed-cache-coherence",
+              "title": "Distributed Cache Coherence",
+              "understandSpec": "how distributed Cache Coherence works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 55,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.2.cache-stampede-protection"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.cdn-rules-for-apis",
+              "title": "CDN Rules for APIs",
+              "understandSpec": "how CDN Rules for APIs works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.2.distributed-cache-coherence"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "2.3",
+          "title": "Async Processing",
+          "description": "Async Processing within Data Layer: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.3.job-queues-workers",
+              "title": "Job Queues & Workers",
+              "understandSpec": "how job Queues & Workers works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.2.cdn-rules-for-apis"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.webhooks-delivery-guarantees",
+              "title": "Webhooks & Delivery Guarantees",
+              "understandSpec": "how webhooks & Delivery Guarantees works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.3.job-queues-workers"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.event-driven-crud",
+              "title": "Event-Driven CRUD",
+              "understandSpec": "how event-Driven CRUD works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.3.webhooks-delivery-guarantees"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.scheduled-work-cron-safety",
+              "title": "Scheduled Work & Cron Safety",
+              "understandSpec": "how scheduled Work & Cron Safety works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.3.event-driven-crud"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 3,
+      "title": "Reliability & Observability",
+      "description": "Tier 3 of Backend Engineering Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "3.1",
+          "title": "Failure Handling",
+          "description": "Failure Handling within Reliability & Observability: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.1.timeouts-bounded-retries",
+              "title": "Timeouts & Bounded Retries",
+              "understandSpec": "how timeouts & Bounded Retries works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 50,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.3.scheduled-work-cron-safety"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.circuit-breakers-bulkheads",
+              "title": "Circuit Breakers & Bulkheads",
+              "understandSpec": "how circuit Breakers & Bulkheads works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.1.timeouts-bounded-retries"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.graceful-shutdown",
+              "title": "Graceful Shutdown",
+              "understandSpec": "how graceful Shutdown works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 55,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.1.circuit-breakers-bulkheads"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.health-readiness-probes",
+              "title": "Health & Readiness Probes",
+              "understandSpec": "how health & Readiness Probes works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.1.graceful-shutdown"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "3.2",
+          "title": "Observability",
+          "description": "Observability within Reliability & Observability: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.2.structured-logging",
+              "title": "Structured Logging",
+              "understandSpec": "the idiomatic pattern for structured Logging, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 50,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.1.health-readiness-probes"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.metrics-golden-signals",
+              "title": "Metrics & Golden Signals",
+              "understandSpec": "the idiomatic pattern for metrics & Golden Signals, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 45,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.2.structured-logging"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.distributed-tracing",
+              "title": "Distributed Tracing",
+              "understandSpec": "the idiomatic pattern for distributed Tracing, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 65,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.2.metrics-golden-signals"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.alerting-on-slo-burn-rate",
+              "title": "Alerting on SLO Burn Rate",
+              "understandSpec": "the idiomatic pattern for alerting on SLO Burn Rate, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 45,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.2.distributed-tracing"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "3.3",
+          "title": "Backend Security",
+          "description": "Backend Security within Reliability & Observability: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.3.input-validation-at-boundaries",
+              "title": "Input Validation at Boundaries",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for input Validation at Boundaries",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 50,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.2.alerting-on-slo-burn-rate"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.secrets-management",
+              "title": "Secrets Management",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for secrets Management",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.3.input-validation-at-boundaries"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.ssrf-injection-defense",
+              "title": "SSRF & Injection Defense",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for SSRF & Injection Defense",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 50,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.3.secrets-management"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.audit-logging",
+              "title": "Audit Logging",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for audit Logging",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 45,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.3.ssrf-injection-defense"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 4,
+      "title": "Scale & Evolution",
+      "description": "Tier 4 of Backend Engineering Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "4.1",
+          "title": "Scaling Services",
+          "description": "Scaling Services within Scale & Evolution: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.1.stateless-service-design",
+              "title": "Stateless Service Design",
+              "understandSpec": "how stateless Service Design works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 50,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.3.audit-logging"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.horizontal-scaling-bottlenecks",
+              "title": "Horizontal Scaling Bottlenecks",
+              "understandSpec": "how horizontal Scaling Bottlenecks works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 65,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.4.1.stateless-service-design"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.database-sharding",
+              "title": "Database Sharding",
+              "understandSpec": "how database Sharding works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 65,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.1.horizontal-scaling-bottlenecks"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.multi-region-active-passive",
+              "title": "Multi-Region Active-Passive",
+              "understandSpec": "how multi-Region Active-Passive works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 65,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.4.1.database-sharding"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "4.2",
+          "title": "Evolution & Releases",
+          "description": "Evolution & Releases within Scale & Evolution: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.2.strangler-fig-migrations",
+              "title": "Strangler-Fig Migrations",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for strangler-Fig Migrations",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 50,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.1.multi-region-active-passive"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.backward-compatible-releases",
+              "title": "Backward-Compatible Releases",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for backward-Compatible Releases",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.2.strangler-fig-migrations"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.feature-flags-kill-switches",
+              "title": "Feature Flags & Kill Switches",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for feature Flags & Kill Switches",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.backward-compatible-releases"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.postmortems-that-change-systems",
+              "title": "Postmortems That Change Systems",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for postmortems That Change Systems",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.2.feature-flags-kill-switches"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "4.3",
+          "title": "Production Case Studies",
+          "description": "Production Case Studies within Scale & Evolution: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.3.payment-api-idempotency",
+              "title": "Payment API Idempotency",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for payment API Idempotency",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.postmortems-that-change-systems"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.chat-fan-out-at-scale",
+              "title": "Chat Fan-Out at Scale",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for chat Fan-Out at Scale",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 60,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.3.payment-api-idempotency"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.file-upload-pipelines",
+              "title": "File Upload Pipelines",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for file Upload Pipelines",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.3.chat-fan-out-at-scale"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.multi-tenant-saas-isolation",
+              "title": "Multi-Tenant SaaS Isolation",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for multi-Tenant SaaS Isolation",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.3.file-upload-pipelines"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "totalEstimatedMinutes": 2175
+}

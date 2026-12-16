@@ -1,0 +1,705 @@
+{
+  "courseTitle": "Operating Systems Starter",
+  "domainPack": "operating-systems",
+  "tiers": [
+    {
+      "tierNumber": 1,
+      "title": "Core Mechanisms",
+      "description": "Tier 1 of Operating Systems Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "1.1",
+          "title": "Processes & Scheduling",
+          "description": "Processes & Scheduling within Core Mechanisms: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.1.process-lifecycle-fork-exec",
+              "title": "Process Lifecycle & Fork/Exec",
+              "understandSpec": "how process Lifecycle & Fork/Exec works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": []
+            },
+            {
+              "topicId": "topic.1.1.context-switch-costs",
+              "title": "Context Switch Costs",
+              "understandSpec": "how context Switch Costs works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.1.process-lifecycle-fork-exec"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.scheduling-policies-fairness",
+              "title": "Scheduling Policies & Fairness",
+              "understandSpec": "how scheduling Policies & Fairness works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.1.context-switch-costs"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.priority-inversion-inheritance",
+              "title": "Priority Inversion & Inheritance",
+              "understandSpec": "how priority Inversion & Inheritance works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 20,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.1.scheduling-policies-fairness"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "1.2",
+          "title": "Virtual Memory",
+          "description": "Virtual Memory within Core Mechanisms: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.2.page-tables-tlb",
+              "title": "Page Tables & TLB",
+              "understandSpec": "the intuition, formal core, and boundary cases of page Tables & TLB",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.1.priority-inversion-inheritance"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.demand-paging-page-faults",
+              "title": "Demand Paging & Page Faults",
+              "understandSpec": "the intuition, formal core, and boundary cases of demand Paging & Page Faults",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 40,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.2.page-tables-tlb"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.working-sets-thrashing",
+              "title": "Working Sets & Thrashing",
+              "understandSpec": "the intuition, formal core, and boundary cases of working Sets & Thrashing",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.2.demand-paging-page-faults"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.memory-mapped-files",
+              "title": "Memory-Mapped Files",
+              "understandSpec": "the intuition, formal core, and boundary cases of memory-Mapped Files",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.2.working-sets-thrashing"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "1.3",
+          "title": "System Calls & Kernels",
+          "description": "System Calls & Kernels within Core Mechanisms: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.3.syscall-overhead-batching",
+              "title": "Syscall Overhead & Batching",
+              "understandSpec": "how syscall Overhead & Batching works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.2.memory-mapped-files"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.monolithic-vs-microkernel-trade-offs",
+              "title": "Monolithic vs Microkernel Trade-offs",
+              "understandSpec": "how monolithic vs Microkernel Trade-offs works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.3.syscall-overhead-batching"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.signals-interrupt-handling",
+              "title": "Signals & Interrupt Handling",
+              "understandSpec": "how signals & Interrupt Handling works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.3.monolithic-vs-microkernel-trade-offs"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.kernel-observability-with-ebpf",
+              "title": "Kernel Observability with eBPF",
+              "understandSpec": "how kernel Observability with eBPF works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.3.signals-interrupt-handling"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 2,
+      "title": "Concurrency & Files",
+      "description": "Tier 2 of Operating Systems Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "2.1",
+          "title": "Synchronization",
+          "description": "Synchronization within Concurrency & Files: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.1.mutexes-condition-variables",
+              "title": "Mutexes & Condition Variables",
+              "understandSpec": "the idiomatic pattern for mutexes & Condition Variables, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.3.kernel-observability-with-ebpf"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.semaphores-readers-writer-locks",
+              "title": "Semaphores & Readers-Writer Locks",
+              "understandSpec": "the idiomatic pattern for semaphores & Readers-Writer Locks, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 40,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.1.mutexes-condition-variables"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.lock-free-data-structures",
+              "title": "Lock-Free Data Structures",
+              "understandSpec": "the idiomatic pattern for lock-Free Data Structures, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 45,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.2.1.semaphores-readers-writer-locks"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.race-conditions-memory-models",
+              "title": "Race Conditions & Memory Models",
+              "understandSpec": "the idiomatic pattern for race Conditions & Memory Models, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 45,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.1.lock-free-data-structures"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "2.2",
+          "title": "Filesystems",
+          "description": "Filesystems within Concurrency & Files: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.2.inodes-directory-entries",
+              "title": "Inodes & Directory Entries",
+              "understandSpec": "how inodes & Directory Entries works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.1.race-conditions-memory-models"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.journaling-crash-consistency",
+              "title": "Journaling & Crash Consistency",
+              "understandSpec": "how journaling & Crash Consistency works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.2.inodes-directory-entries"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.page-cache-writeback",
+              "title": "Page Cache & Writeback",
+              "understandSpec": "how page Cache & Writeback works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 50,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.2.journaling-crash-consistency"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.copy-on-write-filesystems",
+              "title": "Copy-on-Write Filesystems",
+              "understandSpec": "how copy-on-Write Filesystems works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.2.page-cache-writeback"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "2.3",
+          "title": "IO & Devices",
+          "description": "IO & Devices within Concurrency & Files: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.3.block-layer-io-schedulers",
+              "title": "Block Layer & IO Schedulers",
+              "understandSpec": "how block Layer & IO Schedulers works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.2.copy-on-write-filesystems"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.dma-interrupt-coalescing",
+              "title": "DMA & Interrupt Coalescing",
+              "understandSpec": "how DMA & Interrupt Coalescing works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.3.block-layer-io-schedulers"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.zero-copy-networking-paths",
+              "title": "Zero-Copy Networking Paths",
+              "understandSpec": "how zero-Copy Networking Paths works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 50,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.3.dma-interrupt-coalescing"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.storage-latency-accounting",
+              "title": "Storage Latency Accounting",
+              "understandSpec": "how storage Latency Accounting works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.3.zero-copy-networking-paths"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 3,
+      "title": "Modern OS Topics",
+      "description": "Tier 3 of Operating Systems Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "3.1",
+          "title": "Containers & Namespaces",
+          "description": "Containers & Namespaces within Modern OS Topics: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.1.namespaces-cgroups",
+              "title": "Namespaces & cgroups",
+              "understandSpec": "how namespaces & cgroups works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.3.storage-latency-accounting"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.overlay-filesystems",
+              "title": "Overlay Filesystems",
+              "understandSpec": "how overlay Filesystems works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 60,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.1.namespaces-cgroups"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.seccomp-capability-drops",
+              "title": "Seccomp & Capability Drops",
+              "understandSpec": "how seccomp & Capability Drops works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 60,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.1.overlay-filesystems"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.container-startup-costs",
+              "title": "Container Startup Costs",
+              "understandSpec": "how container Startup Costs works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 55,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.1.seccomp-capability-drops"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "3.2",
+          "title": "Virtualization",
+          "description": "Virtualization within Modern OS Topics: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.2.hypervisors-type-1-vs-2",
+              "title": "Hypervisors Type 1 vs 2",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for hypervisors Type 1 vs 2",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.1.container-startup-costs"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.live-migration-mechanics",
+              "title": "Live Migration Mechanics",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for live Migration Mechanics",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 45,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.2.hypervisors-type-1-vs-2"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.para-virtualized-device-drivers",
+              "title": "Para-Virtualized Device Drivers",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for para-Virtualized Device Drivers",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.2.live-migration-mechanics"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.vm-escape-surface",
+              "title": "VM Escape Surface",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for VM Escape Surface",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 45,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.2.para-virtualized-device-drivers"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "3.3",
+          "title": "Real-Time & Embedded",
+          "description": "Real-Time & Embedded within Modern OS Topics: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.3.deadline-scheduling",
+              "title": "Deadline Scheduling",
+              "understandSpec": "the intuition, formal core, and boundary cases of deadline Scheduling",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 55,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.2.vm-escape-surface"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.interrupt-latency-budgets",
+              "title": "Interrupt Latency Budgets",
+              "understandSpec": "the intuition, formal core, and boundary cases of interrupt Latency Budgets",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 50,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.3.deadline-scheduling"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.memory-locking-for-determinism",
+              "title": "Memory Locking for Determinism",
+              "understandSpec": "the intuition, formal core, and boundary cases of memory Locking for Determinism",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 60,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.3.interrupt-latency-budgets"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.power-management-states",
+              "title": "Power Management States",
+              "understandSpec": "the intuition, formal core, and boundary cases of power Management States",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 55,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.3.memory-locking-for-determinism"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 4,
+      "title": "Case Studies & Labs",
+      "description": "Tier 4 of Operating Systems Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "4.1",
+          "title": "Performance Investigations",
+          "description": "Performance Investigations within Case Studies & Labs: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.1.cpu-saturation-diagnosis",
+              "title": "CPU Saturation Diagnosis",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind CPU Saturation Diagnosis",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 50,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.3.power-management-states"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.io-wait-vs-cpu-bound-workloads",
+              "title": "IO Wait vs CPU Bound Workloads",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind IO Wait vs CPU Bound Workloads",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 65,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.1.cpu-saturation-diagnosis"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.memory-pressure-postmortems",
+              "title": "Memory Pressure Postmortems",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind memory Pressure Postmortems",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 75,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.4.1.io-wait-vs-cpu-bound-workloads"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.latency-tracing-with-ebpf",
+              "title": "Latency Tracing with eBPF",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind latency Tracing with eBPF",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 55,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.1.memory-pressure-postmortems"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "4.2",
+          "title": "Kernel Case Studies",
+          "description": "Kernel Case Studies within Case Studies & Labs: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.2.threading-model-choices",
+              "title": "Threading Model Choices",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for threading Model Choices",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.1.latency-tracing-with-ebpf"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.filesystem-corruption-recovery",
+              "title": "Filesystem Corruption Recovery",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for filesystem Corruption Recovery",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.2.threading-model-choices"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.scheduler-tuning-trade-offs",
+              "title": "Scheduler Tuning Trade-offs",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for scheduler Tuning Trade-offs",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 75,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.filesystem-corruption-recovery"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.zero-copy-video-pipeline",
+              "title": "Zero-Copy Video Pipeline",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for zero-Copy Video Pipeline",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 50,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.2.scheduler-tuning-trade-offs"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "4.3",
+          "title": "Capstone Exercises",
+          "description": "Capstone Exercises within Case Studies & Labs: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.3.build-a-tiny-scheduler-simulator",
+              "title": "Build a Tiny Scheduler Simulator",
+              "understandSpec": "the idiomatic pattern for build a Tiny Scheduler Simulator, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 50,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.4.2.zero-copy-video-pipeline"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.implement-a-page-replacement-lab",
+              "title": "Implement a Page Replacement Lab",
+              "understandSpec": "the idiomatic pattern for implement a Page Replacement Lab, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 55,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.3.build-a-tiny-scheduler-simulator"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.race-detector-hunt",
+              "title": "Race Detector Hunt",
+              "understandSpec": "the idiomatic pattern for race Detector Hunt, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 70,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.4.3.implement-a-page-replacement-lab"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.add-a-syscall-to-a-teaching-kernel",
+              "title": "Add a Syscall to a Teaching Kernel",
+              "understandSpec": "the idiomatic pattern for add a Syscall to a Teaching Kernel, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 60,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.3.race-detector-hunt"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "totalEstimatedMinutes": 2255
+}

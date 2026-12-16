@@ -1,0 +1,705 @@
+{
+  "courseTitle": "Mobile Development Starter",
+  "domainPack": "mobile-development",
+  "tiers": [
+    {
+      "tierNumber": 1,
+      "title": "Platform Foundations",
+      "description": "Tier 1 of Mobile Development Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "1.1",
+          "title": "Lifecycle & Navigation",
+          "description": "Lifecycle & Navigation within Platform Foundations: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.1.app-lifecycle-process-death",
+              "title": "App Lifecycle & Process Death",
+              "understandSpec": "how app Lifecycle & Process Death works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": []
+            },
+            {
+              "topicId": "topic.1.1.mobile-ui-toolkits-compared",
+              "title": "Mobile UI Toolkits Compared",
+              "understandSpec": "how mobile UI Toolkits Compared works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.1.app-lifecycle-process-death"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.navigation-architecture",
+              "title": "Navigation Architecture",
+              "understandSpec": "how navigation Architecture works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.1.mobile-ui-toolkits-compared"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.state-survival-across-recreation",
+              "title": "State Survival Across Recreation",
+              "understandSpec": "how state Survival Across Recreation works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 20,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.1.navigation-architecture"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "1.2",
+          "title": "Local Data",
+          "description": "Local Data within Platform Foundations: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.2.on-device-databases",
+              "title": "On-Device Databases",
+              "understandSpec": "how on-Device Databases works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.1.state-survival-across-recreation"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.preferences-secure-storage",
+              "title": "Preferences & Secure Storage",
+              "understandSpec": "how preferences & Secure Storage works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.2.on-device-databases"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.file-storage-media-caching",
+              "title": "File Storage & Media Caching",
+              "understandSpec": "how file Storage & Media Caching works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.2.preferences-secure-storage"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.background-work-constraints",
+              "title": "Background Work Constraints",
+              "understandSpec": "how background Work Constraints works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.2.file-storage-media-caching"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "1.3",
+          "title": "Mobile Networking",
+          "description": "Mobile Networking within Platform Foundations: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.3.intermittent-connectivity-handling",
+              "title": "Intermittent Connectivity Handling",
+              "understandSpec": "how intermittent Connectivity Handling works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.2.background-work-constraints"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.retry-backoff-on-mobile-networks",
+              "title": "Retry & Backoff on Mobile Networks",
+              "understandSpec": "how retry & Backoff on Mobile Networks works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.3.intermittent-connectivity-handling"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.push-notification-pipelines",
+              "title": "Push Notification Pipelines",
+              "understandSpec": "how push Notification Pipelines works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.3.retry-backoff-on-mobile-networks"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.deep-links-app-links",
+              "title": "Deep Links & App Links",
+              "understandSpec": "how deep Links & App Links works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.3.push-notification-pipelines"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 2,
+      "title": "Offline & Performance",
+      "description": "Tier 2 of Mobile Development Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "2.1",
+          "title": "Offline-First Systems",
+          "description": "Offline-First Systems within Offline & Performance: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.1.offline-first-sync-engines",
+              "title": "Offline-First Sync Engines",
+              "understandSpec": "how offline-First Sync Engines works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.3.deep-links-app-links"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.conflict-resolution-strategies",
+              "title": "Conflict Resolution Strategies",
+              "understandSpec": "how conflict Resolution Strategies works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.1.offline-first-sync-engines"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.delta-sync-compression",
+              "title": "Delta Sync & Compression",
+              "understandSpec": "how delta Sync & Compression works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.1.conflict-resolution-strategies"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.local-schema-migrations",
+              "title": "Local Schema Migrations",
+              "understandSpec": "how local Schema Migrations works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.1.delta-sync-compression"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "2.2",
+          "title": "Performance Engineering",
+          "description": "Performance Engineering within Offline & Performance: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.2.cold-start-optimization",
+              "title": "Cold Start Optimization",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind cold Start Optimization",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 45,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.1.local-schema-migrations"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.frame-rendering-jank",
+              "title": "Frame Rendering & Jank",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind frame Rendering & Jank",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 45,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.2.cold-start-optimization"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.memory-pressure-leak-hunting",
+              "title": "Memory Pressure & Leak Hunting",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind memory Pressure & Leak Hunting",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 50,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.2.frame-rendering-jank"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.battery-aware-background-work",
+              "title": "Battery-Aware Background Work",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind battery-Aware Background Work",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 35,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.2.memory-pressure-leak-hunting"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "2.3",
+          "title": "Quality Engineering",
+          "description": "Quality Engineering within Offline & Performance: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.3.ui-testing-on-devices",
+              "title": "UI Testing on Devices",
+              "understandSpec": "the idiomatic pattern for UI Testing on Devices, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.2.2.battery-aware-background-work"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.device-farms-ci",
+              "title": "Device Farms & CI",
+              "understandSpec": "the idiomatic pattern for device Farms & CI, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 40,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.3.ui-testing-on-devices"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.crash-reporting-symbolication",
+              "title": "Crash Reporting & Symbolication",
+              "understandSpec": "the idiomatic pattern for crash Reporting & Symbolication, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 55,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.2.3.device-farms-ci"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.beta-testing-funnels",
+              "title": "Beta Testing Funnels",
+              "understandSpec": "the idiomatic pattern for beta Testing Funnels, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.3.crash-reporting-symbolication"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 3,
+      "title": "Trust & Release",
+      "description": "Tier 3 of Mobile Development Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "3.1",
+          "title": "Mobile Security",
+          "description": "Mobile Security within Trust & Release: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.1.secure-storage-keychains",
+              "title": "Secure Storage & Keychains",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for secure Storage & Keychains",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 50,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.3.beta-testing-funnels"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.certificate-pinning",
+              "title": "Certificate Pinning",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for certificate Pinning",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 60,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.1.secure-storage-keychains"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.privacy-permission-ux",
+              "title": "Privacy Permission UX",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for privacy Permission UX",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.1.certificate-pinning"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.app-attestation",
+              "title": "App Attestation",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for app Attestation",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.1.privacy-permission-ux"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "3.2",
+          "title": "Release Engineering",
+          "description": "Release Engineering within Trust & Release: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.2.signing-store-requirements",
+              "title": "Signing & Store Requirements",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for signing & Store Requirements",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 40,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.1.app-attestation"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.staged-rollouts",
+              "title": "Staged Rollouts",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for staged Rollouts",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 60,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.2.signing-store-requirements"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.feature-flags-on-mobile",
+              "title": "Feature Flags on Mobile",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for feature Flags on Mobile",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.2.staged-rollouts"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.hotfix-emergency-release-paths",
+              "title": "Hotfix & Emergency Release Paths",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for hotfix & Emergency Release Paths",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 40,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.2.feature-flags-on-mobile"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "3.3",
+          "title": "Engagement Systems",
+          "description": "Engagement Systems within Trust & Release: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.3.push-permission-priming",
+              "title": "Push Permission Priming",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind push Permission Priming",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 55,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.2.hotfix-emergency-release-paths"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.in-app-purchases",
+              "title": "In-App Purchases",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind in-App Purchases",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 45,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.3.push-permission-priming"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.subscriptions-entitlements",
+              "title": "Subscriptions & Entitlements",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind subscriptions & Entitlements",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 50,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.3.in-app-purchases"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.attribution-analytics-privacy",
+              "title": "Attribution & Analytics Privacy",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind attribution & Analytics Privacy",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 55,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.3.subscriptions-entitlements"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 4,
+      "title": "Advanced Mobile",
+      "description": "Tier 4 of Mobile Development Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "4.1",
+          "title": "Platform Strategy",
+          "description": "Platform Strategy within Advanced Mobile: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.1.cross-platform-trade-offs",
+              "title": "Cross-Platform Trade-offs",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for cross-Platform Trade-offs",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.3.attribution-analytics-privacy"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.native-interop-performance-bridges",
+              "title": "Native Interop & Performance Bridges",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for native Interop & Performance Bridges",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.1.cross-platform-trade-offs"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.on-device-machine-learning",
+              "title": "On-Device Machine Learning",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for on-Device Machine Learning",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 70,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.1.native-interop-performance-bridges"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.foldables-large-screen-layouts",
+              "title": "Foldables & Large-Screen Layouts",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for foldables & Large-Screen Layouts",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 50,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.1.on-device-machine-learning"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "4.2",
+          "title": "Extended Surfaces",
+          "description": "Extended Surfaces within Advanced Mobile: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.2.wearables-companion-devices",
+              "title": "Wearables & Companion Devices",
+              "understandSpec": "how wearables & Companion Devices works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 55,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.1.foldables-large-screen-layouts"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.automotive-tv-surfaces",
+              "title": "Automotive & TV Surfaces",
+              "understandSpec": "how automotive & TV Surfaces works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 55,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.4.2.wearables-companion-devices"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.background-audio-media-sessions",
+              "title": "Background Audio & Media Sessions",
+              "understandSpec": "how background Audio & Media Sessions works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 65,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.automotive-tv-surfaces"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.location-aware-features",
+              "title": "Location-Aware Features",
+              "understandSpec": "how location-Aware Features works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 65,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.4.2.background-audio-media-sessions"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "4.3",
+          "title": "Production Case Studies",
+          "description": "Production Case Studies within Advanced Mobile: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.3.banking-app-offline-mode",
+              "title": "Banking App Offline Mode",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for banking App Offline Mode",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 50,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.location-aware-features"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.photo-upload-at-scale",
+              "title": "Photo Upload at Scale",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for photo Upload at Scale",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 60,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.3.banking-app-offline-mode"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.real-time-chat-on-mobile",
+              "title": "Real-Time Chat on Mobile",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for real-Time Chat on Mobile",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 60,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.3.photo-upload-at-scale"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.super-app-modularity",
+              "title": "Super-App Modularity",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for super-App Modularity",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 50,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.3.real-time-chat-on-mobile"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "totalEstimatedMinutes": 2220
+}

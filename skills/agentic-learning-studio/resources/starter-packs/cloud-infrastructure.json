@@ -1,0 +1,705 @@
+{
+  "courseTitle": "Cloud Infrastructure Starter",
+  "domainPack": "cloud-infrastructure",
+  "tiers": [
+    {
+      "tierNumber": 1,
+      "title": "Cloud Foundations",
+      "description": "Tier 1 of Cloud Infrastructure Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "1.1",
+          "title": "Networks & Identity",
+          "description": "Networks & Identity within Cloud Foundations: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.1.vpc-subnet-design",
+              "title": "VPC & Subnet Design",
+              "understandSpec": "how VPC & Subnet Design works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": []
+            },
+            {
+              "topicId": "topic.1.1.security-groups-nacls",
+              "title": "Security Groups & NACLs",
+              "understandSpec": "how security Groups & NACLs works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.1.vpc-subnet-design"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.iam-least-privilege-design",
+              "title": "IAM Least-Privilege Design",
+              "understandSpec": "how IAM Least-Privilege Design works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.1.security-groups-nacls"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.private-connectivity-patterns",
+              "title": "Private Connectivity Patterns",
+              "understandSpec": "how private Connectivity Patterns works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.1.iam-least-privilege-design"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "1.2",
+          "title": "Infrastructure as Code",
+          "description": "Infrastructure as Code within Cloud Foundations: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.2.terraform-style-workflows",
+              "title": "Terraform-Style Workflows",
+              "understandSpec": "the idiomatic pattern for terraform-Style Workflows, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.1.private-connectivity-patterns"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.state-drift-management",
+              "title": "State & Drift Management",
+              "understandSpec": "the idiomatic pattern for state & Drift Management, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.2.terraform-style-workflows"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.module-design-for-reuse",
+              "title": "Module Design for Reuse",
+              "understandSpec": "the idiomatic pattern for module Design for Reuse, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 45,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.2.state-drift-management"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.policy-as-code-guardrails",
+              "title": "Policy as Code Guardrails",
+              "understandSpec": "the idiomatic pattern for policy as Code Guardrails, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.2.module-design-for-reuse"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "1.3",
+          "title": "Compute Primitives",
+          "description": "Compute Primitives within Cloud Foundations: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.3.vms-vs-containers-vs-serverless",
+              "title": "VMs vs Containers vs Serverless",
+              "understandSpec": "how VMs vs Containers vs Serverless works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.2.policy-as-code-guardrails"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.autoscaling-groups",
+              "title": "Autoscaling Groups",
+              "understandSpec": "how autoscaling Groups works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.3.vms-vs-containers-vs-serverless"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.spot-preemptible-capacity",
+              "title": "Spot & Preemptible Capacity",
+              "understandSpec": "how spot & Preemptible Capacity works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.3.autoscaling-groups"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.image-hardening-patching",
+              "title": "Image Hardening & Patching",
+              "understandSpec": "how image Hardening & Patching works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.3.spot-preemptible-capacity"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 2,
+      "title": "Platform Engineering",
+      "description": "Tier 2 of Cloud Infrastructure Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "2.1",
+          "title": "Kubernetes Essentials",
+          "description": "Kubernetes Essentials within Platform Engineering: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.1.pods-probes-resource-limits",
+              "title": "Pods, Probes & Resource Limits",
+              "understandSpec": "how pods, Probes & Resource Limits works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.3.image-hardening-patching"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.deployments-rollout-safety",
+              "title": "Deployments & Rollout Safety",
+              "understandSpec": "how deployments & Rollout Safety works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.1.pods-probes-resource-limits"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.services-ingress-routing",
+              "title": "Services, Ingress & Routing",
+              "understandSpec": "how services, Ingress & Routing works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 55,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.1.deployments-rollout-safety"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.config-secrets-delivery",
+              "title": "Config & Secrets Delivery",
+              "understandSpec": "how config & Secrets Delivery works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.1.services-ingress-routing"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "2.2",
+          "title": "Platform as a Product",
+          "description": "Platform as a Product within Platform Engineering: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.2.internal-developer-platforms",
+              "title": "Internal Developer Platforms",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for internal Developer Platforms",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.1.config-secrets-delivery"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.golden-paths-templates",
+              "title": "Golden Paths & Templates",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for golden Paths & Templates",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 35,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.2.2.internal-developer-platforms"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.environment-provisioning",
+              "title": "Environment Provisioning",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for environment Provisioning",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 40,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.2.golden-paths-templates"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.platform-slos-support-model",
+              "title": "Platform SLOs & Support Model",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for platform SLOs & Support Model",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 35,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.2.2.environment-provisioning"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "2.3",
+          "title": "Networking at Scale",
+          "description": "Networking at Scale within Platform Engineering: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.3.load-balancing-l4-vs-l7",
+              "title": "Load Balancing L4 vs L7",
+              "understandSpec": "how load Balancing L4 vs L7 works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.2.platform-slos-support-model"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.dns-routing-failover",
+              "title": "DNS Routing & Failover",
+              "understandSpec": "how DNS Routing & Failover works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.3.load-balancing-l4-vs-l7"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.egress-control-nat-costs",
+              "title": "Egress Control & NAT Costs",
+              "understandSpec": "how egress Control & NAT Costs works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 50,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.3.dns-routing-failover"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.service-mesh-trade-offs",
+              "title": "Service Mesh Trade-offs",
+              "understandSpec": "how service Mesh Trade-offs works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.3.egress-control-nat-costs"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 3,
+      "title": "Reliability & Security",
+      "description": "Tier 3 of Cloud Infrastructure Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "3.1",
+          "title": "Observability",
+          "description": "Observability within Reliability & Security: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.1.metrics-logs-traces-strategy",
+              "title": "Metrics, Logs & Traces Strategy",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind metrics, Logs & Traces Strategy",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 55,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.3.service-mesh-trade-offs"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.slo-definition-error-budgets",
+              "title": "SLO Definition & Error Budgets",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind SLO Definition & Error Budgets",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 55,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.1.metrics-logs-traces-strategy"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.alerting-on-burn-rate",
+              "title": "Alerting on Burn Rate",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind alerting on Burn Rate",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 55,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.1.slo-definition-error-budgets"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.incident-dashboards",
+              "title": "Incident Dashboards",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind incident Dashboards",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 55,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.1.alerting-on-burn-rate"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "3.2",
+          "title": "Cloud Security",
+          "description": "Cloud Security within Reliability & Security: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.2.workload-identity",
+              "title": "Workload Identity",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for workload Identity",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 45,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.1.incident-dashboards"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.network-segmentation",
+              "title": "Network Segmentation",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for network Segmentation",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 45,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.2.workload-identity"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.secrets-kms-rotation",
+              "title": "Secrets & KMS Rotation",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for secrets & KMS Rotation",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 60,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.2.network-segmentation"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.cloud-posture-management",
+              "title": "Cloud Posture Management",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for cloud Posture Management",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 40,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.2.secrets-kms-rotation"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "3.3",
+          "title": "Resilience Patterns",
+          "description": "Resilience Patterns within Reliability & Security: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.3.multi-az-design",
+              "title": "Multi-AZ Design",
+              "understandSpec": "how multi-AZ Design works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 55,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.2.cloud-posture-management"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.backup-restore-drills",
+              "title": "Backup & Restore Drills",
+              "understandSpec": "how backup & Restore Drills works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 60,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.3.multi-az-design"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.chaos-experiments-safely",
+              "title": "Chaos Experiments Safely",
+              "understandSpec": "how chaos Experiments Safely works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 50,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.3.backup-restore-drills"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.capacity-load-testing",
+              "title": "Capacity & Load Testing",
+              "understandSpec": "how capacity & Load Testing works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 55,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.3.chaos-experiments-safely"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 4,
+      "title": "Cost & Evolution",
+      "description": "Tier 4 of Cloud Infrastructure Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "4.1",
+          "title": "FinOps",
+          "description": "FinOps within Cost & Evolution: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.1.unit-cost-modeling",
+              "title": "Unit Cost Modeling",
+              "understandSpec": "the intuition, formal core, and boundary cases of unit Cost Modeling",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 60,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.3.capacity-load-testing"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.rightsizing-savings-plans",
+              "title": "Rightsizing & Savings Plans",
+              "understandSpec": "the intuition, formal core, and boundary cases of rightsizing & Savings Plans",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 70,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.1.unit-cost-modeling"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.egress-cost-traps",
+              "title": "Egress Cost Traps",
+              "understandSpec": "the intuition, formal core, and boundary cases of egress Cost Traps",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 65,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.4.1.rightsizing-savings-plans"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.chargeback-showback",
+              "title": "Chargeback & Showback",
+              "understandSpec": "the intuition, formal core, and boundary cases of chargeback & Showback",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 55,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.1.egress-cost-traps"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "4.2",
+          "title": "Migration Strategy",
+          "description": "Migration Strategy within Cost & Evolution: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.2.strangler-migration-to-cloud",
+              "title": "Strangler Migration to Cloud",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for strangler Migration to Cloud",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 50,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.1.chargeback-showback"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.data-gravity-transfer-costs",
+              "title": "Data Gravity & Transfer Costs",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for data Gravity & Transfer Costs",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 60,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.2.strangler-migration-to-cloud"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.landing-zone-design",
+              "title": "Landing Zone Design",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for landing Zone Design",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 75,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.data-gravity-transfer-costs"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.exit-portability-planning",
+              "title": "Exit & Portability Planning",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for exit & Portability Planning",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.2.landing-zone-design"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "4.3",
+          "title": "Production Case Studies",
+          "description": "Production Case Studies within Cost & Evolution: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.3.eks-platform-at-scale",
+              "title": "EKS Platform at Scale",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for EKS Platform at Scale",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.exit-portability-planning"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.zero-downtime-region-evacuation",
+              "title": "Zero-Downtime Region Evacuation",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for zero-Downtime Region Evacuation",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 70,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.3.eks-platform-at-scale"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.gpu-fleet-for-training",
+              "title": "GPU Fleet for Training",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for GPU Fleet for Training",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 70,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.3.zero-downtime-region-evacuation"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.finops-turnaround",
+              "title": "FinOps Turnaround",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for finOps Turnaround",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.3.gpu-fleet-for-training"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "totalEstimatedMinutes": 2275
+}

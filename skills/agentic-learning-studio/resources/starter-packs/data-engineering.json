@@ -1,0 +1,705 @@
+{
+  "courseTitle": "Data Engineering Starter",
+  "domainPack": "data-engineering",
+  "tiers": [
+    {
+      "tierNumber": 1,
+      "title": "Pipeline Foundations",
+      "description": "Tier 1 of Data Engineering Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "1.1",
+          "title": "Batch Pipelines",
+          "description": "Batch Pipelines within Pipeline Foundations: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.1.etl-vs-elt-trade-offs",
+              "title": "ETL vs ELT Trade-offs",
+              "understandSpec": "how ETL vs ELT Trade-offs works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": []
+            },
+            {
+              "topicId": "topic.1.1.partitioning-incremental-loads",
+              "title": "Partitioning & Incremental Loads",
+              "understandSpec": "how partitioning & Incremental Loads works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.1.etl-vs-elt-trade-offs"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.idempotent-writes-deduplication",
+              "title": "Idempotent Writes & Deduplication",
+              "understandSpec": "how idempotent Writes & Deduplication works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.1.partitioning-incremental-loads"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.backfills-without-duplicating",
+              "title": "Backfills Without Duplicating",
+              "understandSpec": "how backfills Without Duplicating works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.1.idempotent-writes-deduplication"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "1.2",
+          "title": "Streaming Systems",
+          "description": "Streaming Systems within Pipeline Foundations: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.2.event-time-vs-processing-time",
+              "title": "Event Time vs Processing Time",
+              "understandSpec": "how event Time vs Processing Time works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.1.backfills-without-duplicating"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.watermarks-late-data",
+              "title": "Watermarks & Late Data",
+              "understandSpec": "how watermarks & Late Data works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.2.event-time-vs-processing-time"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.windowed-aggregations",
+              "title": "Windowed Aggregations",
+              "understandSpec": "how windowed Aggregations works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.2.watermarks-late-data"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.exactly-once-illusions-idempotent-sinks",
+              "title": "Exactly-Once Illusions & Idempotent Sinks",
+              "understandSpec": "how exactly-Once Illusions & Idempotent Sinks works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.2.windowed-aggregations"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "1.3",
+          "title": "Orchestration",
+          "description": "Orchestration within Pipeline Foundations: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.3.workflow-dag-design",
+              "title": "Workflow DAG Design",
+              "understandSpec": "the idiomatic pattern for workflow DAG Design, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.2.exactly-once-illusions-idempotent-sinks"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.scheduling-backfill-safety",
+              "title": "Scheduling & Backfill Safety",
+              "understandSpec": "the idiomatic pattern for scheduling & Backfill Safety, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.3.workflow-dag-design"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.retries-alerting-in-pipelines",
+              "title": "Retries & Alerting in Pipelines",
+              "understandSpec": "the idiomatic pattern for retries & Alerting in Pipelines, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 45,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.3.scheduling-backfill-safety"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.data-lineage-catalogs",
+              "title": "Data Lineage & Catalogs",
+              "understandSpec": "the idiomatic pattern for data Lineage & Catalogs, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.3.retries-alerting-in-pipelines"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 2,
+      "title": "Modeling & Storage",
+      "description": "Tier 2 of Data Engineering Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "2.1",
+          "title": "Warehouse Modeling",
+          "description": "Warehouse Modeling within Modeling & Storage: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.1.fact-dimension-design",
+              "title": "Fact & Dimension Design",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for fact & Dimension Design",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 45,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.3.data-lineage-catalogs"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.grain-discipline",
+              "title": "Grain Discipline",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for grain Discipline",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 35,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.2.1.fact-dimension-design"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.slowly-changing-dimensions",
+              "title": "Slowly Changing Dimensions",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for slowly Changing Dimensions",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 50,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.1.grain-discipline"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.mart-design-for-consumers",
+              "title": "Mart Design for Consumers",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for mart Design for Consumers",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 35,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.2.1.slowly-changing-dimensions"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "2.2",
+          "title": "Lake & Table Formats",
+          "description": "Lake & Table Formats within Modeling & Storage: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.2.parquet-partition-pruning",
+              "title": "Parquet & Partition Pruning",
+              "understandSpec": "how parquet & Partition Pruning works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.1.mart-design-for-consumers"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.delta-iceberg-table-semantics",
+              "title": "Delta/Iceberg Table Semantics",
+              "understandSpec": "how delta/Iceberg Table Semantics works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.2.parquet-partition-pruning"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.compaction-clustering",
+              "title": "Compaction & Clustering",
+              "understandSpec": "how compaction & Clustering works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 55,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.2.delta-iceberg-table-semantics"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.schema-evolution-in-lakes",
+              "title": "Schema Evolution in Lakes",
+              "understandSpec": "how schema Evolution in Lakes works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.2.compaction-clustering"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "2.3",
+          "title": "Data Contracts",
+          "description": "Data Contracts within Modeling & Storage: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.3.producer-consumer-contracts",
+              "title": "Producer-Consumer Contracts",
+              "understandSpec": "the idiomatic pattern for producer-Consumer Contracts, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 45,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.2.2.schema-evolution-in-lakes"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.schema-registry-compatibility",
+              "title": "Schema Registry Compatibility",
+              "understandSpec": "the idiomatic pattern for schema Registry Compatibility, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 40,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.3.producer-consumer-contracts"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.contract-testing",
+              "title": "Contract Testing",
+              "understandSpec": "the idiomatic pattern for contract Testing, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 40,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.2.3.schema-registry-compatibility"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.versioning-datasets",
+              "title": "Versioning Datasets",
+              "understandSpec": "the idiomatic pattern for versioning Datasets, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 45,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.3.contract-testing"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 3,
+      "title": "Quality & Governance",
+      "description": "Tier 3 of Data Engineering Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "3.1",
+          "title": "Data Quality",
+          "description": "Data Quality within Quality & Governance: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.1.freshness-completeness-checks",
+              "title": "Freshness & Completeness Checks",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind freshness & Completeness Checks",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 55,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.3.versioning-datasets"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.distribution-anomaly-checks",
+              "title": "Distribution & Anomaly Checks",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind distribution & Anomaly Checks",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 50,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.1.freshness-completeness-checks"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.quarantine-remediation",
+              "title": "Quarantine & Remediation",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind quarantine & Remediation",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 50,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.1.distribution-anomaly-checks"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.slos-for-data-products",
+              "title": "SLOs for Data Products",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind SLOs for Data Products",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 50,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.1.quarantine-remediation"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "3.2",
+          "title": "Governance & Privacy",
+          "description": "Governance & Privacy within Quality & Governance: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.2.pii-classification-masking",
+              "title": "PII Classification & Masking",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for PII Classification & Masking",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 40,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.1.slos-for-data-products"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.retention-deletion-pipelines",
+              "title": "Retention & Deletion Pipelines",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for retention & Deletion Pipelines",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.2.pii-classification-masking"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.access-control-for-datasets",
+              "title": "Access Control for Datasets",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for access Control for Datasets",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.2.retention-deletion-pipelines"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.audit-trails-for-data",
+              "title": "Audit Trails for Data",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for audit Trails for Data",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 45,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.2.access-control-for-datasets"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "3.3",
+          "title": "Cost Engineering",
+          "description": "Cost Engineering within Quality & Governance: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.3.scan-cost-modeling",
+              "title": "Scan Cost Modeling",
+              "understandSpec": "the intuition, formal core, and boundary cases of scan Cost Modeling",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 50,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.2.audit-trails-for-data"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.partition-cluster-key-economics",
+              "title": "Partition & Cluster Key Economics",
+              "understandSpec": "the intuition, formal core, and boundary cases of partition & Cluster Key Economics",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 50,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.3.scan-cost-modeling"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.storage-tiering",
+              "title": "Storage Tiering",
+              "understandSpec": "the intuition, formal core, and boundary cases of storage Tiering",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 65,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.3.partition-cluster-key-economics"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.workload-isolation-for-cost",
+              "title": "Workload Isolation for Cost",
+              "understandSpec": "the intuition, formal core, and boundary cases of workload Isolation for Cost",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 55,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.3.storage-tiering"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 4,
+      "title": "Advanced Data Systems",
+      "description": "Tier 4 of Data Engineering Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "4.1",
+          "title": "Real-Time Analytics",
+          "description": "Real-Time Analytics within Advanced Data Systems: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.1.change-data-capture",
+              "title": "Change Data Capture",
+              "understandSpec": "how change Data Capture works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 65,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.3.workload-isolation-for-cost"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.streaming-joins",
+              "title": "Streaming Joins",
+              "understandSpec": "how streaming Joins works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 70,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.4.1.change-data-capture"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.materialized-views-cqrs-read-models",
+              "title": "Materialized Views & CQRS Read Models",
+              "understandSpec": "how materialized Views & CQRS Read Models works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 65,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.1.streaming-joins"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.feature-pipelines-for-ml",
+              "title": "Feature Pipelines for ML",
+              "understandSpec": "how feature Pipelines for ML works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 50,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.4.1.materialized-views-cqrs-read-models"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "4.2",
+          "title": "Scale-Out Storage",
+          "description": "Scale-Out Storage within Advanced Data Systems: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.2.distributed-storage-internals",
+              "title": "Distributed Storage Internals",
+              "understandSpec": "how distributed Storage Internals works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 55,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.1.feature-pipelines-for-ml"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.compaction-manifest-management",
+              "title": "Compaction & Manifest Management",
+              "understandSpec": "how compaction & Manifest Management works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 55,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.4.2.distributed-storage-internals"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.multi-region-replication-lag",
+              "title": "Multi-Region Replication Lag",
+              "understandSpec": "how multi-Region Replication Lag works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 60,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.compaction-manifest-management"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.disaster-recovery-for-lakes",
+              "title": "Disaster Recovery for Lakes",
+              "understandSpec": "how disaster Recovery for Lakes works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 65,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.4.2.multi-region-replication-lag"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "4.3",
+          "title": "Production Case Studies",
+          "description": "Production Case Studies within Advanced Data Systems: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.3.clickstream-lake-at-scale",
+              "title": "Clickstream Lake at Scale",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for clickstream Lake at Scale",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.disaster-recovery-for-lakes"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.fraud-feature-pipelines",
+              "title": "Fraud Feature Pipelines",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for fraud Feature Pipelines",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 70,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.3.clickstream-lake-at-scale"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.billing-metering-accuracy",
+              "title": "Billing Metering Accuracy",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for billing Metering Accuracy",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.3.fraud-feature-pipelines"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.experimentation-data-platforms",
+              "title": "Experimentation Data Platforms",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for experimentation Data Platforms",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 60,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.3.billing-metering-accuracy"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "totalEstimatedMinutes": 2245
+}

@@ -1,0 +1,705 @@
+{
+  "courseTitle": "Frontend Engineering Starter",
+  "domainPack": "frontend-engineering",
+  "tiers": [
+    {
+      "tierNumber": 1,
+      "title": "Browser Foundations",
+      "description": "Tier 1 of Frontend Engineering Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "1.1",
+          "title": "Rendering & Layout",
+          "description": "Rendering & Layout within Browser Foundations: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.1.the-rendering-pipeline",
+              "title": "The Rendering Pipeline",
+              "understandSpec": "how the Rendering Pipeline works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": []
+            },
+            {
+              "topicId": "topic.1.1.layout-reflow-mechanics",
+              "title": "Layout & Reflow Mechanics",
+              "understandSpec": "how layout & Reflow Mechanics works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.1.the-rendering-pipeline"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.compositing-animation",
+              "title": "Compositing & Animation",
+              "understandSpec": "how compositing & Animation works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.1.layout-reflow-mechanics"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.critical-rendering-path",
+              "title": "Critical Rendering Path",
+              "understandSpec": "how critical Rendering Path works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.1.compositing-animation"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "1.2",
+          "title": "JavaScript Runtime",
+          "description": "JavaScript Runtime within Browser Foundations: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.2.event-loop-task-queues",
+              "title": "Event Loop & Task Queues",
+              "understandSpec": "the idiomatic pattern for event Loop & Task Queues, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 20,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.1.critical-rendering-path"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.microtasks-long-tasks",
+              "title": "Microtasks & Long Tasks",
+              "understandSpec": "the idiomatic pattern for microtasks & Long Tasks, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 40,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.2.event-loop-task-queues"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.memory-leaks-in-spas",
+              "title": "Memory Leaks in SPAs",
+              "understandSpec": "the idiomatic pattern for memory Leaks in SPAs, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.2.microtasks-long-tasks"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.web-workers",
+              "title": "Web Workers",
+              "understandSpec": "the idiomatic pattern for web Workers, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.2.memory-leaks-in-spas"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "1.3",
+          "title": "HTML/CSS Craft",
+          "description": "HTML/CSS Craft within Browser Foundations: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.3.semantic-html",
+              "title": "Semantic HTML",
+              "understandSpec": "the idiomatic pattern for semantic HTML, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.2.web-workers"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.modern-css-layout-with-flex-grid",
+              "title": "Modern CSS Layout with Flex & Grid",
+              "understandSpec": "the idiomatic pattern for modern CSS Layout with Flex & Grid, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.3.semantic-html"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.responsive-design-systems",
+              "title": "Responsive Design Systems",
+              "understandSpec": "the idiomatic pattern for responsive Design Systems, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.3.modern-css-layout-with-flex-grid"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.accessibility-semantics",
+              "title": "Accessibility Semantics",
+              "understandSpec": "the idiomatic pattern for accessibility Semantics, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.3.responsive-design-systems"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 2,
+      "title": "App Architecture",
+      "description": "Tier 2 of Frontend Engineering Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "2.1",
+          "title": "Component & State Architecture",
+          "description": "Component & State Architecture within App Architecture: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.1.component-composition-patterns",
+              "title": "Component Composition Patterns",
+              "understandSpec": "the idiomatic pattern for component Composition Patterns, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 40,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.3.accessibility-semantics"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.state-colocation",
+              "title": "State Colocation",
+              "understandSpec": "the idiomatic pattern for state Colocation, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.1.component-composition-patterns"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.server-vs-client-state",
+              "title": "Server vs Client State",
+              "understandSpec": "the idiomatic pattern for server vs Client State, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 50,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.2.1.state-colocation"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.routing-deep-linking",
+              "title": "Routing & Deep Linking",
+              "understandSpec": "the idiomatic pattern for routing & Deep Linking, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 40,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.1.server-vs-client-state"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "2.2",
+          "title": "Data Fetching",
+          "description": "Data Fetching within App Architecture: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.2.fetch-caching-revalidation",
+              "title": "Fetch Caching & Revalidation",
+              "understandSpec": "how fetch Caching & Revalidation works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.1.routing-deep-linking"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.optimistic-updates",
+              "title": "Optimistic Updates",
+              "understandSpec": "how optimistic Updates works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.2.fetch-caching-revalidation"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.streaming-suspense",
+              "title": "Streaming & Suspense",
+              "understandSpec": "how streaming & Suspense works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.2.optimistic-updates"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.websocket-sse-patterns",
+              "title": "WebSocket & SSE Patterns",
+              "understandSpec": "how webSocket & SSE Patterns works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.2.streaming-suspense"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "2.3",
+          "title": "Performance Engineering",
+          "description": "Performance Engineering within App Architecture: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.3.inp-optimization",
+              "title": "INP Optimization",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind INP Optimization",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.2.websocket-sse-patterns"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.code-splitting-strategies",
+              "title": "Code Splitting Strategies",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind code Splitting Strategies",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 40,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.3.inp-optimization"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.image-font-strategy",
+              "title": "Image & Font Strategy",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind image & Font Strategy",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 45,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.3.code-splitting-strategies"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.bundle-analysis",
+              "title": "Bundle Analysis",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind bundle Analysis",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 45,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.3.image-font-strategy"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 3,
+      "title": "Quality & Safety",
+      "description": "Tier 3 of Frontend Engineering Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "3.1",
+          "title": "Testing & Quality Gates",
+          "description": "Testing & Quality Gates within Quality & Safety: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.1.testing-frontend-logic",
+              "title": "Testing Frontend Logic",
+              "understandSpec": "the idiomatic pattern for testing Frontend Logic, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 50,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.2.3.bundle-analysis"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.visual-regression-testing",
+              "title": "Visual Regression Testing",
+              "understandSpec": "the idiomatic pattern for visual Regression Testing, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 50,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.1.testing-frontend-logic"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.accessibility-audits-with-wcag",
+              "title": "Accessibility Audits with WCAG",
+              "understandSpec": "the idiomatic pattern for accessibility Audits with WCAG, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 60,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.1.visual-regression-testing"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.performance-budgets-in-ci",
+              "title": "Performance Budgets in CI",
+              "understandSpec": "the idiomatic pattern for performance Budgets in CI, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 45,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.1.accessibility-audits-with-wcag"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "3.2",
+          "title": "Security & Privacy",
+          "description": "Security & Privacy within Quality & Safety: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.2.xss-prevention-patterns",
+              "title": "XSS Prevention Patterns",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for XSS Prevention Patterns",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.1.performance-budgets-in-ci"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.csp-trusted-types",
+              "title": "CSP & Trusted Types",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for CSP & Trusted Types",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 60,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.2.xss-prevention-patterns"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.token-storage-risks",
+              "title": "Token Storage Risks",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for token Storage Risks",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.2.csp-trusted-types"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.third-party-script-governance",
+              "title": "Third-Party Script Governance",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for third-Party Script Governance",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 45,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.2.token-storage-risks"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "3.3",
+          "title": "Delivery Tooling",
+          "description": "Delivery Tooling within Quality & Safety: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.3.build-pipelines",
+              "title": "Build Pipelines",
+              "understandSpec": "how build Pipelines works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 55,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.2.third-party-script-governance"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.type-safety-lint-discipline",
+              "title": "Type Safety & Lint Discipline",
+              "understandSpec": "how type Safety & Lint Discipline works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 50,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.3.build-pipelines"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.preview-environments",
+              "title": "Preview Environments",
+              "understandSpec": "how preview Environments works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 50,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.3.type-safety-lint-discipline"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.release-rollback-strategy",
+              "title": "Release & Rollback Strategy",
+              "understandSpec": "how release & Rollback Strategy works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 55,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.3.preview-environments"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 4,
+      "title": "Advanced Frontend",
+      "description": "Tier 4 of Frontend Engineering Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "4.1",
+          "title": "Advanced Architecture",
+          "description": "Advanced Architecture within Advanced Frontend: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.1.micro-frontend-boundaries",
+              "title": "Micro-Frontend Boundaries",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for micro-Frontend Boundaries",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.3.release-rollback-strategy"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.offline-pwas-service-workers",
+              "title": "Offline PWAs & Service Workers",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for offline PWAs & Service Workers",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.1.micro-frontend-boundaries"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.canvas-webgl-rendering",
+              "title": "Canvas & WebGL Rendering",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for canvas & WebGL Rendering",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 60,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.1.offline-pwas-service-workers"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.design-systems-at-scale",
+              "title": "Design Systems at Scale",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for design Systems at Scale",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.1.canvas-webgl-rendering"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "4.2",
+          "title": "Emerging Platform",
+          "description": "Emerging Platform within Advanced Frontend: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.2.webassembly-in-the-browser",
+              "title": "WebAssembly in the Browser",
+              "understandSpec": "how webAssembly in the Browser works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 60,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.1.design-systems-at-scale"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.view-transitions",
+              "title": "View Transitions",
+              "understandSpec": "how view Transitions works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 55,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.4.2.webassembly-in-the-browser"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.local-first-sync-ui",
+              "title": "Local-First Sync UI",
+              "understandSpec": "how local-First Sync UI works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 75,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.view-transitions"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.edge-rendering",
+              "title": "Edge Rendering",
+              "understandSpec": "how edge Rendering works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 60,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.4.2.local-first-sync-ui"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "4.3",
+          "title": "Production Case Studies",
+          "description": "Production Case Studies within Advanced Frontend: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.3.checkout-performance-rescue",
+              "title": "Checkout Performance Rescue",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for checkout Performance Rescue",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.edge-rendering"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.design-system-adoption",
+              "title": "Design System Adoption",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for design System Adoption",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.3.checkout-performance-rescue"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.real-time-collaborative-editing",
+              "title": "Real-Time Collaborative Editing",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for real-Time Collaborative Editing",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 75,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.3.design-system-adoption"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.internationalisation-at-scale",
+              "title": "Internationalisation at Scale",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for internationalisation at Scale",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.3.real-time-collaborative-editing"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "totalEstimatedMinutes": 2260
+}

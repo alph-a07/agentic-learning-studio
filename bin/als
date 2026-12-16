@@ -397,7 +397,8 @@ def main() -> int:
     p_onboard.add_argument("--goal", help="Goal/job description prompt")
     p_onboard.add_argument("--repo-scan", action="store_true", help="Scan repo for manifests")
     p_onboard.add_argument("--output", type=Path, help="Output seed bundle JSON")
-    p_onboard.add_argument("--starter", choices=["ai-ml-systems", "language-internals", "algorithms-intuition"], help="Compile a bundled starter-pack curriculum into --workspace")
+    _starter_choices = sorted(p.stem for p in (SKILLS_DIR / "agentic-learning-studio" / "resources" / "starter-packs").glob("*.json"))
+    p_onboard.add_argument("--starter", choices=_starter_choices, help="Compile a bundled starter-pack curriculum into --workspace")
     p_onboard.add_argument("--workspace", type=Path, default=Path.cwd(), help="Workspace root for --starter (default: cwd)")
     p_onboard.set_defaults(func=cmd_onboard)
 

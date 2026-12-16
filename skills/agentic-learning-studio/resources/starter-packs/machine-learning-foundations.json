@@ -1,0 +1,705 @@
+{
+  "courseTitle": "Machine Learning Foundations Starter",
+  "domainPack": "machine-learning-foundations",
+  "tiers": [
+    {
+      "tierNumber": 1,
+      "title": "Learning Basics",
+      "description": "Tier 1 of Machine Learning Foundations Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "1.1",
+          "title": "Supervised Learning",
+          "description": "Supervised Learning within Learning Basics: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.1.linear-models-loss-functions",
+              "title": "Linear Models & Loss Functions",
+              "understandSpec": "the intuition, formal core, and boundary cases of linear Models & Loss Functions",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": []
+            },
+            {
+              "topicId": "topic.1.1.regularization-bias-variance",
+              "title": "Regularization & Bias-Variance",
+              "understandSpec": "the intuition, formal core, and boundary cases of regularization & Bias-Variance",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.1.linear-models-loss-functions"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.logistic-regression-calibration",
+              "title": "Logistic Regression & Calibration",
+              "understandSpec": "the intuition, formal core, and boundary cases of logistic Regression & Calibration",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.1.regularization-bias-variance"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.decision-trees-ensembles",
+              "title": "Decision Trees & Ensembles",
+              "understandSpec": "the intuition, formal core, and boundary cases of decision Trees & Ensembles",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.1.logistic-regression-calibration"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "1.2",
+          "title": "Evaluation Discipline",
+          "description": "Evaluation Discipline within Learning Basics: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.2.train-validation-test-splits",
+              "title": "Train/Validation/Test Splits",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind train/Validation/Test Splits",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 20,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.1.decision-trees-ensembles"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.leakage-detection",
+              "title": "Leakage Detection",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind leakage Detection",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.2.train-validation-test-splits"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.metric-selection-under-class-imbalance",
+              "title": "Metric Selection Under Class Imbalance",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind metric Selection Under Class Imbalance",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 40,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.2.leakage-detection"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.cross-validation-schemes",
+              "title": "Cross-Validation Schemes",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind cross-Validation Schemes",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 20,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.2.metric-selection-under-class-imbalance"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "1.3",
+          "title": "Optimization Basics",
+          "description": "Optimization Basics within Learning Basics: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.1.3.gradient-descent-mechanics",
+              "title": "Gradient Descent Mechanics",
+              "understandSpec": "the intuition, formal core, and boundary cases of gradient Descent Mechanics",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.2.cross-validation-schemes"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.learning-rates-convergence",
+              "title": "Learning Rates & Convergence",
+              "understandSpec": "the intuition, formal core, and boundary cases of learning Rates & Convergence",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.3.gradient-descent-mechanics"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.stochastic-gradients-batching",
+              "title": "Stochastic Gradients & Batching",
+              "understandSpec": "the intuition, formal core, and boundary cases of stochastic Gradients & Batching",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 45,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.3.learning-rates-convergence"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.loss-landscapes-saddle-points",
+              "title": "Loss Landscapes & Saddle Points",
+              "understandSpec": "the intuition, formal core, and boundary cases of loss Landscapes & Saddle Points",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.3.stochastic-gradients-batching"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 2,
+      "title": "Neural Models",
+      "description": "Tier 2 of Machine Learning Foundations Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "2.1",
+          "title": "Neural Networks",
+          "description": "Neural Networks within Neural Models: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.1.perceptrons-to-mlps",
+              "title": "Perceptrons to MLPs",
+              "understandSpec": "the intuition, formal core, and boundary cases of perceptrons to MLPs",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 45,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.3.loss-landscapes-saddle-points"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.backpropagation-by-hand",
+              "title": "Backpropagation by Hand",
+              "understandSpec": "the intuition, formal core, and boundary cases of backpropagation by Hand",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 50,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.2.1.perceptrons-to-mlps"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.activation-functions-initialization",
+              "title": "Activation Functions & Initialization",
+              "understandSpec": "the intuition, formal core, and boundary cases of activation Functions & Initialization",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 45,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.1.backpropagation-by-hand"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.vanishing-exploding-gradients",
+              "title": "Vanishing & Exploding Gradients",
+              "understandSpec": "the intuition, formal core, and boundary cases of vanishing & Exploding Gradients",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 45,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.2.1.activation-functions-initialization"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "2.2",
+          "title": "Training Deep Networks",
+          "description": "Training Deep Networks within Neural Models: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.2.adam-learning-rate-schedules",
+              "title": "Adam & Learning Rate Schedules",
+              "understandSpec": "the idiomatic pattern for adam & Learning Rate Schedules, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 40,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.2.1.vanishing-exploding-gradients"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.batch-normalization-residual-connections",
+              "title": "Batch Normalization & Residual Connections",
+              "understandSpec": "the idiomatic pattern for batch Normalization & Residual Connections, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 45,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.2.adam-learning-rate-schedules"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.dropout-weight-decay",
+              "title": "Dropout & Weight Decay",
+              "understandSpec": "the idiomatic pattern for dropout & Weight Decay, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 50,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.2.2.batch-normalization-residual-connections"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.mixed-precision-training",
+              "title": "Mixed Precision Training",
+              "understandSpec": "the idiomatic pattern for mixed Precision Training, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.2.dropout-weight-decay"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "2.3",
+          "title": "Representation Learning",
+          "description": "Representation Learning within Neural Models: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.2.3.embeddings-geometry",
+              "title": "Embeddings Geometry",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind embeddings Geometry",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 45,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.2.mixed-precision-training"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.contrastive-learning-intuition",
+              "title": "Contrastive Learning Intuition",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind contrastive Learning Intuition",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 45,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.3.embeddings-geometry"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.self-supervised-pretext-tasks",
+              "title": "Self-Supervised Pretext Tasks",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind self-Supervised Pretext Tasks",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 45,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.3.contrastive-learning-intuition"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.probing-representations",
+              "title": "Probing Representations",
+              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind probing Representations",
+              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "estimatedMinutes": 45,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.3.self-supervised-pretext-tasks"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 3,
+      "title": "Generative & Modern ML",
+      "description": "Tier 3 of Machine Learning Foundations Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "3.1",
+          "title": "Generative Models",
+          "description": "Generative Models within Generative & Modern ML: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.1.vaes-latent-spaces",
+              "title": "VAEs & Latent Spaces",
+              "understandSpec": "the intuition, formal core, and boundary cases of VAEs & Latent Spaces",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 40,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.3.probing-representations"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.gan-training-dynamics",
+              "title": "GAN Training Dynamics",
+              "understandSpec": "the intuition, formal core, and boundary cases of GAN Training Dynamics",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 50,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.1.vaes-latent-spaces"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.diffusion-models-intuition",
+              "title": "Diffusion Models Intuition",
+              "understandSpec": "the intuition, formal core, and boundary cases of diffusion Models Intuition",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 60,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.1.gan-training-dynamics"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.autoregressive-language-models",
+              "title": "Autoregressive Language Models",
+              "understandSpec": "the intuition, formal core, and boundary cases of autoregressive Language Models",
+              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "estimatedMinutes": 50,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.1.diffusion-models-intuition"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "3.2",
+          "title": "Transformers",
+          "description": "Transformers within Generative & Modern ML: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.2.attention-mechanics",
+              "title": "Attention Mechanics",
+              "understandSpec": "how attention Mechanics works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 55,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.1.autoregressive-language-models"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.positional-encoding",
+              "title": "Positional Encoding",
+              "understandSpec": "how positional Encoding works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 60,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.2.attention-mechanics"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.tokenization-vocabularies",
+              "title": "Tokenization & Vocabularies",
+              "understandSpec": "how tokenization & Vocabularies works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 65,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.2.positional-encoding"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.scaling-laws-compute-budgets",
+              "title": "Scaling Laws & Compute Budgets",
+              "understandSpec": "how scaling Laws & Compute Budgets works, where it breaks under failure or scale, and the production trade-off it embodies",
+              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "estimatedMinutes": 50,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.2.tokenization-vocabularies"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "3.3",
+          "title": "Fine-Tuning & Adaptation",
+          "description": "Fine-Tuning & Adaptation within Generative & Modern ML: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.3.3.transfer-learning",
+              "title": "Transfer Learning",
+              "understandSpec": "the idiomatic pattern for transfer Learning, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 45,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.2.scaling-laws-compute-budgets"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.lora-parameter-efficient-tuning",
+              "title": "LoRA & Parameter-Efficient Tuning",
+              "understandSpec": "the idiomatic pattern for loRA & Parameter-Efficient Tuning, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 50,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.3.transfer-learning"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.rlhf-preference-optimization",
+              "title": "RLHF & Preference Optimization",
+              "understandSpec": "the idiomatic pattern for RLHF & Preference Optimization, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 60,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.3.lora-parameter-efficient-tuning"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.catastrophic-forgetting",
+              "title": "Catastrophic Forgetting",
+              "understandSpec": "the idiomatic pattern for catastrophic Forgetting, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 55,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.3.rlhf-preference-optimization"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 4,
+      "title": "ML in Practice",
+      "description": "Tier 4 of Machine Learning Foundations Starter: prerequisite-ordered depth from first principles to production cases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "4.1",
+          "title": "Classical Baselines",
+          "description": "Classical Baselines within ML in Practice: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.1.k-nn-kernel-methods",
+              "title": "k-NN & Kernel Methods",
+              "understandSpec": "the idiomatic pattern for k-NN & Kernel Methods, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 55,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.3.catastrophic-forgetting"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.naive-bayes-assumptions",
+              "title": "Naive Bayes Assumptions",
+              "understandSpec": "the idiomatic pattern for naive Bayes Assumptions, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 70,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.1.k-nn-kernel-methods"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.svm-margins-kernels",
+              "title": "SVM Margins & Kernels",
+              "understandSpec": "the idiomatic pattern for SVM Margins & Kernels, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 65,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.4.1.naive-bayes-assumptions"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.clustering-dimensionality-reduction",
+              "title": "Clustering & Dimensionality Reduction",
+              "understandSpec": "the idiomatic pattern for clustering & Dimensionality Reduction, its common pitfalls, and its complexity",
+              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "estimatedMinutes": 55,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.1.svm-margins-kernels"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "4.2",
+          "title": "Responsible ML",
+          "description": "Responsible ML within ML in Practice: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.2.fairness-metrics-trade-offs",
+              "title": "Fairness Metrics & Trade-offs",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for fairness Metrics & Trade-offs",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.1.clustering-dimensionality-reduction"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.privacy-differential-privacy-basics",
+              "title": "Privacy: Differential Privacy Basics",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for privacy: Differential Privacy Basics",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.2.fairness-metrics-trade-offs"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.robustness-adversarial-examples",
+              "title": "Robustness & Adversarial Examples",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for robustness & Adversarial Examples",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.privacy-differential-privacy-basics"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.model-cards-documentation",
+              "title": "Model Cards & Documentation",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for model Cards & Documentation",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 65,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.2.robustness-adversarial-examples"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "4.3",
+          "title": "Capstone Projects",
+          "description": "Capstone Projects within ML in Practice: core mechanisms, failure modes, and trade-offs.",
+          "topics": [
+            {
+              "topicId": "topic.4.3.tabular-prediction-project",
+              "title": "Tabular Prediction Project",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for tabular Prediction Project",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 60,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.model-cards-documentation"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.image-classification-project",
+              "title": "Image Classification Project",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for image Classification Project",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 55,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.3.tabular-prediction-project"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.text-classification-project",
+              "title": "Text Classification Project",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for text Classification Project",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 75,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.3.image-classification-project"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.recommendation-mini-system",
+              "title": "Recommendation Mini-System",
+              "understandSpec": "the competing frames, evidence, and a defensible decision rule for recommendation Mini-System",
+              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "estimatedMinutes": 60,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.3.text-classification-project"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "totalEstimatedMinutes": 2280
+}

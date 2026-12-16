@@ -1,10 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
   <defs>
     <style>
-      @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&amp;family=Inter:wght@500;600&amp;family=JetBrains+Mono:wght@700&amp;display=swap');
-      .headline { font-family: 'Space Grotesk', -apple-system, sans-serif; font-weight: 700; text-transform: uppercase; }
-      .body { font-family: 'Inter', -apple-system, sans-serif; }
-      .mono { font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+      .headline { font-family: 'Space Grotesk', ui-sans-serif, -apple-system, sans-serif; font-weight: 800; text-transform: uppercase; }
+      .body { font-family: 'Inter', ui-sans-serif, -apple-system, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; }
     </style>
   </defs>
 
@@ -17,12 +16,12 @@
 
   <!-- Top Metadata Bar -->
   <rect x="24" y="24" width="1152" height="64" fill="#ffcc00" stroke="#1a1a1a" stroke-width="6"/>
-  <text x="56" y="65" class="headline" font-size="20" fill="#1a1a1a" letter-spacing="2">SYSTEM DESIGN STUDIO • AGENT SKILL SPEC v4.2</text>
-  <rect x="870" y="40" width="270" height="34" fill="#1a1a1a"/>
-  <text x="888" y="63" class="mono" font-size="14" fill="#ffcc00" letter-spacing="1">STATE: .SYSTEM-DESIGN/</text>
+  <text x="56" y="64" class="headline" font-size="19" fill="#1a1a1a" letter-spacing="2">AGENTIC LEARNING STUDIO (ALS) • AGENT SKILL SPEC v5.0</text>
+  <rect x="850" y="39" width="294" height="34" fill="#1a1a1a"/>
+  <text x="868" y="61" class="mono" font-size="14" fill="#ffcc00" letter-spacing="1">STATE: .LEARNING-STUDIO/</text>
 
   <!-- Logo Mark -->
-  <g transform="translate(64, 130)">
+  <g transform="translate(64, 128)">
     <rect width="120" height="120" rx="16" fill="#ffcc00" stroke="#1a1a1a" stroke-width="6"/>
     <g stroke="#1a1a1a" stroke-linecap="round" stroke-linejoin="round" transform="translate(-10, -8) scale(0.55)">
       <path d="M 131 60 A 68 68 0 0 1 131 196" fill="none" stroke-width="26"/>
@@ -36,19 +35,19 @@
   </g>
 
   <!-- Tagline Badge -->
-  <rect x="210" y="140" width="310" height="36" fill="#e63b2e" stroke="#1a1a1a" stroke-width="3"/>
-  <text x="226" y="164" class="headline" font-size="15" fill="#ffffff" letter-spacing="1">ZERO-CLOUD • REPO-NATIVE</text>
+  <rect x="210" y="138" width="330" height="36" fill="#e63b2e" stroke="#1a1a1a" stroke-width="3"/>
+  <text x="226" y="162" class="headline" font-size="15" fill="#ffffff" letter-spacing="1">ZERO-CLOUD • ANY DOMAIN • v5.0</text>
 
   <!-- Main Title -->
-  <text x="210" y="235" class="headline" font-size="52" fill="#1a1a1a" letter-spacing="-1">LEARN SYSTEM DESIGN WITH</text>
-  <text x="210" y="295" class="headline" font-size="52" fill="#1a1a1a" letter-spacing="-1">THE AGENT YOU ALREADY USE.</text>
+  <text x="210" y="232" class="headline" font-size="50" fill="#1a1a1a" letter-spacing="-1">LEARN ANY SUBJECT DEEPLY</text>
+  <text x="210" y="290" class="headline" font-size="50" fill="#1a1a1a" letter-spacing="-1">WITH THE AGENT YOU USE.</text>
 
   <!-- Subtitle Paragraph -->
-  <text x="64" y="375" class="body" font-size="22" fill="#4a4a4a" font-weight="500">
-    Git-backed cognitive memory in <tspan fill="#1a1a1a" font-weight="700">CURSOR.md</tspan> • 50 Clusters &amp; 354 Topics • Interactive Simulators
+  <text x="64" y="372" class="body" font-size="22" fill="#3f3f46" font-weight="500">
+    BYOC + 16 Domain Packs + 50-Cluster Systems Track • Offline Interactive HTML Widgets
   </text>
-  <text x="64" y="415" class="body" font-size="22" fill="#4a4a4a" font-weight="500">
-    Self evaluation scenarios compile verified architecture decisions into <tspan fill="#e63b2e" font-weight="700">DECISIONS.md</tspan>.
+  <text x="64" y="412" class="body" font-size="22" fill="#3f3f46" font-weight="500">
+    Git-backed cursor in <tspan fill="#1a1a1a" font-weight="700">CURSOR.md</tspan> compiles mastery proofs into <tspan fill="#e63b2e" font-weight="700">MASTERY-LOG.md</tspan> &amp; study notes.
   </text>
 
   <!-- Bottom Platform Integration Cards -->
@@ -69,7 +68,7 @@
     <text x="548" y="54" class="headline" font-size="18" fill="#1a1a1a">ANTIGRAVITY</text>
 
     <rect x="780" y="0" width="290" height="70" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="4"/>
-    <text x="806" y="32" class="mono" font-size="12" fill="#ffcc00">1-LINE QUICKSTART</text>
-    <text x="806" y="54" class="mono" font-size="16" fill="#ffffff">curl -fsSL ... | bash</text>
+    <text x="804" y="31" class="mono" font-size="12" fill="#ffcc00">1-LINE QUICKSTART</text>
+    <text x="804" y="54" class="mono" font-size="16" fill="#ffffff">als init &amp;&amp; als dashboard</text>
   </g>
 </svg>

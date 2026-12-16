@@ -1,13 +1,13 @@
 <p align="center">
   <a href="https://alph-a07.github.io/system-design-studio">
-    <img src="docs/assets/logo-badge.svg" width="120" height="120" alt="System Design Studio Logo" />
+    <img src="docs/assets/logo-badge.svg" width="120" height="120" alt="Agentic Learning Studio Logo" />
   </a>
 </p>
 
-<h1 align="center">System Design Studio</h1>
+<h1 align="center">Agentic Learning Studio (<code>als</code>)</h1>
 
 <p align="center">
-  <strong>Master real-world distributed systems and architecture with the AI coding agent you already use.</strong>
+  <strong>Turn your AI coding agent into a stateful, first-principles learning studio for any technical or conceptual domain.</strong>
 </p>
 
 <p align="center">
@@ -17,81 +17,66 @@
   <a href="https://alph-a07.github.io/system-design-studio"><img src="https://img.shields.io/badge/Docs-Live%20Site-10b981?style=flat-square" alt="Documentation" /></a>
   <a href="https://github.com/alph-a07/system-design-studio"><img src="https://img.shields.io/github/stars/alph-a07/system-design-studio?style=flat-square&logo=github&color=ffcc00&label=Star%20Repo" alt="GitHub Stars" /></a>
   <a href="https://github.com/sponsors/alph-a07"><img src="https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?style=flat-square&logo=github-sponsors&logoColor=white" alt="GitHub Sponsors" /></a>
-  <a href="https://buymeacoffee.com/itsjeel01"><img src="https://img.shields.io/badge/Support-Buy%20Me%20A%20Coffee-FFDD00?style=flat-square&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me A Coffee" /></a>
 </p>
 
 ---
 
-## Why System Design Studio?
+## Why Agentic Learning Studio?
 
-Most engineers study system design by skimming static diagrams, memorizing high-level cheat sheets, or asking conversational chatbots that nod along to every hand-waving answer. When real production chaos strikes—or a Staff+ interviewer probes: *"What happens to your tail latency when packet loss hits 1%?"*—the illusion of understanding evaporates.
+Most technical study stops at static summaries or stateless chat threads that nod along to hand-waving explanations. When an architecture interview probes tail-latency amplification—or a compiler, database, ML loss curve, or product strategy trade-off breaks in practice—context resets wipe away what you thought you understood.
 
-**System Design Studio turns your AI coding agent (Antigravity, Claude Code, Cursor, Codex) into a rigorous, interactive systems engineering studio.** It runs 100% locally in your project repository, pairs deep causal storytelling with tactile visual simulators, tests your trade-offs cold in chat against production failure modes, and commits verified architectural proof directly into your Git history.
-
-> **v5.0 — Agentic Learning Studio (`als`)**: System Design Studio is now the flagship `pack:system-design` domain pack of a universal learning studio. Bring **any** subject — a single urgent topic, a raw syllabus, a job description — via `/als-onboard` (gap-aware intake → time-boxed curriculum → pedagogy analyzer), learn with directive-driven lessons (`/als-teach`) whose widget, length, and verification style adapt to your live progress, and steer everything with multi-scope custom instructions (`/als-instructions`, enforced by an adversarial audit gate). State lives in `.learning-studio/`; existing `.system-design/` workspaces and every `/als-*` command keep working unchanged. Try it: `als onboard --text "Teach me Rust Pin/Unpin in 90 minutes"`.
+**Agentic Learning Studio (`als`) v5.0** runs inside your local repository with **Antigravity, Claude Code, Cursor, or Codex**. Originally built as System Design Studio (which remains the flagship 50-cluster, 354-topic `system-design` domain pack), `als` now handles **any subject**—from a pasted syllabus, job description, or single urgent topic—via guided onboarding, standalone zero-CDN interactive HTML lessons, direct-manipulation widgets, conversational verification, and git-backed notes.
 
 ```text
   ┌─────────────────────────────────────────────────────────────────────────────┐
   │                                                                             │
-  │   1. DELIVER (/als-teach)         2. SELF EVALUATE (Closure)    3. VERIFY   │
-  │   Tactile HTML Simulators    ──►  Conclude On Your Terms    ──► Git Proof & │
-  │   & Inline Jargon Tooltips        When You Have Closure         Living Notes│
+  │   1. ONBOARD (/als-onboard)  ──► 2. TEACH (/als-teach)  ──► 3. COMPLETE     │
+  │   Gap-Aware Curriculum &         Adaptive HTML Lessons      (/als-complete) │
+  │   Pedagogy Calibration           & Live Widgets             Mastery Log &   │
+  │                                                             Living Notes    │
   │                                                                             │
   └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## 7 Superpowers You Get
+## Core Architecture
 
-### 1. Hands-On Visual Failure Simulators
-Don't just read abstract descriptions of head-of-line blocking, write amplification, or quorum loss. Turn parameter dials, inject 2% packet loss or kill a replica node, and watch socket buffers stall, SSTables compact, or split-brain partitions unfold in standalone interactive browser simulators.
+### 1. Guided BYOC Onboarding & 16 Domain Starter Packs
+Start from a structured starter pack or Bring Your Own Curriculum (BYOC) from any URL, Markdown syllabus, PDF outline, or goal prompt:
+- **Flagship Track (`--starter system-design`)**: The 50-cluster, 354-topic Systems Engineering syllabus (Network Transport, LLD, Distributed Infra, Mobile Sync, Production ADRs) plus focused interview/backend/mobile goal tracks.
+- **16 Ready Starter Packs**: `ai-ml-systems`, `algorithms-intuition`, `backend-engineering`, `cloud-infrastructure`, `computer-networking`, `cybersecurity`, `data-engineering`, `databases-internals`, `frontend-engineering`, `language-internals`, `machine-learning-foundations`, `mobile-development`, `operating-systems`, `product-strategy`, `software-architecture`, and `statistics-and-probability`.
+- **Automatic Gap Bridging**: Compiles prerequisites into a 3-level causal DAG (`Tiers -> Clusters -> Topics`) and splices bridge topics automatically (`compile_curriculum.py --splice-bridge`) whenever a prerequisite gap surfaces.
 
-### 2. Zero-Friction Inline Jargon Tooltips (No Tab Switching)
-Never break your reading flow or tab out to Google systems buzzwords. Protocol keywords and acronyms (*Middlebox, BDP, ALPN, HoL Blocking, Write Amplification, P99, 4-Tuple*) are unpacked as **inline interactive tooltips** right inside the sentence where they appear—plain English first, formal systems label second—with an auto-indexed glossary drawer.
+### 2. Pedagogy-Driven Directive Engine & 6 Widget Classes
+Before crafting any lesson, `analyze_pedagogy.py` resolves layered custom instructions (`INSTRUCTIONS.md` + user global rules + `pedagogy-profile.json` + live telemetry drift) into a deterministic directive selecting the epistemic archetype, word budget, MathML usage, verification style, and interactive widget:
+- **Fault-Injection Simulator**: Toggle drops, skew, partitions, or retries and inspect buffer telemetry live.
+- **Interactive Code Workbench**: Step-by-step execution trace, state inspector, and code stage switching.
+- **Parameter Intuition Sandbox**: Direct slider manipulation with live plots and threshold readouts.
+- **Branching Scenario Case Study**: Constrained decision trade-offs with side-by-side matrix review.
+- **Worked Example Stepper & MathML Diagrams**: Step-revealed derivations and clean offline SVG schematics.
 
-### 3. Self Evaluation (Conclude On Your Terms)
-No stressful interrogation gates or adversarial friction. Every topic pairs tactile simulators with a realistic Self Evaluation scenario. Once you explore the mechanics and reach internal closure on the trade-offs, conclude the topic on your own terms directly in chat or seal it with `/als-complete`.
+All compiled lesson HTML artifacts are **100% self-contained and offline** (zero external CDNs).
 
-### 4. Active-Learning Living Notes (Your Personal Second Brain)
-Traditional courses dump generic textbook bullet points. System Design Studio automatically synthesizes what **you personally proved and understood** across 4 cognitive phases:
-1. **Initial Intuition & Working Hypothesis**: Your naive mental model before constraint analysis.
-2. **Discussion & Friction Explored**: The failure modes and edge cases where your initial model broke down.
-3. **Derived Invariant (The 'Aha!' Synthesis)**: The non-negotiable physical or mathematical law you proved cold.
-4. **Personal Rules of Thumb & Sizing Reality**: Actionable quantitative heuristics ready for interviews and production.
+### 3. Inline Terminology Tooltips & Anti-Slop Pedagogy Gate
+Essential technical terms are unpacked in place via collision-aware inline popovers—plain language first, formal term second—and every lesson passes an automated **Pedagogical Quality Audit** (`render-lesson.py --audit-only`) enforcing Check #0 instruction compliance, SVG label bounds, JavaScript DOM coherence, syntax checks, paragraph breathability, and causal anchors.
 
-Saved directly in your repository in Markdown, compatible with Obsidian, VS Code, and Foam.
+### 4. Active-Learning Notes, Mastery Log & Spaced Review
+Completing a topic via `/als-complete` logs an entry in `.learning-studio/MASTERY-LOG.md` (domain-adaptive: ADR, derivation card, pattern card, mechanism card, or case rubric), synthesizes structured Markdown study notes into `<workspace>/notes/` (configurable via `settings.json`), schedules SM-2 spaced-repetition cards in `revisions.json`, advances `CURSOR.md`, and commits a local Git checkpoint.
 
-### 5. Built-in Quantitative Sizing & Math Engine
-Never guess resource requirements or write ad-hoc calculation scripts. Built-in, battle-tested formulas for rapid systems estimation:
-- **Bandwidth-Delay Product (`calculate_bdp`)**: Computes bytes in flight and throughput caps for unscaled 64KB TCP windows.
-- **Little's Law (`calculate_littles_law`)**: Concurrency $L = \lambda \times W$ and $10\times/50\times$ latency spike surge models.
-- **Quorum Intersection (`calculate_quorum`)**: Majority quorum $Q = \lfloor N/2 \rfloor + 1$, fault tolerance $F$, and even-node waste analysis.
-- **Consistent Hashing Migration (`calculate_consistent_hash_migration`)**: $K/(N+1)$ blast radius vs. modulo rehash cascades.
-- **Cache Sizing (`calculate_cache_sizing`)**: 80/20 Pareto working set RAM, peak QPS, and network egress bandwidth.
-- **Token Bucket Rate Limiting (`calculate_token_bucket`)**: Burst capacity, sustained RPS, and refill dynamics.
-- **Bloom Filters (`calculate_bloom_filter`)**: Required bits $m$, memory footprint in MB, and optimal hash count $k$.
-
-*Usable directly via CLI (`python3 lesson_builder.py --calc bdp`) or in-code imports.*
-
-### 6. Live Localhost Workbench (`als dashboard`)
-Launch `http://localhost:8420` to access a distraction-free command center:
-- Visual interactive roadmap across 50 clusters and 354 topics
-- Live artifact viewer for compiled HTML simulators
-- Spaced-repetition **Revision Mode** flashcards auto-compiled from your verified ADRs
-- Real-time Git status sync with zero manual page refreshes
-
-### 7. 100% Private, Local & Yours Forever (Zero Cloud Lock-In)
-- **Zero Subscriptions**: 100% free, MIT-licensed open source.
-- **Zero Cloud Accounts**: All state lives in `.system-design/` inside your Git repo.
-- **Survives Context Resets**: The living cursor (`CURSOR.md`) maintains active focus, verified invariants, and deferred questions across chat resets and model switches.
-- **Verifiable Proof of Work**: Every completed topic creates an atomic Git commit (`sds(learn): complete ...`) and logs an interview-ready Architecture Decision Record in `DECISIONS.md`.
+### 5. Localhost Workbench (`als dashboard`)
+Run `als dashboard` to open `http://localhost:8420`:
+- Multi-project workspace switcher & starter pack creation modal
+- Interactive Tier Quick-Jump roadmap, prerequisite DAG view, and bridged topic badges
+- Standalone HTML lesson reader with live highlight annotations
+- **7 Built-In Studio Themes** (`slate-clean`, `editorial-paper`, `midnight-neon`, `nordic-frost`, `warm-amber`, `solarized-ink`, `forest-zen`) + **3 Typography Presets**
+- SM-2 Revision Mode flashcards, `MASTERY-LOG.md` viewer, live Markdown notes editor, and multi-format export (Obsidian, Anki TSV, Static Course)
 
 ---
 
-## Quickstart: Up and Running in 30 Seconds
+## Quickstart
 
-System Design Studio requires no databases and no complex dependencies—just standard Python 3.10+ and standard Bash.
+Requires Python 3.10+ and standard shell (`bash` / PowerShell). Zero external Python packages required.
 
 ### Step 1: Install Globally (Run Once)
 
@@ -103,173 +88,127 @@ curl -fsSL https://raw.githubusercontent.com/alph-a07/system-design-studio/main/
 irm https://raw.githubusercontent.com/alph-a07/system-design-studio/main/install.ps1 | iex
 ```
 
-*Auto-detects Google Antigravity, Anthropic Claude Code, Cursor IDE, and OpenAI Codex, registering the studio skill and adding `sds` to your PATH.*
+Auto-detects Antigravity, Claude Code, Cursor IDE, Codex, and `.agents`, installs the `als` skills, subagents, and CLI binary, and adds `als` to your `PATH`.
 
----
-
-### Step 2: Initialize Your Learning Workspace
-
-Navigate to any Git repository (or run standalone in a dedicated learning folder):
+### Step 2: Initialize a Workspace
 
 ```bash
+# Option A: Let /als-onboard interview you and design any curriculum in chat:
 als init
+
+# Option B: Compile a curated starter pack or flagship system-design syllabus:
+als init --starter system-design
+# or:
+als init --starter machine-learning-foundations
+
+# Option C: Compile from a custom Markdown syllabus:
+als init --byo path/to/syllabus.md
 ```
 
-**Choose your curated goal track:**
-- ⚡ **`interview-sprint`**: 15 high-yield clusters (114 topics) targeting Senior/Staff systems rounds.
-- 🧱 **`distributed-systems`**: 23 clusters (171 topics) on consensus, storage engines, and replication.
-- 🏛️ **`staff-architect`**: 25 clusters (184 topics) on failure domains, cross-region resilience, and ADR defense.
-- 📱 **`mobile-offline`**: 16 clusters (113 topics) on SQLite sync, battery constraints, and optimistic UI.
-- 🎓 **`full-mastery`**: The complete canonical 50-cluster, 354-topic systems syllabus across all 5 tiers.
-- 🎯 **Or Bring Your Own (BYO)**: Import any custom Markdown syllabus (`als init --byo path/to/syllabus.md`).
+### Step 3: Learn & Open Workbench
+
+Open your AI coding agent in the project directory:
+1. Run `/als-onboard` *(if using bare `als init` or wanting a bespoke syllabus/pedagogy calibration)*
+2. Run `/als-teach` to generate and open an interactive offline HTML lesson
+3. Run `/als-complete` when ready to confirm mastery, log `MASTERY-LOG.md`, synthesize study notes, and advance
+4. Run `als dashboard` anytime to browse all workspaces, notes, SM-2 cards, and rendered lessons on `http://localhost:8420`
 
 ---
 
-### Step 3: Pure In-Chat Learning Workflow
+## Clean-Break v5.0 Control Plane
 
-Once initialized, **you never need to touch the terminal during study sessions**. Open your AI coding agent and drive everything naturally in chat:
+### 4 Agentic Chat Slash Commands
 
-```text
-1. /als-teach [topic]     ──► Deliver interactive visual lesson & opening dilemma
-2. Self Evaluation         ──► Gain closure on trade-offs & conclude on your terms
-3. /als-complete          ──► Seal verified mastery into Git with auto-synthesized notes
-```
-
-#### Companion Commands Available Anytime:
-| Command | What It Does |
+| Command | Purpose |
 | :--- | :--- |
-| **`/als-teach [topic]`** | Delivers the next or specified topic with tactile simulators, deep mechanics, and inline tooltips. |
-| **Self Evaluation** | Review realistic scenario constraints and gain closure on your terms directly in chat. |
-| **`/als-complete [proof]`** | Verifies criteria, advances cursor, logs an ADR, and records an atomic Git commit. |
-| **`/als-status`** | Instant overview of current focus, completed percentage, and lineage anchors. |
-| **`/als-notes [topic]`** | Browses synthesized active learning notes (Hypothesis ➔ Friction ➔ Invariant ➔ Rules). |
-| **`/als-dashboard`** | Launches the live interactive visual workbench on `http://localhost:8420`. |
-| **`/als-curriculum`** | Reorders clusters, prunes topics, or checks off custom objectives. |
-| **`/als-config [k] [v]`** | Customizes visual theme (`slate-clean`, `editorial-paper`, `midnight-neon`, `nordic-frost`, `warm-amber`) or note structure. |
-| **`/als-rollback`** | Safely restores curriculum or learning state to a prior atomic checkpoint. |
-| **`/als-projects`** | Switches between multiple isolated learning workspaces across your machine. |
-| **`/als-update`** | Checks for studio improvements on-demand (zero silent telemetry). |
+| **`/als-onboard`** | Guided BYOC intake from a topic, syllabus file, or goal prompt -> causal DAG compilation + pedagogy profiling. |
+| **`/als-teach [topic]`** | Resolves custom instructions + telemetry drift, crafts an interactive offline HTML lesson, and opens exploration. Pass `--brief` or `--full-depth` to override depth. |
+| **`/als-complete [proof]`** | Runs conversational trade-off confirmation, writes `MASTERY-LOG.md` + study notes, schedules SM-2 flashcards, advances `CURSOR.md`, and checkpoints Git. |
+| **`/als-review`** | Walks due SM-2 spaced-repetition cards from `revisions.json`, diagnoses recall gaps, and reports weak invariants without mutating `CURSOR.md`. |
+
+Custom instructions (`INSTRUCTIONS.md`), workspace status, theme tweaks, prerequisite bridges, and note regenerations are handled **directly in chat**—just ask naturally.
+
+### 7 Mechanical CLI Commands (`als`)
+
+| Command | Purpose |
+| :--- | :--- |
+| **`als init [path]`** | Scaffolds `.learning-studio/` from `--starter <pack>`, `--track <track>`, `--from <json>`, `--byo <file>`, `--inspect <text\|file\|.>`, or `--migrate <.system-design>`. |
+| **`als dashboard`** | Launches the localhost workbench on `http://localhost:8420`. |
+| **`als status [path]`** | Prints active cursor, completion metrics, and runs workspace integrity verification (`--verify`). |
+| **`als projects`** | Runs `list`, `switch <id>`, `delete <id>`, `notes [id]`, or `active` across registered workspaces. |
+| **`als rollback`** | Restores `.learning-studio/` state safely from atomic checkpoints (`--list`, `--steps N`, `--id <id>`, `--dry-run`). |
+| **`als export`** | Exports workspace lessons and notes (`--format <obsidian\|anki\|static-course> --out <path>`). |
+| **`als update`** | Checks (`--check`) or applies on-demand studio updates without touching user state. |
+
+### 6 Specialized Subagents
+
+`als-curriculum-architect` &bull; `als-pedagogy-analyzer` &bull; `als-lesson-crafter` &bull; `als-pedagogy-auditor` &bull; `als-sounding-board` &bull; `als-notes-crafter`
 
 ---
 
-## The Project Learning Instance Model
-
-Every learning workspace is a self-contained Git repository:
+## Workspace Layout (`.learning-studio/` + `<workspace>/notes/`)
 
 ```text
 my-project/
-├── .git/
-├── .system-design/
-│   ├── manifest.json              # Canonical machine-readable state
-│   ├── settings.json              # Theme & delivery preferences (5 visual styles)
-│   ├── CURSOR.md                  # Living running context (brain of the instance)
-│   ├── CURRICULUM.md              # Master syllabus checklist
-│   ├── DECISIONS.md               # Accepted Architecture Decision Records (ADRs)
-│   └── lessons/                   # Standalone interactive HTML simulators & lessons
-│       ├── 0-1-tcp-vs-udp.html
-│       └── ...
-├── notes/                         # Your synthesized personal active-learning notes
-│   ├── tier-0/
-│   │   └── cluster-0-1-network-transport/
-│   │       └── 0-1-tcp-vs-udp.md
-│   └── ...
-└── README.md
+├── .learning-studio/
+│   ├── manifest.json               # Canonical v5 tiers -> clusters -> topics graph
+│   ├── settings.json               # Active theme preset, typography, and notesDir config
+│   ├── CURSOR.md                   # Living focus cursor & verified conceptual anchors
+│   ├── CURRICULUM.md               # Human-readable syllabus checklist
+│   ├── MASTERY-LOG.md              # Domain-adaptive proof records (ADR / Pattern / Derivation)
+│   ├── INSTRUCTIONS.md             # Workspace custom pedagogy & formatting overrides
+│   ├── learner-profile.json        # Learner intake baseline, budget, and modality preferences
+│   ├── pedagogy-profile.json       # Calibrated widget/pacing defaults & epistemic overrides
+│   ├── experience-telemetry.json   # Friction & pacing telemetry driving adaptive drift detection
+│   ├── revisions.json              # SM-2 spaced-repetition schedule
+│   ├── lessons/                    # Self-contained offline interactive HTML artifacts
+│   └── highlights/                 # Saved inline passage annotations
+├── notes/                          # Synthesized active-learning Markdown notes (`notesDir: "notes"`)
+└── ...
 ```
 
-### Visual Themes & Styling (`settings.json`)
-
-Choose the aesthetic that matches your workflow or customize anytime:
-
-| Theme ID | Aesthetic | Mode | Character |
-| :--- | :--- | :--- | :--- |
-| **`slate-clean`** *(Default)* | Modern Slate | Dark | Deep slate background (`#0f172a`), vibrant blue accents, modern IDE feel. |
-| **`editorial-paper`** | Clean Editorial | Light | High-readability warm off-white paper (`#fbfbfa`), charcoal text, ink accents. |
-| **`midnight-neon`** | Cyber Obsidian | Dark | Pitch black obsidian (`#05070c`), electric cyan and mint neon highlights. |
-| **`nordic-frost`** | Nordic Frost | Dark | Polar night cool slate (`#2e3440`), frosty teal accents, calm zero-eye-strain. |
-| **`warm-amber`** | Warm Amber | Dark | Deep espresso stone (`#1c1917`), rich warm amber & copper accents for night reading. |
+*(Existing `.system-design/` workspaces continue to be discovered automatically.)*
 
 ---
 
-## Canonical 5-Tier Syllabus (50 Clusters, 354 Topics)
+## 7 Studio Themes & Typography
 
-| Tier | Focus Area | Clusters | Topics | Key Subject Matter |
-| :--- | :--- | :--- | :--- | :--- |
-| **Tier 0** | Foundations & Transport | 5 (0.1–0.5) | 37 | Socket buffers, TLS 1.3 handshake latency, HTTP/2 multiplexing, QUIC packet formats, latency math. |
-| **Tier 1** | LLD & Object Modeling | 14 (1.1–1.14) | 94 | Cache eviction (W-TinyLFU/LRU), connection pool starvation, rate limiters, thread pools, lock-free queues. |
-| **Tier 2** | HLD & Distributed Infra | 18 (2.1–2.18) | 134 | Consistent hashing, LSM-Trees vs. B-Trees, Raft/Paxos quorums, event sourcing, CDC, 2PC vs. Sagas. |
-| **Tier 3** | Mobile Systems & Offline | 11 (3.1–3.11) | 76 | Radio battery limits, delta mutation queues, optimistic UI reconciliation, SQLite caching, push delivery. |
-| **Tier 4** | ADRs & Self Evaluation | 2 (4.1–4.2) | 13 | Architectural Decision Records (ADRs), mock architecture self evaluation, trade-off articulation, spaced review. |
+Configured via `settings.json` or live-switched inside the localhost workbench:
 
-Explore the complete interactive syllabus with search and progress tracking on the **[Documentation Site](https://alph-a07.github.io/system-design-studio/curriculum.html)**.
+| Theme ID | Mode | Palette |
+| :--- | :--- | :--- |
+| **`slate-clean`** *(Default)* | Dark | Deep slate (`#0f172a`) with crisp blue telemetry accents. |
+| **`editorial-paper`** | Light | Warm paper canvas (`#fbfbfa`) with ink contrast. |
+| **`midnight-neon`** | Dark | Obsidian (`#05070c`) with cyan and mint neon accents. |
+| **`nordic-frost`** | Dark | Polar slate (`#2e3440`) with frost teal highlights. |
+| **`warm-amber`** | Dark | Espresso stone (`#1c1917`) with amber gold accents. |
+| **`solarized-ink`** | Light | Daylight ivory (`#fdf6e3`) with solarized blue contrast. |
+| **`forest-zen`** | Dark | Botanical dark slate (`#111c18`) with sage accents. |
 
----
-
-## System Design Studio vs. Traditional Study
-
-| Capability | Static Books & Videos | Standard AI Chatbots | System Design Studio |
-| :--- | :--- | :--- | :--- |
-| **Progression Verification** | None (passive reading) | Nods along; says "Great job!" to anything | **Self Evaluation Gate**: Proves you understand trade-offs and conclude on your terms |
-| **Visual Mechanics** | Static 2D diagrams | Wall of generic Markdown text | **Tactile Simulators**: Inject packet loss, kill nodes, tweak concurrency dials |
-| **Jargon Friction** | Leaves you to search terms | Uses dense buzzwords unchecked | **Inline Tooltips**: Tap/hover any term for instant plain-English explanations |
-| **Cognitive Continuity** | None (forgotten in days) | Lost on context window rollover | **Git Living State**: Never loses your lineage across sessions or model changes |
-| **Study Notes** | Generic textbook summaries | Disappears when tab closes | **Active-Learning Second Brain**: Auto-extracts *your* understanding into Git notes |
-| **Calculations** | Done manually with errors | Hallucinates equations | **Built-in Systems Math**: Exact BDP, Little's Law, quorum, and cache sizing |
-| **Privacy & Ownership** | Locked behind cloud paywalls | Stored on proprietary AI servers | **100% Local & Yours**: Saved directly in your Git repo forever |
+Typography presets (`typographyPreset`): `technical-sans`, `editorial-serif`, `focus-readable`.
 
 ---
 
-## Multi-Agent Installation
+## Keeping `als` Updated
 
-The unified installer sets up System Design Studio across all detected coding agents:
+Updates are strictly **on-demand** with zero background telemetry and preserve all notes, progress, mastery logs, highlights, and custom instructions:
 
 ```bash
-# Install for Google Antigravity:
-./install.sh --antigravity
+# Via CLI:
+als update
 
-# Install for Anthropic Claude Code:
-./install.sh --claude
-
-# Install for Cursor IDE:
-./install.sh --cursor
-
-# Install for OpenAI Codex:
-./install.sh --codex
-
-# Or install everywhere at once:
-./install.sh --all
+# Or via universal updater:
+curl -fsSL https://raw.githubusercontent.com/alph-a07/system-design-studio/main/update.sh | bash
 ```
 
 ---
 
-## Keeping System Design Studio Updated
+## Support & License
 
-Updates are strictly **on-demand** with zero background telemetry:
-
-1. **In Agent Chat**: Run `/als-update` anytime.
-2. **In Localhost Dashboard (`:8420`)**: Open Settings and click **Check for Updates**.
-3. **Via Terminal**:
-   ```bash
-   curl -fsSL https://raw.githubusercontent.com/alph-a07/system-design-studio/main/update.sh | bash
-   ```
-
-*Updating safely refreshes skill binaries while preserving all your notes (`notes/`), progress (`manifest.json`), living cursor (`CURSOR.md`), and ADRs (`DECISIONS.md`).*
-
----
-
-## Support the Project
-
-System Design Studio is 100% free and open-source. If it helped you master a difficult distributed systems concept, ace a systems design interview, or build better infrastructure, consider sponsoring or starring the repo:
+Agentic Learning Studio is free, local-first, and licensed under the [MIT License](LICENSE). Contributions are welcome—see [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 <p align="left">
   <a href="https://github.com/sponsors/alph-a07"><img src="https://img.shields.io/badge/Sponsor%20on%20GitHub-ea4aaa?style=for-the-badge&logo=github-sponsors&logoColor=white" alt="Sponsor on GitHub" /></a>
   &nbsp;&nbsp;
   <a href="https://buymeacoffee.com/itsjeel01"><img src="https://img.shields.io/badge/Buy%20Me%20A%20Coffee-itsjeel01-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me A Coffee" /></a>
 </p>
-
-> ⭐ **Not in a coffee mood?** A **[star on GitHub](https://github.com/alph-a07/system-design-studio)** costs nothing and helps more engineers find first-principles systems learning.
-
----
-
-## License
-
-Licensed under the [MIT License](LICENSE). Contributions are welcome—please review [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).

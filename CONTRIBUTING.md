@@ -1,30 +1,27 @@
-# Contributing to System Design Studio
+# Contributing to Agentic Learning Studio (`als`)
 
-Thank you for your interest in contributing to **System Design Studio**! We welcome contributions that expand our canonical curriculum, refine interactive HTML simulators, improve multi-agent portability, or add new BYO capabilities.
+Thank you for your interest in contributing to **Agentic Learning Studio**! We welcome contributions that expand domain starter packs, refine offline interactive HTML widgets, improve cross-agent portability, or strengthen deterministic CLI & pedagogy verification.
 
 ---
 
 ## Guiding Invariants
 
-Before writing code or opening a PR, please note the non-negotiable architectural invariants:
-
 1. **Pure Local State (Zero Cloud Lock-in)**:
-   - State lives strictly in `.system-design/` in the user's project.
-   - Never introduce dependencies on Notion, cloud databases, or third-party drawing boards.
-   - Learner notes belong 100% to the reader.
-2. **Cursor & Curriculum as Sole Shared Context**:
-   - `CURRICULUM.md` is the master syllabus with verified ticks.
-   - `CURSOR.md` is the operational cognitive brain tracking active focus, examples, deferred questions, and causal lineage.
-3. **Interactive Visual HTML Pedagogy**:
-   - Lessons must be delivered as interactive HTML artifacts with embedded step-through simulators, workload comparisons, and reality checks.
-   - Avoid flat walls of bullet points.
-4. **Universal Agent Portability**:
-   - The skill must work across Google Antigravity, Claude Code, Cursor, Codex, and Gemini CLI.
-   - CLI scripts must use Python standard library only (no `pip install` requirements).
+   - Workspace state lives strictly in `.learning-studio/` (with legacy `.system-design/` read fallback).
+   - Never introduce cloud database dependencies or CDN runtime scripts in compiled HTML lessons.
+   - Learner notes belong 100% to the reader (`notes/`).
+2. **Cursor, Curriculum & Telemetry as Living Context**:
+   - `CURRICULUM.md` + `manifest.json` track verified mastery ticks and causal DAG order.
+   - `CURSOR.md` tracks living focus, backward anchors, forward hooks, and running examples.
+3. **Visual-First Interactive Pedagogy**:
+   - Deliver lessons through offline interactive HTML widgets via `lesson_builder.py` and `render-lesson.py`.
+   - Enforce Check #0 custom instructions, SVG bounds, DOM coherence, and breathability via `--audit-only`.
+4. **Zero-Dependency Portability**:
+   - All scripts under `skills/als/scripts/` use Python 3.10+ standard library only (no `pip install` requirements).
 
 ---
 
-## Local Development and Testing
+## Local Development and Verification
 
 1. **Clone the repository**:
    ```bash
@@ -32,38 +29,18 @@ Before writing code or opening a PR, please note the non-negotiable architectura
    cd system-design-studio
    ```
 
-2. **Verify the active instance and scripts**:
+2. **Run the verification test suites**:
    ```bash
-   chmod +x skills/system-design-studio/scripts/*
-   python3 skills/system-design-studio/scripts/verify-instance.py
+   python3 tests/test_v5_full_product_journey.py
+   python3 -m unittest discover -s tests -v
    ```
 
-3. **Test fresh scaffolding**:
+3. **Launch the maintainer-only multi-project QA dashboard**:
    ```bash
-   mkdir -p /tmp/test-instance && cd /tmp/test-instance
-   /path/to/skills/system-design-studio/scripts/init-learning-instance.sh "Test Scaffolding"
-   python3 /path/to/skills/system-design-studio/scripts/verify-instance.py .system-design
+   ./launch-test-dashboard.sh --rebuild
    ```
 
-4. **Test BYO curriculum import**:
+4. **Verify workspace health**:
    ```bash
-   python3 /path/to/skills/system-design-studio/scripts/import-curriculum.py \
-     --input /path/to/skills/system-design-studio/resources/custom-curriculum-example.md \
-     --instance-dir /tmp/test-instance/.system-design
-   python3 /path/to/skills/system-design-studio/scripts/verify-instance.py /tmp/test-instance/.system-design
+   python3 bin/als status <workspace> --verify
    ```
-
----
-
-## Submitting a Pull Request
-
-1. Fork the repo and create your branch from `main`:
-   ```bash
-   git checkout -b feature/my-new-simulator
-   ```
-2. Verify all checks pass locally:
-   ```bash
-   python3 skills/system-design-studio/scripts/verify-instance.py
-   ```
-3. Push to your fork and submit a Pull Request.
-4. Follow the provided PR template.

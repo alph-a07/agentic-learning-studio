@@ -24,8 +24,10 @@ system-design-upgrade.md
 # Test instances / scratch
 /tmp/
 scratch/
+.dev-sandbox/
 .system-design/
-!dummy-project/.system-design/
-!dummy-project/.system-design/**
-dummy-project/.system-design/.checkpoints/
+.learning-studio/
+!dummy-project/.learning-studio/
+!dummy-project/.learning-studio/**
+dummy-project/.learning-studio/.checkpoints/
 **/.update-check.json

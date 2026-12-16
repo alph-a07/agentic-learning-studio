@@ -1,182 +1,162 @@
-﻿# System Design Studio — Universal Windows PowerShell Updater (v4.4.1)
-# Updates agent skills and CLI to latest release while strictly preserving:
-# 1. User learning progress (manifest.json, CURSOR.md, CURRICULUM.md, DECISIONS.md)
-# 2. Existing interactive lesson artifacts (lessons/*.html, lessons/*.md)
-# 3. User custom settings & chosen visual preferences
-# 4. Windows Environment PATH for 'sds' command
-#
-# Usage:
-#   irm https://raw.githubusercontent.com/alph-a07/system-design-studio/main/update.ps1 | iex
-#   .\update.ps1 [-InstanceDir <path>]
-
+﻿# Agentic Learning Studio — Universal Windows PowerShell Updater (v5.0.0)
 [CmdletBinding()]
 param(
     [Parameter()]
-    [string]$InstanceDir = '.system-design'
+    [string]$InstanceDir = ''
 )
 
 $ErrorActionPreference = 'Stop'
-
 Write-Host "==========================================================" -ForegroundColor Cyan
-Write-Host "    System Design Studio — Universal Update Engine        " -ForegroundColor Cyan
+Write-Host "   Agentic Learning Studio — Universal Updater (v5.0.0)   " -ForegroundColor Cyan
 Write-Host "==========================================================" -ForegroundColor Cyan
 
 $HomeDir = if ($env:USERPROFILE) { $env:USERPROFILE } else { $HOME }
-$GlobalStudioDir = Join-Path $HomeDir ".system-design-studio"
+$GlobalStudioDir = if ($env:ALS_GLOBAL_DIR) { $env:ALS_GLOBAL_DIR } else { Join-Path $HomeDir ".learning-studio" }
 $GlobalBin = Join-Path $GlobalStudioDir "bin"
 
-# Source resolution
-$SourceSkillsDir = $null
-$SourceAgentsDir = $null
-$SourceBinDir = $null
-$TempDir = $null
-
-$ScriptRootPath = $PSScriptRoot
-if (-not [string]::IsNullOrEmpty($ScriptRootPath) -and (Test-Path (Join-Path $ScriptRootPath "plugin.json"))) {
-    $SourceSkillsDir = Join-Path $ScriptRootPath "skills"
-    $SourceAgentsDir = Join-Path $ScriptRootPath "agents"
-    $SourceBinDir = Join-Path $ScriptRootPath "bin"
-} else {
-    Write-Host "📥 Fetching latest release archive from GitHub..." -ForegroundColor Yellow
-    $TempDir = Join-Path ([System.IO.Path]::GetTempPath()) ("sds-update-" + [System.Guid]::NewGuid().ToString("N"))
-    New-Item -ItemType Directory -Path $TempDir -Force | Out-Null
-    
-    $ZipUrl = "https://github.com/alph-a07/system-design-studio/archive/refs/heads/main.zip"
-    $ZipFile = Join-Path $TempDir "sds.zip"
-    
-    [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.SecurityProtocolType]::Tls12
-    Invoke-WebRequest -Uri $ZipUrl -OutFile $ZipFile -UseBasicParsing
-    
-    Expand-Archive -Path $ZipFile -DestinationPath $TempDir -Force
-    $ExtractedRoot = Join-Path $TempDir "system-design-studio-main"
-    $SourceSkillsDir = Join-Path $ExtractedRoot "skills"
-    $SourceAgentsDir = Join-Path $ExtractedRoot "agents"
-    $SourceBinDir = Join-Path $ExtractedRoot "bin"
+if ([string]::IsNullOrWhiteSpace($InstanceDir)) {
+    if (Test-Path ".learning-studio") { $InstanceDir = ".learning-studio" }
+    elseif (Test-Path ".system-design") { $InstanceDir = ".system-design" }
 }
 
+$SourceRoot = $null
+$TempDir = $null
+$ScriptRootPath = $PSScriptRoot
+if (-not [string]::IsNullOrEmpty($ScriptRootPath) -and (Test-Path (Join-Path $ScriptRootPath "install.ps1")) -and (Test-Path (Join-Path $ScriptRootPath "bin\als.ps1")) -and (Test-Path (Join-Path $ScriptRootPath "skills\als\SKILL.md"))) {
+    $SourceRoot = $ScriptRootPath
+} else {
+    $TempDir = Join-Path ([System.IO.Path]::GetTempPath()) ("als-update-" + [System.Guid]::NewGuid().ToString("N"))
+    New-Item -ItemType Directory -Path $TempDir -Force | Out-Null
+    $ZipUrl = "https://github.com/alph-a07/system-design-studio/archive/refs/heads/main.zip"
+    $ZipFile = Join-Path $TempDir "als.zip"
+    [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.SecurityProtocolType]::Tls12
+    Invoke-WebRequest -Uri $ZipUrl -OutFile $ZipFile -UseBasicParsing
+    Expand-Archive -Path $ZipFile -DestinationPath $TempDir -Force
+    $SourceRoot = Join-Path $TempDir "system-design-studio-main"
+}
+
+$SourceSkillsDir = Join-Path $SourceRoot "skills"
+$SourceAgentsDir = Join-Path $SourceRoot "agents"
+$SourceBinDir = Join-Path $SourceRoot "bin"
+
 try {
-    # 1. Resolve Agent Target Locations
-    $AgentSkillTargets = [System.Collections.Generic.List[string]]::new()
-    $AgentAgentTargets = [System.Collections.Generic.List[string]]::new()
-
-    $AgentSkillTargets.Add((Join-Path $GlobalStudioDir "skills"))
-    $AgentAgentTargets.Add((Join-Path $GlobalStudioDir "agents"))
-
-    $AgentSkillTargets.Add((Join-Path $HomeDir ".gemini\antigravity\skills"))
-    $AgentSkillTargets.Add((Join-Path $HomeDir ".gemini\config\skills"))
-    $AgentSkillTargets.Add((Join-Path $HomeDir ".agents\skills"))
-    $AgentAgentTargets.Add((Join-Path $HomeDir ".gemini\antigravity\agents"))
-    $AgentAgentTargets.Add((Join-Path $HomeDir ".gemini\config\agents"))
-    $AgentAgentTargets.Add((Join-Path $HomeDir ".agents\agents"))
-
-    $AgentSkillTargets.Add((Join-Path $HomeDir ".claude\skills"))
-    $AgentAgentTargets.Add((Join-Path $HomeDir ".claude\agents"))
+    $AgentSkillTargets = @(
+        (Join-Path $GlobalStudioDir "skills"),
+        (Join-Path $HomeDir ".gemini\antigravity\skills"),
+        (Join-Path $HomeDir ".gemini\config\skills"),
+        (Join-Path $HomeDir ".agents\skills"),
+        (Join-Path $HomeDir ".claude\skills"),
+        (Join-Path $HomeDir ".cursor\skills"),
+        (Join-Path $HomeDir ".codex\skills")
+    )
     if ($env:APPDATA) {
-        $AgentSkillTargets.Add((Join-Path $env:APPDATA "Claude\skills"))
+        $AgentSkillTargets += (Join-Path $env:APPDATA "Claude\skills")
+        $AgentSkillTargets += (Join-Path $env:APPDATA "Cursor\User\skills")
     }
 
-    $AgentSkillTargets.Add((Join-Path $HomeDir ".cursor\skills"))
-    $AgentAgentTargets.Add((Join-Path $HomeDir ".cursor\agents"))
-    if ($env:APPDATA) {
-        $AgentSkillTargets.Add((Join-Path $env:APPDATA "Cursor\User\skills"))
-        $AgentAgentTargets.Add((Join-Path $env:APPDATA "Cursor\User\agents"))
-    }
-
-    $AgentSkillTargets.Add((Join-Path $HomeDir ".codex\skills"))
-    $AgentAgentTargets.Add((Join-Path $HomeDir ".codex\agents"))
-
-    # 2. Update Skills
-    Write-Host "📦 Updating agent skills..." -ForegroundColor Cyan
+    $SourceMainSkill = [System.IO.Path]::GetFullPath((Join-Path $SourceSkillsDir "als"))
+    $CompanionSkills = Get-ChildItem -Path $SourceSkillsDir -Directory | Where-Object { $_.Name -like "als-*" }
     $UpdatedCount = 0
-
-    $SourceMainSkill = Join-Path $SourceSkillsDir "system-design-studio"
-    $CompanionSkills = Get-ChildItem -Path $SourceSkillsDir -Directory | Where-Object { $_.Name -like "sds-*" -or $_.Name -like "als-*" -or $_.Name -eq "agentic-learning-studio" }
 
     foreach ($targetParent in $AgentSkillTargets) {
         if (Test-Path $targetParent) {
-            try {
-                $dest = Join-Path $targetParent "system-design-studio"
+            $dest = [System.IO.Path]::GetFullPath((Join-Path $targetParent "als"))
+            if ($dest -ne $SourceMainSkill) {
                 if (Test-Path $dest) { Remove-Item -Path $dest -Recurse -Force | Out-Null }
                 Copy-Item -Path $SourceMainSkill -Destination $dest -Recurse -Force
-
-                foreach ($comp in $CompanionSkills) {
-                    $compDest = Join-Path $targetParent $comp.Name
+                Get-ChildItem -Path $dest -Recurse -Directory -Filter "__pycache__" -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
+            }
+            foreach ($comp in $CompanionSkills) {
+                $compDest = [System.IO.Path]::GetFullPath((Join-Path $targetParent $comp.Name))
+                if ($compDest -ne [System.IO.Path]::GetFullPath($comp.FullName)) {
                     if (Test-Path $compDest) { Remove-Item -Path $compDest -Recurse -Force | Out-Null }
                     Copy-Item -Path $comp.FullName -Destination $compDest -Recurse -Force
                 }
-
-                Write-Host "   ✅ Updated at $dest (+ $($CompanionSkills.Count) in-chat commands)" -ForegroundColor Green
-                $UpdatedCount++
-            } catch {
-                Write-Verbose "Skipped target $targetParent`: $_"
             }
+            $UpdatedCount++
         }
     }
 
-    # 3. Update Subagents
     if (Test-Path $SourceAgentsDir) {
-        Write-Host "🤖 Updating specialized subagents..." -ForegroundColor Cyan
-        $Subagents = Get-ChildItem -Path $SourceAgentsDir
-        foreach ($targetAgentParent in $AgentAgentTargets) {
-            if (Test-Path $targetAgentParent) {
-                try {
-                    foreach ($sa in $Subagents) {
-                        $saDest = Join-Path $targetAgentParent $sa.Name
-                        if (Test-Path $saDest) { Remove-Item -Path $saDest -Recurse -Force | Out-Null }
-                        Copy-Item -Path $sa.FullName -Destination $saDest -Recurse -Force
+        $AgentSubagentTargets = @(
+            (Join-Path $HomeDir ".gemini\antigravity\agents"),
+            (Join-Path $HomeDir ".gemini\config\agents"),
+            (Join-Path $HomeDir ".claude\agents"),
+            (Join-Path $HomeDir ".cursor\agents"),
+            (Join-Path $HomeDir ".codex\agents"),
+            (Join-Path $HomeDir ".agents\agents"),
+            (Join-Path $GlobalStudioDir "agents")
+        )
+        if ($env:APPDATA) {
+            $AgentSubagentTargets += (Join-Path $env:APPDATA "Cursor\User\agents")
+        }
+        foreach ($agentParent in $AgentSubagentTargets) {
+            if (Test-Path $agentParent) {
+                foreach ($agentFile in (Get-ChildItem -Path $SourceAgentsDir -Filter "als-*.md")) {
+                    $destAgent = [System.IO.Path]::GetFullPath((Join-Path $agentParent $agentFile.Name))
+                    if ($destAgent -ne [System.IO.Path]::GetFullPath($agentFile.FullName)) {
+                        Copy-Item -Path $agentFile.FullName -Destination $destAgent -Force
                     }
-                    Write-Host "   ✅ Updated subagents at $targetAgentParent" -ForegroundColor Green
-                } catch {
-                    Write-Verbose "Skipped agent target $targetAgentParent`: $_"
+                }
+                foreach ($agentDir in (Get-ChildItem -Path $SourceAgentsDir -Directory | Where-Object { $_.Name -like "als-*" })) {
+                    $destDir = [System.IO.Path]::GetFullPath((Join-Path $agentParent $agentDir.Name))
+                    if ($destDir -ne [System.IO.Path]::GetFullPath($agentDir.FullName)) {
+                        if (Test-Path $destDir) { Remove-Item -Path $destDir -Recurse -Force | Out-Null }
+                        Copy-Item -Path $agentDir.FullName -Destination $destDir -Recurse -Force
+                    }
                 }
             }
         }
     }
 
-    # 4. Update CLI Binaries in ~/.system-design-studio/bin
-    Write-Host "⚡ Updating CLI binaries in $GlobalBin..." -ForegroundColor Cyan
+    $ClaudeCmds = Join-Path $HomeDir ".claude\commands"
+    if (Test-Path $ClaudeCmds) {
+        foreach ($comp in $CompanionSkills) {
+            $sk = Join-Path $comp.FullName "SKILL.md"
+            if (Test-Path $sk) { Copy-Item -Path $sk -Destination (Join-Path $ClaudeCmds "$($comp.Name).md") -Force }
+        }
+    }
+    $CodexPrompts = Join-Path $HomeDir ".codex\prompts"
+    if (Test-Path $CodexPrompts) {
+        foreach ($comp in $CompanionSkills) {
+            $sk = Join-Path $comp.FullName "SKILL.md"
+            if (Test-Path $sk) { Copy-Item -Path $sk -Destination (Join-Path $CodexPrompts "$($comp.Name).md") -Force }
+        }
+    }
+
     New-Item -ItemType Directory -Path $GlobalBin -Force | Out-Null
+    New-Item -ItemType Directory -Path $GlobalStudioDir -Force | Out-Null
     if (Test-Path $SourceBinDir) {
-        Copy-Item -Path (Join-Path $SourceBinDir "*") -Destination $GlobalBin -Recurse -Force
+        foreach ($f in @("als", "als.cmd", "als.ps1")) {
+            $src = Join-Path $SourceBinDir $f
+            if (Test-Path $src) { Copy-Item -Path $src -Destination (Join-Path $GlobalBin $f) -Force }
+        }
+    }
+    foreach ($f in @("update.ps1", "update.sh", "plugin.json", "marketplace.json")) {
+        $src = Join-Path $SourceRoot $f
+        if (Test-Path $src) { Copy-Item -Path $src -Destination (Join-Path $GlobalStudioDir $f) -Force }
     }
 
-    # 5. Verify / Configure User Environment PATH
-    Write-Host "🔍 Configuring Windows Environment PATH for 'sds'..." -ForegroundColor Cyan
-    $UserPath = [Environment]::GetEnvironmentVariable('Path', 'User')
-    $BinPath = $GlobalBin
-    $Paths = ($UserPath -split ';') | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }
-
-    if ($Paths -notcontains $BinPath) {
-        $NewUserPath = if ([string]::IsNullOrEmpty($UserPath)) { $BinPath } else { "$UserPath;$BinPath" }
-        [Environment]::SetEnvironmentVariable('Path', $NewUserPath, 'User')
-        $env:Path = "$BinPath;$env:Path"
-        Write-Host "   ✅ Added '$BinPath' to Windows User Environment PATH registry" -ForegroundColor Green
-    }
-
-    # 6. Settings Merge & Local Instance Protection
-    if (Test-Path $InstanceDir) {
-        Write-Host ""
-        Write-Host "🔧 Local project instance found at '$InstanceDir':" -ForegroundColor Cyan
-        $SettingsFile = Join-Path $InstanceDir "settings.json"
-        $TemplateSettings = Join-Path $SourceMainSkill "resources\settings-template.json"
-        $MergeScript = Join-Path $SourceMainSkill "scripts\merge-settings.py"
-
-        if ((Test-Path $SettingsFile) -and (Test-Path $TemplateSettings) -and (Test-Path $MergeScript)) {
-            Write-Host "   🔄 Merging settings.json to preserve user preferences..." -ForegroundColor Cyan
-            try {
-                python $MergeScript --current $SettingsFile --template $TemplateSettings --output $SettingsFile
-            } catch {
-                Write-Verbose "Merge script skipped: $_"
+    Remove-Item -Path (Join-Path $GlobalStudioDir ".update-check.json") -Force -ErrorAction SilentlyContinue
+    if (-not [string]::IsNullOrWhiteSpace($InstanceDir) -and (Test-Path $InstanceDir)) {
+        Remove-Item -Path (Join-Path $InstanceDir ".update-check.json") -Force -ErrorAction SilentlyContinue
+        $PyCmd = if (Get-Command python3 -ErrorAction SilentlyContinue) { "python3" } elseif (Get-Command python -ErrorAction SilentlyContinue) { "python" } else { $null }
+        if ($PyCmd) {
+            $SettingsFile = Join-Path $InstanceDir "settings.json"
+            $TemplateSettings = Join-Path $SourceMainSkill "resources\settings-template.json"
+            $MergeScript = Join-Path $SourceMainSkill "scripts\merge-settings.py"
+            if ((Test-Path $SettingsFile) -and (Test-Path $TemplateSettings) -and (Test-Path $MergeScript)) {
+                & $PyCmd $MergeScript --current $SettingsFile --template $TemplateSettings --output $SettingsFile
+            }
+            $VerifyScript = Join-Path $SourceMainSkill "scripts\verify-instance.py"
+            if (Test-Path $VerifyScript) {
+                & $PyCmd $VerifyScript $InstanceDir
             }
         }
     }
 
-    Write-Host ""
-    Write-Host "==========================================================" -ForegroundColor Green
-    Write-Host "🎉 System Design Studio updated across $UpdatedCount agent location(s)!" -ForegroundColor Green
-    Write-Host "   All learning progress and custom user settings were preserved." -ForegroundColor Green
-    Write-Host "==========================================================" -ForegroundColor Green
-
+    Write-Host "🎉 Agentic Learning Studio updated across $UpdatedCount agent location(s)!" -ForegroundColor Green
+    Write-Host "   🛡️  All learning progress and custom user settings were preserved." -ForegroundColor Gray
 } finally {
     if ($null -ne $TempDir -and (Test-Path $TempDir)) {
         Remove-Item -Path $TempDir -Recurse -Force -ErrorAction SilentlyContinue

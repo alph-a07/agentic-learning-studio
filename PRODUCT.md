@@ -7,32 +7,33 @@
 web
 
 ## Stack
-static HTML/CSS, Vanilla JS (GitHub Pages)
+static HTML/CSS, Vanilla JS (GitHub Pages) + Python 3.10+ local studio engine (`als`)
 
 ## Users
-Software engineers, systems architects, and technical learners studying distributed systems, low-level component design, consensus protocols, and scalable architectures using AI coding agents (Antigravity, Claude Code, Cursor, Codex, Gemini CLI).
+Software engineers, systems architects, students, and technical learners studying systems design or any technical/conceptual domain using AI coding agents (Antigravity, Claude Code, Cursor, Codex).
 
 ## Problem
-Conventional AI chat interfaces suffer from catastrophic context amnesia, lose learning lineage across session or model switches, and default to hand-waving buzzwords rather than first-principles engineering realities. Learners get superficial summaries without working through physical hardware trade-offs or interactive mental models.
+Conventional AI chat interfaces suffer from context amnesia across sessions and model switches, flatten every topic into generic walls of Markdown, and let learners skim past prerequisite gaps without working through concrete mechanics or failure modes.
 
 ## Mechanism & Solution
-System Design Studio transforms an AI coding agent into a rigorous, interactive systems engineering studio directly inside the learner's local Git repository (`.system-design/`). It replaces ephemeral conversational chat with a persistent, file-backed living cursor (`CURSOR.md`) that tracks active focus, verified invariants, and deferred questions across sessions and model switches.
+**Agentic Learning Studio (`als`) v5.0** turns an AI coding agent into a persistent, repo-native learning workbench backed by `.learning-studio/` (with automatic fallback discovery for legacy `.system-design/` workspaces).
 
-The learner runs terminal commands strictly twice: once for global machine setup (`install.sh`), and once for workspace initialization (`als init`). All subsequent study is 100% in-chat:
-1. **Deliver (`/als-teach`)**: Generates standalone interactive visual lessons with tactile failure simulators and mandatory inline jargon tooltips (tap or hover any buzzword for instant plain-English explanations).
-2. **Defend (Direct Chat Reply)**: Injects unannounced real-world chaos (asymmetric network partitions, clock skew, disk fsync ceilings) cold in chat, requiring the learner to defend their architectural reasoning before advancement.
-3. **Verify (`/als-complete`)**: Verifies mastery proof, advances the cursor, auto-synthesizes active learning study notes (Hypothesis ➔ Friction ➔ Invariant ➔ Rules of Thumb) in Git Markdown, logs an interview-ready ADR in `DECISIONS.md`, and commits state to Git.
+The control plane cleanly separates cognitive tutoring from mechanical state tooling:
+- **4 Agentic Chat Commands**:
+  1. `/als-onboard`: Compiles arbitrary seeds (single topic, syllabus file, URL, or goal/JD prompt) or any of 16 curated domain starter packs + flagship `system-design` pack into a time-boxed causal DAG (`tiers -> clusters -> topics`) and calibrates `pedagogy-profile.json`.
+  2. `/als-teach [topic] [--brief | --full-depth]`: Resolves multi-layer custom instructions (`INSTRUCTIONS.md` + global rules + profile + telemetry drift) via `analyze_pedagogy.py`, crafts an offline interactive HTML lesson using one of 6 epistemic widget classes, and audits every build via `render-lesson.py --audit-only`.
+  3. `/als-complete [proof]`: Runs conversational trade-off verification, appends a domain-adaptive record to `MASTERY-LOG.md`, synthesizes personal study notes, schedules SM-2 spaced-repetition cards, advances `CURSOR.md`, and commits a local Git checkpoint.
+  4. `/als-review`: Walks due SM-2 cards, diagnoses recall gaps, and highlights weak invariants without modifying `CURSOR.md`.
+- **7 Mechanical CLI Commands (`als`)**: `init`, `dashboard`, `status`, `projects`, `rollback`, `export` (`obsidian` / `anki` / `static-course`), and `update`.
 
-Supported by a live localhost visual workbench (`als dashboard` on `:8420`), built-in quantitative systems math functions (BDP, Little's Law, quorum size, consistent hashing migration, cache sizing), and 5 customizable designer themes.
-
-**v5.0 (Agentic Learning Studio)**: the studio generalizes from a single domain to any subject. Guided BYOC onboarding compiles arbitrary seeds (single topic, flat list, syllabus file, goal/JD prompt) into a time-boxed causal curriculum (`als-onboard`); a dedicated pedagogy analyzer plus 0-token directive resolver adapt archetype, word band, widget class (code workbenches, parameter sandboxes, case studies, worked examples, MathML), and verification mode per topic from learner profile, custom instructions, and CX telemetry drift; multi-scope custom instructions are resolved deterministically and enforced by the auditor's Check #0. Mastery is logged domain-adaptively (`MASTERY-LOG.md`: ADR / derivation-card / pattern-card / mechanism-card / case-rubric), lessons render fully offline (zero CDN), and workspaces export to Obsidian, Anki, or a static course. The System Design pack remains flagship; `.system-design/` workspaces and all `/als-*` commands stay 100% compatible.
+Supported by a local command center (`als dashboard` on `http://localhost:8420`) with a live lesson viewer, highlight annotations, SM-2 revision deck, `MASTERY-LOG.md` browser, Markdown notes editor, and 7 designer themes (`slate-clean`, `editorial-paper`, `midnight-neon`, `nordic-frost`, `warm-amber`, `solarized-ink`, `forest-zen`) + 3 typography presets.
 
 ## Core Surfaces
-1. Landing / Product Showcase (`index.html`): High-craft technical product presentation demonstrating the `.system-design/` repository workflow, the living cursor architecture, hardware physics telemetry, and universal agent drop-in setups.
-2. 50-Cluster Syllabus Browser (`curriculum.html`): Interactive filterable catalog across 5 engineering tiers (Tier 0: Transport, Tier 1: LLD & Object Modeling, Tier 2: HLD & Distributed Infra, Tier 3: Mobile & Offline Sync, Tier 4: ADRs & Self Evaluation) with real-time search, collapsible tiers, and browser storage progress tracking.
+1. Landing / Product Showcase (`index.html`): Technical showcase of the `.learning-studio/` architecture, BYOC + 16 domain packs + flagship Systems syllabus, living cursor, adaptive interactive widgets, and cross-agent installer.
+2. Flagship 50-Cluster Systems Syllabus Browser (`curriculum.html`): Interactive filterable catalog across the 5 engineering tiers of `pack:system-design` (354 topics) with real-time search, collapsible tiers, and local progress persistence.
 
 ## Non-Negotiable Commitments
-- 100% local and file-based (`.system-design/`); zero cloud lock-in, zero external SaaS/database dependencies.
-- Grounded in physical reality: latency hierarchies, network packet loss, single points of failure, hardware throughput.
-- Zero AI marketing slop: no generic card grids, no kickers/eyebrows, no gradient text masks, no zero-offset glowing shadows, strict WCAG AA contrast.
-- Lossless updater (`update.sh` + `merge-settings.py`): Updating never overwrites user learning state or custom theme preferences.
+- 100% local and file-based (`.learning-studio/`); zero cloud lock-in, zero external SaaS/database dependencies, zero CDN runtime reliance in generated HTML lessons.
+- Grounded in causal mechanics and honest constraint trade-offs across domains.
+- Zero AI marketing slop: clean typographic hierarchy, strict WCAG AA contrast, zero ghost/glow clutter.
+- Lossless updater (`update.sh` / `als update`): Refreshing skills and binaries never overwrites user learning state, notes, highlights, mastery logs, or custom theme settings.

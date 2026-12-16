@@ -141,7 +141,12 @@ def _resolve_topic_id(ws_dir: Path, topic_arg):
 
 
 def cmd_init(args: argparse.Namespace) -> int:
-    """Initialize a new workspace (legacy: use onboard for guided setup)."""
+    """Scaffold an empty .learning-studio workspace (dirs + starter files).
+
+    Curriculum content arrives via `als onboard` (ingest/architect/compile)
+    or a starter pack; init guarantees a valid, dashboard-openable skeleton
+    so the workspace is usable immediately.
+    """
     workspace = Path(args.path).resolve() if args.path else Path.cwd()
     ws_dir = workspace / ".learning-studio"
 
@@ -149,8 +154,63 @@ def cmd_init(args: argparse.Namespace) -> int:
         print(f"Workspace already exists at {ws_dir}", file=sys.stderr)
         return 1
 
-    print(f"Initializing workspace at {workspace}")
-    print("Use `als onboard` for guided curriculum generation.")
+    if str(SCRIPTS_DIR) not in sys.path:
+        sys.path.insert(0, str(SCRIPTS_DIR))
+    try:
+        from studio_paths import ensure_workspace_dir
+        ensure_workspace_dir(workspace)
+    except Exception:
+        for sub in ("highlights", "lessons", "notes"):
+            (ws_dir / sub).mkdir(parents=True, exist_ok=True)
+
+    def _write(name: str, payload) -> None:
+        target = ws_dir / name
+        if isinstance(payload, dict):
+            target.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+        else:
+            target.write_text(payload, encoding="utf-8")
+
+    _write("settings.json", {
+        "$schemaVersion": "5.0", "schemaVersion": "5.0",
+        "artifactStyle": "html", "themeId": "slate-clean",
+        "typographyPreset": "technical-sans", "deliveryChannel": "artifact-first-html",
+        "notesStructure": "per-topic", "autoCommit": True, "offlineMode": True,
+        "domainPack": "byoc",
+        "paths": {"instanceDir": ".learning-studio", "cursorDir": ".learning-studio", "lessonsDir": ".learning-studio/lessons", "notesDir": "notes"},
+    })
+    _write("manifest.json", {
+        "$schemaVersion": "5.0", "schemaVersion": "5.0", "courseTitle": "Untitled Course",
+        "domainPack": "byoc", "totalEstimatedMinutes": 0, "tiers": [],
+    })
+    _write("learner-profile.json", {"$schemaVersion": "5.0"})
+    _write("pedagogy-profile.json", {
+        "$schemaVersion": "5.0", "computedBy": "als-pedagogy-analyzer", "lastCalibratedAt": "",
+        "calibrationRationale": "Awaiting calibration by als-pedagogy-analyzer after onboarding.",
+        "defaults": {
+            "pedagogicalArchetype": "first-principles-mechanistic", "persona": "pragmatic-staff-mentor",
+            "analogyAnchorDomains": [], "jargonTooltipPolicy": "unpack-everything",
+            "wordCountBand": [800, 1500], "maxParagraphWords": 120, "minVisualBlocks": 2,
+            "defaultWidgetClass": "diagram-only", "deliveryChannel": "artifact-first-html",
+            "recommendedThemeId": "slate-clean", "typographyPreset": "technical-sans",
+            "verificationMode": "practical-micro-task", "masteryLogFormat": "adr", "notesDensity": "compact-scannable",
+        },
+        "epistemicOverrides": {},
+    })
+    _write("experience-telemetry.json", {
+        "$schemaVersion": "5.0", "completedCount": 0, "firstTryClosureStreak": 0,
+        "averageActualMinutesPerTopic": 0, "highlightNodeDistribution": {}, "events": [], "pendingDriftFlags": [],
+    })
+    _write("revisions.json", {"$schemaVersion": "5.0", "revisions": []})
+    _write("CURSOR.md", "# Cognitive Cursor\n\n**Active Topic**: None\n**Active Title**: N/A\n\n## Backward Anchor (What I Know)\nNo prior anchors specified.\n\n## Forward Hook (Where I'm Going)\nCurriculum not yet loaded — run `als onboard`.\n")
+    _write("CURRICULUM.md", "# Untitled Course\n\n_No curriculum yet — run `als onboard` or `als onboard --starter <pack>`._\n")
+    _write("MASTERY-LOG.md", "# Mastery Log\n\n*Course: Untitled Course | Domain: byoc*\n\n> Verified mastery records appended on `/als-complete`.\n")
+    instructions = ws_dir / "INSTRUCTIONS.md"
+    if not instructions.exists():
+        template = SCRIPTS_DIR.parent / "resources" / "INSTRUCTIONS-template.md"
+        instructions.write_text(template.read_text(encoding="utf-8") if template.exists() else "# Studio Custom Instructions\n\n## Global\n", encoding="utf-8")
+
+    print(f"Initialized ALS workspace at {ws_dir}")
+    print("Next: `als onboard --text \"<your topic/goal>\"` or `als onboard --starter <pack>` to compile a curriculum.")
     return 0
 
 

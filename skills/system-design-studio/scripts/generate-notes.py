@@ -675,7 +675,7 @@ def main():
                 domain_rules = build_rules_of_thumb(args.topic_id, doc.title or topic.get("title", ""), domain_pack=domain_pack)
                 for r in domain_rules:
                     doc.add_rule(r[0], r[1], r[2])
-            note_body = doc.to_markdown()
+            note_body = doc.to_markdown(domain_pack=domain_pack)
         except Exception:
             note_body = None
 
@@ -708,7 +708,7 @@ def main():
                         domain_rules = build_rules_of_thumb(args.topic_id, topic.get("title", ""), domain_pack=domain_pack)
                         for r in domain_rules:
                             doc.add_rule(r[0], r[1], r[2])
-                    note_body = doc.to_markdown()
+                    note_body = doc.to_markdown(domain_pack=domain_pack)
                     break
                 except Exception:
                     pass

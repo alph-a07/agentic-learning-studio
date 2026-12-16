@@ -90,7 +90,7 @@ try {
     $UpdatedCount = 0
 
     $SourceMainSkill = Join-Path $SourceSkillsDir "system-design-studio"
-    $CompanionSkills = Get-ChildItem -Path $SourceSkillsDir -Directory -Filter "sds-*"
+    $CompanionSkills = Get-ChildItem -Path $SourceSkillsDir -Directory | Where-Object { $_.Name -like "sds-*" -or $_.Name -like "als-*" -or $_.Name -eq "agentic-learning-studio" }
 
     foreach ($targetParent in $AgentSkillTargets) {
         if (Test-Path $targetParent) {

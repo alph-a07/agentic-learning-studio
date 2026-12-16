@@ -151,9 +151,9 @@ for target_parent in $AGENT_TARGETS; do
     chmod -R u+rwX,go+rX "$target_dir" 2>/dev/null || true
     chmod +x "$target_dir/scripts/"*.sh "$target_dir/scripts/"*.py 2>/dev/null || true
 
-    # Also update all companion sds-* command skills
+    # Also update all companion sds-*/als-* command skills + master ALS skill
     companion_count=0
-    for cmd_dir in "$SOURCE_SKILLS_DIR"/sds-*; do
+    for cmd_dir in "$SOURCE_SKILLS_DIR"/sds-* "$SOURCE_SKILLS_DIR"/als-* "$SOURCE_SKILLS_DIR"/agentic-learning-studio; do
       if [ -d "$cmd_dir" ]; then
         cmd_name="$(basename "$cmd_dir")"
         rm -rf "${target_parent}/${cmd_name}"

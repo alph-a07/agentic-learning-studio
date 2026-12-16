@@ -2429,7 +2429,11 @@ class NoteDocument:
         with open(path, "r", encoding="utf-8") as f:
             return cls.from_dict(json.load(f))
 
-    def to_markdown(self) -> str:
+    def to_markdown(self, domain_pack: str = "system-design") -> str:
+        # Domain-adaptive headings (v5.0): systems packs keep the classic
+        # architectural wording; every other pack gets neutral headings so
+        # BYOC notes never read like networking postmortems.
+        _systems = (domain_pack or "system-design") == "system-design"
         tier_title = self.tier.get("name", f"Tier {self.tier.get('code', '0')}") if isinstance(self.tier, dict) else str(self.tier)
         cluster_title = self.cluster.get("title", self.cluster.get("code", "General")) if isinstance(self.cluster, dict) else str(self.cluster)
 
@@ -2439,7 +2443,7 @@ class NoteDocument:
             f"**Updated**: {self.verified_date}\n",
             "## 1. Core Context & Problem Space",
             f"> {self.hypothesis}\n",
-            "## 2. Failure Modes & Bottleneck Mechanics",
+            "## 2. Failure Modes & Bottleneck Mechanics" if _systems else "## 2. Friction, Boundary Cases & Counterexamples",
         ]
 
         if isinstance(self.friction, list):
@@ -2450,10 +2454,10 @@ class NoteDocument:
         lines.append("")
 
         lines.extend([
-            "## 3. Core Architectural Invariant",
+            "## 3. Core Architectural Invariant" if _systems else "## 3. Core Claim",
             f"> {self.derived_invariant}\n",
-            "## 4. Trade-Offs & Sizing Reference",
-            "| Architectural Trade-Off / Constraint | Operational Decision Rule | Production Bound / Sizing Invariant |",
+            "## 4. Trade-Offs & Sizing Reference" if _systems else "## 4. Decision Rules & Bounds",
+            "| Architectural Trade-Off / Constraint | Operational Decision Rule | Production Bound / Sizing Invariant |" if _systems else "| Trade-Off / Constraint | Operational Decision Rule | Bound / Validity Condition |",
             "| :--- | :--- | :--- |",
         ])
 
@@ -2464,11 +2468,11 @@ class NoteDocument:
                 bound = r.get("production_bound", "")
                 lines.append(f"| **{tradeoff}** | {rule} | {bound} |")
         else:
-            lines.append("| **Latency vs. Durability** | Favor batching on the critical path | Bound commit latency to max acceptable RTT |")
+            lines.append("| **Latency vs. Durability** | Favor batching on the critical path | Bound commit latency to max acceptable RTT |" if _systems else "| **Core Invariant** | Apply only where its preconditions hold | Validity bound: verify preconditions before generalizing |")
         lines.append("")
 
         if self.formulas:
-            lines.append("## 5. Mathematical & Physical Bounds")
+            lines.append("## 5. Mathematical & Physical Bounds" if _systems else "## 5. Formal Statements & Bounds")
             for f in self.formulas:
                 name = f.get("name", "Physical Law")
                 formula = f.get("formula", "")
@@ -2483,10 +2487,10 @@ class NoteDocument:
                         lines.append(f"- `${k}$`: {v}")
                     lines.append("")
                 if implication:
-                    lines.append(f"> **Production Implication:** {implication}\n")
+                    lines.append(f"> **Production Implication:** {implication}\n" if _systems else f"> **Implication:** {implication}\n")
 
         if self.takeaways:
-            lines.append("## 6. Production Takeaways & Heuristics")
+            lines.append("## 6. Production Takeaways & Heuristics" if _systems else "## 6. Key Takeaways & Heuristics")
             for t in self.takeaways:
                 lines.append(f"- {t}")
             lines.append("")

@@ -254,27 +254,15 @@ a:hover { border-bottom-color: var(--theme-accent); }
 .callout-box {
   border-left: 4px solid var(--theme-accent);
   background: var(--theme-surface);
-  border-radius: 0 8px 8px 0;
-  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  padding: 1.25rem 1.5rem;
   margin: 1.5rem 0;
   position: relative;
+  text-align: left;
 }
-
-.callout-box::before {
-  position: absolute;
-  left: -4px;
-  top: 0.75rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--theme-accent);
+.callout-box.picture-frame {
+  text-align: left;
 }
-
-.callout-dilemma::before { content: "Dilemma"; }
-.callout-insight::before { content: "Insight"; border-left-color: var(--theme-success); }
-.callout-warning::before { content: "Caution"; border-left-color: var(--theme-warning); }
-.callout-key::before { content: "Key Point"; border-left-color: var(--theme-accent); }
 
 /* ──────────────────────────────────────────────────────────────────────────────
    Jargon Tooltips
@@ -514,14 +502,14 @@ tr:hover td { background: var(--theme-surface); }
 }
 .code-workbench-tabs {
   display: flex;
+  flex-wrap: wrap;
   background: var(--theme-surface-elevated);
   border-bottom: 1px solid var(--theme-border);
-  overflow-x: auto;
 }
 .code-workbench-tab {
-  padding: 0.75rem 1.25rem;
+  padding: 0.65rem 1rem;
   cursor: pointer;
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   font-weight: 500;
   color: var(--theme-text-muted);
   border-bottom: 2px solid transparent;
@@ -832,10 +820,13 @@ html[data-typography="focus-readable"] .lesson-main-viewport { max-width: 60ch; 
 .pb-3 { padding-bottom: 0.75rem; }
 .pb-4 { padding-bottom: 1rem; }
 .pl-4 { padding-left: 1rem; }
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
 .gap-1\.5 { gap: 0.375rem; }
 .gap-2 { gap: 0.5rem; }
 .gap-2\.5 { gap: 0.625rem; }
+.gap-3 { gap: 0.75rem; }
 .gap-4 { gap: 1rem; }
+.gap-6 { gap: 1.5rem; }
 .space-y-0\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.125rem; }
 .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
 .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
@@ -910,7 +901,14 @@ html[data-typography="focus-readable"] .lesson-main-viewport { max-width: 60ch; 
 .border-l-rose-500 { border-left-color: #f43f5e; }
 .bg-amber-500\/15 { background-color: rgb(245 158 11 / 0.15); }
 .border-amber-500\/30 { border-color: rgb(245 158 11 / 0.3); }
+.border-amber-500\/35 { border-color: rgb(245 158 11 / 0.35); }
 .border-amber-500\/40 { border-color: rgb(245 158 11 / 0.4); }
+.bg-amber-500\/5 { background-color: rgb(245 158 11 / 0.05); }
+.border-rose-500\/35 { border-color: rgb(244 63 94 / 0.35); }
+.bg-rose-500\/5 { background-color: rgb(244 63 94 / 0.05); }
+.text-blue-400 { color: #60a5fa; }
+.text-emerald-300 { color: #6ee7b7; }
+.text-rose-300 { color: #fda4af; }
 
 /* Arbitrary theme-variable colors (bg-/text-/border-[var(--x)]) */
 .bg-\[var\(--background\)\] { background-color: var(--background); }
@@ -939,6 +937,8 @@ html[data-typography="focus-readable"] .lesson-main-viewport { max-width: 60ch; 
 /* Responsive variants */
 @media (min-width: 768px) {
   .md\:flex-row { flex-direction: row; }
+  .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .md\:w-80 { width: 20rem; }
   .md\:w-96 { width: 24rem; }
   .md\:h-full { height: 100%; }

@@ -14,8 +14,8 @@ import unittest
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).parent.parent
-INGEST = REPO_ROOT / "skills" / "agentic-learning-studio" / "scripts" / "ingest_curriculum_source.py"
-COMPILE = REPO_ROOT / "skills" / "agentic-learning-studio" / "scripts" / "compile_curriculum.py"
+INGEST = REPO_ROOT / "skills" / "als" / "scripts" / "ingest_curriculum_source.py"
+COMPILE = REPO_ROOT / "skills" / "als" / "scripts" / "compile_curriculum.py"
 
 
 def run_ingest(tmp, *args):
@@ -114,7 +114,7 @@ class TestByocCompiler(unittest.TestCase):
         self.assertTrue((self.ws / ".learning-studio" / "settings.json").exists())
 
     def test_all_starter_packs_compile(self):
-        packs_dir = REPO_ROOT / "skills" / "agentic-learning-studio" / "resources" / "starter-packs"
+        packs_dir = REPO_ROOT / "skills" / "als" / "resources" / "starter-packs"
         pack_files = sorted(packs_dir.glob("*.json"))
         self.assertGreaterEqual(len(pack_files), 15)
         valid_widgets = {

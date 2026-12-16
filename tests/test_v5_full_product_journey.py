@@ -32,17 +32,19 @@ for t in ["test_e2e","test_custom_instructions_precedence","test_note_builder_an
 # ---------- B. CLI surface ----------
 print("\n== B. CLI surface ==")
 r = run([sys.executable, "bin/als", "--help"], env={"HOME": str(FAKEHOME)})
-check("als --help lists subcommands", all(w in r.stdout for w in ["onboard", "teach", "compile", "instructions", "profile", "dashboard", "export", "migrate"]), r.stdout[:200])
-r = run([sys.executable, "bin/als", "onboard", "--help"], env={"HOME": str(FAKEHOME)})
-check("als onboard --help lists 16 starters", r.stdout.count("--starter") >= 1 and "statistics-and-probability" in r.stdout and "backend-engineering" in r.stdout, r.stdout[-300:])
+check("als --help lists strictly 7 mechanical subcommands",
+      all(w in r.stdout for w in ["init", "dashboard", "status", "projects", "rollback", "export", "update"])
+      and not any(w in r.stdout for w in ["teach", "onboard", "complete", "review", "launch-test-dashboard"]),
+      r.stdout[:240])
+r = run([sys.executable, "bin/als", "init", "--help"], env={"HOME": str(FAKEHOME)})
+check("als init --help lists starter/track/byo", all(w in r.stdout for w in ["--starter", "--track", "--byo"]), r.stdout[-300:])
+r = run([sys.executable, "bin/als", "export", "--help"], env={"HOME": str(FAKEHOME)})
+check("als export --help lists obsidian/anki/static-course", all(w in r.stdout for w in ["obsidian", "anki", "static-course"]), r.stdout[-300:])
 check("als creates global dir on run", (FAKEHOME / ".learning-studio" / "USER-INSTRUCTIONS.md").exists())
 
 # ---------- C. ingest matrix ----------
 print("\n== C. ingest classification ==")
-sys.path.insert(0, str(REPO / "skills/agentic-learning-studio/scripts"))
-# Fix import path for ALS scripts
-import sys
-sys.path.insert(0, "/Users/itsjeel01/Developer/system-design-studio/skills/als/scripts")
+sys.path.insert(0, str(REPO / "skills/als/scripts"))
 from ingest_curriculum_source import ingest_curriculum_source
 cases = {
   "single_topic": ("Teach me Transformer KV-cache paging tonight, I have 45 minutes", "single_topic"),
@@ -92,16 +94,23 @@ mp = wsd / ".learning-studio" / "manifest.json"
 m = json.loads(mp.read_text())
 m["tiers"][0]["clusters"][0]["topics"][0]["completed"] = True
 mp.write_text(json.dumps(m))
-r = run([sys.executable, "skills/als/scripts/compile_curriculum.py", "--generated", str(mp), "--workspace", str(wsd),
+r = run([sys.executable, "skills/als/scripts/compile_curriculum.py", "--workspace", str(wsd),
          "--splice-bridge", "--before-topic-id", "topic.1.1.beta", "--bridge-title", "Bridge Topic",
          "--bridge-spec", "s", "--bridge-gate", "g", "--bridge-minutes", "15"])
-check("splice rc", r.returncode == 0, (r.stdout+r.stderr)[-300:])
+check("splice rc (in-place without --generated)", r.returncode == 0, (r.stdout+r.stderr)[-300:])
 m2 = json.loads(mp.read_text())
 topics = [t for t in m2["tiers"][0]["clusters"][0]["topics"]]
 ids = [t["topicId"] for t in topics]
 check("bridge inserted immediately before target", ids == ["topic.1.1.alpha", "topic.1.1.betab", "topic.1.1.beta"], str(ids))
 check("splice preserves completion + ids stable", topics[0].get("completed") is True and ids[0] == "topic.1.1.alpha")
 check("splice preserves prereq refs", topics[2]["prerequisiteTopicIds"] == ["topic.1.1.alpha"])
+# idempotency: re-running same splice does not duplicate bridge
+r_dup = run([sys.executable, "skills/als/scripts/compile_curriculum.py", "--workspace", str(wsd),
+         "--splice-bridge", "--before-topic-id", "topic.1.1.beta", "--bridge-title", "Bridge Topic",
+         "--bridge-spec", "s2", "--bridge-gate", "g2", "--bridge-minutes", "15"])
+m3 = json.loads(mp.read_text())
+ids3 = [t["topicId"] for t in m3["tiers"][0]["clusters"][0]["topics"]]
+check("splice idempotent on repeat", r_dup.returncode == 0 and ids3 == ids, str(ids3))
 
 # ---------- helpers for rendering/journeys ----------
 def paras_nodes(n=8, sentence="This mechanism trades reliability against latency under loss, reordering, and scale pressure in production systems."):
@@ -256,27 +265,34 @@ code_ws, code_inst, code_topic = byoc_journey(
     {"pedagogicalArchetype": "code-craft-iterative", "persona": "pragmatic-staff-mentor", "wordCountBand": [100, 3000], "maxParagraphWords": 140, "minVisualBlocks": 2, "defaultWidgetClass": "interactive-code-workbench", "jargonTooltipPolicy": "unpack-everything", "verificationMode": "practical-micro-task", "masteryLogFormat": "pattern-card", "analogyAnchorDomains": [], "preferredCodeLanguage": "python"},
     "pattern-card", "code")
 
-# legacy journey
-legacy_ws = TMP / "legacy-journey"; legacy_ws.mkdir()
-init = run(["bash", str(REPO / "skills/als/scripts/init-learning-instance.sh"), "Legacy Test"], cwd=str(legacy_ws), timeout=120)
-legacy_inst = legacy_ws / ".system-design"
-check("legacy: init instance", init.returncode == 0 and (legacy_inst / "manifest.json").exists(), (init.stdout + init.stderr)[-300:])
+# flagship system-design init journey + idempotency
+legacy_ws = TMP / "systems-journey"; legacy_ws.mkdir()
+init = run(["bash", str(REPO / "skills/als/scripts/init-learning-instance.sh"), "Systems Test"], cwd=str(legacy_ws), env={"HOME": str(FAKEHOME), "ALS_GLOBAL_DIR": str(FAKEHOME / ".learning-studio")}, timeout=120)
+legacy_inst = legacy_ws / ".learning-studio"
+check("systems: init instance", init.returncode == 0 and (legacy_inst / "manifest.json").exists(), (init.stdout + init.stderr)[-300:])
 if legacy_inst.exists():
     r = render_payload(legacy_ws, legacy_inst, "topic.0.1.tcp-vs-udp", base_nodes(sim_node()), directive=None)
-    check("legacy: teach render (systems audit)", r.returncode == 0, (r.stdout + r.stderr)[-500:])
+    check("systems: teach render (systems audit)", r.returncode == 0, (r.stdout + r.stderr)[-500:])
     r = run([sys.executable, "skills/als/scripts/advance-cursor.py", "--instance-dir", str(legacy_inst),
              "--complete-topic", "topic.0.1.tcp-vs-udp", "--evidence", "TCP stalls all streams on one loss; UDP trades reliability for freshness.",
              "--turns-to-closure", "2", "--actual-minutes", "35"])
-    check("legacy: complete rc", r.returncode == 0, (r.stdout + r.stderr)[-400:])
-    dec = (legacy_inst / "DECISIONS.md").read_text() if (legacy_inst / "DECISIONS.md").exists() else ""
-    check("legacy: ADR logged in DECISIONS.md", "ADR-" in dec and "topic.0.1.tcp-vs-udp" in dec, dec[:200])
+    check("systems: complete rc", r.returncode == 0, (r.stdout + r.stderr)[-400:])
+    # Re-run advance-cursor idempotently on same completed topic
+    r_idem = run([sys.executable, "skills/als/scripts/advance-cursor.py", "--instance-dir", str(legacy_inst),
+                  "--complete-topic", "topic.0.1.tcp-vs-udp", "--evidence", "TCP stalls all streams on one loss; UDP trades reliability for freshness.",
+                  "--turns-to-closure", "2", "--actual-minutes", "35"])
+    log_path = (legacy_inst / "MASTERY-LOG.md") if (legacy_inst / "MASTERY-LOG.md").exists() else (legacy_inst / "DECISIONS.md")
+    dec = log_path.read_text() if log_path.exists() else ""
+    tel_sys = json.loads((legacy_inst / "experience-telemetry.json").read_text()) if (legacy_inst / "experience-telemetry.json").exists() else {}
+    check("systems: ADR logged idempotently in MASTERY-LOG.md/DECISIONS.md",
+          r_idem.returncode == 0 and "ADR-" in dec and dec.count("topic.0.1.tcp-vs-udp") >= 1 and dec.count("## ADR-") == 1 and tel_sys.get("completedCount") == 1,
+          dec[:240])
     revs = json.loads((legacy_inst / "revisions.json").read_text()).get("revisions", []) if (legacy_inst / "revisions.json").exists() else []
-    check("legacy: foundational cards seeded (systems pack)", any(x.get("source") == "Foundational" for x in revs), str(len(revs)))
+    check("systems: foundational cards seeded (systems pack)", any(x.get("source") == "Foundational" for x in revs), str(len(revs)))
 
 # ---------- E. directive resolver timings ----------
 print("\n== E. resolver timings (in-process avg of 30) ==")
 try:
-    sys.path.insert(0, "/Users/itsjeel01/Developer/system-design-studio/skills/als/scripts")
     from resolve_instructions import resolve_instructions as _resolve
     from analyze_pedagogy import compile_directive as _compile_directive
     _resolved = _resolve(math_ws)
@@ -301,7 +317,7 @@ except Exception as e:
 
 # ---------- H. dashboard ----------
 print("\n== H. dashboard ==")
-dash_env = {"HOME": str(FAKEHOME)}
+dash_env = {"HOME": str(FAKEHOME), "ALS_GLOBAL_DIR": str(FAKEHOME / ".learning-studio")}
 proc = subprocess.Popen([sys.executable, str(REPO / "skills/als/scripts/serve-dashboard.py"),
                          "--instance-dir", str(math_inst), "--port", "18430", "--no-browser"],
                         cwd=str(math_ws), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env={**os.environ, **dash_env})
@@ -341,6 +357,11 @@ try:
         check("H10 instructions POST global writes to HOME", s == 200 and gpath.exists() and "GLOBAL TEST RULE" in gpath.read_text(), b[:200])
         s, b = dpost("/api/export", {"format": "anki"}); d = json.loads(b)
         check("H11 export endpoint anki", s == 200 and d.get("status") == "exported" and os.path.exists(d.get("out", "")), b[:300])
+        s, b = dget("/api/telemetry"); d = json.loads(b)
+        check("H11b telemetry endpoint", s == 200 and "completedCount" in (d.get("telemetry") or {}) and "flags" in (d.get("summary") or {}), b[:200])
+        slug = math_topic.replace("topic.", "").replace(".", "-")
+        s, b = dget(f"/api/lesson?path=lessons/{slug}.html")
+        check("H11c lesson viewer strips standalone vars + theme sync", s == 200 and "als-standalone-theme-vars" not in b and "solarized-ink" in b, b[:200])
         # JS syntax of dashboard inline scripts
         scripts = re.findall(r"<script>(.*?)</script>", b if False else dget("/")[1], re.S)
         bad = 0
@@ -359,12 +380,13 @@ print("\n== I. installer (temp HOME) ==")
 install_home = TMP / "install-home"; install_home.mkdir(exist_ok=True)
 r = run(["bash", str(REPO / "install.sh"), "--defaults"], env={"HOME": str(install_home)}, timeout=300)
 check("I1 install.sh --defaults rc", r.returncode == 0, (r.stdout + r.stderr)[-400:])
-check("I2 als-teach skill installed", (install_home / ".agents/skills/als-teach/SKILL.md").exists() or (install_home / ".gemini/antigravity/skills/als-teach/SKILL.md").exists())
-check("I3 agentic master skill installed", any((install_home / p / "als/SKILL.md").exists() for p in [".agents/skills", ".gemini/antigravity/skills", ".claude/skills"]))
-check("I4 sds legacy skill still installed", any((install_home / p / "als/SKILL.md").exists() for p in [".agents/skills", ".gemini/antigravity/skills"]))
-check("I5 als agents installed", any((install_home / p).exists() for p in [".agents/agents/als-lesson-crafter.md", ".agents/agents/als-lesson-crafter/AGENT.md", ".gemini/antigravity/agents/als-lesson-crafter.md"]))
+check("I2 als-teach skill installed", any((install_home / p / "als-teach/SKILL.md").exists() for p in [".cursor/skills", ".claude/skills", ".codex/skills", ".agents/skills", ".gemini/antigravity/skills", ".learning-studio/skills"]))
+check("I3 agentic master skill installed", any((install_home / p / "als/SKILL.md").exists() for p in [".cursor/skills", ".claude/skills", ".codex/skills", ".agents/skills", ".gemini/antigravity/skills", ".learning-studio/skills"]))
+check("I4 all 4 agentic chat skills installed", all(any((install_home / p / f"{cmd}/SKILL.md").exists() for p in [".cursor/skills", ".claude/skills", ".codex/skills", ".agents/skills", ".gemini/antigravity/skills", ".learning-studio/skills"]) for cmd in ["als-onboard", "als-teach", "als-complete", "als-review"]))
+check("I5 als agents installed", any((install_home / p).exists() for p in [".cursor/agents/als-lesson-crafter.md", ".claude/agents/als-lesson-crafter.md", ".codex/agents/als-lesson-crafter.md", ".agents/agents/als-lesson-crafter.md", ".gemini/antigravity/agents/als-lesson-crafter.md", ".learning-studio/agents/als-lesson-crafter.md"]))
 check("I6 als binary installed", (install_home / ".learning-studio/bin/als").exists())
 check("I7 global USER-INSTRUCTIONS seeded", (install_home / ".learning-studio/USER-INSTRUCTIONS.md").exists())
+check("I8 maintainer QA scripts excluded from install", not (install_home / ".learning-studio/launch-test-dashboard.sh").exists() and not (install_home / ".learning-studio/scripts/launch-test-dashboard.py").exists())
 
 # ---------- L. inventory ----------
 print("\n== L. inventory ==")
@@ -372,8 +394,9 @@ packs = sorted(glob.glob(str(REPO / "skills/als/resources/starter-packs/*.json")
 check(f"L1 starter packs >=15 (found {len(packs)})", len(packs) >= 15)
 deep = all(sum(len(c["topics"]) for t in json.load(open(p))["tiers"] for c in t["clusters"]) >= 40 for p in packs)
 check("L2 every pack >=40 topics", deep)
-check("L3 als skills present (>=13)", len(glob.glob(str(REPO / "skills/als-*/SKILL.md"))) >= 13)
-check("L4 als agents md+dir (6+6)", len(glob.glob(str(REPO / "agents/als-*.md"))) == 6 and len(glob.glob(str(REPO / "agents/als-*/AGENT.md"))) == 6)
+chat_skills = sorted(glob.glob(str(REPO / "skills/als-*/SKILL.md")))
+check(f"L3 clean-break 4 chat skills + als master (found {len(chat_skills)})", len(chat_skills) == 4 and (REPO / "skills/als/SKILL.md").exists() and len((REPO / "skills/als/SKILL.md").read_text().splitlines()) <= 500)
+check("L4 als agents md+dir (6+6 synced)", len(glob.glob(str(REPO / "agents/als-*.md"))) == 6 and len(glob.glob(str(REPO / "agents/als-*/AGENT.md"))) == 6)
 for p in ["skills/als/resources/crafting-directive-schema.json", "skills/als/resources/curriculum-schema.json", "skills/als/resources/pedagogy-profile-schema.json", "skills/als/resources/learner-profile-schema.json", "skills/als/resources/experience-telemetry-schema.json", "plugin.json"]:
     try:
         json.load(open(REPO / p)); ok = True
@@ -382,10 +405,11 @@ for p in ["skills/als/resources/crafting-directive-schema.json", "skills/als/res
     check(f"L5 json valid {Path(p).name}", ok)
 check("L6 plugin version 5.0.0", json.load(open(REPO / "plugin.json")).get("version") == "5.0.0")
 docs_text = ""
-for p in ["docs/index.html", "docs/curriculum.html", "docs/app.js"]:
+for p in ["docs/index.html", "docs/curriculum.html", "docs/app.js", "README.md", "PRODUCT.md"]:
     docs_text += (REPO / p).read_text(errors="ignore")
-check("L7 docs no v4.4.1 labels", "v4.4.1" not in docs_text)
-check("L8 plan file present locally + ignored", (REPO / "system-design-upgrade.md").exists())
+check("L7 docs clean break (no v4.4.1 / /als-update / launch-test-dashboard)", "v4.4.1" not in docs_text and "/als-update" not in docs_text and "launch-test-dashboard" not in docs_text)
+gitattr_txt = (REPO / ".gitattributes").read_text(errors="ignore")
+check("L8 maintainer QA scripts marked export-ignore", "launch-test-dashboard.sh export-ignore" in gitattr_txt and "scripts/launch-test-dashboard.py export-ignore" in gitattr_txt)
 
 print("\n== SUMMARY ==")
 fails = [(n, d) for n, ok, d in RESULTS if not ok]

@@ -22,18 +22,18 @@ import datetime
 import re
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-SCRIPTS_DIR = os.path.join(REPO_ROOT, "skills/system-design-studio/scripts")
+SCRIPTS_DIR = os.path.join(REPO_ROOT, "skills/als/scripts")
 
 class AdversarialQATestCase(unittest.TestCase):
 
     def setUp(self):
-        self.temp_dir = tempfile.mkdtemp(prefix="sds-qa-")
+        self.temp_dir = tempfile.mkdtemp(prefix="als-qa-")
         self.sandbox_home = os.path.join(self.temp_dir, "fakehome")
         os.makedirs(self.sandbox_home, exist_ok=True)
         self.orig_env = os.environ.copy()
         os.environ["HOME"] = self.sandbox_home
         os.environ["USERPROFILE"] = self.sandbox_home
-        os.environ["SDS_GLOBAL_DIR"] = os.path.join(self.sandbox_home, ".system-design-studio")
+        os.environ["ALS_GLOBAL_DIR"] = os.path.join(self.sandbox_home, ".learning-studio")
 
         # Create a git-backed test project instance
         self.project_dir = os.path.join(self.temp_dir, "qa-project")
@@ -52,7 +52,7 @@ class AdversarialQATestCase(unittest.TestCase):
             "-y"
         ], capture_output=True, text=True, check=True)
 
-        self.inst_dir = os.path.join(self.project_dir, ".system-design")
+        self.inst_dir = os.path.join(self.project_dir, ".learning-studio")
 
         # Initial commit in project
         subprocess.run(["git", "-C", self.project_dir, "add", "."], check=True)
@@ -297,7 +297,7 @@ class AdversarialQATestCase(unittest.TestCase):
     # =========================================================================
     def test_qa_06_active_project_delete_in_memory_switch(self):
         """Ensure deleting the active project updates in-memory handler to next registered project."""
-        reg_file = os.path.join(os.environ["SDS_GLOBAL_DIR"], "projects.json")
+        reg_file = os.path.join(os.environ["ALS_GLOBAL_DIR"], "projects.json")
 
         # Register a second project
         proj_b_dir = os.path.join(self.temp_dir, "proj-b")
@@ -325,7 +325,8 @@ class AdversarialQATestCase(unittest.TestCase):
         with urllib.request.urlopen(f"{self.base_url}/api/status", timeout=2.0) as resp:
             self.assertEqual(resp.status, 200)
             status_data = json.loads(resp.read().decode("utf-8"))
-            self.assertEqual(status_data["manifest"]["instanceName"], "Project B")
+            name_val = status_data["manifest"].get("instanceName") or status_data.get("settings", {}).get("projectName")
+            self.assertEqual(name_val, "Project B")
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

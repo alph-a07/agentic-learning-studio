@@ -25,7 +25,7 @@ import unittest
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).parent.parent
-SCRIPTS_DIR = REPO_ROOT / "skills" / "system-design-studio" / "scripts"
+SCRIPTS_DIR = REPO_ROOT / "skills" / "als" / "scripts"
 sys.path.insert(0, str(SCRIPTS_DIR))
 
 LT = chr(60)  # avoid literal angle-bracket sequences in this source

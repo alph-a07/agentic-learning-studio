@@ -15,7 +15,7 @@ import unittest
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).parent.parent
-ANALYZE = REPO_ROOT / "skills" / "agentic-learning-studio" / "scripts" / "analyze_pedagogy.py"
+ANALYZE = REPO_ROOT / "skills" / "als" / "scripts" / "analyze_pedagogy.py"
 
 
 def v5_manifest(epistemic="formal-math", minutes=30):

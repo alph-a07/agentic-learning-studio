@@ -12,7 +12,7 @@ import subprocess
 import shutil
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-SCRIPTS_DIR = os.path.join(REPO_ROOT, "skills", "system-design-studio", "scripts")
+SCRIPTS_DIR = os.path.join(REPO_ROOT, "skills", "als", "scripts")
 sys.path.insert(0, SCRIPTS_DIR)
 
 from lesson_builder import (
@@ -241,7 +241,7 @@ class TestLessonBuilderAndTooltips(unittest.TestCase):
         self.assertIn(">Packet Loss Concealment (PLC)<", cue_html)
 
         # 3. Verify lesson template popover CSS styles and collision detection logic
-        template_path = os.path.join(REPO_ROOT, "skills", "system-design-studio", "resources", "lesson-template.html")
+        template_path = os.path.join(REPO_ROOT, "skills", "als", "resources", "lesson-template.html")
         with open(template_path, "r", encoding="utf-8") as f:
             tmpl = f.read()
         self.assertIn("z-index: 9999;", tmpl)
@@ -302,7 +302,7 @@ class TestLessonBuilderAndTooltips(unittest.TestCase):
 
     def test_highlight_styles_and_storage_recovery(self):
         """Verify highlight styles in lesson template and robust cross-format storage recovery."""
-        template_path = os.path.join(REPO_ROOT, "skills", "system-design-studio", "resources", "lesson-template.html")
+        template_path = os.path.join(REPO_ROOT, "skills", "als", "resources", "lesson-template.html")
         with open(template_path, "r", encoding="utf-8") as f:
             tmpl = f.read()
         self.assertIn(".sds-highlight", tmpl)
@@ -390,7 +390,7 @@ class TestLessonBuilderAndTooltips(unittest.TestCase):
 
     def test_popover_card_zero_vertical_bar_styling(self):
         """Verify popover card enforces overflow: hidden and hides all scrollbars to eliminate vertical bars."""
-        template_path = os.path.join(REPO_ROOT, "skills", "system-design-studio", "resources", "lesson-template.html")
+        template_path = os.path.join(REPO_ROOT, "skills", "als", "resources", "lesson-template.html")
         with open(template_path, "r", encoding="utf-8") as f:
             tmpl = f.read()
         self.assertIn(".jargon-popover-card", tmpl)
@@ -407,9 +407,9 @@ class TestLessonBuilderAndTooltips(unittest.TestCase):
 
         # Invariant 1: Seamless highlight styling
         self.assertIn("cursor: text;", code)
-        self.assertIn(".sds-highlight.sds-hl-head", code)
-        self.assertIn(".sds-highlight.sds-hl-tail", code)
-        self.assertIn(".sds-hl-del-btn", code)
+        self.assertIn(".als-highlight.als-hl-head", code)
+        self.assertIn(".als-highlight.als-hl-tail", code)
+        self.assertIn(".als-hl-del-btn", code)
         self.assertIn("box-decoration-break: clone;", code)
 
         # Invariant 2: Context-aware capture
@@ -420,11 +420,11 @@ class TestLessonBuilderAndTooltips(unittest.TestCase):
 
         # Invariant 3: Atomic deletion
         self.assertIn('rootDoc.querySelectorAll(`mark[data-hl-id="${hlId}"]`)', code)
-        self.assertIn('sds-hl-del-btn', code)
+        self.assertIn('als-hl-del-btn', code)
 
     def test_tooltip_selection_suppression_and_clean_drop(self):
         """Verify tooltip cues and popover cards strictly suppress selection backgrounds and clean drops."""
-        template_path = os.path.join(REPO_ROOT, "skills", "system-design-studio", "resources", "lesson-template.html")
+        template_path = os.path.join(REPO_ROOT, "skills", "als", "resources", "lesson-template.html")
         with open(template_path, "r", encoding="utf-8") as f:
             tmpl = f.read()
 
@@ -475,7 +475,7 @@ class TestLessonBuilderAndTooltips(unittest.TestCase):
         self.assertNotIn('class="hl-popover-menu"', dash)
         self.assertIn("function toggleHighlightsSidebar(surfaceHint)", dash)
         self.assertIn("function navigateToHighlight(surfaceHint, hlId)", dash)
-        self.assertIn("sds-hl-pulse", dash)
+        self.assertIn("als-hl-pulse", dash)
         # Highlight colors are purely decorative (no semantic labels like Key Concept / Invariant)
         self.assertNotIn("yellow: 'Key Concept'", dash)
         self.assertNotIn("emerald: 'Invariant'", dash)
@@ -526,11 +526,11 @@ class TestLessonBuilderAndTooltips(unittest.TestCase):
             self.assertNotIn("Where the Model Broke", note_md)
 
     def test_agentic_notes_crafter_and_auditor_pipeline(self):
-        """Verify sds-notes-crafter, auditor Notes Audit Mode, sds-complete orchestration, and NoteDocument JSON rendering."""
-        crafter_md = os.path.join(REPO_ROOT, "agents", "sds-notes-crafter.md")
-        crafter_agent = os.path.join(REPO_ROOT, "agents", "sds-notes-crafter", "AGENT.md")
-        auditor_md = os.path.join(REPO_ROOT, "agents", "sds-pedagogy-auditor.md")
-        complete_skill = os.path.join(REPO_ROOT, "skills", "sds-complete", "SKILL.md")
+        """Verify als-notes-crafter, auditor Notes Audit Mode, als-complete orchestration, and NoteDocument JSON rendering."""
+        crafter_md = os.path.join(REPO_ROOT, "agents", "als-notes-crafter.md")
+        crafter_agent = os.path.join(REPO_ROOT, "agents", "als-notes-crafter", "AGENT.md")
+        auditor_md = os.path.join(REPO_ROOT, "agents", "als-pedagogy-auditor.md")
+        complete_skill = os.path.join(REPO_ROOT, "skills", "als-complete", "SKILL.md")
 
         for p in [crafter_md, crafter_agent, auditor_md, complete_skill]:
             self.assertTrue(os.path.isfile(p), f"Missing required file: {p}")
@@ -548,8 +548,8 @@ class TestLessonBuilderAndTooltips(unittest.TestCase):
 
         with open(complete_skill, "r", encoding="utf-8") as f:
             complete_txt = f.read()
-        self.assertIn("sds-notes-crafter", complete_txt)
-        self.assertIn("sds-pedagogy-auditor", complete_txt)
+        self.assertIn("als-notes-crafter", complete_txt)
+        self.assertIn("als-pedagogy-auditor", complete_txt)
         self.assertIn("--notes-data-file", complete_txt)
 
         from lesson_builder import NoteDocument

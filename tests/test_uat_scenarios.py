@@ -25,20 +25,20 @@ import datetime
 import re
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-SCRIPTS_DIR = os.path.join(REPO_ROOT, "skills/system-design-studio/scripts")
-BIN_SDS = os.path.join(REPO_ROOT, "bin/sds")
+SCRIPTS_DIR = os.path.join(REPO_ROOT, "skills/als/scripts")
+BIN_ALS = os.path.join(REPO_ROOT, "bin/als")
 
 
 class UATScenariosTestCase(unittest.TestCase):
 
     def setUp(self):
-        self.temp_dir = tempfile.mkdtemp(prefix="sds-uat-")
+        self.temp_dir = tempfile.mkdtemp(prefix="als-uat-")
         self.sandbox_home = os.path.join(self.temp_dir, "fakehome")
         os.makedirs(self.sandbox_home, exist_ok=True)
         self.orig_env = os.environ.copy()
         os.environ["HOME"] = self.sandbox_home
         os.environ["USERPROFILE"] = self.sandbox_home
-        os.environ["SDS_GLOBAL_DIR"] = os.path.join(self.sandbox_home, ".system-design-studio")
+        os.environ["ALS_GLOBAL_DIR"] = os.path.join(self.sandbox_home, ".learning-studio")
 
         # Create git-backed primary UAT project
         self.project_dir = os.path.join(self.temp_dir, "uat-project")
@@ -57,7 +57,7 @@ class UATScenariosTestCase(unittest.TestCase):
             "-y"
         ], capture_output=True, text=True, check=True)
 
-        self.inst_dir = os.path.join(self.project_dir, ".system-design")
+        self.inst_dir = os.path.join(self.project_dir, ".learning-studio")
         subprocess.run(["git", "-C", self.project_dir, "add", "."], check=True)
         subprocess.run(["git", "-C", self.project_dir, "commit", "-m", "chore: init uat lab"], check=True)
 
@@ -101,19 +101,19 @@ class UATScenariosTestCase(unittest.TestCase):
     # UAT 1: CLI WORKFLOW FROM DEEPLY NESTED SUBDIRECTORIES
     # =========================================================================
     def test_uat_01_nested_subdirectory_discovery(self):
-        """Verify bin/sds commands discover .system-design from deeply nested subfolders."""
+        """Verify bin/als status discovers .learning-studio from deeply nested subfolders."""
         nested_dir = os.path.join(self.project_dir, "src", "services", "auth", "handlers")
         os.makedirs(nested_dir, exist_ok=True)
 
-        # Run sds status from inside nested_dir
-        res = subprocess.run([BIN_SDS, "status"], cwd=nested_dir, capture_output=True, text=True)
-        self.assertEqual(res.returncode, 0, f"sds status failed from nested directory: {res.stderr}")
+        # Run als status from inside nested_dir
+        res = subprocess.run([BIN_ALS, "status"], cwd=nested_dir, capture_output=True, text=True)
+        self.assertEqual(res.returncode, 0, f"als status failed from nested directory: {res.stderr}")
         self.assertIn("UAT Robustness Lab", res.stdout)
         self.assertIn("TCP vs UDP", res.stdout)
 
-        # Run sds notes from nested_dir
-        res_notes = subprocess.run([BIN_SDS, "notes"], cwd=nested_dir, capture_output=True, text=True)
-        self.assertEqual(res_notes.returncode, 0)
+        # Run als status --verify from nested_dir
+        res_verify = subprocess.run([BIN_ALS, "status", "--verify"], cwd=nested_dir, capture_output=True, text=True)
+        self.assertEqual(res_verify.returncode, 0, f"als status --verify failed: {res_verify.stderr}")
 
     # =========================================================================
     # UAT 2: TRACK MUTATION & PRESERVATION OF COMPLETED TOPICS
@@ -231,7 +231,7 @@ class UATScenariosTestCase(unittest.TestCase):
             "-y"
         ], capture_output=True, check=True)
 
-        non_git_inst = os.path.join(non_git_dir, ".system-design")
+        non_git_inst = os.path.join(non_git_dir, ".learning-studio")
         checkpoint_dir = os.path.join(non_git_inst, ".checkpoints")
         self.assertTrue(os.path.isdir(checkpoint_dir))
 

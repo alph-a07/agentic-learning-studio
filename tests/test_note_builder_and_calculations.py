@@ -12,7 +12,7 @@ import tempfile
 import unittest
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCRIPTS_DIR = os.path.join(REPO_ROOT, "skills", "system-design-studio", "scripts")
+SCRIPTS_DIR = os.path.join(REPO_ROOT, "skills", "als", "scripts")
 if SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, SCRIPTS_DIR)
 
@@ -241,7 +241,7 @@ class TestSystemDesignCalculations(unittest.TestCase):
 class TestGenerateNotesScriptIntegration(unittest.TestCase):
     def setUp(self):
         self.temp_dir = tempfile.mkdtemp()
-        self.instance_dir = os.path.join(self.temp_dir, ".system-design")
+        self.instance_dir = os.path.join(self.temp_dir, ".learning-studio")
         os.makedirs(os.path.join(self.instance_dir, "lessons"), exist_ok=True)
         os.makedirs(os.path.join(self.temp_dir, "notes"), exist_ok=True)
 

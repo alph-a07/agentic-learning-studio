@@ -12,7 +12,7 @@ import unittest
 from pathlib import Path
 
 # Add scripts to path
-SCRIPTS_DIR = Path(__file__).parent.parent / "skills" / "agentic-learning-studio" / "scripts"
+SCRIPTS_DIR = Path(__file__).parent.parent / "skills" / "als" / "scripts"
 sys.path.insert(0, str(SCRIPTS_DIR))
 
 from resolve_instructions import (

@@ -24,32 +24,32 @@ import subprocess
 import unittest
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCRIPTS_DIR = os.path.join(REPO_ROOT, "skills/system-design-studio/scripts")
-RESOURCES_DIR = os.path.join(REPO_ROOT, "skills/system-design-studio/resources")
+SCRIPTS_DIR = os.path.join(REPO_ROOT, "skills/als/scripts")
+RESOURCES_DIR = os.path.join(REPO_ROOT, "skills/als/resources")
 
 class SystemDesignStudioE2ETest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.sandbox_dir = tempfile.mkdtemp(prefix="sds-e2e-sandbox-")
+        cls.sandbox_dir = tempfile.mkdtemp(prefix="als-e2e-sandbox-")
         cls.fake_home = os.path.join(cls.sandbox_dir, "fake_home")
-        cls.fake_global = os.path.join(cls.fake_home, ".system-design-studio")
+        cls.fake_global = os.path.join(cls.fake_home, ".learning-studio")
         os.makedirs(cls.fake_global, exist_ok=True)
         
-        cls._orig_sds_global = os.environ.get("SDS_GLOBAL_DIR")
-        os.environ["SDS_GLOBAL_DIR"] = cls.fake_global
+        cls._orig_als_global = os.environ.get("ALS_GLOBAL_DIR")
+        os.environ["ALS_GLOBAL_DIR"] = cls.fake_global
         
         cls.env = os.environ.copy()
         cls.env["HOME"] = cls.fake_home
-        cls.env["SDS_GLOBAL_DIR"] = cls.fake_global
+        cls.env["ALS_GLOBAL_DIR"] = cls.fake_global
         cls.env["CI"] = "true"
         cls.env["TERM"] = "dumb"
 
     @classmethod
     def tearDownClass(cls):
-        if cls._orig_sds_global is not None:
-            os.environ["SDS_GLOBAL_DIR"] = cls._orig_sds_global
+        if cls._orig_als_global is not None:
+            os.environ["ALS_GLOBAL_DIR"] = cls._orig_als_global
         else:
-            os.environ.pop("SDS_GLOBAL_DIR", None)
+            os.environ.pop("ALS_GLOBAL_DIR", None)
         shutil.rmtree(cls.sandbox_dir, ignore_errors=True)
 
     def run_cmd(self, cmd_args, cwd=None, check=True):
@@ -71,7 +71,9 @@ class SystemDesignStudioE2ETest(unittest.TestCase):
     def test_01_installer_multi_agent_distribution(self):
         install_script = os.path.join(REPO_ROOT, "install.sh")
         res = self.run_cmd(["bash", install_script, "--all", "-y"])
-        self.assertIn("System Design Studio skill installed across", res.stdout)
+        self.assertIn("Agentic Learning Studio installed across", res.stdout)
+
+        expected_chat_cmds = ["als-onboard", "als-teach", "als-complete", "als-review"]
 
         # 1. Verify Google Antigravity, Claude, Cursor, Codex & Studio skills
         for agent_path in [
@@ -81,25 +83,26 @@ class SystemDesignStudioE2ETest(unittest.TestCase):
             os.path.join(self.fake_home, ".claude/skills"),
             os.path.join(self.fake_home, ".cursor/skills"),
             os.path.join(self.fake_home, ".codex/skills"),
-            os.path.join(self.fake_home, ".system-design-studio/skills")
+            os.path.join(self.fake_home, ".learning-studio/skills")
         ]:
             self.assertTrue(os.path.isdir(agent_path), f"Missing target: {agent_path}")
-            self.assertTrue(os.path.isfile(os.path.join(agent_path, "system-design-studio/SKILL.md")))
-            for cmd in ["sds-status", "sds-teach", "sds-complete", "sds-notes",
-                        "sds-projects", "sds-open", "sds-delete", "sds-curriculum", "sds-config", "sds-update"]:
+            self.assertTrue(os.path.isfile(os.path.join(agent_path, "als/SKILL.md")))
+            for cmd in expected_chat_cmds:
                 cmd_skill = os.path.join(agent_path, cmd, "SKILL.md")
                 self.assertTrue(os.path.isfile(cmd_skill), f"Missing companion skill: {cmd_skill}")
 
         # 2. Verify Claude Code commands and Codex prompts
-        for cmd in ["sds-status", "sds-teach", "sds-complete", "sds-notes",
-                    "sds-projects", "sds-open", "sds-delete", "sds-curriculum", "sds-config", "sds-update"]:
+        for cmd in expected_chat_cmds:
             claude_cmd = os.path.join(self.fake_home, f".claude/commands/{cmd}.md")
             codex_prompt = os.path.join(self.fake_home, f".codex/prompts/{cmd}.md")
             self.assertTrue(os.path.isfile(claude_cmd), f"Missing Claude command: {claude_cmd}")
             self.assertTrue(os.path.isfile(codex_prompt), f"Missing Codex prompt: {codex_prompt}")
 
-        # 3. Verify Subagents Distribution
-        expected_subagents = ["sds-lesson-crafter", "sds-pedagogy-auditor", "sds-dialectic-challenger"]
+        # 3. Verify Subagents Distribution (6 cognitive subagents)
+        expected_subagents = [
+            "als-curriculum-architect", "als-pedagogy-analyzer", "als-lesson-crafter",
+            "als-pedagogy-auditor", "als-sounding-board", "als-notes-crafter"
+        ]
         for agent_dir in [
             os.path.join(self.fake_home, ".gemini/antigravity/agents"),
             os.path.join(self.fake_home, ".gemini/config/agents"),
@@ -107,7 +110,7 @@ class SystemDesignStudioE2ETest(unittest.TestCase):
             os.path.join(self.fake_home, ".claude/agents"),
             os.path.join(self.fake_home, ".cursor/agents"),
             os.path.join(self.fake_home, ".codex/agents"),
-            os.path.join(self.fake_home, ".system-design-studio/agents")
+            os.path.join(self.fake_home, ".learning-studio/agents")
         ]:
             self.assertTrue(os.path.isdir(agent_dir), f"Missing agent target: {agent_dir}")
             for subagent in expected_subagents:
@@ -115,16 +118,18 @@ class SystemDesignStudioE2ETest(unittest.TestCase):
                 has_dir = os.path.isfile(os.path.join(agent_dir, subagent, "AGENT.md"))
                 self.assertTrue(has_md or has_dir, f"Missing subagent {subagent} in {agent_dir}")
 
-        # 4. Verify CLI wrapper & global config
-        cli_bin = os.path.join(self.fake_home, ".system-design-studio/bin/sds")
-        global_config = os.path.join(self.fake_home, ".system-design-studio/config.json")
+        # 4. Verify CLI wrapper (7 mechanical commands) & global config & no maintainer QA scripts installed
+        cli_bin = os.path.join(self.fake_home, ".learning-studio/bin/als")
+        global_config = os.path.join(self.fake_home, ".learning-studio/config.json")
         self.assertTrue(os.path.isfile(cli_bin))
         self.assertTrue(os.access(cli_bin, os.X_OK))
         with open(cli_bin, "r", encoding="utf-8") as f:
             cli_content = f.read()
-        self.assertIn("revisions|revision|rev)", cli_content)
-        self.assertIn("update-revisions.py", cli_content)
+        for cmd in ["init", "dashboard", "status", "projects", "rollback", "export", "update"]:
+            self.assertIn(f'"{cmd}"', cli_content)
         self.assertTrue(os.path.isfile(global_config))
+        self.assertFalse(os.path.exists(os.path.join(self.fake_home, ".learning-studio/launch-test-dashboard.sh")))
+        self.assertFalse(os.path.exists(os.path.join(self.fake_home, ".learning-studio/scripts/launch-test-dashboard.py")))
 
         # 5. Verify plugin.json manifest
         plugin_file = os.path.join(REPO_ROOT, "plugin.json")
@@ -150,12 +155,11 @@ class SystemDesignStudioE2ETest(unittest.TestCase):
             "--path", proj1_dir,
             "--track", "interview-sprint",
             "--theme", "nordic-frost",
-            "--output", "html",
             "-y"
         ])
-        self.assertIn("Project Initialized Successfully!", res1.stdout)
+        self.assertIn("Workspace Initialized Successfully!", res1.stdout)
         
-        v_res1 = self.run_cmd([sys.executable, verify_script, os.path.join(proj1_dir, ".system-design")])
+        v_res1 = self.run_cmd([sys.executable, verify_script, os.path.join(proj1_dir, ".learning-studio")])
         self.assertIn("PASSED with 0 errors", v_res1.stdout)
         self.assertIn("15 clusters", v_res1.stdout)
 
@@ -172,8 +176,8 @@ class SystemDesignStudioE2ETest(unittest.TestCase):
             "--theme", "midnight-neon",
             "-y"
         ])
-        self.assertIn("Project Initialized Successfully!", res2.stdout)
-        v_res2 = self.run_cmd([sys.executable, verify_script, os.path.join(proj2_dir, ".system-design")])
+        self.assertIn("Workspace Initialized Successfully!", res2.stdout)
+        v_res2 = self.run_cmd([sys.executable, verify_script, os.path.join(proj2_dir, ".learning-studio")])
         self.assertIn("PASSED with 0 errors", v_res2.stdout)
         self.assertIn("50 clusters", v_res2.stdout)
 
@@ -189,21 +193,21 @@ class SystemDesignStudioE2ETest(unittest.TestCase):
             "--byo", custom_md,
             "-y"
         ])
-        self.assertIn("Project Initialized Successfully!", res3.stdout)
-        v_res3 = self.run_cmd([sys.executable, verify_script, os.path.join(proj3_dir, ".system-design")])
+        self.assertIn("Workspace Initialized Successfully!", res3.stdout)
+        v_res3 = self.run_cmd([sys.executable, verify_script, os.path.join(proj3_dir, ".learning-studio")])
         self.assertIn("PASSED with 0 errors", v_res3.stdout)
 
     # =========================================================================
-    # SUITE 3: Interactive Lesson Generation (HTML & Markdown across 5 Themes)
+    # SUITE 3: Interactive Lesson Generation (HTML across 7 Themes)
     # =========================================================================
     def test_03_lesson_rendering_themes_and_formats(self):
         render_script = os.path.join(SCRIPTS_DIR, "render-lesson.py")
-        proj1_inst = os.path.join(self.sandbox_dir, "proj1-interview/.system-design")
+        proj1_inst = os.path.join(self.sandbox_dir, "proj1-interview/.learning-studio")
         # Fixture used explicitly as reference payload — render-lesson no longer auto-serves fixtures
         tcp_fixture = os.path.join(REPO_ROOT, "tests", "fixtures", "0-1-tcp-vs-udp.json")
 
-        # 1. Test all 5 themes in HTML mode
-        themes = ["slate-clean", "editorial-paper", "midnight-neon", "nordic-frost", "warm-amber"]
+        # 1. Test all 7 themes in HTML mode
+        themes = ["slate-clean", "editorial-paper", "midnight-neon", "nordic-frost", "warm-amber", "solarized-ink", "forest-zen"]
         for theme in themes:
             res = self.run_cmd([
                 sys.executable, render_script,
@@ -229,7 +233,7 @@ class SystemDesignStudioE2ETest(unittest.TestCase):
         self.assertFalse(os.path.isfile(md_file), "Markdown lesson file should not be generated (lessons are strictly interactive HTML)")
 
         # 3. Verify that passing reference fixtures directly WITHOUT --allow-reference-fixture is hard-rejected
-        ref_example = os.path.join(REPO_ROOT, "skills/system-design-studio/resources/examples/sections/section-1-dilemma-wal.json")
+        ref_example = os.path.join(REPO_ROOT, "skills/als/resources/examples/sections/section-1-dilemma-wal.json")
         res_reject = self.run_cmd([
             sys.executable, render_script,
             "--topic-id", "topic.0.1.tcp-vs-udp",
@@ -246,7 +250,7 @@ class SystemDesignStudioE2ETest(unittest.TestCase):
         advance_script = os.path.join(SCRIPTS_DIR, "advance-cursor.py")
         sync_script = os.path.join(SCRIPTS_DIR, "sync-status.py")
         proj1_dir = os.path.join(self.sandbox_dir, "proj1-interview")
-        proj1_inst = os.path.join(proj1_dir, ".system-design")
+        proj1_inst = os.path.join(proj1_dir, ".learning-studio")
 
         # 1. Advance Topic 1
         res = self.run_cmd([
@@ -281,8 +285,8 @@ class SystemDesignStudioE2ETest(unittest.TestCase):
         self.assertIn("Payment Gateway", cur_text)
         self.assertIn("QUIC 0-RTT replay attack mitigations", cur_text)
 
-        # 4. Verify DECISIONS.md has ADR-001
-        decisions_file = os.path.join(proj1_inst, "DECISIONS.md")
+        # 4. Verify MASTERY-LOG.md has ADR-001
+        decisions_file = os.path.join(proj1_inst, "MASTERY-LOG.md")
         self.assertTrue(os.path.isfile(decisions_file))
         with open(decisions_file, "r", encoding="utf-8") as f:
             dec_text = f.read()
@@ -303,8 +307,8 @@ class SystemDesignStudioE2ETest(unittest.TestCase):
 
         # 6. Verify sync-status reports correct telemetry
         sync_res = self.run_cmd([sys.executable, sync_script, proj1_inst])
-        self.assertIn("SYSTEM DESIGN STUDIO — INSTANCE DIAGNOSTIC", sync_res.stdout)
-        self.assertIn("Active Topic:    HTTP/1.1 vs HTTP/2 vs HTTP/3", sync_res.stdout)
+        self.assertIn("AGENTIC LEARNING STUDIO — INSTANCE DIAGNOSTIC", sync_res.stdout)
+        self.assertIn("Active Topic:     HTTP/1.1 vs HTTP/2 vs HTTP/3", sync_res.stdout)
         self.assertIn("Overall Progress: 1 / 114 Topics", sync_res.stdout)
         self.assertIn("Payment Gateway", sync_res.stdout)
         self.assertIn("QUIC 0-RTT replay attack mitigations", sync_res.stdout)
@@ -368,7 +372,7 @@ class SystemDesignStudioE2ETest(unittest.TestCase):
 
         # Test per-cluster mode
         proj2_dir = os.path.join(self.sandbox_dir, "proj2-mastery")
-        proj2_inst = os.path.join(proj2_dir, ".system-design")
+        proj2_inst = os.path.join(proj2_dir, ".learning-studio")
         res_cluster = self.run_cmd([
             sys.executable, gen_notes_script,
             "--instance-dir", proj2_inst,
@@ -469,15 +473,15 @@ class SystemDesignStudioE2ETest(unittest.TestCase):
         self.assertIn("DRY RUN — DELETE PROJECT: interview-lab", dry_res.stdout)
         self.assertIn(f"Workspace Folder: PRESERVED ({proj1_dir})", dry_res.stdout)
         self.assertIn(f"Study Notes:      PRESERVED ({proj1_notes})", dry_res.stdout)
-        self.assertTrue(os.path.isdir(os.path.join(proj1_dir, ".system-design")))
+        self.assertTrue(os.path.isdir(os.path.join(proj1_dir, ".learning-studio")))
 
         # 2. Test Deletion preserving workspace & notes by default
         del_res = self.run_cmd([sys.executable, manage_script, "delete", "-f", "interview-lab"])
         self.assertIn("Successfully deleted project 'interview-lab'", del_res.stdout)
         self.assertIn("Active project switched to", del_res.stdout)
 
-        # Verify .system-design is gone
-        self.assertFalse(os.path.isdir(os.path.join(proj1_dir, ".system-design")))
+        # Verify .learning-studio is gone
+        self.assertFalse(os.path.isdir(os.path.join(proj1_dir, ".learning-studio")))
         # Invariant: User source files strictly kept
         self.assertTrue(os.path.isfile(user_source_file))
         # Invariant: User notes strictly kept
@@ -487,14 +491,14 @@ class SystemDesignStudioE2ETest(unittest.TestCase):
         proj3_dir = os.path.join(self.sandbox_dir, "proj3-byo")
         del3_res = self.run_cmd([sys.executable, manage_script, "delete", "-f", "--delete-notes", "trading-byo"])
         self.assertIn("Successfully deleted project 'trading-byo'", del3_res.stdout)
-        self.assertFalse(os.path.isdir(os.path.join(proj3_dir, ".system-design")))
+        self.assertFalse(os.path.isdir(os.path.join(proj3_dir, ".learning-studio")))
 
     # =========================================================================
     # SUITE 8: Lossless Settings Migration
     # =========================================================================
     def test_08_lossless_settings_migration(self):
         merge_script = os.path.join(SCRIPTS_DIR, "merge-settings.py")
-        proj2_inst = os.path.join(self.sandbox_dir, "proj2-mastery/.system-design")
+        proj2_inst = os.path.join(self.sandbox_dir, "proj2-mastery/.learning-studio")
         settings_file = os.path.join(proj2_inst, "settings.json")
 
         # Set custom settings
@@ -526,11 +530,11 @@ class SystemDesignStudioE2ETest(unittest.TestCase):
     # =========================================================================
     def test_08b_revision_mode_engine(self):
         rev_script = os.path.join(SCRIPTS_DIR, "update-revisions.py")
-        proj2_inst = os.path.join(self.sandbox_dir, "proj2-mastery/.system-design")
+        proj2_inst = os.path.join(self.sandbox_dir, "proj2-mastery/.learning-studio")
 
         # 1. Test compilation and sync of revisions
         res = self.run_cmd([sys.executable, rev_script, "--instance-dir", proj2_inst, "--sync"])
-        self.assertIn("SYSTEM DESIGN STUDIO — REVISION MODE SYNC", res.stdout)
+        self.assertIn("AGENTIC LEARNING STUDIO — REVISION MODE SYNC", res.stdout)
         self.assertIn("Total Flashcards:", res.stdout)
 
         revisions_file = os.path.join(proj2_inst, "revisions.json")
@@ -565,7 +569,7 @@ class SystemDesignStudioE2ETest(unittest.TestCase):
 
         dashboard_script = os.path.join(SCRIPTS_DIR, "serve-dashboard.py")
         proj2_dir = os.path.join(self.sandbox_dir, "proj2-mastery")
-        proj2_inst = os.path.join(proj2_dir, ".system-design")
+        proj2_inst = os.path.join(proj2_dir, ".learning-studio")
 
         # Find free port
         import socket
@@ -601,7 +605,7 @@ class SystemDesignStudioE2ETest(unittest.TestCase):
             with urllib.request.urlopen(f"{base_url}/", timeout=2.0) as resp:
                 self.assertEqual(resp.status, 200)
                 html = resp.read().decode("utf-8")
-                self.assertIn("System Design Studio", html)
+                self.assertIn("Agentic Learning Studio", html)
                 self.assertIn("Revision Mode", html)
                 self.assertIn("Curriculum Syllabus", html)
 
@@ -644,8 +648,8 @@ class SystemDesignStudioE2ETest(unittest.TestCase):
             with urllib.request.urlopen(req, timeout=3.0) as resp:
                 self.assertEqual(resp.status, 200)
 
-            # Verify DECISIONS.md updated on disk
-            decisions_file = os.path.join(proj2_inst, "DECISIONS.md")
+            # Verify MASTERY-LOG.md updated on disk
+            decisions_file = os.path.join(proj2_inst, "MASTERY-LOG.md")
             with open(decisions_file, "r", encoding="utf-8") as df:
                 dec_content = df.read()
             self.assertIn("ADR-001: TCP vs UDP Architectural Defense", dec_content)
@@ -734,7 +738,9 @@ class SystemDesignStudioE2ETest(unittest.TestCase):
         self.assertIn("All Questions Answered Without Asking", html)
         self.assertIn("Self Evaluation on Your Terms", html)
         self.assertIn("Auto-Generated Notes &amp; Rich Editor", html)
-        self.assertIn("Local Dashboard &amp; Visual Themes", html)
+        self.assertIn("Local Dashboard &amp; 7 Themes", html)
+        self.assertNotIn("launch-test-dashboard", html)
+        self.assertNotIn("/als-update", html)
 
         # 4. Invariant: Dark & Light mode toggle and flawless contrast principles
         self.assertIn("toggleDarkMode()", html)
@@ -765,17 +771,16 @@ class SystemDesignStudioE2ETest(unittest.TestCase):
     # =========================================================================
     def test_09_ondemand_updater(self):
         update_script = os.path.join(REPO_ROOT, "update.sh")
-        nested_update_script = os.path.join(SCRIPTS_DIR, "update.sh")
-        proj2_inst = os.path.join(self.sandbox_dir, "proj2-mastery/.system-design")
+        proj2_inst = os.path.join(self.sandbox_dir, "proj2-mastery/.learning-studio")
 
         # Test root update.sh with space-separated argument
         res = self.run_cmd(["sh", update_script, "--instance-dir", proj2_inst])
-        self.assertIn("System Design Studio updated across", res.stdout)
+        self.assertIn("Agentic Learning Studio updated across", res.stdout)
         self.assertIn("All learning progress and custom user settings were preserved", res.stdout)
 
-        # Test nested update.sh with equals-separated argument
-        res2 = self.run_cmd(["sh", nested_update_script, f"--instance-dir={proj2_inst}"])
-        self.assertIn("System Design Studio updated across", res2.stdout)
+        # Test root update.sh with equals-separated argument
+        res2 = self.run_cmd(["sh", update_script, f"--instance-dir={proj2_inst}"])
+        self.assertIn("Agentic Learning Studio updated across", res2.stdout)
 
     # =========================================================================
     # SUITE 10: Checkpoint, Rollback & Project-Scoped Curriculum
@@ -783,7 +788,7 @@ class SystemDesignStudioE2ETest(unittest.TestCase):
     def test_10_checkpoint_rollback_and_dashboard(self):
         cp_script = os.path.join(SCRIPTS_DIR, "git-checkpoint.py")
         proj2_dir = os.path.join(self.sandbox_dir, "proj2-mastery")
-        proj2_inst = os.path.join(proj2_dir, ".system-design")
+        proj2_inst = os.path.join(proj2_dir, ".learning-studio")
 
         # 1. Test local snapshot creation
         c_res = self.run_cmd([
@@ -797,7 +802,7 @@ class SystemDesignStudioE2ETest(unittest.TestCase):
 
         # 2. Test listing checkpoints
         l_res = self.run_cmd([sys.executable, cp_script, "list", "--instance-dir", proj2_inst])
-        self.assertIn("sds(learn)", l_res.stdout)
+        self.assertIn("als(learn)", l_res.stdout)
         self.assertIn("complete 0.1 TCP vs UDP [verified]", l_res.stdout)
 
         # 3. Test rollback
@@ -854,34 +859,41 @@ class SystemDesignStudioE2ETest(unittest.TestCase):
             os.path.join(self.fake_home, ".cursor/skills"),
             os.path.join(self.fake_home, ".codex/skills")
         ]:
-            self.assertFalse(os.path.isdir(os.path.join(agent_path, "system-design-studio")))
-            self.assertFalse(os.path.isdir(os.path.join(agent_path, "sds-status")))
-            self.assertFalse(os.path.isdir(os.path.join(agent_path, "sds-delete")))
+            self.assertFalse(os.path.isdir(os.path.join(agent_path, "als")))
+            self.assertFalse(os.path.isdir(os.path.join(agent_path, "als-onboard")))
+            self.assertFalse(os.path.isdir(os.path.join(agent_path, "als-teach")))
+            self.assertFalse(os.path.isdir(os.path.join(agent_path, "als-complete")))
+            self.assertFalse(os.path.isdir(os.path.join(agent_path, "als-review")))
 
         # Invariant: User learning instance state and study notes are strictly kept
-        self.assertTrue(os.path.isdir(os.path.join(proj2_dir, ".system-design")))
+        self.assertTrue(os.path.isdir(os.path.join(proj2_dir, ".learning-studio")))
         self.assertTrue(os.path.isdir(os.path.join(proj2_dir, "notes")))
 
     # =========================================================================
-    # SUITE 12: Dummy Project & Dashboard Launchers
+    # SUITE 12: Dummy Project & Dashboard Launchers (Maintainer-Only QA)
     # =========================================================================
     def test_12_dummy_project_and_launcher(self):
         dummy_dir = os.path.join(REPO_ROOT, "dummy-project")
-        dummy_inst = os.path.join(dummy_dir, ".system-design")
+        dummy_inst = os.path.join(dummy_dir, ".learning-studio")
         verify_script = os.path.join(SCRIPTS_DIR, "verify-instance.py")
         launch_script = os.path.join(REPO_ROOT, "launch-dummy-dashboard.sh")
-        sds_bin = os.path.join(REPO_ROOT, "bin/sds")
+        qa_launch_script = os.path.join(REPO_ROOT, "launch-test-dashboard.sh")
 
         # 1. Health & Verification of mock project
-        self.assertTrue(os.path.isdir(dummy_inst), "Missing dummy-project/.system-design")
+        self.assertTrue(os.path.isdir(dummy_inst), "Missing dummy-project/.learning-studio")
         v_res = self.run_cmd([sys.executable, verify_script, dummy_inst])
         self.assertIn("PASSED with 0 errors", v_res.stdout)
 
-        # 2. Verify mock data components
+        # 2. Verify mock data components & maintainer QA exclusion in .gitattributes
         self.assertTrue(os.path.isfile(os.path.join(dummy_inst, "revisions.json")))
         self.assertTrue(os.path.isfile(os.path.join(dummy_inst, "DECISIONS.md")))
         self.assertTrue(os.path.isfile(os.path.join(dummy_inst, "lessons/0-1-tcp-vs-udp.html.highlights.json")))
         self.assertTrue(os.path.isfile(os.path.join(dummy_inst, "lessons/0-1-http-1-1-vs-http-2-vs-http-3.html.highlights.json")))
+        self.assertTrue(os.path.isfile(qa_launch_script))
+        self.assertTrue(os.access(qa_launch_script, os.X_OK))
+        gitattr = open(os.path.join(REPO_ROOT, ".gitattributes"), "r", encoding="utf-8").read()
+        self.assertIn("launch-test-dashboard.sh export-ignore", gitattr)
+        self.assertIn("scripts/launch-test-dashboard.py export-ignore", gitattr)
 
         # 3. Test launch-dummy-dashboard.sh script
         self.assertTrue(os.path.isfile(launch_script))

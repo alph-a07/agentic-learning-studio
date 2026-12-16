@@ -81,7 +81,7 @@
         },
         "masteryLogFormat": {
           "type": "string",
-          "enum": ["adr", "derivation-card", "pattern-card", "case-rubric"]
+          "enum": ["adr", "derivation-card", "pattern-card", "case-rubric", "mechanism-card"]
         },
         "notesDensity": {
           "type": "string",

@@ -20,7 +20,7 @@ def merge_settings(current_settings, template_settings):
     merged = dict(template_settings)
 
     # 1. Preserve user-chosen active artifactStyle, format, notes and project identity
-    for id_key in ["projectId", "projectName", "track", "artifactStyle", "outputType", "autoGenerateNotes", "notesStructure"]:
+    for id_key in ["projectId", "projectName", "track", "artifactStyle", "outputType", "autoGenerateNotes", "notesStructure", "typographyPreset", "deliveryChannel", "domainPack", "themeId", "offlineMode"]:
         if id_key in current_settings:
             merged[id_key] = current_settings[id_key]
 

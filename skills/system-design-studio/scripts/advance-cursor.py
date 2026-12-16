@@ -47,16 +47,19 @@ def extract_cluster_reality_checks(inst_dir, cluster_code):
         '2. *"Derive the quantitative trade-off or latency impact when the primary assumption fails."*'
     ]
 
-def log_adr_record(inst_dir, topic_id, topic_title, cluster_title, cluster_code, evidence, discussion_summary, hypothesis, today_str):
-    decisions_path = os.path.join(inst_dir, "DECISIONS.md")
+def log_adr_record(inst_dir, topic_id, topic_title, cluster_title, cluster_code, evidence, discussion_summary, hypothesis, today_str, target_filename="DECISIONS.md"):
+    decisions_path = os.path.join(inst_dir, target_filename)
     if not os.path.exists(decisions_path):
-        header = "# Architecture Decision Records (ADRs)\n\n"
+        if target_filename == "MASTERY-LOG.md":
+            header = "# Mastery Log\n\n> Verified mastery records: ADRs, derivation cards, pattern cards, mechanism cards, and case rubrics.\n"
+        else:
+            header = "# Architecture Decision Records (ADRs)\n\n"
     else:
         with open(decisions_path, "r", encoding="utf-8") as f:
             header = f.read()
 
     placeholder = "*No decisions accepted yet. Decisions will be recorded as architectural trade-offs are evaluated and defended in workshops.*"
-    if placeholder in header:
+    if target_filename == "DECISIONS.md" and placeholder in header:
         header = header.replace(placeholder, "").strip() + "\n\n"
 
     existing_adrs = re.findall(r"##\s+ADR-(\d+)", header)
@@ -92,24 +95,145 @@ Evaluating architectural choices under physical network/hardware boundaries, unc
 """
     new_content = header.rstrip() + "\n\n" + adr_entry
     atomic_write(decisions_path, new_content)
-    print(f"📋 Architecture Decision Record logged: {adr_id} in DECISIONS.md")
+    print(f"📋 Architecture Decision Record logged: {adr_id} in {target_filename}")
+
+
+def _load_json_safe(path):
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def _resolve_mastery_format(inst_dir, topic_id):
+    """Resolve the MASTERY-LOG format for a completion (v5.0).
+
+    Priority: pedagogy-profile default > system-design pack / legacy
+    DECISIONS.md workspaces (classic ADR) > per-topic epistemic mapping.
+    """
+    pedagogy = _load_json_safe(os.path.join(inst_dir, "pedagogy-profile.json"))
+    fmt = (pedagogy.get("defaults") or {}).get("masteryLogFormat")
+    if fmt:
+        return fmt
+    manifest = _load_json_safe(os.path.join(inst_dir, "manifest.json"))
+    if manifest.get("domainPack") == "system-design" or "curriculum" in manifest or os.path.exists(os.path.join(inst_dir, "DECISIONS.md")):
+        return "adr"
+    epistemic = None
+    for tier in manifest.get("tiers", []) or []:
+        for cluster in tier.get("clusters", []) or []:
+            for topic in cluster.get("topics", []) or []:
+                if topic.get("topicId") == topic_id or topic.get("id") == topic_id:
+                    epistemic = topic.get("epistemicType")
+                    break
+            if epistemic:
+                break
+        if epistemic:
+            break
+    return {
+        "mechanistic-systems": "adr",
+        "procedural-code": "pattern-card",
+        "formal-math": "derivation-card",
+        "empirical-causal": "mechanism-card",
+        "conceptual-framework": "case-rubric",
+    }.get(epistemic, "pattern-card")
+
+
+def _append_experience_telemetry(inst_dir, topic_id, turns_to_closure=None, actual_minutes=None):
+    """Append a topic_completed CX event (v5.0; pedagogy drift input)."""
+    path = os.path.join(inst_dir, "experience-telemetry.json")
+    data = _load_json_safe(path)
+    if not data:
+        data = {"$schemaVersion": "5.0", "completedCount": 0, "firstTryClosureStreak": 0, "averageActualMinutesPerTopic": 0, "highlightNodeDistribution": {}, "events": [], "pendingDriftFlags": []}
+    data["completedCount"] = int(data.get("completedCount", 0)) + 1
+    event = {"timestamp": datetime.datetime.utcnow().isoformat() + "Z", "topicId": topic_id, "type": "topic_completed", "signals": [], "details": {}}
+    if turns_to_closure is not None:
+        event["details"]["turnsToClosure"] = turns_to_closure
+        if turns_to_closure <= 1:
+            data["firstTryClosureStreak"] = int(data.get("firstTryClosureStreak", 0)) + 1
+        else:
+            data["firstTryClosureStreak"] = 0
+    if actual_minutes is not None:
+        event["details"]["actualMinutes"] = actual_minutes
+        prev_n = data["completedCount"] - 1
+        prev_avg = float(data.get("averageActualMinutesPerTopic", 0) or 0)
+        data["averageActualMinutesPerTopic"] = round((prev_avg * prev_n + actual_minutes) / data["completedCount"], 2)
+    if not isinstance(data.get("events"), list):
+        data["events"] = []
+    data["events"].append(event)
+    atomic_write(path, data, is_json=True)
+    print(f"📈 Experience telemetry updated for {topic_id}")
+
+
+def log_mastery_record(inst_dir, topic_id, topic_title, cluster_title, cluster_code, evidence, discussion_summary, hypothesis, today_str, turns_to_closure=None, actual_minutes=None):
+    """Domain-adaptive completion log (v5.0): ADR, derivation-card,
+    pattern-card, mechanism-card, or case-rubric in MASTERY-LOG.md;
+    legacy system-design workspaces keep writing DECISIONS.md ADRs."""
+    fmt = _resolve_mastery_format(inst_dir, topic_id)
+    claim_text = evidence.strip() if evidence else "Verified cold in chat defense without notes."
+    discussion_text = discussion_summary.strip() if discussion_summary else "Learner defended the core claim and its boundary conditions during self evaluation."
+    hypo_text = hypothesis.strip() if hypothesis else "Assumed the naive approach prior to stress-testing boundary conditions."
+    legacy = os.path.basename(os.path.normpath(inst_dir)) == ".system-design" or os.path.exists(os.path.join(inst_dir, "DECISIONS.md"))
+    if fmt == "adr":
+        target = "DECISIONS.md" if legacy else "MASTERY-LOG.md"
+        log_adr_record(inst_dir, topic_id, topic_title, cluster_title, cluster_code, evidence, discussion_summary, hypothesis, today_str, target_filename=target)
+    else:
+        sections = {
+            "derivation-card": ("Derivation Card", [("Intuition & Initial Hypothesis", hypo_text), ("Derivation & Worked Example", discussion_text), ("Formal Claim", claim_text)]),
+            "pattern-card": ("Pattern Card", [("The Pattern", claim_text), ("Pitfalls & Friction", discussion_text), ("Initial Hypothesis (Retired)", hypo_text)]),
+            "mechanism-card": ("Mechanism Card", [("Causal Pathway", claim_text), ("Intervention & Discussion", discussion_text), ("Initial Hypothesis", hypo_text)]),
+            "case-rubric": ("Case Rubric", [("Thesis", claim_text), ("Competing Lenses & Trade-Offs", discussion_text), ("Initial Position", hypo_text)]),
+        }
+        label, section_list = sections.get(fmt, sections["pattern-card"])
+        mastery_path = os.path.join(inst_dir, "MASTERY-LOG.md")
+        if os.path.exists(mastery_path):
+            with open(mastery_path, "r", encoding="utf-8") as f:
+                content = f.read()
+        else:
+            content = "# Mastery Log\n\n> Verified mastery records: ADRs, derivation cards, pattern cards, mechanism cards, and case rubrics.\n"
+        sections_md = "".join(f"### {name}\n{text}\n\n" for name, text in section_list)
+        entry = (
+            f"## {topic_title}\n"
+            f"- **Date**: {today_str}\n"
+            f"- **Cluster**: {cluster_title} (`{cluster_code}`)\n"
+            f"- **Topic ID**: `{topic_id}`\n"
+            f"- **Status**: Accepted (Verified Sign-Off Gate)\n"
+            f"- **Format**: {fmt} ({label})\n\n"
+            f"> {claim_text}\n\n"
+            f"{sections_md}---\n"
+        )
+        atomic_write(mastery_path, content.rstrip() + "\n\n" + entry)
+        print(f"📋 Mastery record logged ({label}) for {topic_id} in MASTERY-LOG.md")
+    _append_experience_telemetry(inst_dir, topic_id, turns_to_closure=turns_to_closure, actual_minutes=actual_minutes)
 
 def resolve_instance_dir(raw_path=None):
+    state_dirs = (".learning-studio", ".system-design")
     if raw_path:
         expanded = os.path.expanduser(raw_path)
-        if os.path.isdir(os.path.join(expanded, ".system-design")):
-            return os.path.join(expanded, ".system-design")
-        return expanded
+        base = os.path.basename(os.path.normpath(expanded))
+        if base in state_dirs and os.path.isdir(expanded):
+            return expanded
+        for name in state_dirs:
+            cand = os.path.join(expanded, name)
+            if os.path.isdir(cand) and os.path.isfile(os.path.join(cand, "manifest.json")):
+                return cand
+        if base not in state_dirs:
+            return expanded
+        # Named a state dir that does not exist here (e.g. the .system-design
+        # default while a .learning-studio workspace is active): search upward.
 
-    cwd_inst = os.path.abspath(".system-design")
-    if os.path.isdir(cwd_inst) and os.path.isfile(os.path.join(cwd_inst, "manifest.json")):
-        return cwd_inst
+    for name in state_dirs:
+        cwd_inst = os.path.abspath(name)
+        if os.path.isdir(cwd_inst) and os.path.isfile(os.path.join(cwd_inst, "manifest.json")):
+            return cwd_inst
 
     curr = os.getcwd()
     while True:
-        candidate = os.path.join(curr, ".system-design")
-        if os.path.isdir(candidate) and os.path.isfile(os.path.join(candidate, "manifest.json")):
-            return candidate
+        for name in state_dirs:
+            candidate = os.path.join(curr, name)
+            if os.path.isdir(candidate) and os.path.isfile(os.path.join(candidate, "manifest.json")):
+                return candidate
         parent = os.path.dirname(curr)
         if parent == curr:
             break
@@ -154,13 +278,15 @@ def main():
     parser.add_argument("--no-auto-notes", dest="auto_notes_opt", action="store_false", help="Disable auto-generation of notes for this completion")
     parser.add_argument("--notes-data-file", "--data-file", dest="notes_data_file", help="Path to pre-structured NoteDocument or Lesson AST JSON")
     parser.add_argument("--notes-data", "--data", dest="notes_data", help="Raw JSON string for note synthesis")
+    parser.add_argument("--turns-to-closure", type=int, help="Chat turns the learner needed to reach closure (v5 CX telemetry)")
+    parser.add_argument("--actual-minutes", type=float, help="Elapsed minutes spent on this topic (v5 CX telemetry)")
 
     args = parser.parse_args()
     inst_dir = resolve_instance_dir(args.instance_dir)
 
     # Resolve cursor and lessons directory preferences from settings.json if present
     abs_inst = os.path.abspath(inst_dir)
-    base_dir = os.path.dirname(abs_inst) if os.path.basename(abs_inst) == ".system-design" else abs_inst
+    base_dir = os.path.dirname(abs_inst) if os.path.basename(abs_inst) in (".system-design", ".learning-studio") else abs_inst
 
     raw_cursor_dir = None
     raw_lessons_dir = None
@@ -201,6 +327,49 @@ def main():
 
     with open(manifest_path, "r", encoding="utf-8") as f:
         manifest = json.load(f)
+
+    # ── v5.0 manifest normalization ──────────────────────────────────────
+    # v5 manifests use tiers[].clusters[].topics[] (topicId/completed) and
+    # carry no cursor/runningContext/curriculum objects. Synthesize the
+    # legacy view in memory so the state machine below runs unchanged;
+    # step 6 maps completion state back into the v5 shape on write-back.
+    _is_v5_manifest = "curriculum" not in manifest and "tiers" in manifest
+    _v5_original = manifest if _is_v5_manifest else None
+    if _is_v5_manifest:
+        _clusters = []
+        for _tier in manifest.get("tiers", []) or []:
+            _tcode = str(_tier.get("tierCode") or _tier.get("code") or "0")
+            for _c in _tier.get("clusters", []) or []:
+                _topics = []
+                for _t in _c.get("topics", []) or []:
+                    _nt = dict(_t)
+                    _nt["id"] = _t.get("topicId") or _t.get("id") or ""
+                    _nt["status"] = "completed" if _t.get("completed") else (_t.get("status") or "unseen")
+                    _topics.append(_nt)
+                _clusters.append({
+                    "id": _c.get("clusterId") or _c.get("id") or "",
+                    "code": _c.get("clusterCode") or _c.get("code") or _tcode,
+                    "title": _c.get("title", ""),
+                    "tierId": _tier.get("tierId") or _tier.get("id") or f"tier.{_tcode}",
+                    "topics": _topics,
+                })
+        manifest = dict(manifest)
+        manifest["curriculum"] = {
+            "id": manifest.get("domainPack") or "byoc",
+            "title": manifest.get("courseTitle") or "Learning Studio Course",
+            "clusters": _clusters,
+            "activeTopicId": "",
+            "activeClusterId": "",
+        }
+        manifest["runningContext"] = {"coveredConcepts": [], "examplesTaken": [], "deferredQueue": []}
+        manifest["evidence"] = []
+        manifest["cursor"] = {
+            "topicFoundationId": "", "topicFoundationStatus": "not-started",
+            "activeMechanismGroupId": "", "lastCheckpointId": "none",
+            "lastCheckpointStatus": "unseen", "nextTeachingAction": "",
+            "backwardAnchor": "Prior verified topics in this workspace.",
+            "forwardHook": "",
+        }
 
     now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat()
     today_str = datetime.date.today().isoformat()
@@ -392,7 +561,24 @@ def main():
         atomic_write(curriculum_path, "".join(new_lines))
 
     # 6. Save manifest atomically
-    atomic_write(manifest_path, manifest, is_json=True)
+    if _is_v5_manifest:
+        # Map completion state back into the v5 tiers shape; the original
+        # v5 document (no legacy keys injected) is what gets written.
+        _completed_ids = {
+            _nt.get("id")
+            for _nc in manifest["curriculum"]["clusters"]
+            for _nt in _nc["topics"]
+            if _nt.get("status") == "completed"
+        }
+        for _tier in _v5_original.get("tiers", []) or []:
+            for _c in _tier.get("clusters", []) or []:
+                for _t in _c.get("topics", []) or []:
+                    if (_t.get("topicId") or _t.get("id")) in _completed_ids:
+                        _t["completed"] = True
+        _v5_original["lastUpdated"] = manifest.get("lastUpdated", now_iso)
+        atomic_write(manifest_path, _v5_original, is_json=True)
+    else:
+        atomic_write(manifest_path, manifest, is_json=True)
 
     # 7. Re-render CURSOR.md atomically
     active_cluster_id = manifest["curriculum"]["activeClusterId"]
@@ -503,7 +689,7 @@ def main():
     if args.complete_topic:
         c_code = completed_cluster.get("code", "") if completed_cluster else ""
         c_title = completed_cluster.get("title", "") if completed_cluster else ""
-        log_adr_record(inst_dir, args.complete_topic, completed_topic_title, c_title, c_code, args.evidence, args.discussion_summary, args.hypothesis, today_str)
+        log_mastery_record(inst_dir, args.complete_topic, completed_topic_title, c_title, c_code, args.evidence, args.discussion_summary, args.hypothesis, today_str, turns_to_closure=args.turns_to_closure, actual_minutes=args.actual_minutes)
 
         # Check auto-notes preference
         auto_notes_enabled = True

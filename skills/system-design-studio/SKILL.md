@@ -9,12 +9,14 @@ description: >-
   systems, architect backend or mobile infrastructure, advance through the system design curriculum, or inspect learning progress.
 compatibility: Universal (Antigravity, Claude Code, Cursor, Codex, Gemini CLI)
 metadata:
-  version: 4.4.1
+  version: 5.0.0
   author: Jeel Patel
   license: MIT
 ---
 
 # System Design Studio — Connected Engineering & Project-Based Learning
+
+> **v5.0 identity**: System Design Studio is now the flagship `pack:system-design` domain pack of the **Agentic Learning Studio (`als`)**. This skill remains fully supported for `.system-design/` workspaces; new universal workspaces use `.learning-studio/` with `/als-*` commands (see `skills/agentic-learning-studio/SKILL.md`). All `/sds-*` commands below remain working aliases.
 
 ## Mission & Core Philosophy
 

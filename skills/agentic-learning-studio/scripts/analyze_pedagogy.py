@@ -150,6 +150,7 @@ def compile_directive(
     resolved_instructions: ResolvedInstructions,
     telemetry: dict,
     workspace_root: Path,
+    domain_pack: str = "byoc",
 ) -> dict:
     """Compile per-topic crafting directive."""
 
@@ -163,6 +164,8 @@ def compile_directive(
 
     # Start with workspace defaults
     directive = {
+        'domainPack': domain_pack,
+        'epistemicType': epistemic_type,
         'pedagogicalArchetype': override.get('pedagogicalArchetype', defaults.get('pedagogicalArchetype', 'first-principles-mechanistic')),
         'persona': defaults.get('persona', 'pragmatic-staff-mentor'),
         'wordCountBand': override.get('wordCountBand', defaults.get('wordCountBand', [800, 1500])),
@@ -203,7 +206,9 @@ def compile_directive(
                 pass
 
     # Resolve code language from learner profile
-    learner_profile_path = workspace_root / ".learning-studio" / "learner-profile.json"
+    learner_profile_path = workspace_root / "learner-profile.json"
+    if not learner_profile_path.exists():
+        learner_profile_path = workspace_root / ".learning-studio" / "learner-profile.json"
     if learner_profile_path.exists():
         learner = load_json(learner_profile_path)
         pref_lang = learner.get('learningPreferences', {}).get('preferredCodeLanguage')
@@ -238,20 +243,38 @@ def main() -> int:
 
     workspace_root = args.workspace
     ws_dir = workspace_root / ".learning-studio"
+    try:
+        from studio_paths import find_workspace_root, get_workspace_dir
+        _found_root = find_workspace_root(workspace_root)
+        if _found_root:
+            ws_dir = get_workspace_dir(_found_root)
+    except Exception:
+        pass
+    if not ws_dir.exists() and (workspace_root / ".system-design").exists():
+        ws_dir = workspace_root / ".system-design"
 
     # Load manifest to get topic metadata
     manifest = load_json(ws_dir / "manifest.json")
     topic_meta = None
-    for tier in manifest.get('tiers', []):
-        for cluster in tier.get('clusters', []):
-            for topic in cluster.get('topics', []):
-                if topic.get('topicId') == args.topic_id:
-                    topic_meta = topic
-                    break
-            if topic_meta:
-                break
+
+    def _find_topic(clusters):
+        for cluster in clusters or []:
+            for topic in cluster.get('topics', []) or []:
+                if topic.get('topicId') == args.topic_id or topic.get('id') == args.topic_id:
+                    return topic
+        return None
+
+    for tier in manifest.get('tiers', []) or []:
+        topic_meta = _find_topic(tier.get('clusters', []))
         if topic_meta:
             break
+    if not topic_meta:
+        topic_meta = _find_topic((manifest.get('curriculum') or {}).get('clusters', []))
+    if topic_meta:
+        topic_meta = dict(topic_meta)
+        topic_meta.setdefault('topicId', args.topic_id)
+        topic_meta.setdefault('epistemicType', 'mechanistic-systems')
+        topic_meta.setdefault('estimatedMinutes', 30)
 
     if not topic_meta:
         print(f"Error: Topic {args.topic_id} not found in manifest", file=sys.stderr)
@@ -270,19 +293,21 @@ def main() -> int:
     resolved_instructions = resolve_instructions(workspace_root)
 
     # Compile directive
+    domain_pack = manifest.get('domainPack') or ('system-design' if 'curriculum' in manifest else 'byoc')
     directive = compile_directive(
         topic_meta=topic_meta,
         pedagogy_profile=pedagogy_profile,
         resolved_instructions=resolved_instructions,
         telemetry=telemetry,
-        workspace_root=workspace_root,
+        workspace_root=ws_dir,
+        domain_pack=domain_pack,
     )
 
     # Output path
     if args.output:
         output_path = args.output
     else:
-        slug = args.topic_id.replace('.', '-')
+        slug = args.topic_id.replace('topic.', '').replace('.', '-')
         output_path = ws_dir / "lessons" / f".crafting-directive-{slug}.json"
 
     output_path.parent.mkdir(parents=True, exist_ok=True)

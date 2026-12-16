@@ -21,7 +21,7 @@
             "cluster": { "type": "string", "description": "Hierarchy cluster badge" },
             "backwardAnchor": { "type": "string", "description": "Foundation from prior topic" },
             "forwardHook": { "type": "string", "description": "Forward link to next causal topic" },
-            "themeId": { "type": "string", "enum": ["slate-clean", "editorial-paper", "midnight-neon", "nordic-frost", "warm-amber"] },
+            "themeId": { "type": "string", "enum": ["slate-clean", "editorial-paper", "midnight-neon", "nordic-frost", "warm-amber", "solarized-ink", "forest-zen"] },
             "fullDepth": { "type": "boolean", "description": "Exhaustive mechanical closure mode (>= 3,500 words)" }
           }
         },
@@ -310,6 +310,50 @@
         "type": { "const": "mental_model" },
         "statement": { "type": "string" },
         "explanation": { "type": "string" }
+      }
+    },
+    "WorkedExampleNode": {
+      "type": "object",
+      "required": ["type", "title", "problem", "steps"],
+      "properties": {
+        "type": { "const": "worked_example" },
+        "title": { "type": "string" },
+        "problem": { "type": "string" },
+        "steps": { "type": "array", "items": { "type": "object", "required": ["step", "explanation"], "additionalProperties": true } },
+        "takeaway": { "type": "string" }
+      }
+    },
+    "CodeWorkbenchNode": {
+      "type": "object",
+      "required": ["type", "title", "stages"],
+      "properties": {
+        "type": { "const": "code_workbench" },
+        "title": { "type": "string" },
+        "stages": { "type": "array", "items": { "type": "object", "required": ["name", "code"], "additionalProperties": true } },
+        "annotations": { "type": "array", "items": { "type": "object", "additionalProperties": true } }
+      }
+    },
+    "ParameterSandboxNode": {
+      "type": "object",
+      "required": ["type", "title", "parameters", "compute_js", "svg_template"],
+      "properties": {
+        "type": { "const": "parameter_sandbox" },
+        "title": { "type": "string" },
+        "parameters": { "type": "array", "items": { "type": "object", "required": ["name"], "additionalProperties": true } },
+        "compute_js": { "type": "string", "description": "Bare JS statements or a function declaration; scopes sliders to the sandbox canvas" },
+        "svg_template": { "type": "string" },
+        "caption": { "type": "string" }
+      }
+    },
+    "CaseStudyNode": {
+      "type": "object",
+      "required": ["type", "title", "context", "options"],
+      "properties": {
+        "type": { "const": "case_study" },
+        "title": { "type": "string" },
+        "context": { "type": "string" },
+        "options": { "type": "array", "items": { "type": "object", "required": ["label"], "additionalProperties": true } },
+        "trade_off_summary": { "type": "array", "items": { "type": "object", "additionalProperties": true } }
       }
     },
     "RawHtmlNode": {

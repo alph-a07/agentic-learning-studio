@@ -394,7 +394,7 @@ install_to_path() {
 
   # 2. Companion in-chat slash command skills (sds-status, sds-teach, etc.)
   local companion_count=0
-  for cmd_dir in "${SOURCE_SKILLS_DIR}"/sds-*; do
+  for cmd_dir in "${SOURCE_SKILLS_DIR}"/sds-* "${SOURCE_SKILLS_DIR}"/als-* "${SOURCE_SKILLS_DIR}/agentic-learning-studio"; do
     if [ -d "$cmd_dir" ]; then
       cmd_name="$(basename "$cmd_dir")"
       rm -rf "${target_parent}/${cmd_name}"
@@ -452,7 +452,7 @@ if [ "$INSTALL_CLAUDE" = true ]; then
 
   # Also install into ~/.claude/commands/ for native Claude Code slash command palette
   mkdir -p "$HOME_DIR/.claude/commands"
-  for cmd_dir in "${SOURCE_SKILLS_DIR}"/sds-*; do
+  for cmd_dir in "${SOURCE_SKILLS_DIR}"/sds-* "${SOURCE_SKILLS_DIR}"/als-*; do
     if [ -d "$cmd_dir" ] && [ -f "$cmd_dir/SKILL.md" ]; then
       cmd_name="$(basename "$cmd_dir")"
       cp "$cmd_dir/SKILL.md" "$HOME_DIR/.claude/commands/${cmd_name}.md" 2>/dev/null || true
@@ -498,7 +498,7 @@ if [ "$INSTALL_CODEX" = true ]; then
 
   # Also install into ~/.codex/prompts/ for native Codex slash command palette
   mkdir -p "$HOME_DIR/.codex/prompts"
-  for cmd_dir in "${SOURCE_SKILLS_DIR}"/sds-*; do
+  for cmd_dir in "${SOURCE_SKILLS_DIR}"/sds-* "${SOURCE_SKILLS_DIR}"/als-*; do
     if [ -d "$cmd_dir" ] && [ -f "$cmd_dir/SKILL.md" ]; then
       cmd_name="$(basename "$cmd_dir")"
       cp "$cmd_dir/SKILL.md" "$HOME_DIR/.codex/prompts/${cmd_name}.md" 2>/dev/null || true
@@ -521,6 +521,30 @@ install_agents_to_path "$GLOBAL_STUDIO_DIR/agents" "Central Studio Runtime Agent
 # ---------------------------------------------------------------------------
 mkdir -p "${GLOBAL_BIN}"
 
+# v5.0 global ALS instructions seed (~/.learning-studio/USER-INSTRUCTIONS.md)
+ALS_GLOBAL_DIR="${HOME_DIR}/.learning-studio"
+mkdir -p "${ALS_GLOBAL_DIR}"
+if [ ! -f "${ALS_GLOBAL_DIR}/USER-INSTRUCTIONS.md" ]; then
+  cat <<'EOF' > "${ALS_GLOBAL_DIR}/USER-INSTRUCTIONS.md"
+# User Global Custom Instructions
+
+> Applies to ALL projects across this machine.
+> Edit via `/als-instructions global` or directly.
+
+## Global
+
+## Curriculum & Pacing
+
+## Lesson Crafter
+
+## Visuals & Formatting
+
+## Verification & Sounding Board
+
+## Study Notes
+EOF
+fi
+
 # Copy sds, sds.cmd, sds.ps1, and update scripts from local or fetched repo
 INSTALLED_CLI=false
 for search_root in "$SCRIPT_DIR" "$TEMP_DIR/repo" "$TEMP_DIR/archive/system-design-studio-main"; do
@@ -528,6 +552,9 @@ for search_root in "$SCRIPT_DIR" "$TEMP_DIR/repo" "$TEMP_DIR/archive/system-desi
     cp "$search_root/bin/sds" "${GLOBAL_BIN}/sds"
     [ -f "$search_root/bin/sds.cmd" ] && cp "$search_root/bin/sds.cmd" "${GLOBAL_BIN}/sds.cmd"
     [ -f "$search_root/bin/sds.ps1" ] && cp "$search_root/bin/sds.ps1" "${GLOBAL_BIN}/sds.ps1"
+    [ -f "$search_root/bin/als" ] && cp "$search_root/bin/als" "${GLOBAL_BIN}/als"
+    [ -f "$search_root/bin/als.cmd" ] && cp "$search_root/bin/als.cmd" "${GLOBAL_BIN}/als.cmd"
+    [ -f "$search_root/bin/als.ps1" ] && cp "$search_root/bin/als.ps1" "${GLOBAL_BIN}/als.ps1"
     [ -f "$search_root/update.sh" ] && cp "$search_root/update.sh" "${GLOBAL_STUDIO_DIR}/update.sh"
     [ -f "$search_root/update.ps1" ] && cp "$search_root/update.ps1" "${GLOBAL_STUDIO_DIR}/update.ps1"
     [ -f "$search_root/plugin.json" ] && cp "$search_root/plugin.json" "${GLOBAL_STUDIO_DIR}/plugin.json"

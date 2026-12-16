@@ -2,7 +2,10 @@
 """
 studio_paths.py
 Canonical path resolver for Agentic Learning Studio v5.0 workspaces.
-Primary identity: `.learning-studio/` (no legacy fallback in clean-break mode).
+Primary identity: `.learning-studio/`. Legacy `.system-design/` workspaces
+(v4.x) are resolved transparently when no `.learning-studio/` exists, so
+existing repos keep working without a forced migration (`als migrate`
+optionally upgrades them in place).
 """
 
 from __future__ import annotations
@@ -15,6 +18,7 @@ from typing import Optional, Tuple
 # ──────────────────────────────────────────────────────────────────────────────
 
 WORKSPACE_DIR_NAME = ".learning-studio"
+LEGACY_WORKSPACE_DIR_NAME = ".system-design"
 GLOBAL_DIR_NAME = ".learning-studio"
 
 REQUIRED_WORKSPACE_FILES = [
@@ -91,15 +95,18 @@ def ensure_global_dir() -> Path:
 
 def find_workspace_root(start: Optional[Path] = None) -> Optional[Path]:
     """
-    Walk up from `start` (or cwd) to find a directory containing `.learning-studio/`.
-    Returns the workspace root (parent of `.learning-studio/`), or None if not found.
+    Walk up from `start` (or cwd) to find a directory containing
+    `.learning-studio/` (preferred) or a legacy `.system-design/`.
+    Returns the workspace root (parent of the state directory), or
+    None if not found. An edit distance of one directory level is
+    preferred: `.learning-studio/` wins over `.system-design/` when
+    both exist in the same parent.
     """
     cwd = Path(start or os.getcwd()).resolve()
     for parent in [cwd] + list(cwd.parents):
-        candidate = parent / WORKSPACE_DIR_NAME
-        if candidate.is_dir():
-            # Verify it looks like a valid workspace
-            if (candidate / "manifest.json").exists():
+        for candidate_name in (WORKSPACE_DIR_NAME, LEGACY_WORKSPACE_DIR_NAME):
+            candidate = parent / candidate_name
+            if candidate.is_dir() and (candidate / "manifest.json").exists():
                 return parent
     return None
 
@@ -112,7 +119,13 @@ def get_workspace_dir(workspace_root: Optional[Path] = None) -> Path:
             "No Agentic Learning Studio workspace found. "
             "Run `als init` or `als onboard` to create one."
         )
-    return root / WORKSPACE_DIR_NAME
+    primary = root / WORKSPACE_DIR_NAME
+    if primary.is_dir():
+        return primary
+    legacy = root / LEGACY_WORKSPACE_DIR_NAME
+    if legacy.is_dir():
+        return legacy
+    return primary
 
 
 def ensure_workspace_dir(workspace_root: Path) -> Path:
@@ -137,7 +150,7 @@ class WorkspacePaths:
         self.root = workspace_root or find_workspace_root()
         if not self.root:
             raise RuntimeError("No workspace found. Run `als init` first.")
-        self.ws = self.root / WORKSPACE_DIR_NAME
+        self.ws = get_workspace_dir(self.root)
 
     @property
     def manifest(self) -> Path: return self.ws / "manifest.json"

@@ -41,6 +41,7 @@ class Topic:
     prerequisiteTopicIds: list[str]
     isBridge: bool = False
     bridgeForTopicId: Optional[str] = None
+    completed: bool = False
 
 @dataclass
 class Cluster:
@@ -110,7 +111,8 @@ def load_generated_curriculum(path: Path) -> CurriculumManifest:
         for cluster_data in tier_data.get('clusters', []):
             topics = []
             for topic_data in cluster_data.get('topics', []):
-                topics.append(Topic(**topic_data))
+                _topic_fields = set(Topic.__dataclass_fields__)
+                topics.append(Topic(**{k: v for k, v in topic_data.items() if k in _topic_fields}))
             # Remove topics from cluster_data to avoid duplicate
             cluster_dict = {k: v for k, v in cluster_data.items() if k != 'topics'}
             clusters.append(Cluster(**cluster_dict, topics=topics))
@@ -430,17 +432,10 @@ def splice_bridge(
     cluster = manifest.tiers[target_tier_idx].clusters[target_cluster_idx]
     cluster.topics.insert(target_topic_idx, bridge_topic)
 
-    # Renumber subsequent topics in this cluster
-    for i, topic in enumerate(cluster.topics):
-        if not topic.isBridge:
-            # Generate new canonical ID based on position
-            new_id = generate_topic_id(
-                manifest.tiers[target_tier_idx].tierNumber,
-                cluster.clusterNumber,
-                i + 1
-            )
-            if topic.topicId != new_id and not topic.isBridge:
-                topic.topicId = new_id
+    # Topic IDs are stable identifiers: telemetry events, mastery records,
+    # prerequisiteTopicIds, and lesson artifacts all reference them, so
+    # splicing must NEVER renumber existing topics. The bridge id derives
+    # from its anchor topic (``<target>b``) instead.
 
     # Update total minutes
     manifest.totalEstimatedMinutes = compute_total_minutes(manifest)

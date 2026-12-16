@@ -9594,6 +9594,8 @@ p, .editorial-lead, h1, h2, h3, h4, h5, h6, li, blockquote,
 
         elif path == "/api/decisions":
             dec_file = os.path.join(self.inst_dir, "DECISIONS.md")
+            if not os.path.isfile(dec_file):
+                dec_file = os.path.join(self.inst_dir, "MASTERY-LOG.md")
             if os.path.isfile(dec_file):
                 self.send_response(200)
                 self.send_header("Content-Type", "text/markdown; charset=utf-8")
@@ -9607,6 +9609,87 @@ p, .editorial-lead, h1, h2, h3, h4, h5, h6, li, blockquote,
                 self.send_cors()
                 self.end_headers()
                 self.wfile.write(b"No DECISIONS.md found yet.")
+            return
+
+        elif path == "/api/pedagogy-profile":
+            profile_path = os.path.join(self.inst_dir, "pedagogy-profile.json")
+            payload_data = {}
+            if os.path.isfile(profile_path):
+                try:
+                    with open(profile_path, "r", encoding="utf-8") as f:
+                        payload_data = json.load(f)
+                except Exception:
+                    payload_data = {}
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_cors()
+            self.end_headers()
+            self.wfile.write(json.dumps(payload_data).encode("utf-8"))
+            return
+
+        elif path == "/api/curriculum/dag":
+            manifest_path = os.path.join(self.inst_dir, "manifest.json")
+            manifest_data = {}
+            if os.path.isfile(manifest_path):
+                try:
+                    with open(manifest_path, "r", encoding="utf-8") as f:
+                        manifest_data = json.load(f)
+                except Exception:
+                    manifest_data = {}
+            dag_nodes = []
+            dag_edges = []
+            remaining_minutes = 0
+
+            def _dag_add(topic, cluster_title, tier_name):
+                nonlocal remaining_minutes
+                tid = topic.get("topicId") or topic.get("id") or ""
+                if not tid:
+                    return
+                done = bool(topic.get("completed")) or topic.get("status") == "completed"
+                est = topic.get("estimatedMinutes")
+                if not done and isinstance(est, (int, float)):
+                    remaining_minutes += int(est)
+                dag_nodes.append({
+                    "id": tid,
+                    "title": topic.get("title", tid),
+                    "status": "completed" if done else "pending",
+                    "cluster": cluster_title,
+                    "tier": tier_name,
+                    "estimatedMinutes": est if isinstance(est, (int, float)) else None,
+                })
+                for pre in topic.get("prerequisiteTopicIds") or []:
+                    dag_edges.append({"from": pre, "to": tid})
+
+            for tier in manifest_data.get("tiers", []) or []:
+                for cluster in tier.get("clusters", []) or []:
+                    for topic in cluster.get("topics", []) or []:
+                        _dag_add(topic, cluster.get("title", ""), tier.get("name") or tier.get("title") or "")
+            if not dag_nodes:
+                for cluster in (manifest_data.get("curriculum", {}) or {}).get("clusters", []) or []:
+                    for topic in cluster.get("topics", []) or []:
+                        _dag_add(topic, cluster.get("title", ""), cluster.get("tierName", ""))
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_cors()
+            self.end_headers()
+            self.wfile.write(json.dumps({"nodes": dag_nodes, "edges": dag_edges, "remainingMinutes": remaining_minutes, "domainPack": manifest_data.get("domainPack", "")}).encode("utf-8"))
+            return
+
+        elif path == "/api/instructions":
+            project_inst = os.path.join(self.inst_dir, "INSTRUCTIONS.md")
+            global_inst = os.path.join(os.path.expanduser("~"), ".learning-studio", "USER-INSTRUCTIONS.md")
+
+            def _read_text(p):
+                try:
+                    return open(p, "r", encoding="utf-8").read() if os.path.isfile(p) else ""
+                except Exception:
+                    return ""
+
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_cors()
+            self.end_headers()
+            self.wfile.write(json.dumps({"project": _read_text(project_inst), "global": _read_text(global_inst), "projectPath": project_inst, "globalPath": global_inst}).encode("utf-8"))
             return
 
         elif path == "/api/events":
@@ -9977,6 +10060,51 @@ p, .editorial-lead, h1, h2, h3, h4, h5, h6, li, blockquote,
             self.send_cors()
             self.end_headers()
             self.wfile.write(json.dumps({"status": "rated", "masteryStatus": status}).encode("utf-8"))
+            return
+
+        elif path == "/api/instructions":
+            scope = str(payload.get("scope", "project")).lower()
+            content = str(payload.get("content", ""))
+            if scope == "global":
+                target = os.path.join(os.path.expanduser("~"), ".learning-studio", "USER-INSTRUCTIONS.md")
+            else:
+                target = os.path.join(self.inst_dir, "INSTRUCTIONS.md")
+            os.makedirs(os.path.dirname(target), exist_ok=True)
+            with open(target, "w", encoding="utf-8") as f:
+                f.write(content)
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_cors()
+            self.end_headers()
+            self.wfile.write(json.dumps({"status": "updated", "scope": scope, "path": target}).encode("utf-8"))
+            return
+
+        elif path == "/api/export":
+            fmt = str(payload.get("format", "obsidian")).lower()
+            if fmt not in ("obsidian", "anki", "static-course"):
+                self.send_response(400)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.send_cors()
+                self.end_headers()
+                self.wfile.write(json.dumps({"status": "error", "error": f"unsupported format: {fmt}"}).encode("utf-8"))
+                return
+            script_dir = os.path.dirname(os.path.abspath(__file__))
+            export_script = os.path.join(script_dir, "..", "..", "agentic-learning-studio", "scripts", "export_studio.py")
+            exports_root = os.path.join(self.base_dir, "exports")
+            out_target = os.path.join(exports_root, "anki.tsv" if fmt == "anki" else fmt + "-export")
+            os.makedirs(exports_root, exist_ok=True)
+            try:
+                proc = subprocess.run([sys.executable, export_script, "--format", fmt, "--out", out_target, "--workspace", self.base_dir], capture_output=True, text=True, timeout=120)
+                ok = proc.returncode == 0
+                msg = (proc.stdout or proc.stderr or "").strip()[-500:]
+            except Exception as e:
+                ok = False
+                msg = str(e)
+            self.send_response(200 if ok else 500)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_cors()
+            self.end_headers()
+            self.wfile.write(json.dumps({"status": "exported" if ok else "error", "out": out_target, "message": msg}).encode("utf-8"))
             return
 
         else:

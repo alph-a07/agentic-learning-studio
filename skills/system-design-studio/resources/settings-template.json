@@ -43,6 +43,18 @@
       "name": "Warm Amber (Espresso Glow)",
       "theme": "dark",
       "description": "Rich espresso and sepia tones with warm amber/copper accents designed for low eye fatigue."
+    },
+    {
+      "id": "solarized-ink",
+      "name": "Solarized Ink (Warm Daylight)",
+      "theme": "light",
+      "description": "Warm daylight sepia-ivory canvas (#fdf6e3) for zero-glare daytime study."
+    },
+    {
+      "id": "forest-zen",
+      "name": "Forest Zen (Botanical Calm)",
+      "theme": "dark",
+      "description": "Deep botanical slate (#111c18) with sage accents for calm multi-hour reading."
     }
   ],
   "availableNotesStructures": [
@@ -68,5 +80,10 @@
     }
   ],
   "deliveryMode": "strictly-artifact-first",
-  "inlineDiscussions": true
+  "deliveryChannel": "artifact-first-html",
+  "inlineDiscussions": true,
+  "typographyPreset": "technical-sans",
+  "themeId": "slate-clean",
+  "domainPack": "system-design",
+  "offlineMode": true
 }

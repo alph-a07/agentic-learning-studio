@@ -379,6 +379,54 @@ def parse_adrs_from_decisions(decisions_path):
 
     return adrs
 
+def parse_mastery_entries(mastery_path):
+    """Parse v5 MASTERY-LOG.md entries (any masteryLogFormat) into the dict
+    shape consumed by sync_revisions. ADR-format entries in MASTERY-LOG.md
+    are handled by parse_adrs_from_decisions; this covers the card formats."""
+    if not os.path.isfile(mastery_path):
+        return []
+    try:
+        with open(mastery_path, "r", encoding="utf-8") as f:
+            content = f.read()
+    except Exception:
+        return []
+    entries = []
+    blocks = re.split(r"\n##\s+", content)
+    for idx, block in enumerate(blocks[1:], 1):
+        topic_id_m = re.search(r"-\s*\*\*Topic ID\*\*:\s*`([^`]+)`", block)
+        if not topic_id_m:
+            continue
+        title = block.splitlines()[0].strip() if block.splitlines() else ""
+        title = re.sub(r"^ADR-\d+:\s*", "", title)
+        title = re.sub(r"\s+Architectural Defense$", "", title)
+        date_m = re.search(r"-\s*\*\*Date\*\*:\s*([^\n]+)", block)
+        cluster_m = re.search(r"-\s*\*\*Cluster\*\*:\s*([^\n]+)", block)
+        claim_m = re.search(r"\n>\s*([^\n]+(?:\n>[^\n]+)*)", block)
+        claim = re.sub(r"\n>\s*", " ", claim_m.group(1)).strip() if claim_m else ""
+        hypo_m = re.search(r"###[^\n]*[Hh]ypothesis[^\n]*\n+([\s\S]*?)(?=\n###|\n---|\Z)", block)
+        hypothesis = hypo_m.group(1).strip() if hypo_m else ""
+        disc_m = re.search(r"###\s+([^\n]+)\n+([\s\S]*?)(?=\n###|\n---|\Z)", block)
+        discussion = ""
+        if disc_m:
+            discussion = disc_m.group(2).strip()
+            # Prefer the longest section as the discussion body.
+            for m in re.finditer(r"###[^\n]+\n+([\s\S]*?)(?=\n###|\n---|\Z)", block):
+                if len(m.group(1).strip()) > len(discussion):
+                    discussion = m.group(1).strip()
+        entries.append({
+            "adr_id": f"MASTERY-{idx:03d}",
+            "topic_title": title,
+            "topic_id": topic_id_m.group(1).strip(),
+            "date": date_m.group(1).strip() if date_m else "",
+            "cluster": re.sub(r"\s*\(`[^`]+`\)\s*$", "", cluster_m.group(1).strip()) if cluster_m else "General",
+            "hypothesis": hypothesis,
+            "claim": claim,
+            "discussion": discussion,
+            "guarantees": [],
+            "taxes": []
+        })
+    return entries
+
 def parse_reality_checks(curriculum_path):
     if not os.path.isfile(curriculum_path):
         return {}
@@ -506,8 +554,21 @@ def sync_revisions(inst_dir=None):
     # Map existing by topicId or id
     rev_map = {r.get("topicId") or r.get("id"): r for r in existing_revisions}
 
+    # Domain pack gates the curated systems flashcards (project-pure decks
+    # for every other pack are synthesized below from notes/mastery records).
+    _early_manifest = {}
+    _early_manifest_path = os.path.join(inst, "manifest.json")
+    if os.path.isfile(_early_manifest_path):
+        try:
+            with open(_early_manifest_path, "r", encoding="utf-8") as _mf:
+                _early_manifest = json.load(_mf)
+        except Exception:
+            _early_manifest = {}
+    domain_pack = _early_manifest.get("domainPack") or ("system-design" if "curriculum" in _early_manifest else "byoc")
+    foundational_defaults = DEFAULT_FOUNDATIONAL_REVISIONS if domain_pack == "system-design" else []
+
     # Add foundational defaults if missing, or backfill new fields if missing
-    for d in DEFAULT_FOUNDATIONAL_REVISIONS:
+    for d in foundational_defaults:
         key = d["topicId"]
         if key not in rev_map:
             rev_map[key] = dict(d)
@@ -523,6 +584,10 @@ def sync_revisions(inst_dir=None):
     curriculum_atomic_topics = parse_curriculum_atomic_topics(curriculum_path)
     notes_catalog = parse_notes_for_revisions(inst)
     adrs = parse_adrs_from_decisions(decisions_path)
+    if not adrs:
+        mastery_path = os.path.join(inst, "MASTERY-LOG.md")
+        if os.path.isfile(mastery_path):
+            adrs = parse_mastery_entries(mastery_path)
 
     # Ingest from manifest
     manifest_path = os.path.join(inst, "manifest.json")
@@ -544,6 +609,18 @@ def sync_revisions(inst_dir=None):
                 "tierId": c.get("tierId", "tier.0"),
                 "tierName": c.get("tierName", "Tier 0 — Network & Transport Mechanics")
             }
+    if not clusters:
+        for tier in manifest.get("tiers", []) or []:
+            for c in tier.get("clusters", []) or []:
+                for t in c.get("topics", []) or []:
+                    tid = t.get("topicId") or t.get("id")
+                    if tid:
+                        cluster_lookup[tid] = {
+                            "clusterId": c.get("clusterId") or c.get("id"),
+                            "clusterTitle": c.get("title"),
+                            "tierId": tier.get("tierId") or tier.get("id"),
+                            "tierName": tier.get("name") or tier.get("title")
+                        }
 
     today_str = datetime.date.today().strftime("%Y-%m-%d")
 

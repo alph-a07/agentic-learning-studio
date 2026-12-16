@@ -186,7 +186,73 @@ STYLE_THEMES = {
 """,
         "badge_class": "bg-amber-500 text-stone-900 font-bold",
     },
+    "solarized-ink": {
+        "id": "solarized-ink",
+        "name": "Solarized Ink (Warm Daylight)",
+        "theme_type": "light",
+        "css_vars": r"""
+    :root {
+      --background: #fdf6e3;
+      --foreground: #073642;
+      --card: #eee8d5;
+      --card-border: #ded5ba;
+      --border: #ded5ba;
+      --muted-foreground: #657b83;
+      --primary: #268bd2;
+      --primary-hover: #1f6fa5;
+      --accent-badge: #eee8d5;
+      --accent-badge-text: #b58900;
+    }
+""",
+        "badge_class": "bg-blue-600 text-white",
+    },
+    "forest-zen": {
+        "id": "forest-zen",
+        "name": "Forest Zen (Botanical Calm)",
+        "theme_type": "dark",
+        "css_vars": r"""
+    :root {
+      --background: #111c18;
+      --foreground: #e6f2ea;
+      --card: #1b2b23;
+      --card-border: #2d4436;
+      --border: #2d4436;
+      --muted-foreground: #93b3a0;
+      --primary: #7fb685;
+      --primary-hover: #68a06f;
+      --accent-badge: #1e3a2a;
+      --accent-badge-text: #b7e4c7;
+    }
+""",
+        "badge_class": "bg-emerald-700 text-white",
+    },
 }
+
+def locate_studio_core_css():
+    """Locate the offline-first Agentic Learning Studio core stylesheet.
+
+    Returns its text for inlining into the rendered artifact, or "" when the
+    file cannot be found (rendering then falls back to the template's own
+    styles, matching pre-v5.0 behavior).
+    """
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    candidates = [
+        os.path.join(script_dir, "..", "..", "agentic-learning-studio", "resources", "studio-core.css"),
+        os.path.join(os.getcwd(), "skills", "agentic-learning-studio", "resources", "studio-core.css"),
+        os.path.expanduser("~/.agents/skills/agentic-learning-studio/resources/studio-core.css"),
+        os.path.expanduser("~/.system-design-studio/skills/agentic-learning-studio/resources/studio-core.css"),
+        os.path.expanduser("~/.learning-studio/skills/agentic-learning-studio/resources/studio-core.css"),
+    ]
+    for c in candidates:
+        norm = os.path.normpath(c)
+        if os.path.exists(norm):
+            try:
+                with open(norm, "r", encoding="utf-8") as f:
+                    return f.read()
+            except Exception as e:
+                print(f"⚠️ Warning: Could not read studio-core.css at {norm}: {e}")
+    return ""
+
 
 def locate_resource_template():
     script_dir = os.path.dirname(os.path.abspath(__file__))
@@ -1608,7 +1674,7 @@ def _audit_animations_headless(combined_html, sim_js, node_bin):
         return [], [f"Headless Animation Verifier Exception: {e}"]
 
 
-def audit_lesson_payload(data, topic_id=None, inst_dir=None, full_depth=False, panes_html="", js_code=None, raw_data=None):
+def audit_lesson_payload(data, topic_id=None, inst_dir=None, full_depth=False, panes_html="", js_code=None, raw_data=None, directive=None, domain_pack=None):
     """
     Automated pre-flight pedagogical quality linter.
     Enforces the Explainer's Contract, Anti-Compression Invariant,
@@ -1617,6 +1683,21 @@ def audit_lesson_payload(data, topic_id=None, inst_dir=None, full_depth=False, p
     audit_passes = []
     audit_warnings = []
 
+    # Directive-relative thresholds (v5.0): when a crafting directive is
+    # supplied, word/visual/paragraph/jargon bars come from it instead of the
+    # legacy systems defaults. Systems-specific lints (packet-drop failure
+    # toggles, BGP/NVMe/HTTP notation checks) only run for the
+    # `system-design` domain pack; with no directive at all, legacy v4
+    # behavior is preserved exactly (systems assumptions on).
+    directive = directive if isinstance(directive, dict) else {}
+    if not domain_pack:
+        domain_pack = directive.get("domainPack") or ""
+    is_systems = domain_pack == "system-design"
+    systems_lints_on = is_systems or not directive
+    directive_band = directive.get("wordCountBand")
+    if not (isinstance(directive_band, (list, tuple)) and len(directive_band) == 2):
+        directive_band = None
+
     # 1. Visual-First Coverage & Concise Narrative Depth Check
     narrative_text = " ".join([
         str(v) for k, v in sorted(data.items()) if re.match(r"^SECTION_\d+_BODY$", k) and v
@@ -1624,7 +1705,7 @@ def audit_lesson_payload(data, topic_id=None, inst_dir=None, full_depth=False, p
     clean_words = re.findall(r"\b[A-Za-z0-9_-]+\b", re.sub(r"<[^>]+>", " ", narrative_text))
     word_count = len(clean_words)
 
-    min_words = 1000 if full_depth else 550
+    min_words = int(directive_band[0]) if directive_band else (1000 if full_depth else 550)
     if word_count < min_words:
         mode_desc = "Full-Depth Mechanical Closure" if full_depth else "Standard"
         audit_warnings.append(
@@ -1634,17 +1715,24 @@ def audit_lesson_payload(data, topic_id=None, inst_dir=None, full_depth=False, p
     else:
         mode_desc = "Full-Depth Mechanical Closure" if full_depth else "Standard"
         audit_passes.append(f"Concise Narrative Depth ({mode_desc}): {word_count} words with visual-first pacing")
+        if directive_band and word_count > int(directive_band[1]) * 1.15:
+            audit_warnings.append(
+                f"Directive Word Band Overrun: {word_count} words exceeds directive band {list(directive_band)} by >15%. "
+                "Tighten prose or recalibrate the pedagogy profile."
+            )
 
     # 1b. Pictorial / SVG Visual Coverage & Wall-of-Text Guardrail
     visual_hits = len(re.findall(r"<svg\b|class=[\"'][^\"']*picture-frame[^\"']*[\"']", narrative_text, re.IGNORECASE))
     if raw_data and isinstance(raw_data, dict):
         ast_visuals = sum(
             1 for n in raw_data.get("nodes", [])
-            if isinstance(n, dict) and n.get("type") in ("diagram", "contrast_grid")
+            if isinstance(n, dict) and n.get("type") in ("diagram", "contrast_grid", "worked_example", "code_workbench", "parameter_sandbox", "case_study")
         )
         visual_hits = max(visual_hits, ast_visuals)
+    widget_class_hits = len(re.findall(r'class=["\'][^"\']*(?:worked-example|code-workbench|parameter-sandbox|case-study)\b', narrative_text))
+    visual_hits = max(visual_hits, widget_class_hits)
 
-    min_visuals = 3 if full_depth else 2
+    min_visuals = int(directive["minVisualBlocks"]) if directive.get("minVisualBlocks") is not None else (3 if full_depth else 2)
     if visual_hits < min_visuals:
         audit_warnings.append(
             f"Low Visual Explanation Coverage: Found {visual_hits} diagram/pictorial blocks (< {min_visuals} required). "
@@ -1658,16 +1746,18 @@ def audit_lesson_payload(data, topic_id=None, inst_dir=None, full_depth=False, p
         for p_m in re.findall(r"<p\b[^>]*>([\s\S]*?)</p>", narrative_text, re.IGNORECASE)
     ]
     max_para_words = max(long_paragraphs) if long_paragraphs else 0
-    if max_para_words > 180:
+    para_limit = int(directive.get("maxParagraphWords") or 180)
+    if max_para_words > para_limit:
         audit_warnings.append(
-            f"Wall-of-Text Risk: Detected a {max_para_words}-word paragraph (> 180 words). "
+            f"Wall-of-Text Risk: Detected a {max_para_words}-word paragraph (> {para_limit} words). "
             "Split dense prose into shorter 1-3 sentence beats paired with a diagram, callout, or table."
         )
     else:
         audit_passes.append(f"Prose Breathability: Max paragraph length is {max_para_words} words (calm, scannable beats)")
 
     # 2. Jargon Unpacking Check
-    min_jargons = 6 if full_depth else 3
+    _jargon_policy = str(directive.get("jargonTooltipPolicy") or "")
+    min_jargons = 1 if _jargon_policy in ("domain-novelties-only", "none-minimalist") else (6 if full_depth else 3)
     jargon_cards = re.findall(r'class=["\'][^"\']*(?:jargon-card|jargon-pill|jargon-box|jargon-tooltip-wrapper|jargon-inline-cue|jargon-pill-cue)[^"\']*["\']', narrative_text)
     if len(jargon_cards) < min_jargons:
         audit_warnings.append(
@@ -1679,11 +1769,18 @@ def audit_lesson_payload(data, topic_id=None, inst_dir=None, full_depth=False, p
 
     # 3. Dilemma Resolution Check
     sec1 = str(data.get("SECTION_1_BODY", ""))
-    has_dilemma = "callout-dilemma" in sec1 or "dilemma" in sec1.lower()
-    if has_dilemma:
-        audit_passes.append("Causal Anchor: Section 1 defines a tangible engineering dilemma")
+    if systems_lints_on:
+        has_dilemma = "callout-dilemma" in sec1 or "dilemma" in sec1.lower()
+        anchor_msg = "Causal Anchor: Section 1 defines a tangible engineering dilemma"
+        missing_msg = "Missing Dilemma: Section 1 should establish a concrete engineering dilemma (e.g. Stop-and-Wait vs Blasting)"
     else:
-        audit_warnings.append("Missing Dilemma: Section 1 should establish a concrete engineering dilemma (e.g. Stop-and-Wait vs Blasting)")
+        has_dilemma = bool(re.search(r"dilemma|problem|question|scenario|puzzle|paradox", sec1, re.IGNORECASE))
+        anchor_msg = "Causal Anchor: Section 1 defines a concrete problem, question, or scenario"
+        missing_msg = "Missing Problem Anchor: Section 1 should open with a concrete problem, question, scenario, or paradox"
+    if has_dilemma:
+        audit_passes.append(anchor_msg)
+    else:
+        audit_warnings.append(missing_msg)
 
     # 4. Prohibited Purple Prose & Fluff check
     forbidden_buzzwords = ["blistering", "worthless garbage", "into the void"]
@@ -1719,6 +1816,8 @@ def audit_lesson_payload(data, topic_id=None, inst_dir=None, full_depth=False, p
         (r"optical repeaters?", "optical repeaters"),
         (r"static RAM \(SRAM\) packet queues?", "SRAM packet queues"),
     ]
+    if not systems_lints_on:
+        niche_drop_terms = []
     detected_niche = []
     for pat, label in niche_drop_terms:
         if re.search(pat, narrative_text, re.IGNORECASE):
@@ -1754,6 +1853,8 @@ def audit_lesson_payload(data, topic_id=None, inst_dir=None, full_depth=False, p
         (r"guarantees (?:bounded|low|zero) latency", "Scope latency claims (protocols avoid kernel queuing delays, but remain subject to physical transit latency)"),
         (r"both HDD and NVMe exceed 3,?500", "Accuracy slip: HDDs max out at ~150-200 MB/s, only NVMe SSDs exceed 3,500 MB/s")
     ]
+    if not systems_lints_on:
+        absolutes = [a for a in absolutes if "middlebox" not in a[0] and "NVMe" not in a[0]]
     detected_overclaims = []
     for pattern, guidance in absolutes:
         if re.search(pattern, narrative_text, re.IGNORECASE):
@@ -1789,8 +1890,8 @@ def audit_lesson_payload(data, topic_id=None, inst_dir=None, full_depth=False, p
                 pass
 
     
-    # 9. Notation Leakage Across Protocol Boundaries Check
-    if re.search(r"HTTP/1\.1[^\n<>]*(?:pipelin|request)[^\n<>]*(?:#3|#5)", narrative_text, re.IGNORECASE):
+    # 9. Notation Leakage Across Protocol Boundaries Check (systems pack only)
+    if systems_lints_on and re.search(r"HTTP/1\.1[^\n<>]*(?:pipelin|request)[^\n<>]*(?:#3|#5)", narrative_text, re.IGNORECASE):
         audit_warnings.append(
             "Protocol Notation Leakage: Detected odd stream IDs (#3, #5) in an HTTP/1.1 context. "
             "HTTP/1.1 requests lack stream identifiers and must be numbered sequentially (#1, #2, #3)."
@@ -1799,7 +1900,7 @@ def audit_lesson_payload(data, topic_id=None, inst_dir=None, full_depth=False, p
         audit_passes.append("Protocol Notation Rigor: Clean distinction between protocol versions and identifiers")
 
     # 10. Tipping-Point Arithmetic & Query Planner Accuracy Check
-    if re.search(r"500 random (?:page )?reads are slower than", narrative_text, re.IGNORECASE):
+    if systems_lints_on and re.search(r"500 random (?:page )?reads are slower than", narrative_text, re.IGNORECASE):
         audit_warnings.append(
             "Tipping-Point Arithmetic Error: Claim that \"500 random reads are slower than a sequential scan\" contradicts physical I/O math. "
             "500 random NVMe reads (~25 ms) beat full sequential scans (~200-600 ms). Query planners flip at tens of thousands of rows (10-20% of table)."
@@ -1808,13 +1909,13 @@ def audit_lesson_payload(data, topic_id=None, inst_dir=None, full_depth=False, p
         audit_passes.append("Tipping-Point Grounding: Planner thresholds and performance tipping points are mathematically grounded")
 
     # 11. Orphaned-Term & Jargon Definition Completeness Check
-    if re.search(r"\b(?:random|sequential)\s+i/o\b", narrative_text, re.IGNORECASE):
+    if systems_lints_on and re.search(r"\b(?:random|sequential)\s+i/o\b", narrative_text, re.IGNORECASE):
         if not re.search(r"sequential\s+vs\.?\s+random", narrative_text, re.IGNORECASE):
             audit_warnings.append("Orphaned Term: \"Random/Sequential I/O\" referenced without a dedicated explanatory card or definition.")
         else:
             audit_passes.append("Terminology Integrity: Storage I/O modes defined before use")
 
-    if re.search(r"\bFCP\b|\bFirst Contentful Paint\b", narrative_text, re.IGNORECASE):
+    if systems_lints_on and re.search(r"\bFCP\b|\bFirst Contentful Paint\b", narrative_text, re.IGNORECASE):
         if not re.search(r"First Contentful Paint\s*\(FCP\)", narrative_text, re.IGNORECASE) or "Rendering Metric" not in narrative_text:
             audit_warnings.append("Orphaned Term: \"FCP\" (First Contentful Paint) referenced without a dedicated explanatory card.")
         else:
@@ -1840,7 +1941,7 @@ def audit_lesson_payload(data, topic_id=None, inst_dir=None, full_depth=False, p
     has_ast_sim = False
     if raw_data and isinstance(raw_data, dict):
         nodes = raw_data.get("nodes", [])
-        if any(isinstance(n, dict) and n.get("type") in ("simulator", "simulator_html") for n in nodes):
+        if any(isinstance(n, dict) and n.get("type") in ("simulator", "simulator_html", "code_workbench", "parameter_sandbox", "case_study", "worked_example") for n in nodes):
             has_ast_sim = True
 
     if not has_sim_markup and not has_ast_sim and not sim_js.strip():
@@ -1850,7 +1951,7 @@ def audit_lesson_payload(data, topic_id=None, inst_dir=None, full_depth=False, p
         )
     else:
         # B. Direct Manipulation Controls (Action Trigger + Failure Injection)
-        control_tags = re.findall(r'<(?:button|input|select)\b[^>]*>', combined_html, re.IGNORECASE)
+        control_tags = re.findall(r'<(?:button|input|select)\b[^>]*>|<[^>]*\brole=["\']button["\']', combined_html, re.IGNORECASE)
         sim_controls = [
             c for c in control_tags
             if not any(x in c for x in ['switchSectionTab', 'toggleGlossaryDrawer', 'openSettingsModal', 'icon-action-btn', 'sidebar-topic-item'])
@@ -1861,9 +1962,10 @@ def audit_lesson_payload(data, topic_id=None, inst_dir=None, full_depth=False, p
         if len(btn_ids) > control_count:
             control_count = len(btn_ids)
 
-        if control_count < 2:
+        _min_controls = 0 if (directive and directive.get("widgetClass") in ("none-calm-reader", "diagram-only")) else 2
+        if control_count < _min_controls:
             audit_warnings.append(
-                f"Degraded Simulator (Passive Mock): Found {control_count} interactive controls (< 2 required). "
+                f"Degraded Simulator (Passive Mock): Found {control_count} interactive controls (< {_min_controls} required). "
                 "The simulator must provide direct manipulation with at least 1 Action Trigger and 1 Failure Injection Toggle."
             )
         else:
@@ -1873,13 +1975,16 @@ def audit_lesson_payload(data, topic_id=None, inst_dir=None, full_depth=False, p
                 combined_html,
                 re.IGNORECASE
             ))
-            if not has_failure_toggle:
+            require_fault_toggle = systems_lints_on or directive.get("widgetClass") == "fault-injection-simulator"
+            if not has_failure_toggle and require_fault_toggle:
                 audit_warnings.append(
                     "Missing Failure Injection Control: Simulator controls lack a failure/fault injection toggle "
                     "(e.g. drop packet, sever partition, expire key, corrupt block). Learners must be able to directly trigger the topic's core failure mode."
                 )
-            else:
+            elif has_failure_toggle:
                 audit_passes.append("Simulator Controls: Active failure injection toggle and direct manipulation controls present")
+            else:
+                audit_passes.append("Simulator Controls: Interactive widget present (failure-injection toggle not required for this directive)")
 
             # Check for action trigger
             has_action_trigger = bool(re.search(
@@ -2065,6 +2170,7 @@ def main():
     parser.add_argument("--template", help="Path to custom HTML template")
     parser.add_argument("--output-dir", help="Output directory (defaults to lessonsDir in settings.json or .system-design/lessons)")
     parser.add_argument("--brain-dir", help="App data artifact directory (<appDataDir>/brain/<id>)")
+    parser.add_argument("--directive-file", help="Path to .crafting-directive-<slug>.json (v5.0 per-topic directive; makes the audit directive-relative and gates systems lints by domainPack)")
 
     args = parser.parse_args()
 
@@ -2083,7 +2189,7 @@ def main():
     configured_lessons_dir = settings_data.get("paths", {}).get("lessonsDir") or settings_data.get("lessonsDir")
     if configured_lessons_dir and not os.path.isabs(configured_lessons_dir) and loaded_settings_path:
         settings_dir = os.path.dirname(os.path.abspath(loaded_settings_path))
-        base_dir = os.path.dirname(settings_dir) if os.path.basename(settings_dir) == ".system-design" else settings_dir
+        base_dir = os.path.dirname(settings_dir) if os.path.basename(settings_dir) in (".system-design", ".learning-studio") else settings_dir
         configured_lessons_dir = os.path.join(base_dir, configured_lessons_dir)
 
     target_output_dir = args.output_dir or configured_lessons_dir or ".system-design/lessons"
@@ -2227,8 +2333,29 @@ def main():
             doc.set_full_depth(True)
         tabs_str, panes_str = doc.to_html_components()
 
+    # Load the v5.0 crafting directive (if any) and resolve the domain pack.
+    # Resolution order: directive -> settings -> manifest -> legacy default
+    # (.system-design instances are implicitly the system-design pack).
+    crafting_directive = {}
+    if getattr(args, "directive_file", None):
+        try:
+            with open(args.directive_file, "r", encoding="utf-8") as df:
+                crafting_directive = json.load(df)
+        except Exception as e:
+            print(f"⚠️ Warning: Could not load crafting directive {args.directive_file}: {e}")
+    domain_pack = crafting_directive.get("domainPack") or settings_data.get("domainPack") or ""
+
     # Run automated pedagogical quality audit on lesson payload
     audit_target_dir = loaded_settings_path and os.path.dirname(os.path.abspath(loaded_settings_path))
+    if not domain_pack and audit_target_dir:
+        try:
+            with open(os.path.join(audit_target_dir, "manifest.json"), "r", encoding="utf-8") as mf:
+                _manifest = json.load(mf)
+            domain_pack = _manifest.get("domainPack") or ("system-design" if "curriculum" in _manifest else "")
+        except Exception:
+            domain_pack = ""
+    if not domain_pack and audit_target_dir and os.path.basename(os.path.normpath(audit_target_dir)) == ".system-design":
+        domain_pack = "system-design"
     audit_passed = audit_lesson_payload(
         data,
         args.topic_id,
@@ -2236,7 +2363,9 @@ def main():
         full_depth=is_full_depth,
         panes_html=panes_str,
         js_code=doc.embedded_javascript if (doc and doc.embedded_javascript) else data.get("EMBEDDED_JAVASCRIPT", ""),
-        raw_data=raw_data
+        raw_data=raw_data,
+        directive=crafting_directive or None,
+        domain_pack=domain_pack or None
     )
 
     if getattr(args, "audit_only", False):
@@ -2264,6 +2393,12 @@ def main():
 
     html_data["SECTION_TABS_HTML"] = tabs_str
     html_data["SECTION_PANES_HTML"] = sanitize_tooltips_to_spans(panes_str)
+    html_data["INLINE_STUDIO_CORE_CSS"] = locate_studio_core_css()
+    html_data["TYPOGRAPHY_PRESET"] = (
+        crafting_directive.get("typographyPreset")
+        or settings_data.get("typographyPreset")
+        or "technical-sans"
+    )
     if doc and doc.embedded_javascript:
         html_data["EMBEDDED_JAVASCRIPT"] = doc.embedded_javascript
     elif "EMBEDDED_JAVASCRIPT" not in html_data:
@@ -2273,7 +2408,7 @@ def main():
     html_filename = f"{slug}.html"
     html_data["THEME_CSS_VARS"] = ""
     html_data["THEME_NAME"] = "Dynamic Dashboard Theme"
-    html_data["THEME_ID"] = "dynamic"
+    html_data["THEME_ID"] = active_style
 
     template_str = DEFAULT_TEMPLATE
     custom_template = args.template or locate_resource_template()
@@ -2307,6 +2442,8 @@ def main():
     inst_dir = None
     if loaded_settings_path:
         inst_dir = os.path.dirname(os.path.abspath(loaded_settings_path))
+    elif os.path.isdir(".learning-studio"):
+        inst_dir = os.path.abspath(".learning-studio")
     elif os.path.isdir(".system-design"):
         inst_dir = os.path.abspath(".system-design")
     elif os.path.isdir(os.path.join(target_output_dir, "..")):
@@ -2328,6 +2465,11 @@ def main():
                         tp["lessonArtifact"] = f"lessons/{html_filename}"
                         if "markdownArtifact" in tp:
                             del tp["markdownArtifact"]
+            for tier in m_data.get("tiers", []) or []:
+                for cl in tier.get("clusters", []) or []:
+                    for tp in cl.get("topics", []) or []:
+                        if tp.get("topicId") == args.topic_id:
+                            tp["lessonArtifact"] = f"lessons/{html_filename}"
             with open(m_path, "w", encoding="utf-8") as mf:
                 json.dump(m_data, mf, indent=2)
 

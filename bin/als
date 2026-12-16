@@ -154,13 +154,77 @@ def cmd_dashboard(args: argparse.Namespace) -> int:
 
 def cmd_export(args: argparse.Namespace) -> int:
     """Export workspace (Obsidian, Anki, static course)."""
-    print("Export not yet implemented")
-    return 0
+    return run_script("export_studio.py", [
+        "--format", args.format,
+        "--out", str(args.out),
+        "--workspace", str(Path.cwd()),
+    ])
 
 
 def cmd_migrate(args: argparse.Namespace) -> int:
-    """Migrate from .system-design/ to .learning-studio/ (not needed in clean-break mode)."""
-    print("Clean-break mode: no migration needed. Start fresh with `als onboard`.")
+    """Migrate a legacy .system-design/ workspace to .learning-studio/ (v5.0).
+
+    Copies the state tree (the original is retained), stamps schema 5.0 +
+    domainPack on settings/manifest, rewrites .system-design path prefixes
+    to .learning-studio, and seeds INSTRUCTIONS.md when absent. Review the
+    copy in Git, then commit it as a single checkpoint:
+      git add .learning-studio && git commit -m "als(migrate): upgrade to .learning-studio (schema 5.0)"
+    """
+    import shutil
+
+    src = Path(args.source)
+    if not src.is_absolute():
+        src = (Path.cwd() / src).resolve()
+    if not (src / "manifest.json").exists():
+        print(f"No legacy manifest.json found at {src}; nothing to migrate.", file=sys.stderr)
+        return 1
+    dst = src.parent / ".learning-studio"
+    if dst.resolve() == src.resolve():
+        print("Source is already a .learning-studio workspace.", file=sys.stderr)
+        return 1
+    if dst.exists():
+        if not args.force:
+            print(f"{dst} already exists. Re-run with --force to replace it.", file=sys.stderr)
+            return 1
+        shutil.rmtree(dst)
+    shutil.copytree(src, dst, ignore=shutil.ignore_patterns("__pycache__"))
+
+    def _stamp(filename: str) -> None:
+        path = dst / filename
+        data = {}
+        if path.exists():
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+            except Exception:
+                data = {}
+        if filename == "settings.json":
+            data.setdefault("$schemaVersion", "5.0")
+            data.setdefault("domainPack", "system-design")
+            data.setdefault("typographyPreset", "technical-sans")
+            data.setdefault("deliveryChannel", "artifact-first-html")
+            paths = data.get("paths")
+            if isinstance(paths, dict):
+                for key, value in list(paths.items()):
+                    if isinstance(value, str):
+                        paths[key] = value.replace(".system-design", ".learning-studio")
+        else:
+            data.setdefault("domainPack", "system-design")
+            data.setdefault("$schemaVersion", "5.0")
+        path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+
+    _stamp("settings.json")
+    _stamp("manifest.json")
+
+    instructions = dst / "INSTRUCTIONS.md"
+    if not instructions.exists():
+        template = SCRIPTS_DIR.parent / "resources" / "INSTRUCTIONS-template.md"
+        if template.exists():
+            instructions.write_text(template.read_text(encoding="utf-8"), encoding="utf-8")
+        else:
+            instructions.write_text("# Studio Custom Instructions\n\n## Global\n", encoding="utf-8")
+
+    print(f"Migrated {src} -> {dst} (original retained at {src})")
+    print('Commit with: git add .learning-studio && git commit -m "als(migrate): upgrade to .learning-studio (schema 5.0)"')
     return 0
 
 
@@ -228,7 +292,9 @@ def main() -> int:
     p_export.set_defaults(func=cmd_export)
 
     # migrate
-    p_migrate = sub.add_parser("migrate", help="Migrate from v4 (not needed in clean-break)")
+    p_migrate = sub.add_parser("migrate", help="Migrate a legacy .system-design/ workspace to .learning-studio/ (schema 5.0)")
+    p_migrate.add_argument("--from", dest="source", default=".system-design", help="Legacy state directory (default: .system-design)")
+    p_migrate.add_argument("--force", action="store_true", help="Replace an existing .learning-studio/ directory")
     p_migrate.set_defaults(func=cmd_migrate)
 
     args = parser.parse_args()

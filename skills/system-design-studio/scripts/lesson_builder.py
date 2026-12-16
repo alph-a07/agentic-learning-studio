@@ -18,7 +18,16 @@ import re
 import html
 import math
 import datetime
+import itertools
 from typing import Optional, List, Dict, Any, Tuple, Union
+
+# Monotonic per-instance IDs for interactive nodes (unique DOM ids/functions
+# when a document contains several code workbenches / parameter sandboxes).
+_NODE_UID_COUNTER = itertools.count(1)
+
+
+def _next_node_uid() -> int:
+    return next(_NODE_UID_COUNTER)
 
 
 # ==============================================================================
@@ -175,6 +184,7 @@ class ParagraphNode(Node):
 
     def render_markdown(self, context: Dict[str, Any]) -> str:
         md_text = _expand_jargons_markdown(self.text, self.jargons, context)
+        md_text = re.sub(r"\{\{math:([^{}]+)\}\}", lambda m: f"${m.group(1).strip()}$", md_text)
 
         # If raw HTML tooltips or tags were passed directly, clean them for Markdown
         if "jargon-tooltip-wrapper" in md_text or ("<span" in md_text and "jargon" in md_text):
@@ -192,6 +202,11 @@ class ParagraphNode(Node):
 
     def render_html(self, context: Dict[str, Any]) -> str:
         html_text = _expand_jargons_html(self.text, self.jargons)
+        html_text = re.sub(
+            r"\{\{math:([^{}]+)\}\}",
+            lambda m: f"<math>{_mathml_fragment(m.group(1).strip())}</math>",
+            html_text,
+        )
         return f"<p>\n  {html_text}\n</p>\n"
 
 
@@ -596,6 +611,49 @@ class ComparisonMatrixNode(Node):
         )
 
 
+def _mathml_fragment(expression: str) -> str:
+    """Convert a plain-text math expression to a browser-native MathML fragment.
+
+    Tokenizes numbers, identifiers, and operators; handles ^/_ super/subscripts
+    and √ roots. Complex constructs (fractions, integrals) degrade gracefully
+    to sequential <mi>/<mn>/<mo> tokens, which still render readably.
+    """
+    tokens = re.findall(r"\d+(?:\.\d+)?|[A-Za-z_][A-Za-z0-9_]*|[^\s]", expression or "")
+
+    def _elem(tok: str) -> str:
+        if tok.isdigit() or re.fullmatch(r"\d+(\.\d+)?", tok):
+            return f"<mn>{html.escape(tok)}</mn>"
+        if tok.isalpha() or tok == "_":
+            return f"<mi>{html.escape(tok)}</mi>"
+        display = "×" if tok == "*" else tok
+        return f"<mo>{html.escape(display)}</mo>"
+
+    elements: List[str] = []
+    i = 0
+    while i < len(tokens):
+        tok = tokens[i]
+        if tok in ("^", "_") and elements and i + 1 < len(tokens):
+            tag = "msup" if tok == "^" else "msub"
+            base = elements.pop()
+            nxt = tokens[i + 1]
+            if nxt == "√" and i + 2 < len(tokens):
+                nxt_el = f"<msqrt>{_elem(tokens[i + 2])}</msqrt>"
+                step = 3
+            else:
+                nxt_el = _elem(nxt)
+                step = 2
+            elements.append(f"<{tag}>{base}{nxt_el}</{tag}>")
+            i += step
+            continue
+        if tok == "√" and i + 1 < len(tokens):
+            elements.append(f"<msqrt>{_elem(tokens[i + 1])}</msqrt>")
+            i += 2
+            continue
+        elements.append(_elem(tok))
+        i += 1
+    return "<mrow>" + "".join(elements) + "</mrow>"
+
+
 class FormulaNode(Node):
     def __init__(
         self,
@@ -650,7 +708,7 @@ class FormulaNode(Node):
         return (
             f'<div class="picture-frame my-4">\n'
             f'  <div class="text-xs font-mono font-bold text-amber-400 uppercase tracking-wider mb-1">📐 {html.escape(self.name)}</div>\n'
-            f'  <div class="font-mono text-sm text-amber-400 p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] my-2">{html.escape(self.expression)}</div>\n'
+            f'  <div class="font-mono text-sm text-amber-300 p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] my-2"><math aria-label="{html.escape(self.expression)}">{_mathml_fragment(self.expression)}</math><noscript>{html.escape(self.expression)}</noscript></div>\n'
             f'  {vars_block}\n'
             f'  {deriv_block}\n'
             f'  {conc_block}\n'
@@ -1064,6 +1122,341 @@ class ContrastGridNode(Node):
         )
 
 
+class WorkedExampleNode(Node):
+    """Progressive worked example with revealable steps for derivations, proofs, problem traces."""
+    def __init__(
+        self,
+        title: str,
+        problem: str,
+        steps: List[Union[Tuple[str, str], Dict[str, str]]],
+        takeaway: str = ""
+    ):
+        self.title = title.strip()
+        self.problem = problem.strip()
+        self.steps: List[Dict[str, str]] = []
+        for s in steps:
+            if isinstance(s, (list, tuple)) and len(s) >= 2:
+                self.steps.append({"step": s[0], "explanation": s[1]})
+            elif isinstance(s, dict):
+                self.steps.append(s)
+        self.takeaway = takeaway.strip()
+        self._uid = _next_node_uid()
+
+    def to_dict(self) -> Dict[str, Any]:
+        d = {"type": "worked_example", "title": self.title, "problem": self.problem, "steps": self.steps}
+        if self.takeaway:
+            d["takeaway"] = self.takeaway
+        return d
+
+    def render_markdown(self, context: Dict[str, Any]) -> str:
+        lines = [f"### Worked Example: {self.title}", f"> **Problem:** {self.problem}", ""]
+        for idx, step in enumerate(self.steps, 1):
+            lines.append(f"<details>\n<summary><strong>Step {idx}: {step.get('step', '')}</strong></summary>\n\n{step.get('explanation', '')}\n\n</details>")
+        if self.takeaway:
+            lines.append(f"\n> **Key Takeaway:** {self.takeaway}")
+        return "\n".join(lines) + "\n\n"
+
+    def render_html(self, context: Dict[str, Any]) -> str:
+        steps_html = []
+        for idx, step in enumerate(self.steps, 1):
+            step_label = html.escape(str(step.get("step", "")))
+            step_explanation = str(step.get("explanation", ""))
+            if not re.search(r"<[a-zA-Z][^>]*>", step_explanation):
+                step_explanation = html.escape(step_explanation)
+            open_attr = " open" if idx == 1 else ""
+            steps_html.append(
+                f'<details class="worked-example-step"{open_attr}>'
+                f'<summary class="worked-example-step-label">{idx}. {step_label}</summary>'
+                f'<div class="worked-example-step-content">{step_explanation}</div>'
+                f'</details>'
+            )
+        takeaway_html = ""
+        if self.takeaway:
+            takeaway_html = (
+                '<div class="worked-example-takeaway">'
+                '<div class="worked-example-takeaway-label">Key Takeaway</div>'
+                f'{html.escape(self.takeaway)}</div>'
+            )
+        return (
+            '<div class="worked-example">'
+            f'<div class="worked-example-header">Worked Example: {html.escape(self.title)}</div>'
+            f'<p class="worked-example-problem">{html.escape(self.problem)}</p>'
+            f'<div class="worked-example-steps">{"".join(steps_html)}</div>'
+            f'{takeaway_html}'
+            '</div>\n'
+        )
+
+
+class CodeWorkbenchNode(Node):
+    """Multi-stage tabbed code evolution with inline annotations."""
+    def __init__(
+        self,
+        title: str,
+        stages: List[Dict[str, Any]],
+        annotations: Optional[List[Dict[str, str]]] = None
+    ):
+        self.title = title.strip()
+        self.stages: List[Dict[str, Any]] = stages
+        self.annotations = annotations or []
+        self._uid = _next_node_uid()
+
+    def to_dict(self) -> Dict[str, Any]:
+        d = {"type": "code_workbench", "title": self.title, "stages": self.stages}
+        if self.annotations:
+            d["annotations"] = self.annotations
+        return d
+
+    def render_markdown(self, context: Dict[str, Any]) -> str:
+        lines = [f"### Code Workbench: {self.title}", ""]
+        for idx, stage in enumerate(self.stages, 1):
+            stage_name = stage.get("name", f"Stage {idx}")
+            language = stage.get("language", "python")
+            code = stage.get("code", "")
+            lines.append(f"#### {stage_name}")
+            lines.append(f"```{language}\n{code}\n```")
+            lines.append("")
+        if self.annotations:
+            lines.append("**Annotations:**")
+            for ann in self.annotations:
+                lines.append(f"- Line {ann.get('line', '?')}: {ann.get('note', '')}")
+        return "\n".join(lines) + "\n\n"
+
+    def render_html(self, context: Dict[str, Any]) -> str:
+        uid = self._uid
+        tabs = []
+        panels = []
+        for idx, stage in enumerate(self.stages):
+            is_active = idx == 0
+            stage_name = html.escape(str(stage.get("name", f"Stage {idx + 1}")))
+            code = html.escape(str(stage.get("code", "")))
+            active_class = " is-active" if is_active else ""
+            panel_id = f"cwb-{uid}-{idx}"
+            tabs.append(
+                f'<button type="button" class="code-workbench-tab{active_class}" data-panel="{panel_id}" onclick="switchCodeWorkbenchTab(this)">{stage_name}</button>'
+            )
+            panels.append(
+                f'<div id="{panel_id}" class="code-workbench-panel{active_class}">'
+                f'<pre class="code-workbench-code"><code>{code}</code></pre></div>'
+            )
+        annotations_html = ""
+        if self.annotations:
+            ann_rows = []
+            for ann in self.annotations:
+                note = str(ann.get("note", ""))
+                if not re.search(r"<[a-zA-Z][^>]*>", note):
+                    note = html.escape(note)
+                ann_rows.append(
+                    '<div class="code-workbench-annotation">'
+                    f'<span class="code-workbench-annotation-line">Line {html.escape(str(ann.get("line", "?")))}:</span>'
+                    f'<span class="code-workbench-annotation-text">{note}</span></div>'
+                )
+            annotations_html = '<div class="code-workbench-annotations">' + "".join(ann_rows) + '</div>'
+        helper = (
+            "<script>window.switchCodeWorkbenchTab=window.switchCodeWorkbenchTab||function(btn){" 
+            "var root=btn.closest('.code-workbench');if(!root)return;"
+            "var id=btn.getAttribute('data-panel');"
+            "root.querySelectorAll('.code-workbench-tab').forEach(function(b){b.classList.toggle('is-active',b===btn);});"
+            "root.querySelectorAll('.code-workbench-panel').forEach(function(p){p.classList.toggle('is-active',p.id===id);});"
+            "};</script>"
+        )
+        return (
+            '<div class="code-workbench">'
+            f'<div class="code-workbench-title">Code Workbench: {html.escape(self.title)}</div>'
+            '<div class="code-workbench-tabs">' + "".join(tabs) + '</div>'
+            '<div class="code-workbench-panels">' + "".join(panels) + '</div>'
+            + annotations_html + helper + '</div>\n'
+        )
+
+
+class ParameterSandboxNode(Node):
+    """Reactive parameter slider with live SVG canvas and telemetry.
+
+    compute_js contract: either bare JS statements (wrapped into a uniquely
+    named function) or a single `function name() {...}` declaration (renamed
+    uniquely). Inputs receive ids `psandbox-<uid>-input-<idx>` and value spans
+    `psandbox-<uid>-val-<idx>`; the SVG canvas is `psandbox-<uid>-canvas`.
+    """
+    def __init__(
+        self,
+        title: str,
+        parameters: List[Dict[str, Any]],
+        compute_js: str,
+        svg_template: str,
+        caption: str = ""
+    ):
+        self.title = title.strip()
+        self.parameters = parameters
+        self.compute_js = compute_js.strip()
+        self.svg_template = svg_template.strip()
+        self.caption = caption.strip()
+        self._uid = _next_node_uid()
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "type": "parameter_sandbox",
+            "title": self.title,
+            "parameters": self.parameters,
+            "compute_js": self.compute_js,
+            "svg_template": self.svg_template,
+            "caption": self.caption
+        }
+
+    def render_markdown(self, context: Dict[str, Any]) -> str:
+        lines = [f"### Parameter Sandbox: {self.title}", f"> {self.caption}" if self.caption else ""]
+        for p in self.parameters:
+            lines.append(f"- **{p.get('name', '')}**: {p.get('min', 0)}-{p.get('max', 1)} (default: {p.get('default', 0)})")
+        lines.append(f"\n*Live SVG canvas with reactive sliders — open in HTML for interactive exploration.*")
+        return "\n".join(lines) + "\n\n"
+
+    def render_html(self, context: Dict[str, Any]) -> str:
+        uid = self._uid
+        root_id = f"psandbox-{uid}"
+        controls = []
+        for idx, p in enumerate(self.parameters):
+            input_id = f"{root_id}-input-{idx}"
+            p_name = html.escape(str(p.get("name", f"param{idx}")))
+            p_min = p.get("min", 0)
+            p_max = p.get("max", 1)
+            p_default = p.get("default", 0)
+            p_step = p.get("step", 0.01)
+            p_unit = html.escape(str(p.get("unit", "")))
+            controls.append(
+                '<div class="parameter-control">'
+                f'<label for="{input_id}">{p_name}</label>'
+                f'<input type="range" id="{input_id}" min="{p_min}" max="{p_max}" step="{p_step}" value="{p_default}" data-default="{p_default}" data-unit="{p_unit}" oninput="updateParameterSandbox(this)">'
+                '<div class="parameter-control-output"><span>Value</span>'
+                f'<span class="parameter-control-value" data-for="{input_id}">{p_default}{p_unit}</span></div>'
+                '</div>'
+            )
+        compute_name = f"computeParameterSandbox{uid}"
+        authored = self.compute_js.strip()
+        fn_match = re.search(r"function\s+([A-Za-z_$][\w$]*)\s*\(", authored)
+        if fn_match:
+            authored_name = fn_match.group(1)
+            if authored_name != compute_name:
+                authored = re.sub(r"function\s+" + re.escape(authored_name) + r"\s*\(", f"function {compute_name}(", authored, count=1)
+            compute_def = authored
+        else:
+            compute_def = f"function {compute_name}() {{\n{authored}\n}}"
+        helpers = (
+            "<script>"
+            "window.__parameterSandboxCompute=window.__parameterSandboxCompute||{};"
+            "window.updateParameterSandbox=window.updateParameterSandbox||function(el){"
+            "var root=el.closest('.parameter-sandbox');if(!root)return;"
+            "var val=root.querySelector('[data-for=\"'+el.id+'\"]');"
+            "if(val)val.textContent=el.value+(el.getAttribute('data-unit')||'');"
+            "var fn=(window.__parameterSandboxCompute||{})[root.id];if(fn)fn();};"
+            "window.resetParameterSandbox=window.resetParameterSandbox||function(btn){"
+            "var root=btn.closest('.parameter-sandbox');if(!root)return;"
+            "root.querySelectorAll('input[data-default]').forEach(function(inp){inp.value=inp.getAttribute('data-default');"
+            "var val=root.querySelector('[data-for=\"'+inp.id+'\"]');"
+            "if(val)val.textContent=inp.value+(inp.getAttribute('data-unit')||'');});"
+            "var fn=(window.__parameterSandboxCompute||{})[root.id];if(fn)fn();};"
+            "</script>"
+        )
+        script = (
+            helpers + "<script>" + compute_def
+            + f"window.__parameterSandboxCompute['{root_id}']={compute_name};{compute_name}();</script>"
+        )
+        return (
+            f'<div class="parameter-sandbox" id="{root_id}">'
+            '<div class="parameter-sandbox-header">'
+            f'<div class="parameter-sandbox-title">Parameter Sandbox: {html.escape(self.title)}</div>'
+            f'<div class="parameter-sandbox-desc">{html.escape(self.caption)}</div></div>'
+            '<div class="parameter-controls">' + "".join(controls) + '</div>'
+            f'<div class="parameter-sandbox-canvas" id="{root_id}-canvas">{self.svg_template}</div>'
+            '<button type="button" class="sim-btn secondary parameter-sandbox-reset" onclick="resetParameterSandbox(this)">Reset</button>'
+            + script + '</div>\n'
+        )
+
+
+class CaseStudyNode(Node):
+    """Structured decision-analysis block for strategy, law, architecture reviews."""
+    def __init__(
+        self,
+        title: str,
+        context: str,
+        options: List[Dict[str, Any]],
+        trade_off_summary: Optional[List[Dict[str, str]]] = None
+    ):
+        self.title = title.strip()
+        self.context = context.strip()
+        self.options = options
+        self.trade_off_summary = trade_off_summary or []
+        self._uid = _next_node_uid()
+
+    def to_dict(self) -> Dict[str, Any]:
+        d = {"type": "case_study", "title": self.title, "context": self.context, "options": self.options}
+        if self.trade_off_summary:
+            d["trade_off_summary"] = self.trade_off_summary
+        return d
+
+    def render_markdown(self, context: Dict[str, Any]) -> str:
+        lines = [f"### Case Study: {self.title}", f"> {self.context}", ""]
+        for idx, opt in enumerate(self.options, 1):
+            lines.append(f"#### Option {idx}: {opt.get('label', '')}")
+            lines.append(f"{opt.get('description', '')}")
+            if opt.get('pros'):
+                lines.append(f"**Pros:** {opt['pros']}")
+            if opt.get('cons'):
+                lines.append(f"**Cons:** {opt['cons']}")
+            lines.append("")
+        if self.trade_off_summary:
+            lines.append("**Trade-off Summary:**")
+            for t in self.trade_off_summary:
+                lines.append(f"- **{t.get('dimension', '')}**: {t.get('summary', '')}")
+        return "\n".join(lines) + "\n\n"
+
+    def render_html(self, context: Dict[str, Any]) -> str:
+        options_html = []
+        for idx, opt in enumerate(self.options, 1):
+            label = html.escape(str(opt.get("label", f"Option {idx}")))
+            desc = html.escape(str(opt.get("description", "")))
+            pros = str(opt.get("pros", "") or "")
+            cons = str(opt.get("cons", "") or "")
+            detail_html = ""
+            if pros:
+                detail_html += f'<div class="case-study-option-pros">✓ {html.escape(pros)}</div>'
+            if cons:
+                detail_html += f'<div class="case-study-option-cons">✗ {html.escape(cons)}</div>'
+            options_html.append(
+                '<div class="case-study-option" role="button" tabindex="0" '
+                "onclick=\"toggleCaseOption(this)\" "
+                "onkeydown=\"if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCaseOption(this);}\">"
+                f'<div class="case-study-option-label">{idx}. {label}</div>'
+                f'<div class="case-study-option-desc">{desc}</div>'
+                f'<div class="case-study-option-pros-cons">{detail_html}</div></div>'
+            )
+        tradeoffs_html = ""
+        if self.trade_off_summary:
+            rows = ""
+            for t in self.trade_off_summary:
+                dim = html.escape(str(t.get("dimension", "")))
+                summ = html.escape(str(t.get("summary", "")))
+                rows += f'<div class="case-study-tradeoff-item"><h5>{dim}</h5><p>{summ}</p></div>'
+            tradeoffs_html = (
+                '<div class="case-study-tradeoffs">'
+                '<div class="case-study-tradeoff-title">Trade-off Summary</div>'
+                f'<div class="case-study-tradeoff-grid">{rows}</div></div>'
+            )
+        helper = (
+            "<script>window.toggleCaseOption=window.toggleCaseOption||function(el){"
+            "var root=el.closest('.case-study-options');if(!root)return;"
+            "var was=el.classList.contains('is-selected');"
+            "root.querySelectorAll('.case-study-option').forEach(function(o){o.classList.toggle('is-selected',o===el&&!was);});"
+            "};</script>"
+        )
+        return (
+            '<div class="case-study">'
+            '<div class="case-study-header">'
+            '<div class="case-study-kicker">Case Study</div>'
+            f'<div class="case-study-title">{html.escape(self.title)}</div>'
+            f'<div class="case-study-context">{html.escape(self.context)}</div></div>'
+            '<div class="case-study-options">' + "".join(options_html) + '</div>'
+            + tradeoffs_html + helper + '</div>\n'
+        )
+
+
 class RawHtmlNode(Node):
     """Container for raw or legacy HTML content."""
     def __init__(self, raw_html: str = "", html: str = "", content: str = ""):
@@ -1120,6 +1513,10 @@ NODE_CLASSES = {
     "mental_model": MentalModelNode,
     "diagram": DiagramNode,
     "contrast_grid": ContrastGridNode,
+    "worked_example": WorkedExampleNode,
+    "code_workbench": CodeWorkbenchNode,
+    "parameter_sandbox": ParameterSandboxNode,
+    "case_study": CaseStudyNode,
     "raw_html": RawHtmlNode
 }
 
@@ -1329,6 +1726,46 @@ class LessonDocument:
     ) -> "LessonDocument":
         """Embeds a side-by-side pictorial comparison grid."""
         return self.add_node(ContrastGridNode(title=title, cards=cards, columns=columns, intro=intro))
+
+    def add_worked_example(
+        self,
+        title: str,
+        problem: str,
+        steps: List[Union[Tuple[str, str], Dict[str, str]]],
+        takeaway: str = ""
+    ) -> "LessonDocument":
+        """Embeds a progressive worked example with revealable steps."""
+        return self.add_node(WorkedExampleNode(title, problem, steps, takeaway))
+
+    def add_code_workbench(
+        self,
+        title: str,
+        stages: List[Dict[str, Any]],
+        annotations: Optional[List[Dict[str, str]]] = None
+    ) -> "LessonDocument":
+        """Embeds a multi-stage tabbed code evolution with inline annotations."""
+        return self.add_node(CodeWorkbenchNode(title, stages, annotations))
+
+    def add_parameter_sandbox(
+        self,
+        title: str,
+        parameters: List[Dict[str, Any]],
+        compute_js: str,
+        svg_template: str,
+        caption: str = ""
+    ) -> "LessonDocument":
+        """Embeds a reactive parameter slider with live SVG canvas."""
+        return self.add_node(ParameterSandboxNode(title, parameters, compute_js, svg_template, caption))
+
+    def add_case_study(
+        self,
+        title: str,
+        context: str,
+        options: List[Dict[str, Any]],
+        trade_off_summary: Optional[List[Dict[str, str]]] = None
+    ) -> "LessonDocument":
+        """Embeds a structured decision-analysis block."""
+        return self.add_node(CaseStudyNode(title, context, options, trade_off_summary))
 
     def add_raw_html(self, raw_html: str) -> "LessonDocument":
         return self.add_node(RawHtmlNode(raw_html=raw_html))

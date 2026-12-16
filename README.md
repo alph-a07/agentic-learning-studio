@@ -28,6 +28,8 @@ Most engineers study system design by skimming static diagrams, memorizing high-
 
 **System Design Studio turns your AI coding agent (Antigravity, Claude Code, Cursor, Codex) into a rigorous, interactive systems engineering studio.** It runs 100% locally in your project repository, pairs deep causal storytelling with tactile visual simulators, tests your trade-offs cold in chat against production failure modes, and commits verified architectural proof directly into your Git history.
 
+> **v5.0 — Agentic Learning Studio (`als`)**: System Design Studio is now the flagship `pack:system-design` domain pack of a universal learning studio. Bring **any** subject — a single urgent topic, a raw syllabus, a job description — via `/als-onboard` (gap-aware intake → time-boxed curriculum → pedagogy analyzer), learn with directive-driven lessons (`/als-teach`) whose widget, length, and verification style adapt to your live progress, and steer everything with multi-scope custom instructions (`/als-instructions`, enforced by an adversarial audit gate). State lives in `.learning-studio/`; existing `.system-design/` workspaces and every `/sds-*` command keep working unchanged. Try it: `als onboard --text "Teach me Rust Pin/Unpin in 90 minutes"`.
+
 ```text
   ┌─────────────────────────────────────────────────────────────────────────────┐
   │                                                                             │

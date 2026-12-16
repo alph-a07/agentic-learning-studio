@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="{{THEME_ID}}" data-typography="{{TYPOGRAPHY_PRESET}}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{PAGE_TITLE}}</title>
-  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style id="studio-core-css">
+{{INLINE_STUDIO_CORE_CSS}}
+  </style>
   <style>
     @keyframes pulse-subtle {
       0%, 100% { opacity: 1; transform: scale(1); }
@@ -771,6 +773,13 @@
           </span>
           <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[var(--background)] text-[var(--muted-foreground)]" id="glossary-term-count">Terms</span>
         </button>
+        <button type="button" class="w-full py-2 px-3 rounded-lg bg-[var(--card)] hover:bg-[var(--card-border)] border border-[var(--card-border)] text-xs font-medium text-[var(--foreground)] flex items-center justify-between transition-colors cursor-pointer" onclick="cycleTypographyPreset()" title="Cycle typography preset (technical-sans / editorial-serif / focus-readable)">
+          <span class="flex items-center gap-2">
+            <span>🔤</span>
+            <span>Typography</span>
+          </span>
+          <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[var(--background)] text-[var(--muted-foreground)]" id="typography-preset-label">technical-sans</span>
+        </button>
         <div class="text-[10px] font-mono text-[var(--muted-foreground)] space-y-1">
           <div class="truncate" title="{{BACKWARD_ANCHOR}}">Anchor: <span class="text-[var(--foreground)]">{{BACKWARD_ANCHOR}}</span></div>
           <div class="truncate" title="{{FORWARD_HOOK}}">Hook: <span class="text-[var(--foreground)]">{{FORWARD_HOOK}}</span></div>
@@ -1138,6 +1147,28 @@
         });
       }, 0);
     });
+
+    const ALS_TYPOGRAPHY_PRESETS = ['technical-sans', 'editorial-serif', 'focus-readable'];
+    function cycleTypographyPreset() {
+      const root = document.documentElement;
+      const current = root.getAttribute('data-typography') || 'technical-sans';
+      const next = ALS_TYPOGRAPHY_PRESETS[(ALS_TYPOGRAPHY_PRESETS.indexOf(current) + 1) % ALS_TYPOGRAPHY_PRESETS.length];
+      root.setAttribute('data-typography', next);
+      const label = document.getElementById('typography-preset-label');
+      if (label) label.textContent = next;
+      try { localStorage.setItem('als-typography-preset', next); } catch (e) {}
+    }
+    (function initTypographyPreset() {
+      try {
+        const saved = localStorage.getItem('als-typography-preset');
+        if (saved && ALS_TYPOGRAPHY_PRESETS.includes(saved)) {
+          document.documentElement.setAttribute('data-typography', saved);
+        }
+      } catch (e) {}
+      const initial = document.documentElement.getAttribute('data-typography') || 'technical-sans';
+      const label = document.getElementById('typography-preset-label');
+      if (label) label.textContent = initial;
+    })();
 
     {{EMBEDDED_JAVASCRIPT}}
   </script>

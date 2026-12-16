@@ -64,8 +64,22 @@ def resolve_topic_metadata(instance_dir, topic_id):
         try:
             with open(manifest_path, "r", encoding="utf-8") as f:
                 m = json.load(f)
+            # v5.0 manifest shape: tiers[].clusters[].topics[] with topicId.
+            for tier in m.get("tiers", []) or []:
+                for c in tier.get("clusters", []) or []:
+                    for t in c.get("topics", []) or []:
+                        if t.get("topicId") == topic_id or t.get("topicId") == normalized_id or t.get("id") == topic_id:
+                            topic_info = dict(t)
+                            topic_info.setdefault("id", t.get("topicId") or topic_id)
+                            cluster_info = {"code": c.get("clusterCode") or c.get("code", ""), "title": c.get("title", "General"), "id": c.get("clusterId") or c.get("id", "")}
+                            tier_info = {"code": str(tier.get("tierCode") or tier.get("code") or ""), "name": tier.get("name") or tier.get("title") or "Tier"}
+                            break
+                    if topic_info:
+                        break
+                if topic_info:
+                    break
             clusters = m.get("curriculum", {}).get("clusters", [])
-            for c in clusters:
+            for c in (clusters if not topic_info else []):
                 for t in c.get("topics", []):
                     if t.get("id") == topic_id or t.get("id") == normalized_id:
                         topic_info = t
@@ -88,7 +102,7 @@ def resolve_topic_metadata(instance_dir, topic_id):
 
     return tier_info, cluster_info, topic_info
 
-def extract_or_infer_hypothesis(topic_id, topic_title, cluster_title, discussion_summary, user_hypothesis=None):
+def extract_or_infer_hypothesis(topic_id, topic_title, cluster_title, discussion_summary, user_hypothesis=None, domain_pack="system-design"):
     if user_hypothesis and user_hypothesis.strip():
         return user_hypothesis.strip()
     
@@ -100,6 +114,8 @@ def extract_or_infer_hypothesis(topic_id, topic_title, cluster_title, discussion
 
     # Domain-aware context summary for fast future reference
     t_lower = (topic_id + " " + topic_title).lower()
+    if domain_pack != "system-design":
+        return f"Initial working model for {topic_title}: a first-pass mental model that the lesson then stress-tests against boundary cases and counterexamples."
     if "tcp" in t_lower or "udp" in t_lower:
         return "Choosing between TCP and UDP balances ordered byte-stream reliability against head-of-line blocking and tail-latency predictability."
     elif "lru" in t_lower or "lfu" in t_lower or "cache" in t_lower:
@@ -119,15 +135,24 @@ def extract_or_infer_hypothesis(topic_id, topic_title, cluster_title, discussion
     else:
         return f"Architectural design for {topic_title} centers on bounding tail latency, failure blast radius, and resource saturation under load."
 
-def extract_or_synthesize_friction(discussion_summary, topic_title):
+def extract_or_synthesize_friction(discussion_summary, topic_title, domain_pack="system-design"):
     if discussion_summary and len(discussion_summary.strip()) > 30:
         return discussion_summary.strip()
+    if domain_pack != "system-design":
+        return f"""- **Key Constraints**: The core claim for {topic_title} only holds while its preconditions are satisfied; violating them is where naive applications break.
+- **Boundary Cases**: Edge cases and counterexamples encountered during discussion exposed where the first-pass model was incomplete.
+- **Trade-Off Implication**: Every application of the claim carries a measurable cost (time, precision, scope, or complexity) that must be weighed explicitly."""
     return f"""- **Failure Boundaries**: Uncoordinated node crashes, cross-AZ network partitions, and asymmetric packet loss expose hidden synchronous dependencies in {topic_title}.
 - **Bottleneck Mechanics**: Under partial degradation or membership churn, unbounded retries and head-of-line stalls amplify tail latency and queue depth.
 - **Trade-Off Implication**: Strong consistency or ordering guarantees always carry a measurable tax in round-trip latency, memory buffering, or operational complexity."""
 
-def build_rules_of_thumb(topic_id, topic_title):
+def build_rules_of_thumb(topic_id, topic_title, domain_pack="system-design"):
     t_lower = (topic_id + " " + topic_title).lower()
+    if domain_pack != "system-design":
+        return [
+            ("Core Invariant", f"State the invariant of {topic_title} in one sentence, then name the condition under which it stops holding.", "Validity bound: the invariant is only as strong as its stated preconditions; re-verify them whenever the setting changes."),
+            ("Application Rule", "Apply the core claim only where its preconditions hold. Verify preconditions before generalizing a worked example to a new case.", "Transfer check: if a precondition cannot be verified, treat the claim as a hypothesis, not a rule.")
+        ]
     if "tcp" in t_lower or "udp" in t_lower:
         return [
             ("Ordering vs. Head-of-Line Blocking", "Use single-stream TCP when sequential byte-stream order is strictly mandatory. When concurrent independent requests share a lossy link, switch to QUIC/multiplexed UDP so packet loss on stream A never stalls stream B.", "RTT latency floor (~5 μs/km silica). Bandwidth-Delay Product (BDP = RTT × Bandwidth) dictates buffer sizing; standard 64KB window caps 10Gbps link at 50ms RTT to ~10Mbps."),
@@ -164,16 +189,21 @@ def build_rules_of_thumb(topic_id, topic_title):
             ("Idempotency & Retry Safety", "All network mutations across distributed boundaries must carry unique client-generated Idempotency Keys (`Idempotency-Key: <UUID>`). Retries without idempotency guarantees duplicate writes and ledger corruption.", "Exponential backoff with full jitter formula: `sleep = rand(0, min(max_backoff, base * 2^attempt))` eliminates thundering herd synchronization.")
         ]
 
-def build_note_markdown(tier, cluster, topic, evidence, discussion_summary, hypothesis, today_str):
+def build_note_markdown(tier, cluster, topic, evidence, discussion_summary, hypothesis, today_str, domain_pack="system-design"):
     title = topic.get("title", "Topic Note")
     cluster_title = cluster.get("title", cluster.get("code", "General"))
     tier_title = tier.get("name", f"Tier {tier.get('code')}")
     topic_id = topic.get("id", "")
 
-    user_hypothesis = extract_or_infer_hypothesis(topic_id, title, cluster_title, discussion_summary, hypothesis)
-    friction_text = extract_or_synthesize_friction(discussion_summary, title)
-    derived_claim = evidence.strip() if evidence else f"{title} enforces deterministic ordering and bounded blast radius by decoupling volatile state from the critical write path."
-    rules = build_rules_of_thumb(topic_id, title)
+    user_hypothesis = extract_or_infer_hypothesis(topic_id, title, cluster_title, discussion_summary, hypothesis, domain_pack=domain_pack)
+    friction_text = extract_or_synthesize_friction(discussion_summary, title, domain_pack=domain_pack)
+    if evidence and evidence.strip():
+        derived_claim = evidence.strip()
+    elif domain_pack == "system-design":
+        derived_claim = f"{title} enforces deterministic ordering and bounded blast radius by decoupling volatile state from the critical write path."
+    else:
+        derived_claim = f"{title}: verified core claim (see lesson synthesis) with explicit preconditions and boundary conditions."
+    rules = build_rules_of_thumb(topic_id, title, domain_pack=domain_pack)
 
     lines = []
     lines.append(f"# {title}")
@@ -183,14 +213,14 @@ def build_note_markdown(tier, cluster, topic, evidence, discussion_summary, hypo
     lines.append("## 1. Core Context & Problem Space")
     lines.append(f"> {user_hypothesis}\n")
 
-    lines.append("## 2. Failure Modes & Bottleneck Mechanics")
+    lines.append("## 2. Failure Modes & Bottleneck Mechanics" if domain_pack == "system-design" else "## 2. Friction, Boundary Cases & Counterexamples")
     lines.append(friction_text + "\n")
 
-    lines.append("## 3. Core Architectural Invariant")
+    lines.append("## 3. Core Architectural Invariant" if domain_pack == "system-design" else "## 3. Core Claim")
     lines.append(f"> {derived_claim}\n")
 
-    lines.append("## 4. Trade-Offs & Sizing Reference")
-    lines.append("| Architectural Trade-Off / Constraint | Operational Decision Rule | Production Bound / Sizing Invariant |")
+    lines.append("## 4. Trade-Offs & Sizing Reference" if domain_pack == "system-design" else "## 4. Decision Rules & Bounds")
+    lines.append("| Architectural Trade-Off / Constraint | Operational Decision Rule | Production Bound / Sizing Invariant |" if domain_pack == "system-design" else "| Trade-Off / Constraint | Operational Decision Rule | Bound / Validity Condition |")
     lines.append("| :--- | :--- | :--- |")
     for r in rules:
         lines.append(f"| **{r[0]}** | {r[1]} | {r[2]} |")
@@ -508,21 +538,30 @@ def write_note_single_file(notes_dir, tier, cluster, topic, note_content):
     return target_path
 
 def resolve_instance_dir(raw_path=None):
+    state_dirs = (".learning-studio", ".system-design")
     if raw_path:
         expanded = os.path.expanduser(raw_path)
-        if os.path.isdir(os.path.join(expanded, ".system-design")):
-            return os.path.join(expanded, ".system-design")
-        return expanded
+        base = os.path.basename(os.path.normpath(expanded))
+        if base in state_dirs and os.path.isdir(expanded):
+            return expanded
+        for name in state_dirs:
+            cand = os.path.join(expanded, name)
+            if os.path.isdir(cand) and os.path.isfile(os.path.join(cand, "manifest.json")):
+                return cand
+        if base not in state_dirs:
+            return expanded
 
-    cwd_inst = os.path.abspath(".system-design")
-    if os.path.isdir(cwd_inst) and os.path.isfile(os.path.join(cwd_inst, "manifest.json")):
-        return cwd_inst
+    for name in state_dirs:
+        cwd_inst = os.path.abspath(name)
+        if os.path.isdir(cwd_inst) and os.path.isfile(os.path.join(cwd_inst, "manifest.json")):
+            return cwd_inst
 
     curr = os.getcwd()
     while True:
-        candidate = os.path.join(curr, ".system-design")
-        if os.path.isdir(candidate) and os.path.isfile(os.path.join(candidate, "manifest.json")):
-            return candidate
+        for name in state_dirs:
+            candidate = os.path.join(curr, name)
+            if os.path.isdir(candidate) and os.path.isfile(os.path.join(candidate, "manifest.json")):
+                return candidate
         parent = os.path.dirname(curr)
         if parent == curr:
             break
@@ -560,6 +599,17 @@ def main():
 
     instance_dir = resolve_instance_dir(args.instance_dir)
 
+    # Domain pack (v5.0): gates systems-specific fallback heuristics.
+    domain_pack = "system-design"
+    _manifest_path = os.path.join(instance_dir, "manifest.json")
+    if os.path.isfile(_manifest_path):
+        try:
+            with open(_manifest_path, "r", encoding="utf-8") as _mf:
+                _m = json.load(_mf)
+            domain_pack = _m.get("domainPack") or ("system-design" if "curriculum" in _m else "byoc")
+        except Exception:
+            pass
+
     settings = resolve_settings(instance_dir)
     if not settings.get("autoGenerateNotes", True):
         print("ℹ️ Auto-generation of notes is disabled in settings. Skipping.")
@@ -567,7 +617,7 @@ def main():
 
     # Resolve notes directory
     abs_inst = os.path.abspath(instance_dir)
-    base_dir = os.path.dirname(abs_inst) if os.path.basename(abs_inst) == ".system-design" else abs_inst
+    base_dir = os.path.dirname(abs_inst) if os.path.basename(abs_inst) in (".system-design", ".learning-studio") else abs_inst
 
     configured_notes_dir = args.notes_dir or settings.get("paths", {}).get("notesDir") or settings.get("notesDir") or "notes"
     if os.path.isabs(configured_notes_dir):
@@ -622,7 +672,7 @@ def main():
                     evidence=args.evidence or ""
                 )
             if not doc.rules_of_thumb:
-                domain_rules = build_rules_of_thumb(args.topic_id, doc.title or topic.get("title", ""))
+                domain_rules = build_rules_of_thumb(args.topic_id, doc.title or topic.get("title", ""), domain_pack=domain_pack)
                 for r in domain_rules:
                     doc.add_rule(r[0], r[1], r[2])
             note_body = doc.to_markdown()
@@ -655,7 +705,7 @@ def main():
                         evidence=args.evidence or ""
                     )
                     if not doc.rules_of_thumb:
-                        domain_rules = build_rules_of_thumb(args.topic_id, topic.get("title", ""))
+                        domain_rules = build_rules_of_thumb(args.topic_id, topic.get("title", ""), domain_pack=domain_pack)
                         for r in domain_rules:
                             doc.add_rule(r[0], r[1], r[2])
                     note_body = doc.to_markdown()
@@ -665,7 +715,7 @@ def main():
 
     # Fallback to domain synthesis if no AST available
     if not note_body:
-        note_body = build_note_markdown(tier, cluster, topic, args.evidence, args.discussion_summary, args.hypothesis, today_str)
+        note_body = build_note_markdown(tier, cluster, topic, args.evidence, args.discussion_summary, args.hypothesis, today_str, domain_pack=domain_pack)
 
     # Incorporate key glossary terms from lesson context (unless already rendered by agentic JSON)
     if "## Key Glossary" not in note_body:

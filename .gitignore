@@ -18,6 +18,9 @@ venv/
 node_modules/
 npm-debug.log*
 
+# Local upgrade planning doc (keep out of git)
+system-design-upgrade.md
+
 # Test instances / scratch
 /tmp/
 scratch/

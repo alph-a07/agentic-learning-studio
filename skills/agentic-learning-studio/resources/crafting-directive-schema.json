@@ -4,7 +4,7 @@
   "title": "Per-Topic Crafting Directive v5.0",
   "type": "object",
   "additionalProperties": false,
-  "required": ["$schemaVersion", "topicId", "generatedAt", "pedagogicalArchetype", "persona", "wordCountBand", "maxParagraphWords", "minVisualBlocks", "widgetClass", "jargonTooltipPolicy", "analogyAnchors", "codeLanguage", "verificationMode", "masteryLogFormat", "resolvedCustomInstructions", "driftFlags"],
+  "required": ["$schemaVersion", "topicId", "generatedAt", "pedagogicalArchetype", "persona", "wordCountBand", "maxParagraphWords", "minVisualBlocks", "widgetClass", "jargonTooltipPolicy", "analogyAnchors", "codeLanguage", "verificationMode", "masteryLogFormat", "resolvedCustomInstructions", "domainPack", "epistemicType", "driftFlags"],
   "properties": {
     "$schemaVersion": {
       "type": "string",
@@ -63,7 +63,15 @@
     },
     "masteryLogFormat": {
       "type": "string",
-      "enum": ["adr", "derivation-card", "pattern-card", "case-rubric"]
+      "enum": ["adr", "derivation-card", "pattern-card", "case-rubric", "mechanism-card"]
+    },
+    "domainPack": {
+      "type": "string",
+      "description": "Active domain pack for this workspace, e.g. system-design, byoc, ai-ml-systems. Drives pack-specific lints in render-lesson.py."
+    },
+    "epistemicType": {
+      "type": "string",
+      "enum": ["mechanistic-systems", "procedural-code", "formal-math", "empirical-causal", "conceptual-framework"]
     },
     "resolvedCustomInstructions": {
       "type": "object",

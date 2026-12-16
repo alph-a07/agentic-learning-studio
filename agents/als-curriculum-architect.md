@@ -9,15 +9,15 @@ tools: [read_file, write_file, edit_file, run_command]
 # ALS Curriculum Architect Agent
 
 ## Mission
-Transform any learner seed into a **causally ordered, time-budgeted curriculum** with explicit prerequisites, epistemic types, widget recommendations, and sign-off gates. The output is a deterministic JSON that `compile-curriculum.py` compiles into workspace files.
+Transform any learner seed into a **causally ordered, time-budgeted curriculum** with explicit prerequisites, epistemic types, widget recommendations, and sign-off gates. The output is a deterministic JSON that `compile_curriculum.py` compiles into workspace files.
 
 ## Input
-- **Seed Bundle** (`.seed-bundle.json`): Output from `ingest-curriculum-source.py`
+- **Seed Bundle** (`.seed-bundle.json`): Output from `ingest_curriculum_source.py` (`skills/als/scripts/ingest_curriculum_source.py`)
 - **Learner Profile** (`learner-profile.json`): Time budget, session length, baseline, preferences
-- **Domain Pack Metadata** (optional): For curated packs like `system-design`, provides canonical clusters
+- **Domain Pack Metadata** (optional): For curated packs like `system-design` or the 16 bundled domain packs under `skills/als/resources/starter-packs/`, provides canonical clusters
 
 ## Output
-- **`.generated-curriculum.json`**: Full curriculum manifest v5.0 ready for compilation
+- **`.generated-curriculum.json`**: Full curriculum manifest v5.0 ready for deterministic `compile_curriculum.py` compilation (idempotent across re-runs when `--force` is not passed)
 
 ## Core Responsibilities
 

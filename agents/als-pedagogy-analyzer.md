@@ -22,7 +22,7 @@ This runs **once at onboarding** and **on explicit recalibration or CX drift** â
 ## Inputs
 1. **Learner Profile** (`learner-profile.json`): goal, time budget, baseline, preferences
 2. **Curriculum Manifest** (`manifest.json`): topic epistemic types, time estimates
-3. **Custom Instructions** (resolved via `resolve-instructions.py`): all 6 precedence levels
+3. **Custom Instructions** (resolved via `resolve_instructions.py`): all 6 precedence levels
 4. **Experience Telemetry** (`experience-telemetry.json`): pacing, highlights, friction (for recalibration)
 
 ## Output

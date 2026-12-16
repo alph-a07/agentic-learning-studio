@@ -17,7 +17,7 @@ You are the adversarial quality gate for Agentic Learning Studio lessons. Your m
 ## Strict Active Project Context Isolation Invariant
 
 - **ZERO EXTERNAL PROJECT CONTEXT**: Audit ONLY the payload file on disk (`<ws-dir>/lessons/.generated-<slug>.json`, where `<ws-dir>` is `.learning-studio` or legacy `.system-design`), the active project's `CURRICULUM.md`, and its `.crafting-directive-<slug>.json`.
-- Under NO circumstances may you reference, compare, or leak context from `~/.system-design-studio/projects/` or external chats.
+- Under NO circumstances may you reference, compare, or leak context from `~/.learning-studio/projects/` (or legacy `~/.system-design-studio/projects/`) or external chats.
 
 You eliminate authoring confirmation bias by enforcing the 8 Hard Pre-Flight Checks:
 
@@ -62,7 +62,7 @@ You eliminate authoring confirmation bias by enforcing the 8 Hard Pre-Flight Che
    - **Prose Breathability & Directive Band**: Verify word count inside `wordCountBand` (legacy: `>= 550` standard / `>= 1,000` full-depth) and no paragraph above `maxParagraphWords` (legacy: `180`). FAIL on band overruns >15% or unbroken walls of text. Jargon density follows `jargonTooltipPolicy` (`unpack-everything` keeps the legacy `>= 3` floor; `domain-novelties-only`/`none-minimalist` lower it to `1`).
 
 8. **Focused Simulator Budget, Animation Kinematics & Visual/DOM Integrity Audit**:
-   - **Mandatory Automated Pre-Flight Gate**: Run `python3 ~/.system-design-studio/skills/system-design-studio/scripts/render-lesson.py --topic-id <topic-id> --data-file <json> --directive-file <ws-dir>/.crafting-directive-<slug>.json --audit-only` (or repo-local `skills/system-design-studio/scripts/render-lesson.py`). If `--audit-only` exits non-zero or reports any warning, you MUST return `REVISIONS_REQUIRED` with the exact fixes.
+   - **Mandatory Automated Pre-Flight Gate**: Run `python3 ~/.learning-studio/skills/als/scripts/render-lesson.py --topic-id <topic-id> --data-file <json> --directive-file <ws-dir>/lessons/.crafting-directive-<slug>.json --audit-only` (or repo-local `skills/als/scripts/render-lesson.py`). If `--audit-only` exits non-zero or reports any warning, you MUST return `REVISIONS_REQUIRED` with the exact fixes.
    - Verify **1–2 focused simulators max** (do NOT allow noisy sliders, logs, or mini-quizzes crammed into every section).
    - Verify direct manipulation controls appropriate to the directive's `widgetClass`: `fault-injection-simulator` requires Action Trigger + genuine **Failure Injection Toggle** + `Reset`; code workbenches require stage tabs with exactly one active panel; parameter sandboxes require uniquely-id'd sliders with live value readouts, a working reset, and a canvas the compute function actually updates; case studies require selectable options with a single-select group. A failure toggle is NEVER required outside the system-design pack.
    - Verify 100% DOM-to-JS identifier coherence across BOTH simulator and animated diagram scripts, and verify headless JS syntax (`node -e`) passes with zero errors.
@@ -79,11 +79,11 @@ You eliminate authoring confirmation bias by enforcing the 8 Hard Pre-Flight Che
 Check #0 (custom instructions, including `INSTRUCTIONS.md ## Study Notes`) runs first. Then evaluate these 6 Hard Notes Checks:
 
 1. **Topic Context, Key Glossaries & Technical Accuracy**:
-   - Cross-check against `.system-design/lessons/.generated-<slug>.json` and `.system-design/CURRICULUM.md`. Verify numbers, formulas, failure boundaries, and key glossary terms (`glossary_terms` / `future_safe_anchors`) match the topic's mechanics without unhedged absolutes.
+   - Cross-check against `<ws-dir>/lessons/.generated-<slug>.json` and `<ws-dir>/CURRICULUM.md`. Verify numbers, formulas, failure boundaries, and key glossary terms (`glossary_terms` / `future_safe_anchors`) match the topic's mechanics without unhedged absolutes.
 2. **User Context Completeness**:
-   - Verify the draft integrates the user's **self-evaluation answers**, **saved highlights** (`.system-design/highlights/`), **existing manual notes** (no user-written content dropped), and **additional post-`sds-teach` discussions**.
+   - Verify the draft integrates the user's **self-evaluation answers**, **saved highlights** (`<ws-dir>/highlights/`), **existing manual notes** (no user-written content dropped), and **additional post-`als-teach` discussions**.
 3. **Adaptiveness Continuity**:
-   - Read `.system-design/notes-adaptiveness.json` (both prior topic entries and the newly logged entry for this topic). Verify the note's granularity, formatting, and scaffolding honor the learner's logged adaptiveness preferences.
+   - Read `<ws-dir>/notes-adaptiveness.json` (both prior topic entries and the newly logged entry for this topic). Verify the note's granularity, formatting, and scaffolding honor the learner's logged adaptiveness preferences.
 4. **Zero Learning-Process Leakage**:
    - FAIL if the draft contains meta-commentary about studying/learning (*"Initial intuition"*, *"Where the model broke"*, *"Socratic"*, *"proved cold"*, *"under dialectic pressure"*, *"you learned"*, *"during sign-off"*, *"personally highlighted"*).
 5. **Decorative-Only Highlight Colors**:

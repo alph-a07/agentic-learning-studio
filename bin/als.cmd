@@ -2,8 +2,7 @@
 setlocal
 
 :: Agentic Learning Studio CLI for Windows Command Prompt (als.cmd)
-:: Thin forwarding shim: the canonical `als` entrypoint is the Python
-:: script `bin/als`; `sds.cmd` remains supported as a legacy alias.
+:: Thin forwarding shim to the canonical 7-command `bin/als` Python CLI.
 
 set "SCRIPT_DIR=%~dp0"
 set "ALS_SCRIPT=%SCRIPT_DIR%als"

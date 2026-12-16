@@ -1,387 +1,156 @@
 #!/usr/bin/env python3
 """
-als — Agentic Learning Studio v5.0 CLI Entrypoint
-Primary interface for workspace management, onboarding, and skill dispatch.
+als — Agentic Learning Studio v5.0 CLI
+Strictly mechanical workspace & tooling entrypoint (7 commands).
+Cognitive teaching, onboarding, verification, and synthesis live purely in
+chat skills (/als-onboard, /als-teach, /als-complete, /als-review) and
+specialized subagents.
 """
 
 from __future__ import annotations
+
 import argparse
 import json
 import os
-import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
-# ──────────────────────────────────────────────────────────────────────────────
-# Paths
-# ──────────────────────────────────────────────────────────────────────────────
-
-REPO_ROOT = Path(__file__).parent.parent
+REPO_ROOT = Path(__file__).resolve().parent.parent
 SKILLS_DIR = REPO_ROOT / "skills"
 SCRIPTS_DIR = SKILLS_DIR / "als" / "scripts"
+RESOURCES_DIR = SKILLS_DIR / "als" / "resources"
+STARTER_PACKS_DIR = RESOURCES_DIR / "starter-packs"
+
+# When invoked via ~/.learning-studio/bin/als outside the repo tree, resolve
+# installed skills from ~/.learning-studio/skills/als.
+if not SCRIPTS_DIR.exists():
+    _installed_skills = Path(os.environ.get("ALS_GLOBAL_DIR") or (Path.home() / ".learning-studio")) / "skills"
+    if (_installed_skills / "als" / "scripts").exists():
+        SKILLS_DIR = _installed_skills
+        SCRIPTS_DIR = SKILLS_DIR / "als" / "scripts"
+        RESOURCES_DIR = SKILLS_DIR / "als" / "resources"
+        STARTER_PACKS_DIR = RESOURCES_DIR / "starter-packs"
+
+VERSION = "5.0.0"
 
 
-# ──────────────────────────────────────────────────────────────────────────────
-# Helpers
-# ──────────────────────────────────────────────────────────────────────────────
-
-def run_script(script_name: str, args: list[str]) -> int:
-    """Run a Python script from the scripts directory."""
-    script_path = SCRIPTS_DIR / script_name
-    if not script_path.exists():
-        script_path = script_path.with_suffix('.py')
-    if not script_path.exists():
-        # Fallback to the old location for compatibility during transition
-        fallback = Path(__file__).parent.parent / "skills" / "system-design-studio" / "scripts" / script_name
-        if fallback.exists():
-            script_path = fallback
-        else:
-            print(f"Script not found: {script_name}", file=sys.stderr)
-            return 1
-    return subprocess.run([sys.executable, str(script_path)] + args).returncode
-
-
-def run_module(module: str, args: list[str]) -> int:
-    """Run a Python module with the scripts directory in PYTHONPATH."""
-    env = os.environ.copy()
-    env['PYTHONPATH'] = str(SCRIPTS_DIR) + ':' + env.get('PYTHONPATH', '')
-    return subprocess.run([sys.executable, '-m', module] + args, env=env).returncode
+def _global_dir() -> Path:
+    raw = os.environ.get("ALS_GLOBAL_DIR")
+    return Path(os.path.expanduser(raw)) if raw else (Path.home() / ".learning-studio")
 
 
 def ensure_global_dir() -> Path:
-    """Ensure ~/.learning-studio exists with defaults."""
-    global_dir = Path.home() / ".learning-studio"
+    """Ensure ~/.learning-studio exists with clean v5 defaults."""
+    global_dir = _global_dir()
     global_dir.mkdir(parents=True, exist_ok=True)
+    (global_dir / "projects").mkdir(parents=True, exist_ok=True)
 
-    # USER-INSTRUCTIONS.md
     user_inst = global_dir / "USER-INSTRUCTIONS.md"
     if not user_inst.exists():
         user_inst.write_text(
             "# User Global Custom Instructions\n\n"
             "> Applies to ALL projects across this machine.\n"
-            "> Edit via `als instructions global` or directly.\n\n"
+            "> Edit directly here or inside the Localhost Workbench (`als dashboard`).\n\n"
             "## Global\n\n"
             "## Curriculum & Pacing\n\n"
             "## Lesson Crafter\n\n"
             "## Visuals & Formatting\n\n"
             "## Verification & Sounding Board\n\n"
             "## Study Notes\n",
-            encoding="utf-8"
+            encoding="utf-8",
         )
 
-    # settings.json
-    settings = global_dir / "settings.json"
-    if not settings.exists():
-        settings.write_text(json.dumps({
-            "schemaVersion": "5.0",
-            "artifactStyle": "html",
-            "typographyPreset": "technical-sans",
-            "deliveryChannel": "artifact-first-html",
-            "notesStructure": "per-topic",
-            "themeId": "slate-clean",
-            "autoCommit": True,
-            "offlineMode": True,
-        }, indent=2), encoding="utf-8")
+    config_file = global_dir / "config.json"
+    if not config_file.exists():
+        config_file.write_text(
+            json.dumps(
+                {
+                    "$schemaVersion": "5.0",
+                    "schemaVersion": "5.0",
+                    "artifactStyle": "slate-clean",
+                    "themeId": "slate-clean",
+                    "typographyPreset": "technical-sans",
+                    "deliveryChannel": "artifact-first-html",
+                    "notesStructure": "per-topic",
+                    "autoGenerateNotes": True,
+                    "autoCommit": True,
+                    "offlineMode": True,
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+
+    projects_file = global_dir / "projects.json"
+    if not projects_file.exists():
+        projects_file.write_text(
+            json.dumps({"$schemaVersion": "5.0", "activeProjectId": None, "projects": []}, indent=2),
+            encoding="utf-8",
+        )
 
     return global_dir
 
 
-# ──────────────────────────────────────────────────────────────────────────────
-# Commands
-# ──────────────────────────────────────────────────────────────────────────────
-
-def _load_json_file(path: Path) -> dict:
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-        return data if isinstance(data, dict) else {}
-    except Exception:
-        return {}
+def run_script(script_name: str, args: list[str]) -> int:
+    script_path = SCRIPTS_DIR / script_name
+    if not script_path.exists():
+        script_path = script_path.with_suffix(".py")
+    if not script_path.exists():
+        print(f"Script not found: {script_name} (looked in {SCRIPTS_DIR})", file=sys.stderr)
+        return 1
+    return subprocess.run([sys.executable, str(script_path)] + args).returncode
 
 
-def _resolve_workspace_dir(start: Path):
+def _resolve_workspace_dir(start: Path) -> Path | None:
     if str(SCRIPTS_DIR) not in sys.path:
         sys.path.insert(0, str(SCRIPTS_DIR))
     try:
         from studio_paths import find_workspace_root, get_workspace_dir
+
         root = find_workspace_root(start)
         return get_workspace_dir(root) if root else None
     except Exception:
+        for name in (".learning-studio", ".system-design"):
+            cand = start / name
+            if (cand / "manifest.json").exists():
+                return cand
         return None
 
 
-def _iter_topics(manifest: dict):
-    for tier in manifest.get("tiers", []) or []:
-        for cluster in tier.get("clusters", []) or []:
-            for topic in cluster.get("topics", []) or []:
-                yield (topic.get("topicId") or topic.get("id") or "", topic.get("title", ""))
-    for cluster in (manifest.get("curriculum") or {}).get("clusters", []) or []:
-        for topic in cluster.get("topics", []) or []:
-            yield (topic.get("id") or topic.get("topicId") or "", topic.get("title", ""))
-
-
-def _resolve_topic_id(ws_dir: Path, topic_arg):
-    manifest = _load_json_file(ws_dir / "manifest.json")
-    topics = [(tid, title) for tid, title in _iter_topics(manifest) if tid]
-    if topic_arg:
-        q = str(topic_arg).strip()
-        for tid, title in topics:
-            if q in (tid, tid.replace("topic.", ""), title):
-                return tid
-        ql = q.lower()
-        for tid, title in topics:
-            if ql in tid.lower() or ql in title.lower():
-                return tid
-        return q if q.startswith("topic.") else None
-    active = (manifest.get("curriculum") or {}).get("activeTopicId") or (manifest.get("cursor") or {}).get("activeTopicId")
-    if active:
-        return active
-    cursor_md = ws_dir / "CURSOR.md"
-    if cursor_md.exists():
-        m = re.search(r"Active Topic[^\n]*\((topic\.[^)]+)\)", cursor_md.read_text(encoding="utf-8", errors="ignore"))
-        if m:
-            return m.group(1)
-    return topics[0][0] if topics else None
-
-
-def cmd_init(args: argparse.Namespace) -> int:
-    """Scaffold an empty .learning-studio workspace (dirs + starter files).
-
-    Curriculum content arrives via `als onboard` (ingest/architect/compile)
-    or a starter pack; init guarantees a valid, dashboard-openable skeleton
-    so the workspace is usable immediately.
-    """
-    workspace = Path(args.path).resolve() if args.path else Path.cwd()
+def _register_workspace(workspace: Path, course_title: str = "", track: str = "byoc") -> None:
     ws_dir = workspace / ".learning-studio"
-
-    if ws_dir.exists():
-        print(f"Workspace already exists at {ws_dir}", file=sys.stderr)
-        return 1
-
-    if str(SCRIPTS_DIR) not in sys.path:
-        sys.path.insert(0, str(SCRIPTS_DIR))
-    try:
-        from studio_paths import ensure_workspace_dir
-        ensure_workspace_dir(workspace)
-    except Exception:
-        for sub in ("highlights", "lessons", "notes"):
-            (ws_dir / sub).mkdir(parents=True, exist_ok=True)
-
-    def _write(name: str, payload) -> None:
-        target = ws_dir / name
-        if isinstance(payload, dict):
-            target.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-        else:
-            target.write_text(payload, encoding="utf-8")
-
-    _write("settings.json", {
-        "$schemaVersion": "5.0", "schemaVersion": "5.0",
-        "artifactStyle": "html", "themeId": "slate-clean",
-        "typographyPreset": "technical-sans", "deliveryChannel": "artifact-first-html",
-        "notesStructure": "per-topic", "autoCommit": True, "offlineMode": True,
-        "domainPack": "byoc",
-        "paths": {"instanceDir": ".learning-studio", "cursorDir": ".learning-studio", "lessonsDir": ".learning-studio/lessons", "notesDir": "notes"},
-    })
-    _write("manifest.json", {
-        "$schemaVersion": "5.0", "schemaVersion": "5.0", "courseTitle": "Untitled Course",
-        "domainPack": "byoc", "totalEstimatedMinutes": 0, "tiers": [],
-    })
-    _write("learner-profile.json", {"$schemaVersion": "5.0"})
-    _write("pedagogy-profile.json", {
-        "$schemaVersion": "5.0", "computedBy": "als-pedagogy-analyzer", "lastCalibratedAt": "",
-        "calibrationRationale": "Awaiting calibration by als-pedagogy-analyzer after onboarding.",
-        "defaults": {
-            "pedagogicalArchetype": "first-principles-mechanistic", "persona": "pragmatic-staff-mentor",
-            "analogyAnchorDomains": [], "jargonTooltipPolicy": "unpack-everything",
-            "wordCountBand": [800, 1500], "maxParagraphWords": 120, "minVisualBlocks": 2,
-            "defaultWidgetClass": "diagram-only", "deliveryChannel": "artifact-first-html",
-            "recommendedThemeId": "slate-clean", "typographyPreset": "technical-sans",
-            "verificationMode": "practical-micro-task", "masteryLogFormat": "adr", "notesDensity": "compact-scannable",
-        },
-        "epistemicOverrides": {},
-    })
-    _write("experience-telemetry.json", {
-        "$schemaVersion": "5.0", "completedCount": 0, "firstTryClosureStreak": 0,
-        "averageActualMinutesPerTopic": 0, "highlightNodeDistribution": {}, "events": [], "pendingDriftFlags": [],
-    })
-    _write("revisions.json", {"$schemaVersion": "5.0", "revisions": []})
-    _write("CURSOR.md", "# Cognitive Cursor\n\n**Active Topic**: None\n**Active Title**: N/A\n\n## Backward Anchor (What I Know)\nNo prior anchors specified.\n\n## Forward Hook (Where I'm Going)\nCurriculum not yet loaded — run `als onboard`.\n")
-    _write("CURRICULUM.md", "# Untitled Course\n\n_No curriculum yet — run `als onboard` or `als onboard --starter <pack>`._\n")
-    _write("MASTERY-LOG.md", "# Mastery Log\n\n*Course: Untitled Course | Domain: byoc*\n\n> Verified mastery records appended on `/als-complete`.\n")
-    instructions = ws_dir / "INSTRUCTIONS.md"
-    if not instructions.exists():
-        template = SCRIPTS_DIR.parent / "resources" / "INSTRUCTIONS-template.md"
-        instructions.write_text(template.read_text(encoding="utf-8") if template.exists() else "# Studio Custom Instructions\n\n## Global\n", encoding="utf-8")
-
-    print(f"Initialized ALS workspace at {ws_dir}")
-    print("Next: `als onboard --text \"<your topic/goal>\"` or `als onboard --starter <pack>` to compile a curriculum.")
-    return 0
+    if not ws_dir.exists():
+        return
+    manifest_file = ws_dir / "manifest.json"
+    if manifest_file.exists():
+        try:
+            m = json.loads(manifest_file.read_text(encoding="utf-8"))
+            course_title = course_title or m.get("courseTitle") or m.get("instanceName") or workspace.name
+            track = m.get("domainPack") or track
+        except Exception:
+            pass
+    pid = "".join(c if c.isalnum() or c in "-_" else "-" for c in (workspace.name or "studio").lower()).strip("-") or "studio"
+    run_script(
+        "manage-projects.py",
+        [
+            "register",
+            "--id",
+            pid,
+            "--name",
+            course_title or workspace.name,
+            "--path",
+            str(workspace),
+            "--track",
+            track,
+            "--set-active",
+        ],
+    )
 
 
-def cmd_onboard(args: argparse.Namespace) -> int:
-    """Guided onboarding: intake → curriculum generation → preview → compile."""
-    # This will be invoked via the skill system
-    # For now, delegate to the ingestion script for direct CLI use
-    if getattr(args, "starter", None):
-        generated = SKILLS_DIR / "als" / "resources" / "starter-packs" / f"{args.starter}.json"
-        if not generated.exists():
-            print(f"Starter pack not found: {generated}", file=sys.stderr)
-            return 1
-        return run_script("compile_curriculum.py", ["--generated", str(generated), "--workspace", str(args.workspace)])
-    if args.text:
-        return run_script("ingest_curriculum_source.py", ["--text", args.text] + (["--output", str(args.output)] if args.output else []))
-    elif args.file:
-        return run_script("ingest_curriculum_source.py", ["--file", str(args.file)] + (["--output", str(args.output)] if args.output else []))
-    elif args.goal:
-        return run_script("ingest_curriculum_source.py", ["--text", args.goal] + (["--output", str(args.output)] if args.output else []))
-    elif args.repo_scan:
-        return run_script("ingest_curriculum_source.py", ["--repo-scan", "--workspace", str(Path.cwd())] + (["--output", str(args.output)] if args.output else []))
-    else:
-        print("Usage: als onboard [--text|--file|--goal|--repo-scan] [--output <file>]", file=sys.stderr)
-        return 1
-
-
-def cmd_teach(args: argparse.Namespace) -> int:
-    """Resolve the crafting directive for a topic and audit/render any
-    existing authored payload.
-
-    Lesson *authoring* is performed by the als-lesson-crafter agent via
-    /als-teach in chat (LLM cognition cannot run in this CLI); this dispatch
-    guarantees the deterministic half of the pipeline — custom-instructions
-    resolution, directive compilation, render audit/render — runs
-    identically from the terminal.
-    """
-    workspace = Path(args.workspace).resolve()
-    ws_dir = _resolve_workspace_dir(workspace)
-    if not ws_dir:
-        print(f"No ALS workspace (.learning-studio/ or legacy .system-design/) found from {workspace}", file=sys.stderr)
-        return 1
-    topic_id = _resolve_topic_id(ws_dir, args.topic)
-    if not topic_id:
-        print("Could not resolve a topic ID (pass one explicitly, e.g. topic.1.1.eigenvalues).", file=sys.stderr)
-        return 1
-    rc = run_script("analyze_pedagogy.py", ["--topic-id", topic_id, "--workspace", str(workspace)])
-    if rc != 0:
-        return rc
-    slug = topic_id.replace("topic.", "").replace(".", "-")
-    directive_path = ws_dir / "lessons" / f".crafting-directive-{slug}.json"
-    directive = _load_json_file(directive_path)
-    if directive:
-        print(f"Directive: archetype={directive.get('pedagogicalArchetype')} widget={directive.get('widgetClass')} "
-              f"words={directive.get('wordCountBand')} verification={directive.get('verificationMode')} "
-              f"drift={len(directive.get('driftFlags') or [])}")
-    generated = ws_dir / "lessons" / f".generated-{slug}.json"
-    render_script = SDS_SCRIPTS_DIR / "render-lesson.py"
-    if generated.exists():
-        cmd = [sys.executable, str(render_script), "--topic-id", topic_id, "--instance-dir", str(ws_dir), "--data-file", str(generated)]
-        if directive:
-            cmd += ["--directive-file", str(directive_path)]
-        if getattr(args, "full_depth", False):
-            cmd += ["--full-depth"]
-        if not getattr(args, "render", False):
-            cmd += ["--audit-only"]
-        return subprocess.run(cmd).returncode
-    print(f"No authored payload at {generated}.")
-    print(f"Author it via /als-teach in chat (als-lesson-crafter + als-pedagogy-auditor), then re-run `als teach {topic_id}` to audit/render.")
-    return 0
-
-
-def cmd_compile(args: argparse.Namespace) -> int:
-    """Compile generated curriculum into workspace."""
-    return run_script("compile_curriculum.py", [
-        "--generated", str(args.generated),
-        "--workspace", str(args.workspace),
-    ] + (["--learner-profile", str(args.learner_profile)] if args.learner_profile else []))
-
-
-def cmd_instructions(args: argparse.Namespace) -> int:
-    """Manage custom instructions."""
-    return run_script("resolve_instructions.py", [args.command] + (["--global"] if args.global_scope else []) + (args.args or []))
-
-
-def cmd_profile(args: argparse.Namespace) -> int:
-    """Show learner/pedagogy profile; recalibrate the deterministic directive.
-
-    Qualitative profile synthesis (als-pedagogy-analyzer) runs in chat via
-    /als-profile; this CLI shows the persisted profiles and recompiles the
-    per-topic directive so CX drift adjustments take effect immediately.
-    """
-    workspace = Path(args.workspace).resolve()
-    ws_dir = _resolve_workspace_dir(workspace)
-    if not ws_dir:
-        print(f"No ALS workspace (.learning-studio/ or legacy .system-design/) found from {workspace}", file=sys.stderr)
-        return 1
-    learner = _load_json_file(ws_dir / "learner-profile.json")
-    pedagogy = _load_json_file(ws_dir / "pedagogy-profile.json")
-    telemetry = _load_json_file(ws_dir / "experience-telemetry.json")
-    print(f"Workspace: {ws_dir}")
-    if learner:
-        prefs = learner.get("learningPreferences") or {}
-        print(f"Learner: {learner.get('domainSubject') or '(unspecified)'} | goal={learner.get('immediateGoal')} "
-              f"| time={learner.get('timeEnvelope')} | reading={prefs.get('readingStyle')} code={prefs.get('preferredCodeLanguage')}")
-    else:
-        print("Learner profile: not found (run /als-onboard).")
-    defaults = pedagogy.get("defaults") or {}
-    if pedagogy:
-        print(f"Pedagogy: archetype={defaults.get('pedagogicalArchetype')} persona={defaults.get('persona')} "
-              f"words={defaults.get('wordCountBand')} widget={defaults.get('defaultWidgetClass')} "
-              f"verification={defaults.get('verificationMode')} log={defaults.get('masteryLogFormat')}")
-        if pedagogy.get("calibrationRationale"):
-            print(f"Rationale: {pedagogy['calibrationRationale']}")
-    else:
-        print("Pedagogy profile: not found (run /als-onboard so als-pedagogy-analyzer can synthesize it).")
-    if telemetry:
-        print(f"Telemetry: completed={telemetry.get('completedCount')} streak={telemetry.get('firstTryClosureStreak')} "
-              f"avgMinutes={telemetry.get('averageActualMinutesPerTopic')} pendingDrift={len(telemetry.get('pendingDriftFlags') or [])}")
-    if getattr(args, "action", "show") == "recalibrate":
-        topic_id = _resolve_topic_id(ws_dir, getattr(args, "topic_id", None))
-        if not topic_id:
-            print("Could not resolve a topic to recalibrate for; pass --topic-id.", file=sys.stderr)
-            return 1
-        rc = run_script("analyze_pedagogy.py", ["--topic-id", topic_id, "--workspace", str(workspace)])
-        if rc != 0:
-            return rc
-        slug = topic_id.replace("topic.", "").replace(".", "-")
-        directive = _load_json_file(ws_dir / "lessons" / f".crafting-directive-{slug}.json")
-        for flag in directive.get("driftFlags") or []:
-            print(f"Drift [{flag.get('type')}] {flag.get('message')} (autoAdjusted={flag.get('autoAdjusted')})")
-        print("For qualitative recalibration (new goals/preferences), run /als-profile recalibrate in chat to re-invoke als-pedagogy-analyzer.")
-    return 0
-
-
-def cmd_dashboard(args: argparse.Namespace) -> int:
-    """Launch localhost workbench."""
-    serve_script = REPO_ROOT / "skills" / "als" / "scripts" / "serve-dashboard.py"
-    if serve_script.exists():
-        return subprocess.run([sys.executable, str(serve_script), "--port", str(args.port)]).returncode
-    else:
-        print("Dashboard not yet implemented for ALS v5.0", file=sys.stderr)
-        return 1
-
-
-def cmd_export(args: argparse.Namespace) -> int:
-    """Export workspace (Obsidian, Anki, static course)."""
-    return run_script("export_studio.py", [
-        "--format", args.format,
-        "--out", str(args.out),
-        "--workspace", str(Path.cwd()),
-    ])
-
-
-def cmd_migrate(args: argparse.Namespace) -> int:
-    """Migrate a legacy .system-design/ workspace to .learning-studio/ (v5.0).
-
-    Copies the state tree (the original is retained), stamps schema 5.0 +
-    domainPack on settings/manifest, rewrites .system-design path prefixes
-    to .learning-studio, and seeds INSTRUCTIONS.md when absent. Review the
-    copy in Git, then commit it as a single checkpoint:
-      git add .learning-studio && git commit -m "als(migrate): upgrade to .learning-studio (schema 5.0)"
-    """
-    import shutil
-
-    src = Path(args.source)
-    if not src.is_absolute():
-        src = (Path.cwd() / src).resolve()
+def _migrate_legacy(source: Path, force: bool = False) -> int:
+    src = source if source.is_absolute() else (Path.cwd() / source).resolve()
     if not (src / "manifest.json").exists():
         print(f"No legacy manifest.json found at {src}; nothing to migrate.", file=sys.stderr)
         return 1
@@ -390,13 +159,13 @@ def cmd_migrate(args: argparse.Namespace) -> int:
         print("Source is already a .learning-studio workspace.", file=sys.stderr)
         return 1
     if dst.exists():
-        if not args.force:
+        if not force:
             print(f"{dst} already exists. Re-run with --force to replace it.", file=sys.stderr)
             return 1
         shutil.rmtree(dst)
     shutil.copytree(src, dst, ignore=shutil.ignore_patterns("__pycache__"))
 
-    def _stamp(filename: str) -> None:
+    for filename in ("settings.json", "manifest.json"):
         path = dst / filename
         data = {}
         if path.exists():
@@ -404,9 +173,10 @@ def cmd_migrate(args: argparse.Namespace) -> int:
                 data = json.loads(path.read_text(encoding="utf-8"))
             except Exception:
                 data = {}
+        data["$schemaVersion"] = "5.0"
+        data["schemaVersion"] = "5.0"
+        data.setdefault("domainPack", "system-design")
         if filename == "settings.json":
-            data.setdefault("$schemaVersion", "5.0")
-            data.setdefault("domainPack", "system-design")
             data.setdefault("typographyPreset", "technical-sans")
             data.setdefault("deliveryChannel", "artifact-first-html")
             paths = data.get("paths")
@@ -414,103 +184,480 @@ def cmd_migrate(args: argparse.Namespace) -> int:
                 for key, value in list(paths.items()):
                     if isinstance(value, str):
                         paths[key] = value.replace(".system-design", ".learning-studio")
-        else:
-            data.setdefault("domainPack", "system-design")
-            data.setdefault("$schemaVersion", "5.0")
         path.write_text(json.dumps(data, indent=2), encoding="utf-8")
-
-    _stamp("settings.json")
-    _stamp("manifest.json")
 
     instructions = dst / "INSTRUCTIONS.md"
     if not instructions.exists():
-        template = SCRIPTS_DIR.parent / "resources" / "INSTRUCTIONS-template.md"
-        if template.exists():
-            instructions.write_text(template.read_text(encoding="utf-8"), encoding="utf-8")
-        else:
-            instructions.write_text("# Studio Custom Instructions\n\n## Global\n", encoding="utf-8")
+        tpl = RESOURCES_DIR / "INSTRUCTIONS-template.md"
+        instructions.write_text(
+            tpl.read_text(encoding="utf-8") if tpl.exists() else "# Studio Custom Instructions\n\n## Global\n",
+            encoding="utf-8",
+        )
 
+    mastery = dst / "MASTERY-LOG.md"
+    if not mastery.exists():
+        mastery.write_text("# Mastery Log\n\n> Migrated from legacy `.system-design/` workspace.\n", encoding="utf-8")
+
+    _register_workspace(dst.parent, track="system-design")
     print(f"Migrated {src} -> {dst} (original retained at {src})")
-    print('Commit with: git add .learning-studio && git commit -m "als(migrate): upgrade to .learning-studio (schema 5.0)"')
     return 0
 
 
-# ──────────────────────────────────────────────────────────────────────────────
-# Main
-# ──────────────────────────────────────────────────────────────────────────────
+def _ensure_workspace_skeleton(
+    workspace: Path,
+    course_title: str = "",
+    domain_pack: str = "byoc",
+    track: str = "byoc",
+    theme_id: str = "slate-clean",
+    force: bool = False,
+) -> None:
+    """Guarantee all required .learning-studio/ state files exist so `als status --verify` passes."""
+    ws_dir = workspace / ".learning-studio"
+    for sub in ("highlights", "lessons", "notes"):
+        (ws_dir / sub).mkdir(parents=True, exist_ok=True)
+
+    manifest_file = ws_dir / "manifest.json"
+    manifest_data: dict = {}
+    if manifest_file.exists():
+        try:
+            manifest_data = json.loads(manifest_file.read_text(encoding="utf-8"))
+        except Exception:
+            manifest_data = {}
+
+    if not course_title:
+        course_title = manifest_data.get("courseTitle") or manifest_data.get("instanceName") or workspace.name or "Untitled Course"
+    if not domain_pack or domain_pack == "byoc":
+        domain_pack = manifest_data.get("domainPack") or domain_pack
+
+    def _write_if_missing(name: str, payload) -> None:
+        target = ws_dir / name
+        if target.exists() and not force:
+            return
+        if isinstance(payload, dict):
+            target.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+        else:
+            target.write_text(payload, encoding="utf-8")
+
+    _write_if_missing(
+        "settings.json",
+        {
+            "$schemaVersion": "5.0",
+            "schemaVersion": "5.0",
+            "projectName": course_title,
+            "track": track,
+            "artifactStyle": theme_id,
+            "themeId": theme_id,
+            "typographyPreset": "technical-sans",
+            "deliveryChannel": "artifact-first-html",
+            "outputType": "html",
+            "autoGenerateNotes": True,
+            "notesStructure": "per-topic",
+            "autoCommit": True,
+            "offlineMode": True,
+            "domainPack": domain_pack,
+            "paths": {
+                "instanceDir": ".learning-studio",
+                "cursorDir": ".learning-studio",
+                "lessonsDir": ".learning-studio/lessons",
+                "notesDir": "notes",
+            },
+        },
+    )
+    _write_if_missing(
+        "manifest.json",
+        {
+            "$schemaVersion": "5.0",
+            "schemaVersion": "5.0",
+            "courseTitle": course_title,
+            "domainPack": domain_pack,
+            "totalEstimatedMinutes": 0,
+            "tiers": [],
+        },
+    )
+    _write_if_missing("learner-profile.json", {"$schemaVersion": "5.0"})
+    _write_if_missing(
+        "pedagogy-profile.json",
+        {
+            "$schemaVersion": "5.0",
+            "computedBy": "als-pedagogy-analyzer",
+            "lastCalibratedAt": "",
+            "calibrationRationale": "Awaiting calibration via /als-onboard.",
+            "defaults": {
+                "pedagogicalArchetype": "first-principles-mechanistic",
+                "persona": "pragmatic-staff-mentor",
+                "analogyAnchorDomains": [],
+                "jargonTooltipPolicy": "unpack-everything",
+                "wordCountBand": [800, 1500],
+                "maxParagraphWords": 120,
+                "minVisualBlocks": 2,
+                "defaultWidgetClass": "diagram-only",
+                "deliveryChannel": "artifact-first-html",
+                "recommendedThemeId": theme_id,
+                "typographyPreset": "technical-sans",
+                "verificationMode": "practical-micro-task",
+                "masteryLogFormat": "adr",
+                "notesDensity": "compact-scannable",
+            },
+            "epistemicOverrides": {},
+        },
+    )
+    _write_if_missing(
+        "experience-telemetry.json",
+        {
+            "$schemaVersion": "5.0",
+            "completedCount": 0,
+            "firstTryClosureStreak": 0,
+            "averageActualMinutesPerTopic": 0,
+            "highlightNodeDistribution": {},
+            "events": [],
+            "pendingDriftFlags": [],
+        },
+    )
+    _write_if_missing("revisions.json", {"$schemaVersion": "5.0", "revisions": []})
+
+    active_topic_id = None
+    active_topic_title = "N/A"
+    if isinstance(manifest_data.get("curriculum"), dict):
+        active_topic_id = manifest_data["curriculum"].get("activeTopicId")
+        active_topic_title = (manifest_data.get("cursor") or {}).get("activeTopic") or active_topic_id or "N/A"
+    elif isinstance(manifest_data.get("tiers"), list):
+        for t in manifest_data.get("tiers", []):
+            for c in t.get("clusters", []):
+                for top in c.get("topics", []):
+                    if not top.get("completed"):
+                        active_topic_id = top.get("topicId")
+                        active_topic_title = top.get("title") or active_topic_id or "N/A"
+                        break
+                if active_topic_id:
+                    break
+            if active_topic_id:
+                break
+
+    cursor_text = (
+        f"# Cognitive Cursor\n\n"
+        f"**Active Topic**: `{active_topic_id or 'None'}`\n"
+        f"**Active Title**: {active_topic_title}\n\n"
+        "## Backward Anchor (What I Know)\nNo prior anchors specified.\n\n"
+        "## Forward Hook (Where I'm Going)\n"
+        + (
+            f"Ready for `/als-teach` on **{active_topic_title}**.\n"
+            if active_topic_id
+            else "Curriculum not yet loaded — run `/als-onboard` in chat or `als init --starter <pack>`.\n"
+        )
+    )
+    _write_if_missing("CURSOR.md", cursor_text)
+    _write_if_missing(
+        "CURRICULUM.md",
+        f"# {course_title}\n\n_No curriculum yet — run `/als-onboard` in chat or `als init --starter <pack>`._\n",
+    )
+    _write_if_missing(
+        "MASTERY-LOG.md",
+        f"# Mastery Log\n\n*Course: {course_title} | Domain: {domain_pack}*\n\n> Verified mastery records appended on `/als-complete`.\n",
+    )
+    instructions = ws_dir / "INSTRUCTIONS.md"
+    if not instructions.exists() or force:
+        template = RESOURCES_DIR / "INSTRUCTIONS-template.md"
+        instructions.write_text(
+            template.read_text(encoding="utf-8") if template.exists() else "# Studio Custom Instructions\n\n## Global\n",
+            encoding="utf-8",
+        )
+
+
+def cmd_init(args: argparse.Namespace) -> int:
+    """Mechanically scaffold, compile, inspect, import, or migrate a workspace."""
+    workspace = Path(args.path).resolve() if args.path else Path.cwd()
+    theme_id = args.theme or "slate-clean"
+
+    if args.migrate:
+        return _migrate_legacy(Path(args.migrate), force=args.force)
+
+    if args.inspect:
+        inspect_val = args.inspect
+        inspect_args: list[str] = []
+        cand_path = Path(inspect_val)
+        if inspect_val == ".":
+            inspect_args = ["--repo-scan", "--workspace", str(workspace)]
+        elif cand_path.exists() and cand_path.is_file():
+            inspect_args = ["--file", str(cand_path)]
+        else:
+            inspect_args = ["--text", inspect_val]
+        if args.output:
+            inspect_args += ["--output", str(args.output)]
+        return run_script("ingest_curriculum_source.py", inspect_args)
+
+    if args.starter:
+        if args.starter == "system-design":
+            ws_dir = workspace / ".learning-studio"
+            title = args.title or "System Design Mastery"
+            cmd_args = ["--track", "full-mastery", "--output-dir", str(ws_dir), "--title", title]
+            rc = run_script("configure-curriculum.py", cmd_args)
+            if rc == 0:
+                _ensure_workspace_skeleton(
+                    workspace, course_title=title, domain_pack="system-design",
+                    track="full-mastery", theme_id=theme_id, force=False,
+                )
+                _register_workspace(workspace, course_title=title, track="system-design")
+            return rc
+        generated = STARTER_PACKS_DIR / f"{args.starter}.json"
+        if not generated.exists():
+            print(f"Starter pack not found: {generated}", file=sys.stderr)
+            return 1
+        cmd_args = ["--generated", str(generated), "--workspace", str(workspace)]
+        if args.force:
+            cmd_args.append("--force")
+        rc = run_script("compile_curriculum.py", cmd_args)
+        if rc == 0:
+            _ensure_workspace_skeleton(
+                workspace, course_title=args.title or "", domain_pack=args.starter,
+                track=args.starter, theme_id=theme_id, force=False,
+            )
+            _register_workspace(workspace, course_title=args.title or "", track=args.starter)
+        return rc
+
+    if args.from_json:
+        cmd_args = ["--generated", str(args.from_json), "--workspace", str(workspace)]
+        if args.learner_profile:
+            cmd_args += ["--learner-profile", str(args.learner_profile)]
+        if args.force:
+            cmd_args.append("--force")
+        rc = run_script("compile_curriculum.py", cmd_args)
+        if rc == 0:
+            _ensure_workspace_skeleton(
+                workspace, course_title=args.title or "", domain_pack="byoc",
+                track="byoc", theme_id=theme_id, force=False,
+            )
+            _register_workspace(workspace)
+        return rc
+
+    if args.byo:
+        ws_dir = workspace / ".learning-studio"
+        cmd_args = ["--input", str(args.byo), "--instance-dir", str(ws_dir), "--auto-fix"]
+        if args.title:
+            cmd_args += ["--title", args.title]
+        rc = run_script("import-curriculum.py", cmd_args)
+        if rc == 0:
+            _ensure_workspace_skeleton(
+                workspace, course_title=args.title or "", domain_pack="byoc",
+                track="byo", theme_id=theme_id, force=False,
+            )
+            _register_workspace(workspace, course_title=args.title or "", track="byo")
+        return rc
+
+    if args.track:
+        ws_dir = workspace / ".learning-studio"
+        cmd_args = ["--track", args.track, "--output-dir", str(ws_dir)]
+        if args.title:
+            cmd_args += ["--title", args.title]
+        rc = run_script("configure-curriculum.py", cmd_args)
+        if rc == 0:
+            _ensure_workspace_skeleton(
+                workspace, course_title=args.title or "", domain_pack="system-design",
+                track=args.track, theme_id=theme_id, force=False,
+            )
+            _register_workspace(workspace, course_title=args.title or "", track=args.track)
+        return rc
+
+    ws_dir = workspace / ".learning-studio"
+    if ws_dir.exists() and not args.force:
+        print(f"Workspace already exists at {ws_dir}", file=sys.stderr)
+        return 1
+
+    course_title = args.title or "Untitled Course"
+    _ensure_workspace_skeleton(
+        workspace, course_title=course_title, domain_pack="byoc",
+        track="byoc", theme_id=theme_id, force=True,
+    )
+    _register_workspace(workspace, course_title=course_title)
+    print(f"Initialized ALS workspace at {ws_dir}")
+    print("Next: run `/als-onboard` in chat or `als init --starter <pack>` to compile a curriculum.")
+    return 0
+
+
+def cmd_dashboard(args: argparse.Namespace) -> int:
+    """Launch localhost workbench."""
+    cmd = ["--port", str(args.port)]
+    if args.instance_dir:
+        cmd += ["--instance-dir", str(args.instance_dir)]
+    if args.project:
+        cmd += ["--project-id", str(args.project)]
+    if args.no_browser:
+        cmd.append("--no-browser")
+    return run_script("serve-dashboard.py", cmd)
+
+
+def cmd_status(args: argparse.Namespace) -> int:
+    """Inspect workspace cursor, progress, pedagogy, and file integrity."""
+    target = Path(args.path).resolve() if args.path else Path.cwd()
+    ws_dir = _resolve_workspace_dir(target)
+    inst_args = ["--instance-dir", str(ws_dir)] if ws_dir else []
+    if args.json:
+        return run_script("sync-status.py", inst_args + ["--json"])
+    rc = run_script("sync-status.py", inst_args)
+    if rc != 0:
+        return rc
+    if args.verify and ws_dir:
+        return run_script("verify-instance.py", [str(ws_dir)])
+    return 0
+
+
+def cmd_projects(args: argparse.Namespace) -> int:
+    """Manage multi-project workspace registry."""
+    action = args.action or "list"
+    cmd = [action]
+    if args.target:
+        cmd.append(args.target)
+    if args.json and action in ("list", "active", "switch"):
+        cmd.append("--json")
+    if args.force:
+        cmd.append("-f")
+    if args.dry_run:
+        cmd.append("--dry-run")
+    if args.delete_notes:
+        cmd.append("--delete-notes")
+    return run_script("manage-projects.py", cmd)
+
+
+def cmd_rollback(args: argparse.Namespace) -> int:
+    """List checkpoints or roll back workspace state deterministically."""
+    if args.list_only:
+        cmd = ["list"]
+        if args.instance_dir:
+            cmd += ["--instance-dir", str(args.instance_dir)]
+        return run_script("git-checkpoint.py", cmd)
+    cmd = ["rollback", "--steps", str(args.steps)]
+    if args.target_id:
+        cmd += ["--id", args.target_id]
+    if args.dry_run:
+        cmd.append("--dry-run")
+    if args.instance_dir:
+        cmd += ["--instance-dir", str(args.instance_dir)]
+    return run_script("git-checkpoint.py", cmd)
+
+
+def cmd_export(args: argparse.Namespace) -> int:
+    """Export workspace to Obsidian vault, Anki deck, or static HTML course."""
+    return run_script(
+        "export_studio.py",
+        [
+            "--format",
+            args.format,
+            "--out",
+            str(args.out),
+            "--workspace",
+            str(Path(args.workspace).resolve()),
+        ],
+    )
+
+
+def cmd_update(args: argparse.Namespace) -> int:
+    """Check for updates or run the local skill updater."""
+    if args.check:
+        cmd = ["--force"] if args.force else []
+        if args.instance_dir:
+            cmd += ["--instance-dir", str(args.instance_dir)]
+        return run_script("check-updates.py", cmd)
+
+    update_sh = REPO_ROOT / "update.sh"
+    if not update_sh.exists():
+        update_sh = _global_dir() / "update.sh"
+    if update_sh.exists() and os.name != "nt":
+        cmd = ["bash", str(update_sh)]
+        if args.instance_dir:
+            cmd += ["--instance-dir", str(args.instance_dir)]
+        return subprocess.run(cmd).returncode
+
+    update_ps1 = REPO_ROOT / "update.ps1"
+    if not update_ps1.exists():
+        update_ps1 = _global_dir() / "update.ps1"
+    if update_ps1.exists() and os.name == "nt":
+        cmd = ["powershell", "-ExecutionPolicy", "Bypass", "-File", str(update_ps1)]
+        if args.instance_dir:
+            cmd += ["-InstanceDir", str(args.instance_dir)]
+        return subprocess.run(cmd).returncode
+
+    return run_script("check-updates.py", ["--force"])
+
 
 def main() -> int:
-    # Ensure global dir exists
     ensure_global_dir()
 
     parser = argparse.ArgumentParser(
         prog="als",
-        description="Agentic Learning Studio v5.0 — Universal Adaptive Learning"
+        description="Agentic Learning Studio v5.0 — Minimal Mechanical CLI (7 commands)",
     )
+    parser.add_argument("--version", "-v", action="version", version=f"Agentic Learning Studio CLI v{VERSION}")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    # init
-    p_init = sub.add_parser("init", help="Initialize empty workspace (use onboard for guided)")
+    _starter_choices = sorted(p.stem for p in STARTER_PACKS_DIR.glob("*.json")) if STARTER_PACKS_DIR.exists() else []
+    if _starter_choices and "system-design" not in _starter_choices:
+        _starter_choices = ["system-design"] + _starter_choices
+    _track_choices = ["full-mastery", "interview-sprint", "distributed-systems", "staff-architect", "mobile-offline"]
+    _theme_choices = ["slate-clean", "editorial-paper", "midnight-neon", "nordic-frost", "warm-amber", "solarized-ink", "forest-zen"]
+
+    # 1. init
+    p_init = sub.add_parser("init", help="Scaffold, compile starter/JSON/BYO, inspect source, or migrate workspace")
     p_init.add_argument("path", nargs="?", help="Workspace directory (default: cwd)")
+    p_init.add_argument("--starter", choices=_starter_choices or None, help="Compile a bundled starter pack")
+    p_init.add_argument("--from", dest="from_json", type=Path, help="Compile generated curriculum JSON")
+    p_init.add_argument("--track", choices=_track_choices, help="Scaffold a curated System Design track")
+    p_init.add_argument("--byo", type=Path, help="Import a structured BYO Markdown curriculum")
+    p_init.add_argument("--inspect", help="Classify text, file, or '.' repo manifests into a seed bundle")
+    p_init.add_argument("--migrate", help="Migrate a legacy .system-design/ directory to .learning-studio/")
+    p_init.add_argument("--learner-profile", type=Path, help="Optional learner-profile.json for --from")
+    p_init.add_argument("--title", help="Custom course title")
+    p_init.add_argument("--output", type=Path, help="Output seed JSON path for --inspect")
+    p_init.add_argument("--theme", choices=_theme_choices, default="slate-clean", help="Initial visual theme")
+    p_init.add_argument("--force", action="store_true", help="Overwrite existing workspace files")
     p_init.set_defaults(func=cmd_init)
 
-    # onboard
-    p_onboard = sub.add_parser("onboard", help="Guided onboarding & curriculum generation")
-    p_onboard.add_argument("--text", help="Raw input text (single topic, list, goal)")
-    p_onboard.add_argument("--file", type=Path, help="Input file (MD, JSON, YAML, CSV, TXT)")
-    p_onboard.add_argument("--goal", help="Goal/job description prompt")
-    p_onboard.add_argument("--repo-scan", action="store_true", help="Scan repo for manifests")
-    p_onboard.add_argument("--output", type=Path, help="Output seed bundle JSON")
-    _starter_choices = sorted(p.stem for p in (SKILLS_DIR / "als" / "resources" / "starter-packs").glob("*.json"))
-    p_onboard.add_argument("--starter", choices=_starter_choices, help="Compile a bundled starter-pack curriculum into --workspace")
-    p_onboard.add_argument("--workspace", type=Path, default=Path.cwd(), help="Workspace root for --starter (default: cwd)")
-    p_onboard.set_defaults(func=cmd_onboard)
-
-    # teach
-    p_teach = sub.add_parser("teach", help="Resolve directive for a topic; audit/render an existing authored payload")
-    p_teach.add_argument("topic", nargs="?", help="Topic ID, index code, or title (default: active topic)")
-    p_teach.add_argument("--workspace", type=Path, default=Path.cwd(), help="Workspace root (default: cwd)")
-    p_teach.add_argument("--full-depth", action="store_true", help="Render/audit in full-depth mode")
-    p_teach.add_argument("--render", action="store_true", help="Write the HTML artifact (default: audit-only when a payload exists)")
-    p_teach.set_defaults(func=cmd_teach)
-
-    # compile
-    p_compile = sub.add_parser("compile", help="Compile generated curriculum into workspace")
-    p_compile.add_argument("--generated", type=Path, required=True, help="Path to .generated-curriculum.json")
-    p_compile.add_argument("--workspace", type=Path, default=Path.cwd(), help="Workspace root")
-    p_compile.add_argument("--learner-profile", type=Path, help="Path to learner-profile.json")
-    p_compile.set_defaults(func=cmd_compile)
-
-    # instructions
-    p_inst = sub.add_parser("instructions", help="Manage custom instructions")
-    p_inst.add_argument("command", choices=["show", "add", "edit"], help="Subcommand")
-    p_inst.add_argument("args", nargs="*", help="Arguments for subcommand")
-    p_inst.add_argument("--global", dest="global_scope", action="store_true", help="User-global scope")
-    p_inst.set_defaults(func=cmd_instructions)
-
-    # profile
-    p_profile = sub.add_parser("profile", help="Show learner/pedagogy profile; recalibrate the per-topic directive")
-    p_profile.add_argument("action", nargs="?", choices=["show", "recalibrate"], default="show")
-    p_profile.add_argument("--workspace", type=Path, default=Path.cwd(), help="Workspace root (default: cwd)")
-    p_profile.add_argument("--topic-id", help="Topic to recalibrate the directive for (default: active topic)")
-    p_profile.set_defaults(func=cmd_profile)
-
-    # dashboard
+    # 2. dashboard
     p_dash = sub.add_parser("dashboard", help="Launch localhost workbench")
     p_dash.add_argument("--port", type=int, default=8420, help="Port (default: 8420)")
+    p_dash.add_argument("--instance-dir", type=Path, help="Explicit .learning-studio directory")
+    p_dash.add_argument("--project", help="Target project ID")
+    p_dash.add_argument("--no-browser", action="store_true", help="Do not auto-open browser")
     p_dash.set_defaults(func=cmd_dashboard)
 
-    # export
-    p_export = sub.add_parser("export", help="Export workspace")
+    # 3. status
+    p_status = sub.add_parser("status", help="Inspect workspace cursor, progress, and integrity")
+    p_status.add_argument("path", nargs="?", help="Workspace path (default: cwd)")
+    p_status.add_argument("--json", action="store_true", help="Output diagnostic summary as JSON")
+    p_status.add_argument("--verify", action="store_true", help="Run full file & schema integrity verification")
+    p_status.set_defaults(func=cmd_status)
+
+    # 4. projects
+    p_proj = sub.add_parser("projects", help="Manage registered learning workspaces")
+    p_proj.add_argument("action", nargs="?", choices=["list", "switch", "delete", "notes", "active"], default="list")
+    p_proj.add_argument("target", nargs="?", help="Project ID, name, or path")
+    p_proj.add_argument("--json", action="store_true", help="Output JSON")
+    p_proj.add_argument("-f", "--force", action="store_true", help="Confirm deletion non-interactively")
+    p_proj.add_argument("--dry-run", action="store_true", help="Preview deletion")
+    p_proj.add_argument("--delete-notes", action="store_true", help="Delete study notes directory on project delete")
+    p_proj.set_defaults(func=cmd_projects)
+
+    # 5. rollback
+    p_roll = sub.add_parser("rollback", help="Inspect or restore atomic state checkpoints")
+    p_roll.add_argument("--list", dest="list_only", action="store_true", help="List recent checkpoints")
+    p_roll.add_argument("--steps", type=int, default=1, help="Number of checkpoints to roll back (default: 1)")
+    p_roll.add_argument("--id", dest="target_id", help="Specific checkpoint ID")
+    p_roll.add_argument("--dry-run", action="store_true", help="Preview rollback without modifying files")
+    p_roll.add_argument("--instance-dir", type=Path, help="Explicit .learning-studio directory")
+    p_roll.set_defaults(func=cmd_rollback)
+
+    # 6. export
+    p_export = sub.add_parser("export", help="Export workspace to Obsidian, Anki, or static HTML course")
     p_export.add_argument("--format", choices=["obsidian", "anki", "static-course"], required=True)
-    p_export.add_argument("--out", type=Path, required=True)
+    p_export.add_argument("--out", type=Path, required=True, help="Output directory or .tsv file")
+    p_export.add_argument("--workspace", type=Path, default=Path.cwd(), help="Workspace root (default: cwd)")
     p_export.set_defaults(func=cmd_export)
 
-    # migrate
-    p_migrate = sub.add_parser("migrate", help="Migrate a legacy .system-design/ workspace to .learning-studio/ (schema 5.0)")
-    p_migrate.add_argument("--from", dest="source", default=".system-design", help="Legacy state directory (default: .system-design)")
-    p_migrate.add_argument("--force", action="store_true", help="Replace an existing .learning-studio/ directory")
-    p_migrate.set_defaults(func=cmd_migrate)
+    # 7. update
+    p_upd = sub.add_parser("update", help="Check or install Agentic Learning Studio updates")
+    p_upd.add_argument("--check", action="store_true", help="Only check remote version without updating")
+    p_upd.add_argument("--apply", action="store_true", help="Explicitly apply updates (default behavior)")
+    p_upd.add_argument("--force", action="store_true", help="Bypass 12h update cache")
+    p_upd.add_argument("--instance-dir", type=Path, help="Explicit .learning-studio directory")
+    p_upd.set_defaults(func=cmd_update)
 
     args = parser.parse_args()
     return args.func(args)

@@ -1,17 +1,21 @@
 #!/usr/bin/env python3
 """
 manage-projects.py
-Central Multi-Project Registry Manager for System Design Studio.
-Manages ~/.system-design-studio/projects.json, supporting default projects
-(~/.system-design-studio/projects/<name>) and custom workspaces across disk,
-with project-scoped notes tracking and convenient navigation.
+Central Multi-Project Registry Manager for Agentic Learning Studio.
+Manages ~/.learning-studio/projects.json (with ~/.system-design-studio fallback),
+supporting .learning-studio/ and legacy .system-design/ workspaces across disk.
 """
 
 import os
+import re
 import sys
 import json
 import argparse
 import datetime
+
+
+STATE_DIRS = (".learning-studio", ".system-design")
+
 
 def get_home_dir():
     home = os.environ.get("HOME") or os.environ.get("USERPROFILE")
@@ -19,20 +23,38 @@ def get_home_dir():
         home = os.path.expanduser("~")
     return home
 
+
 def get_global_studio_dir():
     home = get_home_dir()
-    studio_dir = os.environ.get("SDS_GLOBAL_DIR") or os.path.join(home, ".system-design-studio")
-    return studio_dir
+    env_dir = os.environ.get("ALS_GLOBAL_DIR") or os.environ.get("SDS_GLOBAL_DIR")
+    if env_dir:
+        return env_dir
+    als_dir = os.path.join(home, ".learning-studio")
+    sds_dir = os.path.join(home, ".system-design-studio")
+    if os.path.exists(os.path.join(als_dir, "projects.json")) or not os.path.exists(os.path.join(sds_dir, "projects.json")):
+        return als_dir
+    return sds_dir
+
 
 def get_projects_registry_path():
     return os.path.join(get_global_studio_dir(), "projects.json")
 
+
 def get_global_config_path():
     return os.path.join(get_global_studio_dir(), "config.json")
 
+
+def find_manifest_in_project(project_path):
+    for sdir in STATE_DIRS:
+        cand = os.path.join(project_path, sdir, "manifest.json")
+        if os.path.isfile(cand):
+            return cand, sdir
+    return None, None
+
+
 def load_registry(auto_discover=False):
     reg_path = get_projects_registry_path()
-    data = {"$schemaVersion": "3.2", "activeProjectId": None, "projects": [], "unregisteredPaths": []}
+    data = {"$schemaVersion": "5.0", "activeProjectId": None, "projects": [], "unregisteredPaths": []}
     if os.path.exists(reg_path):
         try:
             with open(reg_path, "r", encoding="utf-8") as f:
@@ -50,6 +72,7 @@ def load_registry(auto_discover=False):
 
     return data
 
+
 def save_registry(data):
     reg_path = get_projects_registry_path()
     os.makedirs(os.path.dirname(reg_path), exist_ok=True)
@@ -58,8 +81,8 @@ def save_registry(data):
         json.dump(data, f, indent=2, ensure_ascii=False)
     os.replace(temp_path, reg_path)
 
+
 def discover_disk_projects(reg):
-    import re
     projects = reg.get("projects", [])
     unregistered = set(reg.get("unregisteredPaths", []))
     seen_paths = {}
@@ -68,7 +91,6 @@ def discover_disk_projects(reg):
         seen_paths[pp] = p
 
     candidates = []
-    # 1. Central studio projects
     studio_projects_dir = os.path.join(get_global_studio_dir(), "projects")
     if os.path.isdir(studio_projects_dir):
         try:
@@ -79,8 +101,7 @@ def discover_disk_projects(reg):
         except Exception:
             pass
 
-    # 2. Cwd and siblings (only in normal workspace mode, never inside isolated test suites)
-    if not os.environ.get("SDS_GLOBAL_DIR"):
+    if not os.environ.get("ALS_GLOBAL_DIR") and not os.environ.get("SDS_GLOBAL_DIR"):
         cwd = os.path.abspath(os.getcwd())
         candidates.append(cwd)
         parent_cwd = os.path.dirname(cwd)
@@ -98,8 +119,8 @@ def discover_disk_projects(reg):
         cand_path = os.path.abspath(cand_path)
         if cand_path in unregistered:
             continue
-        m_path = os.path.join(cand_path, ".system-design", "manifest.json")
-        if not os.path.isfile(m_path):
+        m_path, _sdir = find_manifest_in_project(cand_path)
+        if not m_path:
             continue
 
         if cand_path not in seen_paths:
@@ -110,7 +131,7 @@ def discover_disk_projects(reg):
             except Exception:
                 pass
             folder_name = os.path.basename(cand_path)
-            name = m.get("instanceName") or folder_name
+            name = m.get("courseTitle") or m.get("instanceName") or folder_name
             slug_id = re.sub(r"[^a-zA-Z0-9_-]", "-", name.lower()).strip("-") or folder_name.lower()
             existing_ids = {p.get("id") for p in projects}
             final_id = slug_id
@@ -121,7 +142,7 @@ def discover_disk_projects(reg):
 
             location_type = "default" if cand_path.startswith(studio_projects_dir) else "custom"
             now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat()
-            track = m.get("curriculum", {}).get("activeTrackId") or m.get("curriculum", {}).get("track") or "full-mastery"
+            track = m.get("domainPack") or m.get("curriculum", {}).get("activeTrackId") or m.get("curriculum", {}).get("track") or "byoc"
             new_p = {
                 "id": final_id,
                 "name": name,
@@ -131,7 +152,7 @@ def discover_disk_projects(reg):
                 "notesDir": os.path.join(cand_path, "notes"),
                 "notesStructure": "per-topic",
                 "createdAt": now_iso,
-                "lastActive": now_iso
+                "lastActive": now_iso,
             }
             projects.append(new_p)
             seen_paths[cand_path] = new_p
@@ -150,13 +171,34 @@ def discover_disk_projects(reg):
 
     return reg
 
+
 def resolve_project_progress(project_path):
-    manifest_path = os.path.join(project_path, ".system-design", "manifest.json")
-    if not os.path.exists(manifest_path):
-        return {"completed": 0, "total": 0, "verifiedTopics": 0, "totalTopics": 0, "activeTopicId": "none", "activeClusterId": "none", "activeTopicTitle": "Foundation Initialization"}
+    manifest_path, _sdir = find_manifest_in_project(project_path)
+    if not manifest_path:
+        return {"completed": 0, "total": 0, "verifiedTopics": 0, "totalTopics": 0, "activeTopicId": "none", "activeClusterId": "none", "activeTopicTitle": "Not Initialized"}
     try:
         with open(manifest_path, "r", encoding="utf-8") as f:
             m = json.load(f)
+        if "tiers" in m and "curriculum" not in m:
+            topics_flat = [
+                (c, t)
+                for tier in (m.get("tiers") or [])
+                for c in (tier.get("clusters") or [])
+                for t in (c.get("topics") or [])
+            ]
+            total = len(topics_flat)
+            completed = sum(1 for _, t in topics_flat if t.get("completed"))
+            next_pair = next(((c, t) for c, t in topics_flat if not t.get("completed")), topics_flat[0] if topics_flat else (None, None))
+            active_c, active_t = next_pair
+            return {
+                "completed": completed,
+                "total": total,
+                "verifiedTopics": completed,
+                "totalTopics": total,
+                "activeTopicId": (active_t.get("topicId") or active_t.get("id") or "none") if active_t else "none",
+                "activeClusterId": (active_c.get("clusterId") or active_c.get("id") or "none") if active_c else "none",
+                "activeTopicTitle": (active_t.get("title") or "Completed") if active_t else "Curriculum Pending",
+            }
         curriculum = m.get("curriculum", {})
         clusters = curriculum.get("clusters", [])
         total = sum(len(c.get("topics", [])) for c in clusters)
@@ -176,33 +218,27 @@ def resolve_project_progress(project_path):
             "totalTopics": total,
             "activeTopicId": active_topic_id,
             "activeClusterId": active_cluster_id,
-            "activeTopicTitle": active_topic_title
+            "activeTopicTitle": active_topic_title,
         }
     except Exception:
-        return {"completed": 0, "total": 0, "verifiedTopics": 0, "totalTopics": 0, "activeTopicId": "none", "activeClusterId": "none", "activeTopicTitle": "Foundation Initialization"}
+        return {"completed": 0, "total": 0, "verifiedTopics": 0, "totalTopics": 0, "activeTopicId": "none", "activeClusterId": "none", "activeTopicTitle": "Not Initialized"}
+
 
 def find_project(projects, query):
     if not query:
         return None
-
-    # 1. Exact match against id, name, or projectPath
     for p in projects:
         if p.get("id") == query or p.get("name") == query or p.get("projectPath") == query:
             return p
-
     query_str = str(query).strip()
     query_lower = query_str.lower()
-
-    # 2. Case-insensitive exact match against id, name, or directory basename
     for p in projects:
         pid = (p.get("id") or "").lower()
         pname = (p.get("name") or "").lower()
         ppath = p.get("projectPath") or ""
         pbase = os.path.basename(ppath.rstrip("/\\")).lower()
-        if query_lower == pid or query_lower == pname or query_lower == pbase:
+        if query_lower in (pid, pname, pbase):
             return p
-
-    # 3. Substring match against id, name, or directory basename
     for p in projects:
         pid = (p.get("id") or "").lower()
         pname = (p.get("name") or "").lower()
@@ -210,8 +246,8 @@ def find_project(projects, query):
         pbase = os.path.basename(ppath.rstrip("/\\")).lower()
         if query_lower in pid or query_lower in pname or query_lower in pbase:
             return p
-
     return None
+
 
 def cmd_list(args):
     reg = load_registry(auto_discover=True)
@@ -219,28 +255,27 @@ def cmd_list(args):
     active_id = reg.get("activeProjectId")
 
     if args.json:
-        # Refresh progress on the fly
         for p in projects:
             p["progress"] = resolve_project_progress(p.get("projectPath", ""))
         print(json.dumps(reg, indent=2))
         return
 
     if not projects:
-        print("📁 No System Design Studio projects registered yet.")
-        print("   Initialize your first project with: init-learning-instance.sh")
+        print("📁 No Agentic Learning Studio projects registered yet.")
+        print("   Initialize a workspace with: als init")
         return
 
     print("=" * 86)
-    print("  SYSTEM DESIGN STUDIO — REGISTERED PROJECTS")
+    print("  AGENTIC LEARNING STUDIO — REGISTERED PROJECTS")
     print("=" * 86)
-    print(f"{'ACTIVE':<8} {'ID':<30} {'TRACK':<22} {'PROGRESS':<12} {'LOCATION':<10}")
+    print(f"{'ACTIVE':<8} {'ID':<30} {'DOMAIN/TRACK':<22} {'PROGRESS':<12} {'LOCATION':<10}")
     print("-" * 86)
 
     for p in projects:
         is_active = "*" if p.get("id") == active_id else " "
         raw_pid = p.get("id", "unknown")
         pid = (raw_pid[:28] + "…") if len(raw_pid) > 29 else raw_pid
-        raw_track = p.get("track", "full-mastery")
+        raw_track = p.get("track", "byoc")
         track = (raw_track[:20] + "…") if len(raw_track) > 21 else raw_track
         prog = resolve_project_progress(p.get("projectPath", ""))
         prog_str = f"{prog['completed']}/{prog['total']}"
@@ -251,26 +286,24 @@ def cmd_list(args):
         print(f"         Notes: {p.get('notesDir')} ({p.get('notesStructure', 'per-topic')})")
         print("-" * 86)
 
+
 def cmd_register(args):
     reg = load_registry()
     projects = reg.get("projects", [])
-    
+
     project_path = os.path.abspath(os.path.expanduser(args.path))
     notes_dir = os.path.abspath(os.path.expanduser(args.notes_dir)) if args.notes_dir else os.path.join(project_path, "notes")
-    
-    # Check if default path
+
     studio_dir = get_global_studio_dir()
     default_projects_dir = os.path.join(studio_dir, "projects")
     location_type = "default" if project_path.startswith(default_projects_dir) else "custom"
 
-    # Remove from unregisteredPaths if present
     unregistered = set(reg.get("unregisteredPaths", []))
     if project_path in unregistered:
         unregistered.remove(project_path)
         reg["unregisteredPaths"] = list(unregistered)
 
     existing = next((p for p in projects if p.get("id") == args.id or p.get("projectPath") == project_path), None)
-    
     now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat()
 
     project_entry = {
@@ -278,10 +311,10 @@ def cmd_register(args):
         "name": args.name or args.id,
         "locationType": location_type,
         "projectPath": project_path,
-        "track": args.track or "full-mastery",
+        "track": args.track or "byoc",
         "notesDir": notes_dir,
         "notesStructure": args.notes_structure or "per-topic",
-        "lastActive": now_iso
+        "lastActive": now_iso,
     }
 
     if existing:
@@ -298,6 +331,7 @@ def cmd_register(args):
 
     save_registry(reg)
 
+
 def cmd_unregister(args):
     reg = load_registry()
     projects = reg.get("projects", [])
@@ -310,7 +344,6 @@ def cmd_unregister(args):
         reg["unregisteredPaths"] = list(unreg)
 
     projects = [p for p in projects if p.get("id") != target_id]
-    
     if len(projects) == before_count:
         print(f"⚠️ Project '{args.id}' not found in registry.")
         return
@@ -321,6 +354,7 @@ def cmd_unregister(args):
 
     save_registry(reg)
     print(f"✅ Project '{target_id}' removed from registry (files on disk preserved).")
+
 
 def cmd_delete(args):
     reg = load_registry()
@@ -333,7 +367,7 @@ def cmd_delete(args):
 
     if not target:
         print(f"❌ Error: Project '{args.id}' not found in registry.", file=sys.stderr)
-        print("   Use 'manage-projects.py list' to view registered projects.", file=sys.stderr)
+        print("   Use 'als projects list' to view registered projects.", file=sys.stderr)
         sys.exit(1)
 
     project_id = target.get("id")
@@ -342,7 +376,12 @@ def cmd_delete(args):
     studio_dir = get_global_studio_dir()
     default_projects_dir = os.path.join(studio_dir, "projects")
 
-    dot_sds_dir = os.path.join(project_path, ".system-design") if project_path else None
+    dot_dirs = []
+    if project_path:
+        for sdir in STATE_DIRS:
+            cand = os.path.join(project_path, sdir)
+            if os.path.exists(cand):
+                dot_dirs.append(cand)
 
     is_default_location = (
         project_path and
@@ -365,8 +404,8 @@ def cmd_delete(args):
         print(f"🔍 DRY RUN — DELETE PROJECT: {project_id}")
         print("=" * 76)
         print(f"   Registry Entry:   Will remove from {get_projects_registry_path()}")
-        if dot_sds_dir and os.path.exists(dot_sds_dir):
-            print(f"   Learning State:   Will remove {dot_sds_dir}")
+        for dd in dot_dirs:
+            print(f"   Learning State:   Will remove {dd}")
         if will_delete_entire_dir:
             print(f"   Project Folder:   Will remove default project dir: {project_path}")
         else:
@@ -383,7 +422,7 @@ def cmd_delete(args):
         if will_delete_entire_dir:
             print(f"   • Action:   Entire default project folder will be removed ({project_path})")
         else:
-            print(f"   • Action:   Learning state ({dot_sds_dir}) will be removed; workspace source files kept.")
+            print(f"   • Action:   Learning state ({', '.join(dot_dirs) or 'none'}) will be removed; workspace source files kept.")
         if will_delete_notes:
             print(f"   • Notes:    Study notes directory ({notes_dir}) will be DELETED.")
         else:
@@ -405,9 +444,11 @@ def cmd_delete(args):
     if will_delete_entire_dir and os.path.exists(project_path):
         shutil.rmtree(project_path)
         deleted_items.append(f"Project directory ({project_path})")
-    elif dot_sds_dir and os.path.exists(dot_sds_dir):
-        shutil.rmtree(dot_sds_dir)
-        deleted_items.append(f"Instance state ({dot_sds_dir})")
+    else:
+        for dd in dot_dirs:
+            if os.path.exists(dd):
+                shutil.rmtree(dd)
+                deleted_items.append(f"Instance state ({dd})")
 
     if will_delete_notes and os.path.exists(notes_dir):
         shutil.rmtree(notes_dir)
@@ -439,19 +480,27 @@ def cmd_delete(args):
         print(f"   • Kept workspace at: {project_path}")
     print("=" * 76)
 
+
 def cmd_switch(args):
     reg = load_registry()
     projects = reg.get("projects", [])
     target = find_project(projects, args.id)
-    
+
     if not target:
-        print(f"❌ Error: Project '{args.id}' not found in registry.", file=sys.stderr)
+        if getattr(args, "json", False):
+            print(json.dumps({"error": f"Project '{args.id}' not found in registry."}))
+        else:
+            print(f"❌ Error: Project '{args.id}' not found in registry.", file=sys.stderr)
         sys.exit(1)
 
     target["lastActive"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
     reg["activeProjectId"] = target["id"]
     save_registry(reg)
-    print(f"✅ Switched active project to '{target['id']}' ({target['projectPath']})")
+    if getattr(args, "json", False):
+        print(json.dumps({"activeProjectId": target["id"], "project": target}, indent=2))
+    else:
+        print(f"✅ Switched active project to '{target['id']}' ({target['projectPath']})")
+
 
 def cmd_active(args):
     reg = load_registry()
@@ -478,26 +527,30 @@ def cmd_active(args):
         print(f"Notes:          {active_proj['notesDir']} ({active_proj.get('notesStructure', 'per-topic')})")
         print(f"Progress:       {prog['completed']}/{prog['total']} topics completed")
 
+
 def cmd_notes(args):
     reg = load_registry()
     projects = reg.get("projects", [])
     target_id = args.id or reg.get("activeProjectId")
     target_proj = find_project(projects, target_id) if target_id else None
 
-    # Fallback to current directory if not found in registry
-    if not target_proj and os.path.exists(".system-design/settings.json"):
-        with open(".system-design/settings.json") as sf:
-            s = json.load(sf)
-        target_proj = {
-            "id": s.get("projectId", "local"),
-            "name": s.get("projectName", "Local Project"),
-            "projectPath": os.getcwd(),
-            "notesDir": s.get("paths", {}).get("notesDir", "notes"),
-            "notesStructure": s.get("notesStructure", "per-topic")
-        }
+    if not target_proj:
+        for sdir in STATE_DIRS:
+            spath = os.path.join(sdir, "settings.json")
+            if os.path.exists(spath):
+                with open(spath, "r", encoding="utf-8") as sf:
+                    s = json.load(sf)
+                target_proj = {
+                    "id": s.get("projectId", "local"),
+                    "name": s.get("projectName", "Local Project"),
+                    "projectPath": os.getcwd(),
+                    "notesDir": s.get("paths", {}).get("notesDir", "notes"),
+                    "notesStructure": s.get("notesStructure", "per-topic"),
+                }
+                break
 
     if not target_proj:
-        print(f"❌ Error: No registered or local project found.", file=sys.stderr)
+        print("❌ Error: No registered or local project found.", file=sys.stderr)
         sys.exit(1)
 
     notes_dir = target_proj.get("notesDir", "notes")
@@ -523,11 +576,12 @@ def cmd_notes(args):
                 note_files.append((rel_path, abs_path))
 
     if not note_files:
-        print("   No study notes generated yet. Topics sign-off will automatically synthesize notes here.")
+        print("   No study notes generated yet. Topic completion will automatically synthesize notes here.")
         return
 
     for rel, abs_p in sorted(note_files):
         print(f"   • {rel}  ➔  file://{abs_p}")
+
 
 def cmd_rollback(args):
     import subprocess
@@ -547,6 +601,7 @@ def cmd_rollback(args):
         cmd.extend(["--instance-dir", args.instance_dir])
     subprocess.run(cmd)
 
+
 def cmd_dashboard(args):
     import subprocess
     script_dir = os.path.dirname(os.path.abspath(__file__))
@@ -565,41 +620,36 @@ def cmd_dashboard(args):
         cmd.append("--no-browser")
     subprocess.run(cmd)
 
+
 def main():
-    parser = argparse.ArgumentParser(description="Manage System Design Studio multi-project registry")
+    parser = argparse.ArgumentParser(description="Manage Agentic Learning Studio multi-project registry")
     subparsers = parser.add_subparsers(dest="command")
 
-    # list
     p_list = subparsers.add_parser("list", help="List all registered projects")
     p_list.add_argument("--json", action="store_true", help="Output as JSON")
 
-    # register
     p_reg = subparsers.add_parser("register", help="Register a project")
     p_reg.add_argument("--id", required=True, help="Project unique identifier")
     p_reg.add_argument("--name", help="Display name")
     p_reg.add_argument("--path", required=True, help="Project filesystem path")
-    p_reg.add_argument("--track", default="full-mastery", help="Curriculum track")
+    p_reg.add_argument("--track", default="byoc", help="Domain / curriculum track")
     p_reg.add_argument("--notes-dir", help="Project notes directory path")
     p_reg.add_argument("--notes-structure", default="per-topic", choices=["per-topic", "per-cluster", "per-tier", "single-file"], help="Notes structuring strategy")
     p_reg.add_argument("--set-active", action="store_true", help="Set this project as active")
 
-    # unregister
     p_unreg = subparsers.add_parser("unregister", help="Unregister a project")
     p_unreg.add_argument("id", help="Project identifier")
 
-    # switch
     p_switch = subparsers.add_parser("switch", help="Switch active project")
     p_switch.add_argument("id", help="Project identifier or name")
+    p_switch.add_argument("--json", action="store_true", help="Output as JSON")
 
-    # active
     p_act = subparsers.add_parser("active", help="Show active project")
     p_act.add_argument("--json", action="store_true", help="Output as JSON")
 
-    # notes
     p_notes = subparsers.add_parser("notes", help="List notes for a project")
     p_notes.add_argument("id", nargs="?", help="Project identifier (defaults to active)")
 
-    # delete
     p_del = subparsers.add_parser("delete", aliases=["rm", "remove"], help="Safely delete a project learning instance")
     p_del.add_argument("id", help="Project identifier, display name, or path")
     p_del.add_argument("-f", "--force", action="store_true", help="Skip confirmation prompt")
@@ -608,18 +658,16 @@ def main():
     p_del.add_argument("--keep-project-dir", action="store_true", help="Keep project folder even if default location")
     p_del.add_argument("--dry-run", action="store_true", help="Show what would be removed without touching disk")
 
-    # rollback
     p_roll = subparsers.add_parser("rollback", aliases=["restore", "undo"], help="Roll back state to a previous checkpoint")
     p_roll.add_argument("--id", dest="target_id", help="Target checkpoint ID")
     p_roll.add_argument("--steps", type=int, default=1, help="Number of checkpoints to roll back (default 1)")
     p_roll.add_argument("--dry-run", action="store_true", help="Preview rollback without modifying files")
-    p_roll.add_argument("--instance-dir", help="Target .system-design directory")
+    p_roll.add_argument("--instance-dir", help="Target .learning-studio directory")
 
-    # dashboard
-    p_dash = subparsers.add_parser("dashboard", aliases=["serve", "tracker"], help="Launch localhost curriculum tracker")
+    p_dash = subparsers.add_parser("dashboard", aliases=["serve", "tracker"], help="Launch localhost curriculum workbench")
     p_dash.add_argument("--port", type=int, default=8420, help="HTTP port (default 8420)")
     p_dash.add_argument("--project", help="Target project ID")
-    p_dash.add_argument("--instance-dir", help="Target .system-design directory")
+    p_dash.add_argument("--instance-dir", help="Target .learning-studio directory")
     p_dash.add_argument("--no-browser", action="store_true", help="Do not open browser automatically")
 
     args = parser.parse_args()
@@ -641,6 +689,7 @@ def main():
         cmd_rollback(args)
     elif args.command in ("dashboard", "serve", "tracker"):
         cmd_dashboard(args)
+
 
 if __name__ == "__main__":
     main()

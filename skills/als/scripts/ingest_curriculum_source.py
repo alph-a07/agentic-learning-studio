@@ -20,10 +20,34 @@ import json
 import os
 import re
 import sys
-import yaml
+try:
+    import yaml  # optional; stdlib fallback handles YAML syllabi without third-party deps
+except ImportError:
+    yaml = None
 from dataclasses import dataclass, asdict
 from pathlib import Path
 from typing import Any, Optional
+
+
+def _safe_load_yaml(text: str) -> Any:
+    """Parse YAML via PyYAML if available, or fall back to JSON / key-list structure."""
+    if yaml is not None:
+        return yaml.safe_load(text)
+    stripped = text.strip()
+    if not stripped:
+        return {}
+    try:
+        return json.loads(stripped)
+    except Exception:
+        pass
+    items = []
+    for line in stripped.splitlines():
+        m = re.match(r"^\s*-\s+(?:title:\s*)?(.+?)\s*$", line)
+        if m:
+            val = m.group(1).strip().strip('"').strip("'")
+            if val:
+                items.append({"title": val})
+    return items if items else {}
 
 # ──────────────────────────────────────────────────────────────────────────────
 # Data Structures
@@ -81,7 +105,7 @@ def classify_input(text: str, file_path: Optional[Path] = None) -> str:
                 if suffix == '.json':
                     data = json.loads(text)
                 else:
-                    data = yaml.safe_load(text)
+                    data = _safe_load_yaml(text)
                 if isinstance(data, dict) and ('tiers' in data or 'clusters' in data or 'topics' in data):
                     return 'structured_file'
                 if isinstance(data, list) and all(isinstance(x, dict) for x in data):
@@ -203,7 +227,7 @@ def extract_structured_file(text: str, file_path: Path) -> list[TopicCandidate]:
             data = json.loads(text)
             topics.extend(_extract_from_json(data))
         elif suffix in ['.yaml', '.yml']:
-            data = yaml.safe_load(text)
+            data = _safe_load_yaml(text)
             topics.extend(_extract_from_json(data))  # Same logic
         elif suffix == '.csv':
             topics.extend(_extract_from_csv(text))

@@ -2031,7 +2031,7 @@ class LessonDocument:
                 if len(prev_name) > 20:
                     prev_name = prev_name[:18] + "…"
                 prev_btn = (
-                    f'<button type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--card)] flex items-center gap-1.5 cursor-pointer" onclick="switchSectionTab(\'{html.escape(prev_id)}\')">\n'
+                    f'<button type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-transparent text-[var(--foreground)] text-xs font-medium hover:bg-[var(--card)] flex items-center gap-1.5 cursor-pointer" onclick="switchSectionTab(\'{html.escape(prev_id)}\')">\n'
                     f'            <span>←</span>\n'
                     f'            <span>Previous: {html.escape(prev_name)}</span>\n'
                     f'          </button>'
@@ -2046,7 +2046,7 @@ class LessonDocument:
                 if len(next_name) > 20:
                     next_name = next_name[:18] + "…"
                 next_btn = (
-                    f'<button type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-white text-xs font-bold hover:bg-[var(--primary-hover)] flex items-center gap-2 cursor-pointer" onclick="switchSectionTab(\'{html.escape(next_id)}\')">\n'
+                    f'<button type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-fg)] text-xs font-bold hover:bg-[var(--primary-hover)] flex items-center gap-2 cursor-pointer" onclick="switchSectionTab(\'{html.escape(next_id)}\')">\n'
                     f'            <span>Next: {html.escape(next_name)}</span>\n'
                     f'            <span>→</span>\n'
                     f'          </button>'
@@ -2630,15 +2630,15 @@ class NoteDocument:
                         "production_bound": sr.get("production_bound", ""),
                     })
 
-        # Clean fallbacks if AST lacked specific nodes
+        # Clean, domain-neutral fallbacks when AST omitted explicit nodes
         if not extracted_invariant:
-            extracted_invariant = f"Proved unassisted that {title} enforces deterministic causal ordering and bounded blast radius by strictly decoupling volatile state from the critical write path."
+            extracted_invariant = f"{title} establishes clear boundary conditions and operational trade-offs that hold only while core assumptions remain valid."
 
         if not extracted_friction:
-            extracted_friction = f"- **The Socratic Stress Test**: Challenged the working assumption against uncoordinated hardware crashes, trans-oceanic network jitter, and concurrent race conditions.\n- **Where the Model Broke**: Under extreme saturation, tail latency cascaded uncontrollably without explicit backpressure."
+            extracted_friction = f"- **Boundary Conditions**: Evaluated under load, edge cases, and failure constraints where naive assumptions fail.\n- **Operational Cost**: Unbounded work or missing isolation compounds tail latency and error rates."
 
         if not extracted_hypothesis:
-            extracted_hypothesis = f"Assumed standard synchronous request-response architecture would satisfy requirements for {title} before evaluating uncoordinated distributed failure states."
+            extracted_hypothesis = f"First-pass framing for {title} prior to testing explicit constraints, edge cases, and failure modes."
 
         return cls(
             topic_id=topic_id,
@@ -2656,7 +2656,7 @@ class NoteDocument:
 
 # ==============================================================================
 # 6. System Design Math Calculations (canonical implementation lives in the
-#    ALS domain pack: skills/agentic-learning-studio/domains/system_design.py;
+#    ALS domain pack: skills/als/domains/system_design.py;
 #    loaded by path here and re-exported so existing imports never break)
 # ==============================================================================
 
@@ -2665,12 +2665,15 @@ def _load_system_design_domain():
     from pathlib import Path as _Path
 
     _here = _Path(__file__).resolve()
+    _env_global = os.environ.get("ALS_GLOBAL_DIR")
     _candidates = [
-        _here.parents[2] / "agentic-learning-studio" / "domains" / "system_design.py",
-        _Path.cwd() / "skills" / "agentic-learning-studio" / "domains" / "system_design.py",
-        _Path.home() / ".agents" / "skills" / "agentic-learning-studio" / "domains" / "system_design.py",
-        _Path.home() / ".system-design-studio" / "skills" / "agentic-learning-studio" / "domains" / "system_design.py",
-        _Path.home() / ".learning-studio" / "skills" / "agentic-learning-studio" / "domains" / "system_design.py",
+        _here.parents[1] / "domains" / "system_design.py",
+        _Path.cwd() / "skills" / "als" / "domains" / "system_design.py",
+        *([_Path(os.path.expanduser(_env_global)) / "skills" / "als" / "domains" / "system_design.py"] if _env_global else []),
+        _Path.home() / ".agents" / "skills" / "als" / "domains" / "system_design.py",
+        _Path.home() / ".claude" / "skills" / "als" / "domains" / "system_design.py",
+        _Path.home() / ".cursor" / "skills" / "als" / "domains" / "system_design.py",
+        _Path.home() / ".learning-studio" / "skills" / "als" / "domains" / "system_design.py",
     ]
     for _cand in _candidates:
         if _cand.exists():
@@ -2681,8 +2684,7 @@ def _load_system_design_domain():
                 return _mod
     raise ImportError(
         "Agentic Learning Studio domain pack not found; lesson_builder.py "
-        "expects skills/agentic-learning-studio/domains/system_design.py "
-        "installed alongside the system-design-studio skill."
+        "expects skills/als/domains/system_design.py."
     )
 
 

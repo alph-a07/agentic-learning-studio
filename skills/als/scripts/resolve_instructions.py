@@ -221,10 +221,10 @@ def resolve_instructions(
     """
     Resolve all 6 layers of custom instructions for the active workspace.
     """
-    from studio_paths import get_global_dir, get_global_instructions_path
+    from studio_paths import get_global_dir, get_global_instructions_path, get_workspace_dir
 
     global_dir = get_global_dir()
-    ws = workspace_root / ".learning-studio"
+    ws = get_workspace_dir(workspace_root) or (workspace_root / ".learning-studio")
 
     layers = [
         # Layer 1: Turn Ephemeral (handled separately via turn_ephemeral param)

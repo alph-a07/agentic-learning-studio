@@ -20,9 +20,13 @@ import re
 import subprocess
 import sys
 from dataclasses import asdict, dataclass
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Optional
+
+
+def _utc_now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -71,9 +75,10 @@ class CurriculumManifest:
     def __post_init__(self):
         if self.tiers is None:
             self.tiers = []
+        now = _utc_now_iso()
         if not self.createdAt:
-            self.createdAt = datetime.utcnow().isoformat() + "Z"
-        self.updatedAt = datetime.utcnow().isoformat() + "Z"
+            self.createdAt = now
+        self.updatedAt = now
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -163,7 +168,8 @@ def write_curriculum_md(manifest: CurriculumManifest, output_path: Path):
 
             for topic in cluster.topics:
                 bridge_marker = " 🔗" if topic.isBridge else ""
-                lines.append(f"- [ ] {topic.title}{bridge_marker} — {topic.understandSpec} — *Tick off when: {topic.signOffGate}*")
+                check = "x" if topic.completed else " "
+                lines.append(f"- [{check}] {topic.title}{bridge_marker} — {topic.understandSpec} — *Tick off when: {topic.signOffGate}*")
                 # Embed metadata as HTML comment for tooling
                 lines.append(f"  <!-- topicId: {topic.topicId} | epistemicType: {topic.epistemicType} | widget: {topic.recommendedWidget} | est: {topic.estimatedMinutes}min | prereqs: {','.join(topic.prerequisiteTopicIds) or 'none'} -->")
             lines.append("")
@@ -176,7 +182,7 @@ def write_manifest_json(manifest: CurriculumManifest, output_path: Path):
     # Convert to dict for JSON serialization
     data = asdict(manifest)
     # Update timestamp
-    data['updatedAt'] = datetime.utcnow().isoformat() + "Z"
+    data['updatedAt'] = _utc_now_iso()
     output_path.write_text(json.dumps(data, indent=2), encoding='utf-8')
 
 
@@ -214,7 +220,7 @@ def write_cursor_md(manifest: CurriculumManifest, learner_profile: dict, output_
         lines.append("Curriculum not yet loaded.")
     lines.append("")
     lines.append("## Session Log")
-    lines.append(f"*Initialized {datetime.utcnow().isoformat()}Z*")
+    lines.append(f"*Initialized {_utc_now_iso()}*")
     lines.append("")
 
     output_path.write_text('\n'.join(lines), encoding='utf-8')
@@ -239,13 +245,13 @@ def write_revisions_json(output_path: Path):
     """Write initial empty revisions.json for SM-2 cards."""
     data = {
         "schemaVersion": "5.0",
-        "cards": [],
-        "updatedAt": datetime.utcnow().isoformat() + "Z"
+        "revisions": [],
+        "updatedAt": _utc_now_iso()
     }
     output_path.write_text(json.dumps(data, indent=2), encoding='utf-8')
 
 
-def write_settings_json(output_path: Path, domain_pack: str):
+def write_settings_json(output_path: Path, domain_pack: str, course_title: str = ""):
     """Write default settings.json for the workspace."""
     themes = {
         'system-design': 'slate-clean',
@@ -259,6 +265,8 @@ def write_settings_json(output_path: Path, domain_pack: str):
     }
     data = {
         "schemaVersion": "5.0",
+        "projectName": course_title or domain_pack,
+        "track": "core",
         "artifactStyle": "html",
         "typographyPreset": "technical-sans",
         "deliveryChannel": "artifact-first-html",
@@ -282,7 +290,7 @@ def write_pedagogy_profile_placeholder(output_path: Path):
     data = {
         "schemaVersion": "5.0",
         "computedBy": "als-pedagogy-analyzer",
-        "lastCalibratedAt": datetime.utcnow().isoformat() + "Z",
+        "lastCalibratedAt": _utc_now_iso(),
         "calibrationRationale": "Awaiting calibration by als-pedagogy-analyzer after onboarding.",
         "defaults": {
             "pedagogicalArchetype": "first-principles-mechanistic",
@@ -397,28 +405,47 @@ def splice_bridge(
     bridge_epistemic_type: str,
     bridge_widget: str,
 ) -> CurriculumManifest:
-    """Insert a bridge topic before the specified topic_id."""
+    """Insert a bridge topic before the specified topic_id (idempotent on same title/target)."""
     # Find the target topic and its tier/cluster
     target_tier_idx = -1
     target_cluster_idx = -1
     target_topic_idx = -1
+    existing_ids: set[str] = set()
 
     for ti, tier in enumerate(manifest.tiers):
         for ci, cluster in enumerate(tier.clusters):
             for tpi, topic in enumerate(cluster.topics):
+                existing_ids.add(topic.topicId)
                 if topic.topicId == before_topic_id:
                     target_tier_idx, target_cluster_idx, target_topic_idx = ti, ci, tpi
-                    break
-            if target_topic_idx >= 0:
-                break
-        if target_topic_idx >= 0:
-            break
 
     if target_topic_idx < 0:
         raise ValueError(f"Topic {before_topic_id} not found in curriculum")
 
-    # Generate bridge topic ID (e.g., topic.1.2.3b for bridge before topic.1.2.3)
+    cluster = manifest.tiers[target_tier_idx].clusters[target_cluster_idx]
+
+    # Idempotency: if a bridge with the exact same title already guards before_topic_id, update in place
+    for existing_topic in cluster.topics:
+        if (
+            existing_topic.isBridge
+            and existing_topic.bridgeForTopicId == before_topic_id
+            and existing_topic.title.strip().lower() == bridge_title.strip().lower()
+        ):
+            existing_topic.understandSpec = bridge_spec
+            existing_topic.signOffGate = bridge_gate
+            existing_topic.estimatedMinutes = bridge_minutes
+            existing_topic.epistemicType = bridge_epistemic_type
+            existing_topic.recommendedWidget = bridge_widget
+            manifest.totalEstimatedMinutes = compute_total_minutes(manifest)
+            manifest.updatedAt = _utc_now_iso()
+            return manifest
+
+    # Generate unique bridge topic ID (topic.1.2.3b, topic.1.2.3b2, ...)
     bridge_id = before_topic_id + "b"
+    suffix_num = 2
+    while bridge_id in existing_ids:
+        bridge_id = f"{before_topic_id}b{suffix_num}"
+        suffix_num += 1
 
     # Create bridge topic
     bridge_topic = Topic(
@@ -429,25 +456,47 @@ def splice_bridge(
         estimatedMinutes=bridge_minutes,
         epistemicType=bridge_epistemic_type,
         recommendedWidget=bridge_widget,
-        prerequisiteTopicIds=[],  # Bridge topics typically have no prereqs
+        prerequisiteTopicIds=[],
         isBridge=True,
         bridgeForTopicId=before_topic_id,
     )
 
     # Insert into the cluster's topics list
-    cluster = manifest.tiers[target_tier_idx].clusters[target_cluster_idx]
     cluster.topics.insert(target_topic_idx, bridge_topic)
 
     # Topic IDs are stable identifiers: telemetry events, mastery records,
     # prerequisiteTopicIds, and lesson artifacts all reference them, so
-    # splicing must NEVER renumber existing topics. The bridge id derives
-    # from its anchor topic (``<target>b``) instead.
+    # splicing must NEVER renumber existing topics.
 
     # Update total minutes
     manifest.totalEstimatedMinutes = compute_total_minutes(manifest)
-    manifest.updatedAt = datetime.utcnow().isoformat() + "Z"
+    manifest.updatedAt = _utc_now_iso()
 
     return manifest
+
+
+def _preserve_existing_progress(manifest: CurriculumManifest, existing_manifest_path: Path) -> None:
+    """Carry over topic completion status from an existing workspace manifest."""
+    if not existing_manifest_path.exists():
+        return
+    try:
+        old_data = json.loads(existing_manifest_path.read_text(encoding='utf-8'))
+    except Exception:
+        return
+    completed_ids: set[str] = set()
+    for tier in old_data.get('tiers', []) or []:
+        for cluster in tier.get('clusters', []) or []:
+            for topic in cluster.get('topics', []) or []:
+                tid = topic.get('topicId') or topic.get('id')
+                if tid and topic.get('completed'):
+                    completed_ids.add(tid)
+    if not completed_ids:
+        return
+    for tier in manifest.tiers:
+        for cluster in tier.clusters:
+            for topic in cluster.topics:
+                if topic.topicId in completed_ids:
+                    topic.completed = True
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -459,6 +508,7 @@ def compile_curriculum(
     workspace_root: Path,
     learner_profile_path: Optional[Path] = None,
     splice_bridge_args: Optional[dict] = None,
+    force: bool = False,
 ) -> int:
     """Main compilation entry point."""
 
@@ -468,6 +518,13 @@ def compile_curriculum(
     # Load generated curriculum
     manifest = load_generated_curriculum(generated_path)
 
+    # Workspace paths
+    ws_dir = workspace_root / ".learning-studio"
+    ensure_directories(ws_dir)
+
+    # Preserve completed status across re-compiles / bridge splices
+    _preserve_existing_progress(manifest, ws_dir / "manifest.json")
+
     # Handle bridge splicing
     if splice_bridge_args:
         print(f"  Splicing bridge before {splice_bridge_args['before_topic_id']}")
@@ -476,43 +533,47 @@ def compile_curriculum(
     # Recompute total minutes
     manifest.totalEstimatedMinutes = compute_total_minutes(manifest)
 
-    # Workspace paths
-    ws_dir = workspace_root / ".learning-studio"
-    ensure_directories(ws_dir)
-
     # Load learner profile for CURSOR.md
     learner_profile = {}
     if learner_profile_path and learner_profile_path.exists():
         with open(learner_profile_path, 'r', encoding='utf-8') as f:
             learner_profile = json.load(f)
 
-    # Write all workspace files
+    # Write curriculum & manifest (always kept synchronized)
     print("  Writing CURRICULUM.md...")
     write_curriculum_md(manifest, ws_dir / "CURRICULUM.md")
 
     print("  Writing manifest.json...")
     write_manifest_json(manifest, ws_dir / "manifest.json")
 
-    print("  Writing CURSOR.md...")
-    write_cursor_md(manifest, learner_profile, ws_dir / "CURSOR.md")
+    # Preserve existing stateful workspace files unless --force or missing
+    if force or not (ws_dir / "CURSOR.md").exists():
+        print("  Writing CURSOR.md...")
+        write_cursor_md(manifest, learner_profile, ws_dir / "CURSOR.md")
 
-    print("  Writing MASTERY-LOG.md...")
-    write_mastery_log_md(manifest, ws_dir / "MASTERY-LOG.md")
+    if force or not (ws_dir / "MASTERY-LOG.md").exists():
+        print("  Writing MASTERY-LOG.md...")
+        write_mastery_log_md(manifest, ws_dir / "MASTERY-LOG.md")
 
-    print("  Writing revisions.json...")
-    write_revisions_json(ws_dir / "revisions.json")
+    if force or not (ws_dir / "revisions.json").exists():
+        print("  Writing revisions.json...")
+        write_revisions_json(ws_dir / "revisions.json")
 
-    print("  Writing settings.json...")
-    write_settings_json(ws_dir / "settings.json", manifest.domainPack)
+    if force or not (ws_dir / "settings.json").exists():
+        print("  Writing settings.json...")
+        write_settings_json(ws_dir / "settings.json", manifest.domainPack, manifest.courseTitle)
 
-    print("  Writing pedagogy-profile.json (placeholder)...")
-    write_pedagogy_profile_placeholder(ws_dir / "pedagogy-profile.json")
+    if force or not (ws_dir / "pedagogy-profile.json").exists():
+        print("  Writing pedagogy-profile.json (placeholder)...")
+        write_pedagogy_profile_placeholder(ws_dir / "pedagogy-profile.json")
 
-    print("  Writing experience-telemetry.json...")
-    write_experience_telemetry(ws_dir / "experience-telemetry.json")
+    if force or not (ws_dir / "experience-telemetry.json").exists():
+        print("  Writing experience-telemetry.json...")
+        write_experience_telemetry(ws_dir / "experience-telemetry.json")
 
-    print("  Writing INSTRUCTIONS.md...")
-    write_instructions_md(ws_dir / "INSTRUCTIONS.md")
+    if force or not (ws_dir / "INSTRUCTIONS.md").exists():
+        print("  Writing INSTRUCTIONS.md...")
+        write_instructions_md(ws_dir / "INSTRUCTIONS.md")
 
     # Git commit
     commit_msg = f"als(init): initialize {manifest.courseTitle} curriculum"
@@ -539,7 +600,7 @@ def main() -> int:
         prog="compile-curriculum",
         description="Compile generated curriculum into workspace files"
     )
-    parser.add_argument("--generated", type=Path, required=True, help="Path to .generated-curriculum.json")
+    parser.add_argument("--generated", type=Path, required=False, help="Path to .generated-curriculum.json (defaults to existing manifest.json when --splice-bridge is set)")
     parser.add_argument("--workspace", type=Path, default=Path.cwd(), help="Workspace root directory")
     parser.add_argument("--learner-profile", type=Path, help="Path to learner-profile.json")
     parser.add_argument("--splice-bridge", action="store_true", help="Splice a prerequisite bridge topic")
@@ -550,8 +611,22 @@ def main() -> int:
     parser.add_argument("--bridge-minutes", type=int, default=15, help="Bridge estimated minutes")
     parser.add_argument("--bridge-epistemic-type", default="mechanistic-systems", help="Bridge epistemic type")
     parser.add_argument("--bridge-widget", default="diagram-only", help="Bridge recommended widget")
+    parser.add_argument("--force", action="store_true", help="Overwrite existing stateful workspace files (CURSOR.md, settings.json, telemetry, etc.)")
 
     args = parser.parse_args()
+
+    generated_path = args.generated
+    if not generated_path:
+        if args.splice_bridge:
+            for candidate in (
+                args.workspace / ".learning-studio" / "manifest.json",
+                args.workspace / ".system-design" / "manifest.json",
+            ):
+                if candidate.exists():
+                    generated_path = candidate
+                    break
+        if not generated_path:
+            parser.error("--generated is required unless --splice-bridge is run against an existing workspace manifest")
 
     splice_args = None
     if args.splice_bridge:
@@ -569,10 +644,11 @@ def main() -> int:
         }
 
     return compile_curriculum(
-        generated_path=args.generated,
+        generated_path=generated_path,
         workspace_root=args.workspace,
         learner_profile_path=args.learner_profile,
         splice_bridge_args=splice_args,
+        force=args.force,
     )
 
 

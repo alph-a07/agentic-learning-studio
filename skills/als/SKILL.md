@@ -1,6 +1,6 @@
 ---
 name: als
-description: Agentic Learning Studio (als) — Universal adaptive learning studio for any domain. Guided BYOC onboarding, pedagogy analyzer with CX drift recalibration, multi-scope custom instructions, offline interactive lessons, spaced repetition, and exports.
+description: Agentic Learning Studio (als) — Universal adaptive learning studio for any domain. Purely agentic teaching backed by 6 specialized cognitive subagents, 6-level custom instructions, offline interactive HTML lessons, spaced repetition, and 7 strictly mechanical CLI utilities.
 compatibility: Universal (Antigravity, Claude Code, Cursor, Codex, Gemini CLI)
 metadata:
   version: 5.0.0
@@ -10,108 +10,44 @@ metadata:
 
 # Agentic Learning Studio (`als`) — Universal Adaptive Learning
 
-Any learner walks in with anything — a single urgent topic, a raw syllabus,
-a job description, a multi-month mastery goal in any discipline — and gets a
-bespoke studio: a time-boxed, causally ordered curriculum, lessons whose
-pedagogy adapts to live experience, and custom instructions honored as
-audited first-class rules. System Design (`pack:system-design`, the beloved
-50-cluster / 354-topic roadmap) is the flagship domain pack; everything else
-flows through Universal BYOC.
+Any learner walks in with anything — a single urgent topic, a rough outline, a syllabus file, a goal prompt, or a multi-month mastery roadmap — and gets a bespoke adaptive studio: a causally ordered curriculum, lessons calibrated to live telemetry and learning style, custom instructions enforced by an adversarial audit gate, and active-recall closure.
 
-## Identity & Compatibility
+`pack:system-design` (50 clusters, 354 topics, quantitative calculators, failure-injection simulators) is the flagship bundled pack; every other discipline flows through Universal BYOC and 16 bundled domain starter packs.
 
-- **CLI**: `als` (`bin/als`, plus `als.cmd` / `als.ps1` on Windows). `sds` remains a fully supported alias.
-- **Workspace state**: `.learning-studio/` (v5.0). Legacy `.system-design/` workspaces resolve transparently (`studio_paths.py` dual-path) — no forced migration. `als migrate` upgrades in place when desired.
-- **Global**: `~/.learning-studio/` (`USER-INSTRUCTIONS.md`, `settings.json`).
-- **Commands**: primary `/als-*`; every `/sds-*` command remains a working alias.
+## Identity & Clean Break Architecture
 
-## Command Catalog
-
-| Command | Purpose |
-|---|---|
-| `/als-onboard [topic\|file\|prompt]` | Gap-aware 1-round intake → curriculum-architect preview → compile workspace → pedagogy analyzer |
-| `/als-teach [topic] [--brief\|--full-depth] [--instruct "..."]` | Resolve instructions → analyze pedagogy → directive → crafter → auditor (Check #0) → offline render → 5–12 line bridge |
-| `/als-complete [evidence]` | Verify per `verificationMode`, notes crafter + audit, MASTERY-LOG record, CX telemetry, SM-2 cards, Git checkpoint |
-| `/als-instructions [add\|show\|global\|edit]` | Inspect/edit 6-level custom instructions (project `INSTRUCTIONS.md`, global `USER-INSTRUCTIONS.md`) |
-| `/als-profile [recalibrate\|set ...]` | Show learner + pedagogy profile rationale; recalibrate mid-course |
-| `/als-curriculum [view\|reorder\|prune\|bridge\|import]` | Inspect syllabus; splice prerequisite bridges; BYOC import/regenerate |
-| `/als-review [--count N]` | 3–5 card SM-2 active-recall warmup from `revisions.json` |
-| `/als-notes [topic]` | Clickable links to project notes / recompile on demand |
-| `/als-dashboard [--port 8420]` | Localhost workbench: progress, notes editor, revisions, v5 APIs (pedagogy-profile, curriculum DAG, instructions, export) |
-| `/als-status` | Cursor focus, time remaining, mastery count, active pedagogy mode |
-| `/als-config [key] [value]` | `settings.json`: theme, typography preset, delivery channel, notes structure, domain pack |
-| `/als-projects` / `/als-open` / `/als-delete` | Registry: list, switch, safely delete workspaces (all domains) |
-| `/als-rollback` / `/als-update` | Atomic Git checkpoint rollback; zero-telemetry on-demand updater |
-
-CLI equivalents: `als init|onboard|compile|instructions|dashboard|export|migrate`.
-Exports (`als export` / `POST /api/export`): Obsidian vault (`[[wikilinks]]`),
-Anki TSV, static HTML course.
+- **Purely Agentic Teaching (4 Slash Commands)**:
+  - `/als-onboard [topic|file|prompt]` — Gap-aware 1-round intake → curriculum architect → blueprint confirmation → workspace compilation → initial pedagogy calibration.
+  - `/als-teach [topic] [--brief | --full-depth] [--instruct "..."]` — Resolve 6-level custom instructions + directive (`analyze_pedagogy.py`) → `als-lesson-crafter` → `als-pedagogy-auditor` (Check #0) → deterministic offline HTML compilation (`render-lesson.py`) → concise 5–12 line bridge + hypothesis dilemma.
+  - `/als-complete [evidence]` — Verify mastery per `verificationMode` (`als-sounding-board`) → `als-notes-crafter` → `als-pedagogy-auditor` (Notes Audit) → idempotent state transition (`advance-cursor.py`), `MASTERY-LOG.md`, telemetry, SM-2 card sync, and Git checkpoint.
+  - `/als-review [--count N]` — Project-pure 3–5 card SM-2 active-recall warmup from `revisions.json`.
+- **Conversational Studio Actions (Zero Extra Slash Commands)**:
+  - When the learner asks in natural conversation to inspect status, edit custom instructions (`.learning-studio/INSTRUCTIONS.md` or `~/.learning-studio/USER-INSTRUCTIONS.md`), update settings/themes, splice prerequisite bridges, view study notes, recalibrate pedagogy, or switch workspaces, handle it directly using the cognitive context + existing scripts rather than asking for removed slash commands.
+- **Strictly Mechanical CLI (`als` — 7 Commands)**:
+  - `als init [path]` (`--starter <pack> | --from <json> | --track <track> | --byo <md> | --inspect <text|file|.> | --migrate <.system-design>`)
+  - `als dashboard [--port 8420]`
+  - `als status [path] [--verify] [--json]`
+  - `als projects [list | switch <id> | delete <id> | notes [id]]`
+  - `als rollback [--list | --steps N | --id <id> | --dry-run]`
+  - `als export --format <obsidian|anki|static-course> --out <path>`
+  - `als update [--check]`
 
 ## Execution Topology (Cognitive vs Mechanical Labor)
 
-6 LLM subagents where supported (sequential single-agent fallback otherwise);
-every mechanical step is 0-token Python:
-
-- **Intake**: `ingest_curriculum_source.py` (multi-format normalizer) →
-  `als-curriculum-architect` (DAG + time-budget) → `compile_curriculum.py`
-  (deterministic CURRICULUM/manifest/CURSOR + Git checkpoint; `--splice-bridge`) →
-  `als-pedagogy-analyzer` → `pedagogy-profile.json`.
-- **Delivery**: `resolve_instructions.py` + `analyze_pedagogy.py` →
-  `.crafting-directive-<slug>.json` → `als-lesson-crafter` (via
-  `lesson_builder.py` AST) → `als-pedagogy-auditor` (**Check #0** +
-  directive-relative audit) → `render-lesson.py --directive-file` (offline
-  HTML, zero CDN; systems lints gated by `domainPack`).
-- **Closure**: `als-sounding-board` (reflection/Socratic/grill/practical per
-  `verificationMode`) → `als-notes-crafter` → auditor (Notes Mode) →
-  `advance-cursor.py` (MASTERY-LOG + telemetry) + `generate-notes.py` +
-  `update-revisions.py` (project-pure SM-2).
-
-## Workspace Layout (`.learning-studio/`)
-
-`manifest.json` (v5), `settings.json`, `learner-profile.json`,
-`pedagogy-profile.json`, `experience-telemetry.json`, `INSTRUCTIONS.md`,
-`CURSOR.md`, `CURRICULUM.md`, `MASTERY-LOG.md`, `revisions.json`,
-`highlights/`, `lessons/` (HTML + `.generated-*.json` + directives);
-`notes/` at project root. Legacy `.system-design/` layouts (incl.
-`DECISIONS.md`) keep working untouched.
-
-## Domain Packs & Epistemology
-
-`pack:system-design` (flagship: 50 clusters, curated tracks, 7+ quantitative
-calculators in `domains/system_design.py`, systems lints) plus Universal
-BYOC for everything else.
-
-Bundled starter templates (16 comprehensive curricula — 4 tiers × 3 clusters
-× 4 topics each, prerequisite-chained with per-topic specs/gates, compilable
-via `als onboard --starter <id>` or the dashboard BYOC wizard):
-`ai-ml-systems`, `algorithms-intuition`, `backend-engineering`,
-`cloud-infrastructure`, `computer-networking`, `cybersecurity`,
-`data-engineering`, `databases-internals`, `frontend-engineering`,
-`language-internals`, `machine-learning-foundations`, `mobile-development`,
-`operating-systems`, `product-strategy`, `software-architecture`,
-`statistics-and-probability` (files under `resources/starter-packs/`).
-
-Per-topic `epistemicType` drives archetype/widget/mastery-log defaults:
-mechanistic-systems → fault-injection + ADR; procedural-code → code
-workbench + pattern-card; formal-math → parameter sandbox + derivation-card;
-empirical-causal → mechanism-card; conceptual-framework → case study +
-case-rubric. CX telemetry (pacing overruns, mastery streaks, highlight
-modality, friction tags) recalibrates directives automatically and escalates
-to `als-pedagogy-analyzer` on drift.
+- **Workspace State**: `.learning-studio/` (`manifest.json`, `settings.json`, `learner-profile.json`, `pedagogy-profile.json`, `experience-telemetry.json`, `INSTRUCTIONS.md`, `CURSOR.md`, `CURRICULUM.md`, `MASTERY-LOG.md`, `revisions.json`, `highlights/`, `lessons/`). Legacy `.system-design/` workspaces continue resolving via `studio_paths.py` and can be upgraded anytime with `als init --migrate .system-design`.
+- **6 Specialized Subagents** (sequential single-agent fallback when subagent invocation isn't available):
+  1. `als-curriculum-architect` — Prerequisite DAG + time-budget curriculum compilation.
+  2. `als-pedagogy-analyzer` — Initial strategy synthesis & CX-drift recalibration (`pedagogy-profile.json`).
+  3. `als-lesson-crafter` — Directive-driven visual-first AST authoring (`lesson_builder.py`).
+  4. `als-pedagogy-auditor` — Check #0 custom instructions + math, DOM/JS, animation, & notes quality gate.
+  5. `als-sounding-board` — Verification-mode closure partner (autonomous reflection / Socratic / grill / micro-task).
+  6. `als-notes-crafter` — Future-safe study notes synthesis honoring highlights, manual notes, & discussions.
+- **0-Token Mechanical Engine** (`skills/als/scripts/` or `~/.learning-studio/skills/als/scripts/`):
+  `ingest_curriculum_source.py`, `compile_curriculum.py`, `resolve_instructions.py`, `analyze_pedagogy.py`, `render-lesson.py`, `advance-cursor.py`, `generate-notes.py`, `update-revisions.py`, `export_studio.py`, `serve-dashboard.py`, `sync-status.py`, `verify-instance.py`, `manage-projects.py`, `git-checkpoint.py`.
 
 ## Safety Invariants (Non-Overridable)
 
-Custom instructions may override language, length (250–6,000 words), tone,
-code language, widget class (incl. `none-calm-reader`), note headings, and
-gates (`zero-gate-reading`). They may NEVER override: active-project
-filesystem isolation, valid AST/JSON schemas, DOM/JS coherence for included
-scripts, or atomic writes / Git safety. The auditor's Check #0 hard-blocks
-any draft violating a resolved instruction.
-
-## Legacy Aliases
-
-`/sds-teach`, `/sds-complete`, `/sds-curriculum`, `/sds-notes`,
-`/sds-dashboard`, `/sds-status`, `/sds-config`, `/sds-projects`,
-`/sds-open`, `/sds-delete`, `/sds-rollback`, `/sds-update` and the `sds`
-CLI keep working against both state directories. New work should prefer
-`/als-*`.
+1. **Active Project Isolation**: Never read or import examples, telemetry, or notes from another project in `~/.learning-studio/projects/`.
+2. **No Lecture Dumping in Chat**: Lessons belong inside offline compiled HTML artifacts (`render-lesson.py`); chat stays a crisp conversational bridge + active inquiry.
+3. **Check #0 Precedence**: Custom instructions override default length (250–6,000 words), tone, code language, widget class (including `none-calm-reader`), note headings, and verification mode (`zero-gate-reading`), while NEVER compromising active-project isolation, valid AST/JSON, DOM/JS coherence, or atomic file/Git writes.
+4. **Idempotency**: Re-running compilation, bridge splicing, curriculum verification, cursor advancement, or note generation for the same topic never duplicates log records, telemetry counters, or note sections.

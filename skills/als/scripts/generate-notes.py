@@ -496,19 +496,26 @@ def write_note_per_tier(notes_dir, tier, cluster, topic, note_content):
 
     return target_path
 
-def write_note_single_file(notes_dir, tier, cluster, topic, note_content):
+def write_note_single_file(notes_dir, tier, cluster, topic, note_content, domain_pack="byoc"):
     os.makedirs(notes_dir, exist_ok=True)
-    target_path = os.path.join(notes_dir, "SYSTEM-DESIGN-NOTES.md")
+    legacy_path = os.path.join(notes_dir, "SYSTEM-DESIGN-NOTES.md")
+    neutral_path = os.path.join(notes_dir, "STUDY-NOTES.md")
+    if domain_pack == "system-design" or os.path.exists(legacy_path):
+        target_path = legacy_path
+        master_title = "# System Design Studio — Master Study Notes\n"
+    else:
+        target_path = neutral_path
+        master_title = "# Agentic Learning Studio — Master Study Notes\n"
 
     topic_title = topic.get("title", topic["id"])
     today_str = datetime.date.today().isoformat()
-    # Demote heading levels for master notes single-file nesting
     demoted_content = demote_markdown_headings(note_content)
+    topic_header = f"## {topic_title}"
 
     if not os.path.exists(target_path):
         header = [
-            "# System Design Studio — Master Study Notes\n",
-            "> Consolidated living engineering notes synthesized during active learning topic defenses.\n",
+            master_title,
+            "> Consolidated living notes synthesized during active learning topic defenses.\n",
             "## Table of Contents",
             f"- [{topic_title}](#{slugify(topic_title)}) — Verified {today_str}\n",
             "---\n"
@@ -519,7 +526,6 @@ def write_note_single_file(notes_dir, tier, cluster, topic, note_content):
         with open(target_path, "r", encoding="utf-8") as f:
             existing = f.read()
 
-        # Update TOC if not present
         toc_entry = f"- [{topic_title}](#{slugify(topic_title)}) — Verified {today_str}"
         if "## Table of Contents" in existing:
             parts = existing.split("## Table of Contents", 1)
@@ -528,9 +534,18 @@ def write_note_single_file(notes_dir, tier, cluster, topic, note_content):
             rest = toc_and_rest[1] if len(toc_and_rest) > 1 else ""
             if topic_title not in toc_block:
                 toc_block = toc_block + "\n" + toc_entry
-            new_content = parts[0] + "## Table of Contents\n\n" + toc_block + "\n\n---\n" + rest + f"\n\n---\n\n{demoted_content}\n"
+            if topic_header in rest:
+                pattern = re.escape(topic_header) + r"[\s\S]*?(?=(?:\n---\n|\Z))"
+                updated_rest = re.sub(pattern, demoted_content.strip(), rest)
+                new_content = parts[0] + "## Table of Contents\n\n" + toc_block + "\n\n---\n" + updated_rest
+            else:
+                new_content = parts[0] + "## Table of Contents\n\n" + toc_block + "\n\n---\n" + rest.rstrip() + f"\n\n---\n\n{demoted_content}\n"
         else:
-            new_content = existing + f"\n\n---\n\n{demoted_content}\n"
+            if topic_header in existing:
+                pattern = re.escape(topic_header) + r"[\s\S]*?(?=(?:\n---\n|\Z))"
+                new_content = re.sub(pattern, demoted_content.strip(), existing)
+            else:
+                new_content = existing.rstrip() + f"\n\n---\n\n{demoted_content}\n"
 
         with open(target_path, "w", encoding="utf-8") as f:
             f.write(new_content)
@@ -567,25 +582,32 @@ def resolve_instance_dir(raw_path=None):
             break
         curr = parent
 
-    reg_path = os.path.expanduser("~/.system-design-studio/projects.json")
-    if os.path.isfile(reg_path):
-        try:
-            with open(reg_path, "r", encoding="utf-8") as f:
-                reg = json.load(f)
-            active_id = reg.get("activeProjectId")
-            for p in reg.get("projects", []):
-                if p.get("id") == active_id:
-                    cand = os.path.join(os.path.expanduser(p.get("projectPath", "")), ".system-design")
-                    if os.path.isdir(cand) and os.path.isfile(os.path.join(cand, "manifest.json")):
-                        return cand
-        except Exception:
-            pass
+    reg_candidates = [
+        os.path.expanduser(os.environ.get("ALS_GLOBAL_DIR", "~/.learning-studio") + "/projects.json"),
+        os.path.expanduser("~/.learning-studio/projects.json"),
+        os.path.expanduser("~/.system-design-studio/projects.json"),
+    ]
+    for reg_path in reg_candidates:
+        if os.path.isfile(reg_path):
+            try:
+                with open(reg_path, "r", encoding="utf-8") as f:
+                    reg = json.load(f)
+                active_id = reg.get("activeProjectId")
+                for p in reg.get("projects", []):
+                    if p.get("id") == active_id:
+                        p_dir = os.path.expanduser(p.get("projectPath", ""))
+                        for name in state_dirs:
+                            cand = os.path.join(p_dir, name)
+                            if os.path.isdir(cand) and os.path.isfile(os.path.join(cand, "manifest.json")):
+                                return cand
+            except Exception:
+                pass
 
-    return ".system-design"
+    return ".learning-studio"
 
 def main():
-    parser = argparse.ArgumentParser(description="Generate synthesized active-learning study notes for System Design Studio")
-    parser.add_argument("--instance-dir", default=None, help="Path to .system-design directory")
+    parser = argparse.ArgumentParser(description="Generate synthesized active-learning study notes for Agentic Learning Studio")
+    parser.add_argument("--instance-dir", default=None, help="Path to .learning-studio directory")
     parser.add_argument("--topic-id", required=True, help="Completed topic identifier")
     parser.add_argument("--evidence", help="Mastery explanation text (derived invariant)")
     parser.add_argument("--hypothesis", help="Learner's initial intuition or hypothesis at the start of the topic")
@@ -646,7 +668,7 @@ def main():
         except Exception:
             pass
     else:
-        # Auto-discover signed-off notes JSON produced by sds-notes-crafter
+        # Auto-discover signed-off notes JSON produced by als-notes-crafter
         for cand_note_json in [
             os.path.join(instance_dir, f".generated-note-{raw_topic_slug}.json"),
             os.path.join(instance_dir, "notes", f".generated-note-{raw_topic_slug}.json"),
@@ -738,7 +760,7 @@ def main():
     elif notes_structure == "per-tier":
         saved_path = write_note_per_tier(notes_dir, tier, cluster, topic, note_body)
     elif notes_structure == "single-file":
-        saved_path = write_note_single_file(notes_dir, tier, cluster, topic, note_body)
+        saved_path = write_note_single_file(notes_dir, tier, cluster, topic, note_body, domain_pack=domain_pack)
     else: # per-topic
         saved_path = write_note_per_topic(notes_dir, tier, cluster, topic, note_body)
 

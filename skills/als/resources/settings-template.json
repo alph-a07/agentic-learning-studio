@@ -1,16 +1,17 @@
 {
-  "$schemaVersion": "3.2",
+  "$schemaVersion": "5.0",
+  "schemaVersion": "5.0",
   "projectId": "default",
-  "projectName": "System Design Learning Instance",
-  "track": "full-mastery",
+  "projectName": "Agentic Learning Studio Instance",
+  "track": "byoc",
   "artifactStyle": "slate-clean",
   "outputType": "html",
   "autoGenerateNotes": true,
   "notesStructure": "per-topic",
   "paths": {
-    "instanceDir": ".system-design",
-    "cursorDir": ".system-design",
-    "lessonsDir": ".system-design/lessons",
+    "instanceDir": ".learning-studio",
+    "cursorDir": ".learning-studio",
+    "lessonsDir": ".learning-studio/lessons",
     "notesDir": "notes"
   },
   "availableStyles": [
@@ -76,7 +77,7 @@
     {
       "id": "single-file",
       "name": "Single Master File",
-      "description": "All notes compiled into a single master document (notes/SYSTEM-DESIGN-NOTES.md)."
+      "description": "All notes compiled into a single master document (notes/STUDY-NOTES.md)."
     }
   ],
   "deliveryMode": "strictly-artifact-first",

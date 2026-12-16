@@ -1,7 +1,7 @@
 # Studio Custom Instructions
 
 > Rules in this file override default studio pedagogy and formatting for this project.
-> Edit directly in Markdown, via `/als-instructions`, or in the Localhost Workbench (`:8420`).
+> Edit directly in Markdown, conversationally with your AI mentor, or in the Localhost Workbench (`als dashboard`).
 > Precedence: Turn Ephemeral > Project Section > Project Global > User Global > Analyzer Profile > Studio Defaults.
 
 ## Global

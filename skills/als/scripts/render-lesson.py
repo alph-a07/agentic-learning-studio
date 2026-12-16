@@ -50,6 +50,8 @@ STYLE_THEMES = {
       --muted-foreground: #94a3b8;
       --primary: #3b82f6;
       --primary-hover: #2563eb;
+      --primary-fg: #ffffff;
+      --theme-primary-fg: #ffffff;
       --accent-badge: #1e3a8a;
       --accent-badge-text: #93c5fd;
     }
@@ -61,7 +63,7 @@ STYLE_THEMES = {
         "name": "Clean Editorial (Warm Light)",
         "theme_type": "light",
         "css_vars": r"""
-    :root, html:not(.dark), html[data-theme-preset="editorial-paper"] {
+    :root {
       --background: #fbfbfa;
       --foreground: #18181b;
       --card: #ffffff;
@@ -70,58 +72,10 @@ STYLE_THEMES = {
       --muted-foreground: #71717a;
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
+      --primary-fg: #ffffff;
+      --theme-primary-fg: #ffffff;
       --accent-badge: #eff6ff;
       --accent-badge-text: #1d4ed8;
-    }
-
-    html:not(.dark) .bg-stone-900,
-    html:not(.dark) .bg-stone-900\/80,
-    html:not(.dark) .bg-stone-950 {
-      background-color: #f8fafc !important;
-      color: #0f172a !important;
-      border-color: #e2e8f0 !important;
-    }
-    html:not(.dark) .bg-stone-800 {
-      background-color: #f1f5f9 !important;
-      color: #334155 !important;
-      border-color: #cbd5e1 !important;
-    }
-    html:not(.dark) .border-stone-800,
-    html:not(.dark) .border-stone-700 {
-      border-color: #e2e8f0 !important;
-    }
-    html:not(.dark) .text-stone-300,
-    html:not(.dark) .text-stone-400 {
-      color: #475569 !important;
-    }
-    html:not(.dark) .jargon-card {
-      background: #fffbeb !important;
-      border-color: #fcd34d !important;
-    }
-    html:not(.dark) .jargon-title {
-      color: #b45309 !important;
-    }
-    html:not(.dark) .jargon-pill {
-      background: #fef3c7 !important;
-      color: #92400e !important;
-    }
-    html:not(.dark) .jargon-inline-cue,
-    html:not(.dark) .jargon-pill-cue {
-      background: #fef3c7 !important;
-      border-color: #f59e0b !important;
-      color: #b45309 !important;
-    }
-    html:not(.dark) .jargon-popover-card {
-      background: #ffffff !important;
-      border-color: #f59e0b !important;
-      box-shadow: 0 16px 40px -4px rgba(0, 0, 0, 0.15), 0 0 15px rgba(245, 158, 11, 0.1) !important;
-    }
-    html:not(.dark) .jargon-popover-title {
-      color: #b45309 !important;
-    }
-    html:not(.dark) .jargon-popover-badge {
-      background: #fef3c7 !important;
-      color: #92400e !important;
     }
 """,
         "badge_class": "bg-blue-700 text-white",
@@ -140,6 +94,8 @@ STYLE_THEMES = {
       --muted-foreground: #8b949e;
       --primary: #06b6d4;
       --primary-hover: #0891b2;
+      --primary-fg: #05070c;
+      --theme-primary-fg: #05070c;
       --accent-badge: #083344;
       --accent-badge-text: #67e8f9;
     }
@@ -160,6 +116,8 @@ STYLE_THEMES = {
       --muted-foreground: #d8dee9;
       --primary: #88c0d0;
       --primary-hover: #81a1c1;
+      --primary-fg: #2e3440;
+      --theme-primary-fg: #2e3440;
       --accent-badge: #434c5e;
       --accent-badge-text: #88c0d0;
     }
@@ -180,6 +138,8 @@ STYLE_THEMES = {
       --muted-foreground: #a8a29e;
       --primary: #f59e0b;
       --primary-hover: #d97706;
+      --primary-fg: #1c1917;
+      --theme-primary-fg: #1c1917;
       --accent-badge: #451a03;
       --accent-badge-text: #fcd34d;
     }
@@ -200,6 +160,8 @@ STYLE_THEMES = {
       --muted-foreground: #657b83;
       --primary: #268bd2;
       --primary-hover: #1f6fa5;
+      --primary-fg: #ffffff;
+      --theme-primary-fg: #ffffff;
       --accent-badge: #eee8d5;
       --accent-badge-text: #b58900;
     }
@@ -220,6 +182,8 @@ STYLE_THEMES = {
       --muted-foreground: #93b3a0;
       --primary: #7fb685;
       --primary-hover: #68a06f;
+      --primary-fg: #0b1713;
+      --theme-primary-fg: #0b1713;
       --accent-badge: #1e3a2a;
       --accent-badge-text: #b7e4c7;
     }
@@ -229,21 +193,21 @@ STYLE_THEMES = {
 }
 
 def locate_studio_core_css():
-    """Locate the offline-first Agentic Learning Studio core stylesheet.
-
-    Returns its text for inlining into the rendered artifact, or "" when the
-    file cannot be found (rendering then falls back to the template's own
-    styles, matching pre-v5.0 behavior).
-    """
+    """Locate the offline-first Agentic Learning Studio core stylesheet."""
     script_dir = os.path.dirname(os.path.abspath(__file__))
+    env_global = os.path.expanduser(os.environ["ALS_GLOBAL_DIR"]) if os.environ.get("ALS_GLOBAL_DIR") else ""
     candidates = [
-        os.path.join(script_dir, "..", "..", "agentic-learning-studio", "resources", "studio-core.css"),
-        os.path.join(os.getcwd(), "skills", "agentic-learning-studio", "resources", "studio-core.css"),
-        os.path.expanduser("~/.agents/skills/agentic-learning-studio/resources/studio-core.css"),
+        os.path.join(script_dir, "..", "resources", "studio-core.css"),
+        os.path.join(os.getcwd(), "skills", "als", "resources", "studio-core.css"),
+        os.path.join(env_global, "skills", "als", "resources", "studio-core.css") if env_global else "",
+        os.path.expanduser("~/.agents/skills/als/resources/studio-core.css"),
+        os.path.expanduser("~/.claude/skills/als/resources/studio-core.css"),
+        os.path.expanduser("~/.cursor/skills/als/resources/studio-core.css"),
         os.path.expanduser("~/.learning-studio/skills/als/resources/studio-core.css"),
-        os.path.expanduser("~/.learning-studio/skills/agentic-learning-studio/resources/studio-core.css"),
     ]
     for c in candidates:
+        if not c:
+            continue
         norm = os.path.normpath(c)
         if os.path.exists(norm):
             try:
@@ -256,12 +220,19 @@ def locate_studio_core_css():
 
 def locate_resource_template():
     script_dir = os.path.dirname(os.path.abspath(__file__))
+    env_global = os.path.expanduser(os.environ["ALS_GLOBAL_DIR"]) if os.environ.get("ALS_GLOBAL_DIR") else ""
     candidates = [
         os.path.join(script_dir, "..", "resources", "lesson-template.html"),
         os.path.join(os.getcwd(), "skills", "als", "resources", "lesson-template.html"),
-        os.path.expanduser("~/.als/skills/als/resources/lesson-template.html")
+        os.path.join(env_global, "skills", "als", "resources", "lesson-template.html") if env_global else "",
+        os.path.expanduser("~/.agents/skills/als/resources/lesson-template.html"),
+        os.path.expanduser("~/.claude/skills/als/resources/lesson-template.html"),
+        os.path.expanduser("~/.cursor/skills/als/resources/lesson-template.html"),
+        os.path.expanduser("~/.learning-studio/skills/als/resources/lesson-template.html"),
     ]
     for c in candidates:
+        if not c:
+            continue
         norm = os.path.normpath(c)
         if os.path.exists(norm):
             return norm
@@ -789,14 +760,17 @@ def load_settings(settings_path=None):
         exp = os.path.expanduser(settings_path)
         if os.path.isdir(exp):
             candidates.append(os.path.join(exp, "settings.json"))
+            candidates.append(os.path.join(exp, ".learning-studio", "settings.json"))
             candidates.append(os.path.join(exp, ".system-design", "settings.json"))
         else:
             candidates.append(exp)
 
     candidates.extend([
+        ".learning-studio/settings.json",
         ".system-design/settings.json",
         "settings.json",
-        os.path.join(os.getcwd(), ".system-design", "settings.json")
+        os.path.join(os.getcwd(), ".learning-studio", "settings.json"),
+        os.path.join(os.getcwd(), ".system-design", "settings.json"),
     ])
 
     for p in candidates:
@@ -810,20 +784,22 @@ def load_settings(settings_path=None):
     # Walk up parent directories
     curr = os.getcwd()
     while True:
-        candidate = os.path.join(curr, ".system-design", "settings.json")
-        if os.path.isfile(candidate):
-            try:
-                with open(candidate) as f:
-                    return json.load(f), candidate
-            except Exception:
-                pass
+        for state_dir_name in (".learning-studio", ".system-design"):
+            candidate = os.path.join(curr, state_dir_name, "settings.json")
+            if os.path.isfile(candidate):
+                try:
+                    with open(candidate, encoding="utf-8") as f:
+                        return json.load(f), candidate
+                except Exception:
+                    pass
         parent = os.path.dirname(curr)
         if parent == curr:
             break
         curr = parent
 
-    # Check central registry for active project
-    reg_path = os.path.expanduser("~/.learning-studio/projects.json")
+    # Check central registry for active project (respecting ALS_GLOBAL_DIR override)
+    global_dir = os.path.expanduser(os.environ.get("ALS_GLOBAL_DIR") or "~/.learning-studio")
+    reg_path = os.path.join(global_dir, "projects.json")
     if os.path.isfile(reg_path):
         try:
             with open(reg_path, "r", encoding="utf-8") as f:
@@ -831,10 +807,11 @@ def load_settings(settings_path=None):
             active_id = reg.get("activeProjectId")
             for p in reg.get("projects", []):
                 if p.get("id") == active_id:
-                    cand = os.path.join(os.path.expanduser(p.get("projectPath", "")), ".system-design", "settings.json")
-                    if os.path.isfile(cand):
-                        with open(cand) as f:
-                            return json.load(f), cand
+                    for state_dir_name in (".learning-studio", ".system-design"):
+                        cand = os.path.join(os.path.expanduser(p.get("projectPath", "")), state_dir_name, "settings.json")
+                        if os.path.isfile(cand):
+                            with open(cand, encoding="utf-8") as f:
+                                return json.load(f), cand
         except Exception:
             pass
 
@@ -1987,8 +1964,13 @@ def audit_lesson_payload(data, topic_id=None, inst_dir=None, full_depth=False, p
             else:
                 audit_passes.append("Simulator Controls: Interactive widget present (failure-injection toggle not required for this directive)")
 
-            # Check for action trigger
-            has_action_trigger = bool(re.search(
+            # Check for action trigger (including sliders, workbench tabs, and scenario options for v5 widgets)
+            has_v5_direct_manip = (not require_fault_toggle) and bool(re.search(
+                r'(?:type=["\']range["\']|cwb-stage-btn|case-study-option-btn|psandbox-reset)',
+                combined_html,
+                re.IGNORECASE
+            ))
+            has_action_trigger = has_v5_direct_manip or bool(re.search(
                 r'(?:transmit|send|insert|query|step|start|run|simulate|propose|burst|write|read|sync|fetch|request|execute|play|pause|flush|advance|retry|connect)',
                 combined_html,
                 re.IGNORECASE
@@ -1998,7 +1980,7 @@ def audit_lesson_payload(data, topic_id=None, inst_dir=None, full_depth=False, p
                     "Missing Action Trigger: Simulator lacks an action execution control (e.g. Transmit, Insert, Query, Step)."
                 )
             else:
-                audit_passes.append("Simulator Action Trigger: Baseline execution control verified")
+                audit_passes.append("Simulator Action Trigger: Direct manipulation control verified")
 
         # C. DOM-to-JS Identifier Coherence Audit
         if sim_js.strip():
@@ -2142,17 +2124,6 @@ def audit_lesson_payload(data, topic_id=None, inst_dir=None, full_depth=False, p
 
     return len(audit_warnings) == 0
 
-def locate_resource_template():
-    script_dir = os.path.dirname(os.path.abspath(__file__))
-    candidates = [
-        os.path.join(script_dir, "..", "resources", "lesson-template.html"),
-        os.path.join(os.getcwd(), "skills", "als", "resources", "lesson-template.html")
-    ]
-    for c in candidates:
-        norm = os.path.normpath(c)
-        if os.path.exists(norm):
-            return norm
-    return None
 
 def main():
     parser = argparse.ArgumentParser(description="Render interactive HTML lesson artifact with live simulators and inline tooltips")
@@ -2198,7 +2169,7 @@ def main():
         # .learning-studio and legacy .system-design instances whose
         # settings.json lacks an explicit paths.lessonsDir).
         configured_lessons_dir = os.path.join(os.path.dirname(os.path.abspath(loaded_settings_path)), "lessons")
-    target_output_dir = args.output_dir or configured_lessons_dir or ".system-design/lessons"
+    target_output_dir = args.output_dir or configured_lessons_dir or ".learning-studio/lessons"
 
     slug = args.topic_id.replace("topic.", "").replace(".", "-")
     data = None
@@ -2316,7 +2287,7 @@ def main():
     if args.title:
         data["LESSON_TITLE"] = args.title
     if not data.get("PAGE_TITLE"):
-        data["PAGE_TITLE"] = data.get("LESSON_TITLE", "System Design Studio")
+        data["PAGE_TITLE"] = data.get("LESSON_TITLE", "Agentic Learning Studio")
     if args.tier:
         data["TIER_BADGE"] = args.tier
     if args.cluster:
@@ -2412,8 +2383,9 @@ def main():
 
     # 3. Render Interactive HTML edition (vertically tabbed sidebar with live simulators)
     html_filename = f"{slug}.html"
-    html_data["THEME_CSS_VARS"] = ""
-    html_data["THEME_NAME"] = "Dynamic Dashboard Theme"
+    html_data["THEME_CSS_VARS"] = theme.get("css_vars", "")
+    html_data["HTML_THEME_CLASS"] = "dark" if theme.get("theme_type") == "dark" else "light"
+    html_data["THEME_NAME"] = theme.get("name", "Dynamic Dashboard Theme")
     html_data["THEME_ID"] = active_style
 
     template_str = DEFAULT_TEMPLATE

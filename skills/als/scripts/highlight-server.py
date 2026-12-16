@@ -22,7 +22,12 @@ SIDECAR_SUFFIX = ".highlights.json"
 # Fallback store: when the artifact path is not writable (e.g. a URL path like
 # "/brain/.../file.html" that the server received from a sandboxed iframe), we
 # keep sidecars in a central directory keyed by a sanitised version of the path.
-STORE_DIR = Path.home() / ".gemini" / "antigravity" / "highlights"
+_env_global = os.environ.get("ALS_GLOBAL_DIR")
+STORE_DIR = (
+    Path(os.path.expanduser(_env_global)) / "highlights"
+    if _env_global
+    else Path.home() / ".gemini" / "antigravity" / "highlights"
+)
 STORE_DIR.mkdir(parents=True, exist_ok=True)
 
 

@@ -65,6 +65,33 @@ def get_global_studio_dir():
 def get_projects_registry_path():
     return os.path.join(get_global_studio_dir(), "projects.json")
 
+STATE_DIR_NAMES = (".learning-studio", ".system-design")
+
+def get_base_dir_from_inst(inst_dir):
+    if not inst_dir:
+        return inst_dir
+    norm = os.path.normpath(inst_dir)
+    if os.path.basename(norm) in STATE_DIR_NAMES:
+        return os.path.dirname(norm)
+    return norm
+
+def find_workspace_instance_dir(base_dir):
+    """Return .learning-studio (preferred) or legacy .system-design inside base_dir."""
+    if not base_dir:
+        return None
+    norm = os.path.abspath(os.path.expanduser(base_dir))
+    if os.path.basename(norm) in STATE_DIR_NAMES and os.path.isdir(norm):
+        return norm
+    for sd in STATE_DIR_NAMES:
+        cand = os.path.join(norm, sd)
+        if os.path.isdir(cand) and os.path.isfile(os.path.join(cand, "manifest.json")):
+            return cand
+    for sd in STATE_DIR_NAMES:
+        cand = os.path.join(norm, sd)
+        if os.path.isdir(cand):
+            return cand
+    return None
+
 def load_projects_registry():
     reg_path = get_projects_registry_path()
     if not os.path.exists(reg_path):
@@ -80,35 +107,70 @@ def load_projects_registry():
     except Exception:
         return {"$schemaVersion": "3.2", "activeProjectId": None, "projects": [], "unregisteredPaths": []}
 
+REGISTRY_LOCK = threading.RLock()
+
 def save_projects_registry(data):
-    reg_path = get_projects_registry_path()
-    os.makedirs(os.path.dirname(reg_path), exist_ok=True)
-    temp_path = f"{reg_path}.tmp.{os.getpid()}"
-    with open(temp_path, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=2, ensure_ascii=False)
-    os.replace(temp_path, reg_path)
+    with REGISTRY_LOCK:
+        reg_path = get_projects_registry_path()
+        os.makedirs(os.path.dirname(reg_path), exist_ok=True)
+        temp_path = f"{reg_path}.tmp.{os.getpid()}.{threading.get_ident()}"
+        with open(temp_path, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=2, ensure_ascii=False)
+        os.replace(temp_path, reg_path)
+
+def _parse_cursor_focus_id(inst_dir):
+    cursor_path = os.path.join(inst_dir, "CURSOR.md")
+    if os.path.isfile(cursor_path):
+        try:
+            text = open(cursor_path, "r", encoding="utf-8").read()
+            m = re.search(r'"topicId"\s*:\s*"([^"]+)"', text)
+            if m:
+                return m.group(1)
+        except Exception:
+            pass
+    return None
+
+def _is_topic_done(topic):
+    return bool(topic.get("completed")) or topic.get("status") in ("completed", "verified")
 
 def resolve_manifest_metrics(manifest_path, base_dir=None):
-    """Parses manifest.json live from disk and returns accurate topics metrics and active topic info."""
+    """Parses manifest.json (v5 tiers[] or legacy curriculum.clusters[]) live from disk."""
     if not manifest_path or not os.path.isfile(manifest_path):
         return None
     try:
         with open(manifest_path, "r", encoding="utf-8") as f:
             manifest = json.load(f)
-        curriculum = manifest.get("curriculum", {})
-        clusters = curriculum.get("clusters", [])
-        total_topics = sum(len(c.get("topics", [])) for c in clusters)
-        verified_topics = sum(1 for c in clusters for t in c.get("topics", []) if t.get("status") in ("completed", "verified"))
-        active_topic_id = curriculum.get("activeTopicId", "none")
-        active_cluster_id = curriculum.get("activeClusterId", "none")
-        active_track = curriculum.get("activeTrackId") or curriculum.get("track") or "full-mastery"
+        inst_dir = os.path.dirname(manifest_path)
+
+        clusters = []
+        if isinstance(manifest.get("tiers"), list) and manifest["tiers"]:
+            for tier in manifest["tiers"]:
+                for c in tier.get("clusters", []) or []:
+                    clusters.append(c)
+        else:
+            clusters = (manifest.get("curriculum") or {}).get("clusters", []) or []
+
+        total_topics = sum(len(c.get("topics", []) or []) for c in clusters)
+        verified_topics = sum(1 for c in clusters for t in (c.get("topics", []) or []) if _is_topic_done(t))
+
+        curriculum = manifest.get("curriculum") or {}
+        active_topic_id = curriculum.get("activeTopicId") or manifest.get("activeTopicId") or _parse_cursor_focus_id(inst_dir) or "none"
+        active_cluster_id = curriculum.get("activeClusterId") or "none"
+        active_track = curriculum.get("activeTrackId") or curriculum.get("track") or manifest.get("track") or manifest.get("domainPack") or "full-mastery"
 
         active_topic_title = "Foundation Initialization"
+        first_pending = None
         for c in clusters:
-            for t in c.get("topics", []):
-                if t.get("id") == active_topic_id:
+            for t in c.get("topics", []) or []:
+                tid = t.get("topicId") or t.get("id")
+                if not first_pending and not _is_topic_done(t):
+                    first_pending = (tid, t.get("title") or t.get("name") or tid, c.get("id") or c.get("code") or "none")
+                if tid == active_topic_id:
                     active_topic_title = t.get("title") or t.get("name") or active_topic_title
-                    break
+                    if active_cluster_id == "none":
+                        active_cluster_id = c.get("id") or c.get("code") or "none"
+        if (active_topic_id == "none" or active_topic_title == "Foundation Initialization") and first_pending:
+            active_topic_id, active_topic_title, active_cluster_id = first_pending
 
         git_branch = "main"
         if base_dir and os.path.isdir(base_dir):
@@ -116,7 +178,8 @@ def resolve_manifest_metrics(manifest_path, base_dir=None):
 
         pct = round((verified_topics / total_topics) * 100) if total_topics > 0 else 0
         return {
-            "instanceName": manifest.get("instanceName"),
+            "instanceName": manifest.get("courseTitle") or manifest.get("projectName") or manifest.get("instanceName"),
+            "domainPack": manifest.get("domainPack") or "",
             "track": active_track,
             "totalTopics": total_topics,
             "verifiedTopics": verified_topics,
@@ -134,15 +197,7 @@ def resolve_manifest_metrics(manifest_path, base_dir=None):
 
 def get_live_projects_registry(current_inst_dir=None, save_back=True):
     """
-    Live consumer of disk data:
-    1. Loads registered projects from projects.json.
-    2. Auto-discovers any learning projects across disk:
-       - ~/.learning-studio/projects/*
-       - current server instance directory (current_inst_dir)
-       - current working directory (os.getcwd()) and sibling project directories
-    3. Re-reads every project's manifest.json live from disk to compute exact topics count,
-       active focus topic, and real-time completion percentages.
-    4. Persists the synced registry state so all CLI tools and web views share identical data.
+    Live consumer of disk data across .learning-studio (v5) and .system-design (legacy).
     """
     reg = load_projects_registry()
     projects = reg.get("projects", [])
@@ -156,7 +211,6 @@ def get_live_projects_registry(current_inst_dir=None, save_back=True):
 
     candidates = []
 
-    # 1. Central studio projects (~/.learning-studio/projects/*)
     studio_projects_dir = os.path.join(get_global_studio_dir(), "projects")
     if os.path.isdir(studio_projects_dir):
         try:
@@ -167,13 +221,10 @@ def get_live_projects_registry(current_inst_dir=None, save_back=True):
         except Exception:
             pass
 
-    # 2. Current server instance directory (if provided)
     if current_inst_dir:
         cand_inst = os.path.abspath(os.path.expanduser(current_inst_dir))
-        cand_base = os.path.dirname(cand_inst) if os.path.basename(cand_inst) == ".system-design" else cand_inst
-        candidates.append(cand_base)
+        candidates.append(get_base_dir_from_inst(cand_inst))
 
-    # 3. Current working directory and immediate siblings (e.g. ~/Developer/*, only in normal workspace mode)
     if not os.environ.get("ALS_GLOBAL_DIR"):
         cwd = os.path.abspath(os.getcwd())
         candidates.append(cwd)
@@ -187,13 +238,13 @@ def get_live_projects_registry(current_inst_dir=None, save_back=True):
             except Exception:
                 pass
 
-    # Auto-discover candidates that contain .system-design/manifest.json
     for cand_path in candidates:
         cand_path = os.path.abspath(cand_path)
         if cand_path in unregistered:
             continue
-        m_path = os.path.join(cand_path, ".system-design", "manifest.json")
-        if not os.path.isfile(m_path):
+        ws_dir = find_workspace_instance_dir(cand_path)
+        m_path = os.path.join(ws_dir, "manifest.json") if ws_dir else ""
+        if not m_path or not os.path.isfile(m_path):
             continue
 
         if cand_path not in seen_paths:
@@ -215,6 +266,7 @@ def get_live_projects_registry(current_inst_dir=None, save_back=True):
                 "name": name,
                 "locationType": location_type,
                 "projectPath": cand_path,
+                "domainPack": (metrics.get("domainPack") if metrics else "") or "",
                 "track": (metrics.get("track") if metrics else None) or "full-mastery",
                 "notesDir": os.path.join(cand_path, "notes"),
                 "notesStructure": "per-topic",
@@ -224,14 +276,16 @@ def get_live_projects_registry(current_inst_dir=None, save_back=True):
             projects.append(new_p)
             seen_paths[cand_path] = new_p
 
-    # Refresh live metrics for EVERY project directly from disk
     refreshed_projects = []
     for p in projects:
         p_path = os.path.abspath(os.path.expanduser(p.get("projectPath", "")))
-        m_path = os.path.join(p_path, ".system-design", "manifest.json")
+        ws_dir = find_workspace_instance_dir(p_path)
+        m_path = os.path.join(ws_dir, "manifest.json") if ws_dir else ""
         metrics = resolve_manifest_metrics(m_path, p_path)
         if metrics:
             p["name"] = metrics["instanceName"] or p.get("name")
+            if metrics.get("domainPack"):
+                p["domainPack"] = metrics["domainPack"]
             p["track"] = metrics["track"] or p.get("track") or "full-mastery"
             p["gitBranch"] = metrics["gitBranch"]
             p["lastActive"] = metrics["lastActive"]
@@ -249,7 +303,7 @@ def get_live_projects_registry(current_inst_dir=None, save_back=True):
             refreshed_projects.append(p)
         else:
             if os.path.isdir(p_path):
-                default_total = 114 if p.get("track") == "interview-sprint" else 354
+                default_total = 114 if p.get("track") == "interview-sprint" else 0
                 p["progress"] = {
                     "totalTopics": default_total,
                     "verifiedTopics": 0,
@@ -278,14 +332,19 @@ def get_live_projects_registry(current_inst_dir=None, save_back=True):
         if refreshed_projects:
             matched = None
             if current_inst_dir:
-                c_norm = os.path.abspath(os.path.expanduser(current_inst_dir))
-                c_base = os.path.dirname(c_norm) if os.path.basename(c_norm) == ".system-design" else c_norm
+                c_base = get_base_dir_from_inst(os.path.abspath(os.path.expanduser(current_inst_dir)))
                 matched = next((p for p in refreshed_projects if os.path.abspath(os.path.expanduser(p.get("projectPath", ""))) == c_base), None)
             reg["activeProjectId"] = matched["id"] if matched else refreshed_projects[0]["id"]
 
     if save_back:
         try:
-            save_projects_registry(reg)
+            with REGISTRY_LOCK:
+                # Re-read activeProjectId right before saving so concurrent /api/projects/switch is never overwritten
+                latest = load_projects_registry()
+                latest_active = latest.get("activeProjectId")
+                if latest_active and any(p.get("id") == latest_active for p in refreshed_projects):
+                    reg["activeProjectId"] = latest_active
+                save_projects_registry(reg)
         except Exception:
             pass
 
@@ -296,59 +355,69 @@ def resolve_instance_dir(raw_dir=None, project_id=None):
     if project_id:
         for p in reg.get("projects", []):
             if p.get("id") == project_id:
-                p_path = os.path.expanduser(p.get("projectPath", ""))
-                cand = os.path.join(p_path, ".system-design") if not p_path.endswith(".system-design") else p_path
-                if os.path.isdir(cand):
+                cand = find_workspace_instance_dir(p.get("projectPath", ""))
+                if cand and os.path.isdir(cand):
                     return cand
 
     if raw_dir:
         expanded = os.path.expanduser(raw_dir)
-        if os.path.isdir(os.path.join(expanded, ".system-design")):
-            return os.path.join(expanded, ".system-design")
+        cand = find_workspace_instance_dir(expanded)
+        if cand:
+            return cand
         return expanded
 
     active_id = reg.get("activeProjectId")
     if active_id:
         for p in reg.get("projects", []):
             if p.get("id") == active_id:
-                p_path = os.path.expanduser(p.get("projectPath", ""))
-                cand = os.path.join(p_path, ".system-design") if not p_path.endswith(".system-design") else p_path
-                if os.path.isdir(cand) and os.path.isfile(os.path.join(cand, "manifest.json")):
+                cand = find_workspace_instance_dir(p.get("projectPath", ""))
+                if cand and os.path.isfile(os.path.join(cand, "manifest.json")):
                     return cand
-
-    cwd_inst = os.path.abspath(".system-design")
-    if os.path.isdir(cwd_inst) and os.path.isfile(os.path.join(cwd_inst, "manifest.json")):
-        return cwd_inst
 
     curr = os.getcwd()
     while True:
-        candidate = os.path.join(curr, ".system-design")
-        if os.path.isdir(candidate) and os.path.isfile(os.path.join(candidate, "manifest.json")):
-            return candidate
+        cand = find_workspace_instance_dir(curr)
+        if cand and os.path.isfile(os.path.join(cand, "manifest.json")):
+            return cand
         parent = os.path.dirname(curr)
         if parent == curr:
             break
 
     for p in reg.get("projects", []):
-        p_path = os.path.expanduser(p.get("projectPath", ""))
-        cand = os.path.join(p_path, ".system-design") if not p_path.endswith(".system-design") else p_path
-        if os.path.isdir(cand) and os.path.isfile(os.path.join(cand, "manifest.json")):
+        cand = find_workspace_instance_dir(p.get("projectPath", ""))
+        if cand and os.path.isfile(os.path.join(cand, "manifest.json")):
             return cand
 
     return None
 
-def get_git_info(repo_dir):
-    info = {"branch": "unknown", "commit": "none", "clean": True, "dirtyCount": 0}
+def _has_git_root(repo_dir):
     try:
-        res = subprocess.run(["git", "-C", repo_dir, "rev-parse", "--abbrev-ref", "HEAD"], capture_output=True, text=True, check=False)
+        curr = os.path.abspath(repo_dir)
+        for _ in range(12):
+            if os.path.exists(os.path.join(curr, ".git")):
+                return True
+            parent = os.path.dirname(curr)
+            if parent == curr:
+                break
+            curr = parent
+    except Exception:
+        pass
+    return False
+
+def get_git_info(repo_dir):
+    info = {"branch": "local", "commit": "none", "clean": True, "dirtyCount": 0}
+    if not repo_dir or not os.path.isdir(repo_dir) or not _has_git_root(repo_dir):
+        return info
+    try:
+        res = subprocess.run(["git", "-C", repo_dir, "rev-parse", "--abbrev-ref", "HEAD"], capture_output=True, text=True, check=False, timeout=2)
         if res.returncode == 0 and res.stdout.strip():
             info["branch"] = res.stdout.strip()
 
-        res2 = subprocess.run(["git", "-C", repo_dir, "log", "-1", "--format=%h %s (%cr)"], capture_output=True, text=True, check=False)
+        res2 = subprocess.run(["git", "-C", repo_dir, "log", "-1", "--format=%h %s (%cr)"], capture_output=True, text=True, check=False, timeout=2)
         if res2.returncode == 0 and res2.stdout.strip():
             info["commit"] = res2.stdout.strip()
 
-        res3 = subprocess.run(["git", "-C", repo_dir, "status", "--porcelain"], capture_output=True, text=True, check=False)
+        res3 = subprocess.run(["git", "-C", repo_dir, "status", "--porcelain"], capture_output=True, text=True, check=False, timeout=2)
         if res3.returncode == 0:
             lines = [l for l in res3.stdout.splitlines() if l.strip()]
             info["dirtyCount"] = len(lines)
@@ -418,10 +487,12 @@ def get_highlights_candidates(inst_dir, artifact_path):
     elif any(clean_p.startswith(pfx) for pfx in ["tier-", "tier_"]):
         candidates.append(os.path.join(inst_dir, "highlights", f"notes--{clean_p.replace('/', '--')}.json"))
         candidates.append(os.path.join(inst_dir, "highlights", f"{clean_p.replace('/', '--')}.json"))
-    elif clean_p == "DECISIONS.md" or clean_p.endswith("/DECISIONS.md"):
+    elif clean_p in ("DECISIONS.md", "MASTERY-LOG.md") or clean_p.endswith(("/DECISIONS.md", "/MASTERY-LOG.md")):
+        base_log = os.path.splitext(os.path.basename(clean_p))[0]
+        candidates.append(os.path.join(inst_dir, "highlights", f"{base_log}.json"))
+        candidates.append(os.path.join(inst_dir, "highlights", f"{base_log}.md.json"))
+        candidates.append(os.path.join(inst_dir, f"{base_log}.md.highlights.json"))
         candidates.append(os.path.join(inst_dir, "highlights", "DECISIONS.json"))
-        candidates.append(os.path.join(inst_dir, "highlights", "DECISIONS.md.json"))
-        candidates.append(os.path.join(inst_dir, "DECISIONS.md.highlights.json"))
     else:
         # Lesson artifacts: lessons/<slug>.html, <slug>.html, <slug>.md, topic.<slug>, etc.
         base_name = os.path.basename(clean_p)
@@ -530,7 +601,12 @@ def compute_instance_state_hash(inst_dir, base_dir):
         files_to_check = [
             os.path.join(inst_dir, "manifest.json") if inst_dir else "",
             os.path.join(inst_dir, "CURSOR.md") if inst_dir else "",
+            os.path.join(inst_dir, "CURRICULUM.md") if inst_dir else "",
             os.path.join(inst_dir, "DECISIONS.md") if inst_dir else "",
+            os.path.join(inst_dir, "MASTERY-LOG.md") if inst_dir else "",
+            os.path.join(inst_dir, "INSTRUCTIONS.md") if inst_dir else "",
+            os.path.join(inst_dir, "pedagogy-profile.json") if inst_dir else "",
+            os.path.join(inst_dir, "experience-telemetry.json") if inst_dir else "",
             os.path.join(inst_dir, "settings.json") if inst_dir else "",
             os.path.join(inst_dir, "revisions.json") if inst_dir else "",
             get_projects_registry_path()
@@ -582,8 +658,9 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
           preset = localStorage.getItem("sds_theme_preset") || "slate-clean";
         } catch(e) { preset = "slate-clean"; }
       }
-      var isDark = (preset !== "editorial-paper");
+      var isDark = (preset !== "editorial-paper" && preset !== "solarized-ink");
       document.documentElement.setAttribute("data-theme-preset", preset);
+      document.documentElement.setAttribute("data-theme", preset);
       if (isDark) {
         document.documentElement.classList.add("dark");
       } else {
@@ -596,7 +673,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
     })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>System Design Studio — Localhost Interactive Workbench</title>
+  <title>Agentic Learning Studio — Localhost Interactive Workbench</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -2149,8 +2226,18 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       background: transparent !important;
     }
     .status-option-title.opt-title-active {
+      color: #b45309 !important;
+      background: transparent !important;
+    }
+    html.dark .status-option-title.opt-title-active {
       color: var(--primary-container) !important;
       background: transparent !important;
+    }
+    .status-opt-active-icon {
+      color: #b45309;
+    }
+    html.dark .status-opt-active-icon {
+      color: var(--primary-container);
     }
     .status-option-title.opt-title-not-started {
       color: var(--on-surface) !important;
@@ -2939,6 +3026,11 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       border: 1px solid var(--border-color);
     }
 
+    html:not(.dark) .notion-inline-code {
+      color: #7c2d12;
+      font-weight: 600;
+    }
+
     .notion-quote {
       border-left: 4px solid var(--primary-container);
       background-color: var(--surface-container-low);
@@ -3118,7 +3210,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       width: 100%;
       height: 100%;
       border: none;
-      background-color: #ffffff;
+      background-color: var(--surface-container-low);
       flex: 1;
     }
 
@@ -3684,27 +3776,40 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       outline: none;
     }
 
+    select.form-input {
+      padding-right: 28px;
+      text-overflow: ellipsis;
+    }
+
     .form-input:focus {
       border-color: var(--primary-container);
     }
 
-    /* RESPONSIVE BREAKPOINTS (<850px) */
+    /* RESPONSIVE BREAKPOINTS */
+    @media (max-width: 1120px) {
+      .brand-title { display: none; }
+      .nav-project-dropdown { min-width: 150px; max-width: 210px; }
+      .version-tag-pill { display: none !important; }
+    }
     @media (max-width: 850px) {
-      .active-project-pill, .nav-project-dropdown, .version-tag-pill { display: none !important; }
-      .studio-header { padding: 0 10px; gap: 8px; }
+      .active-project-pill, .nav-project-dropdown, .version-tag-pill, .sync-micro-badge { display: none !important; }
+      .studio-header, header.studio-navbar { padding: 0 10px; gap: 8px; }
       .brand-title { display: none; }
       .nav-tabs {
         overflow-x: auto;
         flex: 1;
+        min-width: 0;
+        gap: 4px;
         white-space: nowrap;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
       }
       .nav-tabs::-webkit-scrollbar { display: none; }
-      .nav-tab-btn { padding: 6px 10px; font-size: 11px; }
+      .nav-tab-btn { padding: 6px 9px; font-size: 11px; flex-shrink: 0; }
+      .nav-right { gap: 6px; flex-shrink: 0; }
+      .icon-action-btn { width: 32px; height: 32px; }
       .studio-main { padding: 16px 12px 40px 12px; }
       .projects-grid { grid-template-columns: 1fr; }
-      .sync-micro-badge span:last-child { display: none; }
     }
 
     /* TACTILE CONTENT-HUGGING SELECTION (PREVENTS FULL-VIEWPORT HIGHLIGHT SPAN) */
@@ -3906,7 +4011,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
   <!-- TOP NAVBAR -->
   <header class="studio-navbar">
     <div class="nav-left">
-      <div class="nav-brand" onclick="switchTab('projects')" title="System Design Studio">
+      <div class="nav-brand" onclick="switchTab('projects')" title="Agentic Learning Studio">
         <div class="brand-icon-box" aria-label="Logo">
           <svg viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
             <path d="M 131 60 A 68 68 0 0 1 131 196" stroke="#1a1a1a" stroke-width="26" stroke-linecap="round"/>
@@ -3918,7 +4023,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
             <circle cx="131" cy="128" r="14" fill="#ffcc00" stroke="#1a1a1a" stroke-width="8"/>
           </svg>
         </div>
-        <span class="brand-title">System Design Studio</span>
+        <span class="brand-title">Agentic Learning Studio</span>
       </div>
 
       <!-- Active Project Dropdown Switcher (Synchronized with Projects Tab) -->
@@ -3955,9 +4060,9 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       </div>
 
       <!-- Studio Version Badge (Click to check updates) -->
-      <button type="button" class="version-tag-pill" id="nav-version-pill" onclick="openSettingsModal('updates')" title="System Design Studio Version (Click to check for updates)">
+      <button type="button" class="version-tag-pill" id="nav-version-pill" onclick="openSettingsModal('updates')" title="Agentic Learning Studio Version (Click to check for updates)">
         <span class="status-dot green" style="width:6px; height:6px;"></span>
-        <span id="nav-version-label">v4.3.0</span>
+        <span id="nav-version-label">v5.0.0</span>
       </button>
 
       <button aria-label="Refresh data" class="icon-action-btn" onclick="refreshData(true)" type="button" title="Refresh local data">
@@ -4066,7 +4171,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         <div class="toolbar-primary-row">
           <div class="search-input-wrapper">
             <span class="material-symbols-outlined search-leading-icon">search</span>
-            <input type="text" id="curriculum-search" class="search-input" placeholder="Search 354 topics, codes (e.g. 0.1.1), or #tags... (Press /)" oninput="handleSearch(this.value)" onkeydown="if(event.key==='Escape'){clearSearch();}" />
+            <input type="text" id="curriculum-search" class="search-input" placeholder="Search topics, codes (e.g. 0.1.1), widgets, or #tags... (Press /)" oninput="handleSearch(this.value)" onkeydown="if(event.key==='Escape'){clearSearch();}" />
             <button id="search-clear-btn" class="search-clear-btn" onclick="clearSearch()" title="Clear search (Esc)">
               <span class="material-symbols-outlined" style="font-size:13px;">close</span>
             </button>
@@ -4442,20 +4547,29 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       <form onsubmit="handleCreateProject(event)">
         <div class="form-group">
           <label class="form-label">Workspace Name</label>
-          <input type="text" id="new-project-name" class="form-input" placeholder="e.g. Distributed Core Engine" required />
+          <input type="text" id="new-project-name" class="form-input" placeholder="e.g. Rust Async Runtime or Distributed Core" required />
         </div>
         <div class="form-group">
-          <label class="form-label">Curriculum Track</label>
+          <label class="form-label">Starter Domain Pack (v5.0 — 16 Curated Domains)</label>
+          <select id="new-project-starter" class="form-input" onchange="toggleNewProjectTrackVisibility()">
+            <option value="">System Design Roadmap (Default Track Selector Below)</option>
+          </select>
+        </div>
+        <div class="form-group" id="new-project-track-group">
+          <label class="form-label">System Design Track</label>
           <select id="new-project-track" class="form-input">
             <option value="full-mastery">Full 50-Cluster Mastery Track (354 Topics)</option>
             <option value="interview-sprint">Senior Interview Sprint (Core Distributed Systems)</option>
-            <option value="distributed-systems">Distributed Systems & Storage Infrastructure</option>
-            <option value="mobile-offline">Mobile & Offline-First Systems</option>
+            <option value="distributed-systems">Distributed Systems &amp; Storage Infrastructure</option>
+            <option value="mobile-offline">Mobile &amp; Offline-First Systems</option>
           </select>
         </div>
         <div class="form-group">
           <label class="form-label">Custom Directory Path (Optional, defaults to studio projects)</label>
-          <input type="text" id="new-project-path" class="form-input" placeholder="e.g. ~/Developer/distributed-core" />
+          <input type="text" id="new-project-path" class="form-input" placeholder="e.g. ~/Developer/rust-async-studio" />
+        </div>
+        <div style="font-family:var(--font-mono); font-size:10.5px; color:var(--on-surface-variant); margin-top:4px;">
+          Want custom syllabus / BYOC? Run <code>/als-onboard</code> in chat after creating or directly from any prompt.
         </div>
         <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:20px;">
           <button type="button" class="btn-ghost" onclick="closeModal('new-project-modal')">
@@ -4505,9 +4619,9 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
 
         <button type="button" class="status-option-btn" id="opt-status-in-progress" onclick="selectTopicStatus('in_progress')">
           <div style="display:flex; align-items:center; gap:12px; min-width:0;">
-            <span class="material-symbols-outlined" style="color:var(--primary-container); font-size:24px; flex-shrink:0;">pending</span>
+            <span class="material-symbols-outlined status-opt-active-icon" style="font-size:24px; flex-shrink:0;">pending</span>
             <div style="text-align:left; min-width:0;">
-              <div class="status-option-title opt-title-active" style="color:var(--primary-container);">ACTIVE FOCUS</div>
+              <div class="status-option-title opt-title-active">ACTIVE FOCUS</div>
               <div class="status-option-desc">Currently learning or in active dialectic</div>
             </div>
           </div>
@@ -4562,6 +4676,10 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         </button>
       </div>
       <div style="max-height:64vh; overflow-y:auto; padding-right:4px;">
+        <div style="margin-bottom:16px; padding:12px; border:2px solid var(--border-color); background:var(--surface-container-low); border-radius:8px;">
+          <div style="font-family:var(--font-headline); font-size:13px; font-weight:800; text-transform:uppercase; margin-bottom:8px;">Live CX Telemetry &amp; Drift Signals</div>
+          <div id="als-telemetry-summary" style="font-family:var(--font-mono); font-size:11px; color:var(--on-surface-variant);">Loading telemetry...</div>
+        </div>
         <div style="margin-bottom:16px; padding:12px; border:2px solid var(--border-color); background:var(--surface-container-low); border-radius:8px;">
           <div style="font-family:var(--font-headline); font-size:13px; font-weight:800; text-transform:uppercase; margin-bottom:8px;">BYOC Importer Wizard</div>
           <textarea id="als-byoc-source" class="form-input" rows="4" placeholder="Paste a single topic, bullet list, syllabus excerpt, or goal prompt..." style="width:100%; box-sizing:border-box;"></textarea>
@@ -4643,7 +4761,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
           <select id="settings-theme-preset" class="form-input" onchange="previewThemePreset(this.value)">
             <option value="slate-clean">Modern Slate (Tech Minimal Dark) [Default]</option>
             <option value="editorial-paper">Clean Editorial (Warm Cream &amp; Ink)</option>
-            <option value="cyber-obsidian">Cyber Obsidian (Deep Black)</option>
+            <option value="midnight-neon">Midnight Neon (High Contrast Dark)</option>
             <option value="nordic-frost">Nordic Frost (Clean Ice Blue)</option>
             <option value="warm-amber">Warm Amber (Classic Terminal)</option>
             <option value="solarized-ink">Solarized Ink (Warm Daylight)</option>
@@ -4667,7 +4785,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
           </label>
         </div>
 
-        <!-- System Design Studio Updates & Maintenance Section -->
+        <!-- Agentic Learning Studio Updates & Maintenance Section -->
         <div id="settings-updates-section" style="margin-top:16px; padding:12px; border:2px solid var(--border-color); background:var(--surface-container-low);">
           <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
             <div>
@@ -4675,7 +4793,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
                 Studio Updates &amp; Version
               </div>
               <div style="font-family:var(--font-mono); font-size:11px; color:var(--on-surface-variant); margin-top:2px;">
-                Installed Version: <strong id="settings-installed-version" style="color:var(--on-primary-container); background:var(--primary-container); border:1px solid var(--border-color); padding:1px 6px; border-radius:3px; font-weight:700;">v4.3.0</strong>
+                Installed Version: <strong id="settings-installed-version" style="color:var(--on-primary-container); background:var(--primary-container); border:1px solid var(--border-color); padding:1px 6px; border-radius:3px; font-weight:700;">v5.0.0</strong>
               </div>
             </div>
             <button type="button" class="btn-ghost" id="btn-check-updates" onclick="checkForUpdates(true)" style="padding:4px 8px; font-size:10px; display:inline-flex; align-items:center; gap:4px;">
@@ -4684,11 +4802,11 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
             </button>
           </div>
           <div id="settings-update-status" style="font-family:var(--font-mono); font-size:11px; color:var(--on-surface-variant); line-height:1.4;">
-            Updates are strictly on-demand. All user progress, notes, and ADRs are preserved during updates.
+            Updates are strictly on-demand. All user progress, notes, and mastery logs are preserved during updates.
           </div>
           <div id="settings-update-command-box" style="margin-top:8px; display:none;">
             <div style="display:flex; align-items:center; gap:6px; background:var(--surface-container-high); border:1px solid var(--border-color); padding:4px 8px;">
-              <code id="settings-update-cmd" style="font-family:var(--font-mono); font-size:10.5px; font-weight:700; color:var(--primary); overflow-x:auto; white-space:nowrap; flex:1; scrollbar-width:none;">curl -fsSL https://raw.githubusercontent.com/alph-a07/system-design-studio/main/update.sh | bash</code>
+              <code id="settings-update-cmd" style="font-family:var(--font-mono); font-size:10.5px; font-weight:700; color:var(--primary); overflow-x:auto; white-space:nowrap; flex:1; scrollbar-width:none;">als update</code>
               <button type="button" class="btn-ghost" style="padding:2px 6px; font-size:10px;" onclick="copyUpdateCommand(this)">Copy</button>
             </div>
           </div>
@@ -5411,14 +5529,22 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       applyThemePreset(savedPreset);
     }
 
+    function isLightThemePreset(preset) {
+      return preset === 'editorial-paper' || preset === 'solarized-ink';
+    }
+
     function previewThemePreset(preset) {
       if (!preset) return;
+      if (preset === 'cyber-obsidian') preset = 'midnight-neon';
       document.documentElement.setAttribute('data-theme-preset', preset);
-      const isDark = (preset !== 'editorial-paper');
+      document.documentElement.setAttribute('data-theme', preset);
+      const isDark = !isLightThemePreset(preset);
       if (isDark) {
         document.documentElement.classList.add('dark');
+        document.documentElement.classList.remove('light');
       } else {
         document.documentElement.classList.remove('dark');
+        document.documentElement.classList.add('light');
       }
 
       // Propagate live preview to active iframes
@@ -5434,9 +5560,15 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         }
         if (iframe && iframe.contentDocument) {
           try {
-            if (isDark) iframe.contentDocument.documentElement.classList.add('dark');
-            else iframe.contentDocument.documentElement.classList.remove('dark');
+            if (isDark) {
+              iframe.contentDocument.documentElement.classList.add('dark');
+              iframe.contentDocument.documentElement.classList.remove('light');
+            } else {
+              iframe.contentDocument.documentElement.classList.remove('dark');
+              iframe.contentDocument.documentElement.classList.add('light');
+            }
             iframe.contentDocument.documentElement.setAttribute('data-theme-preset', preset);
+            iframe.contentDocument.documentElement.setAttribute('data-theme', preset);
           } catch (e) {}
         }
       });
@@ -5444,9 +5576,10 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     function applyThemePreset(preset) {
       if (!preset) return;
+      if (preset === 'cyber-obsidian') preset = 'midnight-neon';
       previewThemePreset(preset);
       localStorage.setItem('sds_theme_preset', preset);
-      localStorage.setItem('sds_theme', preset === 'editorial-paper' ? 'light' : 'dark');
+      localStorage.setItem('sds_theme', isLightThemePreset(preset) ? 'light' : 'dark');
     }
 
     function revertSettings() {
@@ -5484,7 +5617,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
 
         // Update nav active project label & select
         const m = globalStatus.manifest || {};
-        const instName = m.instanceName || 'Project Instance';
+        const instName = m.courseTitle || m.projectName || m.instanceName || 'Project Instance';
         const navNamePill = document.getElementById('nav-active-project-name');
         if (navNamePill) navNamePill.innerText = instName;
         const curProjTitle = document.getElementById('curriculum-view-project-title');
@@ -5568,11 +5701,11 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
                 </span>
                 <span class="git-branch-tag">
                   <span class="material-symbols-outlined" style="font-size:13px; margin-right:2px; vertical-align:-2px;">fork_right</span>
-                  ${p.gitBranch || 'main'}
+                  ${escapeHtml((p.gitBranch && p.gitBranch !== 'unknown') ? p.gitBranch : 'local')}
                 </span>
               </div>
-              <h2 class="project-title">${p.name}</h2>
-              <div class="project-track">${p.track || 'Distributed Systems & Networking'}</div>
+              <h2 class="project-title">${escapeHtml(p.name)}</h2>
+              <div class="project-track">${p.domainPack ? `<span style="background:var(--surface-container-high); border:1px solid var(--border-color); padding:1px 6px; border-radius:3px; font-family:var(--font-mono); font-size:10px; margin-right:6px;">${escapeHtml(p.domainPack)}</span>` : ''}${(p.track && p.track !== p.domainPack) ? escapeHtml(p.track) : (!p.domainPack ? escapeHtml(p.track || 'Adaptive Mastery Track') : '')}</div>
               
               <div class="progress-metric-text">
                 <span>PROGRESS</span>
@@ -5679,32 +5812,131 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       }
     }
 
-    function openNewProjectModal() {
+    function toggleNewProjectTrackVisibility() {
+      const starterEl = document.getElementById('new-project-starter');
+      const trackGroup = document.getElementById('new-project-track-group');
+      if (trackGroup && starterEl) {
+        trackGroup.style.display = starterEl.value ? 'none' : 'block';
+      }
+    }
+
+    async function openNewProjectModal() {
       openModal('new-project-modal');
+      const starterSel = document.getElementById('new-project-starter');
+      if (starterSel && starterSel.options.length <= 1) {
+        try {
+          const packs = await alsFetchJson('/api/onboard/starters');
+          if (Array.isArray(packs) && packs.length) {
+            starterSel.innerHTML = '<option value="">System Design Roadmap (Default Track Selector Below)</option>' +
+              packs.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.title)} (${p.topics} topics)</option>`).join('');
+          }
+        } catch (e) {}
+      }
+      toggleNewProjectTrackVisibility();
     }
 
     async function handleCreateProject(event) {
       event.preventDefault();
       const name = document.getElementById('new-project-name').value;
       const track = document.getElementById('new-project-track').value;
+      const starter = (document.getElementById('new-project-starter')?.value || '').trim();
       const path = document.getElementById('new-project-path').value;
 
       try {
         const res = await fetch('/api/projects/create', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, track, path })
+          body: JSON.stringify({ name, track, starter, path })
         });
         if (res.ok) {
           closeModal('new-project-modal');
           showToast('New workspace initialized');
           refreshData();
         } else {
-          alert('Failed to initialize workspace. Please check path and permissions.');
+          const err = await res.json().catch(() => ({}));
+          alert('Failed to initialize workspace: ' + (err.error || 'Please check path and permissions.'));
         }
       } catch (e) {
         alert('Failed to initialize workspace');
       }
+    }
+
+    function escJsArg(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    // Normalize both v5 manifests (tiers[] -> clusters[] -> topics[]) and v4 manifests (curriculum.clusters[])
+    function normalizeManifestData(manifest) {
+      const m = manifest || {};
+      const curriculum = m.curriculum || {};
+      const tiers = [];
+      let allClusters = [];
+      let activeTopicId = curriculum.activeTopicId || m.activeTopicId || null;
+
+      if (Array.isArray(m.tiers) && m.tiers.length > 0) {
+        m.tiers.forEach((tier, tIdx) => {
+          const tid = tier.tierId || (`tier.${tier.tierNumber ?? tIdx}`);
+          const clusters = (tier.clusters || []).map((c, cIdx) => {
+            const cCode = c.code || (c.title?.match(/\[([^\]]+)\]/) || [])[1] || `${tIdx + 1}.${cIdx + 1}`;
+            const topics = (c.topics || []).map((t) => {
+              const id = t.topicId || t.id || '';
+              const completed = Boolean(t.completed) || t.status === 'completed' || t.status === 'verified';
+              return { ...t, id, completed };
+            });
+            return { ...c, tierId: tid, code: cCode, topics };
+          });
+          allClusters = allClusters.concat(clusters);
+          const palette = ['#ffcc00', '#dc2626', '#0055ff', '#059669', '#7c3aed'];
+          const textPalette = ['#1a1a1a', '#ffffff', '#ffffff', '#ffffff', '#ffffff'];
+          tiers.push({
+            id: tid,
+            meta: {
+              code: `T${tier.tierNumber ?? (tIdx + 1)}`,
+              name: tier.title || tier.name || `Tier ${tIdx + 1}`,
+              subtitle: tier.description || tier.subtitle || 'Adaptive Curriculum Tier',
+              level: (m.domainPack || 'BYOC').toUpperCase(),
+              color: palette[tIdx % palette.length],
+              textColor: textPalette[tIdx % textPalette.length]
+            },
+            name: tier.title || tier.name || `Tier ${tIdx + 1}`,
+            clusters
+          });
+        });
+      } else {
+        allClusters = (curriculum.clusters || []).map((c) => {
+          const topics = (c.topics || []).map((t) => {
+            const id = t.topicId || t.id || '';
+            const completed = Boolean(t.completed) || t.status === 'completed' || t.status === 'verified';
+            return { ...t, id, completed };
+          });
+          return { ...c, topics };
+        });
+        const grouped = {};
+        allClusters.forEach(c => {
+          const tierId = c.tierId || 'tier.0';
+          if (!grouped[tierId]) {
+            const meta = getTierMeta(tierId);
+            grouped[tierId] = { id: tierId, meta, name: meta.name, clusters: [] };
+          }
+          grouped[tierId].clusters.push(c);
+        });
+        Object.values(grouped).forEach(g => tiers.push(g));
+      }
+
+      if (!activeTopicId) {
+        for (const c of allClusters) {
+          const pending = (c.topics || []).find(t => !t.completed);
+          if (pending) { activeTopicId = pending.id; break; }
+        }
+      }
+
+      return {
+        isV5: Array.isArray(m.tiers) && m.tiers.length > 0,
+        domainPack: m.domainPack || '',
+        tiers,
+        clusters: allClusters,
+        activeTopicId
+      };
     }
 
     // Render Curriculum Syllabus (Single Unified View with State Preservation)
@@ -5721,36 +5953,91 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       container.innerHTML = '';
 
-      const curriculum = manifest.curriculum || {};
-      const clusters = curriculum.clusters || [];
-      const activeTopicId = curriculum.activeTopicId;
+      const norm = normalizeManifestData(manifest);
+      const clusters = norm.clusters;
+      const activeTopicId = norm.activeTopicId;
 
       if (!clusters.length) {
         container.innerHTML = '<div style="padding:40px; text-align:center; font-family:var(--font-mono);">No curriculum clusters loaded yet.</div>';
         return;
       }
 
-      // Compute global tier stats for Tier Jump Navigation Bar
-      const globalTierStats = {};
-      clusters.forEach(c => {
-        const tid = c.tierId || 'tier.0';
-        if (!globalTierStats[tid]) globalTierStats[tid] = { verified: 0, total: 0 };
-        (c.topics || []).forEach(t => {
-          globalTierStats[tid].total++;
-          if (t.status === 'completed' || t.status === 'verified') {
-            globalTierStats[tid].verified++;
-          }
-        });
-      });
-
-      // Update Tier Jump Bar pills
-      ['0', '1', '2', '3', '4'].forEach(n => {
-        const el = document.getElementById(`tier-jump-count-${n}`);
-        if (el) {
-          const stats = globalTierStats[`tier.${n}`] || { verified: 0, total: 0 };
-          el.innerText = `${stats.verified}/${stats.total}`;
+      // Sync Track selector dynamically for BYOC / domain-pack workspaces
+      const isSysDesign = (!norm.isV5) || norm.domainPack === 'system-design';
+      const trackSelect = document.getElementById('curriculum-track-select');
+      if (trackSelect) {
+        if (isSysDesign) {
+          trackSelect.innerHTML = [
+            `<option value="all">All Modules (${clusters.length} Clusters)</option>`,
+            '<option value="interview-sprint">Track: Senior Interview Sprint (15)</option>',
+            '<option value="distributed-core">Track: Distributed Systems (T0 &amp; T2)</option>',
+            '<option value="mobile-offline">Track: Mobile &amp; Offline-First (T0 &amp; T3)</option>'
+          ].join('');
+          trackSelect.value = ['all', 'interview-sprint', 'distributed-core', 'mobile-offline'].includes(currentTrackFilter) ? currentTrackFilter : 'all';
+        } else {
+          trackSelect.innerHTML = `<option value="all">All Modules (${clusters.length} Clusters)</option>`;
+          currentTrackFilter = 'all';
+          trackSelect.value = 'all';
         }
-      });
+      }
+
+      // Sync Quick Tags dynamically for the active domain
+      const hintsRow = document.getElementById('search-hints-row');
+      if (hintsRow) {
+        if (isSysDesign) {
+          const sdTags = [['transport','#transport'],['database','#database'],['consensus','#consensus'],['cache','#cache'],['mobile','#mobile'],['invariant','#invariants'],['0.1','#0.1'],['2.1','#2.1']];
+          hintsRow.innerHTML = '<span style="font-weight:700; opacity:0.65;">QUICK TAGS:</span>' + sdTags.map(([q, lbl]) => `<button class="tag-hint-link" onclick="applySearchTag('${escJsArg(q)}')">${escapeHtml(lbl)}</button>`).join('<span style="opacity:0.35;">·</span>');
+        } else {
+          const dynTags = [];
+          const seenT = new Set();
+          clusters.forEach(c => {
+            const cleanTitle = (c.title || '').replace(/^\d+(?:\.\d+)?\.?\s*(?:\[[^\]]+\]\s*)?/, '').trim();
+            const firstWord = (cleanTitle.split(/[\s,/&:-]+/).find(w => w.length >= 4) || '').toLowerCase();
+            if (firstWord && !seenT.has(firstWord) && dynTags.length < 5) {
+              seenT.add(firstWord);
+              dynTags.push([firstWord, `#${firstWord}`]);
+            }
+          });
+          clusters.slice(0, 2).forEach(c => {
+            if (c.code && !seenT.has(c.code)) {
+              seenT.add(c.code);
+              dynTags.push([c.code, `#${c.code}`]);
+            }
+          });
+          if (dynTags.length) {
+            hintsRow.innerHTML = '<span style="font-weight:700; opacity:0.65;">QUICK TAGS:</span>' + dynTags.map(([q, lbl]) => `<button class="tag-hint-link" onclick="applySearchTag('${escJsArg(q)}')">${escapeHtml(lbl)}</button>`).join('<span style="opacity:0.35;">·</span>');
+          } else {
+            hintsRow.innerHTML = '';
+          }
+        }
+      }
+
+      // Dynamically render Tier Quick-Jump Bar pills from manifest tiers
+      const jumpBar = document.getElementById('tier-jump-bar');
+      if (jumpBar) {
+        const dotColors = ['#ffcc00', '#dc2626', '#0055ff', '#059669', '#8b5cf6'];
+        let jumpHtml = `
+          <button class="tier-jump-btn ${currentTierFilter === 'all' ? 'active' : ''}" data-tier="all" onclick="setTierFilter('all', this)" title="Show all curriculum tiers">
+            <span class="material-symbols-outlined" style="font-size:14px;">apps</span>
+            <span>All Tiers</span>
+          </button>`;
+        norm.tiers.forEach((tier, tIdx) => {
+          let tTotal = 0, tVerified = 0;
+          tier.clusters.forEach(c => (c.topics || []).forEach(t => { tTotal++; if (t.completed) tVerified++; }));
+          const nameParts = tier.meta.name.split(/[—:]/).map(s => s.trim()).filter(Boolean);
+          const candidateDesc = nameParts.length > 1 ? nameParts[1].replace(/\s*\(.*?\)\s*/g, ' ').trim() : nameParts[0].replace(/^Tier\s*\d+\s*/i, '').trim();
+          const pillTitle = (candidateDesc && candidateDesc.toLowerCase() !== tier.meta.code.toLowerCase())
+            ? `${tier.meta.code}: ${candidateDesc}`
+            : tier.meta.code;
+          jumpHtml += `
+            <button class="tier-jump-btn ${currentTierFilter === tier.id ? 'active' : ''}" data-tier="${escapeHtml(tier.id)}" onclick="setTierFilter('${escJsArg(tier.id)}', this)" title="${escapeHtml(tier.meta.name)}">
+              <span class="tier-level-dot" style="background:${dotColors[tIdx % dotColors.length]};"></span>
+              <span>${escapeHtml(pillTitle)}</span>
+              <span class="tier-jump-count">${tVerified}/${tTotal}</span>
+            </button>`;
+        });
+        jumpBar.innerHTML = jumpHtml;
+      }
 
       // Find active topic for living focus strip
       let activeTopicObj = null;
@@ -5785,43 +6072,28 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         }
       }
 
-      // Group clusters into Tiers with Track and Tier filters
-      const tiersMap = {};
-      clusters.forEach(c => {
-        const tierId = c.tierId || 'tier.0';
-        const clusterCode = c.code || (c.title?.match(/\[([^\]]+)\]/) || [])[1] || (c.id || '').replace('cluster.', '');
-
-        // Track filter checks
-        if (currentTrackFilter === 'interview-sprint') {
-          if (!CANONICAL_TRACKS['interview-sprint'].includes(clusterCode)) return;
-        } else if (currentTrackFilter === 'distributed-core') {
-          if (!CANONICAL_TRACKS['distributed-core'].includes(tierId)) return;
-        } else if (currentTrackFilter === 'mobile-offline') {
-          if (!CANONICAL_TRACKS['mobile-offline'].includes(tierId)) return;
+      // Filter Tiers & Clusters
+      const tiersList = [];
+      norm.tiers.forEach(tier => {
+        const filteredClusters = [];
+        tier.clusters.forEach(c => {
+          const clusterCode = c.code || (c.title?.match(/\[([^\]]+)\]/) || [])[1] || (c.id || '').replace('cluster.', '');
+          if (currentTrackFilter === 'interview-sprint' && !CANONICAL_TRACKS['interview-sprint'].includes(clusterCode)) return;
+          if (currentTrackFilter === 'distributed-core' && !CANONICAL_TRACKS['distributed-core'].includes(tier.id)) return;
+          if (currentTrackFilter === 'mobile-offline' && !CANONICAL_TRACKS['mobile-offline'].includes(tier.id)) return;
+          if (currentTierFilter !== 'all' && tier.id !== currentTierFilter) return;
+          filteredClusters.push(c);
+        });
+        if (filteredClusters.length > 0) {
+          tiersList.push({ ...tier, clusters: filteredClusters });
         }
-
-        // Tier filter checks
-        if (currentTierFilter !== 'all' && tierId !== currentTierFilter) {
-          return;
-        }
-
-        if (!tiersMap[tierId]) {
-          const meta = getTierMeta(tierId);
-          tiersMap[tierId] = {
-            id: tierId,
-            meta: meta,
-            name: meta.name,
-            clusters: []
-          };
-        }
-        tiersMap[tierId].clusters.push(c);
       });
 
       let totalTopicsCount = 0;
       let totalVerifiedCount = 0;
       let totalMatchingTopics = 0;
 
-      Object.values(tiersMap).forEach((tier, idx) => {
+      tiersList.forEach((tier, idx) => {
         let tierTopicsCount = 0;
         let tierVerifiedCount = 0;
         let tierHasSearchMatch = false;
@@ -5845,7 +6117,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
             tierTopicsCount++;
             totalTopicsCount++;
             clusterTopicsCount++;
-            const isCompleted = (t.status === 'completed' || t.status === 'verified');
+            const isCompleted = Boolean(t.completed);
             const isActive = (t.id === activeTopicId);
             if (isCompleted) {
               tierVerifiedCount++;
@@ -5861,8 +6133,10 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
 
             if (currentSearchTerm) {
               const fullSearchSpace = (
-                t.title + ' ' +
+                (t.title || '') + ' ' +
                 (t.id || '') + ' ' +
+                (t.epistemicType || '') + ' ' +
+                (t.recommendedWidget || '') + ' ' +
                 topicCode + ' ' +
                 clusterCode + ' ' +
                 cleanTitle + ' ' +
@@ -5880,35 +6154,43 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
             totalMatchingTopics++;
 
             let statusBadge = '';
-            const safeTitle = (t.title || '').replace(/'/g, "\\'");
+            const safeId = escJsArg(t.id);
+            const safeTitle = escJsArg(t.title || t.id);
+            const safeClusterId = escJsArg(cluster.id || clusterCode);
+            const topicLessonArtifact = t.lessonArtifact || '';
+            const safeArtifact = escJsArg(topicLessonArtifact);
+
             if (isCompleted) {
-              statusBadge = `<button type="button" class="status-pill status-completed" onclick="openTopicStatusMenu(event, '${t.id}', 'verified', '${safeTitle}')" title="Status: Verified (Click to change)"><span class="material-symbols-outlined" style="font-size:13px;">check_circle</span><span>VERIFIED</span><span class="material-symbols-outlined status-caret">arrow_drop_down</span></button>`;
+              statusBadge = `<button type="button" class="status-pill status-completed" onclick="openTopicStatusMenu(event, '${safeId}', 'verified', '${safeTitle}')" title="Status: Verified (Click to change)"><span class="material-symbols-outlined" style="font-size:13px;">check_circle</span><span>VERIFIED</span><span class="material-symbols-outlined status-caret">arrow_drop_down</span></button>`;
             } else if (isActive) {
-              statusBadge = `<button type="button" class="status-pill status-active" onclick="openTopicStatusMenu(event, '${t.id}', 'in_progress', '${safeTitle}')" title="Status: Active Focus (Click to change)"><span class="material-symbols-outlined" style="font-size:13px;">pending</span><span>ACTIVE</span><span class="material-symbols-outlined status-caret">arrow_drop_down</span></button>`;
+              statusBadge = `<button type="button" class="status-pill status-active" onclick="openTopicStatusMenu(event, '${safeId}', 'in_progress', '${safeTitle}')" title="Status: Active Focus (Click to change)"><span class="material-symbols-outlined" style="font-size:13px;">pending</span><span>ACTIVE</span><span class="material-symbols-outlined status-caret">arrow_drop_down</span></button>`;
             } else {
-              statusBadge = `<button type="button" class="status-pill status-unseen" onclick="openTopicStatusMenu(event, '${t.id}', 'not_started', '${safeTitle}')" title="Status: Unseen (Click to change)"><span class="material-symbols-outlined" style="font-size:13px;">radio_button_unchecked</span><span>UNSEEN</span><span class="material-symbols-outlined status-caret">arrow_drop_down</span></button>`;
+              statusBadge = `<button type="button" class="status-pill status-unseen" onclick="openTopicStatusMenu(event, '${safeId}', 'not_started', '${safeTitle}')" title="Status: Unseen (Click to change)"><span class="material-symbols-outlined" style="font-size:13px;">radio_button_unchecked</span><span>UNSEEN</span><span class="material-symbols-outlined status-caret">arrow_drop_down</span></button>`;
             }
 
-            const topicLessonArtifact = t.lessonArtifact || '';
+            const estPill = t.estimatedMinutes ? `<span style="font-family:var(--font-mono); font-size:10px; color:var(--on-surface-variant); border:1px solid var(--border-color); padding:1px 5px; border-radius:3px;">${t.estimatedMinutes}m</span>` : '';
+            const bridgePill = t.isBridge ? `<span style="font-family:var(--font-mono); font-size:9.5px; font-weight:700; background:var(--primary-container); color:var(--on-primary-container); padding:1px 5px; border-radius:3px;">BRIDGE</span>` : '';
 
             topicsHtml += `
               <div class="topic-list-row ${isActive ? 'active-focus-row' : ''}">
                 <div class="topic-left">
-                  <span class="topic-index-badge" onclick="copyAgentCommand('/als-teach ${t.id}')" title="Topic Code ${topicCode} (Click to copy /als-teach command)">${topicCode}</span>
+                  <span class="topic-index-badge" onclick="copyAgentCommand('/als-teach ${safeId}')" title="Topic Code ${escapeHtml(topicCode)} (Click to copy /als-teach command)">${escapeHtml(topicCode)}</span>
                   ${statusBadge}
-                  <span class="topic-title-text" title="${t.title}">${t.title}</span>
+                  <span class="topic-title-text" title="${escapeHtml(t.title)}">${escapeHtml(t.title)}</span>
+                  ${bridgePill}
+                  ${estPill}
                   ${isActive ? '<span class="active-focus-pill" style="margin-left:6px;"><span class="material-symbols-outlined" style="font-size:11px;">my_location</span>ACTIVE FOCUS</span>' : ''}
                 </div>
                 <div class="topic-actions">
-                  <button class="btn-ghost" onclick="openLessonModal('${t.id}', '${t.title.replace(/'/g, "\\\\'")}', '${topicLessonArtifact.replace(/'/g, "\\\\'")}')" title="Open Lesson">
+                  <button class="btn-ghost" onclick="openLessonModal('${safeId}', '${safeTitle}', '${safeArtifact}')" title="Open Lesson">
                     <span class="material-symbols-outlined" style="font-size:13px;">play_circle</span>
                     <span>Lesson</span>
                   </button>
-                  <button class="btn-ghost" onclick="openTopicNote('${cluster.id}', '${t.id}', '${t.title.replace(/'/g, "\\\\'")}')" title="Open Notes">
+                  <button class="btn-ghost" onclick="openTopicNote('${safeClusterId}', '${safeId}', '${safeTitle}')" title="Open Notes">
                     <span class="material-symbols-outlined" style="font-size:13px;">edit_note</span>
                     <span>Notes</span>
                   </button>
-                  ${isCompleted ? `<button class="btn-ghost" onclick="openADRModal('${t.id}')" title="View Verified ADR"><span class="material-symbols-outlined" style="font-size:13px;">gavel</span><span>ADR</span></button>` : ''}
+                  ${isCompleted ? `<button class="btn-ghost" onclick="openADRModal('${safeId}', '${safeTitle}')" title="View Mastery Record"><span class="material-symbols-outlined" style="font-size:13px;">gavel</span><span>Log</span></button>` : ''}
                 </div>
               </div>
             `;
@@ -5920,8 +6202,8 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
               <div class="cluster-box">
                 <div class="cluster-header">
                   <div style="display:flex; align-items:center; gap:8px; min-width:0;">
-                    <span class="cluster-code-pill">${clusterCode}</span>
-                    <span class="cluster-name" title="${cleanTitle}">${cleanTitle}</span>
+                    <span class="cluster-code-pill">${escapeHtml(clusterCode)}</span>
+                    <span class="cluster-name" title="${escapeHtml(cleanTitle)}">${escapeHtml(cleanTitle)}</span>
                   </div>
                   <div class="cluster-meta-right">
                     <div class="cluster-progress-micro-bar" title="${clusterVerifiedCount}/${clusterTopicsCount} Verified (${clusterPct}%)">
@@ -5936,7 +6218,6 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
           }
         });
 
-        // Determine open state: preserve existing, open on search match, or default open first tier
         const shouldBeOpen = (currentSearchTerm && tierHasSearchMatch) ||
                              (wasRenderedBefore ? openTierIds.has(tierElId) : (idx === 0)) ||
                              (currentTierFilter !== 'all');
@@ -5946,22 +6227,22 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         const meta = tier.meta;
 
         tierEl.innerHTML = `
-          <div class="tier-header" onclick="toggleTier('${tier.id}')">
+          <div class="tier-header" onclick="toggleTier('${escJsArg(tier.id)}')">
             <div style="display:flex; align-items:center; gap:12px; min-width:0;">
-              <span class="material-symbols-outlined tier-chevron-icon" id="tier-chevron-${tier.id}">${shouldBeOpen ? 'expand_more' : 'chevron_right'}</span>
+              <span class="material-symbols-outlined tier-chevron-icon" id="tier-chevron-${escapeHtml(tier.id)}">${shouldBeOpen ? 'expand_more' : 'chevron_right'}</span>
               <div style="min-width:0;">
                 <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                  <span class="tier-title">${meta.name}</span>
-                  <span class="tier-level-badge" style="background-color:${meta.color}; color:${meta.textColor || '#ffffff'};">${meta.level}</span>
+                  <span class="tier-title">${escapeHtml(meta.name)}</span>
+                  <span class="tier-level-badge" style="background-color:${meta.color}; color:${meta.textColor || '#ffffff'};">${escapeHtml(meta.level)}</span>
                 </div>
-                <div class="tier-subtitle">${meta.subtitle}</div>
+                <div class="tier-subtitle">${escapeHtml(meta.subtitle)}</div>
               </div>
             </div>
             <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
               <span class="tier-badge">${tierVerifiedCount} / ${tierTopicsCount} Verified (${tierPct}%)</span>
             </div>
           </div>
-          <div class="tier-content" id="tier-content-${tier.id}">
+          <div class="tier-content" id="tier-content-${escapeHtml(tier.id)}">
             ${clustersHtml || '<div style="font-family:var(--font-mono); font-size:12px; color:var(--on-surface-variant); padding:10px;">No topics matching active filter.</div>'}
           </div>
         `;
@@ -6171,7 +6452,10 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
     function closeLessonModal() {
       closeModal('lesson-modal');
       const iframe = document.getElementById('lesson-modal-iframe');
-      if (iframe) iframe.src = '';
+      if (iframe) {
+        iframe.removeAttribute('srcdoc');
+        iframe.src = '';
+      }
       const box = document.getElementById('lesson-modal-box');
       if (box) box.classList.remove('is-fullscreen');
       const icon = document.getElementById('lesson-fullscreen-icon');
@@ -6194,18 +6478,42 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       const isDark = document.documentElement.classList.contains('dark');
       const activePreset = localStorage.getItem('sds_theme_preset') || 'slate-clean';
+      const lessonUrl = `/api/lesson?path=${encodeURIComponent(currentLessonContext.htmlPath)}&theme=${isDark ? 'dark' : 'light'}&preset=${encodeURIComponent(activePreset)}`;
+      iframe.removeAttribute('srcdoc');
       iframe.onload = () => {
         try {
           if (iframe.contentDocument && iframe.contentDocument.body) {
-            if (isDark) iframe.contentDocument.documentElement.classList.add('dark');
-            else iframe.contentDocument.documentElement.classList.remove('dark');
+            if (isDark) {
+              iframe.contentDocument.documentElement.classList.add('dark');
+              iframe.contentDocument.documentElement.classList.remove('light');
+            } else {
+              iframe.contentDocument.documentElement.classList.remove('dark');
+              iframe.contentDocument.documentElement.classList.add('light');
+            }
             iframe.contentDocument.documentElement.setAttribute('data-theme-preset', activePreset);
+            iframe.contentDocument.documentElement.setAttribute('data-theme', activePreset);
             injectHighlightStylesIntoDoc(iframe.contentDocument);
             loadAndApplyHighlights(currentLessonContext.htmlPath, iframe.contentDocument.body, 'lesson');
           }
         } catch (e) {}
       };
-      iframe.src = `/api/lesson?path=${encodeURIComponent(currentLessonContext.htmlPath)}&theme=${isDark ? 'dark' : 'light'}&preset=${encodeURIComponent(activePreset)}`;
+      try {
+        const probe = await fetch(lessonUrl, { method: 'GET' });
+        if (probe.ok) {
+          iframe.src = lessonUrl;
+        } else {
+          const safeCmd = `/als-teach ${currentLessonContext.topicId || ''}`.trim();
+          const bg = getComputedStyle(document.documentElement).getPropertyValue('--surface') || '#0f172a';
+          const fg = getComputedStyle(document.documentElement).getPropertyValue('--on-surface') || '#f8fafc';
+          const card = getComputedStyle(document.documentElement).getPropertyValue('--surface-container') || '#1e293b';
+          const border = getComputedStyle(document.documentElement).getPropertyValue('--border-color') || '#334155';
+          const accent = getComputedStyle(document.documentElement).getPropertyValue('--primary-container') || '#ffcc00';
+          const onAccent = getComputedStyle(document.documentElement).getPropertyValue('--on-primary-container') || '#1a1a1a';
+          iframe.srcdoc = `<!DOCTYPE html><html><body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:${bg};color:${fg};font-family:system-ui,-apple-system,sans-serif;padding:24px;box-sizing:border-box;"><div style="max-width:520px;background:${card};border:2px solid ${border};border-radius:10px;padding:24px;text-align:left;"><div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-bottom:8px;">Lesson Artifact Not Authored Yet</div><h2 style="margin:0 0 8px 0;font-size:20px;">${escapeHtml(currentLessonContext.title || currentLessonContext.topicId)}</h2><p style="margin:0 0 16px 0;font-size:14px;line-height:1.6;opacity:.88;">Interactive HTML lessons are crafted live by <code>als-lesson-crafter</code> and verified by <code>als-pedagogy-auditor</code> when you start this topic.</p><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><code style="padding:8px 12px;border-radius:6px;background:${bg};border:1px solid ${border};font-family:ui-monospace,monospace;font-size:13px;font-weight:700;">${escapeHtml(safeCmd)}</code><button onclick="navigator.clipboard && navigator.clipboard.writeText('${escJsArg(safeCmd)}'); this.innerText='Copied!';" style="padding:8px 14px;border-radius:6px;border:2px solid ${border};background:${accent};color:${onAccent};font-weight:800;font-size:12px;cursor:pointer;">Copy Command</button></div></div></body></html>`;
+        }
+      } catch (e) {
+        iframe.src = lessonUrl;
+      }
     }
 
     async function openLessonModal(topicId, title, explicitArtifact = '') {
@@ -6220,6 +6528,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       const allLessons = globalStatus?.lessons || [];
       const cleanId = (topicId || '').replace(/^topic\./, '');
       const dashedId = cleanId.replace(/\./g, '-');
+      const titleSlug = (title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
       // Check explicit artifact (convert any .md to .html)
       if (explicitArtifact) {
@@ -6230,14 +6539,17 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         }
       }
 
-      // Check all lessons in directory
+      // Check all lessons in directory by ID or title slug
       allLessons.forEach(l => {
-        const fname = l.filename || '';
+        const fname = (l.filename || '').toLowerCase();
         const lpath = l.path || l.filename;
-        if (fname.includes(cleanId) || fname.includes(dashedId)) {
-          if (fname.endsWith('.html') && !currentLessonContext.htmlPath) {
-            currentLessonContext.htmlPath = lpath;
-          }
+        if (!fname.endsWith('.html') || currentLessonContext.htmlPath) return;
+        if (
+          (cleanId && fname.includes(cleanId.toLowerCase())) ||
+          (dashedId && fname.includes(dashedId.toLowerCase())) ||
+          (titleSlug && titleSlug.length >= 6 && fname.includes(titleSlug))
+        ) {
+          currentLessonContext.htmlPath = lpath;
         }
       });
 
@@ -8135,36 +8447,44 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       }
     }
 
-    // ADR Decisions Modal (with Topic Filtering)
-    async function openADRModal(topicId) {
+    // Mastery Log & ADR Decisions Modal (with Topic Filtering)
+    async function openADRModal(topicId, topicTitle = '') {
       openModal('adr-modal');
       const box = document.getElementById('adr-modal-content');
       const titleEl = document.getElementById('adr-modal-title');
-      box.innerHTML = '<div style="font-family:var(--font-mono);">Loading DECISIONS.md...</div>';
+      box.innerHTML = '<div style="font-family:var(--font-mono);">Loading mastery log...</div>';
       try {
         const res = await fetch('/api/decisions');
+        const logFile = res.headers.get('X-ALS-Log-File') || 'MASTERY-LOG.md';
         const text = await res.text();
         if (topicId) {
-          titleEl.innerText = `ADR Record: ${topicId}`;
-          const blocks = text.split(/(?=## ADR-\\d+:)/);
-          const matched = blocks.find(b => b.includes(topicId) || b.toLowerCase().includes(topicId.toLowerCase().replace('topic.', '')));
+          titleEl.innerText = `Mastery Record: ${topicTitle || topicId}`;
+          const blocks = text.split(/(?=^##\\s+)/m);
+          const normId = topicId.toLowerCase().replace('topic.', '');
+          const matched = blocks.find(b =>
+            b.includes(topicId) ||
+            b.toLowerCase().includes(normId) ||
+            (topicTitle && b.toLowerCase().includes(topicTitle.toLowerCase()))
+          );
           if (matched) {
             box.innerHTML = `
-              <div style="margin-bottom:14px; padding:6px 12px; background:var(--primary-container); border:1px solid var(--border-color); font-family:var(--font-headline); font-size:11px; font-weight:bold; display:flex; justify-content:space-between; align-items:center;">
-                <span>Verified Architecture Decision Record (ADR)</span>
-                <button class="btn-ghost" style="padding:2px 6px; font-size:10px;" onclick="openADRModal()">View All ADRs</button>
+              <div style="margin-bottom:14px; padding:6px 12px; background:var(--primary-container); color:var(--on-primary-container); border:1px solid var(--border-color); font-family:var(--font-headline); font-size:11px; font-weight:bold; display:flex; justify-content:space-between; align-items:center;">
+                <span>Verified Mastery Record (${escapeHtml(logFile)})</span>
+                <button class="btn-ghost" style="padding:2px 6px; font-size:10px; background:var(--surface); color:var(--on-surface);" onclick="openADRModal()">View Full Log</button>
               </div>
               <div>${renderMarkdown(matched)}</div>
             `;
-            loadAndApplyHighlights('DECISIONS.md', box, 'adr');
+            loadAndApplyHighlights(logFile, box, 'adr');
             return;
           }
         }
-        titleEl.innerText = 'Architecture Decision Records (DECISIONS.md)';
+        titleEl.innerText = logFile === 'DECISIONS.md'
+          ? 'Architecture Decision Records (DECISIONS.md)'
+          : 'Mastery Log (MASTERY-LOG.md)';
         box.innerHTML = renderMarkdown(text);
-        loadAndApplyHighlights('DECISIONS.md', box, 'adr');
+        loadAndApplyHighlights(logFile, box, 'adr');
       } catch (e) {
-        box.innerText = 'Failed to load decisions.';
+        box.innerText = 'Failed to load mastery log.';
       }
     }
 
@@ -8804,7 +9124,17 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
     async function openAlsStudio() {
       openModal('als-studio-modal');
-      await Promise.all([alsLoadStarters(), alsLoadPedagogy(), alsLoadInstructions(), alsLoadDag()]);
+      await Promise.all([alsLoadTelemetry(), alsLoadStarters(), alsLoadPedagogy(), alsLoadInstructions(), alsLoadDag()]);
+    }
+    async function alsLoadTelemetry() {
+      const el = document.getElementById('als-telemetry-summary');
+      if (!el) return;
+      const d = await alsFetchJson('/api/telemetry');
+      const sum = d.summary || {};
+      const flags = Array.isArray(sum.flags) ? sum.flags : [];
+      const avgTxt = sum.avgMinutes ? `${sum.avgMinutes}m avg/topic` : 'no timing samples yet';
+      const driftTxt = flags.length ? `⚠ Drift flags: ${flags.map(f => f.type || f).join(', ')}` : '✓ No CX drift detected — pedagogy steady';
+      el.innerHTML = `<div><strong>Completed topics tracked:</strong> ${sum.completedCount || 0} &middot; <strong>Velocity:</strong> ${avgTxt}</div><div style="margin-top:4px;">${escapeHtml(driftTxt)}</div>`;
     }
     async function alsAnalyzeByoc() {
       const el = document.getElementById('als-byoc-result');
@@ -8814,7 +9144,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       const data = await alsFetchJson('/api/onboard/ingest', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) });
       if (data.status === 'error') { el.innerText = 'Ingest failed: ' + (data.message || 'unknown'); return; }
       const cands = (data.topic_candidates || []).map(c => c.title).join(', ');
-      el.innerText = 'Mode: ' + data.input_mode + ' | Candidates: ' + ((data.topic_candidates || []).length) + (cands ? ' — ' + cands : '') + (data.time_budget_hint ? ' | Time hint: ' + data.time_budget_hint + ' min' : '') + '\nNext: run /als-onboard in chat (or `als onboard`) to shape the DAG with als-curriculum-architect, then compile.';
+      el.innerText = 'Mode: ' + data.input_mode + ' | Candidates: ' + ((data.topic_candidates || []).length) + (cands ? ' — ' + cands : '') + (data.time_budget_hint ? ' | Time hint: ' + data.time_budget_hint + ' min' : '') + '\nNext: run /als-onboard in chat to shape the causal DAG with als-curriculum-architect, then compile.';
     }
     async function alsLoadStarters() {
       const sel = document.getElementById('als-starter-select');
@@ -8876,16 +9206,28 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       const wrap = document.getElementById('als-dag');
       const data = await alsFetchJson('/api/curriculum/dag');
       const nodes = data.nodes || [];
-      meta.innerText = (data.domainPack ? 'Pack: ' + data.domainPack + ' · ' : '') + nodes.length + ' topics · ~' + (Math.round((data.remainingMinutes || 0) / 60 * 10) / 10) + 'h remaining';
+      meta.innerText = (data.domainPack ? 'Pack: ' + data.domainPack + ' · ' : '') + nodes.length + ' topics · ~' + (Math.round((data.remainingMinutes || 0) / 60 * 10) / 10) + 'h remaining (click any node to open lesson)';
       if (!nodes.length) { wrap.innerHTML = '<div style="color:var(--on-surface-variant);">No curriculum DAG available for this workspace yet.</div>'; return; }
-      const W = 190, H = 34, GX = 16, GY = 12;
+      const W = 200, H = 36, GX = 18, GY = 14;
       const pos = {};
       nodes.forEach((n, i) => { pos[n.id] = { x: 8 + (i % 3) * (W + GX), y: 8 + Math.floor(i / 3) * (H + GY) }; });
       const rows = Math.max(1, Math.ceil(nodes.length / 3));
       const height = rows * (H + GY) + 16;
       let svg = '<svg width="100%" height="' + height + '" viewBox="0 0 ' + (3 * (W + GX) + 16) + ' ' + height + '">';
-      (data.edges || []).forEach(e => { const a = pos[e.from], b = pos[e.to]; if (a && b) svg += '<line x1="' + (a.x + W / 2) + '" y1="' + (a.y + H) + '" x2="' + (b.x + W / 2) + '" y2="' + b.y + '" stroke="var(--border-color)" stroke-width="1.5"/>'; });
-      nodes.forEach(n => { const p = pos[n.id]; const fill = n.status === 'completed' ? 'var(--primary-container)' : 'var(--surface-container-high)'; svg += '<rect x="' + p.x + '" y="' + p.y + '" width="' + W + '" height="' + H + '" rx="6" fill="' + fill + '" stroke="var(--border-color)"/><text x="' + (p.x + 8) + '" y="' + (p.y + 20) + '" font-size="11" fill="var(--on-surface)">' + String(n.title).slice(0, 26) + '</text>'; });
+      svg += '<defs><marker id="als-dag-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="var(--border-color)"/></marker></defs>';
+      (data.edges || []).forEach(e => { const a = pos[e.from], b = pos[e.to]; if (a && b) svg += '<line x1="' + (a.x + W / 2) + '" y1="' + (a.y + H) + '" x2="' + (b.x + W / 2) + '" y2="' + b.y + '" stroke="var(--on-surface-variant)" stroke-width="1.5" marker-end="url(#als-dag-arrow)"/>'; });
+      nodes.forEach(n => {
+        const p = pos[n.id];
+        const fill = n.status === 'completed' ? 'var(--primary-container)' : 'var(--surface-container-high)';
+        const textFill = n.status === 'completed' ? 'var(--on-primary-container)' : 'var(--on-surface)';
+        const safeId = escJsArg(n.id);
+        const safeTitle = escJsArg(n.title || n.id);
+        const rawTitle = String(n.title || '');
+        const truncTitle = rawTitle.length > 24 ? rawTitle.slice(0, 23).trimEnd() + '…' : rawTitle;
+        svg += '<g style="cursor:pointer" onclick="closeModal(\'als-studio-modal\'); openLessonModal(\'' + safeId + '\', \'' + safeTitle + '\', \'\');">';
+        svg += '<rect x="' + p.x + '" y="' + p.y + '" width="' + W + '" height="' + H + '" rx="6" fill="' + fill + '" stroke="var(--border-color)"/>';
+        svg += '<text x="' + (p.x + 8) + '" y="' + (p.y + 22) + '" font-size="11" font-weight="600" fill="' + textFill + '">' + escapeHtml(truncTitle) + '</text></g>';
+      });
       svg += '</svg>';
       wrap.innerHTML = svg;
     }
@@ -8899,8 +9241,9 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
     // Settings Modal & Updates Engine
     async function openSettingsModal(section = null) {
       openModal('settings-modal');
-      const savedPreset = localStorage.getItem('sds_theme_preset') || 'slate-clean';
-      const savedTheme = localStorage.getItem('sds_theme') || (savedPreset === 'editorial-paper' ? 'light' : 'dark');
+      let savedPreset = localStorage.getItem('sds_theme_preset') || 'slate-clean';
+      if (savedPreset === 'cyber-obsidian') savedPreset = 'midnight-neon';
+      const savedTheme = localStorage.getItem('sds_theme') || (isLightThemePreset(savedPreset) ? 'light' : 'dark');
       const presetSelect = document.getElementById('settings-theme-preset');
       if (presetSelect) presetSelect.value = savedPreset;
 
@@ -8919,10 +9262,11 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
           document.getElementById('settings-notes-dir').value = p.notesDir || 'notes';
           document.getElementById('settings-auto-notes').checked = (p.autoGenerateNotes !== false);
           if (p.artifactStyle) {
-            if (presetSelect) presetSelect.value = p.artifactStyle;
+            const pStyle = p.artifactStyle === 'cyber-obsidian' ? 'midnight-neon' : p.artifactStyle;
+            if (presetSelect) presetSelect.value = pStyle;
             if (currentSettingsDraft) {
-              currentSettingsDraft.themePreset = p.artifactStyle;
-              currentSettingsDraft.themeMode = (p.artifactStyle === 'editorial-paper' ? 'light' : 'dark');
+              currentSettingsDraft.themePreset = pStyle;
+              currentSettingsDraft.themeMode = (isLightThemePreset(pStyle) ? 'light' : 'dark');
             }
           }
           if (currentSettingsDraft) {
@@ -8954,7 +9298,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         const res = await fetch(`/api/update?force=${force}`);
         if (res.ok) {
           const data = await res.json();
-          const curr = data.currentVersion || 'v4.3.0';
+          const curr = data.currentVersion || 'v5.0.0';
           const remote = data.remoteVersion || curr;
           const isAvail = (data.updateAvailable === true);
 
@@ -8964,7 +9308,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
 
           if (isAvail) {
             if (statusEl) {
-              statusEl.innerHTML = `<span style="color:var(--primary-container); font-weight:bold;">🔔 Update available: v${remote}</span> (Installed: ${formattedCurr}). Run the safe updater below:`;
+              statusEl.innerHTML = `<span style="color:var(--tertiary); font-weight:bold;">🔔 Update available: v${remote}</span> (Installed: ${formattedCurr}). Run the safe updater below:`;
             }
             if (cmdBox) cmdBox.style.display = 'block';
             showToast(`Update available: v${remote}!`);
@@ -8990,7 +9334,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         const res = await fetch('/api/update?force=false');
         if (res.ok) {
           const data = await res.json();
-          const curr = data.currentVersion || 'v4.3.0';
+          const curr = data.currentVersion || 'v5.0.0';
           const remote = data.remoteVersion || curr;
           const formattedCurr = curr.startsWith('v') ? curr : `v${curr}`;
           const formattedRemote = remote.startsWith('v') ? remote : `v${remote}`;
@@ -9003,7 +9347,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
             const banner = document.getElementById('eager-update-banner');
             const text = document.getElementById('eager-update-text');
             const pill = document.getElementById('nav-version-pill');
-            if (text) text.innerHTML = `<span><strong>System Design Studio ${formattedRemote}</strong> is now available (Installed: ${formattedCurr}).</span>`;
+            if (text) text.innerHTML = `<span><strong>Agentic Learning Studio ${formattedRemote}</strong> is now available (Installed: ${formattedCurr}).</span>`;
             if (banner) banner.style.display = 'flex';
             if (pill) {
               pill.style.borderColor = 'var(--secondary)';
@@ -9024,7 +9368,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
 
     function copyUpdateCommand(btn = null) {
-      const cmd = document.getElementById('settings-update-cmd')?.innerText || 'curl -fsSL https://raw.githubusercontent.com/alph-a07/system-design-studio/main/update.sh | bash';
+      const cmd = document.getElementById('settings-update-cmd')?.innerText || 'als update';
       if (navigator.clipboard) {
         navigator.clipboard.writeText(cmd).then(() => {
           showToast('Update command copied to clipboard');
@@ -9235,17 +9579,17 @@ class StudioDashboardHandler(BaseHTTPRequestHandler):
         if StudioDashboardHandler.pinned_instance:
             return
         try:
-            reg = get_live_projects_registry(current_inst_dir=StudioDashboardHandler.inst_dir)
+            with REGISTRY_LOCK:
+                reg = load_projects_registry()
             active_id = reg.get("activeProjectId")
             if active_id:
                 for p in reg.get("projects", []):
                     if p.get("id") == active_id:
-                        p_path = os.path.expanduser(p.get("projectPath", ""))
-                        expected_inst = os.path.join(p_path, ".system-design") if not p_path.endswith(".system-design") else p_path
-                        if os.path.isdir(expected_inst) and os.path.isfile(os.path.join(expected_inst, "manifest.json")):
+                        expected_inst = find_workspace_instance_dir(p.get("projectPath", ""))
+                        if expected_inst and os.path.isdir(expected_inst) and os.path.isfile(os.path.join(expected_inst, "manifest.json")):
                             if StudioDashboardHandler.inst_dir != expected_inst:
                                 StudioDashboardHandler.inst_dir = expected_inst
-                                StudioDashboardHandler.base_dir = os.path.dirname(expected_inst) if os.path.basename(expected_inst) == ".system-design" else expected_inst
+                                StudioDashboardHandler.base_dir = get_base_dir_from_inst(expected_inst)
                         break
         except Exception:
             pass
@@ -9269,7 +9613,7 @@ class StudioDashboardHandler(BaseHTTPRequestHandler):
                 except Exception:
                     pass
             if active_preset == "slate-clean":
-                global_cfg = os.path.join(os.path.expanduser("~"), ".learning-studio", "config.json")
+                global_cfg = os.path.join(get_global_studio_dir(), "config.json")
                 if os.path.isfile(global_cfg):
                     try:
                         with open(global_cfg, "r", encoding="utf-8") as gf:
@@ -9378,12 +9722,12 @@ class StudioDashboardHandler(BaseHTTPRequestHandler):
             except Exception as e:
                 update_info = {
                     "status": "error",
-                    "currentVersion": "4.3.0",
+                    "currentVersion": "5.0.0",
                     "remoteVersion": None,
                     "updateAvailable": False,
                     "error": str(e)
                 }
-            update_info["updateCommand"] = "curl -fsSL https://raw.githubusercontent.com/alph-a07/system-design-studio/main/update.sh | bash"
+            update_info["updateCommand"] = "als update"
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_cors()
@@ -9474,15 +9818,15 @@ class StudioDashboardHandler(BaseHTTPRequestHandler):
                 if not is_md:
                     try:
                         html_str = content_bytes.decode("utf-8")
-                        # Strip any legacy baked-in theme CSS variables from artifact so they cannot leak into dashboard rendering
+                        # Strip standalone theme style tags/vars so dashboard theme switcher owns colors dynamically
+                        html_str = re.sub(r'<style id="als-standalone-theme-vars">.*?</style>', '', html_str, flags=re.DOTALL)
                         html_str = re.sub(r'/\*\s*Custom Theme CSS Variables[^*]*\*/\s*:root\s*\{[^}]*\}', '', html_str, flags=re.DOTALL)
                         html_str = re.sub(r':root\s*\{\s*--background:[^}]*\}', '', html_str, flags=re.DOTALL)
                         theme_param = query.get("theme", ["dark"])[0]
                         preset_param = query.get("preset", ["slate-clean"])[0]
                         theme_injection = f"""<style id="als-dynamic-theme-vars">
-/* System Design Studio - Dynamic Live Theme Injection */
+/* Agentic Learning Studio - Dynamic Live Theme Injection */
 :root,
-html:not(.dark),
 html[data-theme-preset="editorial-paper"] {{
   --background: #fbfbfa !important;
   --foreground: #18181b !important;
@@ -9492,6 +9836,8 @@ html[data-theme-preset="editorial-paper"] {{
   --muted-foreground: #71717a !important;
   --primary: #2563eb !important;
   --primary-hover: #1d4ed8 !important;
+  --primary-fg: #ffffff !important;
+  --theme-primary-fg: #ffffff !important;
   --accent-badge: #eff6ff !important;
   --accent-badge-text: #1d4ed8 !important;
   color-scheme: light;
@@ -9507,6 +9853,8 @@ html.dark[data-theme-preset="slate-clean"] {{
   --muted-foreground: #94a3b8 !important;
   --primary: #3b82f6 !important;
   --primary-hover: #2563eb !important;
+  --primary-fg: #ffffff !important;
+  --theme-primary-fg: #ffffff !important;
   --accent-badge: #1e3a8a !important;
   --accent-badge-text: #93c5fd !important;
   color-scheme: dark;
@@ -9522,6 +9870,8 @@ html.dark[data-theme-preset="midnight-neon"] {{
   --muted-foreground: #8b949e !important;
   --primary: #06b6d4 !important;
   --primary-hover: #0891b2 !important;
+  --primary-fg: #05070c !important;
+  --theme-primary-fg: #05070c !important;
   --accent-badge: #083344 !important;
   --accent-badge-text: #67e8f9 !important;
   color-scheme: dark;
@@ -9536,6 +9886,8 @@ html.dark[data-theme-preset="nordic-frost"] {{
   --muted-foreground: #d8dee9 !important;
   --primary: #88c0d0 !important;
   --primary-hover: #81a1c1 !important;
+  --primary-fg: #2e3440 !important;
+  --theme-primary-fg: #2e3440 !important;
   --accent-badge: #434c5e !important;
   --accent-badge-text: #88c0d0 !important;
   color-scheme: dark;
@@ -9550,6 +9902,8 @@ html[data-theme-preset="solarized-ink"] {{
   --muted-foreground: #657b83 !important;
   --primary: #268bd2 !important;
   --primary-hover: #1f6fa5 !important;
+  --primary-fg: #ffffff !important;
+  --theme-primary-fg: #ffffff !important;
   --accent-badge: #eee8d5 !important;
   --accent-badge-text: #b58900 !important;
   color-scheme: light;
@@ -9564,6 +9918,8 @@ html.dark[data-theme-preset="forest-zen"] {{
   --muted-foreground: #93b3a0 !important;
   --primary: #7fb685 !important;
   --primary-hover: #68a06f !important;
+  --primary-fg: #0b1713 !important;
+  --theme-primary-fg: #0b1713 !important;
   --accent-badge: #1e3a2a !important;
   --accent-badge-text: #b7e4c7 !important;
   color-scheme: dark;
@@ -9578,6 +9934,8 @@ html.dark[data-theme-preset="warm-amber"] {{
   --muted-foreground: #a8a29e !important;
   --primary: #f59e0b !important;
   --primary-hover: #d97706 !important;
+  --primary-fg: #1c1917 !important;
+  --theme-primary-fg: #1c1917 !important;
   --accent-badge: #451a03 !important;
   --accent-badge-text: #fcd34d !important;
   color-scheme: dark;
@@ -9736,11 +10094,14 @@ p, .editorial-lead, h1, h2, h3, h4, h5, h6, li, blockquote,
     const isDark = (theme === 'dark');
     if (isDark) {{
       document.documentElement.classList.add('dark');
+      document.documentElement.classList.remove('light');
     }} else {{
       document.documentElement.classList.remove('dark');
+      document.documentElement.classList.add('light');
     }}
     if (preset) {{
       document.documentElement.setAttribute('data-theme-preset', preset);
+      document.documentElement.setAttribute('data-theme', preset);
     }}
   }}
 
@@ -9841,12 +10202,12 @@ p, .editorial-lead, h1, h2, h3, h4, h5, h6, li, blockquote,
             return
 
         elif path == "/api/decisions":
-            dec_file = os.path.join(self.inst_dir, "DECISIONS.md")
-            if not os.path.isfile(dec_file):
-                dec_file = os.path.join(self.inst_dir, "MASTERY-LOG.md")
+            mastery_file = os.path.join(self.inst_dir, "MASTERY-LOG.md")
+            dec_file = mastery_file if os.path.isfile(mastery_file) else os.path.join(self.inst_dir, "DECISIONS.md")
             if os.path.isfile(dec_file):
                 self.send_response(200)
                 self.send_header("Content-Type", "text/markdown; charset=utf-8")
+                self.send_header("X-ALS-Log-File", os.path.basename(dec_file))
                 self.send_cors()
                 self.end_headers()
                 with open(dec_file, "rb") as f:
@@ -9856,7 +10217,37 @@ p, .editorial-lead, h1, h2, h3, h4, h5, h6, li, blockquote,
                 self.send_header("Content-Type", "text/plain; charset=utf-8")
                 self.send_cors()
                 self.end_headers()
-                self.wfile.write(b"No DECISIONS.md found yet.")
+                self.wfile.write(b"No MASTERY-LOG.md or DECISIONS.md found yet.")
+            return
+
+        elif path == "/api/telemetry":
+            tel_path = os.path.join(self.inst_dir, "experience-telemetry.json")
+            tel_data = {"events": []}
+            if os.path.isfile(tel_path):
+                try:
+                    with open(tel_path, "r", encoding="utf-8") as f:
+                        tel_data = json.load(f)
+                except Exception:
+                    pass
+            events = tel_data.get("events", []) if isinstance(tel_data, dict) else []
+            completed_events = [e for e in events if isinstance(e, dict) and e.get("type") == "topic_completed"]
+            drift_info = {"flags": [], "completedCount": len(completed_events), "avgMinutes": None}
+            try:
+                import analyze_pedagogy as ap_mod
+                manifest_path = os.path.join(self.inst_dir, "manifest.json")
+                manifest_data = json.load(open(manifest_path, "r", encoding="utf-8")) if os.path.isfile(manifest_path) else {}
+                est_map = ap_mod._extract_topic_minutes_map(manifest_data) if hasattr(ap_mod, "_extract_topic_minutes_map") else {}
+                drift_info["flags"] = ap_mod.detect_drift(tel_data, topic_minutes_by_id=est_map) if hasattr(ap_mod, "detect_drift") else []
+            except Exception:
+                pass
+            mins = [e.get("actualMinutes") for e in completed_events if isinstance(e.get("actualMinutes"), (int, float))]
+            if mins:
+                drift_info["avgMinutes"] = round(sum(mins) / len(mins), 1)
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_cors()
+            self.end_headers()
+            self.wfile.write(json.dumps({"telemetry": tel_data, "summary": drift_info}).encode("utf-8"))
             return
 
         elif path == "/api/pedagogy-profile":
@@ -9925,7 +10316,7 @@ p, .editorial-lead, h1, h2, h3, h4, h5, h6, li, blockquote,
 
         elif path == "/api/onboard/starters":
             script_dir = os.path.dirname(os.path.abspath(__file__))
-            packs_dir = os.path.join(script_dir, "..", "..", "als", "resources", "starter-packs")
+            packs_dir = os.path.join(script_dir, "..", "resources", "starter-packs")
             packs = []
             if os.path.isdir(packs_dir):
                 for fname in sorted(os.listdir(packs_dir)):
@@ -9947,7 +10338,7 @@ p, .editorial-lead, h1, h2, h3, h4, h5, h6, li, blockquote,
 
         elif path == "/api/instructions":
             project_inst = os.path.join(self.inst_dir, "INSTRUCTIONS.md")
-            global_inst = os.path.join(os.path.expanduser("~"), ".learning-studio", "USER-INSTRUCTIONS.md")
+            global_inst = os.path.join(get_global_studio_dir(), "USER-INSTRUCTIONS.md")
 
             def _read_text(p):
                 try:
@@ -10022,11 +10413,22 @@ p, .editorial-lead, h1, h2, h3, h4, h5, h6, li, blockquote,
                         with open(manifest_path, "r", encoding="utf-8") as mf:
                             m_data = json.load(mf)
 
-                        # Find topic and reset status to unseen
+                        # Find topic and reset status to unseen across v5 tiers[] and legacy clusters[]
                         topic_title = None
-                        for c in m_data.get("curriculum", {}).get("clusters", []):
-                            for t in c.get("topics", []):
-                                if t.get("id") == topic_id:
+                        for tier in m_data.get("tiers", []) or []:
+                            for c in tier.get("clusters", []) or []:
+                                for t in c.get("topics", []) or []:
+                                    tid = t.get("topicId") or t.get("id")
+                                    if tid == topic_id:
+                                        t["completed"] = False
+                                        t["status"] = "unseen"
+                                        topic_title = t.get("title")
+                                        break
+                        for c in (m_data.get("curriculum") or {}).get("clusters", []) or []:
+                            for t in c.get("topics", []) or []:
+                                tid = t.get("topicId") or t.get("id")
+                                if tid == topic_id:
+                                    t["completed"] = False
                                     t["status"] = "unseen"
                                     topic_title = t.get("title")
                                     break
@@ -10078,16 +10480,17 @@ p, .editorial-lead, h1, h2, h3, h4, h5, h6, li, blockquote,
         elif path == "/api/projects/switch":
             StudioDashboardHandler.pinned_instance = False
             project_id = payload.get("projectId")
-            reg = get_live_projects_registry(current_inst_dir=StudioDashboardHandler.inst_dir)
-            for p in reg.get("projects", []):
-                if p.get("id") == project_id:
-                    reg["activeProjectId"] = project_id
-                    save_projects_registry(reg)
-                    new_inst = resolve_instance_dir(project_id=project_id)
-                    if os.path.isdir(new_inst):
-                        StudioDashboardHandler.inst_dir = new_inst
-                        StudioDashboardHandler.base_dir = os.path.dirname(new_inst) if os.path.basename(new_inst) == ".system-design" else new_inst
-                    break
+            with REGISTRY_LOCK:
+                reg = get_live_projects_registry(current_inst_dir=StudioDashboardHandler.inst_dir, save_back=False)
+                for p in reg.get("projects", []):
+                    if p.get("id") == project_id:
+                        reg["activeProjectId"] = project_id
+                        save_projects_registry(reg)
+                        new_inst = find_workspace_instance_dir(p.get("projectPath", ""))
+                        if new_inst and os.path.isdir(new_inst):
+                            StudioDashboardHandler.inst_dir = new_inst
+                            StudioDashboardHandler.base_dir = get_base_dir_from_inst(new_inst)
+                        break
 
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -10100,86 +10503,103 @@ p, .editorial-lead, h1, h2, h3, h4, h5, h6, li, blockquote,
             name = payload.get("name", "New Studio Project")
             custom_path = payload.get("path", "").strip()
             track = payload.get("track", "full-mastery")
+            starter = (payload.get("starter") or "").strip()
 
             init_script = os.path.join(CURRENT_SCRIPTS_DIR, "init-learning-instance.sh")
-            proj_id = re.sub(r"[^a-zA-Z0-9_-]", "-", name.lower()).strip("-")
-            
+            proj_id = re.sub(r"[^a-zA-Z0-9_-]", "-", name.lower()).strip("-") or "workspace"
+
             # Default to isolated ~/.learning-studio/projects/<slug> if custom path is blank
             if not custom_path:
                 target_dir = os.path.join(get_global_studio_dir(), "projects", proj_id)
             else:
                 target_dir = os.path.abspath(os.path.expanduser(custom_path))
 
-            cmd = ["bash", init_script, "--name", name, "--id", proj_id, "--track", track, "--path", target_dir, "-y"]
-            res = subprocess.run(cmd, capture_output=True, text=True, check=False)
+            if starter:
+                packs_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "resources", "starter-packs")
+                pack_file = os.path.join(packs_dir, f"{starter}.json")
+                compile_script = os.path.join(CURRENT_SCRIPTS_DIR, "compile_curriculum.py")
+                if os.path.isfile(pack_file) and os.path.isfile(compile_script):
+                    os.makedirs(target_dir, exist_ok=True)
+                    cmd = [sys.executable, compile_script, "--generated", pack_file, "--workspace", target_dir, "--force"]
+                    res = subprocess.run(cmd, capture_output=True, text=True, check=False)
+                else:
+                    cmd = ["bash", init_script, "--name", name, "--id", proj_id, "--starter", starter, "--path", target_dir, "-y"]
+                    res = subprocess.run(cmd, capture_output=True, text=True, check=False)
+            else:
+                cmd = ["bash", init_script, "--name", name, "--id", proj_id, "--track", track, "--path", target_dir, "-y"]
+                res = subprocess.run(cmd, capture_output=True, text=True, check=False)
 
             if res.returncode == 0:
-                # Remove from unregisteredPaths if previously deleted
-                reg = load_projects_registry()
-                unreg = set(reg.get("unregisteredPaths", []))
-                norm_target = os.path.abspath(target_dir)
-                if norm_target in unreg:
-                    unreg.remove(norm_target)
-                    reg["unregisteredPaths"] = list(unreg)
+                with REGISTRY_LOCK:
+                    # Remove from unregisteredPaths if previously deleted
+                    reg = load_projects_registry()
+                    unreg = set(reg.get("unregisteredPaths", []))
+                    norm_target = os.path.abspath(target_dir)
+                    if norm_target in unreg:
+                        unreg.remove(norm_target)
+                        reg["unregisteredPaths"] = list(unreg)
+                        save_projects_registry(reg)
+
+                    # Re-sync live projects
+                    reg = get_live_projects_registry(current_inst_dir=StudioDashboardHandler.inst_dir, save_back=False)
+                    matched = next((p for p in reg.get("projects", []) if os.path.abspath(os.path.expanduser(p.get("projectPath", ""))) == norm_target), None)
+                    actual_id = matched["id"] if matched else proj_id
+                    reg["activeProjectId"] = actual_id
                     save_projects_registry(reg)
 
-                # Re-sync live projects
-                reg = get_live_projects_registry(current_inst_dir=StudioDashboardHandler.inst_dir)
-                reg["activeProjectId"] = proj_id
-                save_projects_registry(reg)
-
-                new_inst = resolve_instance_dir(project_id=proj_id)
-                if new_inst and os.path.isdir(new_inst):
-                    StudioDashboardHandler.inst_dir = new_inst
-                    StudioDashboardHandler.base_dir = os.path.dirname(new_inst) if os.path.basename(new_inst) == ".system-design" else new_inst
+                    new_inst = find_workspace_instance_dir(matched.get("projectPath", "")) if matched else resolve_instance_dir(project_id=actual_id)
+                    if new_inst and os.path.isdir(new_inst):
+                        StudioDashboardHandler.inst_dir = new_inst
+                        StudioDashboardHandler.base_dir = get_base_dir_from_inst(new_inst)
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json; charset=utf-8")
                 self.send_cors()
                 self.end_headers()
-                self.wfile.write(json.dumps({"status": "created", "projectId": proj_id, "path": target_dir}).encode("utf-8"))
+                self.wfile.write(json.dumps({"status": "created", "projectId": actual_id, "path": target_dir}).encode("utf-8"))
             else:
                 self.send_response(500)
                 self.send_header("Content-Type", "application/json; charset=utf-8")
                 self.send_cors()
                 self.end_headers()
-                self.wfile.write(json.dumps({"error": res.stderr or "Initialization failed"}).encode("utf-8"))
+                self.wfile.write(json.dumps({"error": res.stderr or res.stdout or "Initialization failed"}).encode("utf-8"))
             return
 
         elif path == "/api/projects/delete":
             project_id = payload.get("projectId")
-            reg = load_projects_registry()
-            before_len = len(reg.get("projects", []))
+            with REGISTRY_LOCK:
+                reg = load_projects_registry()
+                before_len = len(reg.get("projects", []))
 
-            # Check if this project is currently served by this handler instance
-            was_current = (reg.get("activeProjectId") == project_id)
-            deleted_proj = next((p for p in reg.get("projects", []) if p.get("id") == project_id), None)
-            if deleted_proj and self.inst_dir:
-                d_path = os.path.abspath(os.path.expanduser(deleted_proj.get("projectPath", "")))
-                curr_path = os.path.abspath(self.inst_dir)
-                if curr_path == d_path or curr_path.startswith(d_path + os.sep) or d_path.startswith(curr_path):
-                    was_current = True
+                # Check if this project is currently served by this handler instance
+                was_current = (reg.get("activeProjectId") == project_id)
+                deleted_proj = next((p for p in reg.get("projects", []) if p.get("id") == project_id), None)
+                if deleted_proj and self.inst_dir:
+                    d_path = os.path.abspath(os.path.expanduser(deleted_proj.get("projectPath", "")))
+                    curr_path = os.path.abspath(self.inst_dir)
+                    if curr_path == d_path or curr_path.startswith(d_path + os.sep) or d_path.startswith(curr_path):
+                        was_current = True
 
-            # Record in unregisteredPaths so auto-discovery does not immediately resurrect it
-            if deleted_proj and deleted_proj.get("projectPath"):
-                del_p = os.path.abspath(os.path.expanduser(deleted_proj.get("projectPath")))
-                unreg = set(reg.get("unregisteredPaths", []))
-                unreg.add(del_p)
-                reg["unregisteredPaths"] = list(unreg)
+                # Record in unregisteredPaths so auto-discovery does not immediately resurrect it
+                if deleted_proj and deleted_proj.get("projectPath"):
+                    del_p = os.path.abspath(os.path.expanduser(deleted_proj.get("projectPath")))
+                    unreg = set(reg.get("unregisteredPaths", []))
+                    unreg.add(del_p)
+                    reg["unregisteredPaths"] = list(unreg)
 
-            reg["projects"] = [p for p in reg.get("projects", []) if p.get("id") != project_id]
-            if was_current or reg.get("activeProjectId") == project_id:
-                reg["activeProjectId"] = reg["projects"][0]["id"] if reg["projects"] else None
+                reg["projects"] = [p for p in reg.get("projects", []) if p.get("id") != project_id]
+                if was_current or reg.get("activeProjectId") == project_id:
+                    reg["activeProjectId"] = reg["projects"][0]["id"] if reg["projects"] else None
 
-            if len(reg.get("projects", [])) < before_len or "unregisteredPaths" in reg:
-                save_projects_registry(reg)
+                if len(reg.get("projects", [])) < before_len or "unregisteredPaths" in reg:
+                    save_projects_registry(reg)
 
-            # Update in-memory handler if the active or current project was deleted
-            if was_current and reg.get("activeProjectId"):
-                StudioDashboardHandler.pinned_instance = False
-                new_active_inst = resolve_instance_dir(project_id=reg["activeProjectId"])
-                if new_active_inst and os.path.isdir(new_active_inst):
-                    StudioDashboardHandler.inst_dir = new_active_inst
-                    StudioDashboardHandler.base_dir = os.path.dirname(new_active_inst) if os.path.basename(new_active_inst) == ".system-design" else new_active_inst
+                # Update in-memory handler if the active or current project was deleted
+                if was_current and reg.get("activeProjectId"):
+                    StudioDashboardHandler.pinned_instance = False
+                    new_active_inst = resolve_instance_dir(project_id=reg["activeProjectId"])
+                    if new_active_inst and os.path.isdir(new_active_inst):
+                        StudioDashboardHandler.inst_dir = new_active_inst
+                        StudioDashboardHandler.base_dir = get_base_dir_from_inst(new_active_inst)
 
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -10336,7 +10756,7 @@ p, .editorial-lead, h1, h2, h3, h4, h5, h6, li, blockquote,
             scope = str(payload.get("scope", "project")).lower()
             content = str(payload.get("content", ""))
             if scope == "global":
-                target = os.path.join(os.path.expanduser("~"), ".learning-studio", "USER-INSTRUCTIONS.md")
+                target = os.path.join(get_global_studio_dir(), "USER-INSTRUCTIONS.md")
             else:
                 target = os.path.join(self.inst_dir, "INSTRUCTIONS.md")
             os.makedirs(os.path.dirname(target), exist_ok=True)
@@ -10505,8 +10925,8 @@ p, .editorial-lead, h1, h2, h3, h4, h5, h6, li, blockquote,
         self.wfile.write(b"Not found")
 
 def main():
-    parser = argparse.ArgumentParser(description="System Design Studio Localhost Interactive Workbench")
-    parser.add_argument("--instance-dir", default=None, help="Path to .system-design directory")
+    parser = argparse.ArgumentParser(description="Agentic Learning Studio Localhost Interactive Workbench")
+    parser.add_argument("--instance-dir", default=None, help="Path to .learning-studio (or legacy .system-design) directory")
     parser.add_argument("--project-id", default=None, help="Target registered project ID")
     parser.add_argument("--port", type=int, default=None, help="Port to serve dashboard on")
     parser.add_argument("--no-browser", action="store_true", help="Do not open browser automatically")
@@ -10515,11 +10935,11 @@ def main():
 
     inst_dir = resolve_instance_dir(raw_dir=args.instance_dir, project_id=args.project_id)
     if not inst_dir or not os.path.isdir(inst_dir):
-        print("[!] Error: No valid System Design Studio learning instance found.")
-        print("Run 'sds init' in your project root or pass '--instance-dir <path>'.")
+        print("[!] Error: No valid Agentic Learning Studio workspace found.")
+        print("Run 'als init' in your project root or pass '--instance-dir <path>'.")
         sys.exit(1)
 
-    base_dir = os.path.dirname(inst_dir) if os.path.basename(inst_dir) == ".system-design" else inst_dir
+    base_dir = get_base_dir_from_inst(inst_dir)
     port = args.port or find_available_port(DEFAULT_PORT)
 
     StudioDashboardHandler.inst_dir = inst_dir
@@ -10531,7 +10951,7 @@ def main():
     server.daemon_threads = True
     url = f"http://127.0.0.1:{port}"
 
-    print(f"[*] System Design Studio Dashboard active at: {url}")
+    print(f"[*] Agentic Learning Studio Dashboard active at: {url}")
     if args.network:
         lan_ip = get_local_network_ip()
         network_url = f"http://{lan_ip}:{port}"

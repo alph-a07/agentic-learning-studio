@@ -282,42 +282,57 @@ def atomic_write_json(filepath, data):
     os.replace(temp_name, filepath)
 
 def resolve_instance_dir(raw_path=None):
+    state_dirs = (".learning-studio", ".system-design")
     if raw_path:
         expanded = os.path.expanduser(raw_path)
-        if os.path.isdir(os.path.join(expanded, ".system-design")):
-            return os.path.join(expanded, ".system-design")
-        return expanded
+        base = os.path.basename(os.path.normpath(expanded))
+        if base in state_dirs and os.path.isdir(expanded):
+            return expanded
+        for name in state_dirs:
+            cand = os.path.join(expanded, name)
+            if os.path.isdir(cand) and os.path.isfile(os.path.join(cand, "manifest.json")):
+                return cand
+        if base not in state_dirs:
+            return expanded
 
-    cwd_inst = os.path.abspath(".system-design")
-    if os.path.isdir(cwd_inst) and os.path.isfile(os.path.join(cwd_inst, "manifest.json")):
-        return cwd_inst
+    for name in state_dirs:
+        cwd_inst = os.path.abspath(name)
+        if os.path.isdir(cwd_inst) and os.path.isfile(os.path.join(cwd_inst, "manifest.json")):
+            return cwd_inst
 
     curr = os.getcwd()
     while True:
-        cand = os.path.join(curr, ".system-design")
-        if os.path.isdir(cand) and os.path.isfile(os.path.join(cand, "manifest.json")):
-            return cand
+        for name in state_dirs:
+            candidate = os.path.join(curr, name)
+            if os.path.isdir(candidate) and os.path.isfile(os.path.join(candidate, "manifest.json")):
+                return candidate
         parent = os.path.dirname(curr)
         if parent == curr:
             break
         curr = parent
 
-    reg_path = os.path.expanduser("~/.system-design-studio/projects.json")
-    if os.path.isfile(reg_path):
-        try:
-            with open(reg_path, "r", encoding="utf-8") as f:
-                reg = json.load(f)
-            active_id = reg.get("activeProjectId")
-            for p in reg.get("projects", []):
-                if p.get("id") == active_id:
-                    p_dir = os.path.expanduser(p.get("projectPath", ""))
-                    c_inst = os.path.join(p_dir, ".system-design")
-                    if os.path.isdir(c_inst):
-                        return c_inst
-        except Exception:
-            pass
+    reg_candidates = [
+        os.path.expanduser(os.environ.get("ALS_GLOBAL_DIR", "~/.learning-studio") + "/projects.json"),
+        os.path.expanduser("~/.learning-studio/projects.json"),
+        os.path.expanduser("~/.system-design-studio/projects.json"),
+    ]
+    for reg_path in reg_candidates:
+        if os.path.isfile(reg_path):
+            try:
+                with open(reg_path, "r", encoding="utf-8") as f:
+                    reg = json.load(f)
+                active_id = reg.get("activeProjectId")
+                for p in reg.get("projects", []):
+                    if p.get("id") == active_id:
+                        p_dir = os.path.expanduser(p.get("projectPath", ""))
+                        for name in state_dirs:
+                            c_inst = os.path.join(p_dir, name)
+                            if os.path.isdir(c_inst) and os.path.isfile(os.path.join(c_inst, "manifest.json")):
+                                return c_inst
+            except Exception:
+                pass
 
-    return os.path.abspath(".system-design")
+    return os.path.abspath(".learning-studio")
 
 def parse_adrs_from_decisions(decisions_path):
     if not os.path.isfile(decisions_path):
@@ -577,17 +592,20 @@ def sync_revisions(inst_dir=None):
                 if not rev_map[key].get(field):
                     rev_map[key][field] = d.get(field)
 
-    # Ingest from DECISIONS.md, CURRICULUM.md, and notes/
+    # Ingest from DECISIONS.md, MASTERY-LOG.md, CURRICULUM.md, and notes/
     decisions_path = os.path.join(inst, "DECISIONS.md")
+    mastery_path = os.path.join(inst, "MASTERY-LOG.md")
     curriculum_path = os.path.join(inst, "CURRICULUM.md")
     reality_checks = parse_reality_checks(curriculum_path)
     curriculum_atomic_topics = parse_curriculum_atomic_topics(curriculum_path)
     notes_catalog = parse_notes_for_revisions(inst)
     adrs = parse_adrs_from_decisions(decisions_path)
-    if not adrs:
-        mastery_path = os.path.join(inst, "MASTERY-LOG.md")
-        if os.path.isfile(mastery_path):
-            adrs = parse_mastery_entries(mastery_path)
+    if os.path.isfile(mastery_path):
+        seen_tids = {a["topic_id"] for a in adrs}
+        for m_entry in parse_adrs_from_decisions(mastery_path) + parse_mastery_entries(mastery_path):
+            if m_entry["topic_id"] not in seen_tids:
+                adrs.append(m_entry)
+                seen_tids.add(m_entry["topic_id"])
 
     # Ingest from manifest
     manifest_path = os.path.join(inst, "manifest.json")
@@ -769,7 +787,7 @@ def sync_revisions(inst_dir=None):
             needs_review_count += 1
 
     payload = {
-        "$schemaVersion": "1.0",
+        "$schemaVersion": "5.0",
         "lastUpdated": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "totalRevisions": len(final_list),
         "dueCount": due_count,
@@ -783,9 +801,9 @@ def sync_revisions(inst_dir=None):
     return payload
 
 def main():
-    parser = argparse.ArgumentParser(description="Revision Mode Compiler for System Design Studio")
-    parser.add_argument("--instance-dir", help="Path to .system-design directory")
-    parser.add_argument("--sync", action="store_true", help="Sync revisions from DECISIONS.md and notes")
+    parser = argparse.ArgumentParser(description="Revision Mode Compiler for Agentic Learning Studio")
+    parser.add_argument("--instance-dir", help="Path to .learning-studio (or legacy .system-design) directory")
+    parser.add_argument("--sync", action="store_true", help="Sync revisions from MASTERY-LOG.md/DECISIONS.md and notes")
     parser.add_argument("--json", action="store_true", help="Output JSON results")
     parser.add_argument("--update-mastery", nargs=2, metavar=("REVISION_ID", "STATUS"), help="Update mastery status (needs_review, learning, mastered)")
 
@@ -825,7 +843,7 @@ def main():
         print(json.dumps(res, indent=2))
     else:
         print("=" * 76)
-        print("  SYSTEM DESIGN STUDIO — REVISION MODE SYNC")
+        print("  AGENTIC LEARNING STUDIO — REVISION MODE SYNC")
         print("=" * 76)
         print(f"📁 Instance State:    {inst}")
         print(f"🧠 Total Flashcards:  {res.get('totalRevisions', 0)}")

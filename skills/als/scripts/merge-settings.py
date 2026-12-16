@@ -88,8 +88,12 @@ def main():
     target_path = args.current
     if os.path.isdir(target_path):
         candidate = os.path.join(target_path, "settings.json")
-        if not os.path.exists(candidate) and os.path.isdir(os.path.join(target_path, ".system-design")):
-            candidate = os.path.join(target_path, ".system-design", "settings.json")
+        if not os.path.exists(candidate):
+            for sdir in (".learning-studio", ".system-design"):
+                cand = os.path.join(target_path, sdir, "settings.json")
+                if os.path.exists(cand):
+                    candidate = cand
+                    break
         target_path = candidate
 
     out_path = args.output or target_path
@@ -161,9 +165,9 @@ def main():
         json.dump(merged, out_f, indent=2)
         out_f.write("\n")
 
-    preserved_style = merged.get("artifactStyle", "slate-clean")
-    lessons_dir = merged.get("paths", {}).get("lessonsDir") or merged.get("lessonsDir", ".system-design/lessons")
-    cursor_dir = merged.get("paths", {}).get("cursorDir") or merged.get("cursorDir", ".system-design")
+    preserved_style = merged.get("themeId") or merged.get("artifactStyle", "slate-clean")
+    lessons_dir = merged.get("paths", {}).get("lessonsDir") or merged.get("lessonsDir", ".learning-studio/lessons")
+    cursor_dir = merged.get("paths", {}).get("cursorDir") or merged.get("cursorDir", ".learning-studio")
 
     print(f"✅ Settings merged successfully to '{out_path}'")
     print(f"   - Style:      '{preserved_style}'")

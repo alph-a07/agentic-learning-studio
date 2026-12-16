@@ -18,9 +18,13 @@ import json
 import os
 import sys
 from dataclasses import asdict, dataclass
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Optional
+
+
+def _utc_now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 
 # Add scripts to path for imports
 SCRIPTS_DIR = Path(__file__).parent
@@ -56,6 +60,7 @@ def detect_drift(
     telemetry: dict,
     topic_estimated_minutes: int,
     pedagogy_defaults: dict,
+    topic_minutes_by_id: Optional[dict[str, int]] = None,
 ) -> list[DriftFlag]:
     """Analyze experience telemetry for drift signals."""
     flags = []
@@ -63,20 +68,23 @@ def detect_drift(
     if not telemetry or telemetry.get('completedCount', 0) < 2:
         return flags
 
-    # 1. Pacing Overrun: actual > 2x estimated for 2+ consecutive topics
+    # 1. Pacing Overrun: actual > 2x that topic's estimated minutes for 2+ consecutive topics
     events = telemetry.get('events', [])
     recent_completions = [e for e in events[-5:] if e.get('type') == 'topic_completed']
     if len(recent_completions) >= 2:
         overruns = 0
         for event in recent_completions[-2:]:
-            actual = event.get('details', {}).get('actualMinutes', 0)
-            if actual > topic_estimated_minutes * 2:
+            details = event.get('details', {}) or {}
+            actual = details.get('actualMinutes', 0)
+            tid = event.get('topicId') or details.get('topicId', '')
+            est = details.get('estimatedMinutes') or (topic_minutes_by_id or {}).get(tid) or topic_estimated_minutes
+            if est > 0 and actual > est * 2:
                 overruns += 1
         if overruns >= 2:
             flags.append(DriftFlag(
                 type="pacing-overrun",
                 severity=2,
-                message=f"Last 2 topics took >2x estimated time ({topic_estimated_minutes}min). Consider tighter prose, more scaffolding.",
+                message="Last 2 topics took >2x estimated time. Consider tighter prose, more scaffolding.",
                 autoAdjusted=True,
             ))
 
@@ -151,6 +159,9 @@ def compile_directive(
     telemetry: dict,
     workspace_root: Path,
     domain_pack: str = "byoc",
+    brief: bool = False,
+    full_depth: bool = False,
+    topic_minutes_by_id: Optional[dict[str, int]] = None,
 ) -> dict:
     """Compile per-topic crafting directive."""
 
@@ -168,7 +179,7 @@ def compile_directive(
         'epistemicType': epistemic_type,
         'pedagogicalArchetype': override.get('pedagogicalArchetype', defaults.get('pedagogicalArchetype', 'first-principles-mechanistic')),
         'persona': defaults.get('persona', 'pragmatic-staff-mentor'),
-        'wordCountBand': override.get('wordCountBand', defaults.get('wordCountBand', [800, 1500])),
+        'wordCountBand': list(override.get('wordCountBand', defaults.get('wordCountBand', [800, 1500]))),
         'maxParagraphWords': defaults.get('maxParagraphWords', 120),
         'minVisualBlocks': override.get('minVisualBlocks', defaults.get('minVisualBlocks', 2)),
         'widgetClass': override.get('defaultWidgetClass', defaults.get('defaultWidgetClass', 'diagram-only')),
@@ -190,7 +201,12 @@ def compile_directive(
             directive['widgetClass'] = 'diagram-only'
 
     # Apply drift auto-adjustments
-    drift_flags = detect_drift(telemetry, estimated_minutes, defaults)
+    drift_flags = detect_drift(
+        telemetry,
+        estimated_minutes,
+        defaults,
+        topic_minutes_by_id=topic_minutes_by_id,
+    )
     for flag in drift_flags:
         if flag.autoAdjusted:
             if flag.type == 'pacing-overrun':
@@ -202,8 +218,15 @@ def compile_directive(
                 directive['jargonTooltipPolicy'] = 'domain-novelties-only'
                 directive['minVisualBlocks'] = max(1, directive['minVisualBlocks'] - 1)
             elif flag.type == 'explicit-friction':
-                # Handled via custom instructions primarily
                 pass
+
+    # Explicit turn pacing flags override bands deterministically
+    if brief:
+        directive['wordCountBand'] = [max(350, int(directive['wordCountBand'][0] * 0.55)), min(800, int(directive['wordCountBand'][1] * 0.55))]
+        directive['maxParagraphWords'] = min(85, directive['maxParagraphWords'])
+    elif full_depth:
+        directive['wordCountBand'] = [max(1400, int(directive['wordCountBand'][0] * 1.35)), max(2400, int(directive['wordCountBand'][1] * 1.4))]
+        directive['minVisualBlocks'] = max(2, directive['minVisualBlocks'])
 
     # Resolve code language from learner profile
     learner_profile_path = workspace_root / "learner-profile.json"
@@ -219,7 +242,7 @@ def compile_directive(
     return {
         'schemaVersion': '5.0',
         'topicId': topic_meta.get('topicId', 'unknown'),
-        'generatedAt': datetime.utcnow().isoformat() + 'Z',
+        'generatedAt': _utc_now_iso(),
         **directive,
         'resolvedCustomInstructions': resolved_instructions.for_crafting_directive(),
         'driftFlags': [asdict(f) for f in drift_flags],
@@ -238,6 +261,9 @@ def main() -> int:
     parser.add_argument("--topic-id", required=True, help="Topic ID (e.g., topic.1.1.1)")
     parser.add_argument("--workspace", type=Path, default=Path.cwd(), help="Workspace root")
     parser.add_argument("--output", type=Path, help="Output directive file (default: .learning-studio/lessons/.crafting-directive-<slug>.json)")
+    parser.add_argument("--brief", action="store_true", help="Compress word-count band for a quick/focused lesson")
+    parser.add_argument("--full-depth", action="store_true", help="Expand word-count band for deep architectural coverage")
+    parser.add_argument("--instruct", type=str, default=None, help="Ephemeral turn-level teaching instruction")
 
     args = parser.parse_args()
 
@@ -253,9 +279,17 @@ def main() -> int:
     if not ws_dir.exists() and (workspace_root / ".system-design").exists():
         ws_dir = workspace_root / ".system-design"
 
-    # Load manifest to get topic metadata
+    # Load manifest to get topic metadata & per-topic minute lookup
     manifest = load_json(ws_dir / "manifest.json")
     topic_meta = None
+    topic_minutes_by_id: dict[str, int] = {}
+
+    def _collect_minutes(clusters):
+        for cluster in clusters or []:
+            for t in cluster.get('topics', []) or []:
+                tid = t.get('topicId') or t.get('id')
+                if tid and isinstance(t.get('estimatedMinutes'), (int, float)):
+                    topic_minutes_by_id[tid] = int(t['estimatedMinutes'])
 
     def _find_topic(clusters):
         for cluster in clusters or []:
@@ -265,9 +299,10 @@ def main() -> int:
         return None
 
     for tier in manifest.get('tiers', []) or []:
-        topic_meta = _find_topic(tier.get('clusters', []))
-        if topic_meta:
-            break
+        _collect_minutes(tier.get('clusters', []))
+        if not topic_meta:
+            topic_meta = _find_topic(tier.get('clusters', []))
+    _collect_minutes((manifest.get('curriculum') or {}).get('clusters', []))
     if not topic_meta:
         topic_meta = _find_topic((manifest.get('curriculum') or {}).get('clusters', []))
     if topic_meta:
@@ -289,8 +324,8 @@ def main() -> int:
     # Load telemetry
     telemetry = load_json(ws_dir / "experience-telemetry.json")
 
-    # Resolve custom instructions
-    resolved_instructions = resolve_instructions(workspace_root)
+    # Resolve custom instructions (including optional turn ephemeral --instruct)
+    resolved_instructions = resolve_instructions(workspace_root, turn_ephemeral=args.instruct or "")
 
     # Compile directive
     domain_pack = manifest.get('domainPack') or ('system-design' if 'curriculum' in manifest else 'byoc')
@@ -301,6 +336,9 @@ def main() -> int:
         telemetry=telemetry,
         workspace_root=ws_dir,
         domain_pack=domain_pack,
+        brief=args.brief,
+        full_depth=args.full_depth,
+        topic_minutes_by_id=topic_minutes_by_id,
     )
 
     # Output path

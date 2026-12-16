@@ -19,7 +19,14 @@ def get_home_dir():
 
 def get_global_studio_dir():
     home = get_home_dir()
-    return os.environ.get("SDS_GLOBAL_DIR") or os.path.join(home, ".system-design-studio")
+    env_dir = os.environ.get("ALS_GLOBAL_DIR") or os.environ.get("SDS_GLOBAL_DIR")
+    if env_dir:
+        return env_dir
+    als_dir = os.path.join(home, ".learning-studio")
+    sds_dir = os.path.join(home, ".system-design-studio")
+    if os.path.exists(os.path.join(als_dir, "projects.json")) or not os.path.exists(os.path.join(sds_dir, "projects.json")):
+        return als_dir
+    return sds_dir
 
 def get_projects_registry_path():
     return os.path.join(get_global_studio_dir(), "projects.json")
@@ -177,6 +184,7 @@ def build_filtered_curriculum(tiers, track_key=None, include_tiers=None, exclude
     return filtered_tiers
 
 def resolve_project_output_dir(raw_dir=None, project_id=None):
+    state_dirs = (".learning-studio", ".system-design")
     if project_id:
         reg_path = get_projects_registry_path()
         if os.path.isfile(reg_path):
@@ -186,25 +194,39 @@ def resolve_project_output_dir(raw_dir=None, project_id=None):
                 for p in reg.get("projects", []):
                     if p.get("id") == project_id:
                         p_path = os.path.expanduser(p.get("projectPath", ""))
-                        return os.path.join(p_path, ".system-design") if not p_path.endswith(".system-design") else p_path
+                        base = os.path.basename(os.path.normpath(p_path))
+                        if base in state_dirs:
+                            return p_path
+                        for name in state_dirs:
+                            cand = os.path.join(p_path, name)
+                            if os.path.isdir(cand):
+                                return cand
+                        return os.path.join(p_path, ".learning-studio")
             except Exception:
                 pass
 
     if raw_dir:
         expanded = os.path.expanduser(raw_dir)
-        if os.path.isdir(os.path.join(expanded, ".system-design")):
-            return os.path.join(expanded, ".system-design")
+        base = os.path.basename(os.path.normpath(expanded))
+        if base in state_dirs:
+            return expanded
+        for name in state_dirs:
+            cand = os.path.join(expanded, name)
+            if os.path.isdir(cand):
+                return cand
         return expanded
 
-    cwd_inst = os.path.abspath(".system-design")
-    if os.path.isdir(cwd_inst) and os.path.isfile(os.path.join(cwd_inst, "manifest.json")):
-        return cwd_inst
+    for name in state_dirs:
+        cwd_inst = os.path.abspath(name)
+        if os.path.isdir(cwd_inst) and os.path.isfile(os.path.join(cwd_inst, "manifest.json")):
+            return cwd_inst
 
     curr = os.getcwd()
     while True:
-        candidate = os.path.join(curr, ".system-design")
-        if os.path.isdir(candidate) and os.path.isfile(os.path.join(candidate, "manifest.json")):
-            return candidate
+        for name in state_dirs:
+            candidate = os.path.join(curr, name)
+            if os.path.isdir(candidate) and os.path.isfile(os.path.join(candidate, "manifest.json")):
+                return candidate
         parent = os.path.dirname(curr)
         if parent == curr:
             break
@@ -218,13 +240,15 @@ def resolve_project_output_dir(raw_dir=None, project_id=None):
             active_id = reg.get("activeProjectId")
             for p in reg.get("projects", []):
                 if p.get("id") == active_id:
-                    cand = os.path.join(os.path.expanduser(p.get("projectPath", "")), ".system-design")
-                    if os.path.isdir(cand) and os.path.isfile(os.path.join(cand, "manifest.json")):
-                        return cand
+                    p_dir = os.path.expanduser(p.get("projectPath", ""))
+                    for name in state_dirs:
+                        cand = os.path.join(p_dir, name)
+                        if os.path.isdir(cand) and os.path.isfile(os.path.join(cand, "manifest.json")):
+                            return cand
         except Exception:
             pass
 
-    return ".system-design"
+    return ".learning-studio"
 
 def export_curriculum(filtered_tiers, title, output_dir):
     os.makedirs(output_dir, exist_ok=True)
@@ -318,7 +342,8 @@ def export_curriculum(filtered_tiers, title, output_dir):
 
     # Preserve or initialize manifest
     manifest = {
-        "$schemaVersion": "3.2",
+        "$schemaVersion": "5.0",
+        "domainPack": "system-design",
         "instanceName": title,
         "createdAt": old_manifest.get("createdAt", now_iso) if old_manifest else now_iso,
         "lastUpdated": now_iso,
@@ -326,7 +351,7 @@ def export_curriculum(filtered_tiers, title, output_dir):
             "id": f"curriculum.{re.sub(r'[^a-zA-Z0-9]+', '-', title.lower()).strip('-')[:30]}",
             "title": title,
             "source": "project-scoped-track",
-            "sourceRef": ".system-design/CURRICULUM.md",
+            "sourceRef": ".learning-studio/CURRICULUM.md",
             "activeClusterId": active_cluster["id"] if active_cluster else None,
             "activeTopicId": active_topic["id"] if active_topic else None,
             "clusters": manifest_clusters
@@ -396,7 +421,7 @@ def main():
     parser.add_argument("--exclude-tiers", help="Comma-separated tier codes to exclude")
     parser.add_argument("--include-clusters", help="Comma-separated cluster codes to include (e.g. 0.1,0.2,1.3)")
     parser.add_argument("--reorder", help="Comma-separated cluster codes in desired sequence")
-    parser.add_argument("--output-dir", "--instance-dir", dest="output_dir", default=".system-design", help="Target output instance directory")
+    parser.add_argument("--output-dir", "--instance-dir", dest="output_dir", default=None, help="Target output instance directory (defaults to .learning-studio)")
     parser.add_argument("--project", dest="project_id", help="Target project ID from multi-project registry")
     parser.add_argument("--title", help="Custom curriculum title")
     parser.add_argument("--list-tracks", action="store_true", help="List available curated tracks")

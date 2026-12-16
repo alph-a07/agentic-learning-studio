@@ -1,9 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="{{THEME_ID}}" data-typography="{{TYPOGRAPHY_PRESET}}">
+<html lang="en" class="{{HTML_THEME_CLASS}}" data-theme="{{THEME_ID}}" data-typography="{{TYPOGRAPHY_PRESET}}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{PAGE_TITLE}}</title>
+  <style id="als-standalone-theme-vars">
+{{THEME_CSS_VARS}}
+  </style>
   <style id="studio-core-css">
 {{INLINE_STUDIO_CORE_CSS}}
   </style>
@@ -15,20 +18,21 @@
     .animate-pulse-subtle { animation: pulse-subtle 2.5s infinite ease-in-out; }
     .interactive-element { transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
 
-    /* Dynamic Theme Variables (Delegated to SDS Dashboard) */
+    /* Dynamic Theme Variables (Standalone fallback + Dashboard theme override) */
     :root {
-      --background: transparent;
-      --foreground: inherit;
-      --card: transparent;
-      --card-border: rgba(128, 128, 128, 0.2);
-      --border: rgba(128, 128, 128, 0.2);
-      --muted-foreground: inherit;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
+      --background: var(--theme-bg, #0f172a);
+      --foreground: var(--theme-text, #f8fafc);
+      --card: var(--theme-surface, #1e293b);
+      --card-border: var(--theme-surface-elevated, rgba(128, 128, 128, 0.2));
+      --border: var(--theme-border, rgba(128, 128, 128, 0.2));
+      --muted-foreground: var(--theme-text-muted, #94a3b8);
+      --primary: var(--theme-accent, #3b82f6);
+      --primary-hover: var(--theme-accent-hover, #2563eb);
+      --primary-fg: var(--theme-primary-fg, #ffffff);
       --primary-container: #ffcc00;
       --on-primary-container: #1a1a1a;
-      --accent-badge: rgba(37, 99, 235, 0.1);
-      --accent-badge-text: #2563eb;
+      --accent-badge: var(--theme-accent-soft, rgba(37, 99, 235, 0.1));
+      --accent-badge-text: var(--theme-accent, #3b82f6);
     }
 
     /* Scrollbar styling */
@@ -700,12 +704,28 @@
     }
 
     /* High-Contrast Light Mode Fallback (Standalone & Light Themes) */
+    html[data-theme="editorial-paper"] .text-amber-300,
+    html[data-theme="editorial-paper"] .text-amber-400,
+    html[data-theme="solarized-ink"] .text-amber-300,
+    html[data-theme="solarized-ink"] .text-amber-400,
     html:not(.dark) .text-amber-300,
     html:not(.dark) .text-amber-400 { color: #b45309 !important; }
+    html[data-theme="editorial-paper"] .text-blue-300,
+    html[data-theme="editorial-paper"] .text-blue-400,
+    html[data-theme="solarized-ink"] .text-blue-300,
+    html[data-theme="solarized-ink"] .text-blue-400,
     html:not(.dark) .text-blue-300,
     html:not(.dark) .text-blue-400 { color: #1d4ed8 !important; }
+    html[data-theme="editorial-paper"] .text-emerald-300,
+    html[data-theme="editorial-paper"] .text-emerald-400,
+    html[data-theme="solarized-ink"] .text-emerald-300,
+    html[data-theme="solarized-ink"] .text-emerald-400,
     html:not(.dark) .text-emerald-300,
     html:not(.dark) .text-emerald-400 { color: #047857 !important; }
+    html[data-theme="editorial-paper"] .text-rose-300,
+    html[data-theme="editorial-paper"] .text-rose-400,
+    html[data-theme="solarized-ink"] .text-rose-300,
+    html[data-theme="solarized-ink"] .text-rose-400,
     html:not(.dark) .text-rose-300,
     html:not(.dark) .text-rose-400 { color: #be123c !important; }
   </style>
@@ -713,22 +733,28 @@
 <body class="bg-[var(--background)] text-[var(--foreground)] font-sans antialiased">
 
   <!-- APP CONTAINER: FIXED FULL-HEIGHT SHELL (INDEPENDENT COLUMN SCROLLING) -->
-  <div class="flex flex-col md:flex-row h-screen w-full overflow-hidden bg-[var(--background)]">
+  <div class="lesson-shell flex flex-col md:flex-row h-screen w-full overflow-hidden bg-[var(--background)]">
 
-    <!-- VERTICAL TABBED SIDEBAR (INDEPENDENT SCROLL) -->
-    <aside class="w-full md:w-80 lg:w-88 h-auto max-h-[40vh] md:max-h-none md:h-full border-b md:border-b-0 md:border-r border-[var(--border)] p-4 md:p-6 space-y-4 md:space-y-6 flex flex-col justify-between flex-shrink-0 bg-[var(--background)] overflow-y-auto">
-      <div class="space-y-6">
+    <!-- VERTICAL TABBED SIDEBAR (INDEPENDENT SCROLL / MOBILE COLLAPSIBLE) -->
+    <aside id="lesson-sidebar" class="lesson-sidebar w-full md:w-80 lg:w-88 md:h-full border-b md:border-b-0 md:border-r border-[var(--border)] p-4 md:p-6 space-y-4 md:space-y-6 flex flex-col justify-between flex-shrink-0 bg-[var(--background)] overflow-y-auto">
+      <div class="space-y-4 md:space-y-6">
         <!-- Sophisticated Sidebar Header -->
         <div class="sidebar-header space-y-2.5 pb-4 border-b border-[var(--border)]">
-          <!-- Top Row: Tier Chip & Glossary Quick Access -->
+          <!-- Top Row: Tier Chip & Glossary + Mobile Sections Toggle -->
           <div class="flex items-center justify-between gap-2">
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider whitespace-nowrap flex-shrink-0 bg-[var(--primary)]/15 text-[var(--primary)] border border-[var(--primary)]/30">
               {{CLEAN_TIER_BADGE}}
             </span>
-            <button type="button" onclick="toggleGlossaryDrawer()" class="glossary-toggle-btn text-[10px] font-mono px-2.5 py-0.5 rounded-full border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors flex items-center gap-1.5 flex-shrink-0 cursor-pointer shadow-sm" title="Open Key Terms Glossary">
-              <span>📖</span>
-              <span id="glossary-pill-count">Terms</span>
-            </button>
+            <div class="flex items-center gap-1.5 flex-shrink-0">
+              <button type="button" onclick="toggleGlossaryDrawer()" class="glossary-toggle-btn text-[10px] font-mono px-2.5 py-0.5 rounded-full border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors flex items-center gap-1.5 flex-shrink-0 cursor-pointer shadow-sm" title="Open Key Terms Glossary">
+                <span>📖</span>
+                <span id="glossary-pill-count">Terms</span>
+              </button>
+              <button type="button" onclick="toggleMobileSidebarNav()" class="lesson-mobile-toggle text-[10px] font-mono px-2.5 py-0.5 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] items-center gap-1 cursor-pointer" title="Toggle Lesson Sections">
+                <span>☰</span>
+                <span>Sections</span>
+              </button>
+            </div>
           </div>
 
           <!-- Cluster Breadcrumb / Context (Full Width) -->
@@ -746,10 +772,10 @@
             </p>
           </div>
 
-          <!-- Architecture Stage Tracker -->
+          <!-- Lesson Stage Tracker -->
           <div class="pt-1">
             <div class="flex items-center justify-between text-[10px] font-mono text-[var(--muted-foreground)] mb-1">
-              <span>Architecture Stage</span>
+              <span>Lesson Stage</span>
               <span id="sidebar-progress-label">Stage 1 of 5</span>
             </div>
             <div class="w-full h-1 bg-[var(--card)] rounded-full overflow-hidden border border-[var(--card-border)]">
@@ -758,37 +784,39 @@
           </div>
         </div>
 
-        <!-- Vertical Tab Navigation Items (Dynamic AST Panes) -->
-        <nav class="space-y-1.5" aria-label="Lesson Sections">
+        <div class="lesson-sidebar-nav-panel space-y-4">
+          <!-- Vertical Tab Navigation Items (Dynamic AST Panes) -->
+          <nav class="space-y-1.5" aria-label="Lesson Sections">
 {{SECTION_TABS_HTML}}
-        </nav>
-      </div>
+          </nav>
 
-      <!-- Sidebar Footer: Glossary Drawer & Lineage -->
-      <div class="border-t border-[var(--border)] pt-4 space-y-3">
-        <button type="button" class="w-full py-2 px-3 rounded-lg bg-[var(--card)] hover:bg-[var(--card-border)] border border-[var(--card-border)] text-xs font-medium text-[var(--foreground)] flex items-center justify-between transition-colors cursor-pointer" onclick="toggleGlossaryDrawer()">
-          <span class="flex items-center gap-2">
-            <span>💡</span>
-            <span>Key Terms Glossary</span>
-          </span>
-          <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[var(--background)] text-[var(--muted-foreground)]" id="glossary-term-count">Terms</span>
-        </button>
-        <button type="button" class="w-full py-2 px-3 rounded-lg bg-[var(--card)] hover:bg-[var(--card-border)] border border-[var(--card-border)] text-xs font-medium text-[var(--foreground)] flex items-center justify-between transition-colors cursor-pointer" onclick="cycleTypographyPreset()" title="Cycle typography preset (technical-sans / editorial-serif / focus-readable)">
-          <span class="flex items-center gap-2">
-            <span>🔤</span>
-            <span>Typography</span>
-          </span>
-          <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[var(--background)] text-[var(--muted-foreground)]" id="typography-preset-label">technical-sans</span>
-        </button>
-        <div class="text-[10px] font-mono text-[var(--muted-foreground)] space-y-1">
-          <div class="truncate" title="{{BACKWARD_ANCHOR}}">Anchor: <span class="text-[var(--foreground)]">{{BACKWARD_ANCHOR}}</span></div>
-          <div class="truncate" title="{{FORWARD_HOOK}}">Hook: <span class="text-[var(--foreground)]">{{FORWARD_HOOK}}</span></div>
+          <!-- Sidebar Footer: Glossary Drawer & Lineage -->
+          <div class="border-t border-[var(--border)] pt-4 space-y-3">
+            <button type="button" class="w-full py-2 px-3 rounded-lg bg-[var(--card)] hover:bg-[var(--card-border)] border border-[var(--card-border)] text-xs font-medium text-[var(--foreground)] flex items-center justify-between transition-colors cursor-pointer" onclick="toggleGlossaryDrawer()">
+              <span class="flex items-center gap-2">
+                <span>💡</span>
+                <span>Key Terms Glossary</span>
+              </span>
+              <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[var(--background)] text-[var(--muted-foreground)]" id="glossary-term-count">Terms</span>
+            </button>
+            <button type="button" class="w-full py-2 px-3 rounded-lg bg-[var(--card)] hover:bg-[var(--card-border)] border border-[var(--card-border)] text-xs font-medium text-[var(--foreground)] flex items-center justify-between transition-colors cursor-pointer" onclick="cycleTypographyPreset()" title="Cycle typography preset (technical-sans / editorial-serif / focus-readable)">
+              <span class="flex items-center gap-2">
+                <span>🔤</span>
+                <span>Typography</span>
+              </span>
+              <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[var(--background)] text-[var(--muted-foreground)]" id="typography-preset-label">technical-sans</span>
+            </button>
+            <div class="text-[10px] font-mono text-[var(--muted-foreground)] space-y-1">
+              <div class="truncate" title="{{BACKWARD_ANCHOR}}">Anchor: <span class="text-[var(--foreground)]">{{BACKWARD_ANCHOR}}</span></div>
+              <div class="truncate" title="{{FORWARD_HOOK}}">Hook: <span class="text-[var(--foreground)]">{{FORWARD_HOOK}}</span></div>
+            </div>
+          </div>
         </div>
       </div>
     </aside>
 
     <!-- MAIN VIEWPORT (INDEPENDENT SCROLL) -->
-    <main class="lesson-main-viewport flex-1 min-w-0 h-full p-6 md:p-10 lg:p-12 max-w-5xl mx-auto w-full overflow-y-auto">
+    <main class="lesson-main-viewport flex-1 min-w-0 min-h-0 h-full p-5 md:p-10 lg:p-12 max-w-5xl mx-auto w-full overflow-y-auto">
 {{SECTION_PANES_HTML}}
     </main>
 
@@ -815,6 +843,11 @@
 
   <!-- EMBEDDED JAVASCRIPT: TAB NAVIGATION & SIMULATOR LOGIC -->
   <script>
+    function toggleMobileSidebarNav() {
+      const sb = document.getElementById('lesson-sidebar');
+      if (sb) sb.classList.toggle('is-mobile-open');
+    }
+
     function getTabIds() {
       return Array.from(document.querySelectorAll('.section-tab-btn'))
         .map(btn => btn.getAttribute('data-target'))
@@ -823,6 +856,8 @@
 
     // Tab Navigation & Stage Progress
     function switchSectionTab(targetId) {
+      const sb = document.getElementById('lesson-sidebar');
+      if (sb) sb.classList.remove('is-mobile-open');
       document.querySelectorAll('.section-tab-btn').forEach(btn => {
         btn.classList.remove('active');
         const stageTag = btn.querySelector('.tab-stage-tag');

@@ -141,13 +141,25 @@ def _resolve_mastery_format(inst_dir, topic_id):
 
 
 def _append_experience_telemetry(inst_dir, topic_id, turns_to_closure=None, actual_minutes=None):
-    """Append a topic_completed CX event (v5.0; pedagogy drift input)."""
+    """Append a topic_completed CX event idempotently (v5.0; pedagogy drift input)."""
     path = os.path.join(inst_dir, "experience-telemetry.json")
     data = _load_json_safe(path)
     if not data:
         data = {"$schemaVersion": "5.0", "completedCount": 0, "firstTryClosureStreak": 0, "averageActualMinutesPerTopic": 0, "highlightNodeDistribution": {}, "events": [], "pendingDriftFlags": []}
+    if not isinstance(data.get("events"), list):
+        data["events"] = []
+
+    already_logged = any(
+        e.get("type") == "topic_completed" and e.get("topicId") == topic_id
+        for e in data["events"]
+        if isinstance(e, dict)
+    )
+    if already_logged:
+        return
+
     data["completedCount"] = int(data.get("completedCount", 0)) + 1
-    event = {"timestamp": datetime.datetime.utcnow().isoformat() + "Z", "topicId": topic_id, "type": "topic_completed", "signals": [], "details": {}}
+    now_z = datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z")
+    event = {"timestamp": now_z, "topicId": topic_id, "type": "topic_completed", "signals": [], "details": {}}
     if turns_to_closure is not None:
         event["details"]["turnsToClosure"] = turns_to_closure
         if turns_to_closure <= 1:
@@ -156,14 +168,22 @@ def _append_experience_telemetry(inst_dir, topic_id, turns_to_closure=None, actu
             data["firstTryClosureStreak"] = 0
     if actual_minutes is not None:
         event["details"]["actualMinutes"] = actual_minutes
-        prev_n = data["completedCount"] - 1
+        prev_n = max(0, data["completedCount"] - 1)
         prev_avg = float(data.get("averageActualMinutesPerTopic", 0) or 0)
         data["averageActualMinutesPerTopic"] = round((prev_avg * prev_n + actual_minutes) / data["completedCount"], 2)
-    if not isinstance(data.get("events"), list):
-        data["events"] = []
     data["events"].append(event)
     atomic_write(path, data, is_json=True)
     print(f"📈 Experience telemetry updated for {topic_id}")
+
+
+def _topic_already_in_log(log_path, topic_id):
+    if not os.path.isfile(log_path):
+        return False
+    try:
+        with open(log_path, "r", encoding="utf-8") as f:
+            return f"`{topic_id}`" in f.read()
+    except Exception:
+        return False
 
 
 def log_mastery_record(inst_dir, topic_id, topic_title, cluster_title, cluster_code, evidence, discussion_summary, hypothesis, today_str, turns_to_closure=None, actual_minutes=None):
@@ -177,7 +197,9 @@ def log_mastery_record(inst_dir, topic_id, topic_title, cluster_title, cluster_c
     legacy = os.path.basename(os.path.normpath(inst_dir)) == ".system-design" or os.path.exists(os.path.join(inst_dir, "DECISIONS.md"))
     if fmt == "adr":
         target = "DECISIONS.md" if legacy else "MASTERY-LOG.md"
-        log_adr_record(inst_dir, topic_id, topic_title, cluster_title, cluster_code, evidence, discussion_summary, hypothesis, today_str, target_filename=target)
+        target_path = os.path.join(inst_dir, target)
+        if not _topic_already_in_log(target_path, topic_id):
+            log_adr_record(inst_dir, topic_id, topic_title, cluster_title, cluster_code, evidence, discussion_summary, hypothesis, today_str, target_filename=target)
     else:
         sections = {
             "derivation-card": ("Derivation Card", [("Intuition & Initial Hypothesis", hypo_text), ("Derivation & Worked Example", discussion_text), ("Formal Claim", claim_text)]),
@@ -187,24 +209,25 @@ def log_mastery_record(inst_dir, topic_id, topic_title, cluster_title, cluster_c
         }
         label, section_list = sections.get(fmt, sections["pattern-card"])
         mastery_path = os.path.join(inst_dir, "MASTERY-LOG.md")
-        if os.path.exists(mastery_path):
-            with open(mastery_path, "r", encoding="utf-8") as f:
-                content = f.read()
-        else:
-            content = "# Mastery Log\n\n> Verified mastery records: ADRs, derivation cards, pattern cards, mechanism cards, and case rubrics.\n"
-        sections_md = "".join(f"### {name}\n{text}\n\n" for name, text in section_list)
-        entry = (
-            f"## {topic_title}\n"
-            f"- **Date**: {today_str}\n"
-            f"- **Cluster**: {cluster_title} (`{cluster_code}`)\n"
-            f"- **Topic ID**: `{topic_id}`\n"
-            f"- **Status**: Accepted (Verified Sign-Off Gate)\n"
-            f"- **Format**: {fmt} ({label})\n\n"
-            f"> {claim_text}\n\n"
-            f"{sections_md}---\n"
-        )
-        atomic_write(mastery_path, content.rstrip() + "\n\n" + entry)
-        print(f"📋 Mastery record logged ({label}) for {topic_id} in MASTERY-LOG.md")
+        if not _topic_already_in_log(mastery_path, topic_id):
+            if os.path.exists(mastery_path):
+                with open(mastery_path, "r", encoding="utf-8") as f:
+                    content = f.read()
+            else:
+                content = "# Mastery Log\n\n> Verified mastery records: ADRs, derivation cards, pattern cards, mechanism cards, and case rubrics.\n"
+            sections_md = "".join(f"### {name}\n{text}\n\n" for name, text in section_list)
+            entry = (
+                f"## {topic_title}\n"
+                f"- **Date**: {today_str}\n"
+                f"- **Cluster**: {cluster_title} (`{cluster_code}`)\n"
+                f"- **Topic ID**: `{topic_id}`\n"
+                f"- **Status**: Accepted (Verified Sign-Off Gate)\n"
+                f"- **Format**: {fmt} ({label})\n\n"
+                f"> {claim_text}\n\n"
+                f"{sections_md}---\n"
+            )
+            atomic_write(mastery_path, content.rstrip() + "\n\n" + entry)
+            print(f"📋 Mastery record logged ({label}) for {topic_id} in MASTERY-LOG.md")
     _append_experience_telemetry(inst_dir, topic_id, turns_to_closure=turns_to_closure, actual_minutes=actual_minutes)
 
 def resolve_instance_dir(raw_path=None):
@@ -220,8 +243,6 @@ def resolve_instance_dir(raw_path=None):
                 return cand
         if base not in state_dirs:
             return expanded
-        # Named a state dir that does not exist here (e.g. the .system-design
-        # default while a .learning-studio workspace is active): search upward.
 
     for name in state_dirs:
         cwd_inst = os.path.abspath(name)
@@ -239,25 +260,32 @@ def resolve_instance_dir(raw_path=None):
             break
         curr = parent
 
-    reg_path = os.path.expanduser("~/.system-design-studio/projects.json")
-    if os.path.isfile(reg_path):
-        try:
-            with open(reg_path, "r", encoding="utf-8") as f:
-                reg = json.load(f)
-            active_id = reg.get("activeProjectId")
-            for p in reg.get("projects", []):
-                if p.get("id") == active_id:
-                    cand = os.path.join(os.path.expanduser(p.get("projectPath", "")), ".system-design")
-                    if os.path.isdir(cand) and os.path.isfile(os.path.join(cand, "manifest.json")):
-                        return cand
-        except Exception:
-            pass
+    reg_candidates = [
+        os.path.expanduser(os.environ.get("ALS_GLOBAL_DIR", "~/.learning-studio") + "/projects.json"),
+        os.path.expanduser("~/.learning-studio/projects.json"),
+        os.path.expanduser("~/.system-design-studio/projects.json"),
+    ]
+    for reg_path in reg_candidates:
+        if os.path.isfile(reg_path):
+            try:
+                with open(reg_path, "r", encoding="utf-8") as f:
+                    reg = json.load(f)
+                active_id = reg.get("activeProjectId")
+                for p in reg.get("projects", []):
+                    if p.get("id") == active_id:
+                        p_dir = os.path.expanduser(p.get("projectPath", ""))
+                        for name in state_dirs:
+                            cand = os.path.join(p_dir, name)
+                            if os.path.isdir(cand) and os.path.isfile(os.path.join(cand, "manifest.json")):
+                                return cand
+            except Exception:
+                pass
 
-    return ".system-design"
+    return ".learning-studio"
 
 def main():
-    parser = argparse.ArgumentParser(description="Advance System Design Studio cursor state")
-    parser.add_argument("--instance-dir", default=".system-design", help="Path to .system-design directory")
+    parser = argparse.ArgumentParser(description="Advance Agentic Learning Studio cursor state")
+    parser.add_argument("--instance-dir", default=None, help="Path to .learning-studio (or legacy .system-design) directory")
     parser.add_argument("--complete-topic", help="Topic ID to mark completed (e.g. topic.0.1.tcp-vs-udp)")
     parser.add_argument("--evidence", help="Evidence text demonstrating mastery")
     parser.add_argument("--hypothesis", help="Learner's initial intuition or hypothesis at the start of the topic")
@@ -423,14 +451,21 @@ def main():
             matched_topic["lessonArtifact"] = f"lessons/{os.path.basename(args.lesson_artifact)}"
 
         if args.evidence:
-            ev_id = f"evidence.{args.complete_topic.replace('topic.', '')}.{today_str}"
-            manifest["evidence"].append({
-                "id": ev_id,
-                "topicId": args.complete_topic,
-                "type": "verified-explanation",
-                "demonstratedClaim": args.evidence,
-                "date": today_str
-            })
+            already_has_claim = any(
+                isinstance(ev, dict)
+                and ev.get("topicId") == args.complete_topic
+                and ev.get("demonstratedClaim") == args.evidence
+                for ev in (manifest.get("evidence") or [])
+            )
+            if not already_has_claim:
+                ev_id = f"evidence.{args.complete_topic.replace('topic.', '')}.{today_str}"
+                manifest["evidence"].append({
+                    "id": ev_id,
+                    "topicId": args.complete_topic,
+                    "type": "verified-explanation",
+                    "demonstratedClaim": args.evidence,
+                    "date": today_str
+                })
 
     # Copy lesson artifact if supplied
     if args.lesson_artifact and os.path.exists(args.lesson_artifact):
@@ -732,7 +767,7 @@ def main():
             except Exception as e:
                 print(f"⚠️ Note generation hook: {e}")
         elif not auto_notes_enabled:
-            print("ℹ️ Auto-notes generation is disabled (autoGenerateNotes: false). Run 'sds notes generate' or /sds-notes to compile study notes manually.")
+            print("ℹ️ Auto-notes generation is disabled (autoGenerateNotes: false). Run /als-complete or generate-notes.py to compile study notes manually.")
 
         # Auto-update Revision Mode flashcards in background
         rev_script = os.path.join(script_dir, "update-revisions.py")

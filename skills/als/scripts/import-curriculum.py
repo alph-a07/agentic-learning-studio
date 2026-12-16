@@ -194,7 +194,7 @@ def validate_and_parse_curriculum(file_path, default_title=None, auto_fix=False)
 def main():
     parser = argparse.ArgumentParser(description="Strict Tier > Cluster > Topic Curriculum Validator and Importer")
     parser.add_argument("--input", required=True, help="Path to markdown curriculum file")
-    parser.add_argument("--instance-dir", default=".system-design", help="Path to target .system-design directory")
+    parser.add_argument("--instance-dir", default=".learning-studio", help="Path to target .learning-studio directory")
     parser.add_argument("--title", help="Custom curriculum title")
     parser.add_argument("--auto-fix", action="store_true", help="Auto-normalize missing tiers/clusters/gates")
     parser.add_argument("--check-only", action="store_true", help="Only validate without writing files")
@@ -303,7 +303,7 @@ def main():
         script_dir = os.path.dirname(os.path.abspath(__file__))
         tpl_path = os.path.join(script_dir, "..", "resources", "settings-template.json")
         settings_data = {
-            "$schemaVersion": "3.2",
+            "$schemaVersion": "5.0",
             "projectId": slugify(title),
             "track": "byo",
             "artifactStyle": "slate-clean",
@@ -312,9 +312,9 @@ def main():
             "notesStructure": "per-topic",
             "autoLogDecisions": True,
             "paths": {
-                "instanceDir": ".system-design",
-                "cursorDir": ".system-design",
-                "lessonsDir": ".system-design/lessons",
+                "instanceDir": ".learning-studio",
+                "cursorDir": ".learning-studio",
+                "lessonsDir": ".learning-studio/lessons",
                 "notesDir": "notes"
             }
         }

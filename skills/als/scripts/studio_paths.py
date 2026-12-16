@@ -45,7 +45,10 @@ REQUIRED_WORKSPACE_DIRS = [
 # ──────────────────────────────────────────────────────────────────────────────
 
 def get_global_dir() -> Path:
-    """Return the global config directory (~/.learning-studio/)."""
+    """Return the global config directory ($ALS_GLOBAL_DIR or ~/.learning-studio/)."""
+    env_dir = os.environ.get("ALS_GLOBAL_DIR")
+    if env_dir:
+        return Path(os.path.expanduser(env_dir))
     return Path.home() / GLOBAL_DIR_NAME
 
 

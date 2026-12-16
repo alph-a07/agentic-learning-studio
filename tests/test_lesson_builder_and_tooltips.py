@@ -207,7 +207,7 @@ class TestLessonBuilderAndTooltips(unittest.TestCase):
         ], capture_output=True, text=True)
 
         self.assertEqual(res.returncode, 0, f"Error: {res.stderr}")
-        self.assertIn("Depth & Anti-Compression (Full-Depth Mechanical Closure)", res.stdout)
+        self.assertIn("Concise Narrative Depth (Full-Depth Mechanical Closure)", res.stdout)
         self.assertIn("Lesson rendered to", res.stdout)
 
         html_file = os.path.join(out_dir, "0-1-tcp-vs-udp.html")

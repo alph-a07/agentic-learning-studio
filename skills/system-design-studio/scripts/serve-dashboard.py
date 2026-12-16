@@ -713,6 +713,40 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       --shadow-color: #000000;
     }
 
+    html[data-theme-preset="solarized-ink"] {
+      --surface: #fdf6e3;
+      --surface-container: #eee8d5;
+      --surface-container-high: #e8e0c8;
+      --surface-container-low: #faf3df;
+      --surface-container-lowest: #fffdf4;
+      --on-surface: #073642;
+      --on-surface-variant: #657b83;
+      --primary: #268bd2;
+      --primary-container: #f5e9c8;
+      --on-primary-container: #073642;
+      --secondary: #b58900;
+      --tertiary: #2aa198;
+      --border-color: #ded5ba;
+      --shadow-color: #000000;
+    }
+
+    html[data-theme-preset="forest-zen"].dark {
+      --surface: #111c18;
+      --surface-container: #1b2b23;
+      --surface-container-high: #24382d;
+      --surface-container-low: #0d1512;
+      --surface-container-lowest: #1b2b23;
+      --on-surface: #e6f2ea;
+      --on-surface-variant: #93b3a0;
+      --primary: #b7e4c7;
+      --primary-container: #7fb685;
+      --on-primary-container: #111c18;
+      --secondary: #d9a441;
+      --tertiary: #7fb685;
+      --border-color: #2d4436;
+      --shadow-color: #000000;
+    }
+
     html[data-theme-preset="editorial-paper"] {
       --surface: #f5f0e8;
       --surface-container: #eee9e0;
@@ -3934,6 +3968,10 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         <span class="material-symbols-outlined" style="font-size:18px;">keyboard</span>
       </button>
 
+      <button aria-label="ALS v5 Studio" class="icon-action-btn" onclick="openAlsStudio()" type="button" title="ALS v5 Studio (BYOC onboarding, pedagogy, instructions, DAG, export)">
+        <span class="material-symbols-outlined">auto_stories</span>
+      </button>
+
       <button aria-label="Settings" class="icon-action-btn" onclick="openSettingsModal()" type="button" title="Settings">
         <span class="material-symbols-outlined" style="font-size:18px;">settings</span>
       </button>
@@ -4511,6 +4549,84 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
   </div>
 
   <!-- SETTINGS MODAL -->
+  <!-- ALS v5.0 STUDIO MODAL: BYOC wizard, pedagogy center, instructions editor, curriculum DAG, export -->
+  <div id="als-studio-modal" class="modal-overlay">
+    <div class="modal-box" style="max-width: 880px;">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="material-symbols-outlined" style="font-size:20px; color:var(--primary-container);">auto_stories</span>
+          <h3 style="font-family:var(--font-headline); font-size:16px; font-weight:700; text-transform:uppercase;">ALS v5 Studio</h3>
+        </div>
+        <button class="modal-close-btn" onclick="closeModal('als-studio-modal')">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div style="max-height:64vh; overflow-y:auto; padding-right:4px;">
+        <div style="margin-bottom:16px; padding:12px; border:2px solid var(--border-color); background:var(--surface-container-low); border-radius:8px;">
+          <div style="font-family:var(--font-headline); font-size:13px; font-weight:800; text-transform:uppercase; margin-bottom:8px;">BYOC Importer Wizard</div>
+          <textarea id="als-byoc-source" class="form-input" rows="4" placeholder="Paste a single topic, bullet list, syllabus excerpt, or goal prompt..." style="width:100%; box-sizing:border-box;"></textarea>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+            <button type="button" class="btn-primary" onclick="alsAnalyzeByoc()"><span>Analyze Source</span></button>
+            <select id="als-starter-select" class="form-input" style="max-width:280px;"></select>
+            <button type="button" class="btn-ghost" onclick="alsPreviewStarter()"><span>Preview Starter Pack</span></button>
+          </div>
+          <div id="als-byoc-result" style="font-family:var(--font-mono); font-size:11px; color:var(--on-surface-variant); margin-top:8px; white-space:pre-wrap;">Paste a source, or pick a starter pack, then Analyze / Preview. Full DAG shaping runs in /als-onboard (als-curriculum-architect).</div>
+          <div id="als-starter-result" style="font-family:var(--font-mono); font-size:11px; color:var(--on-surface-variant); margin-top:4px; white-space:pre-wrap;"></div>
+        </div>
+        <div style="margin-bottom:16px; padding:12px; border:2px solid var(--border-color); background:var(--surface-container-low); border-radius:8px;">
+          <div style="font-family:var(--font-headline); font-size:13px; font-weight:800; text-transform:uppercase; margin-bottom:8px;">Pedagogy &amp; Delivery Control Center</div>
+          <div id="als-ped-rationale" style="font-size:11px; color:var(--on-surface-variant); margin-bottom:8px;">Loading pedagogy profile...</div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px;">
+            <div class="form-group"><label class="form-label">Word band min</label><input type="number" id="als-ped-word-min" class="form-input" /></div>
+            <div class="form-group"><label class="form-label">Word band max</label><input type="number" id="als-ped-word-max" class="form-input" /></div>
+            <div class="form-group"><label class="form-label">Max para words</label><input type="number" id="als-ped-para" class="form-input" /></div>
+            <div class="form-group"><label class="form-label">Min visuals</label><input type="number" id="als-ped-visuals" class="form-input" /></div>
+            <div class="form-group"><label class="form-label">Jargon policy</label><select id="als-ped-jargon" class="form-input"><option value="unpack-everything">Unpack everything</option><option value="domain-novelties-only">Domain novelties only</option><option value="acronyms-only">Acronyms only</option><option value="none-minimalist">None (minimalist)</option></select></div>
+            <div class="form-group"><label class="form-label">Verification</label><select id="als-ped-verification" class="form-input"><option value="autonomous-reflection">Autonomous reflection</option><option value="socratic-probe">Socratic probe</option><option value="interview-grill">Interview grill</option><option value="practical-micro-task">Practical micro-task</option><option value="zero-gate-reading">Zero-gate reading</option></select></div>
+            <div class="form-group"><label class="form-label">Default widget</label><select id="als-ped-widget" class="form-input"><option value="fault-injection-simulator">Fault-injection simulator</option><option value="interactive-code-workbench">Code workbench</option><option value="parameter-intuition-sandbox">Parameter sandbox</option><option value="step-through-execution-tracer">Step-through tracer</option><option value="branching-scenario-simulator">Branching scenario</option><option value="diagram-only">Diagram only</option><option value="none-calm-reader">None (calm reader)</option></select></div>
+            <div class="form-group"><label class="form-label">Theme</label><select id="als-ped-theme" class="form-input"><option value="slate-clean">Slate Clean</option><option value="editorial-paper">Editorial Paper</option><option value="midnight-neon">Midnight Neon</option><option value="nordic-frost">Nordic Frost</option><option value="warm-amber">Warm Amber</option><option value="solarized-ink">Solarized Ink</option><option value="forest-zen">Forest Zen</option></select></div>
+            <div class="form-group"><label class="form-label">Typography</label><select id="als-ped-typo" class="form-input"><option value="technical-sans">Technical Sans</option><option value="editorial-serif">Editorial Serif</option><option value="focus-readable">Focus Readable</option></select></div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; margin-top:8px;">
+            <button type="button" class="btn-primary" onclick="alsSavePedagogy()"><span>Save Pedagogy Defaults</span></button>
+            <span id="als-ped-status" style="font-family:var(--font-mono); font-size:11px; color:var(--on-surface-variant);"></span>
+          </div>
+        </div>
+        <div style="margin-bottom:16px; padding:12px; border:2px solid var(--border-color); background:var(--surface-container-low); border-radius:8px;">
+          <div style="font-family:var(--font-headline); font-size:13px; font-weight:800; text-transform:uppercase; margin-bottom:8px;">Custom Instructions Editor</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+            <button type="button" class="btn-ghost" onclick="alsInsertInstruction('project','## Global')"><span>+ Global</span></button>
+            <button type="button" class="btn-ghost" onclick="alsInsertInstruction('project','## Curriculum &amp; Pacing')"><span>+ Curriculum</span></button>
+            <button type="button" class="btn-ghost" onclick="alsInsertInstruction('project','## Lesson Crafter')"><span>+ Lesson Crafter</span></button>
+            <button type="button" class="btn-ghost" onclick="alsInsertInstruction('project','## Visuals &amp; Formatting')"><span>+ Visuals</span></button>
+            <button type="button" class="btn-ghost" onclick="alsInsertInstruction('project','## Verification &amp; Sounding Board')"><span>+ Verification</span></button>
+            <button type="button" class="btn-ghost" onclick="alsInsertInstruction('project','## Study Notes')"><span>+ Study Notes</span></button>
+          </div>
+          <label class="form-label">Project INSTRUCTIONS.md</label>
+          <textarea id="als-inst-project" class="form-input" rows="6" style="width:100%; box-sizing:border-box; font-family:var(--font-mono); font-size:11px;"></textarea>
+          <div style="margin:6px 0;"><button type="button" class="btn-ghost" onclick="alsSaveInstructions('project')"><span>Save Project Instructions</span></button></div>
+          <label class="form-label">Global USER-INSTRUCTIONS.md (~/.learning-studio)</label>
+          <textarea id="als-inst-global" class="form-input" rows="5" style="width:100%; box-sizing:border-box; font-family:var(--font-mono); font-size:11px;"></textarea>
+          <div style="margin:6px 0;"><button type="button" class="btn-ghost" onclick="alsSaveInstructions('global')"><span>Save Global Instructions</span></button></div>
+          <div id="als-inst-status" style="font-family:var(--font-mono); font-size:11px; color:var(--on-surface-variant);"></div>
+        </div>
+        <div style="margin-bottom:16px; padding:12px; border:2px solid var(--border-color); background:var(--surface-container-low); border-radius:8px;">
+          <div style="font-family:var(--font-headline); font-size:13px; font-weight:800; text-transform:uppercase; margin-bottom:8px;">Curriculum DAG</div>
+          <div id="als-dag-meta" style="font-family:var(--font-mono); font-size:11px; color:var(--on-surface-variant); margin-bottom:8px;"></div>
+          <div id="als-dag" style="overflow:auto;"></div>
+        </div>
+        <div style="padding:12px; border:2px solid var(--border-color); background:var(--surface-container-low); border-radius:8px;">
+          <div style="font-family:var(--font-headline); font-size:13px; font-weight:800; text-transform:uppercase; margin-bottom:8px;">Portable Export</div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <select id="als-export-format" class="form-input" style="max-width:220px;"><option value="obsidian">Obsidian vault</option><option value="anki">Anki TSV deck</option><option value="static-course">Static HTML course</option></select>
+            <button type="button" class="btn-primary" onclick="alsRunExport()"><span>Export Workspace</span></button>
+          </div>
+          <div id="als-export-status" style="font-family:var(--font-mono); font-size:11px; color:var(--on-surface-variant); margin-top:8px; white-space:pre-wrap;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="settings-modal" class="modal-overlay">
     <div class="modal-box">
       <div class="modal-header">
@@ -4530,6 +4646,8 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
             <option value="cyber-obsidian">Cyber Obsidian (Deep Black)</option>
             <option value="nordic-frost">Nordic Frost (Clean Ice Blue)</option>
             <option value="warm-amber">Warm Amber (Classic Terminal)</option>
+            <option value="solarized-ink">Solarized Ink (Warm Daylight)</option>
+            <option value="forest-zen">Forest Zen (Botanical Calm)</option>
           </select>
         </div>
         <div class="form-group">
@@ -8676,6 +8794,108 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       }
     });
 
+    // ALS v5.0 Studio: BYOC wizard, pedagogy center, instructions editor, DAG, export
+    async function alsFetchJson(url, options) {
+      try {
+        const r = await fetch(url, options);
+        const t = await r.text();
+        try { return JSON.parse(t); } catch (e) { return { status: 'error', message: t.slice(0, 300) }; }
+      } catch (e) { return { status: 'error', message: String(e) }; }
+    }
+    async function openAlsStudio() {
+      openModal('als-studio-modal');
+      await Promise.all([alsLoadStarters(), alsLoadPedagogy(), alsLoadInstructions(), alsLoadDag()]);
+    }
+    async function alsAnalyzeByoc() {
+      const el = document.getElementById('als-byoc-result');
+      const text = document.getElementById('als-byoc-source').value;
+      if (!text.trim()) { el.innerText = 'Paste a source first.'; return; }
+      el.innerText = 'Analyzing source...';
+      const data = await alsFetchJson('/api/onboard/ingest', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) });
+      if (data.status === 'error') { el.innerText = 'Ingest failed: ' + (data.message || 'unknown'); return; }
+      const cands = (data.topic_candidates || []).map(c => c.title).join(', ');
+      el.innerText = 'Mode: ' + data.input_mode + ' | Candidates: ' + ((data.topic_candidates || []).length) + (cands ? ' — ' + cands : '') + (data.time_budget_hint ? ' | Time hint: ' + data.time_budget_hint + ' min' : '') + '\nNext: run /als-onboard in chat (or `als onboard`) to shape the DAG with als-curriculum-architect, then compile.';
+    }
+    async function alsLoadStarters() {
+      const sel = document.getElementById('als-starter-select');
+      const data = await alsFetchJson('/api/onboard/starters');
+      if (Array.isArray(data)) sel.innerHTML = data.map(p => `<option value="${p.id}">${p.title} (${p.topics} topics)</option>`).join('');
+    }
+    async function alsPreviewStarter() {
+      const id = document.getElementById('als-starter-select').value;
+      document.getElementById('als-starter-result').innerText = id ? ('Starter: ' + id + '\nCompile with: als onboard --starter ' + id + ' --workspace <new-project-dir>') : 'No starter packs found.';
+    }
+    async function alsLoadPedagogy() {
+      const d = await alsFetchJson('/api/pedagogy-profile');
+      const defs = (d && d.defaults) || {};
+      const set = (id, v) => { const e = document.getElementById(id); if (e && v !== undefined) e.value = v; };
+      set('als-ped-word-min', (defs.wordCountBand || [])[0]);
+      set('als-ped-word-max', (defs.wordCountBand || [])[1]);
+      set('als-ped-para', defs.maxParagraphWords);
+      set('als-ped-visuals', defs.minVisualBlocks);
+      set('als-ped-jargon', defs.jargonTooltipPolicy || 'unpack-everything');
+      set('als-ped-verification', defs.verificationMode || 'socratic-probe');
+      set('als-ped-widget', defs.defaultWidgetClass || 'diagram-only');
+      set('als-ped-theme', defs.recommendedThemeId || 'slate-clean');
+      set('als-ped-typo', defs.typographyPreset || 'technical-sans');
+      document.getElementById('als-ped-rationale').innerText = (d && d.calibrationRationale) || 'No pedagogy profile yet — run /als-onboard (als-pedagogy-analyzer synthesizes it).';
+    }
+    async function alsSavePedagogy() {
+      const val = (id) => document.getElementById(id).value;
+      const defaults = {
+        wordCountBand: [parseInt(val('als-ped-word-min') || '800'), parseInt(val('als-ped-word-max') || '1500')],
+        maxParagraphWords: parseInt(val('als-ped-para') || '120'),
+        minVisualBlocks: parseInt(val('als-ped-visuals') || '2'),
+        jargonTooltipPolicy: val('als-ped-jargon'),
+        verificationMode: val('als-ped-verification'),
+        defaultWidgetClass: val('als-ped-widget'),
+        recommendedThemeId: val('als-ped-theme'),
+        typographyPreset: val('als-ped-typo')
+      };
+      const data = await alsFetchJson('/api/pedagogy-profile', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ defaults }) });
+      document.getElementById('als-ped-status').innerText = data.status === 'updated' ? 'Saved. New directives apply from the next /als-teach.' : ('Save failed: ' + (data.message || data.error || 'unknown'));
+    }
+    async function alsLoadInstructions() {
+      const data = await alsFetchJson('/api/instructions');
+      const p = document.getElementById('als-inst-project'); const g = document.getElementById('als-inst-global');
+      if (p) p.value = data.project || '';
+      if (g) g.value = data.global || '';
+    }
+    function alsInsertInstruction(scope, heading) {
+      const el = document.getElementById(scope === 'global' ? 'als-inst-global' : 'als-inst-project');
+      el.value = (el.value ? el.value.replace(/\s*$/, '\n') : '') + '\n' + heading + '\n\n';
+      el.focus();
+    }
+    async function alsSaveInstructions(scope) {
+      const content = document.getElementById(scope === 'global' ? 'als-inst-global' : 'als-inst-project').value;
+      const data = await alsFetchJson('/api/instructions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ scope, content }) });
+      document.getElementById('als-inst-status').innerText = data.status === 'updated' ? (scope + ' instructions saved.') : ('Save failed: ' + (data.message || 'unknown'));
+    }
+    async function alsLoadDag() {
+      const meta = document.getElementById('als-dag-meta');
+      const wrap = document.getElementById('als-dag');
+      const data = await alsFetchJson('/api/curriculum/dag');
+      const nodes = data.nodes || [];
+      meta.innerText = (data.domainPack ? 'Pack: ' + data.domainPack + ' · ' : '') + nodes.length + ' topics · ~' + (Math.round((data.remainingMinutes || 0) / 60 * 10) / 10) + 'h remaining';
+      if (!nodes.length) { wrap.innerHTML = '<div style="color:var(--on-surface-variant);">No curriculum DAG available for this workspace yet.</div>'; return; }
+      const W = 190, H = 34, GX = 16, GY = 12;
+      const pos = {};
+      nodes.forEach((n, i) => { pos[n.id] = { x: 8 + (i % 3) * (W + GX), y: 8 + Math.floor(i / 3) * (H + GY) }; });
+      const rows = Math.max(1, Math.ceil(nodes.length / 3));
+      const height = rows * (H + GY) + 16;
+      let svg = '<svg width="100%" height="' + height + '" viewBox="0 0 ' + (3 * (W + GX) + 16) + ' ' + height + '">';
+      (data.edges || []).forEach(e => { const a = pos[e.from], b = pos[e.to]; if (a && b) svg += '<line x1="' + (a.x + W / 2) + '" y1="' + (a.y + H) + '" x2="' + (b.x + W / 2) + '" y2="' + b.y + '" stroke="var(--border-color)" stroke-width="1.5"/>'; });
+      nodes.forEach(n => { const p = pos[n.id]; const fill = n.status === 'completed' ? 'var(--primary-container)' : 'var(--surface-container-high)'; svg += '<rect x="' + p.x + '" y="' + p.y + '" width="' + W + '" height="' + H + '" rx="6" fill="' + fill + '" stroke="var(--border-color)"/><text x="' + (p.x + 8) + '" y="' + (p.y + 20) + '" font-size="11" fill="var(--on-surface)">' + String(n.title).slice(0, 26) + '</text>'; });
+      svg += '</svg>';
+      wrap.innerHTML = svg;
+    }
+    async function alsRunExport() {
+      const st = document.getElementById('als-export-status');
+      st.innerText = 'Exporting...';
+      const data = await alsFetchJson('/api/export', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ format: document.getElementById('als-export-format').value }) });
+      st.innerText = data.status === 'exported' ? ('Exported to ' + data.out + ' — ' + (data.message || '')) : ('Export failed: ' + (data.message || data.error || 'unknown'));
+    }
+
     // Settings Modal & Updates Engine
     async function openSettingsModal(section = null) {
       openModal('settings-modal');
@@ -8822,7 +9042,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       const notesDir = document.getElementById('settings-notes-dir').value;
       const autoNotes = document.getElementById('settings-auto-notes').checked;
       const themePreset = document.getElementById('settings-theme-preset').value;
-      const isDark = (themePreset !== 'editorial-paper');
+      const isDark = (themePreset !== 'editorial-paper' && themePreset !== 'solarized-ink');
 
       // Persist to localStorage
       localStorage.setItem('sds_theme_preset', themePreset);
@@ -9059,7 +9279,7 @@ class StudioDashboardHandler(BaseHTTPRequestHandler):
                     except Exception:
                         pass
 
-            dark_class = "" if active_preset == "editorial-paper" else "dark"
+            dark_class = "" if active_preset in ("editorial-paper", "solarized-ink") else "dark"
             html_content = DASHBOARD_HTML_TEMPLATE.replace("__SDS_THEME_PRESET__", active_preset).replace("__SDS_DARK_CLASS__", dark_class)
 
             self.send_response(200)
@@ -9318,6 +9538,34 @@ html.dark[data-theme-preset="nordic-frost"] {{
   --primary-hover: #81a1c1 !important;
   --accent-badge: #434c5e !important;
   --accent-badge-text: #88c0d0 !important;
+  color-scheme: dark;
+}}
+
+html[data-theme-preset="solarized-ink"] {{
+  --background: #fdf6e3 !important;
+  --foreground: #073642 !important;
+  --card: #eee8d5 !important;
+  --card-border: #ded5ba !important;
+  --border: #ded5ba !important;
+  --muted-foreground: #657b83 !important;
+  --primary: #268bd2 !important;
+  --primary-hover: #1f6fa5 !important;
+  --accent-badge: #eee8d5 !important;
+  --accent-badge-text: #b58900 !important;
+  color-scheme: light;
+}}
+
+html.dark[data-theme-preset="forest-zen"] {{
+  --background: #111c18 !important;
+  --foreground: #e6f2ea !important;
+  --card: #1b2b23 !important;
+  --card-border: #2d4436 !important;
+  --border: #2d4436 !important;
+  --muted-foreground: #93b3a0 !important;
+  --primary: #7fb685 !important;
+  --primary-hover: #68a06f !important;
+  --accent-badge: #1e3a2a !important;
+  --accent-badge-text: #b7e4c7 !important;
   color-scheme: dark;
 }}
 
@@ -9673,6 +9921,28 @@ p, .editorial-lead, h1, h2, h3, h4, h5, h6, li, blockquote,
             self.send_cors()
             self.end_headers()
             self.wfile.write(json.dumps({"nodes": dag_nodes, "edges": dag_edges, "remainingMinutes": remaining_minutes, "domainPack": manifest_data.get("domainPack", "")}).encode("utf-8"))
+            return
+
+        elif path == "/api/onboard/starters":
+            script_dir = os.path.dirname(os.path.abspath(__file__))
+            packs_dir = os.path.join(script_dir, "..", "..", "agentic-learning-studio", "resources", "starter-packs")
+            packs = []
+            if os.path.isdir(packs_dir):
+                for fname in sorted(os.listdir(packs_dir)):
+                    if not fname.endswith(".json"):
+                        continue
+                    try:
+                        with open(os.path.join(packs_dir, fname), "r", encoding="utf-8") as pf:
+                            pdata = json.load(pf)
+                    except Exception:
+                        continue
+                    topic_count = sum(len(c.get("topics", []) or []) for t in pdata.get("tiers", []) or [] for c in t.get("clusters", []) or [])
+                    packs.append({"id": fname[:-5], "title": pdata.get("courseTitle", fname), "domainPack": pdata.get("domainPack", ""), "topics": topic_count})
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_cors()
+            self.end_headers()
+            self.wfile.write(json.dumps(packs).encode("utf-8"))
             return
 
         elif path == "/api/instructions":
@@ -10105,6 +10375,82 @@ p, .editorial-lead, h1, h2, h3, h4, h5, h6, li, blockquote,
             self.send_cors()
             self.end_headers()
             self.wfile.write(json.dumps({"status": "exported" if ok else "error", "out": out_target, "message": msg}).encode("utf-8"))
+            return
+
+        elif path == "/api/onboard/ingest":
+            text = str(payload.get("text", ""))
+            if len(text) > 200000:
+                self.send_response(400)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.send_cors()
+                self.end_headers()
+                self.wfile.write(json.dumps({"status": "error", "message": "input too large"}).encode("utf-8"))
+                return
+            script_dir = os.path.dirname(os.path.abspath(__file__))
+            ingest_script = os.path.join(script_dir, "..", "..", "agentic-learning-studio", "scripts", "ingest_curriculum_source.py")
+            tmp_in = None
+            tmp_out = None
+            try:
+                with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False, encoding="utf-8") as tf:
+                    tf.write(text)
+                    tmp_in = tf.name
+                tmp_out = tmp_in + ".json"
+                proc = subprocess.run([sys.executable, ingest_script, "--file", tmp_in, "--output", tmp_out], capture_output=True, text=True, timeout=60)
+                if proc.returncode == 0 and os.path.isfile(tmp_out):
+                    with open(tmp_out, "r", encoding="utf-8") as bf:
+                        bundle = json.load(bf)
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json; charset=utf-8")
+                    self.send_cors()
+                    self.end_headers()
+                    self.wfile.write(json.dumps(bundle).encode("utf-8"))
+                else:
+                    self.send_response(500)
+                    self.send_header("Content-Type", "application/json; charset=utf-8")
+                    self.send_cors()
+                    self.end_headers()
+                    self.wfile.write(json.dumps({"status": "error", "message": (proc.stderr or proc.stdout or "ingest failed").strip()[-500:]}).encode("utf-8"))
+            except Exception as e:
+                self.send_response(500)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.send_cors()
+                self.end_headers()
+                self.wfile.write(json.dumps({"status": "error", "message": str(e)}).encode("utf-8"))
+            finally:
+                for tmp_path in (tmp_in, tmp_out):
+                    if tmp_path and os.path.isfile(tmp_path):
+                        try:
+                            os.unlink(tmp_path)
+                        except Exception:
+                            pass
+            return
+
+        elif path == "/api/pedagogy-profile":
+            profile_path = os.path.join(self.inst_dir, "pedagogy-profile.json")
+            profile = {}
+            if os.path.isfile(profile_path):
+                try:
+                    with open(profile_path, "r", encoding="utf-8") as f:
+                        profile = json.load(f)
+                except Exception:
+                    profile = {}
+            if not isinstance(profile, dict):
+                profile = {}
+            allowed = {"pedagogicalArchetype", "persona", "analogyAnchorDomains", "jargonTooltipPolicy", "wordCountBand", "maxParagraphWords", "minVisualBlocks", "defaultWidgetClass", "deliveryChannel", "recommendedThemeId", "typographyPreset", "verificationMode", "masteryLogFormat", "notesDensity"}
+            defaults = profile.get("defaults") if isinstance(profile.get("defaults"), dict) else {}
+            for key, value in (payload.get("defaults") or {}).items():
+                if key in allowed:
+                    defaults[key] = value
+            profile["defaults"] = defaults
+            profile["lastCalibratedAt"] = datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z")
+            os.makedirs(os.path.dirname(profile_path), exist_ok=True)
+            with open(profile_path, "w", encoding="utf-8") as f:
+                json.dump(profile, f, indent=2)
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_cors()
+            self.end_headers()
+            self.wfile.write(json.dumps({"status": "updated", "defaults": defaults}).encode("utf-8"))
             return
 
         else:

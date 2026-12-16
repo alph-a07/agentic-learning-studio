@@ -155,7 +155,8 @@ class TestNodeASTRendering(unittest.TestCase):
         html_tr = trace.render_html(ctx)
         self.assertIn("### ⏱️ Causal Execution Trace: WAL Commit Lifecycle", md_tr)
         self.assertIn("| `T0` | **Client App** | Issues INSERT query | Enters database worker thread |", md_tr)
-        self.assertIn('rounded-xl bg-stone-900/90 border border-stone-800', html_tr)
+        self.assertIn('class="picture-frame"', html_tr)
+        self.assertIn('border-collapse', html_tr)
 
         # 13. ComparisonMatrixNode
         matrix = ComparisonMatrixNode(

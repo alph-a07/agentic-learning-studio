@@ -1,0 +1,76 @@
+{
+  "courseTitle": "AI/ML Systems Starter",
+  "domainPack": "ai-ml-systems",
+  "tiers": [
+    {
+      "tierNumber": 1,
+      "title": "Training Foundations",
+      "description": "How models are trained and versioned before they ever serve a request.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "1.1",
+          "title": "Training Pipelines & Data",
+          "description": "Feature pipelines, reproducibility, and training/serving skew.",
+          "topics": [
+            {
+              "topicId": "topic.1.1.training-pipelines",
+              "title": "Training Pipelines & Feature Stores",
+              "understandSpec": "Batch/online feature parity, point-in-time correctness, and backfill semantics.",
+              "signOffGate": "Explains one training-serving skew bug and how point-in-time joins prevent it",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": []
+            },
+            {
+              "topicId": "topic.1.1.experiment-tracking",
+              "title": "Experiment Tracking & Model Registry",
+              "understandSpec": "Lineage, artifacts, and promotion criteria from experiment to production model.",
+              "signOffGate": "Walks a model from experiment to registry promotion with rollback criteria",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": ["topic.1.1.training-pipelines"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 2,
+      "title": "Inference in Production",
+      "description": "Serving mechanics: batching, caching, and SLOs under load.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "2.1",
+          "title": "Inference Serving",
+          "description": "Continuous batching, KV-cache memory, and latency budgets.",
+          "topics": [
+            {
+              "topicId": "topic.2.1.continuous-batching",
+              "title": "Continuous Batching & KV-Cache Memory",
+              "understandSpec": "Iteration-level scheduling and why KV-cache capacity bounds concurrent sequences.",
+              "signOffGate": "Computes KV-cache footprint for a given model and sequence budget",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": ["topic.1.1.experiment-tracking"]
+            },
+            {
+              "topicId": "topic.2.1.serving-slos",
+              "title": "Serving SLOs & Fallback Strategies",
+              "understandSpec": "TTFT/TPOT budgets, load shedding, speculative-decoding trade-offs, and cache fallbacks.",
+              "signOffGate": "Designs a shedding policy that protects p99 latency under a 3x traffic spike",
+              "estimatedMinutes": 40,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": ["topic.2.1.continuous-batching"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

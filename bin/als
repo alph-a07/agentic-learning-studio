@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -19,6 +20,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).parent.parent
 SKILLS_DIR = REPO_ROOT / "skills"
 SCRIPTS_DIR = SKILLS_DIR / "agentic-learning-studio" / "scripts"
+SDS_SCRIPTS_DIR = SKILLS_DIR / "system-design-studio" / "scripts"
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -85,6 +87,59 @@ def ensure_global_dir() -> Path:
 # Commands
 # ──────────────────────────────────────────────────────────────────────────────
 
+def _load_json_file(path: Path) -> dict:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def _resolve_workspace_dir(start: Path):
+    if str(SCRIPTS_DIR) not in sys.path:
+        sys.path.insert(0, str(SCRIPTS_DIR))
+    try:
+        from studio_paths import find_workspace_root, get_workspace_dir
+        root = find_workspace_root(start)
+        return get_workspace_dir(root) if root else None
+    except Exception:
+        return None
+
+
+def _iter_topics(manifest: dict):
+    for tier in manifest.get("tiers", []) or []:
+        for cluster in tier.get("clusters", []) or []:
+            for topic in cluster.get("topics", []) or []:
+                yield (topic.get("topicId") or topic.get("id") or "", topic.get("title", ""))
+    for cluster in (manifest.get("curriculum") or {}).get("clusters", []) or []:
+        for topic in cluster.get("topics", []) or []:
+            yield (topic.get("id") or topic.get("topicId") or "", topic.get("title", ""))
+
+
+def _resolve_topic_id(ws_dir: Path, topic_arg):
+    manifest = _load_json_file(ws_dir / "manifest.json")
+    topics = [(tid, title) for tid, title in _iter_topics(manifest) if tid]
+    if topic_arg:
+        q = str(topic_arg).strip()
+        for tid, title in topics:
+            if q in (tid, tid.replace("topic.", ""), title):
+                return tid
+        ql = q.lower()
+        for tid, title in topics:
+            if ql in tid.lower() or ql in title.lower():
+                return tid
+        return q if q.startswith("topic.") else None
+    active = (manifest.get("curriculum") or {}).get("activeTopicId") or (manifest.get("cursor") or {}).get("activeTopicId")
+    if active:
+        return active
+    cursor_md = ws_dir / "CURSOR.md"
+    if cursor_md.exists():
+        m = re.search(r"Active Topic[^\n]*\((topic\.[^)]+)\)", cursor_md.read_text(encoding="utf-8", errors="ignore"))
+        if m:
+            return m.group(1)
+    return topics[0][0] if topics else None
+
+
 def cmd_init(args: argparse.Namespace) -> int:
     """Initialize a new workspace (legacy: use onboard for guided setup)."""
     workspace = Path(args.path).resolve() if args.path else Path.cwd()
@@ -103,6 +158,12 @@ def cmd_onboard(args: argparse.Namespace) -> int:
     """Guided onboarding: intake → curriculum generation → preview → compile."""
     # This will be invoked via the skill system
     # For now, delegate to the ingestion script for direct CLI use
+    if getattr(args, "starter", None):
+        generated = SKILLS_DIR / "agentic-learning-studio" / "resources" / "starter-packs" / f"{args.starter}.json"
+        if not generated.exists():
+            print(f"Starter pack not found: {generated}", file=sys.stderr)
+            return 1
+        return run_script("compile_curriculum.py", ["--generated", str(generated), "--workspace", str(args.workspace)])
     if args.text:
         return run_script("ingest_curriculum_source.py", ["--text", args.text] + (["--output", str(args.output)] if args.output else []))
     elif args.file:
@@ -117,9 +178,47 @@ def cmd_onboard(args: argparse.Namespace) -> int:
 
 
 def cmd_teach(args: argparse.Namespace) -> int:
-    """Generate and deliver a lesson."""
-    # Placeholder - will be implemented via skill system
-    print("Use /als-teach in chat or implement skill dispatch")
+    """Resolve the crafting directive for a topic and audit/render any
+    existing authored payload.
+
+    Lesson *authoring* is performed by the als-lesson-crafter agent via
+    /als-teach in chat (LLM cognition cannot run in this CLI); this dispatch
+    guarantees the deterministic half of the pipeline — custom-instructions
+    resolution, directive compilation, render audit/render — runs
+    identically from the terminal.
+    """
+    workspace = Path(args.workspace).resolve()
+    ws_dir = _resolve_workspace_dir(workspace)
+    if not ws_dir:
+        print(f"No ALS workspace (.learning-studio/ or legacy .system-design/) found from {workspace}", file=sys.stderr)
+        return 1
+    topic_id = _resolve_topic_id(ws_dir, args.topic)
+    if not topic_id:
+        print("Could not resolve a topic ID (pass one explicitly, e.g. topic.1.1.eigenvalues).", file=sys.stderr)
+        return 1
+    rc = run_script("analyze_pedagogy.py", ["--topic-id", topic_id, "--workspace", str(workspace)])
+    if rc != 0:
+        return rc
+    slug = topic_id.replace("topic.", "").replace(".", "-")
+    directive_path = ws_dir / "lessons" / f".crafting-directive-{slug}.json"
+    directive = _load_json_file(directive_path)
+    if directive:
+        print(f"Directive: archetype={directive.get('pedagogicalArchetype')} widget={directive.get('widgetClass')} "
+              f"words={directive.get('wordCountBand')} verification={directive.get('verificationMode')} "
+              f"drift={len(directive.get('driftFlags') or [])}")
+    generated = ws_dir / "lessons" / f".generated-{slug}.json"
+    render_script = SDS_SCRIPTS_DIR / "render-lesson.py"
+    if generated.exists():
+        cmd = [sys.executable, str(render_script), "--topic-id", topic_id, "--instance-dir", str(ws_dir), "--data-file", str(generated)]
+        if directive:
+            cmd += ["--directive-file", str(directive_path)]
+        if getattr(args, "full_depth", False):
+            cmd += ["--full-depth"]
+        if not getattr(args, "render", False):
+            cmd += ["--audit-only"]
+        return subprocess.run(cmd).returncode
+    print(f"No authored payload at {generated}.")
+    print(f"Author it via /als-teach in chat (als-lesson-crafter + als-pedagogy-auditor), then re-run `als teach {topic_id}` to audit/render.")
     return 0
 
 
@@ -137,8 +236,52 @@ def cmd_instructions(args: argparse.Namespace) -> int:
 
 
 def cmd_profile(args: argparse.Namespace) -> int:
-    """Inspect/recalibrate profile."""
-    print("Profile management - use /als-profile in chat")
+    """Show learner/pedagogy profile; recalibrate the deterministic directive.
+
+    Qualitative profile synthesis (als-pedagogy-analyzer) runs in chat via
+    /als-profile; this CLI shows the persisted profiles and recompiles the
+    per-topic directive so CX drift adjustments take effect immediately.
+    """
+    workspace = Path(args.workspace).resolve()
+    ws_dir = _resolve_workspace_dir(workspace)
+    if not ws_dir:
+        print(f"No ALS workspace (.learning-studio/ or legacy .system-design/) found from {workspace}", file=sys.stderr)
+        return 1
+    learner = _load_json_file(ws_dir / "learner-profile.json")
+    pedagogy = _load_json_file(ws_dir / "pedagogy-profile.json")
+    telemetry = _load_json_file(ws_dir / "experience-telemetry.json")
+    print(f"Workspace: {ws_dir}")
+    if learner:
+        prefs = learner.get("learningPreferences") or {}
+        print(f"Learner: {learner.get('domainSubject') or '(unspecified)'} | goal={learner.get('immediateGoal')} "
+              f"| time={learner.get('timeEnvelope')} | reading={prefs.get('readingStyle')} code={prefs.get('preferredCodeLanguage')}")
+    else:
+        print("Learner profile: not found (run /als-onboard).")
+    defaults = pedagogy.get("defaults") or {}
+    if pedagogy:
+        print(f"Pedagogy: archetype={defaults.get('pedagogicalArchetype')} persona={defaults.get('persona')} "
+              f"words={defaults.get('wordCountBand')} widget={defaults.get('defaultWidgetClass')} "
+              f"verification={defaults.get('verificationMode')} log={defaults.get('masteryLogFormat')}")
+        if pedagogy.get("calibrationRationale"):
+            print(f"Rationale: {pedagogy['calibrationRationale']}")
+    else:
+        print("Pedagogy profile: not found (run /als-onboard so als-pedagogy-analyzer can synthesize it).")
+    if telemetry:
+        print(f"Telemetry: completed={telemetry.get('completedCount')} streak={telemetry.get('firstTryClosureStreak')} "
+              f"avgMinutes={telemetry.get('averageActualMinutesPerTopic')} pendingDrift={len(telemetry.get('pendingDriftFlags') or [])}")
+    if getattr(args, "action", "show") == "recalibrate":
+        topic_id = _resolve_topic_id(ws_dir, getattr(args, "topic_id", None))
+        if not topic_id:
+            print("Could not resolve a topic to recalibrate for; pass --topic-id.", file=sys.stderr)
+            return 1
+        rc = run_script("analyze_pedagogy.py", ["--topic-id", topic_id, "--workspace", str(workspace)])
+        if rc != 0:
+            return rc
+        slug = topic_id.replace("topic.", "").replace(".", "-")
+        directive = _load_json_file(ws_dir / "lessons" / f".crafting-directive-{slug}.json")
+        for flag in directive.get("driftFlags") or []:
+            print(f"Drift [{flag.get('type')}] {flag.get('message')} (autoAdjusted={flag.get('autoAdjusted')})")
+        print("For qualitative recalibration (new goals/preferences), run /als-profile recalibrate in chat to re-invoke als-pedagogy-analyzer.")
     return 0
 
 
@@ -254,11 +397,16 @@ def main() -> int:
     p_onboard.add_argument("--goal", help="Goal/job description prompt")
     p_onboard.add_argument("--repo-scan", action="store_true", help="Scan repo for manifests")
     p_onboard.add_argument("--output", type=Path, help="Output seed bundle JSON")
+    p_onboard.add_argument("--starter", choices=["ai-ml-systems", "language-internals", "algorithms-intuition"], help="Compile a bundled starter-pack curriculum into --workspace")
+    p_onboard.add_argument("--workspace", type=Path, default=Path.cwd(), help="Workspace root for --starter (default: cwd)")
     p_onboard.set_defaults(func=cmd_onboard)
 
     # teach
-    p_teach = sub.add_parser("teach", help="Generate and deliver a lesson")
-    p_teach.add_argument("topic", nargs="?", help="Topic ID or slug")
+    p_teach = sub.add_parser("teach", help="Resolve directive for a topic; audit/render an existing authored payload")
+    p_teach.add_argument("topic", nargs="?", help="Topic ID, index code, or title (default: active topic)")
+    p_teach.add_argument("--workspace", type=Path, default=Path.cwd(), help="Workspace root (default: cwd)")
+    p_teach.add_argument("--full-depth", action="store_true", help="Render/audit in full-depth mode")
+    p_teach.add_argument("--render", action="store_true", help="Write the HTML artifact (default: audit-only when a payload exists)")
     p_teach.set_defaults(func=cmd_teach)
 
     # compile
@@ -276,8 +424,10 @@ def main() -> int:
     p_inst.set_defaults(func=cmd_instructions)
 
     # profile
-    p_profile = sub.add_parser("profile", help="Inspect/recalibrate learner profile")
+    p_profile = sub.add_parser("profile", help="Show learner/pedagogy profile; recalibrate the per-topic directive")
     p_profile.add_argument("action", nargs="?", choices=["show", "recalibrate"], default="show")
+    p_profile.add_argument("--workspace", type=Path, default=Path.cwd(), help="Workspace root (default: cwd)")
+    p_profile.add_argument("--topic-id", help="Topic to recalibrate the directive for (default: active topic)")
     p_profile.set_defaults(func=cmd_profile)
 
     # dashboard

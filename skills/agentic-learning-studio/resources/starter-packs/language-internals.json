@@ -1,0 +1,76 @@
+{
+  "courseTitle": "Language & Runtime Internals Starter",
+  "domainPack": "language-internals",
+  "tiers": [
+    {
+      "tierNumber": 1,
+      "title": "From Source to Machine",
+      "description": "How programs become executable artifacts.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "1.1",
+          "title": "Compilation Pipeline",
+          "description": "Lexing, parsing, ASTs, and intermediate representations.",
+          "topics": [
+            {
+              "topicId": "topic.1.1.ast-and-ir",
+              "title": "ASTs & Intermediate Representations",
+              "understandSpec": "Why compilers lower through IRs instead of translating source directly to machine code.",
+              "signOffGate": "Traces a small expression through AST, IR, and assembly by hand",
+              "estimatedMinutes": 40,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": []
+            },
+            {
+              "topicId": "topic.1.1.bytecode-vms",
+              "title": "Bytecode & Virtual Machines",
+              "understandSpec": "Stack vs register bytecode, dispatch loops, and interpreter overhead sources.",
+              "signOffGate": "Predicts bytecode for a loop and estimates dispatch cost vs native code",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": ["topic.1.1.ast-and-ir"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 2,
+      "title": "Runtime Behavior",
+      "description": "Memory management and adaptive optimization at runtime.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "2.1",
+          "title": "Garbage Collection & JIT",
+          "description": "GC roots, generations, and tiered JIT compilation triggers.",
+          "topics": [
+            {
+              "topicId": "topic.2.1.gc-generations",
+              "title": "Generational Garbage Collection",
+              "understandSpec": "Minor/major collections, write barriers, and why most objects die young.",
+              "signOffGate": "Explains a long GC pause from allocation and survivor data",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": ["topic.1.1.bytecode-vms"]
+            },
+            {
+              "topicId": "topic.2.1.tiered-jit",
+              "title": "Tiered JIT Compilation",
+              "understandSpec": "Profiling counters, OSR, inlining budgets, and deoptimization fallbacks.",
+              "signOffGate": "Predicts when a hot loop promotes tiers and what forces a deopt",
+              "estimatedMinutes": 40,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": ["topic.2.1.gc-generations"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

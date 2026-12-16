@@ -1,0 +1,76 @@
+{
+  "courseTitle": "Algorithms Intuition Starter",
+  "domainPack": "algorithms-intuition",
+  "tiers": [
+    {
+      "tierNumber": 1,
+      "title": "Thinking in Invariants",
+      "description": "Correctness first: loop invariants, recursion, and state compression.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "1.1",
+          "title": "Invariants & Recursion",
+          "description": "Prove loops correct; decompose problems recursively.",
+          "topics": [
+            {
+              "topicId": "topic.1.1.loop-invariants",
+              "title": "Loop Invariants",
+              "understandSpec": "Initialization, maintenance, and termination arguments for iterative algorithms.",
+              "signOffGate": "Proves binary search correct with an explicit invariant, including the empty-range case",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": []
+            },
+            {
+              "topicId": "topic.1.1.recursion-dp",
+              "title": "Recursion to Dynamic Programming",
+              "understandSpec": "Overlapping subproblems, memoization, and table-driven iteration order.",
+              "signOffGate": "Converts a recursive Fibonacci into memoized and tabulated forms and compares costs",
+              "estimatedMinutes": 45,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": ["topic.1.1.loop-invariants"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 2,
+      "title": "Graphs & Cost Models",
+      "description": "Traversal, shortest paths, and honest complexity accounting.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "2.1",
+          "title": "Graph Algorithms",
+          "description": "BFS/DFS structure, Dijkstra preconditions, and union-find.",
+          "topics": [
+            {
+              "topicId": "topic.2.1.bfs-dfs",
+              "title": "BFS vs DFS Traversal Structure",
+              "understandSpec": "Frontier discipline, visited semantics, and when order matters more than reachability.",
+              "signOffGate": "Chooses BFS or DFS for three scenarios and defends each choice",
+              "estimatedMinutes": 40,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": ["topic.1.1.recursion-dp"]
+            },
+            {
+              "topicId": "topic.2.1.dijkstra-preconditions",
+              "title": "Dijkstra Preconditions & Failure Modes",
+              "understandSpec": "Why negative edges break the greedy invariant, with a minimal counterexample.",
+              "signOffGate": "Constructs a negative-edge counterexample where Dijkstra returns a wrong path",
+              "estimatedMinutes": 40,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": ["topic.2.1.bfs-dfs"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

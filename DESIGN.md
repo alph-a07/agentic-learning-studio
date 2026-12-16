@@ -41,9 +41,9 @@ A high-density, first-principles technical product aesthetic engineered for syst
 - **Elevation:** Declared strictly once via surface shade and crisp hairline wire borders. Zero-offset glowing shadows (`dark-glow`) and ghost cards (simultaneous border + large shadow) are forbidden.
 - **Scaffolding:** Strict refusal of kickers/eyebrows, non-sequential numbered prefixes, and gradient text masks. Headings stand on their own typographic weight.
 
-## Artifact Visual Styles (5 Studio Themes)
+## Artifact Visual Styles (7 Studio Themes)
 
-Lesson artifacts support 5 user-configurable aesthetic palettes via `.system-design/settings.json`:
+Lesson artifacts support 7 user-configurable aesthetic palettes via `settings.json` (`.learning-studio/` v5.0 or legacy `.system-design/`), rendered offline from the inlined `studio-core.css`:
 
 1. **`slate-clean` (Modern Slate / Dark Tech):**
    - Background: `#0f172a` | Card: `#1e293b` | Border: `#334155` | Text: `#f8fafc` | Accent: `#3b82f6` (Blue 500)
@@ -64,3 +64,13 @@ Lesson artifacts support 5 user-configurable aesthetic palettes via `.system-des
 5. **`warm-amber` (Warm Amber / Espresso Glow):**
    - Background: `#1c1917` | Card: `#292524` | Border: `#44403c` | Text: `#fafaf9` | Accent: `#f59e0b` (Amber Gold)
    - Aesthetic: Rich espresso and sepia tones with warm amber/copper embers for nighttime study.
+
+6. **`solarized-ink` (Warm Daylight):**
+   - Background: `#fdf6e3` | Card: `#eee8d5` | Border: `#ded5ba` | Text: `#073642` | Accent: `#268bd2` (Solarized Blue)
+   - Aesthetic: Warm daylight sepia-ivory canvas for zero-glare daytime study.
+
+7. **`forest-zen` (Botanical Calm):**
+   - Background: `#111c18` | Card: `#1b2b23` | Border: `#2d4436` | Text: `#e6f2ea` | Accent: `#7fb685` (Sage)
+   - Aesthetic: Deep botanical slate with sage accents for calm multi-hour reading.
+
+Typography presets (`typographyPreset`): `technical-sans` (default grotesk + mono), `editorial-serif` (warm serif prose), `focus-readable` (60ch measure, 1.95 line-height).

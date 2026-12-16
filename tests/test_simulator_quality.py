@@ -35,18 +35,27 @@ class TestSimulatorQuality(unittest.TestCase):
             f'<span class="jargon-popover-card"><span class="jargon-popover-desc">Definition {i}</span></span></span> '
             for i in range(1, 8)
         ])
+        def paras(n=420, per=60):
+            chunk = "word " * per
+            return "".join(f"<p>{chunk}</p>" for _ in range(max(1, n // per)))
+
+        svg = (
+            '<div class="picture-frame"><svg viewBox="0 0 200 60" class="w-full h-auto">'
+            '<rect x="10" y="10" width="80" height="40" fill="#1e293b"/>'
+            '<text x="50" y="35" text-anchor="middle" fill="#f8fafc" font-size="12">B-Tree</text></svg></div>'
+        )
         return {
             "LESSON_TITLE": "B-Tree Concurrency & Page Splitting",
             "SECTION_1_TITLE": "The Storage Dilemma: Page Splits vs Concurrent Readers",
-            "SECTION_1_BODY": f"<div class=\"callout-box callout-dilemma\">The Core Dilemma</div><p>{words} {jargons}</p>",
+            "SECTION_1_BODY": f"<div class=\"callout-box callout-dilemma\">The Core Dilemma</div>{paras()}{jargons}",
             "SECTION_2_TITLE": "B-Tree Architecture & Latch Crabbing",
-            "SECTION_2_BODY": f"<p>{words}</p>",
+            "SECTION_2_BODY": f"{svg}{paras()}",
             "SECTION_3_TITLE": "Internal Mechanics: Split Cascades & Failure Injections",
-            "SECTION_3_BODY": f"<p>{words}</p>",
+            "SECTION_3_BODY": f"{paras()}",
             "SECTION_4_TITLE": "Production Invariants & Sizing",
-            "SECTION_4_BODY": f"<p>{words}</p>",
+            "SECTION_4_BODY": f"{svg}{paras()}",
             "SECTION_5_TITLE": "Architectural Sign-Off Defense",
-            "SECTION_5_BODY": f"<p>{words}</p>",
+            "SECTION_5_BODY": f"{paras()}",
             "EMBEDDED_JAVASCRIPT": ""
         }
 

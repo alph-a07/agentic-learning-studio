@@ -394,7 +394,7 @@ install_to_path() {
 
   # 2. Companion in-chat slash command skills (sds-status, sds-teach, etc.)
   local companion_count=0
-  for cmd_dir in "${SOURCE_SKILLS_DIR}"/sds-* "${SOURCE_SKILLS_DIR}"/als-* "${SOURCE_SKILLS_DIR}/agentic-learning-studio"; do
+  for cmd_dir in ${SOURCE_SKILLS_DIR}/sds-* ${SOURCE_SKILLS_DIR}/als-* "${SOURCE_SKILLS_DIR}/agentic-learning-studio"; do
     if [ -d "$cmd_dir" ]; then
       cmd_name="$(basename "$cmd_dir")"
       rm -rf "${target_parent}/${cmd_name}"
@@ -452,7 +452,7 @@ if [ "$INSTALL_CLAUDE" = true ]; then
 
   # Also install into ~/.claude/commands/ for native Claude Code slash command palette
   mkdir -p "$HOME_DIR/.claude/commands"
-  for cmd_dir in "${SOURCE_SKILLS_DIR}"/sds-* "${SOURCE_SKILLS_DIR}"/als-*; do
+  for cmd_dir in ${SOURCE_SKILLS_DIR}/sds-* ${SOURCE_SKILLS_DIR}/als-*; do
     if [ -d "$cmd_dir" ] && [ -f "$cmd_dir/SKILL.md" ]; then
       cmd_name="$(basename "$cmd_dir")"
       cp "$cmd_dir/SKILL.md" "$HOME_DIR/.claude/commands/${cmd_name}.md" 2>/dev/null || true
@@ -498,7 +498,7 @@ if [ "$INSTALL_CODEX" = true ]; then
 
   # Also install into ~/.codex/prompts/ for native Codex slash command palette
   mkdir -p "$HOME_DIR/.codex/prompts"
-  for cmd_dir in "${SOURCE_SKILLS_DIR}"/sds-* "${SOURCE_SKILLS_DIR}"/als-*; do
+  for cmd_dir in ${SOURCE_SKILLS_DIR}/sds-* ${SOURCE_SKILLS_DIR}/als-*; do
     if [ -d "$cmd_dir" ] && [ -f "$cmd_dir/SKILL.md" ]; then
       cmd_name="$(basename "$cmd_dir")"
       cp "$cmd_dir/SKILL.md" "$HOME_DIR/.codex/prompts/${cmd_name}.md" 2>/dev/null || true

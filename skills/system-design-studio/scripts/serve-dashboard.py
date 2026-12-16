@@ -291,20 +291,34 @@ def get_live_projects_registry(current_inst_dir=None, save_back=True):
 
     return reg
 
+def _candidate_instance_dirs(project_path):
+    """Generate candidate instance directory paths for a project path."""
+    expanded = os.path.expanduser(project_path)
+    candidates = []
+    if not expanded.endswith(".system-design") and not expanded.endswith(".learning-studio"):
+        candidates.append(os.path.join(expanded, ".system-design"))
+        candidates.append(os.path.join(expanded, ".learning-studio"))
+    else:
+        candidates.append(expanded)
+    return candidates
+
+
 def resolve_instance_dir(raw_dir=None, project_id=None):
     reg = get_live_projects_registry(save_back=False)
     if project_id:
         for p in reg.get("projects", []):
             if p.get("id") == project_id:
                 p_path = os.path.expanduser(p.get("projectPath", ""))
-                cand = os.path.join(p_path, ".system-design") if not p_path.endswith(".system-design") else p_path
-                if os.path.isdir(cand):
-                    return cand
+                for cand in _candidate_instance_dirs(p_path):
+                    if os.path.isdir(cand) and os.path.isfile(os.path.join(cand, "manifest.json")):
+                        return cand
 
     if raw_dir:
         expanded = os.path.expanduser(raw_dir)
         if os.path.isdir(os.path.join(expanded, ".system-design")):
             return os.path.join(expanded, ".system-design")
+        if os.path.isdir(os.path.join(expanded, ".learning-studio")):
+            return os.path.join(expanded, ".learning-studio")
         return expanded
 
     active_id = reg.get("activeProjectId")
@@ -312,28 +326,35 @@ def resolve_instance_dir(raw_dir=None, project_id=None):
         for p in reg.get("projects", []):
             if p.get("id") == active_id:
                 p_path = os.path.expanduser(p.get("projectPath", ""))
-                cand = os.path.join(p_path, ".system-design") if not p_path.endswith(".system-design") else p_path
-                if os.path.isdir(cand) and os.path.isfile(os.path.join(cand, "manifest.json")):
-                    return cand
+                for cand in _candidate_instance_dirs(p_path):
+                    if os.path.isdir(cand) and os.path.isfile(os.path.join(cand, "manifest.json")):
+                        return cand
 
     cwd_inst = os.path.abspath(".system-design")
     if os.path.isdir(cwd_inst) and os.path.isfile(os.path.join(cwd_inst, "manifest.json")):
         return cwd_inst
+    cwd_inst_learning = os.path.abspath(".learning-studio")
+    if os.path.isdir(cwd_inst_learning) and os.path.isfile(os.path.join(cwd_inst_learning, "manifest.json")):
+        return cwd_inst_learning
 
     curr = os.getcwd()
     while True:
         candidate = os.path.join(curr, ".system-design")
         if os.path.isdir(candidate) and os.path.isfile(os.path.join(candidate, "manifest.json")):
             return candidate
+        candidate_learning = os.path.join(curr, ".learning-studio")
+        if os.path.isdir(candidate_learning) and os.path.isfile(os.path.join(candidate_learning, "manifest.json")):
+            return candidate_learning
         parent = os.path.dirname(curr)
         if parent == curr:
             break
+        curr = parent
 
     for p in reg.get("projects", []):
         p_path = os.path.expanduser(p.get("projectPath", ""))
-        cand = os.path.join(p_path, ".system-design") if not p_path.endswith(".system-design") else p_path
-        if os.path.isdir(cand) and os.path.isfile(os.path.join(cand, "manifest.json")):
-            return cand
+        for cand in _candidate_instance_dirs(p_path):
+            if os.path.isdir(cand) and os.path.isfile(os.path.join(cand, "manifest.json")):
+                return cand
 
     return None
 

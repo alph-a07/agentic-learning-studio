@@ -267,6 +267,12 @@ def write_settings_json(output_path: Path, domain_pack: str):
         "autoCommit": True,
         "offlineMode": True,
         "domainPack": domain_pack,
+        "paths": {
+            "instanceDir": ".learning-studio",
+            "cursorDir": ".learning-studio",
+            "lessonsDir": ".learning-studio/lessons",
+            "notesDir": "notes",
+        },
     }
     output_path.write_text(json.dumps(data, indent=2), encoding='utf-8')
 

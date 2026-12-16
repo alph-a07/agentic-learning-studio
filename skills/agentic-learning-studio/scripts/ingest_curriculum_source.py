@@ -103,10 +103,14 @@ def classify_input(text: str, file_path: Optional[Path] = None) -> str:
         return 'single_topic'
 
     # Goal / job description prompt
-    if any(kw in text_lower for kw in [
-        'job description', 'jd ', 'role:', 'requirements:', 'senior ', 'staff ',
-        'prepare me', 'prep me', 'interview prep', 'career', 'roadmap'
-    ]) and len(text) > 200:
+    _strong_goal = any(kw in text_lower for kw in [
+        'job description', 'prepare me', 'prep me', 'job prep', 'interview prep',
+    ])
+    _weak_goal = any(kw in text_lower for kw in [
+        'jd ', 'role:', 'requirements:', 'senior ', 'staff ',
+        'career', 'roadmap', 'mins/day', 'minutes/day', 'per day', 'weeks at', 'weeks of'
+    ])
+    if _strong_goal or (_weak_goal and len(text) > 110):
         return 'goal_prompt'
 
     # Flat list / rough outline (bullet points, numbered)
@@ -426,11 +430,14 @@ def ingest_curriculum_source(
     if file_path and file_path.exists():
         input_text = file_path.read_text(encoding="utf-8")
 
-    if not input_text.strip():
+    if not input_text.strip() and not workspace_path:
         raise ValueError("No input provided. Provide text, file, or use repo scan mode.")
 
-    # Classify input
-    input_mode = classify_input(input_text, file_path)
+    # Classify input (explicit opt-in repo scan bypasses text classification)
+    if workspace_path and not input_text.strip():
+        input_mode = 'repo_manifest'
+    else:
+        input_mode = classify_input(input_text, file_path)
 
     # Extract based on mode
     if input_mode == 'single_topic':

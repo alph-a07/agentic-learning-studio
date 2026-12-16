@@ -1944,7 +1944,8 @@ def audit_lesson_payload(data, topic_id=None, inst_dir=None, full_depth=False, p
         if any(isinstance(n, dict) and n.get("type") in ("simulator", "simulator_html", "code_workbench", "parameter_sandbox", "case_study", "worked_example") for n in nodes):
             has_ast_sim = True
 
-    if not has_sim_markup and not has_ast_sim and not sim_js.strip():
+    _calm_reader = bool(directive) and directive.get("widgetClass") in ("diagram-only", "none-calm-reader")
+    if not has_sim_markup and not has_ast_sim and not sim_js.strip() and not _calm_reader:
         audit_warnings.append(
             "Missing Interactive Simulator: Section 3 lacks an interactive tactile simulator component. "
             "Every substantive system design topic requires a live simulator modeling the core mechanism."
@@ -2192,6 +2193,11 @@ def main():
         base_dir = os.path.dirname(settings_dir) if os.path.basename(settings_dir) in (".system-design", ".learning-studio") else settings_dir
         configured_lessons_dir = os.path.join(base_dir, configured_lessons_dir)
 
+    if not args.output_dir and not configured_lessons_dir and loaded_settings_path:
+        # Default to the resolved state dir's lessons/ (works for both
+        # .learning-studio and legacy .system-design instances whose
+        # settings.json lacks an explicit paths.lessonsDir).
+        configured_lessons_dir = os.path.join(os.path.dirname(os.path.abspath(loaded_settings_path)), "lessons")
     target_output_dir = args.output_dir or configured_lessons_dir or ".system-design/lessons"
 
     slug = args.topic_id.replace("topic.", "").replace(".", "-")

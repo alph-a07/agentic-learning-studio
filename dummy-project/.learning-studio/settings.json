@@ -1,5 +1,5 @@
 {
-  "$schemaVersion": "3.2",
+  "$schemaVersion": "5.0",
   "projectId": "dummy-lab",
   "projectName": "System Design Dummy Lab",
   "track": "interview-sprint",
@@ -7,9 +7,9 @@
   "autoGenerateNotes": true,
   "notesStructure": "per-topic",
   "paths": {
-    "instanceDir": ".system-design",
-    "cursorDir": ".system-design",
-    "lessonsDir": ".system-design/lessons",
+    "instanceDir": ".learning-studio",
+    "cursorDir": ".learning-studio",
+    "lessonsDir": ".learning-studio/lessons",
     "notesDir": "notes"
   },
   "availableNotesStructures": [
@@ -38,6 +38,11 @@
   "inlineDiscussions": true,
   "instanceDir": ".system-design",
   "cursorDir": ".system-design",
-  "lessonsDir": ".system-design/lessons",
-  "notesDir": "./dummy-project/notes"
+  "lessonsDir": ".learning-studio/lessons",
+  "notesDir": "notes",
+  "schemaVersion": "5.0",
+  "domainPack": "system-design",
+  "typographyPreset": "technical-sans",
+  "deliveryChannel": "artifact-first-html",
+  "themeId": "slate-clean"
 }

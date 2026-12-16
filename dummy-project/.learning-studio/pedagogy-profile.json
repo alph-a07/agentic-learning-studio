@@ -1,0 +1,29 @@
+{
+  "$schemaVersion": "5.0",
+  "computedBy": "als-pedagogy-analyzer",
+  "lastCalibratedAt": "2026-12-16T00:00:00Z",
+  "calibrationRationale": "Flagship Systems Mastery workspace calibrated for first-principles mechanical inquiry with live fault-injection simulators.",
+  "defaults": {
+    "pedagogicalArchetype": "first-principles-mechanistic",
+    "persona": "pragmatic-staff-mentor",
+    "analogyAnchorDomains": [
+      "Financial Ledger",
+      "Live Voice/Video Call"
+    ],
+    "jargonTooltipPolicy": "unpack-everything",
+    "wordCountBand": [
+      800,
+      1500
+    ],
+    "maxParagraphWords": 120,
+    "minVisualBlocks": 2,
+    "defaultWidgetClass": "fault-injection-simulator",
+    "deliveryChannel": "artifact-first-html",
+    "recommendedThemeId": "slate-clean",
+    "typographyPreset": "technical-sans",
+    "verificationMode": "interview-grill",
+    "masteryLogFormat": "adr",
+    "notesDensity": "compact-scannable"
+  },
+  "epistemicOverrides": {}
+}

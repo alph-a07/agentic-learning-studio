@@ -1,0 +1,47 @@
+{
+  "$schemaVersion": "5.0",
+  "completedCount": 3,
+  "firstTryClosureStreak": 2,
+  "averageActualMinutesPerTopic": 26.5,
+  "highlightNodeDistribution": {
+    "diagram": 4,
+    "callout": 3,
+    "paragraph": 5
+  },
+  "events": [
+    {
+      "timestamp": "2026-12-10T10:00:00Z",
+      "topicId": "topic.0.1.tcp-vs-udp",
+      "type": "topic_completed",
+      "signals": [],
+      "details": {
+        "turnsToClosure": 2,
+        "actualMinutes": 28,
+        "estimatedMinutes": 30
+      }
+    },
+    {
+      "timestamp": "2026-12-12T10:00:00Z",
+      "topicId": "topic.0.1.http-1-1-vs-http-2-vs-http-3",
+      "type": "topic_completed",
+      "signals": [],
+      "details": {
+        "turnsToClosure": 1,
+        "actualMinutes": 26,
+        "estimatedMinutes": 30
+      }
+    },
+    {
+      "timestamp": "2026-12-14T10:00:00Z",
+      "topicId": "topic.0.1.tls-handshake-cost-and-session-resu",
+      "type": "topic_completed",
+      "signals": [],
+      "details": {
+        "turnsToClosure": 1,
+        "actualMinutes": 25.5,
+        "estimatedMinutes": 25
+      }
+    }
+  ],
+  "pendingDriftFlags": []
+}

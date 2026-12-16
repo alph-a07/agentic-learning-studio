@@ -1,5 +1,5 @@
 {
-  "$schemaVersion": "3.2",
+  "$schemaVersion": "5.0",
   "instanceName": "System Design Dummy Lab",
   "createdAt": "2026-11-18T18:21:10.225287+00:00",
   "lastUpdated": "2026-11-19T09:06:44.268420+00:00",
@@ -7,7 +7,7 @@
     "id": "curriculum.system-design-dummy-lab",
     "title": "System Design Dummy Lab",
     "source": "project-scoped-track",
-    "sourceRef": ".system-design/CURRICULUM.md",
+    "sourceRef": ".learning-studio/CURRICULUM.md",
     "activeClusterId": "cluster.0.1",
     "activeTopicId": "topic.0.1.tls-handshake-cost-and-session-resumptio",
     "clusters": [
@@ -759,5 +759,7 @@
       "demonstratedClaim": "Derived TCP-level head-of-line blocking in HTTP/2 single connection multiplexing; verified QUIC independent stream frames over UDP cold in chat",
       "date": "2026-11-18"
     }
-  ]
+  ],
+  "schemaVersion": "5.0",
+  "domainPack": "system-design"
 }

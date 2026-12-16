@@ -1,52 +1,32 @@
-# System Design Studio — Mock Testing & Validation Project
+# Agentic Learning Studio — Mock Testing & Validation Project (Maintainer QA)
 
-This is a pre-configured, self-contained **dummy project** for local testing, validations, and interactive demonstrations of the System Design Studio dashboard and learning engine.
+Self-contained mock project for maintainer validation of `.learning-studio/` state,
+legacy `curriculum.clusters[]` compatibility, highlights, notes, revisions, and lessons.
 
-## 🎯 Mock Data Included
+> For the **multi-project visual QA workbench** with live generated lessons across
+> System Design, Rust Internals, ML Theory, and Product Strategy (plus spliced bridges,
+> custom instructions, and light/dark themes), run:
+>
+> ```bash
+> python3 scripts/launch-test-dashboard.py
+> # or: ./launch-test-dashboard.sh
+> ```
 
-- **Curriculum Track**: `interview-sprint` (15 High-Yield Clusters, 114 Topics).
-- **Progress State**:
-  - `topic.0.1.tcp-vs-udp`: Completed (`status: "completed"`).
-  - `topic.0.1.http-1-1-vs-http-2-vs-http-3`: Completed (`status: "completed"`).
-  - `topic.0.1.tls-handshake-cost-and-session-resu`: Active Focus (`status: "in_progress"`).
-  - Remaining topics: Unseen / Queued.
-- **Rendered Lessons & Interactive Simulators**:
-  - `0-1-tcp-vs-udp.html`: Interactive kernel socket buffer simulation with tactile packet drop controls.
-  - `0-1-http-1-1-vs-http-2-vs-http-3.html`: Interactive HTTP/2 multiplexing vs QUIC independent stream visualizer.
-- **Sidecar Highlight Annotations**:
-  - Color-coded reader annotations (`.highlights.json`) on core invariants and sizing formulas.
-- **Architecture Decision Records (ADRs)**:
-  - `DECISIONS.md`: Logged ADR-001 and ADR-002 with trade-off defense and failure boundaries.
-- **Revision Mode Flashcards**:
-  - `revisions.json`: Auto-compiled revision cards for quick spaced retrieval.
-- **Synthesized Study Notes**:
-  - `notes/tier-0/cluster-0-1-.../`: Discussion-synthesized active learning study notes.
+## Mock Data Included
 
----
+- **Curriculum**: `interview-sprint` (System Design Pack, v5 metadata + `.learning-studio/`).
+- **Progress & Decisions**: Verified completions, active topic cursor, highlights, study notes, `MASTERY-LOG.md`, `INSTRUCTIONS.md`, `pedagogy-profile.json`, `experience-telemetry.json`, and `revisions.json`.
 
-## 🚀 Launching the Dashboard
+## Launching Dummy Workbench
 
-You can launch the dashboard for this dummy project using any of the following methods:
-
-### Method 1: SDS CLI (Recommended)
-```bash
-./bin/sds dummy
-```
-
-### Method 2: Dedicated Launch Script
 ```bash
 ./launch-dummy-dashboard.sh
+# or:
+python3 bin/als dashboard --instance-dir dummy-project/.learning-studio
 ```
 
-### Method 3: Standard SDS Dashboard Command
-```bash
-./bin/sds dashboard --instance-dir dummy-project/.system-design
-```
-*(If running while `cd`'d into `dummy-project`, running `sds dashboard` automatically detects this instance).*
+## Validating Instance Health
 
----
-
-## 🧪 Validating Instance Health
 ```bash
-python3 skills/system-design-studio/scripts/verify-instance.py dummy-project/.system-design
+python3 skills/als/scripts/verify-instance.py dummy-project/.learning-studio
 ```

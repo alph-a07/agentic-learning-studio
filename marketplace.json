@@ -1,11 +1,11 @@
 {
-  "name": "system-design-studio-catalog",
+  "name": "als-catalog",
   "interface": {
-    "displayName": "System Design Studio"
+    "displayName": "Agentic Learning Studio"
   },
   "plugins": [
     {
-      "name": "system-design-studio",
+      "name": "als",
       "source": {
         "source": "local",
         "path": "."

@@ -19,8 +19,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).parent.parent
 SKILLS_DIR = REPO_ROOT / "skills"
-SCRIPTS_DIR = SKILLS_DIR / "agentic-learning-studio" / "scripts"
-SDS_SCRIPTS_DIR = SKILLS_DIR / "system-design-studio" / "scripts"
+SCRIPTS_DIR = SKILLS_DIR / "als" / "scripts"
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -33,8 +32,13 @@ def run_script(script_name: str, args: list[str]) -> int:
     if not script_path.exists():
         script_path = script_path.with_suffix('.py')
     if not script_path.exists():
-        print(f"Script not found: {script_name}", file=sys.stderr)
-        return 1
+        # Fallback to the old location for compatibility during transition
+        fallback = Path(__file__).parent.parent / "skills" / "system-design-studio" / "scripts" / script_name
+        if fallback.exists():
+            script_path = fallback
+        else:
+            print(f"Script not found: {script_name}", file=sys.stderr)
+            return 1
     return subprocess.run([sys.executable, str(script_path)] + args).returncode
 
 
@@ -219,7 +223,7 @@ def cmd_onboard(args: argparse.Namespace) -> int:
     # This will be invoked via the skill system
     # For now, delegate to the ingestion script for direct CLI use
     if getattr(args, "starter", None):
-        generated = SKILLS_DIR / "agentic-learning-studio" / "resources" / "starter-packs" / f"{args.starter}.json"
+        generated = SKILLS_DIR / "als" / "resources" / "starter-packs" / f"{args.starter}.json"
         if not generated.exists():
             print(f"Starter pack not found: {generated}", file=sys.stderr)
             return 1
@@ -347,7 +351,7 @@ def cmd_profile(args: argparse.Namespace) -> int:
 
 def cmd_dashboard(args: argparse.Namespace) -> int:
     """Launch localhost workbench."""
-    serve_script = REPO_ROOT / "skills" / "system-design-studio" / "scripts" / "serve-dashboard.py"
+    serve_script = REPO_ROOT / "skills" / "als" / "scripts" / "serve-dashboard.py"
     if serve_script.exists():
         return subprocess.run([sys.executable, str(serve_script), "--port", str(args.port)]).returncode
     else:
@@ -457,7 +461,7 @@ def main() -> int:
     p_onboard.add_argument("--goal", help="Goal/job description prompt")
     p_onboard.add_argument("--repo-scan", action="store_true", help="Scan repo for manifests")
     p_onboard.add_argument("--output", type=Path, help="Output seed bundle JSON")
-    _starter_choices = sorted(p.stem for p in (SKILLS_DIR / "agentic-learning-studio" / "resources" / "starter-packs").glob("*.json"))
+    _starter_choices = sorted(p.stem for p in (SKILLS_DIR / "als" / "resources" / "starter-packs").glob("*.json"))
     p_onboard.add_argument("--starter", choices=_starter_choices, help="Compile a bundled starter-pack curriculum into --workspace")
     p_onboard.add_argument("--workspace", type=Path, default=Path.cwd(), help="Workspace root for --starter (default: cwd)")
     p_onboard.set_defaults(func=cmd_onboard)

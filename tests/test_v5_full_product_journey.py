@@ -40,6 +40,9 @@ check("als creates global dir on run", (FAKEHOME / ".learning-studio" / "USER-IN
 # ---------- C. ingest matrix ----------
 print("\n== C. ingest classification ==")
 sys.path.insert(0, str(REPO / "skills/agentic-learning-studio/scripts"))
+# Fix import path for ALS scripts
+import sys
+sys.path.insert(0, "/Users/itsjeel01/Developer/system-design-studio/skills/als/scripts")
 from ingest_curriculum_source import ingest_curriculum_source
 cases = {
   "single_topic": ("Teach me Transformer KV-cache paging tonight, I have 45 minutes", "single_topic"),
@@ -83,13 +86,13 @@ gen = {
     ]}]}],
 }
 gen_path = TMP / "gen.json"; gen_path.write_text(json.dumps(gen))
-r = run([sys.executable, "skills/agentic-learning-studio/scripts/compile_curriculum.py", "--generated", str(gen_path), "--workspace", str(wsd)])
+r = run([sys.executable, "skills/als/scripts/compile_curriculum.py", "--generated", str(gen_path), "--workspace", str(wsd)])
 check("compile generated curriculum", r.returncode == 0, (r.stdout+r.stderr)[-300:])
 mp = wsd / ".learning-studio" / "manifest.json"
 m = json.loads(mp.read_text())
 m["tiers"][0]["clusters"][0]["topics"][0]["completed"] = True
 mp.write_text(json.dumps(m))
-r = run([sys.executable, "skills/agentic-learning-studio/scripts/compile_curriculum.py", "--generated", str(mp), "--workspace", str(wsd),
+r = run([sys.executable, "skills/als/scripts/compile_curriculum.py", "--generated", str(mp), "--workspace", str(wsd),
          "--splice-bridge", "--before-topic-id", "topic.1.1.beta", "--bridge-title", "Bridge Topic",
          "--bridge-spec", "s", "--bridge-gate", "g", "--bridge-minutes", "15"])
 check("splice rc", r.returncode == 0, (r.stdout+r.stderr)[-300:])
@@ -154,7 +157,7 @@ def write_directive(path, **kw):
 def render_payload(tmp, inst, topic_id, nodes, directive=None, audit_only=False):
     payload = {"meta": {"topicId": topic_id, "title": "Test Lesson", "tier": "Tier 1", "cluster": "Test"}, "nodes": nodes}
     pp = Path(tmp) / f"payload-{topic_id}.json"; pp.write_text(json.dumps(payload), encoding="utf-8")
-    cmd = [sys.executable, str(REPO / "skills/system-design-studio/scripts/render-lesson.py"),
+    cmd = [sys.executable, str(REPO / "skills/als/scripts/render-lesson.py"),
            "--topic-id", topic_id, "--instance-dir", str(inst), "--data-file", str(pp)]
     if directive:
         dp = Path(tmp) / f"directive-{topic_id}.json"; dp.write_text(json.dumps(directive), encoding="utf-8")
@@ -195,8 +198,8 @@ check("legacy systems audit fails without simulator", r.returncode == 1 and "Fai
 print("\n== G. learner journeys ==")
 def compile_starter(pack_id, dest):
     dest.mkdir(parents=True, exist_ok=True)
-    r = run([sys.executable, "skills/agentic-learning-studio/scripts/compile_curriculum.py",
-             "--generated", f"skills/agentic-learning-studio/resources/starter-packs/{pack_id}.json",
+    r = run([sys.executable, "skills/als/scripts/compile_curriculum.py",
+             "--generated", f"skills/als/resources/starter-packs/{pack_id}.json",
              "--workspace", str(dest)])
     assert r.returncode == 0, (r.stdout + r.stderr)[-500:]
     return dest / ".learning-studio"
@@ -210,7 +213,7 @@ def byoc_journey(pack_id, widget_node, ped_defaults, expected_format, label):
     manifest = json.loads((inst / "manifest.json").read_text())
     topic_id = manifest["tiers"][0]["clusters"][0]["topics"][0]["topicId"]
     topic_title = manifest["tiers"][0]["clusters"][0]["topics"][0]["title"]
-    r = run([sys.executable, "skills/agentic-learning-studio/scripts/analyze_pedagogy.py", "--topic-id", topic_id, "--workspace", str(ws)])
+    r = run([sys.executable, "skills/als/scripts/analyze_pedagogy.py", "--topic-id", topic_id, "--workspace", str(ws)])
     check(f"{label}: analyze directive", r.returncode == 0, (r.stdout + r.stderr)[-300:])
     slug = topic_id.replace("topic.", "").replace(".", "-")
     directive = json.loads((inst / "lessons" / f".crafting-directive-{slug}.json").read_text())
@@ -220,7 +223,7 @@ def byoc_journey(pack_id, widget_node, ped_defaults, expected_format, label):
     html_path = inst / "lessons" / f"{slug}.html"
     html = html_path.read_text() if html_path.exists() else ""
     check(f"{label}: offline html (no ext script/link, has math or widget)", bool(html) and ('src="http' not in html) and ('href="http' not in html))
-    r = run([sys.executable, "skills/system-design-studio/scripts/advance-cursor.py", "--instance-dir", str(inst),
+    r = run([sys.executable, "skills/als/scripts/advance-cursor.py", "--instance-dir", str(inst),
              "--complete-topic", topic_id, "--evidence", "Core claim defended cold with boundary case.",
              "--hypothesis", "Naive first model.", "--discussion-summary", "Boundary case explored.",
              "--turns-to-closure", "1", "--actual-minutes", "20"])
@@ -235,7 +238,7 @@ def byoc_journey(pack_id, widget_node, ped_defaults, expected_format, label):
     card = next((x for x in revs if x.get("topicId") == topic_id), None)
     check(f"{label}: revision card synthesized (no foundational leak)", card is not None and not any(x.get("source") == "Foundational" for x in revs), str([x.get("topicId") for x in revs])[:200])
     if card:
-        r = run([sys.executable, "skills/system-design-studio/scripts/update-revisions.py", "--instance-dir", str(inst),
+        r = run([sys.executable, "skills/als/scripts/update-revisions.py", "--instance-dir", str(inst),
                  "--update-mastery", card["id"], "mastered"])
         revs2 = json.loads((inst / "revisions.json").read_text()).get("revisions", [])
         card2 = next(x for x in revs2 if x.get("topicId") == topic_id)
@@ -255,13 +258,13 @@ code_ws, code_inst, code_topic = byoc_journey(
 
 # legacy journey
 legacy_ws = TMP / "legacy-journey"; legacy_ws.mkdir()
-init = run(["bash", str(REPO / "skills/system-design-studio/scripts/init-learning-instance.sh"), "Legacy Test"], cwd=str(legacy_ws), timeout=120)
+init = run(["bash", str(REPO / "skills/als/scripts/init-learning-instance.sh"), "Legacy Test"], cwd=str(legacy_ws), timeout=120)
 legacy_inst = legacy_ws / ".system-design"
 check("legacy: init instance", init.returncode == 0 and (legacy_inst / "manifest.json").exists(), (init.stdout + init.stderr)[-300:])
 if legacy_inst.exists():
     r = render_payload(legacy_ws, legacy_inst, "topic.0.1.tcp-vs-udp", base_nodes(sim_node()), directive=None)
     check("legacy: teach render (systems audit)", r.returncode == 0, (r.stdout + r.stderr)[-500:])
-    r = run([sys.executable, "skills/system-design-studio/scripts/advance-cursor.py", "--instance-dir", str(legacy_inst),
+    r = run([sys.executable, "skills/als/scripts/advance-cursor.py", "--instance-dir", str(legacy_inst),
              "--complete-topic", "topic.0.1.tcp-vs-udp", "--evidence", "TCP stalls all streams on one loss; UDP trades reliability for freshness.",
              "--turns-to-closure", "2", "--actual-minutes", "35"])
     check("legacy: complete rc", r.returncode == 0, (r.stdout + r.stderr)[-400:])
@@ -273,6 +276,7 @@ if legacy_inst.exists():
 # ---------- E. directive resolver timings ----------
 print("\n== E. resolver timings (in-process avg of 30) ==")
 try:
+    sys.path.insert(0, "/Users/itsjeel01/Developer/system-design-studio/skills/als/scripts")
     from resolve_instructions import resolve_instructions as _resolve
     from analyze_pedagogy import compile_directive as _compile_directive
     _resolved = _resolve(math_ws)
@@ -298,7 +302,7 @@ except Exception as e:
 # ---------- H. dashboard ----------
 print("\n== H. dashboard ==")
 dash_env = {"HOME": str(FAKEHOME)}
-proc = subprocess.Popen([sys.executable, str(REPO / "skills/system-design-studio/scripts/serve-dashboard.py"),
+proc = subprocess.Popen([sys.executable, str(REPO / "skills/als/scripts/serve-dashboard.py"),
                          "--instance-dir", str(math_inst), "--port", "18430", "--no-browser"],
                         cwd=str(math_ws), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env={**os.environ, **dash_env})
 try:
@@ -356,21 +360,21 @@ install_home = TMP / "install-home"; install_home.mkdir(exist_ok=True)
 r = run(["bash", str(REPO / "install.sh"), "--defaults"], env={"HOME": str(install_home)}, timeout=300)
 check("I1 install.sh --defaults rc", r.returncode == 0, (r.stdout + r.stderr)[-400:])
 check("I2 als-teach skill installed", (install_home / ".agents/skills/als-teach/SKILL.md").exists() or (install_home / ".gemini/antigravity/skills/als-teach/SKILL.md").exists())
-check("I3 agentic master skill installed", any((install_home / p / "agentic-learning-studio/SKILL.md").exists() for p in [".agents/skills", ".gemini/antigravity/skills", ".claude/skills"]))
-check("I4 sds legacy skill still installed", any((install_home / p / "system-design-studio/SKILL.md").exists() for p in [".agents/skills", ".gemini/antigravity/skills"]))
+check("I3 agentic master skill installed", any((install_home / p / "als/SKILL.md").exists() for p in [".agents/skills", ".gemini/antigravity/skills", ".claude/skills"]))
+check("I4 sds legacy skill still installed", any((install_home / p / "als/SKILL.md").exists() for p in [".agents/skills", ".gemini/antigravity/skills"]))
 check("I5 als agents installed", any((install_home / p).exists() for p in [".agents/agents/als-lesson-crafter.md", ".agents/agents/als-lesson-crafter/AGENT.md", ".gemini/antigravity/agents/als-lesson-crafter.md"]))
-check("I6 als binary installed", (install_home / ".system-design-studio/bin/als").exists())
+check("I6 als binary installed", (install_home / ".learning-studio/bin/als").exists())
 check("I7 global USER-INSTRUCTIONS seeded", (install_home / ".learning-studio/USER-INSTRUCTIONS.md").exists())
 
 # ---------- L. inventory ----------
 print("\n== L. inventory ==")
-packs = sorted(glob.glob(str(REPO / "skills/agentic-learning-studio/resources/starter-packs/*.json")))
+packs = sorted(glob.glob(str(REPO / "skills/als/resources/starter-packs/*.json")))
 check(f"L1 starter packs >=15 (found {len(packs)})", len(packs) >= 15)
 deep = all(sum(len(c["topics"]) for t in json.load(open(p))["tiers"] for c in t["clusters"]) >= 40 for p in packs)
 check("L2 every pack >=40 topics", deep)
 check("L3 als skills present (>=13)", len(glob.glob(str(REPO / "skills/als-*/SKILL.md"))) >= 13)
 check("L4 als agents md+dir (6+6)", len(glob.glob(str(REPO / "agents/als-*.md"))) == 6 and len(glob.glob(str(REPO / "agents/als-*/AGENT.md"))) == 6)
-for p in ["skills/agentic-learning-studio/resources/crafting-directive-schema.json", "skills/agentic-learning-studio/resources/curriculum-schema.json", "skills/agentic-learning-studio/resources/pedagogy-profile-schema.json", "skills/agentic-learning-studio/resources/learner-profile-schema.json", "skills/agentic-learning-studio/resources/experience-telemetry-schema.json", "plugin.json"]:
+for p in ["skills/als/resources/crafting-directive-schema.json", "skills/als/resources/curriculum-schema.json", "skills/als/resources/pedagogy-profile-schema.json", "skills/als/resources/learner-profile-schema.json", "skills/als/resources/experience-telemetry-schema.json", "plugin.json"]:
     try:
         json.load(open(REPO / p)); ok = True
     except Exception:

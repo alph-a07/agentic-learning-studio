@@ -1,6 +1,6 @@
 ---
-name: agentic-learning-studio
-description: Master v5.0 skill for Agentic Learning Studio (als) — the universal adaptive learning studio for any domain. Guided BYOC onboarding, pedagogy analyzer with CX drift recalibration, multi-scope custom instructions, offline interactive lessons, spaced repetition, and exports. System Design is the flagship domain pack; all /sds-* commands remain working aliases.
+name: als
+description: Agentic Learning Studio (als) — Universal adaptive learning studio for any domain. Guided BYOC onboarding, pedagogy analyzer with CX drift recalibration, multi-scope custom instructions, offline interactive lessons, spaced repetition, and exports.
 compatibility: Universal (Antigravity, Claude Code, Cursor, Codex, Gemini CLI)
 metadata:
   version: 5.0.0

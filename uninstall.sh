@@ -14,7 +14,7 @@
 set -e
 (set -o pipefail) 2>/dev/null && set -o pipefail || true
 
-SKILL_NAME="system-design-studio"
+SKILL_NAME="als"
 
 echo "=========================================================="
 echo "  System Design Studio — Skill Uninstaller Engine         "
@@ -31,7 +31,7 @@ if [ -z "$HOME_DIR" ]; then
 fi
 
 XDG_CONFIG="${XDG_CONFIG_HOME:-$HOME_DIR/.config}"
-GLOBAL_STUDIO_DIR="${SDS_GLOBAL_DIR:-$HOME_DIR/.system-design-studio}"
+GLOBAL_STUDIO_DIR="${ALS_GLOBAL_DIR:-$HOME_DIR/.learning-studio}"
 
 PURGE_GLOBAL_CONFIG=false
 INTERACTIVE=true
@@ -49,7 +49,7 @@ for arg in "$@"; do
       echo "Usage: uninstall.sh [OPTIONS]"
       echo ""
       echo "Options:"
-      echo "  --purge        Also remove ~/.system-design-studio/ global cache, CLI, and PATH entries"
+      echo "  --purge        Also remove ~/.learning-studio/ global cache, CLI, and PATH entries"
       echo "  -y, --defaults Non-interactive, remove skill without confirmation prompt"
       echo ""
       echo "Note: Your local Git projects, notes, and .system-design/ folders are never deleted."
@@ -93,7 +93,7 @@ $XDG_CONFIG/codex/skills
 $GLOBAL_STUDIO_DIR/skills
 "
 
-ALL_TARGET_NAMES="system-design-studio sds-status sds-teach sds-discuss sds-complete sds-notes sds-projects sds-open sds-delete sds-curriculum sds-config sds-update sds-dashboard sds-rollback"
+ALL_TARGET_NAMES="als-complete als-teach als-notes als-curriculum als-config als-dashboard als-notes als-projects als-open als-delete als-rollback als-status als-config als-update als-teach als-notes als-curriculum als-dashboard als-delete als-rollback als-profile als-instructions als-review als-onboard"
 
 FOUND_LOCATIONS=""
 for parent in $SKILL_PARENTS; do
@@ -177,7 +177,7 @@ if [ -d "$HOME_DIR/.codex/prompts" ]; then
   done
 fi
 
-# Optional global purge: clean ~/.system-design-studio and clean PATH entries from shell profiles
+# Optional global purge: clean ~/.learning-studio and clean PATH entries from shell profiles
 if [ "$PURGE_GLOBAL_CONFIG" = true ]; then
   echo ""
   echo "🧹 Purging global studio cache and shell PATH configurations..."
@@ -185,7 +185,7 @@ if [ "$PURGE_GLOBAL_CONFIG" = true ]; then
   clean_profile_path() {
     p_file="$1"
     [ -f "$p_file" ] || return 0
-    if grep -q "\.system-design-studio/bin" "$p_file" 2>/dev/null; then
+    if grep -q "\.learning-studio/bin" "$p_file" 2>/dev/null; then
       if command -v python3 >/dev/null 2>&1; then
         python3 -c "
 with open('$p_file', 'r', encoding='utf-8', errors='ignore') as f:
@@ -195,14 +195,14 @@ skip_next = False
 for line in lines:
     if '# System Design Studio CLI (sds)' in line:
         continue
-    if '.system-design-studio/bin' in line:
+    if '.learning-studio/bin' in line:
         continue
     new_lines.append(line)
 with open('$p_file', 'w', encoding='utf-8') as f:
     f.writelines(new_lines)
 " 2>/dev/null || true
       else
-        sed -i.bak '/\.system-design-studio\/bin/d' "$p_file" 2>/dev/null || true
+        sed -i.bak '/\.learning-studio\/bin/d' "$p_file" 2>/dev/null || true
         rm -f "${p_file}.bak" 2>/dev/null || true
       fi
       echo "   ✅ Cleaned PATH from: $p_file"
@@ -225,8 +225,8 @@ with open('$p_file', 'w', encoding='utf-8') as f:
   if command -v powershell.exe >/dev/null 2>&1; then
     powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "
       \$current = [Environment]::GetEnvironmentVariable('Path', 'User')
-      if (\$current -match '\.system-design-studio') {
-        \$filtered = (\$current -split ';' | Where-Object { \$_ -notmatch '\.system-design-studio' }) -join ';'
+      if (\$current -match '\.learning-studio') {
+        \$filtered = (\$current -split ';' | Where-Object { \$_ -notmatch '\.learning-studio' }) -join ';'
         [Environment]::SetEnvironmentVariable('Path', \$filtered, 'User')
         Write-Output 'CLEANED_WIN_PATH'
       }

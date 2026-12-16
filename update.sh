@@ -153,7 +153,7 @@ for target_parent in $AGENT_TARGETS; do
 
     # Also update all companion sds-*/als-* command skills + master ALS skill
     companion_count=0
-    for cmd_dir in "$SOURCE_SKILLS_DIR"/sds-* "$SOURCE_SKILLS_DIR"/als-* "$SOURCE_SKILLS_DIR"/agentic-learning-studio; do
+    for cmd_dir in $SOURCE_SKILLS_DIR/sds-* $SOURCE_SKILLS_DIR/als-* "$SOURCE_SKILLS_DIR/agentic-learning-studio"; do
       if [ -d "$cmd_dir" ]; then
         cmd_name="$(basename "$cmd_dir")"
         rm -rf "${target_parent}/${cmd_name}"

@@ -1,7 +1,7 @@
 {
-  "name": "system-design-studio",
+  "name": "als",
   "version": "5.0.0",
-  "description": "Agentic Learning Studio: a universal, adaptive learning studio running inside any project. Guided BYOC onboarding for any subject, a dedicated pedagogy analyzer with CX drift recalibration, multi-scope custom instructions enforced by an adversarial audit gate, offline interactive HTML lessons, spaced repetition, and the flagship System Design pack (50 clusters, quantitative calculators, failure-injection simulators) with full v4 backward compatibility.",
+  "description": "Agentic Learning Studio (als): a universal, adaptive learning studio for any domain. Guided BYOC onboarding, pedagogy analyzer with CX drift recalibration, multi-scope custom instructions enforced by an adversarial audit gate, offline interactive lessons, spaced repetition, and the flagship System Design pack (50 clusters, quantitative calculators, failure-injection simulators).\n\nClean break from legacy System Design Studio (v4). All workspaces use `.learning-studio/`. CLI is `als`. Skills are `als-*`.",
   "author": {
     "name": "Jeel Patel",
     "email": "itsjeel01@gmail.com"
@@ -10,6 +10,6 @@
   "repository": "https://github.com/alph-a07/system-design-studio",
   "license": "MIT",
   "category": "Education",
-  "skills": "./skills/system-design-studio",
+  "skills": "./skills/als",
   "agents": "./agents"
 }

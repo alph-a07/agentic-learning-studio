@@ -28,12 +28,12 @@ Most engineers study system design by skimming static diagrams, memorizing high-
 
 **System Design Studio turns your AI coding agent (Antigravity, Claude Code, Cursor, Codex) into a rigorous, interactive systems engineering studio.** It runs 100% locally in your project repository, pairs deep causal storytelling with tactile visual simulators, tests your trade-offs cold in chat against production failure modes, and commits verified architectural proof directly into your Git history.
 
-> **v5.0 — Agentic Learning Studio (`als`)**: System Design Studio is now the flagship `pack:system-design` domain pack of a universal learning studio. Bring **any** subject — a single urgent topic, a raw syllabus, a job description — via `/als-onboard` (gap-aware intake → time-boxed curriculum → pedagogy analyzer), learn with directive-driven lessons (`/als-teach`) whose widget, length, and verification style adapt to your live progress, and steer everything with multi-scope custom instructions (`/als-instructions`, enforced by an adversarial audit gate). State lives in `.learning-studio/`; existing `.system-design/` workspaces and every `/sds-*` command keep working unchanged. Try it: `als onboard --text "Teach me Rust Pin/Unpin in 90 minutes"`.
+> **v5.0 — Agentic Learning Studio (`als`)**: System Design Studio is now the flagship `pack:system-design` domain pack of a universal learning studio. Bring **any** subject — a single urgent topic, a raw syllabus, a job description — via `/als-onboard` (gap-aware intake → time-boxed curriculum → pedagogy analyzer), learn with directive-driven lessons (`/als-teach`) whose widget, length, and verification style adapt to your live progress, and steer everything with multi-scope custom instructions (`/als-instructions`, enforced by an adversarial audit gate). State lives in `.learning-studio/`; existing `.system-design/` workspaces and every `/als-*` command keep working unchanged. Try it: `als onboard --text "Teach me Rust Pin/Unpin in 90 minutes"`.
 
 ```text
   ┌─────────────────────────────────────────────────────────────────────────────┐
   │                                                                             │
-  │   1. DELIVER (/sds-teach)         2. SELF EVALUATE (Closure)    3. VERIFY   │
+  │   1. DELIVER (/als-teach)         2. SELF EVALUATE (Closure)    3. VERIFY   │
   │   Tactile HTML Simulators    ──►  Conclude On Your Terms    ──► Git Proof & │
   │   & Inline Jargon Tooltips        When You Have Closure         Living Notes│
   │                                                                             │
@@ -51,7 +51,7 @@ Don't just read abstract descriptions of head-of-line blocking, write amplificat
 Never break your reading flow or tab out to Google systems buzzwords. Protocol keywords and acronyms (*Middlebox, BDP, ALPN, HoL Blocking, Write Amplification, P99, 4-Tuple*) are unpacked as **inline interactive tooltips** right inside the sentence where they appear—plain English first, formal systems label second—with an auto-indexed glossary drawer.
 
 ### 3. Self Evaluation (Conclude On Your Terms)
-No stressful interrogation gates or adversarial friction. Every topic pairs tactile simulators with a realistic Self Evaluation scenario. Once you explore the mechanics and reach internal closure on the trade-offs, conclude the topic on your own terms directly in chat or seal it with `/sds-complete`.
+No stressful interrogation gates or adversarial friction. Every topic pairs tactile simulators with a realistic Self Evaluation scenario. Once you explore the mechanics and reach internal closure on the trade-offs, conclude the topic on your own terms directly in chat or seal it with `/als-complete`.
 
 ### 4. Active-Learning Living Notes (Your Personal Second Brain)
 Traditional courses dump generic textbook bullet points. System Design Studio automatically synthesizes what **you personally proved and understood** across 4 cognitive phases:
@@ -74,7 +74,7 @@ Never guess resource requirements or write ad-hoc calculation scripts. Built-in,
 
 *Usable directly via CLI (`python3 lesson_builder.py --calc bdp`) or in-code imports.*
 
-### 6. Live Localhost Workbench (`sds dashboard`)
+### 6. Live Localhost Workbench (`als dashboard`)
 Launch `http://localhost:8420` to access a distraction-free command center:
 - Visual interactive roadmap across 50 clusters and 354 topics
 - Live artifact viewer for compiled HTML simulators
@@ -112,7 +112,7 @@ irm https://raw.githubusercontent.com/alph-a07/system-design-studio/main/install
 Navigate to any Git repository (or run standalone in a dedicated learning folder):
 
 ```bash
-sds init
+als init
 ```
 
 **Choose your curated goal track:**
@@ -121,7 +121,7 @@ sds init
 - 🏛️ **`staff-architect`**: 25 clusters (184 topics) on failure domains, cross-region resilience, and ADR defense.
 - 📱 **`mobile-offline`**: 16 clusters (113 topics) on SQLite sync, battery constraints, and optimistic UI.
 - 🎓 **`full-mastery`**: The complete canonical 50-cluster, 354-topic systems syllabus across all 5 tiers.
-- 🎯 **Or Bring Your Own (BYO)**: Import any custom Markdown syllabus (`sds init --byo path/to/syllabus.md`).
+- 🎯 **Or Bring Your Own (BYO)**: Import any custom Markdown syllabus (`als init --byo path/to/syllabus.md`).
 
 ---
 
@@ -130,25 +130,25 @@ sds init
 Once initialized, **you never need to touch the terminal during study sessions**. Open your AI coding agent and drive everything naturally in chat:
 
 ```text
-1. /sds-teach [topic]     ──► Deliver interactive visual lesson & opening dilemma
+1. /als-teach [topic]     ──► Deliver interactive visual lesson & opening dilemma
 2. Self Evaluation         ──► Gain closure on trade-offs & conclude on your terms
-3. /sds-complete          ──► Seal verified mastery into Git with auto-synthesized notes
+3. /als-complete          ──► Seal verified mastery into Git with auto-synthesized notes
 ```
 
 #### Companion Commands Available Anytime:
 | Command | What It Does |
 | :--- | :--- |
-| **`/sds-teach [topic]`** | Delivers the next or specified topic with tactile simulators, deep mechanics, and inline tooltips. |
+| **`/als-teach [topic]`** | Delivers the next or specified topic with tactile simulators, deep mechanics, and inline tooltips. |
 | **Self Evaluation** | Review realistic scenario constraints and gain closure on your terms directly in chat. |
-| **`/sds-complete [proof]`** | Verifies criteria, advances cursor, logs an ADR, and records an atomic Git commit. |
-| **`/sds-status`** | Instant overview of current focus, completed percentage, and lineage anchors. |
-| **`/sds-notes [topic]`** | Browses synthesized active learning notes (Hypothesis ➔ Friction ➔ Invariant ➔ Rules). |
-| **`/sds-dashboard`** | Launches the live interactive visual workbench on `http://localhost:8420`. |
-| **`/sds-curriculum`** | Reorders clusters, prunes topics, or checks off custom objectives. |
-| **`/sds-config [k] [v]`** | Customizes visual theme (`slate-clean`, `editorial-paper`, `midnight-neon`, `nordic-frost`, `warm-amber`) or note structure. |
-| **`/sds-rollback`** | Safely restores curriculum or learning state to a prior atomic checkpoint. |
-| **`/sds-projects`** | Switches between multiple isolated learning workspaces across your machine. |
-| **`/sds-update`** | Checks for studio improvements on-demand (zero silent telemetry). |
+| **`/als-complete [proof]`** | Verifies criteria, advances cursor, logs an ADR, and records an atomic Git commit. |
+| **`/als-status`** | Instant overview of current focus, completed percentage, and lineage anchors. |
+| **`/als-notes [topic]`** | Browses synthesized active learning notes (Hypothesis ➔ Friction ➔ Invariant ➔ Rules). |
+| **`/als-dashboard`** | Launches the live interactive visual workbench on `http://localhost:8420`. |
+| **`/als-curriculum`** | Reorders clusters, prunes topics, or checks off custom objectives. |
+| **`/als-config [k] [v]`** | Customizes visual theme (`slate-clean`, `editorial-paper`, `midnight-neon`, `nordic-frost`, `warm-amber`) or note structure. |
+| **`/als-rollback`** | Safely restores curriculum or learning state to a prior atomic checkpoint. |
+| **`/als-projects`** | Switches between multiple isolated learning workspaces across your machine. |
+| **`/als-update`** | Checks for studio improvements on-demand (zero silent telemetry). |
 
 ---
 
@@ -245,7 +245,7 @@ The unified installer sets up System Design Studio across all detected coding ag
 
 Updates are strictly **on-demand** with zero background telemetry:
 
-1. **In Agent Chat**: Run `/sds-update` anytime.
+1. **In Agent Chat**: Run `/als-update` anytime.
 2. **In Localhost Dashboard (`:8420`)**: Open Settings and click **Check for Updates**.
 3. **Via Terminal**:
    ```bash

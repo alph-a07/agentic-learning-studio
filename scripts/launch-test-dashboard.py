@@ -29,6 +29,12 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ALS_SCRIPTS = os.path.join(REPO_ROOT, "skills", "als", "scripts")
 STARTER_PACKS = os.path.join(REPO_ROOT, "skills", "als", "resources", "starter-packs")
 DEFAULT_SANDBOX = os.path.join(REPO_ROOT, ".dev-sandbox", "visual-qa")
+QA_PROJECTS = (
+    ("distributed-systems-qa", "Distributed Systems Core (QA)", "system-design"),
+    ("language-internals-qa", "Language & Runtime Internals (QA)", "language-internals"),
+    ("ml-foundations-qa", "ML Foundations & Loss Geometry (QA)", "machine-learning-foundations"),
+    ("product-strategy-qa", "Product Discovery & Strategy (QA)", "product-strategy"),
+)
 
 if ALS_SCRIPTS not in sys.path:
     sys.path.insert(0, ALS_SCRIPTS)
@@ -49,6 +55,43 @@ def _write_json(path, data):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
+
+
+def _manifest_topic_count(manifest_path):
+    try:
+        with open(manifest_path, "r", encoding="utf-8") as f:
+            manifest = json.load(f)
+    except (OSError, ValueError):
+        return 0
+
+    if not isinstance(manifest, dict):
+        return 0
+
+    clusters = []
+    tiers = manifest.get("tiers")
+    if isinstance(tiers, list) and tiers:
+        for tier in tiers:
+            if isinstance(tier, dict):
+                clusters.extend(tier.get("clusters", []) or [])
+    else:
+        curriculum = manifest.get("curriculum") or {}
+        if isinstance(curriculum, dict):
+            clusters = curriculum.get("clusters", []) or []
+    topic_count = 0
+    for cluster in clusters:
+        topics = cluster.get("topics") if isinstance(cluster, dict) else None
+        if isinstance(topics, list):
+            topic_count += len(topics)
+    return topic_count
+
+
+def _qa_projects_ready(projects_dir):
+    return all(
+        _manifest_topic_count(
+            os.path.join(projects_dir, project_id, ".learning-studio", "manifest.json")
+        ) > 1
+        for project_id, _, _ in QA_PROJECTS
+    )
 
 
 def _compile_real_lesson(env, ws_root, ws_dir, topic_id, slug, builder, theme_style, note_payload=None, highlights=None, complete_evidence=None):
@@ -995,7 +1038,7 @@ def prepare_sandbox(sandbox_dir, rebuild=False):
     )
     env["GIT_CONFIG_GLOBAL"] = os.devnull
 
-    if rebuild or not os.path.isfile(os.path.join(projects_dir, "distributed-systems-qa", ".learning-studio", "manifest.json")):
+    if rebuild or not _qa_projects_ready(projects_dir):
         if os.path.isdir(projects_dir):
             shutil.rmtree(projects_dir)
         os.makedirs(projects_dir, exist_ok=True)
@@ -1005,14 +1048,8 @@ def prepare_sandbox(sandbox_dir, rebuild=False):
         _seed_product_strategy_project(env, projects_dir)
 
     reg_entries = []
-    specs = [
-        ("distributed-systems-qa", "Distributed Systems Core (QA)", "system-design"),
-        ("language-internals-qa", "Language & Runtime Internals (QA)", "language-internals"),
-        ("ml-foundations-qa", "ML Foundations & Loss Geometry (QA)", "machine-learning-foundations"),
-        ("product-strategy-qa", "Product Discovery & Strategy (QA)", "product-strategy"),
-    ]
     now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat()
-    for pid, pname, dpack in specs:
+    for pid, pname, dpack in QA_PROJECTS:
         p_path = os.path.join(projects_dir, pid)
         reg_entries.append({
             "id": pid,
@@ -1052,7 +1089,7 @@ def main():
     env, global_dir, projects_dir = prepare_sandbox(sandbox_dir, rebuild=need_rebuild)
 
     print("[QA] Real generated QA workspaces ready:")
-    for pid in ("distributed-systems-qa", "language-internals-qa", "ml-foundations-qa", "product-strategy-qa"):
+    for pid, _, _ in QA_PROJECTS:
         lessons_dir = os.path.join(projects_dir, pid, ".learning-studio", "lessons")
         htmls = sorted(f for f in os.listdir(lessons_dir) if f.endswith(".html")) if os.path.isdir(lessons_dir) else []
         print(f"  - {pid:28s} | lessons: {', '.join(htmls) or 'none'}")

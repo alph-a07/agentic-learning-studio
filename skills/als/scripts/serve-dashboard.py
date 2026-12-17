@@ -23,6 +23,7 @@ import subprocess
 import threading
 import time
 import tempfile
+import shutil
 from pathlib import Path
 from http.server import HTTPServer, BaseHTTPRequestHandler
 import urllib.parse
@@ -64,6 +65,44 @@ def get_global_studio_dir():
 
 def get_projects_registry_path():
     return os.path.join(get_global_studio_dir(), "projects.json")
+
+
+def project_directory_for_deletion(project, projects):
+    raw_path = project.get("projectPath")
+    if not raw_path:
+        raise ValueError("This project has no registered directory.")
+
+    expanded_path = os.path.abspath(os.path.expanduser(raw_path))
+    if os.path.islink(expanded_path):
+        raise ValueError("Refusing to delete a project directory that is a symbolic link.")
+    project_path = os.path.realpath(expanded_path)
+    home_path = os.path.realpath(get_home_dir())
+    if (
+        project_path == os.path.abspath(os.sep)
+        or project_path == home_path
+        or home_path.startswith(project_path + os.sep)
+    ):
+        raise ValueError("Refusing to delete a filesystem root or a directory containing your home folder.")
+
+    script_dir = os.path.realpath(os.path.dirname(__file__))
+    if script_dir == project_path or script_dir.startswith(project_path + os.sep):
+        raise ValueError("Refusing to delete the directory containing the running dashboard.")
+
+    for other in projects:
+        if other.get("id") == project.get("id") or not other.get("projectPath"):
+            continue
+        other_path = os.path.realpath(os.path.abspath(os.path.expanduser(other["projectPath"])))
+        if other_path == project_path or other_path.startswith(project_path + os.sep):
+            raise ValueError("This directory contains another registered project.")
+
+    if os.path.lexists(expanded_path):
+        if not os.path.isdir(project_path):
+            raise ValueError("The registered project path is not a directory.")
+        if not find_workspace_instance_dir(project_path):
+            raise ValueError("The directory does not contain a recognized learning workspace.")
+
+    return project_path
+
 
 STATE_DIR_NAMES = (".learning-studio", ".system-design")
 
@@ -894,6 +933,20 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       display: flex;
       align-items: center;
       gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .nav-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex: 1;
+      min-width: 0;
+      gap: 12px;
+    }
+
+    .nav-mobile-toggle {
+      display: none;
     }
 
     .nav-brand {
@@ -903,18 +956,24 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       text-decoration: none;
       color: var(--on-surface);
       cursor: pointer;
+      padding: 0;
+      border: 0;
+      background: transparent;
     }
 
     .brand-icon-box {
       width: 34px;
       height: 34px;
-      background-color: var(--primary-container);
-      border: 2px solid var(--border-color);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 4px;
-      box-shadow: 2px 2px 0px var(--shadow-color);
+      border-radius: 8px;
+      background-color: #ffcc00;
+      color: #111318;
+      font-family: var(--font-headline);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.05em;
       flex-shrink: 0;
     }
 
@@ -983,6 +1042,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       overflow: hidden;
       white-space: nowrap;
       width: 100%;
+      min-width: 0;
     }
     .nav-project-select option {
       background-color: var(--surface-container-high);
@@ -1335,6 +1395,10 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       gap: 10px;
     }
 
+    .nav-action-label {
+      display: none;
+    }
+
     .sync-micro-badge {
       display: flex;
       align-items: center;
@@ -1482,9 +1546,10 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
     /* PROJECTS GRID (Cards Home Vibe) */
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
       gap: 22px;
       margin-top: 20px;
+      min-width: 0;
     }
 
     .project-card {
@@ -1496,6 +1561,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       flex-direction: column;
       justify-content: space-between;
       min-height: 250px;
+      min-width: 0;
       transition: all 0.15s ease;
     }
 
@@ -1512,6 +1578,8 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
       margin-bottom: 14px;
     }
 
@@ -1550,6 +1618,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       text-transform: uppercase;
       color: var(--on-surface);
       margin-bottom: 4px;
+      overflow-wrap: anywhere;
     }
 
     .project-track {
@@ -3471,6 +3540,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       display: none;
       align-items: center;
       justify-content: center;
+      overflow-y: auto;
       padding: 20px;
       opacity: 0;
       transition: opacity 0.15s cubic-bezier(0.16, 1, 0.3, 1);
@@ -3491,6 +3561,12 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       position: relative;
       transform: scale(0.97) translateY(6px);
       transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-box:not(.workbench-modal-box):not(.note-dialog-box):not(.lesson-dialog-box) {
+      max-height: calc(100vh - 40px);
+      max-height: calc(100dvh - 40px);
+      overflow-y: auto;
     }
 
     .modal-overlay.active .modal-box {
@@ -3786,7 +3862,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
 
     /* RESPONSIVE BREAKPOINTS */
-    @media (max-width: 1120px) {
+    @media (max-width: 1280px) {
       .brand-title { display: none; }
       .nav-project-dropdown { min-width: 150px; max-width: 210px; }
       .version-tag-pill { display: none !important; }
@@ -3809,7 +3885,164 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       .nav-right { gap: 6px; flex-shrink: 0; }
       .icon-action-btn { width: 32px; height: 32px; }
       .studio-main { padding: 16px 12px 40px 12px; }
-      .projects-grid { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: minmax(0, 1fr); }
+      .project-card { min-width: 0; }
+      .card-footer { flex-wrap: wrap; gap: 8px; }
+      #projects-grid .btn-primary,
+      #projects-grid .btn-ghost { min-height: 44px; }
+    }
+    @media (max-width: 980px) {
+      .nav-mobile-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-width: 44px;
+        height: 44px;
+        padding: 0 12px;
+        border: 2px solid var(--border-color);
+        background: var(--surface-container-lowest);
+        color: var(--on-surface);
+        box-shadow: 2px 2px 0 var(--shadow-color);
+        cursor: pointer;
+        font-family: var(--font-headline);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+      .nav-content {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 60;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 12px;
+        max-height: calc(100vh - 64px);
+        max-height: calc(100dvh - 64px);
+        overflow-y: auto;
+        padding: 12px 16px 16px;
+        border-bottom: 3px solid var(--border-color);
+        background: var(--surface);
+      }
+      header.studio-navbar.mobile-nav-open .nav-content {
+        display: flex;
+      }
+      .nav-project-dropdown {
+        display: flex !important;
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        min-height: 44px;
+      }
+      .nav-project-select {
+        min-height: 44px;
+        font-size: 16px;
+      }
+      .nav-tabs {
+        flex: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        width: 100%;
+        min-width: 0;
+        overflow: visible;
+        white-space: normal;
+      }
+      .nav-tab-btn {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-height: 44px;
+        padding: 8px 12px;
+        font-size: 12px;
+        text-align: left;
+      }
+      .nav-right {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .nav-right .sync-micro-badge {
+        grid-column: 1 / -1;
+      }
+      .nav-right .icon-action-btn {
+        justify-content: flex-start;
+        gap: 8px;
+        width: 100%;
+        min-height: 44px;
+        height: auto;
+        padding: 0 10px;
+        font-size: 12px;
+        text-align: left;
+      }
+      .nav-action-label {
+        display: inline;
+      }
+    }
+    @media (max-width: 640px) {
+      .tier-jump-bar {
+        display: grid;
+        width: 100%;
+        min-width: 0;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+        overflow: visible;
+      }
+      .tier-jump-btn {
+        min-width: 0;
+        min-height: 44px;
+        padding: 8px;
+        white-space: normal;
+        justify-content: flex-start;
+      }
+      .tier-jump-btn > span:not(.tier-jump-count):not(.tier-level-dot) {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .tier-jump-count { white-space: nowrap; }
+      .focus-strip { align-items: flex-start; }
+      .focus-strip-left {
+        width: 100%;
+        flex: 1 1 100%;
+        flex-wrap: wrap;
+      }
+      .focus-strip-title {
+        min-width: 0;
+        flex: 1 1 8rem;
+      }
+      .focus-strip-tag {
+        min-width: 0;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .focus-strip-actions {
+        width: 100%;
+        min-width: 0;
+        flex: 1 1 100%;
+        flex-wrap: wrap;
+      }
+      .focus-action-btn { min-height: 44px; }
+      .topic-list-row {
+        min-width: 0;
+        flex-wrap: wrap;
+      }
+      .topic-left,
+      .topic-actions {
+        width: 100%;
+        min-width: 0;
+        flex: 1 1 100%;
+      }
+      .topic-actions {
+        flex-shrink: 1;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .topic-actions .btn-ghost { min-height: 44px; }
     }
 
     /* TACTILE CONTENT-HUGGING SELECTION (PREVENTS FULL-VIEWPORT HIGHLIGHT SPAN) */
@@ -4011,75 +4244,76 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
   <!-- TOP NAVBAR -->
   <header class="studio-navbar">
     <div class="nav-left">
-      <div class="nav-brand" onclick="switchTab('projects')" title="Agentic Learning Studio">
-        <div class="brand-icon-box" aria-label="Logo">
-          <svg viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
-            <path d="M 131 60 A 68 68 0 0 1 131 196" stroke="#1a1a1a" stroke-width="26" stroke-linecap="round"/>
-            <path d="M 75 60 L 131 60 L 131 128 L 75 128 L 75 196 L 131 196" stroke="#1a1a1a" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
-            <line x1="131" y1="60" x2="131" y2="196" stroke="#1a1a1a" stroke-width="26" stroke-linecap="round"/>
-            <circle cx="75" cy="60" r="18" fill="#1a1a1a"/>
-            <circle cx="75" cy="196" r="18" fill="#1a1a1a"/>
-            <circle cx="165" cy="128" r="20" fill="#dc2626"/>
-            <circle cx="131" cy="128" r="14" fill="#ffcc00" stroke="#1a1a1a" stroke-width="8"/>
-          </svg>
-        </div>
+      <button class="nav-brand" type="button" onclick="switchTab('projects')" aria-label="Agentic Learning Studio — Projects" title="Agentic Learning Studio">
+        <div class="brand-icon-box" aria-hidden="true">als</div>
         <span class="brand-title">Agentic Learning Studio</span>
-      </div>
+      </button>
+    </div>
 
+    <button id="nav-mobile-toggle" class="nav-mobile-toggle" type="button" aria-expanded="false" aria-controls="nav-content" aria-label="Open dashboard navigation" onclick="toggleMobileNav()">
+      <span class="material-symbols-outlined nav-mobile-icon" aria-hidden="true">menu</span>
+      <span class="nav-mobile-label">Menu</span>
+    </button>
+
+    <div id="nav-content" class="nav-content">
       <!-- Active Project Dropdown Switcher (Synchronized with Projects Tab) -->
       <div id="nav-project-dropdown-container" class="nav-project-dropdown" title="Active Project (Select to switch workspace)">
         <span class="status-dot"></span>
-        <select id="nav-project-select" class="nav-project-select" onchange="handleNavProjectSelect(this.value)" aria-label="Switch active workspace">
+        <select id="nav-project-select" class="nav-project-select" onchange="setMobileNavOpen(false); handleNavProjectSelect(this.value)" aria-label="Switch active workspace">
           <option value="">Loading workspaces...</option>
         </select>
         <span class="material-symbols-outlined nav-project-caret">unfold_more</span>
       </div>
-    </div>
 
-    <!-- Center Nav Tabs -->
-    <nav class="nav-tabs">
-      <button id="nav-tab-projects" class="nav-tab-btn active" onclick="switchTab('projects')">
-        <span class="material-symbols-outlined" style="font-size:15px; margin-right:4px;">dashboard</span>
-        <span>Projects</span>
-      </button>
-      <button id="nav-tab-curriculum" class="nav-tab-btn" onclick="switchTab('curriculum')">
-        <span class="material-symbols-outlined" style="font-size:15px; margin-right:4px;">account_tree</span>
-        <span>Curriculum Syllabus</span>
-      </button>
-      <button id="nav-tab-revision" class="nav-tab-btn" onclick="switchTab('revision')">
-        <span class="material-symbols-outlined" style="font-size:15px; margin-right:4px;">psychology</span>
-        <span>Revision Mode</span>
-      </button>
-    </nav>
+      <!-- Center Nav Tabs -->
+      <nav class="nav-tabs" aria-label="Primary navigation">
+        <button id="nav-tab-projects" class="nav-tab-btn active" onclick="switchTab('projects')">
+          <span class="material-symbols-outlined" style="font-size:15px; margin-right:4px;">dashboard</span>
+          <span>Projects</span>
+        </button>
+        <button id="nav-tab-curriculum" class="nav-tab-btn" onclick="switchTab('curriculum')">
+          <span class="material-symbols-outlined" style="font-size:15px; margin-right:4px;">account_tree</span>
+          <span>Curriculum Syllabus</span>
+        </button>
+        <button id="nav-tab-revision" class="nav-tab-btn" onclick="switchTab('revision')">
+          <span class="material-symbols-outlined" style="font-size:15px; margin-right:4px;">psychology</span>
+          <span>Revision Mode</span>
+        </button>
+      </nav>
 
-    <!-- Right Actions -->
-    <div class="nav-right">
-      <div class="sync-micro-badge" title="Real-time disk and Git sync active">
-        <span class="status-dot pulse"></span>
-        <span>Sync</span>
+      <!-- Right Actions -->
+      <div class="nav-right">
+        <div class="sync-micro-badge" title="Real-time disk and Git sync active">
+          <span class="status-dot pulse"></span>
+          <span>Sync</span>
+        </div>
+
+        <!-- Studio Version Badge (Click to check updates) -->
+        <button type="button" class="version-tag-pill" id="nav-version-pill" onclick="openSettingsModal('updates')" title="Agentic Learning Studio Version (Click to check for updates)">
+          <span class="status-dot green" style="width:6px; height:6px;"></span>
+          <span id="nav-version-label">v5.0.0</span>
+        </button>
+
+        <button aria-label="Refresh data" class="icon-action-btn" onclick="refreshData(true)" type="button" title="Refresh local data">
+          <span class="material-symbols-outlined" style="font-size:18px;">refresh</span>
+          <span class="nav-action-label">Refresh</span>
+        </button>
+
+        <button aria-label="Keyboard shortcuts guide" class="icon-action-btn" onclick="openShortcutsModal()" type="button" title="Keyboard Shortcuts (?)">
+          <span class="material-symbols-outlined" style="font-size:18px;">keyboard</span>
+          <span class="nav-action-label">Shortcuts</span>
+        </button>
+
+        <button aria-label="ALS v5 Studio" class="icon-action-btn" onclick="openAlsStudio()" type="button" title="ALS v5 Studio (BYOC onboarding, pedagogy, instructions, DAG, export)">
+          <span class="material-symbols-outlined">auto_stories</span>
+          <span class="nav-action-label">ALS Studio</span>
+        </button>
+
+        <button aria-label="Settings" class="icon-action-btn" onclick="openSettingsModal()" type="button" title="Settings">
+          <span class="material-symbols-outlined" style="font-size:18px;">settings</span>
+          <span class="nav-action-label">Settings</span>
+        </button>
       </div>
-
-      <!-- Studio Version Badge (Click to check updates) -->
-      <button type="button" class="version-tag-pill" id="nav-version-pill" onclick="openSettingsModal('updates')" title="Agentic Learning Studio Version (Click to check for updates)">
-        <span class="status-dot green" style="width:6px; height:6px;"></span>
-        <span id="nav-version-label">v5.0.0</span>
-      </button>
-
-      <button aria-label="Refresh data" class="icon-action-btn" onclick="refreshData(true)" type="button" title="Refresh local data">
-        <span class="material-symbols-outlined" style="font-size:18px;">refresh</span>
-      </button>
-
-      <button aria-label="Keyboard shortcuts guide" class="icon-action-btn" onclick="openShortcutsModal()" type="button" title="Keyboard Shortcuts (?)">
-        <span class="material-symbols-outlined" style="font-size:18px;">keyboard</span>
-      </button>
-
-      <button aria-label="ALS v5 Studio" class="icon-action-btn" onclick="openAlsStudio()" type="button" title="ALS v5 Studio (BYOC onboarding, pedagogy, instructions, DAG, export)">
-        <span class="material-symbols-outlined">auto_stories</span>
-      </button>
-
-      <button aria-label="Settings" class="icon-action-btn" onclick="openSettingsModal()" type="button" title="Settings">
-        <span class="material-symbols-outlined" style="font-size:18px;">settings</span>
-      </button>
     </div>
   </header>
 
@@ -5647,10 +5881,35 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       }
     }
 
+    function setMobileNavOpen(isOpen) {
+      const header = document.querySelector('.studio-navbar');
+      const toggle = document.getElementById('nav-mobile-toggle');
+      if (!header || !toggle) return;
+
+      header.classList.toggle('mobile-nav-open', isOpen);
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      toggle.setAttribute('aria-label', isOpen ? 'Close dashboard navigation' : 'Open dashboard navigation');
+      const icon = toggle.querySelector('.nav-mobile-icon');
+      if (icon) icon.textContent = isOpen ? 'close' : 'menu';
+      const label = toggle.querySelector('.nav-mobile-label');
+      if (label) label.textContent = isOpen ? 'Close' : 'Menu';
+    }
+
+    function toggleMobileNav() {
+      const toggle = document.getElementById('nav-mobile-toggle');
+      if (!toggle) return;
+      setMobileNavOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    }
+
+    window.matchMedia('(min-width: 981px)').addEventListener('change', (event) => {
+      if (event.matches) setMobileNavOpen(false);
+    });
+
     // Navigation & Tab Switching
     function switchTab(tabName) {
       const tabs = ['projects', 'curriculum', 'revision'];
       if (!tabs.includes(tabName)) return;
+      setMobileNavOpen(false);
 
       tabs.forEach(t => {
         const btn = document.getElementById(`nav-tab-${t}`);
@@ -5794,21 +6053,26 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
 
     async function handleDeleteProject(projectId, name) {
-      if (!confirm(`Are you sure you want to delete workspace "${name}" from Studio registry? Your local files are kept intact.`)) {
+      const project = projectsData?.projects?.find(p => p.id === projectId);
+      const projectPath = project?.projectPath || 'the registered project directory';
+      if (!confirm(`Permanently delete "${name}" and every file in:\n\n${projectPath}\n\nThis cannot be undone.`)) {
         return;
       }
       try {
         const res = await fetch('/api/projects/delete', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ projectId })
+          body: JSON.stringify({ projectId, deleteDirectory: true })
         });
-        if (res.ok) {
-          showToast('Workspace unregistered');
-          refreshData();
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          alert('Failed to delete project: ' + (err.error || 'Please check the project directory and permissions.'));
+          return;
         }
+        showToast('Project directory deleted');
+        await refreshData();
       } catch (e) {
-        console.error('Delete error:', e);
+        alert('Failed to delete project: ' + (e.message || 'Please check the project directory and permissions.'));
       }
     }
 
@@ -9446,6 +9710,13 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       // Dismiss Highlights Sidebar on outside click or Escape
       document.addEventListener('click', (e) => {
+        const mobileNav = document.querySelector('.studio-navbar');
+        const clickedNavAction = e.target instanceof Element && e.target.closest('.nav-right button');
+        if (mobileNav?.classList.contains('mobile-nav-open') &&
+            (!mobileNav.contains(e.target) || clickedNavAction)) {
+          setMobileNavOpen(false);
+        }
+
         const drawer = document.getElementById('highlights-drawer');
         if (drawer && drawer.classList.contains('is-open')) {
           if (!e.target.closest('#highlights-drawer') && !e.target.closest('.hl-sidebar-trigger')) {
@@ -9455,6 +9726,14 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       });
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
+          const mobileNavToggle = document.getElementById('nav-mobile-toggle');
+          if (mobileNavToggle?.getAttribute('aria-expanded') === 'true') {
+            setMobileNavOpen(false);
+            mobileNavToggle.focus();
+            e.stopPropagation();
+            return;
+          }
+
           const drawer = document.getElementById('highlights-drawer');
           if (drawer && drawer.classList.contains('is-open')) {
             closeHighlightsSidebar();
@@ -10566,13 +10845,40 @@ p, .editorial-lead, h1, h2, h3, h4, h5, h6, li, blockquote,
 
         elif path == "/api/projects/delete":
             project_id = payload.get("projectId")
+            if payload.get("deleteDirectory") is not True:
+                self.send_response(400)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.send_cors()
+                self.end_headers()
+                self.wfile.write(json.dumps({"error": "Confirm directory deletion before retrying."}).encode("utf-8"))
+                return
+
             with REGISTRY_LOCK:
                 reg = load_projects_registry()
-                before_len = len(reg.get("projects", []))
+                projects = reg.get("projects", [])
+                deleted_proj = next((p for p in projects if p.get("id") == project_id), None)
+                if not deleted_proj:
+                    self.send_response(404)
+                    self.send_header("Content-Type", "application/json; charset=utf-8")
+                    self.send_cors()
+                    self.end_headers()
+                    self.wfile.write(json.dumps({"error": "Project not found."}).encode("utf-8"))
+                    return
+
+                try:
+                    delete_path = project_directory_for_deletion(deleted_proj, projects)
+                    if os.path.exists(delete_path):
+                        shutil.rmtree(delete_path)
+                except (OSError, ValueError) as e:
+                    self.send_response(400 if isinstance(e, ValueError) else 500)
+                    self.send_header("Content-Type", "application/json; charset=utf-8")
+                    self.send_cors()
+                    self.end_headers()
+                    self.wfile.write(json.dumps({"error": str(e)}).encode("utf-8"))
+                    return
 
                 # Check if this project is currently served by this handler instance
                 was_current = (reg.get("activeProjectId") == project_id)
-                deleted_proj = next((p for p in reg.get("projects", []) if p.get("id") == project_id), None)
                 if deleted_proj and self.inst_dir:
                     d_path = os.path.abspath(os.path.expanduser(deleted_proj.get("projectPath", "")))
                     curr_path = os.path.abspath(self.inst_dir)
@@ -10590,8 +10896,7 @@ p, .editorial-lead, h1, h2, h3, h4, h5, h6, li, blockquote,
                 if was_current or reg.get("activeProjectId") == project_id:
                     reg["activeProjectId"] = reg["projects"][0]["id"] if reg["projects"] else None
 
-                if len(reg.get("projects", [])) < before_len or "unregisteredPaths" in reg:
-                    save_projects_registry(reg)
+                save_projects_registry(reg)
 
                 # Update in-memory handler if the active or current project was deleted
                 if was_current and reg.get("activeProjectId"):
@@ -10605,7 +10910,11 @@ p, .editorial-lead, h1, h2, h3, h4, h5, h6, li, blockquote,
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_cors()
             self.end_headers()
-            self.wfile.write(json.dumps({"status": "deleted", "projectId": project_id}).encode("utf-8"))
+            self.wfile.write(json.dumps({
+                "status": "deleted",
+                "projectId": project_id,
+                "deletedDirectory": delete_path
+            }).encode("utf-8"))
             return
 
         elif path == "/api/note":

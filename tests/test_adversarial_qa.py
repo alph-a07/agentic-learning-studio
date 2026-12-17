@@ -296,7 +296,7 @@ class AdversarialQATestCase(unittest.TestCase):
     # QA 6: ACTIVE PROJECT DELETION IN-MEMORY STALENESS PREVENTION
     # =========================================================================
     def test_qa_06_active_project_delete_in_memory_switch(self):
-        """Ensure deleting the active project updates in-memory handler to next registered project."""
+        """Ensure confirmed project deletion removes its directory and switches active workspaces."""
         reg_file = os.path.join(os.environ["ALS_GLOBAL_DIR"], "projects.json")
 
         # Register a second project
@@ -309,8 +309,20 @@ class AdversarialQATestCase(unittest.TestCase):
             reg_before = json.load(rf)
         self.assertEqual(len(reg_before["projects"]), 2)
 
+        with urllib.request.urlopen(f"{self.base_url}/api/projects", timeout=2.0) as resp:
+            projects_data = json.loads(resp.read().decode("utf-8"))
+            self.assertEqual({p["id"] for p in projects_data["projects"]}, {"qa-lab", "proj-b"})
+
+        # A delete request without an explicit confirmation must not remove files.
+        unconfirmed = json.dumps({"projectId": "qa-lab"}).encode("utf-8")
+        req = urllib.request.Request(f"{self.base_url}/api/projects/delete", data=unconfirmed, headers={"Content-Type": "application/json"})
+        with self.assertRaises(urllib.error.HTTPError) as error:
+            urllib.request.urlopen(req, timeout=2.0)
+        self.assertEqual(error.exception.code, 400)
+        self.assertTrue(os.path.isdir(self.project_dir))
+
         # Delete active project "qa-lab"
-        req_data = json.dumps({"projectId": "qa-lab"}).encode("utf-8")
+        req_data = json.dumps({"projectId": "qa-lab", "deleteDirectory": True}).encode("utf-8")
         req = urllib.request.Request(f"{self.base_url}/api/projects/delete", data=req_data, headers={"Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=2.0) as resp:
             self.assertEqual(resp.status, 200)
@@ -320,6 +332,8 @@ class AdversarialQATestCase(unittest.TestCase):
 
         self.assertEqual(len(reg_after["projects"]), 1)
         self.assertEqual(reg_after["activeProjectId"], "proj-b")
+        self.assertFalse(os.path.exists(self.project_dir))
+        self.assertTrue(os.path.isdir(proj_b_dir))
 
         # Verify /api/status now reports Project B without server restart
         with urllib.request.urlopen(f"{self.base_url}/api/status", timeout=2.0) as resp:
@@ -327,6 +341,26 @@ class AdversarialQATestCase(unittest.TestCase):
             status_data = json.loads(resp.read().decode("utf-8"))
             name_val = status_data["manifest"].get("instanceName") or status_data.get("settings", {}).get("projectName")
             self.assertEqual(name_val, "Project B")
+
+    def test_qa_07_project_delete_rejects_home_directory(self):
+        reg_file = os.path.join(os.environ["ALS_GLOBAL_DIR"], "projects.json")
+        with open(reg_file, "r", encoding="utf-8") as rf:
+            registry = json.load(rf)
+        registry["projects"][0]["projectPath"] = self.sandbox_home
+        with open(reg_file, "w", encoding="utf-8") as wf:
+            json.dump(registry, wf, indent=2)
+
+        payload = json.dumps({"projectId": "qa-lab", "deleteDirectory": True}).encode("utf-8")
+        req = urllib.request.Request(
+            f"{self.base_url}/api/projects/delete",
+            data=payload,
+            headers={"Content-Type": "application/json"},
+        )
+        with self.assertRaises(urllib.error.HTTPError) as error:
+            urllib.request.urlopen(req, timeout=2.0)
+        self.assertEqual(error.exception.code, 400)
+        self.assertTrue(os.path.isdir(self.sandbox_home))
+        self.assertTrue(os.path.isfile(reg_file))
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

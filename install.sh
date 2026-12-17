@@ -1,5 +1,5 @@
 #!/bin/sh
-# Agentic Learning Studio — Universal Agent Skill Installer (v5.0.0)
+# Agentic Learning Studio — Universal Agent Skill Installer (v5.0.1)
 # Configures global studio preferences (~/.learning-studio/config.json)
 # and installs the als skill, 4 agentic chat commands, 6 specialized subagents,
 # and the 7-command mechanical CLI (`als`) across AI coding agents.
@@ -16,7 +16,7 @@ ARCHIVE_URL="https://github.com/alph-a07/system-design-studio/archive/refs/heads
 SKILL_NAME="als"
 
 echo "=========================================================="
-echo "  Agentic Learning Studio — Universal Installer (v5.0.0)  "
+echo "  Agentic Learning Studio — Universal Installer (v5.0.1)  "
 echo "=========================================================="
 
 OS_TYPE="$(uname -s 2>/dev/null || echo "Unknown")"
@@ -81,7 +81,7 @@ while [ $# -gt 0 ]; do
     --notes-structure) shift; NOTES_STRUCTURE="$1"; EXPLICIT_STRUCT=true ;;
     --defaults|--non-interactive|-y) INTERACTIVE=false ;;
     --help|-h)
-      echo "Agentic Learning Studio Installer (v5.0.0)"
+      echo "Agentic Learning Studio Installer (v5.0.1)"
       echo "Usage: install.sh [OPTIONS]"
       echo ""
       echo "Options:"

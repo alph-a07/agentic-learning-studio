@@ -1,5 +1,5 @@
 #!/bin/sh
-# Agentic Learning Studio — Universal Uninstaller (v5.0.0)
+# Agentic Learning Studio — Universal Uninstaller (v5.0.1)
 # Safely removes Agentic Learning Studio skills, subagents, and CLI wrappers
 # across AI coding agents while strictly preserving user workspaces and notes.
 
@@ -7,7 +7,7 @@ set -e
 (set -o pipefail) 2>/dev/null && set -o pipefail || true
 
 echo "=========================================================="
-echo "  Agentic Learning Studio — Skill Uninstaller (v5.0.0)    "
+echo "  Agentic Learning Studio — Skill Uninstaller (v5.0.1)    "
 echo "=========================================================="
 
 HOME_DIR="${HOME:-}"

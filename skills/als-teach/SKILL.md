@@ -4,7 +4,7 @@ description: Deliver the active or requested interactive lesson artifact in Agen
 argument-hint: "[topic] [--brief | --full-depth] [--instruct \"...\"] [--refresh]"
 compatibility: Universal (Antigravity, Claude Code, Cursor, Codex, Gemini CLI)
 metadata:
-  version: 5.0.0
+  version: 5.0.1
 ---
 
 # `/als-teach` — Purely Agentic Lesson Craft & Offline Delivery

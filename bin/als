@@ -33,7 +33,7 @@ if not SCRIPTS_DIR.exists():
         RESOURCES_DIR = SKILLS_DIR / "als" / "resources"
         STARTER_PACKS_DIR = RESOURCES_DIR / "starter-packs"
 
-VERSION = "5.0.0"
+VERSION = "5.0.1"
 
 
 def _global_dir() -> Path:

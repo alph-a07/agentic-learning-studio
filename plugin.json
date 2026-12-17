@@ -1,6 +1,6 @@
 {
   "name": "als",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "description": "Agentic Learning Studio (als): a universal, adaptive learning studio for any domain. Guided BYOC onboarding, pedagogy analyzer with CX drift recalibration, multi-scope custom instructions enforced by an adversarial audit gate, offline interactive lessons, spaced repetition, and the flagship System Design pack (50 clusters, quantitative calculators, failure-injection simulators).\n\nClean break from legacy System Design Studio (v4). All workspaces use `.learning-studio/`. CLI is `als`. Skills are `als-*`.",
   "author": {
     "name": "Jeel Patel",

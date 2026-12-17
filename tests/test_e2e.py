@@ -851,9 +851,47 @@ class SystemDesignStudioE2ETest(unittest.TestCase):
     def test_11_clean_uninstaller(self):
         uninstall_script = os.path.join(REPO_ROOT, "uninstall.sh")
         proj2_dir = os.path.join(self.sandbox_dir, "proj2-mastery")
+        custom_bin = os.path.join(self.fake_home, "custom-studio", "bin")
+        profile_path = os.path.join(self.fake_home, ".zshrc")
+        legacy_bin = os.path.join(self.fake_home, ".system-design-studio", "bin")
+        local_bin = os.path.join(self.fake_home, ".local", "bin")
+        legacy_profile_path = os.path.join(self.fake_home, ".zprofile")
+        os.makedirs(custom_bin, exist_ok=True)
+        os.makedirs(legacy_bin, exist_ok=True)
+        os.makedirs(local_bin, exist_ok=True)
+        for command in ("als", "sds"):
+            command_path = os.path.join(legacy_bin, command)
+            with open(command_path, "w", encoding="utf-8") as script:
+                script.write("#!/bin/sh\nexit 0\n")
+            os.chmod(command_path, 0o755)
+        local_sds = os.path.join(local_bin, "sds")
+        os.symlink(os.path.join(legacy_bin, "sds"), local_sds)
+        with open(profile_path, "a", encoding="utf-8") as profile:
+            profile.write(
+                "\n# Agentic Learning Studio CLI (als)\n"
+                f'export PATH="{custom_bin}:$PATH"\n'
+            )
+        with open(legacy_profile_path, "w", encoding="utf-8") as profile:
+            profile.write(
+                'export PATH="$HOME/.system-design-studio/bin:$HOME/.local/bin:$PATH"\n'
+            )
+        legacy_path = os.pathsep.join((legacy_bin, local_bin))
+        self.assertEqual(shutil.which("als", path=legacy_path), os.path.join(legacy_bin, "als"))
+        self.assertEqual(shutil.which("sds", path=legacy_path), os.path.join(legacy_bin, "sds"))
 
-        res = self.run_cmd(["bash", uninstall_script, "-y"])
+        res = self.run_cmd(["bash", uninstall_script, "-y", "--purge"])
         self.assertIn("Uninstallation Complete!", res.stdout)
+        with open(profile_path, "r", encoding="utf-8") as profile:
+            profile_content = profile.read()
+        self.assertNotIn("Agentic Learning Studio CLI", profile_content)
+        self.assertNotIn(custom_bin, profile_content)
+        with open(legacy_profile_path, "r", encoding="utf-8") as profile:
+            legacy_profile_content = profile.read()
+        self.assertNotIn(".system-design-studio/bin", legacy_profile_content)
+        self.assertIn(".local/bin", legacy_profile_content)
+        self.assertFalse(os.path.lexists(local_sds))
+        self.assertIsNone(shutil.which("als", path=legacy_path))
+        self.assertIsNone(shutil.which("sds", path=legacy_path))
 
         # Verify all agent skill directories are removed
         for agent_path in [

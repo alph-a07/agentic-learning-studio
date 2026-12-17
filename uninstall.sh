@@ -21,6 +21,7 @@ fi
 
 XDG_CONFIG="${XDG_CONFIG_HOME:-$HOME_DIR/.config}"
 GLOBAL_STUDIO_DIR="${ALS_GLOBAL_DIR:-$HOME_DIR/.learning-studio}"
+LEGACY_STUDIO_DIR="$HOME_DIR/.system-design-studio"
 
 PURGE_GLOBAL_CONFIG=false
 INTERACTIVE=true
@@ -34,7 +35,7 @@ for arg in "$@"; do
       echo "Usage: uninstall.sh [OPTIONS]"
       echo ""
       echo "Options:"
-      echo "  --purge        Also remove ~/.learning-studio/ global cache, CLI, and PATH entries"
+      echo "  --purge        Also remove the global studio directory, CLI, and PATH entries"
       echo "  -y, --defaults Non-interactive removal"
       exit 0
       ;;
@@ -154,15 +155,17 @@ if [ -d "$GLOBAL_STUDIO_DIR/bin" ]; then
   echo "   🗑️  Removed CLI wrappers from $GLOBAL_STUDIO_DIR/bin"
 fi
 
-for bin_link in "$HOME_DIR/.local/bin/als" "/usr/local/bin/als"; do
-  if [ -L "$bin_link" ]; then
-    _target="$(readlink "$bin_link" 2>/dev/null || echo "")"
-    case "$_target" in
-      *"/.learning-studio/"*|*"${GLOBAL_STUDIO_DIR}/"*)
-        rm -f "$bin_link" 2>/dev/null && echo "   🗑️  Removed symlink: $bin_link" || true
-        ;;
-    esac
-  fi
+for command_name in als sds; do
+  for bin_link in "$HOME_DIR/.local/bin/$command_name" "/usr/local/bin/$command_name"; do
+    if [ -L "$bin_link" ]; then
+      _target="$(readlink "$bin_link" 2>/dev/null || echo "")"
+      case "$_target" in
+        *"/.learning-studio/"*|*"/.system-design-studio/"*|*"${GLOBAL_STUDIO_DIR}/"*)
+          rm -f "$bin_link" 2>/dev/null && echo "   🗑️  Removed symlink: $bin_link" || true
+          ;;
+      esac
+    fi
+  done
 done
 
 if [ -d "$HOME_DIR/.claude/commands" ]; then
@@ -188,14 +191,53 @@ if [ "$PURGE_GLOBAL_CONFIG" = true ]; then
   clean_profile_path() {
     p_file="$1"
     [ -f "$p_file" ] || return 0
-    if grep -q "\.learning-studio/bin" "$p_file" 2>/dev/null; then
+    if grep -Fq "# Agentic Learning Studio CLI" "$p_file" 2>/dev/null \
+      || grep -Fq "${GLOBAL_STUDIO_DIR}/bin" "$p_file" 2>/dev/null \
+      || grep -Fq ".learning-studio/bin" "$p_file" 2>/dev/null \
+      || grep -Fq ".system-design-studio/bin" "$p_file" 2>/dev/null; then
       if command -v python3 >/dev/null 2>&1; then
-        if python3 - "$p_file" <<'PYEOF'
+        if python3 - "$p_file" "${GLOBAL_STUDIO_DIR}/bin" "$HOME_DIR/.learning-studio/bin" "$LEGACY_STUDIO_DIR/bin" "$HOME_DIR" <<'PYEOF'
 import sys
+import os
+import re
+
 p = sys.argv[1]
+managed_bins = {os.path.normpath(path) for path in sys.argv[2:5]}
+home = os.path.normpath(sys.argv[5])
+
+def is_managed_bin(component):
+    component = component.strip()
+    component = component.replace("${HOME}", home).replace("$HOME", home)
+    if component.startswith("~/"):
+        component = os.path.join(home, component[2:])
+    return os.path.normpath(component) in managed_bins
+
 with open(p, "r", encoding="utf-8", errors="ignore") as f:
     lines = f.readlines()
-new_lines = [l for l in lines if "# Agentic Learning Studio CLI" not in l and ".learning-studio/bin" not in l]
+new_lines = []
+remove_next_path = False
+for line in lines:
+    if remove_next_path:
+        remove_next_path = False
+        if not line.strip() or line.lstrip().startswith("export PATH="):
+            continue
+    if "# Agentic Learning Studio CLI" in line:
+        remove_next_path = True
+        continue
+    match = re.match(r"^(\s*(?:export\s+)?PATH=)(.*?)(\r?\n)?$", line)
+    if match:
+        prefix, value, newline = match.groups()
+        newline = newline or ""
+        quote = value[0] if len(value) >= 2 and value[0] == value[-1] and value[0] in "'\"" else ""
+        if quote:
+            value = value[1:-1]
+        components = value.split(":")
+        filtered = [component for component in components if not is_managed_bin(component)]
+        if len(filtered) != len(components):
+            if not filtered or filtered == ["$PATH"] or filtered == ["${PATH}"]:
+                continue
+            line = f"{prefix}{quote}{':'.join(filtered)}{quote}{newline}"
+    new_lines.append(line)
 with open(p, "w", encoding="utf-8") as f:
     f.writelines(new_lines)
 PYEOF
@@ -206,10 +248,17 @@ PYEOF
     fi
   }
   clean_profile_path "$HOME_DIR/.zshrc"
+  clean_profile_path "$HOME_DIR/.zprofile"
+  clean_profile_path "$HOME_DIR/.zshenv"
   clean_profile_path "$HOME_DIR/.bashrc"
   clean_profile_path "$HOME_DIR/.bash_profile"
   clean_profile_path "$HOME_DIR/.profile"
   rm -f "$HOME_DIR/.config/fish/conf.d/als.fish" 2>/dev/null || true
+
+  if [ -d "$LEGACY_STUDIO_DIR/bin" ]; then
+    rm -f "$LEGACY_STUDIO_DIR/bin/als" "$LEGACY_STUDIO_DIR/bin/sds"
+    echo "   🗑️  Removed legacy CLI wrappers from $LEGACY_STUDIO_DIR/bin"
+  fi
 
   if [ -d "$GLOBAL_STUDIO_DIR" ]; then
     rm -rf "$GLOBAL_STUDIO_DIR"

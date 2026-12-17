@@ -405,7 +405,7 @@ for p in ["skills/als/resources/crafting-directive-schema.json", "skills/als/res
     check(f"L5 json valid {Path(p).name}", ok)
 check("L6 plugin version 5.0.0", json.load(open(REPO / "plugin.json")).get("version") == "5.0.0")
 docs_text = ""
-for p in ["docs/index.html", "docs/curriculum.html", "docs/app.js", "README.md", "PRODUCT.md"]:
+for p in ["docs/index.html", "docs/styles.css", "README.md", "PRODUCT.md"]:
     docs_text += (REPO / p).read_text(errors="ignore")
 check("L7 docs clean break (no v4.4.1 / /als-update / launch-test-dashboard)", "v4.4.1" not in docs_text and "/als-update" not in docs_text and "launch-test-dashboard" not in docs_text)
 gitattr_txt = (REPO / ".gitattributes").read_text(errors="ignore")

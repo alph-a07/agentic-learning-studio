@@ -367,7 +367,12 @@ try:
         bad = 0
         for i, code in enumerate(scripts):
             if not code.strip(): continue
-            rr = subprocess.run(["node", "-e", f"new Function({json.dumps(code)})"], capture_output=True, text=True)
+            rr = subprocess.run(
+                ["node", "-e", "new Function(require('fs').readFileSync(0, 'utf8'))"],
+                input=code,
+                capture_output=True,
+                text=True,
+            )
             if rr.returncode != 0: bad += 1
         check(f"H12 dashboard inline JS syntax ({len(scripts)} scripts)", bad == 0, f"bad={bad}")
 finally:

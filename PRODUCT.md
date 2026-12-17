@@ -29,8 +29,7 @@ The control plane cleanly separates cognitive tutoring from mechanical state too
 Supported by a local command center (`als dashboard` on `http://localhost:8420`) with a live lesson viewer, highlight annotations, SM-2 revision deck, `MASTERY-LOG.md` browser, Markdown notes editor, and 7 designer themes (`slate-clean`, `editorial-paper`, `midnight-neon`, `nordic-frost`, `warm-amber`, `solarized-ink`, `forest-zen`) + 3 typography presets.
 
 ## Core Surfaces
-1. Landing / Product Showcase (`index.html`): Technical showcase of the `.learning-studio/` architecture, BYOC + 16 domain packs + flagship Systems syllabus, living cursor, adaptive interactive widgets, and cross-agent installer.
-2. Flagship 50-Cluster Systems Syllabus Browser (`curriculum.html`): Interactive filterable catalog across the 5 engineering tiers of `pack:system-design` (354 topics) with real-time search, collapsible tiers, and local progress persistence.
+1. Landing / Product Showcase (`index.html`): Technical showcase of the `.learning-studio/` architecture, BYOC onboarding, adaptive interactive lessons, spaced repetition, and cross-agent installer.
 
 ## Non-Negotiable Commitments
 - 100% local and file-based (`.learning-studio/`); zero cloud lock-in, zero external SaaS/database dependencies, zero CDN runtime reliance in generated HTML lessons.

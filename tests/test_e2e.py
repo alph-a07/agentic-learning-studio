@@ -721,6 +721,7 @@ class SystemDesignStudioE2ETest(unittest.TestCase):
 
         with open(index_path, "r", encoding="utf-8") as f:
             html = f.read()
+        self.assertEqual(html.count('src="assets/logo.svg"'), 2)
 
         # 1. Invariant: Internal script leaks are removed from product page
         self.assertNotIn("➔ render-lesson.py", html)
@@ -733,7 +734,7 @@ class SystemDesignStudioE2ETest(unittest.TestCase):
         self.assertIn("curl -fsSL https://raw.githubusercontent.com/alph-a07/system-design-studio/main/install.sh | bash", html)
 
         # 3. Invariant: High-value features are proudly displayed
-        self.assertIn("Personalized Curriculum &amp; Deep Dives", html)
+        self.assertIn("Adaptive Learning Paths", html)
         self.assertIn("Rich HTML Lessons &amp; Simulators", html)
         self.assertIn("All Questions Answered Without Asking", html)
         self.assertIn("Self Evaluation on Your Terms", html)
@@ -757,14 +758,16 @@ class SystemDesignStudioE2ETest(unittest.TestCase):
         self.assertIn("--secondary: #dc2626;", styles)
         self.assertIn("background-color: #dc2626 !important;", styles)
 
-        # 6. Invariant: Navigation links in curriculum.html are not broken
-        curr_html_path = os.path.join(REPO_ROOT, "docs/curriculum.html")
-        with open(curr_html_path, "r", encoding="utf-8") as cf:
-            curr_html = cf.read()
-        self.assertNotIn("#commands", curr_html)
-        self.assertNotIn("#themes", curr_html)
-        self.assertIn("href=\"index.html#dashboard\"", curr_html)
-        self.assertIn("href=\"index.html#features\"", curr_html)
+        # 6. Invariant: The removed docs curriculum route is no longer published or linked
+        self.assertFalse(os.path.exists(os.path.join(REPO_ROOT, "docs/curriculum.html")))
+        self.assertNotIn("curriculum.html", html)
+        with open(os.path.join(REPO_ROOT, "docs/sitemap.xml"), "r", encoding="utf-8") as sitemap:
+            self.assertNotIn("curriculum.html", sitemap.read())
+
+        with open(os.path.join(REPO_ROOT, "docs/assets/logo.svg"), "r", encoding="utf-8") as logo:
+            logo_svg = logo.read()
+        self.assertIn('fill="#ffcc00"', logo_svg)
+        self.assertIn(">als</text>", logo_svg)
 
     # =========================================================================
     # SUITE 9: On-Demand Skill Updater

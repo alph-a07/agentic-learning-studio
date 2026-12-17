@@ -4,18 +4,18 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Agentic Learning Studio (als) — First-Principles Learning With Your AI Coding Agent</title>
-<meta name="description" content="Local-first Agentic Learning Studio (als) for Claude Code, Cursor, Codex, and Antigravity. Guided BYOC onboarding, 16 domain starter packs + flagship 50-cluster System Design track, offline HTML widgets, and localhost workbench."/>
+<meta name="description" content="Local-first Agentic Learning Studio (als) for Claude Code, Cursor, Codex, and Antigravity. Guided BYOC onboarding, adaptive interactive lessons, spaced repetition, and a localhost workbench."/>
 <link rel="canonical" href="https://alph-a07.github.io/system-design-studio/"/>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
 <meta property="og:type" content="website"/>
 <meta property="og:title" content="Agentic Learning Studio (als) — First-Principles Learning With Your AI Coding Agent"/>
-<meta property="og:description" content="Local-first Agentic Learning Studio (als) for Claude Code, Cursor, Codex, and Antigravity. Guided BYOC onboarding, 16 domain packs + flagship System Design track, adaptive HTML lessons, and localhost workbench."/>
+<meta property="og:description" content="Local-first Agentic Learning Studio (als) for Claude Code, Cursor, Codex, and Antigravity. Guided BYOC onboarding, adaptive interactive lessons, spaced repetition, and a localhost workbench."/>
 <meta property="og:url" content="https://alph-a07.github.io/system-design-studio/"/>
 <meta property="og:site_name" content="Agentic Learning Studio"/>
 <meta property="og:image" content="https://alph-a07.github.io/system-design-studio/og-image.png"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Agentic Learning Studio (als) — First-Principles Learning With Your AI Coding Agent"/>
-<meta name="twitter:description" content="Local-first Agentic Learning Studio (als) for Claude Code, Cursor, Codex, and Antigravity. Guided BYOC onboarding, 16 domain packs + flagship System Design track, adaptive HTML lessons, and localhost workbench."/>
+<meta name="twitter:description" content="Local-first Agentic Learning Studio (als) for Claude Code, Cursor, Codex, and Antigravity. Guided BYOC onboarding, adaptive interactive lessons, spaced repetition, and a localhost workbench."/>
 <meta name="twitter:image" content="https://alph-a07.github.io/system-design-studio/og-image.png"/>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 <link rel="alternate icon" href="favicon.ico" type="image/x-icon"/>
@@ -48,23 +48,12 @@
       "name": "Agentic Learning Studio",
       "operatingSystem": "All",
       "applicationCategory": "DeveloperApplication",
-      "description": "Visual, repo-native adaptive learning studio for Claude Code, Cursor, Codex, and Antigravity. Guided BYOC onboarding, 16 domain packs + flagship 50-cluster System Design track, offline HTML simulators, SM-2 revision flashcards, and localhost workbench.",
+      "description": "Visual, repo-native adaptive learning studio for Claude Code, Cursor, Codex, and Antigravity. Guided BYOC onboarding, offline HTML lessons, SM-2 revision flashcards, and localhost workbench.",
       "url": "https://alph-a07.github.io/system-design-studio/",
       "author": {
         "@type": "Organization",
         "name": "Agentic Learning Studio"
       }
-    },
-    {
-      "@type": "Course",
-      "name": "Agentic Learning Studio Flagship Systems Track",
-      "description": "50-cluster systems engineering syllabus covering 354 topics from network transport and kernel sockets to distributed consensus and production ADRs.",
-      "provider": {
-        "@type": "Organization",
-        "name": "Agentic Learning Studio",
-        "url": "https://alph-a07.github.io/system-design-studio/"
-      },
-      "url": "https://alph-a07.github.io/system-design-studio/"
     }
   ]
 }
@@ -120,44 +109,47 @@ tailwind.config = {
 
 <!-- TOP NAVBAR -->
 <header class="fixed top-0 left-0 right-0 h-16 bg-surface border-b-[3px] border-primary z-50 px-4 sm:px-6 lg:px-12 flex items-center justify-between">
-  <div class="flex items-center gap-3">
-    <a class="flex items-center gap-2.5 group" href="index.html">
-      <div class="w-8 h-8 bg-primary-container border-2 border-primary flex items-center justify-center p-1 shadow-[2px_2px_0px_#1a1a1a] shrink-0" aria-label="Agentic Learning Studio Logo">
-        <svg class="w-full h-full" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M 131 60 A 68 68 0 0 1 131 196" stroke="#1a1a1a" stroke-width="26" stroke-linecap="round"/>
-          <path d="M 75 60 L 131 60 L 131 128 L 75 128 L 75 196 L 131 196" stroke="#1a1a1a" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
-          <line x1="131" y1="60" x2="131" y2="196" stroke="#1a1a1a" stroke-width="26" stroke-linecap="round"/>
-          <circle cx="75" cy="60" r="18" fill="#1a1a1a"/>
-          <circle cx="75" cy="196" r="18" fill="#1a1a1a"/>
-          <circle cx="165" cy="128" r="20" fill="#e63b2e"/>
-          <circle cx="131" cy="128" r="14" fill="#ffcc00" stroke="#1a1a1a" stroke-width="8"/>
-        </svg>
-      </div>
-      <span class="font-headline font-bold text-base sm:text-lg tracking-tight uppercase text-on-surface group-hover:text-tertiary transition-colors truncate">Agentic Learning Studio</span>
+  <div class="flex items-center gap-3 min-w-0">
+    <a class="flex min-w-0 items-center gap-2.5 group" href="index.html">
+      <img src="assets/logo.svg" class="w-8 h-8 shrink-0" alt="" aria-hidden="true"/>
+      <span class="hidden sm:inline xl:hidden 2xl:inline font-headline font-bold text-base sm:text-lg tracking-tight uppercase text-on-surface group-hover:text-tertiary transition-colors truncate">Agentic Learning Studio</span>
     </a>
   </div>
 
-  <nav class="hidden md:flex items-center gap-2">
+  <nav class="hidden xl:flex items-center gap-2" aria-label="Primary navigation">
     <a class="px-3 py-1.5 font-headline text-xs font-bold uppercase tracking-wider bg-primary-container text-neutral-900 border-2 border-primary shadow-[2px_2px_0px_#1a1a1a]" href="index.html">Product</a>
     <a class="px-3 py-1.5 font-headline text-xs font-semibold uppercase tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" href="#dashboard">Dashboard</a>
     <a class="px-3 py-1.5 font-headline text-xs font-semibold uppercase tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" href="#features">Features</a>
     <a class="px-3 py-1.5 font-headline text-xs font-semibold uppercase tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" href="#how-it-works">How It Works</a>
-    <a class="px-3 py-1.5 font-headline text-xs font-semibold uppercase tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" href="curriculum.html">Curriculum (50 Clusters)</a>
     <a class="px-3 py-1.5 font-headline text-xs font-semibold uppercase tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" href="#install">Quickstart</a>
   </nav>
 
   <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-    <button aria-label="Toggle dark/light mode" class="w-8 h-8 sm:w-9 sm:h-9 border-2 border-primary bg-surface-container-lowest flex items-center justify-center text-on-surface hover:bg-primary-container transition-colors shadow-[2px_2px_0px_#1a1a1a] active:translate-x-[1px] active:translate-y-[1px]" onclick="toggleDarkMode()" type="button">
+    <button aria-label="Toggle dark/light mode" class="w-11 h-11 sm:w-9 sm:h-9 border-2 border-primary bg-surface-container-lowest flex items-center justify-center text-on-surface hover:bg-primary-container transition-colors shadow-[2px_2px_0px_#1a1a1a] active:translate-x-[1px] active:translate-y-[1px]" onclick="toggleDarkMode()" type="button">
       <span class="material-symbols-outlined text-[18px]" aria-hidden="true">contrast</span>
     </button>
-    <a class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 border-2 border-primary bg-surface-container-lowest text-on-surface font-headline text-xs font-bold uppercase tracking-wider shadow-[2px_2px_0px_#1a1a1a] hover:bg-primary-container transition-all" href="https://github.com/alph-a07/system-design-studio" target="_blank" rel="noopener">
+    <a class="hidden sm:inline-flex min-h-11 items-center gap-1.5 px-3 py-1.5 border-2 border-primary bg-surface-container-lowest text-on-surface font-headline text-xs font-bold uppercase tracking-wider shadow-[2px_2px_0px_#1a1a1a] hover:bg-primary-container transition-all" href="https://github.com/alph-a07/system-design-studio" target="_blank" rel="noopener">
       <span class="material-symbols-outlined text-amber-500 text-[16px] leading-none" aria-hidden="true">star</span>
       <span>Star</span>
     </a>
-    <a class="inline-flex items-center px-3.5 py-1.5 border-2 border-primary bg-secondary text-white font-headline text-xs font-bold uppercase tracking-wider shadow-[2px_2px_0px_#1a1a1a] hover:bg-primary hover:text-white transition-all active:translate-x-[1px] active:translate-y-[1px]" href="#install">
+    <a class="hidden sm:inline-flex min-h-11 items-center px-3.5 py-1.5 border-2 border-primary bg-secondary text-white font-headline text-xs font-bold uppercase tracking-wider shadow-[2px_2px_0px_#1a1a1a] hover:bg-primary hover:text-white transition-all active:translate-x-[1px] active:translate-y-[1px]" href="#install">
       Get Started
     </a>
   </div>
+
+  <details class="site-mobile-nav xl:hidden">
+    <summary class="flex h-11 w-11 cursor-pointer items-center justify-center border-2 border-primary bg-surface-container-lowest text-on-surface shadow-[2px_2px_0px_#1a1a1a] hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tertiary" aria-label="Site navigation">
+      <span class="material-symbols-outlined text-xl" aria-hidden="true">menu</span>
+    </summary>
+    <nav class="site-mobile-nav-panel" aria-label="Mobile navigation" onclick="this.parentElement.open = false">
+      <a class="px-3 py-2 font-headline text-xs font-bold uppercase tracking-wider bg-primary-container text-neutral-900 border-2 border-primary shadow-[2px_2px_0px_#1a1a1a]" href="index.html">Product</a>
+      <a class="px-3 py-2 font-headline text-xs font-semibold uppercase tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" href="#dashboard">Dashboard</a>
+      <a class="px-3 py-2 font-headline text-xs font-semibold uppercase tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" href="#features">Features</a>
+      <a class="px-3 py-2 font-headline text-xs font-semibold uppercase tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" href="#how-it-works">How It Works</a>
+      <a class="px-3 py-2 font-headline text-xs font-semibold uppercase tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" href="#install">Quickstart</a>
+      <a class="sm:hidden min-h-11 items-center border-2 border-primary bg-secondary px-3 py-2 font-headline text-xs font-bold uppercase tracking-wider text-white" href="#install">Get Started</a>
+    </nav>
+  </details>
 </header>
 
 <main class="w-full pt-16 bg-surface">
@@ -186,11 +178,11 @@ tailwind.config = {
           Master any technical subject with the AI agent <span class="bg-primary-container text-neutral-900 px-2.5 inline-block -rotate-1 border-2 border-primary">you already use.</span>
         </h1>
         <p class="font-body text-base sm:text-lg lg:text-xl text-on-surface-variant max-w-2xl leading-relaxed">
-          Skip passive cheat sheets and context-amnesiac chats. <strong>Agentic Learning Studio (<code>als</code>) v5.0</strong> turns your coding agent into a stateful, first-principles tutor: guided BYOC roadmaps or 16 curated domain packs (led by our 50-cluster System Design flagship), offline HTML lessons with interactive widgets, custom pedagogy rules, and SM-2 spaced review.
+          Skip passive cheat sheets and context-amnesiac chats. <strong>Agentic Learning Studio (<code>als</code>) v5.0</strong> turns your coding agent into a stateful, first-principles tutor with guided BYOC learning, offline HTML lessons with interactive widgets, custom pedagogy rules, and SM-2 spaced review.
         </p>
 
         <!-- 1-Line Sleek Quickstart Command -->
-        <div class="pt-2 max-w-2xl">
+        <div class="pt-2 w-full min-w-0 max-w-2xl">
           <div class="flex items-center gap-2 mb-2">
             <button type="button" id="tab-os-unix" onclick="switchOsInstall('unix')" class="px-2.5 py-1 text-xs font-mono font-bold uppercase border border-primary bg-primary text-white shadow-[2px_2px_0px_#1a1a1a] transition-all">macOS / Linux</button>
             <button type="button" id="tab-os-win" onclick="switchOsInstall('win')" class="px-2.5 py-1 text-xs font-mono font-bold uppercase border border-primary bg-surface-container-low text-on-surface hover:bg-surface-container-high transition-all">Windows (PowerShell)</button>
@@ -208,7 +200,7 @@ tailwind.config = {
           <div class="flex items-center gap-4 pt-2.5 font-mono text-xs text-on-surface-variant">
             <span class="flex items-center gap-1.5">
               <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              Single setup &bull; 16 Domain Packs + BYOC + 50-Cluster Systems Flagship &bull; Auto-adds 'als' to PATH
+              Single setup &bull; Guided BYOC + Interactive Lessons &bull; Auto-adds 'als' to PATH
             </span>
           </div>
         </div>
@@ -279,29 +271,14 @@ tailwind.config = {
             <div class="text-[11px] text-sky-400 font-bold mt-0.5 tracking-wide">Personalized Goal Track &bull; Full Depth Ready</div>
           </div>
 
-          <div class="border-2 border-neutral-700 bg-[#1c1f26] p-3 shadow-[2px_2px_0px_#000000]">
-            <div class="flex justify-between items-baseline mb-1">
-              <span class="font-headline font-bold text-2xl text-white">64.2%</span>
-              <span class="text-[11px] font-bold text-neutral-200">227 / 354 Topics</span>
-            </div>
-            <div class="w-full h-2.5 bg-neutral-800 border border-neutral-700 overflow-hidden">
-              <div class="h-full bg-emerald-500" style="width: 64.2%"></div>
-            </div>
-            <div class="flex justify-between text-[10px] text-neutral-400 mt-1.5">
-              <span class="text-emerald-400 font-bold">227 Verified &bull;</span>
-              <span class="text-amber-400 font-bold">1 Active Focus &bull;</span>
-              <span class="text-neutral-300">126 Remaining</span>
-            </div>
-          </div>
-
           <div class="flex flex-col gap-1.5">
             <div class="p-2 bg-primary-container text-neutral-900 font-bold border-2 border-primary-container flex justify-between items-center shadow-[1px_1px_0px_#000000]">
               <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px] leading-none">push_pin</span><span>1. Active Focus</span></span>
               <span class="text-[9px] bg-black text-white px-1.5 py-0.5 font-bold">NOW</span>
             </div>
             <div class="p-2 bg-[#1c1f26] text-neutral-200 font-semibold border border-neutral-700 flex justify-between items-center">
-              <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px] leading-none">map</span><span>2. Structured Curriculum</span></span>
-              <span class="text-[10px] text-neutral-400">50 Clusters</span>
+              <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px] leading-none">map</span><span>2. Learning Workspace</span></span>
+              <span class="text-[10px] text-neutral-400">Overview</span>
             </div>
             <div class="p-2 bg-[#1c1f26] text-neutral-200 font-semibold border border-neutral-700 flex justify-between items-center">
               <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px] leading-none">psychology</span><span>3. Revision Mode</span></span>
@@ -390,7 +367,7 @@ tailwind.config = {
     <!-- 9 High-Value Feature Cards -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 font-body">
       
-      <!-- Feature 1: Personalized Curriculum & --full-depth -->
+      <!-- Feature 1: Adaptive Learning Paths & --full-depth -->
       <div class="border-[3px] border-primary bg-surface p-6 shadow-[5px_5px_0px_#1a1a1a] flex flex-col justify-between">
         <div class="space-y-3">
           <div class="flex items-center justify-between pb-2 border-b-2 border-primary">
@@ -401,10 +378,10 @@ tailwind.config = {
             <span class="text-[10px] font-mono bg-primary-container text-neutral-900 font-bold px-1.5 py-0.5 border border-primary">--FULL-DEPTH READY</span>
           </div>
           <h3 class="font-headline font-bold text-xl uppercase tracking-tight text-on-surface">
-            Personalized Curriculum &amp; Deep Dives
+            Adaptive Learning Paths
           </h3>
           <p class="text-xs text-on-surface-variant leading-relaxed">
-            Opt into focused tracks matched to your immediate goals: <strong>Interview Sprint</strong> for high-yield rounds, <strong>Distributed Systems Core</strong> for backend architecture, or <strong>Full Mastery</strong> across all 50 clusters. Need an exhaustive kernel-level breakdown? Pass <code class="font-bold text-primary">--full-depth</code> for any topic anytime.
+            Set a learning goal, then choose a focused path or a deeper exploration. Need an exhaustive kernel-level breakdown? Pass <code class="font-bold text-primary">--full-depth</code> for any topic anytime.
           </p>
         </div>
         <div class="mt-6 pt-3 border-t-2 border-primary font-mono text-[11px] text-tertiary font-bold">
@@ -420,17 +397,17 @@ tailwind.config = {
               <span class="material-symbols-outlined text-base">account_tree</span>
               Causal Progression
             </span>
-            <span class="text-[10px] font-mono bg-surface-container text-on-surface font-bold px-1.5 py-0.5 border border-primary">50 CLUSTERS</span>
+            <span class="text-[10px] font-mono bg-surface-container text-on-surface font-bold px-1.5 py-0.5 border border-primary">FOUNDATION FIRST</span>
           </div>
           <h3 class="font-headline font-bold text-xl uppercase tracking-tight text-on-surface">
             Structured Learning Architecture
           </h3>
           <p class="text-xs text-on-surface-variant leading-relaxed">
-            354 topics organized in strict causal dependency across 5 progressive tiers: from low-level network transport sockets, to data model invariants, distributed consensus, mobile sync, and real-world ADRs. You never hit a concept before its foundation is built.
+            Lessons build concepts from their foundations, connect mechanisms through cause and effect, and make the reasoning behind each design choice explicit.
           </p>
         </div>
         <div class="mt-6 pt-3 border-t-2 border-primary font-mono text-[11px] text-tertiary font-bold">
-          354 topics &bull; Zero prerequisite gaps
+          Causal explanations &bull; Practical depth
         </div>
       </div>
 
@@ -639,7 +616,7 @@ tailwind.config = {
             Onboard Any Subject &amp; Launch UI
           </h3>
           <p class="font-body text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-            Run <code class="font-bold">/als-onboard</code> in chat for any topic or syllabus, or <code class="font-bold">als init --starter system-design</code> and <code class="font-bold">als dashboard</code> in terminal to open your multi-project workbench.
+            Run <code class="font-bold">/als-onboard</code> in chat for any topic, goal, or source, or <code class="font-bold">als init --starter system-design</code> and <code class="font-bold">als dashboard</code> in terminal to open your multi-project workbench.
           </p>
         </div>
         <div class="mt-6 pt-4 border-t-2 border-primary font-mono text-xs text-on-surface-variant">
@@ -663,93 +640,6 @@ tailwind.config = {
         </div>
         <div class="mt-6 pt-4 border-t-2 border-primary font-mono text-xs text-on-surface-variant">
           <code class="text-tertiary font-bold">Saved in .learning-studio/</code>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- CURRICULUM OVERVIEW: 50 CLUSTERS ACROSS 5 TIERS -->
-<section class="w-full border-b-[3px] border-primary bg-surface-container px-4 sm:px-6 lg:px-12 py-16">
-  <div class="max-w-7xl mx-auto flex flex-col gap-10">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b-2 border-primary pb-5">
-      <div>
-        <span class="font-headline text-xs font-bold uppercase tracking-widest text-secondary">Structured Roadmaps</span>
-        <h2 class="font-headline font-bold text-3xl sm:text-5xl uppercase tracking-tight text-on-surface mt-1">
-          50 Clusters &bull; 354 Topics
-        </h2>
-      </div>
-      <a class="inline-flex items-center gap-1.5 px-4 py-2 bg-primary text-white font-headline text-xs font-bold uppercase border-2 border-primary shadow-[3px_3px_0px_#ffcc00] hover:bg-secondary hover:text-white transition-all" href="curriculum.html">
-        <span>Explore Full 50-Cluster Grid</span>
-        <span class="material-symbols-outlined text-sm">arrow_forward</span>
-      </a>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 font-mono text-xs">
-      
-      <!-- Tier 0 -->
-      <div class="border-2 border-primary bg-surface p-4 shadow-[3px_3px_0px_#1a1a1a] flex flex-col justify-between">
-        <div>
-          <span class="px-2 py-0.5 bg-surface-container border border-primary text-[10px] font-bold text-on-surface block w-fit mb-2">TIER 0</span>
-          <div class="font-headline font-bold text-sm text-on-surface uppercase mb-1">Transport &amp; Sockets</div>
-          <p class="text-[11px] text-on-surface-variant leading-relaxed">TCP, UDP, QUIC, TLS 1.3, kernel buffers, and quantitative estimation.</p>
-        </div>
-        <div class="mt-4 pt-2 border-t border-primary/20 text-[10px] text-on-surface-variant flex justify-between">
-          <span>5 Clusters</span>
-          <span class="font-bold text-on-surface">37 Topics</span>
-        </div>
-      </div>
-
-      <!-- Tier 1 -->
-      <div class="border-2 border-primary bg-surface p-4 shadow-[3px_3px_0px_#1a1a1a] flex flex-col justify-between">
-        <div>
-          <span class="px-2 py-0.5 bg-primary-container text-neutral-900 border border-primary text-[10px] font-bold block w-fit mb-2">TIER 1</span>
-          <div class="font-headline font-bold text-sm text-on-surface uppercase mb-1">LLD &amp; Modeling</div>
-          <p class="text-[11px] text-on-surface-variant leading-relaxed">Entity invariants, LRU/LFU evictions, thread pools, and connection managers.</p>
-        </div>
-        <div class="mt-4 pt-2 border-t border-primary/20 text-[10px] text-on-surface-variant flex justify-between">
-          <span>14 Clusters</span>
-          <span class="font-bold text-on-surface">94 Topics</span>
-        </div>
-      </div>
-
-      <!-- Tier 2 -->
-      <div class="border-2 border-primary bg-surface p-4 shadow-[3px_3px_0px_#1a1a1a] flex flex-col justify-between">
-        <div>
-          <span class="px-2 py-0.5 bg-secondary text-white border border-primary text-[10px] font-bold block w-fit mb-2">TIER 2</span>
-          <div class="font-headline font-bold text-sm text-on-surface uppercase mb-1">Distributed Infra</div>
-          <p class="text-[11px] text-on-surface-variant leading-relaxed">Consistent hashing, LSM vs B-Trees, Raft consensus, and CDC streaming.</p>
-        </div>
-        <div class="mt-4 pt-2 border-t border-primary/20 text-[10px] text-on-surface-variant flex justify-between">
-          <span>18 Clusters</span>
-          <span class="font-bold text-on-surface">134 Topics</span>
-        </div>
-      </div>
-
-      <!-- Tier 3 -->
-      <div class="border-2 border-primary bg-surface p-4 shadow-[3px_3px_0px_#1a1a1a] flex flex-col justify-between">
-        <div>
-          <span class="px-2 py-0.5 bg-tertiary text-white border border-primary text-[10px] font-bold block w-fit mb-2">TIER 3</span>
-          <div class="font-headline font-bold text-sm text-on-surface uppercase mb-1">Mobile &amp; Offline Sync</div>
-          <p class="text-[11px] text-on-surface-variant leading-relaxed">Battery limits, optimistic UI reconciliation, SQLite caching, and push telemetry.</p>
-        </div>
-        <div class="mt-4 pt-2 border-t border-primary/20 text-[10px] text-on-surface-variant flex justify-between">
-          <span>11 Clusters</span>
-          <span class="font-bold text-on-surface">76 Topics</span>
-        </div>
-      </div>
-
-      <!-- Tier 4 -->
-      <div class="border-2 border-primary bg-surface p-4 shadow-[3px_3px_0px_#1a1a1a] flex flex-col justify-between">
-        <div>
-          <span class="px-2 py-0.5 bg-primary text-white border border-primary text-[10px] font-bold block w-fit mb-2">TIER 4</span>
-          <div class="font-headline font-bold text-sm text-on-surface uppercase mb-1">Production ADRs</div>
-          <p class="text-[11px] text-on-surface-variant leading-relaxed">Architecture Decision Records, mock design reviews, and portfolio synthesis.</p>
-        </div>
-        <div class="mt-4 pt-2 border-t border-primary/20 text-[10px] text-on-surface-variant flex justify-between">
-          <span>2 Clusters</span>
-          <span class="font-bold text-on-surface">13 Topics</span>
         </div>
       </div>
 
@@ -811,10 +701,10 @@ tailwind.config = {
             </td>
           </tr>
           <tr>
-            <td class="p-4 font-headline font-bold uppercase text-on-surface border-r-2 border-primary">Curriculum Customization</td>
+            <td class="p-4 font-headline font-bold uppercase text-on-surface border-r-2 border-primary">Learning Path Control</td>
             <td class="p-4 text-on-surface-variant border-r-2 border-primary">One-size-fits-all generic responses with unpredictable depth.</td>
             <td class="p-4 bg-surface-container-lowest font-medium text-on-surface">
-              <strong>Goal Tracks + --full-depth:</strong> Opt into Interview Sprint, Core Infra, or Full Mastery, with <code class="font-bold">--full-depth</code> for kernel deep dives.
+              <strong>Goal-Based Learning:</strong> Focus each session on your goals and choose the depth that fits your experience.
             </td>
           </tr>
           <tr>
@@ -848,7 +738,7 @@ tailwind.config = {
 <section class="w-full border-b-[3px] border-primary bg-surface-container px-4 sm:px-6 lg:px-12 py-16" id="install">
   <div class="max-w-7xl mx-auto flex flex-col gap-8">
     <div class="border-[3px] border-primary bg-primary text-white p-8 sm:p-10 shadow-[8px_8px_0px_#ffcc00] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-      <div class="max-w-2xl space-y-3">
+      <div class="w-full min-w-0 max-w-2xl space-y-3">
         <span class="font-mono text-xs font-bold uppercase tracking-wider text-primary-container">Universal Shell Installer</span>
         <h2 class="font-headline font-bold text-3xl sm:text-4xl uppercase tracking-tight text-white">
           Start Your Studio in Seconds
@@ -869,8 +759,8 @@ tailwind.config = {
       </div>
 
       <div class="flex flex-col gap-3 w-full lg:w-auto shrink-0">
-        <a class="px-6 py-4 bg-primary-container text-neutral-900 font-headline text-xs font-bold uppercase tracking-wider border-2 border-primary shadow-[4px_4px_0px_#ffffff] hover:bg-white transition-all text-center" href="curriculum.html">
-          Browse 50 Clusters
+        <a class="px-6 py-4 bg-primary-container text-neutral-900 font-headline text-xs font-bold uppercase tracking-wider border-2 border-primary shadow-[4px_4px_0px_#ffffff] hover:bg-white transition-all text-center" href="#features">
+          Explore Features
         </a>
         <a class="px-6 py-4 bg-transparent text-white font-headline text-xs font-bold uppercase tracking-wider border-2 border-white hover:bg-white/10 transition-all text-center" href="https://github.com/alph-a07/system-design-studio" target="_blank" rel="noopener">
           View on GitHub
@@ -957,7 +847,7 @@ tailwind.config = {
 <section class="w-full border-b-[3px] border-primary bg-surface px-4 sm:px-6 lg:px-12 py-16" id="support">
   <div class="max-w-7xl mx-auto flex flex-col gap-8">
     <div class="border-[3px] border-primary bg-primary-container p-8 sm:p-10 shadow-[8px_8px_0px_#1a1a1a] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-      <div class="max-w-2xl space-y-3">
+      <div class="w-full min-w-0 max-w-2xl space-y-3">
         <div class="flex items-center gap-2">
           <span class="inline-block w-3 h-3 bg-secondary"></span>
           <span class="font-headline font-bold text-xs uppercase tracking-widest text-neutral-900">Community Powered &bull; Open Source MIT</span>
@@ -998,21 +888,11 @@ tailwind.config = {
       
       <div class="md:col-span-5 flex flex-col gap-4">
         <div class="flex items-center gap-3">
-          <div class="w-8 h-8 bg-primary-container border-2 border-primary flex items-center justify-center p-1 shadow-[2px_2px_0px_#1a1a1a] shrink-0">
-            <svg class="w-full h-full" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M 131 60 A 68 68 0 0 1 131 196" stroke="#1a1a1a" stroke-width="26" stroke-linecap="round"/>
-              <path d="M 75 60 L 131 60 L 131 128 L 75 128 L 75 196 L 131 196" stroke="#1a1a1a" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
-              <line x1="131" y1="60" x2="131" y2="196" stroke="#1a1a1a" stroke-width="26" stroke-linecap="round"/>
-              <circle cx="75" cy="60" r="18" fill="#1a1a1a"/>
-              <circle cx="75" cy="196" r="18" fill="#1a1a1a"/>
-              <circle cx="165" cy="128" r="20" fill="#e63b2e"/>
-              <circle cx="131" cy="128" r="14" fill="#ffcc00" stroke="#1a1a1a" stroke-width="8"/>
-            </svg>
-          </div>
+          <img src="assets/logo.svg" class="w-8 h-8 shrink-0" alt="" aria-hidden="true"/>
           <span class="font-headline font-bold uppercase tracking-wider text-base text-on-surface">Agentic Learning Studio (als)</span>
         </div>
         <p class="font-body text-xs sm:text-sm text-on-surface-variant leading-relaxed max-w-sm">
-          Form follows function. The stateful, repo-native learning studio for AI coding agents—supporting universal BYOC subjects alongside the flagship 50-cluster System Design curriculum.
+          Form follows function. The stateful, repo-native learning studio for AI coding agents—supporting BYOC learning, interactive lessons, and durable progress.
         </p>
         <div class="flex flex-wrap items-center gap-2 pt-1 font-mono text-[11px]">
           <span class="px-2 py-0.5 bg-surface-container-lowest border border-primary font-bold text-on-surface">v5.0 ALS SPEC</span>
@@ -1026,7 +906,6 @@ tailwind.config = {
         <ul class="flex flex-col gap-2 font-headline text-xs font-semibold uppercase text-on-surface-variant">
           <li><a class="hover:text-tertiary transition-colors" href="index.html">Product Home</a></li>
           <li><a class="hover:text-tertiary transition-colors" href="#dashboard">Interactive Dashboard</a></li>
-          <li><a class="hover:text-tertiary transition-colors" href="curriculum.html">Curriculum (50 Clusters)</a></li>
           <li><a class="hover:text-tertiary transition-colors" href="#features">Features &amp; Simulators</a></li>
           <li><a class="hover:text-tertiary transition-colors" href="#install">Quickstart Installer</a></li>
         </ul>

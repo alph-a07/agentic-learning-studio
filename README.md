@@ -113,6 +113,16 @@ Open your AI coding agent in the project directory:
 3. Run `/als-complete` when ready to confirm mastery, log `MASTERY-LOG.md`, synthesize study notes, and advance
 4. Run `als dashboard` anytime to browse all workspaces, notes, SM-2 cards, and rendered lessons on `http://localhost:8420`
 
+### Uninstall
+
+From a repository checkout, remove the installed commands and their PATH entries with:
+
+```bash
+bash uninstall.sh --purge
+```
+
+Add `--defaults` for non-interactive use. `--purge` also removes the global studio directory; project workspaces and their notes are preserved.
+
 ---
 
 ## Clean-Break v5.0 Control Plane

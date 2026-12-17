@@ -213,25 +213,6 @@ html.dark .shadow-\[8px_8px_0px_#1a1a1a\] {
   box-shadow: 4px 4px 0px #000000 !important;
 }
 
-html.dark .cluster-card {
-  background-color: #1a1a1a !important;
-  border-color: #383838 !important;
-  box-shadow: 5px 5px 0px #000000 !important;
-}
-
-html.dark .cluster-card:hover {
-  box-shadow: 6px 6px 0px #ffcc00 !important;
-}
-
-html.dark .topic-item {
-  background-color: #161616 !important;
-  border-color: #282828 !important;
-}
-
-html.dark .topic-item:hover {
-  background-color: #222222 !important;
-}
-
 html.dark .bauhaus-checkbox {
   border-color: #f5f0e8;
   background-color: #181818;
@@ -414,81 +395,6 @@ html.dark a.bg-secondary:hover, html.dark button.bg-secondary:hover {
   border-color: #ffffff !important;
 }
 
-/* 4. Curriculum Filter Pills & Tier Tabs */
-.tier-tab, .filter-pill {
-  cursor: pointer;
-}
-
-.tier-tab:hover, .filter-pill:hover {
-  background-color: #e8e3da !important;
-  color: #1a1a1a !important;
-}
-
-.tier-tab:active, .filter-pill:active {
-  transform: translateY(1px);
-}
-
-/* Active Tier Tab / Filter Pill (Light Mode) */
-.tier-tab.bg-primary, .filter-pill.bg-primary {
-  background-color: #1a1a1a !important;
-  color: #ffffff !important;
-}
-
-.tier-tab.bg-primary:hover, .filter-pill.bg-primary:hover {
-  background-color: #333333 !important;
-  color: #ffffff !important;
-}
-
-/* Active Tier Tab / Filter Pill (Dark Mode) */
-html.dark .tier-tab, html.dark .filter-pill {
-  background-color: #202020 !important;
-  color: #f5f0e8 !important;
-  border-color: #444444 !important;
-}
-
-html.dark .tier-tab:hover, html.dark .filter-pill:hover {
-  background-color: #2a2a2a !important;
-  color: #ffcc00 !important;
-}
-
-html.dark .tier-tab.bg-primary, html.dark .filter-pill.bg-primary {
-  background-color: #ffcc00 !important;
-  color: #1a1a1a !important;
-  border-color: #ffcc00 !important;
-}
-
-html.dark .tier-tab.bg-primary:hover, html.dark .filter-pill.bg-primary:hover {
-  background-color: #e6b800 !important;
-  color: #1a1a1a !important;
-}
-
-/* 5. Topic Accordion Items (Curriculum Page) */
-.topic-item {
-  transition: background-color 0.15s ease, border-color 0.15s ease;
-}
-
-.topic-item:hover {
-  background-color: #e8e3da !important;
-}
-
-.topic-item:active {
-  background-color: #ddd8cf !important;
-}
-
-html.dark .topic-item {
-  background-color: #181818 !important;
-  border-color: #2d2d2d !important;
-}
-
-html.dark .topic-item:hover {
-  background-color: #222222 !important;
-  border-color: #444444 !important;
-}
-
-html.dark .topic-item:active {
-  background-color: #2a2a2a !important;
-}
-
 /* 6. Contrast Accents in Dark Mode */
 html.dark .text-primary-fixed {
   color: #ffcc00 !important;
@@ -540,45 +446,29 @@ html.dark .bg-primary-container > span {
   color: #1a1a1a !important;
 }
 
-/* 2. Explicit Buttons / Action Links inside Yellow Containers (e.g., 'Browse Full Syllabus')
-   MUST ALWAYS have dark background (#1a1a1a) with crisp white text (#ffffff) in BOTH modes. */
-.syllabus-cta-btn,
+/* 2. Explicit Action Links inside Yellow Containers */
 .bg-primary-container a,
-.bg-primary-container a[href="curriculum.html"],
-html.dark .syllabus-cta-btn,
-html.dark .bg-primary-container a,
-html.dark .bg-primary-container a[href="curriculum.html"] {
+html.dark .bg-primary-container a {
   background-color: #1a1a1a !important;
   color: #ffffff !important;
   border-color: #1a1a1a !important;
 }
 
-.syllabus-cta-btn *,
 .bg-primary-container a *,
-.bg-primary-container a[href="curriculum.html"] *,
-html.dark .syllabus-cta-btn *,
-html.dark .bg-primary-container a *,
-html.dark .bg-primary-container a[href="curriculum.html"] * {
+html.dark .bg-primary-container a * {
   color: #ffffff !important;
 }
 
-.syllabus-cta-btn:hover,
 .bg-primary-container a:hover,
-.bg-primary-container a[href="curriculum.html"]:hover,
-html.dark .syllabus-cta-btn:hover,
-html.dark .bg-primary-container a:hover,
-html.dark .bg-primary-container a[href="curriculum.html"]:hover {
+html.dark .bg-primary-container a:hover {
   background-color: #e63b2e !important;
   color: #ffffff !important;
   border-color: #e63b2e !important;
 }
 
-.syllabus-cta-btn:hover *,
 .bg-primary-container a:hover *,
-.bg-primary-container a[href="curriculum.html"]:hover *,
-html.dark .syllabus-cta-btn:hover *,
 html.dark .bg-primary-container a:hover *,
-html.dark .bg-primary-container a[href="curriculum.html"]:hover * {
+html.dark .bg-primary-container a:hover * {
   color: #ffffff !important;
 }
 
@@ -773,52 +663,6 @@ html.dark table tbody tr:hover td code {
   color: #ffcc00 !important;
 }
 
-/* 6. Curriculum Cluster Cards & Badges Wrapping */
-.cluster-badge {
-  white-space: nowrap !important;
-  word-break: keep-all !important;
-  flex-shrink: 0 !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  line-height: 1.2 !important;
-  min-width: max-content !important;
-}
-
-.cluster-badge.bg-surface-container-lowest {
-  background-color: #ffffff !important;
-  color: #1a1a1a !important;
-  border-color: #1a1a1a !important;
-}
-
-html.dark .cluster-badge.bg-surface-container-lowest {
-  background-color: #222222 !important;
-  color: #f5f0e8 !important;
-  border-color: #555555 !important;
-}
-
-.cluster-badge.bg-primary-container,
-html.dark .cluster-badge.bg-primary-container {
-  background-color: #ffcc00 !important;
-  color: #1a1a1a !important;
-  border-color: #1a1a1a !important;
-}
-
-.cluster-badge.bg-emerald-400,
-html.dark .cluster-badge.bg-emerald-400 {
-  background-color: #34d399 !important;
-  color: #1a1a1a !important;
-  border-color: #1a1a1a !important;
-}
-
-.topic-item .font-mono {
-  word-break: break-all !important;
-  white-space: normal !important;
-  overflow: visible !important;
-  text-overflow: clip !important;
-  line-height: 1.3 !important;
-}
-
 /* 7. Search Input Leading Icon in Light & Dark Mode */
 .material-symbols-outlined {
   font-family: 'Material Symbols Outlined';
@@ -863,10 +707,44 @@ body {
     overflow-x: hidden !important;
     max-width: 100vw !important;
   }
-  .cluster-badge {
-    font-size: 10px !important;
-    padding: 2px 6px !important;
-  }
+}
+
+.site-mobile-nav {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.site-mobile-nav > summary {
+  list-style: none;
+}
+
+.site-mobile-nav > summary::-webkit-details-marker {
+  display: none;
+}
+
+.site-mobile-nav-panel {
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  right: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: min(22rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: calc(100vh - 5rem);
+  max-height: calc(100dvh - 5rem);
+  overflow-y: auto;
+  padding: 8px;
+  border: 2px solid var(--primary);
+  background: var(--surface);
+  box-shadow: 2px 2px 0 var(--primary);
+}
+
+.site-mobile-nav-panel a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 /* 9. Non-intrusive Scrollbar Utilities */

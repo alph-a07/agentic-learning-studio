@@ -1,62 +1,88 @@
 {
-  "courseTitle": "Data Engineering Starter",
+  "courseTitle": "Data Engineering",
   "domainPack": "data-engineering",
+  "summary": "Batch and streaming pipelines that stay correct under retries, late data and schema change.",
+  "category": "data-and-ai",
+  "level": "intermediate",
+  "audience": "Software and analytics engineers building data pipelines, warehouses and lakehouse or streaming platforms",
+  "outcomes": [
+    "Design idempotent, backfillable batch pipelines and orchestrate them as DAGs with correct data intervals",
+    "Model analytical data as star schemas with a declared grain and the right slowly changing dimension type",
+    "Lay out lakehouse tables with sensible formats, partitioning, file sizes and compaction, and explain how Iceberg or Delta commits work",
+    "Diagnose slow Spark jobs caused by shuffles, skew and poor partition sizing, and fix them",
+    "Build Kafka and Flink pipelines with stated delivery guarantees, event-time windows and watermarks",
+    "Enforce data contracts, quality checks, access controls and cost limits on a shared data platform"
+  ],
+  "prerequisites": [
+    "Fluent SQL including joins, GROUP BY and window functions",
+    "Comfortable writing Python or another general-purpose language",
+    "Basic understanding of relational databases and transactions"
+  ],
+  "totalEstimatedMinutes": 1395,
   "tiers": [
     {
       "tierNumber": 1,
       "title": "Pipeline Foundations",
-      "description": "Tier 1 of Data Engineering Starter: prerequisite-ordered depth from first principles to production cases.",
+      "description": "Establishes the habits every later topic assumes: choosing batch or streaming deliberately, loading data incrementally, making every write idempotent, and orchestrating jobs so reruns and backfills are routine rather than dangerous.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "1.1",
-          "title": "Batch Pipelines",
-          "description": "Batch Pipelines within Pipeline Foundations: core mechanisms, failure modes, and trade-offs.",
+          "title": "Batch Pipeline Design",
+          "description": "The core design choices of a batch pipeline: where transformation happens, when streaming is worth its cost, how to load only what changed, and how to make reruns produce the same result.",
           "topics": [
             {
               "topicId": "topic.1.1.etl-vs-elt-trade-offs",
-              "title": "ETL vs ELT Trade-offs",
-              "understandSpec": "how ETL vs ELT Trade-offs works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "title": "ETL versus ELT",
+              "understandSpec": "ETL transforms data before loading it into the warehouse; ELT loads raw data first and transforms with SQL inside a scalable warehouse. ELT keeps raw history for reprocessing and suits cloud warehouses, but lands raw PII and messy data where many people can query it.",
+              "signOffGate": "Choose ETL or ELT for two sources (a clickstream feed with IP addresses and a finance ledger export) and sketch each pipeline's stages, stating where PII is removed and how you would rebuild a table after a transformation bug.",
+              "misconception": "ELT replaced ETL because it is newer and therefore better. Each fits different constraints; ELT depends on cheap warehouse compute and needs governance on the raw layer, while ETL still wins when data must be filtered or masked before it lands.",
+              "realWorldExample": "Fivetran plus dbt on Snowflake or BigQuery is the canonical ELT stack; Informatica-style ETL persists in regulated environments that must mask data before it reaches shared storage.",
               "estimatedMinutes": 25,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": []
             },
             {
-              "topicId": "topic.1.1.partitioning-incremental-loads",
-              "title": "Partitioning & Incremental Loads",
-              "understandSpec": "how partitioning & Incremental Loads works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "topicId": "topic.1.1.batch-vs-streaming-decision",
+              "title": "Batch or Streaming: Choosing the Latency Tier",
+              "understandSpec": "Streaming lowers latency from hours to seconds but adds state, ordering, late data and always-on operations. The decision should follow the business freshness requirement, not fashion; Lambda runs both paths, while Kappa replays a single streaming path from a retained log.",
+              "signOffGate": "For three use cases (daily finance close, fraud blocking at checkout, a product dashboard refreshed hourly) decide batch, micro-batch or streaming, state the freshness SLO and estimate the operational cost difference for each.",
+              "misconception": "Real-time is always better, so new pipelines should be streaming. Most analytical consumers read hourly or daily, and streaming adds continuous cost and failure modes for no business gain.",
+              "realWorldExample": "Jay Kreps proposed the Kappa architecture in 2014 as a reply to Nathan Marz's Lambda architecture, arguing that maintaining duplicate batch and streaming code paths was the real cost.",
               "estimatedMinutes": 25,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.1.etl-vs-elt-trade-offs"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.partitioning-incremental-loads",
+              "title": "Incremental Loads and High-Watermarks",
+              "understandSpec": "Instead of reloading full tables, incremental loads extract rows changed since a stored high-watermark, usually an updated_at column or sequence ID. Clock skew, long-running transactions committing old timestamps and hard deletes all evade a naive watermark, so loads use a lookback window plus deduplication.",
+              "signOffGate": "Trace three daily runs of a watermark-based extract over a given orders table where one row commits late with an earlier updated_at and another is hard-deleted, show which changes are missed, and fix the load.",
+              "misconception": "Filtering on updated_at > last_run_time captures every change. Late-committing transactions, equal timestamps and deletes are all missed without overlap windows or log-based change capture.",
+              "realWorldExample": "Airbyte and Fivetran incremental syncs use cursor fields with exactly these caveats documented; missed hard deletes are a common reason teams move to log-based CDC.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
                 "topic.1.1.etl-vs-elt-trade-offs"
               ]
             },
             {
               "topicId": "topic.1.1.idempotent-writes-deduplication",
-              "title": "Idempotent Writes & Deduplication",
-              "understandSpec": "how idempotent Writes & Deduplication works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 35,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "title": "Idempotent Writes and Deduplication",
+              "understandSpec": "A pipeline step is idempotent if running it twice yields the same table as running it once. Overwriting a whole partition, or MERGE on a natural key, makes retries safe; blind INSERT appends duplicates on every retry. Deduplication needs a stable key and a deterministic rule for which copy wins.",
+              "signOffGate": "Rewrite an INSERT INTO daily_sales SELECT ... job so that rerunning it for 2024-03-01 is safe, once with partition overwrite and once with MERGE, then write the SQL that deduplicates events by event_id keeping the latest ingest time.",
+              "misconception": "Retries are safe as long as the job eventually succeeds. A job that appended half its rows before failing and is then retried in append mode leaves duplicates that every downstream sum inherits.",
+              "realWorldExample": "Spark's INSERT OVERWRITE with dynamic partition overwrite and dbt incremental models with a unique_key both exist to make reruns idempotent; duplicate revenue after a retried append is a classic incident.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
                 "topic.1.1.partitioning-incremental-loads"
-              ]
-            },
-            {
-              "topicId": "topic.1.1.backfills-without-duplicating",
-              "title": "Backfills Without Duplicating",
-              "understandSpec": "how backfills Without Duplicating works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 25,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.1.1.idempotent-writes-deduplication"
               ]
             }
           ]
@@ -64,111 +90,63 @@
         {
           "clusterNumber": 2,
           "code": "1.2",
-          "title": "Streaming Systems",
-          "description": "Streaming Systems within Pipeline Foundations: core mechanisms, failure modes, and trade-offs.",
+          "title": "Orchestration, Scheduling and Backfills",
+          "description": "Running pipelines as dependency graphs: designing DAGs, understanding the data interval each run owns, backfilling history safely, and retrying and alerting without creating duplicates or silent staleness.",
           "topics": [
             {
-              "topicId": "topic.1.2.event-time-vs-processing-time",
-              "title": "Event Time vs Processing Time",
-              "understandSpec": "how event Time vs Processing Time works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "topicId": "topic.1.2.workflow-dag-design",
+              "title": "Designing Pipeline DAGs",
+              "understandSpec": "An orchestrator runs tasks as a directed acyclic graph of dependencies. Good DAGs have small, idempotent, single-purpose tasks with explicit inputs and outputs, avoid passing data through the scheduler, and express cross-DAG dependencies through data availability rather than wall-clock timing.",
+              "signOffGate": "Refactor a single 900-line Airflow task that extracts, cleans, joins and publishes data into a DAG: draw the tasks and edges, mark which can retry independently, and replace a 'wait 30 minutes' sleep with a data-aware dependency.",
+              "misconception": "One big task is simpler and therefore more reliable. Monolithic tasks cannot be partially retried, hide which step failed, and force a full rerun for any fix.",
+              "realWorldExample": "Apache Airflow (from Airbnb), Dagster's asset-based model and Prefect all centre on DAGs; Airflow 2.4 added dataset-triggered scheduling so DAGs can run when upstream data lands.",
               "estimatedMinutes": 25,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.1.1.backfills-without-duplicating"
+                "topic.1.1.idempotent-writes-deduplication"
               ]
             },
             {
-              "topicId": "topic.1.2.watermarks-late-data",
-              "title": "Watermarks & Late Data",
-              "understandSpec": "how watermarks & Late Data works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 35,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.1.2.event-time-vs-processing-time"
-              ]
-            },
-            {
-              "topicId": "topic.1.2.windowed-aggregations",
-              "title": "Windowed Aggregations",
-              "understandSpec": "how windowed Aggregations works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 35,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.1.2.watermarks-late-data"
-              ]
-            },
-            {
-              "topicId": "topic.1.2.exactly-once-illusions-idempotent-sinks",
-              "title": "Exactly-Once Illusions & Idempotent Sinks",
-              "understandSpec": "how exactly-Once Illusions & Idempotent Sinks works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 25,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.1.2.windowed-aggregations"
-              ]
-            }
-          ]
-        },
-        {
-          "clusterNumber": 3,
-          "code": "1.3",
-          "title": "Orchestration",
-          "description": "Orchestration within Pipeline Foundations: core mechanisms, failure modes, and trade-offs.",
-          "topics": [
-            {
-              "topicId": "topic.1.3.workflow-dag-design",
-              "title": "Workflow DAG Design",
-              "understandSpec": "the idiomatic pattern for workflow DAG Design, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 35,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
-              "prerequisiteTopicIds": [
-                "topic.1.2.exactly-once-illusions-idempotent-sinks"
-              ]
-            },
-            {
-              "topicId": "topic.1.3.scheduling-backfill-safety",
-              "title": "Scheduling & Backfill Safety",
-              "understandSpec": "the idiomatic pattern for scheduling & Backfill Safety, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "topicId": "topic.1.2.scheduling-and-data-intervals",
+              "title": "Schedules, Logical Dates and Data Intervals",
+              "understandSpec": "A scheduled run processes a data interval, and in Airflow the logical date marks the start of that interval, so the daily run for 1 March executes after 1 March ends. Templating queries on the interval rather than on now() is what makes runs reproducible and backfillable.",
+              "signOffGate": "For a daily DAG starting 2024-03-01, list the logical date, data interval and actual start time of the first three runs, then rewrite a query that uses CURRENT_DATE - 1 to use the run's interval instead.",
+              "misconception": "The run labelled 1 March processes data from 1 March as soon as the day starts. It covers the 1 March interval and runs only once that interval has closed, on 2 March.",
+              "realWorldExample": "Airflow renamed execution_date to logical_date in 2.2 because the old name confused so many users; queries built on now() break silently whenever a run is delayed or rerun.",
               "estimatedMinutes": 25,
               "epistemicType": "procedural-code",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.1.3.workflow-dag-design"
+                "topic.1.2.workflow-dag-design"
               ]
             },
             {
-              "topicId": "topic.1.3.retries-alerting-in-pipelines",
-              "title": "Retries & Alerting in Pipelines",
-              "understandSpec": "the idiomatic pattern for retries & Alerting in Pipelines, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 45,
+              "topicId": "topic.1.2.backfills-without-duplicating",
+              "title": "Backfills Without Duplicates or Outages",
+              "understandSpec": "A backfill reruns a pipeline over historical intervals after a logic fix or new source. It is safe only if each run is idempotent and scoped to its interval, concurrency is limited so sources and warehouses are not overwhelmed, and consumers are shielded from half-rebuilt tables.",
+              "signOffGate": "Plan a 400-day backfill of a revenue table after a currency bug: choose interval granularity and concurrency, describe how each run overwrites only its partition, and how consumers keep reading correct data during the rebuild.",
+              "misconception": "INSERT OVERWRITE always replaces only the partitions being written. In Spark's default static mode, an overwrite without a full partition spec deletes every partition of the table first.",
+              "realWorldExample": "Spark's spark.sql.sources.partitionOverwriteMode defaults to static, and teams have wiped whole tables during backfills by not switching to dynamic; Airflow's catchup setting can trigger unintended backfills.",
+              "estimatedMinutes": 30,
               "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
+              "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.1.3.scheduling-backfill-safety"
+                "topic.1.2.scheduling-and-data-intervals"
               ]
             },
             {
-              "topicId": "topic.1.3.data-lineage-catalogs",
-              "title": "Data Lineage & Catalogs",
-              "understandSpec": "the idiomatic pattern for data Lineage & Catalogs, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 35,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
+              "topicId": "topic.1.2.retries-alerting-in-pipelines",
+              "title": "Retries, Timeouts and Pipeline Alerting",
+              "understandSpec": "Transient failures should retry with backoff, permanent ones should fail fast, and every task needs a timeout so a hung query cannot block the DAG. Alerting should page on missed data deadlines that consumers care about, not on every task failure that a retry will fix.",
+              "signOffGate": "Configure retries, backoff, timeout and alerts for a DAG with an API extract, a warehouse load and a dashboard refresh due by 07:00, and simulate what fires when the API returns HTTP 500 for 40 minutes.",
+              "misconception": "A green DAG means the data is correct and on time. A task can succeed while loading zero rows or yesterday's file, so freshness and volume checks are needed alongside task status.",
+              "realWorldExample": "Airflow task SLAs and Dagster freshness policies alert on lateness; on-call fatigue from per-task failure emails is a common reason teams move to deadline-based data SLAs.",
+              "estimatedMinutes": 20,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.1.3.retries-alerting-in-pipelines"
+                "topic.1.2.workflow-dag-design"
               ]
             }
           ]
@@ -177,61 +155,67 @@
     },
     {
       "tierNumber": 2,
-      "title": "Modeling & Storage",
-      "description": "Tier 2 of Data Engineering Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Modelling Data for Analytics",
+      "description": "Shapes raw data into tables analysts can trust: Kimball dimensional modelling, grain, history-preserving dimensions, and building and testing transformations in the warehouse with consistent metric definitions.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "2.1",
-          "title": "Warehouse Modeling",
-          "description": "Warehouse Modeling within Modeling & Storage: core mechanisms, failure modes, and trade-offs.",
+          "title": "Dimensional Modelling",
+          "description": "Kimball-style star schemas: separating facts from dimensions, declaring grain before anything else, choosing the right fact table type, and preserving dimension history with slowly changing dimensions.",
           "topics": [
             {
               "topicId": "topic.2.1.fact-dimension-design",
-              "title": "Fact & Dimension Design",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for fact & Dimension Design",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 45,
+              "title": "Star Schemas: Facts and Dimensions",
+              "understandSpec": "A star schema puts numeric measurements of business events in a central fact table keyed by surrogate keys to denormalised dimension tables (customer, product, date) that carry the descriptive attributes used to filter and group. It trades storage redundancy for simple, fast analytical joins.",
+              "signOffGate": "Design a star schema for an e-commerce order system from its normalised OLTP tables (orders, order_items, customers, addresses, products, categories): name the fact table, its measures and the dimensions with key attributes.",
+              "misconception": "Analytical tables should be normalised to 3NF like the source database. Normalisation suits transactional writes; analytical reads favour denormalised dimensions that avoid long join chains.",
+              "realWorldExample": "Ralph Kimball's The Data Warehouse Toolkit defined the star schema; dbt's recommended project structure and most BI tools such as Power BI are designed around star schemas.",
+              "estimatedMinutes": 30,
               "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
-              "prerequisiteTopicIds": [
-                "topic.1.3.data-lineage-catalogs"
-              ]
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": []
             },
             {
               "topicId": "topic.2.1.grain-discipline",
-              "title": "Grain Discipline",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for grain Discipline",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 35,
+              "title": "Declaring the Grain",
+              "understandSpec": "The grain states exactly what one fact row represents, such as one order line per day. Declaring it first determines which dimensions and measures are valid; mixing grains in one table causes double counting, and adding a lower-grain dimension silently fans out rows.",
+              "signOffGate": "Given a fact table where some rows are orders and others are order lines, show the query that double-counts revenue, state a single grain, and redesign the table or split it into two facts.",
+              "misconception": "Grain is a documentation detail you can settle later. Every join and SUM depends on it, and a fan-out from joining facts at different grains inflates totals without any error.",
+              "realWorldExample": "Revenue dashboards that disagree with finance are frequently traced to a join that fanned out orders across shipments or line items, a grain violation.",
+              "estimatedMinutes": 25,
               "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
                 "topic.2.1.fact-dimension-design"
               ]
             },
             {
-              "topicId": "topic.2.1.slowly-changing-dimensions",
-              "title": "Slowly Changing Dimensions",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for slowly Changing Dimensions",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 50,
+              "topicId": "topic.2.1.fact-table-types-and-additivity",
+              "title": "Fact Table Types and Additivity",
+              "understandSpec": "Transaction facts record events, periodic snapshots record state at regular intervals, and accumulating snapshots track a process through milestones. Measures are additive, semi-additive (balances, which cannot be summed over time) or non-additive (ratios), which decides how they may be aggregated.",
+              "signOffGate": "Classify five measures (order amount, account balance, inventory on hand, conversion rate, days to ship) as additive, semi-additive or non-additive, and choose the fact table type for an order fulfilment pipeline with placed, packed, shipped and delivered dates.",
+              "misconception": "All numeric columns in a fact table can be summed. Summing month-end balances across months or averaging precomputed ratios gives meaningless results.",
+              "realWorldExample": "Bank balance and inventory reporting use periodic snapshot facts; order-to-delivery reporting at retailers uses accumulating snapshots updated as each milestone date fills in.",
+              "estimatedMinutes": 25,
               "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "recommendedWidget": "none-calm-reader",
               "prerequisiteTopicIds": [
                 "topic.2.1.grain-discipline"
               ]
             },
             {
-              "topicId": "topic.2.1.mart-design-for-consumers",
-              "title": "Mart Design for Consumers",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for mart Design for Consumers",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "topicId": "topic.2.1.slowly-changing-dimensions",
+              "title": "Slowly Changing Dimensions",
+              "understandSpec": "When a dimension attribute changes, Type 1 overwrites it (history lost), Type 2 adds a new row with valid_from, valid_to and a current flag (history kept, facts join to the version valid at event time), and Type 3 keeps a previous-value column. The choice is a business decision about which reports must restate.",
+              "signOffGate": "Apply a customer moving from Pune to Berlin on 2024-05-10 to a Type 2 dimension: write the resulting rows, the MERGE that produces them, and the fact join that attributes April and June orders to the correct city.",
+              "misconception": "Type 2 everywhere is safest. Versioning attributes nobody reports historically multiplies dimension size and join complexity; many attributes, such as typo corrections, should be Type 1.",
+              "realWorldExample": "dbt snapshots implement Type 2 with dbt_valid_from and dbt_valid_to columns; sales-territory reassignments are the textbook case where Type 1 would silently rewrite last year's regional revenue.",
               "estimatedMinutes": 35,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.2.1.slowly-changing-dimensions"
+                "topic.2.1.fact-dimension-design"
               ]
             }
           ]
@@ -239,111 +223,50 @@
         {
           "clusterNumber": 2,
           "code": "2.2",
-          "title": "Lake & Table Formats",
-          "description": "Lake & Table Formats within Modeling & Storage: core mechanisms, failure modes, and trade-offs.",
+          "title": "Transformation in the Warehouse",
+          "description": "Turning the model into code: SQL transformations managed as a tested dependency graph, incremental models that process only new data, and a semantic layer so every dashboard computes a metric the same way.",
           "topics": [
             {
-              "topicId": "topic.2.2.parquet-partition-pruning",
-              "title": "Parquet & Partition Pruning",
-              "understandSpec": "how parquet & Partition Pruning works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 45,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.2.1.mart-design-for-consumers"
-              ]
-            },
-            {
-              "topicId": "topic.2.2.delta-iceberg-table-semantics",
-              "title": "Delta/Iceberg Table Semantics",
-              "understandSpec": "how delta/Iceberg Table Semantics works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 40,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.2.2.parquet-partition-pruning"
-              ]
-            },
-            {
-              "topicId": "topic.2.2.compaction-clustering",
-              "title": "Compaction & Clustering",
-              "understandSpec": "how compaction & Clustering works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 55,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.2.2.delta-iceberg-table-semantics"
-              ]
-            },
-            {
-              "topicId": "topic.2.2.schema-evolution-in-lakes",
-              "title": "Schema Evolution in Lakes",
-              "understandSpec": "how schema Evolution in Lakes works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 35,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.2.2.compaction-clustering"
-              ]
-            }
-          ]
-        },
-        {
-          "clusterNumber": 3,
-          "code": "2.3",
-          "title": "Data Contracts",
-          "description": "Data Contracts within Modeling & Storage: core mechanisms, failure modes, and trade-offs.",
-          "topics": [
-            {
-              "topicId": "topic.2.3.producer-consumer-contracts",
-              "title": "Producer-Consumer Contracts",
-              "understandSpec": "the idiomatic pattern for producer-Consumer Contracts, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 45,
+              "topicId": "topic.2.2.sql-transformations-with-dbt",
+              "title": "SQL Transformation Projects with dbt",
+              "understandSpec": "dbt treats each model as a SELECT statement, builds a dependency graph from ref() calls, and materialises models as views, tables or incremental tables. Layering into staging, intermediate and mart models, with tests and documentation alongside, brings software engineering practice to SQL.",
+              "signOffGate": "Lay out a dbt project for orders and payments data: name the staging, intermediate and mart models, write one model using ref(), and add unique, not_null and relationships tests on the order fact's keys.",
+              "misconception": "dbt is an orchestrator that moves data. It only compiles and runs SQL inside the warehouse; extraction, loading and scheduling are handled by other tools.",
+              "realWorldExample": "dbt Labs' open-source dbt Core is the de facto standard for ELT transformation layers; GitLab's public data team handbook documents its dbt conventions.",
+              "estimatedMinutes": 30,
               "epistemicType": "procedural-code",
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.2.2.schema-evolution-in-lakes"
+                "topic.2.1.fact-dimension-design",
+                "topic.1.1.idempotent-writes-deduplication"
               ]
             },
             {
-              "topicId": "topic.2.3.schema-registry-compatibility",
-              "title": "Schema Registry Compatibility",
-              "understandSpec": "the idiomatic pattern for schema Registry Compatibility, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 40,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
-              "prerequisiteTopicIds": [
-                "topic.2.3.producer-consumer-contracts"
-              ]
-            },
-            {
-              "topicId": "topic.2.3.contract-testing",
-              "title": "Contract Testing",
-              "understandSpec": "the idiomatic pattern for contract Testing, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 40,
+              "topicId": "topic.2.2.incremental-models-and-merge",
+              "title": "Incremental Models and MERGE",
+              "understandSpec": "Incremental models process only new or changed source rows and MERGE them into the target on a unique key, cutting cost from full rebuilds. Late-arriving rows need a lookback window, and logic changes still require a full refresh, so incremental logic must be designed to be rebuildable.",
+              "signOffGate": "Write a dbt incremental model for an events table with a three-day lookback and unique_key, then predict what happens to an event arriving five days late and to a column added to the model's SELECT.",
+              "misconception": "An incremental model always gives the same result as a full rebuild. Late data outside the lookback window and changed logic both diverge unless the model is periodically fully refreshed.",
+              "realWorldExample": "dbt's is_incremental() macro and merge strategy on Snowflake, BigQuery and Databricks implement this pattern; warehouse bills dropping sharply after moving large models to incremental is a common outcome.",
+              "estimatedMinutes": 30,
               "epistemicType": "procedural-code",
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.2.3.schema-registry-compatibility"
+                "topic.2.2.sql-transformations-with-dbt"
               ]
             },
             {
-              "topicId": "topic.2.3.versioning-datasets",
-              "title": "Versioning Datasets",
-              "understandSpec": "the idiomatic pattern for versioning Datasets, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 45,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
+              "topicId": "topic.2.2.semantic-layer-and-metrics",
+              "title": "Wide Tables, Semantic Layers and Metric Definitions",
+              "understandSpec": "Analysts need one definition of 'active user' or 'net revenue'. A semantic layer defines metrics once over the star schema and generates the SQL for each tool, whereas copying the logic into every dashboard or a sprawl of wide tables lets definitions drift apart.",
+              "signOffGate": "Define 'weekly active users' and 'net revenue' as metrics over a given star schema, listing the measure, filters, time grain and allowed dimensions, then show two plausible dashboard queries that would disagree without the shared definition.",
+              "misconception": "One big denormalised table removes the need for modelling. Wide tables are cheap to scan in columnar stores, but each still embeds business logic that diverges when copied for every team.",
+              "realWorldExample": "The dbt Semantic Layer (MetricFlow), Looker's LookML and Cube exist because 'why do these two dashboards show different revenue?' is among the most common questions data teams get.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.2.3.contract-testing"
+                "topic.2.2.incremental-models-and-merge"
               ]
             }
           ]
@@ -352,61 +275,53 @@
     },
     {
       "tierNumber": 3,
-      "title": "Quality & Governance",
-      "description": "Tier 3 of Data Engineering Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Storage: Files, Partitions and Table Formats",
+      "description": "Descends to the storage layer analytic engines actually read: columnar files and compression, physical layout through partitioning and file sizing, and the lakehouse table formats that add transactions to object storage.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "3.1",
-          "title": "Data Quality",
-          "description": "Data Quality within Quality & Governance: core mechanisms, failure modes, and trade-offs.",
+          "title": "Columnar Files and Compression",
+          "description": "Why analytic storage is columnar: Parquet's internal layout and statistics, encoding and compression choices, and how they let engines skip most of the data.",
           "topics": [
             {
-              "topicId": "topic.3.1.freshness-completeness-checks",
-              "title": "Freshness & Completeness Checks",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind freshness & Completeness Checks",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 55,
+              "topicId": "topic.3.1.row-vs-columnar-storage",
+              "title": "Row versus Columnar Storage",
+              "understandSpec": "Row formats store each record contiguously, ideal for point reads and writes; columnar formats store each column contiguously, so analytic queries read only referenced columns and compress similar values well. The cost is expensive single-row updates and wide-row reconstruction.",
+              "signOffGate": "For a 200-column, 1-billion-row events table and a query selecting 3 columns with a filter, estimate bytes read from CSV, Avro and Parquet, then choose a format for a Kafka landing zone and for the analytics table.",
+              "misconception": "Columnar formats are just compressed CSV. They change the access pattern itself, enabling column pruning, vectorised execution and statistics-based skipping, not just smaller files.",
+              "realWorldExample": "Google's Dremel paper inspired Parquet's nested columnar encoding; Avro remains standard for row-oriented Kafka messages while Parquet and ORC dominate lake storage.",
+              "estimatedMinutes": 20,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": []
+            },
+            {
+              "topicId": "topic.3.1.parquet-internals",
+              "title": "Parquet Internals: Row Groups, Pages and Statistics",
+              "understandSpec": "A Parquet file holds row groups, each containing one column chunk per column split into pages, with a footer recording schema and min/max statistics. Dictionary and run-length encoding compress repetitive values, and engines use footer statistics to skip row groups that cannot match a predicate.",
+              "signOffGate": "Inspect a sample file's metadata with pyarrow, identify row group sizes and column statistics, then predict which row groups a filter event_date = '2024-03-05' can skip before and after sorting the data by event_date.",
+              "misconception": "Predicate pushdown always skips most of a Parquet file. Min/max statistics only help when values are clustered; on randomly ordered data every row group's range spans the predicate.",
+              "realWorldExample": "Apache Parquet originated at Twitter and Cloudera; Spark, Trino, DuckDB and Snowflake external tables all prune row groups using its footer statistics.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.1.row-vs-columnar-storage"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.compression-codecs-and-splittability",
+              "title": "Compression Codecs and Splittability",
+              "understandSpec": "Snappy and LZ4 favour speed, ZSTD gives better ratios at modest CPU cost, and gzip compresses well but a gzipped CSV cannot be split, so one task must read it serially. Parquet compresses per page, so any codec stays splittable inside it.",
+              "signOffGate": "Compare Snappy, ZSTD and gzip on a sample dataset for file size and read time, then diagnose why a Spark job reading one 40 GB .csv.gz file runs on a single task and propose the fix.",
+              "misconception": "Higher compression always means slower queries. Smaller files reduce I/O, and for scan-heavy workloads ZSTD often makes queries faster despite extra decompression CPU.",
+              "realWorldExample": "Hadoop and Spark document gzip as non-splittable while bzip2 is splittable; many lakehouse teams standardised on ZSTD-compressed Parquet after benchmarking it against Snappy.",
+              "estimatedMinutes": 20,
               "epistemicType": "empirical-causal",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.2.3.versioning-datasets"
-              ]
-            },
-            {
-              "topicId": "topic.3.1.distribution-anomaly-checks",
-              "title": "Distribution & Anomaly Checks",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind distribution & Anomaly Checks",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 50,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "step-through-execution-tracer",
-              "prerequisiteTopicIds": [
-                "topic.3.1.freshness-completeness-checks"
-              ]
-            },
-            {
-              "topicId": "topic.3.1.quarantine-remediation",
-              "title": "Quarantine & Remediation",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind quarantine & Remediation",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 50,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.3.1.distribution-anomaly-checks"
-              ]
-            },
-            {
-              "topicId": "topic.3.1.slos-for-data-products",
-              "title": "SLOs for Data Products",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind SLOs for Data Products",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 50,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "step-through-execution-tracer",
-              "prerequisiteTopicIds": [
-                "topic.3.1.quarantine-remediation"
+                "topic.3.1.parquet-internals"
               ]
             }
           ]
@@ -414,55 +329,49 @@
         {
           "clusterNumber": 2,
           "code": "3.2",
-          "title": "Governance & Privacy",
-          "description": "Governance & Privacy within Quality & Governance: core mechanisms, failure modes, and trade-offs.",
+          "title": "Partitioning and File Layout",
+          "description": "Physical layout decides scan cost: choosing partition columns and their cardinality, avoiding the small-files problem, and clustering data within partitions so statistics can skip it.",
           "topics": [
             {
-              "topicId": "topic.3.2.pii-classification-masking",
-              "title": "PII Classification & Masking",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for PII Classification & Masking",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 40,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "topicId": "topic.3.2.partitioning-strategy",
+              "title": "Partitioning Strategy and Pruning",
+              "understandSpec": "Partitioning stores data in directories by column value (dt=2024-03-01) so queries filtering on that column skip whole partitions. Good partition keys are low cardinality and match common filters; high-cardinality keys such as user_id create millions of tiny partitions.",
+              "signOffGate": "Choose partition columns for a 5 TB per day clickstream table queried mostly by date and sometimes by country, estimate the partition and file counts per day, and show which partitions a given query prunes.",
+              "misconception": "Partitioning by every commonly filtered column maximises pruning. Each extra column multiplies partition count and fragments files, eventually making planning and listing slower than scanning.",
+              "realWorldExample": "Hive-style dt= partitioning became the convention across Spark, Presto and Athena; Iceberg's hidden partitioning with transforms such as days(ts) and bucket(n, id) lets queries prune without referencing a partition column.",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.3.1.slos-for-data-products"
+                "topic.3.1.parquet-internals"
               ]
             },
             {
-              "topicId": "topic.3.2.retention-deletion-pipelines",
-              "title": "Retention & Deletion Pipelines",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for retention & Deletion Pipelines",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 55,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.3.2.small-files-and-file-sizing",
+              "title": "The Small-Files Problem and File Sizing",
+              "understandSpec": "Every file costs a metadata entry, an open request and often a task, so millions of small files make listing, planning and scanning slow regardless of total bytes. Streaming writes and over-partitioning produce them; target files of roughly 128 MB to 1 GB and compact regularly.",
+              "signOffGate": "A streaming job writes one file per partition every minute across 50 partitions: compute files per day and average file size at 2 GB per hour, then specify a compaction schedule and target file size that fixes it.",
+              "misconception": "Total data volume determines query speed, so file count does not matter. Ten thousand 100 KB files are far slower to read than one 1 GB file because per-file overhead dominates.",
+              "realWorldExample": "HDFS NameNode memory limits made small files a famous Hadoop problem; Delta Lake's OPTIMIZE targets about 1 GB files and Iceberg's default target file size is 512 MB.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.3.2.pii-classification-masking"
+                "topic.3.2.partitioning-strategy"
               ]
             },
             {
-              "topicId": "topic.3.2.access-control-for-datasets",
-              "title": "Access Control for Datasets",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for access Control for Datasets",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 65,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "topicId": "topic.3.2.clustering-z-order-sort",
+              "title": "Clustering, Sorting and Z-Ordering",
+              "understandSpec": "Within partitions, sorting or clustering co-locates similar values so file and row group statistics become selective. Linear sort helps one column; Z-order and Hilbert curves interleave several columns at the cost of weaker skipping on each, and clustering decays as new unsorted data arrives.",
+              "signOffGate": "For a table filtered by customer_id and by event_type, compare files scanned under no clustering, a sort on customer_id and Z-ordering on both, using a given file-statistics table, and pick a strategy with its maintenance cost.",
+              "misconception": "Z-ordering on many columns makes every filter fast. Each added column dilutes locality for the others, so beyond a few columns skipping effectiveness drops sharply.",
+              "realWorldExample": "Delta Lake ZORDER BY and Databricks liquid clustering, Iceberg sort orders and Snowflake clustering keys all apply this idea to make min/max data skipping effective.",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.3.2.retention-deletion-pipelines"
-              ]
-            },
-            {
-              "topicId": "topic.3.2.audit-trails-for-data",
-              "title": "Audit Trails for Data",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for audit Trails for Data",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 45,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.3.2.access-control-for-datasets"
+                "topic.3.2.small-files-and-file-sizing"
               ]
             }
           ]
@@ -470,55 +379,64 @@
         {
           "clusterNumber": 3,
           "code": "3.3",
-          "title": "Cost Engineering",
-          "description": "Cost Engineering within Quality & Governance: core mechanisms, failure modes, and trade-offs.",
+          "title": "Lakehouse Table Formats",
+          "description": "How Apache Iceberg and Delta Lake turn files in object storage into transactional tables: metadata and commit protocols, time travel and snapshot expiry, schema and partition evolution, and row-level updates.",
           "topics": [
             {
-              "topicId": "topic.3.3.scan-cost-modeling",
-              "title": "Scan Cost Modeling",
-              "understandSpec": "the intuition, formal core, and boundary cases of scan Cost Modeling",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 50,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "topicId": "topic.3.3.table-format-transactions",
+              "title": "Iceberg and Delta Commits: ACID on Object Storage",
+              "understandSpec": "Object stores offer no multi-file transactions, so table formats keep metadata that lists a table's live files. Iceberg commits by atomically swapping the catalog pointer to a new metadata file; Delta appends numbered JSON commits to _delta_log. Both use optimistic concurrency and retry on conflict.",
+              "signOffGate": "Trace two concurrent writers appending to an Iceberg table: draw the catalog pointer, metadata files, manifest lists and manifests, show which commit wins the compare-and-swap, and what the loser must do before retrying.",
+              "misconception": "A lakehouse table is just a directory of Parquet files. Readers trust the metadata, not the directory listing; files present but not referenced by the current snapshot are invisible.",
+              "realWorldExample": "Netflix created Iceberg to replace fragile Hive directory tables; Delta Lake on S3 needed a DynamoDB-backed log store for multi-cluster writes before S3 added conditional writes in 2024.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.3.2.audit-trails-for-data"
+                "topic.3.2.small-files-and-file-sizing",
+                "topic.1.1.idempotent-writes-deduplication"
               ]
             },
             {
-              "topicId": "topic.3.3.partition-cluster-key-economics",
-              "title": "Partition & Cluster Key Economics",
-              "understandSpec": "the intuition, formal core, and boundary cases of partition & Cluster Key Economics",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 50,
-              "epistemicType": "formal-math",
+              "topicId": "topic.3.3.time-travel-and-snapshot-expiry",
+              "title": "Time Travel, Snapshot Expiry and Vacuum",
+              "understandSpec": "Because commits create new snapshots without deleting old files, readers can query a table as of an earlier version, which helps audits and rollback. Storage grows until old snapshots are expired and unreferenced files are removed, which also ends time travel to those versions.",
+              "signOffGate": "Recover a table from a bad MERGE using time travel, then configure retention for expire_snapshots or VACUUM so storage is bounded while a long-running job reading a 6-hour-old snapshot cannot fail.",
+              "misconception": "Deleting rows from a lakehouse table removes the data from storage. Old snapshots still reference the original files until they are expired and vacuumed.",
+              "realWorldExample": "Delta Lake's VACUUM keeps deleted files for 7 days by default and warns against shorter retention; Iceberg provides expire_snapshots and remove_orphan_files procedures.",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.3.table-format-transactions"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.schema-and-partition-evolution",
+              "title": "Schema and Partition Evolution",
+              "understandSpec": "Iceberg tracks columns by ID, so columns can be added, renamed or reordered without rewriting files, and a table's partition spec can change while old data keeps its old layout. Delta supports schema evolution with column mapping. Type changes and dropped columns still break downstream readers.",
+              "signOffGate": "Evolve a table by adding a nullable column, renaming another and switching partitioning from days(ts) to hours(ts): state which operations rewrite data, how old files are read, and which downstream jobs could break.",
+              "misconception": "Renaming a column in a Parquet-backed table requires rewriting the data. With ID-based column tracking it is a metadata-only change, whereas Hive-style name matching would make old files return nulls.",
+              "realWorldExample": "Iceberg's column IDs and partition evolution were designed after Netflix found Hive tables required full rewrites for routine schema changes; Delta added column mapping to support rename and drop.",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.3.3.scan-cost-modeling"
+                "topic.3.3.table-format-transactions"
               ]
             },
             {
-              "topicId": "topic.3.3.storage-tiering",
-              "title": "Storage Tiering",
-              "understandSpec": "the intuition, formal core, and boundary cases of storage Tiering",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 65,
-              "epistemicType": "formal-math",
+              "topicId": "topic.3.3.copy-on-write-vs-merge-on-read",
+              "title": "Row-Level Updates: Copy-on-Write and Merge-on-Read",
+              "understandSpec": "Updating a few rows in immutable files requires either rewriting every affected file (copy-on-write, slower writes, fast reads) or writing delete files and new rows that readers merge at query time (merge-on-read, fast writes, slower reads until compaction). Update frequency decides the mode.",
+              "signOffGate": "For a table receiving 2 million CDC updates per hour spread across all partitions, compare bytes rewritten per hour under copy-on-write and merge-on-read, choose a mode and a compaction interval, and justify the read-latency impact.",
+              "misconception": "MERGE in a lakehouse updates rows in place like a database. Every update rewrites whole files or adds delete files; frequent small updates without compaction steadily degrade reads.",
+              "realWorldExample": "Apache Hudi, built at Uber, introduced copy-on-write and merge-on-read table types; Iceberg v2 position and equality delete files and Delta deletion vectors implement merge-on-read.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.3.3.partition-cluster-key-economics"
-              ]
-            },
-            {
-              "topicId": "topic.3.3.workload-isolation-for-cost",
-              "title": "Workload Isolation for Cost",
-              "understandSpec": "the intuition, formal core, and boundary cases of workload Isolation for Cost",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 55,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.3.3.storage-tiering"
+                "topic.3.3.table-format-transactions"
               ]
             }
           ]
@@ -527,61 +445,69 @@
     },
     {
       "tierNumber": 4,
-      "title": "Advanced Data Systems",
-      "description": "Tier 4 of Data Engineering Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Distributed Processing and Query Engines",
+      "description": "Explains how big jobs execute across a cluster and why they get slow or expensive: Spark's stages and shuffles, join strategies, skew, and how cloud warehouses meter and isolate compute.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "4.1",
-          "title": "Real-Time Analytics",
-          "description": "Real-Time Analytics within Advanced Data Systems: core mechanisms, failure modes, and trade-offs.",
+          "title": "Spark Execution",
+          "description": "Reading a Spark job the way the engine runs it: lazy plans split into stages at shuffles, choosing join strategies, handling skewed keys, and sizing partitions with adaptive query execution.",
           "topics": [
             {
-              "topicId": "topic.4.1.change-data-capture",
-              "title": "Change Data Capture",
-              "understandSpec": "how change Data Capture works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 65,
+              "topicId": "topic.4.1.spark-execution-model",
+              "title": "Spark's Execution Model: Jobs, Stages and Tasks",
+              "understandSpec": "Transformations build a lazy logical plan; an action triggers a job that the optimiser compiles into stages separated by shuffle boundaries, with one task per partition running on executors. Narrow transformations pipeline within a stage; wide ones such as groupBy and join require a shuffle.",
+              "signOffGate": "Given a PySpark script with read, filter, withColumn, groupBy, join and write, predict the number of stages, mark each shuffle boundary, and confirm your prediction by reading the plan from explain() and the Spark UI.",
+              "misconception": "Each line of PySpark runs immediately on the cluster. Nothing executes until an action; the optimiser may reorder, combine or prune the transformations before running them.",
+              "realWorldExample": "Spark's Catalyst optimiser and Tungsten engine power Databricks and EMR jobs; reading the stage DAG in the Spark UI is the first step in nearly every Spark performance investigation.",
+              "estimatedMinutes": 30,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.3.3.workload-isolation-for-cost"
+                "topic.3.1.parquet-internals"
               ]
             },
             {
-              "topicId": "topic.4.1.streaming-joins",
-              "title": "Streaming Joins",
-              "understandSpec": "how streaming Joins works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 70,
+              "topicId": "topic.4.1.shuffles-and-join-strategies",
+              "title": "Shuffles and Join Strategies",
+              "understandSpec": "A shuffle repartitions data by key across the network and disk and is usually a job's most expensive step. Spark broadcasts a small table to every executor to avoid shuffling the large one, otherwise shuffles both sides for a sort-merge join; choosing correctly can change runtime by an order of magnitude.",
+              "signOffGate": "For a 2 TB fact table joined to a 50 MB dimension and to a 400 GB table, choose broadcast or sort-merge for each, compute shuffle bytes, and identify when a broadcast would crash executors.",
+              "misconception": "Adding executors fixes a slow join. If the bottleneck is shuffling terabytes, more executors add network contention; avoiding the shuffle through broadcast or co-partitioning is the real fix.",
+              "realWorldExample": "Spark broadcasts tables below spark.sql.autoBroadcastJoinThreshold (10 MB by default) automatically; BROADCAST join hints are a common fix in production Databricks jobs.",
+              "estimatedMinutes": 30,
               "epistemicType": "mechanistic-systems",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.4.1.change-data-capture"
+                "topic.4.1.spark-execution-model"
               ]
             },
             {
-              "topicId": "topic.4.1.materialized-views-cqrs-read-models",
-              "title": "Materialized Views & CQRS Read Models",
-              "understandSpec": "how materialized Views & CQRS Read Models works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 65,
-              "epistemicType": "mechanistic-systems",
+              "topicId": "topic.4.1.data-skew-and-salting",
+              "title": "Data Skew and Salting",
+              "understandSpec": "When a few keys hold most rows, the tasks handling them run far longer than the rest, so a stage takes as long as its largest partition. Diagnosis comes from task-duration and shuffle-read distributions; fixes include salting hot keys, isolating them, filtering null keys and adaptive skew-join splitting.",
+              "signOffGate": "Diagnose a stage where 199 tasks finish in 20 seconds and one runs 45 minutes on a join keyed by customer_id, where 30% of rows have customer_id null: identify the cause and implement two fixes in PySpark.",
+              "misconception": "A job stuck at 99% is almost done. The remaining task may hold most of the data, and it will not speed up without redistributing its hot key.",
+              "realWorldExample": "Null or default keys such as 'unknown' and guest-user IDs are the most frequent skew culprits in clickstream joins; Spark 3 AQE splits skewed shuffle partitions automatically when enabled.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
               "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.1.streaming-joins"
+                "topic.4.1.shuffles-and-join-strategies"
               ]
             },
             {
-              "topicId": "topic.4.1.feature-pipelines-for-ml",
-              "title": "Feature Pipelines for ML",
-              "understandSpec": "how feature Pipelines for ML works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 50,
-              "epistemicType": "mechanistic-systems",
+              "topicId": "topic.4.1.adaptive-execution-and-partition-sizing",
+              "title": "Partition Sizing and Adaptive Query Execution",
+              "understandSpec": "Too few shuffle partitions cause spills and out-of-memory errors; too many create scheduling overhead and small output files. Spark's default of 200 shuffle partitions suits almost no real workload, so adaptive query execution coalesces partitions and re-plans joins using runtime statistics.",
+              "signOffGate": "For a 600 GB shuffle on executors with 8 GB memory per core, choose spark.sql.shuffle.partitions to target around 200 MB per partition, then describe what AQE would change at runtime and how output file count is affected.",
+              "misconception": "Spark picks partition counts automatically, so tuning is unnecessary. The static default of 200 is fixed regardless of data size; AQE helps but still depends on initial settings and advisory sizes.",
+              "realWorldExample": "Adaptive query execution arrived in Spark 3.0 and became enabled by default in 3.2; spill-to-disk metrics in the Spark UI are the usual sign of under-partitioned shuffles.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.4.1.materialized-views-cqrs-read-models"
+                "topic.4.1.data-skew-and-salting"
               ]
             }
           ]
@@ -589,117 +515,396 @@
         {
           "clusterNumber": 2,
           "code": "4.2",
-          "title": "Scale-Out Storage",
-          "description": "Scale-Out Storage within Advanced Data Systems: core mechanisms, failure modes, and trade-offs.",
+          "title": "Warehouse Engines and Cost",
+          "description": "How cloud warehouses separate storage from compute, how they bill for it, and how to isolate workloads so one team's ad hoc query neither slows nor bankrupts everyone else.",
           "topics": [
             {
-              "topicId": "topic.4.2.distributed-storage-internals",
-              "title": "Distributed Storage Internals",
-              "understandSpec": "how distributed Storage Internals works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 55,
+              "topicId": "topic.4.2.mpp-and-separated-compute",
+              "title": "MPP Warehouses and Separated Storage and Compute",
+              "understandSpec": "Massively parallel processing warehouses distribute scans and joins across nodes. Modern cloud warehouses keep data in object storage and attach independently sized compute clusters, so compute can scale or pause separately from storage, while local caches mitigate remote-storage latency.",
+              "signOffGate": "Compare how a 2 TB scan executes on Snowflake virtual warehouses, BigQuery slots and Redshift RA3 nodes, and recommend an architecture for a team with spiky daytime BI and a nightly 4-hour transformation batch.",
+              "misconception": "Separating storage and compute removes performance trade-offs. Remote storage adds latency that caches and pruning must hide, and cold caches after a resume make the first queries slower.",
+              "realWorldExample": "Snowflake's 2016 SIGMOD paper described its multi-cluster shared-data architecture; BigQuery runs on Google's Dremel engine with the Colossus file system and allocates compute as slots.",
+              "estimatedMinutes": 25,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.4.1.feature-pipelines-for-ml"
+                "topic.4.1.spark-execution-model"
               ]
             },
             {
-              "topicId": "topic.4.2.compaction-manifest-management",
-              "title": "Compaction & Manifest Management",
-              "understandSpec": "how compaction & Manifest Management works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 55,
+              "topicId": "topic.4.2.scan-cost-modeling",
+              "title": "Modelling Query Scan Cost",
+              "understandSpec": "On-demand warehouses bill by bytes scanned, so cost follows column selection, partition pruning and clustering rather than result size. LIMIT does not reduce bytes scanned in BigQuery, SELECT * reads every column, and a missing partition filter scans the full table history.",
+              "signOffGate": "Estimate the bytes billed for three BigQuery queries on a 20 TB, 150-column date-partitioned table (SELECT * LIMIT 10, two columns for one day, two columns with no date filter) and rewrite the costliest one.",
+              "misconception": "Adding LIMIT 10 makes an exploratory query cheap. The engine still scans every referenced column of every unpruned partition; only pruning and column selection reduce bytes billed.",
+              "realWorldExample": "BigQuery's dry-run byte estimates and required partition filters (require_partition_filter) exist to prevent expensive accidental full scans.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.4.2.mpp-and-separated-compute",
+                "topic.3.2.partitioning-strategy"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.workload-isolation-for-cost",
+              "title": "Workload Isolation, Right-Sizing and Cost Attribution",
+              "understandSpec": "Shared compute lets one heavy job starve dashboards and hides who spends what. Separate warehouses or reservations per workload, auto-suspend, query timeouts, resource monitors and tags for cost attribution keep latency predictable and make teams accountable for their spend.",
+              "signOffGate": "Design the compute layout for ELT jobs, BI dashboards and data science ad hoc work on Snowflake: size and auto-suspend for each warehouse, set resource monitors and timeouts, and show how monthly cost is attributed per team.",
+              "misconception": "A bigger warehouse always costs more. A job running on double the compute for half the time costs about the same, and finishing sooner can free capacity for other workloads.",
+              "realWorldExample": "Snowflake bills per second with a 60-second minimum when a warehouse resumes, so auto-suspend settings and the number of resume cycles noticeably shape monthly bills.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.scan-cost-modeling"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 5,
+      "title": "Streaming with Kafka, Flink and CDC",
+      "description": "Moves from bounded batches to unbounded streams: Kafka's log, partitions and delivery semantics, event-time processing with windows and watermarks, stateful exactly-once pipelines, and change data capture from operational databases.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "5.1",
+          "title": "Kafka Fundamentals",
+          "description": "The distributed log at the centre of most streaming platforms: partitions and ordering, consumer groups and rebalancing, offsets and delivery guarantees, and what Kafka's exactly-once semantics actually covers.",
+          "topics": [
+            {
+              "topicId": "topic.5.1.kafka-log-partitions-ordering",
+              "title": "Kafka Topics, Partitions and Ordering",
+              "understandSpec": "A Kafka topic is a set of append-only partition logs replicated across brokers. Producers choose a partition by hashing the record key, so ordering is guaranteed only within a partition, retention is by time or size, and log compaction keeps the latest value per key.",
+              "signOffGate": "Choose a partition key and count for an orders topic that must preserve per-order event ordering at 50,000 messages per second, then predict what happens to ordering if partitions are increased from 12 to 24 later.",
+              "misconception": "Kafka preserves the order of all messages in a topic. Order holds only within a partition, and adding partitions changes which partition a key hashes to, breaking ordering for in-flight keys.",
+              "realWorldExample": "Kafka was built at LinkedIn for activity streams; compacted topics store Kafka Streams state changelogs and Kafka Connect configs, keeping only the latest record per key.",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.1.batch-vs-streaming-decision"
+              ]
+            },
+            {
+              "topicId": "topic.5.1.consumer-groups-and-rebalancing",
+              "title": "Consumer Groups, Lag and Rebalancing",
+              "understandSpec": "Within a consumer group each partition is assigned to exactly one consumer, so parallelism is capped by partition count. Membership changes trigger rebalances that pause consumption; cooperative incremental rebalancing reduces the pause, and consumer lag measures how far processing trails production.",
+              "signOffGate": "A topic has 12 partitions and 16 consumers in one group, producing 50,000 messages per second with 4 minutes of lag: compute the backlog with Little's law, identify idle consumers, and choose how to scale to clear the lag in 10 minutes.",
+              "misconception": "Adding consumers always increases throughput. Consumers beyond the partition count sit idle, and frequent scaling events trigger rebalances that pause the whole group.",
+              "realWorldExample": "KIP-429 added cooperative incremental rebalancing to the Kafka consumer; Burrow (from LinkedIn) and Kafka exporter lag metrics are standard ways to alert on growing consumer lag.",
+              "estimatedMinutes": 25,
               "epistemicType": "mechanistic-systems",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.4.2.distributed-storage-internals"
+                "topic.5.1.kafka-log-partitions-ordering"
+              ],
+              "calculator": "littles_law"
+            },
+            {
+              "topicId": "topic.5.1.offsets-and-delivery-semantics",
+              "title": "Offsets and Delivery Semantics",
+              "understandSpec": "Consumers record progress by committing offsets. Committing before processing gives at-most-once (crashes lose records); committing after gives at-least-once (crashes reprocess records). Auto-commit on a timer can do either unpredictably, so downstream writes must be idempotent.",
+              "signOffGate": "Trace a consumer that processes records 100-149, writes them to a database, and crashes before committing, under auto-commit, commit-before and commit-after strategies; state which records are lost or duplicated in each.",
+              "misconception": "Kafka delivers each message exactly once to consumers by default. The default consumer is effectively at-least-once with auto-commit, and a crash between processing and commit redelivers records.",
+              "realWorldExample": "The Java consumer's enable.auto.commit defaults to true with a 5-second interval; duplicate notifications or charges after consumer restarts usually trace back to commit timing.",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.5.1.consumer-groups-and-rebalancing"
               ]
             },
             {
-              "topicId": "topic.4.2.multi-region-replication-lag",
-              "title": "Multi-Region Replication Lag",
-              "understandSpec": "how multi-Region Replication Lag works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 60,
+              "topicId": "topic.5.1.exactly-once-semantics-kafka",
+              "title": "Idempotent Producers and Kafka Transactions",
+              "understandSpec": "Kafka's exactly-once semantics combine idempotent producers (sequence numbers per partition deduplicate retries) with transactions that atomically write output records and consumer offsets, read by read_committed consumers. It covers read-process-write within Kafka, not side effects in external systems.",
+              "signOffGate": "Design a read-process-write service that consumes payments, enriches them and produces to another topic with exactly-once semantics: list the producer and consumer settings, then identify which step stops being exactly-once if the service also calls an email API.",
+              "misconception": "Enabling exactly-once in Kafka makes the whole pipeline exactly-once. Guarantees end at Kafka's boundary; an external database write or API call needs its own idempotency or transactional sink.",
+              "realWorldExample": "KIP-98 introduced idempotence and transactions in Kafka 0.11 (2017); since Kafka 3.0 producers enable idempotence and acks=all by default.",
+              "estimatedMinutes": 30,
               "epistemicType": "mechanistic-systems",
               "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.2.compaction-manifest-management"
+                "topic.5.1.offsets-and-delivery-semantics"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "5.2",
+          "title": "Stream Processing: Time, Windows and State",
+          "description": "Computing over unbounded data correctly: event time versus processing time, window types, watermarks and late data, fault-tolerant state with checkpoints, end-to-end exactly-once sinks, and streaming joins.",
+          "topics": [
+            {
+              "topicId": "topic.5.2.event-time-vs-processing-time",
+              "title": "Event Time versus Processing Time",
+              "understandSpec": "Event time is when something happened; processing time is when the system sees it. Network delays, mobile clients reconnecting and backfills make the two diverge, so aggregations keyed on processing time give different answers on every replay while event-time results are reproducible.",
+              "signOffGate": "Given 10 click events with event and arrival timestamps, compute per-minute counts by processing time and by event time, and explain which a billing system should use and what replaying the stream does to each.",
+              "misconception": "Events arrive roughly in the order they happened. Mobile clients can deliver events hours late after reconnecting, so arrival order is a poor proxy for event order.",
+              "realWorldExample": "Google's Dataflow Model paper (Akidau et al., 2015), the basis of Apache Beam, made event time versus processing time the central distinction in stream processing.",
+              "estimatedMinutes": 20,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.5.1.exactly-once-semantics-kafka"
               ]
             },
             {
-              "topicId": "topic.4.2.disaster-recovery-for-lakes",
-              "title": "Disaster Recovery for Lakes",
-              "understandSpec": "how disaster Recovery for Lakes works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 65,
+              "topicId": "topic.5.2.windowed-aggregations",
+              "title": "Tumbling, Sliding and Session Windows",
+              "understandSpec": "Windows bound infinite streams for aggregation: tumbling windows are fixed and non-overlapping, sliding (hopping) windows overlap so each event lands in several windows, and session windows close after a gap of inactivity, so their boundaries depend on the data.",
+              "signOffGate": "Assign a given sequence of user events to 5-minute tumbling windows, 10-minute windows sliding every 5 minutes, and session windows with a 3-minute gap, and choose the window type for 'average session length per user'.",
+              "misconception": "Sliding windows are just smaller tumbling windows. Each event belongs to several overlapping sliding windows, multiplying state and output volume by window size divided by slide.",
+              "realWorldExample": "Flink, Kafka Streams and Spark Structured Streaming all provide these window types; product analytics session metrics are typically computed with session windows.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.5.2.event-time-vs-processing-time"
+              ]
+            },
+            {
+              "topicId": "topic.5.2.watermarks-late-data",
+              "title": "Watermarks and Late Data",
+              "understandSpec": "A watermark asserts that no events older than time t are expected, letting event-time windows close and emit results. A tight watermark gives low latency but drops more late events; a loose one waits longer. Allowed lateness and side outputs decide what happens to data arriving after the watermark.",
+              "signOffGate": "With a bounded-out-of-orderness watermark of 30 seconds, trace which events in a given stream are assigned to their window, which trigger updated results under 2 minutes of allowed lateness, and which go to a late-data side output.",
+              "misconception": "A watermark guarantees no event will arrive later. It is a heuristic estimate; real late events still arrive and must be dropped, updated into results or routed elsewhere.",
+              "realWorldExample": "Flink's WatermarkStrategy.forBoundedOutOfOrderness and Spark Structured Streaming's withWatermark implement this; mobile analytics routinely sees events arriving hours late after devices reconnect.",
+              "estimatedMinutes": 30,
               "epistemicType": "mechanistic-systems",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.4.2.multi-region-replication-lag"
+                "topic.5.2.windowed-aggregations"
+              ]
+            },
+            {
+              "topicId": "topic.5.2.stateful-processing-and-checkpoints",
+              "title": "Stateful Processing and Checkpoints",
+              "understandSpec": "Windows, joins and deduplication keep state per key, often in RocksDB. Flink snapshots state consistently with checkpoint barriers flowing through the dataflow, an asynchronous variant of the Chandy-Lamport algorithm, and on failure restores the last checkpoint and rewinds Kafka offsets to match.",
+              "signOffGate": "Trace a checkpoint barrier through a source, keyed aggregation and sink with two parallel inputs, show where alignment buffers records, and explain how a crash after the checkpoint is recovered without double-counting state.",
+              "misconception": "Restoring from a checkpoint replays nothing, so outputs are never duplicated. State is exactly-once, but records processed after the last checkpoint are replayed and re-emitted unless the sink is transactional or idempotent.",
+              "realWorldExample": "Flink's asynchronous barrier snapshotting (Carbone et al., 2015) underpins large streaming deployments; unaligned checkpoints were added in Flink 1.11 to avoid barrier stalls under backpressure.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.5.2.watermarks-late-data"
+              ]
+            },
+            {
+              "topicId": "topic.5.2.end-to-end-exactly-once-sinks",
+              "title": "End-to-End Exactly-Once: Transactional and Idempotent Sinks",
+              "understandSpec": "Exactly-once output needs the sink to cooperate: either writes are idempotent (upsert by key) so replays are harmless, or the sink participates in two-phase commit, with pre-committed writes made visible only when the checkpoint completes. Transactional sinks add latency equal to the checkpoint interval.",
+              "signOffGate": "Choose a sink strategy for writing aggregated metrics to Postgres and to a Kafka topic from Flink, justify idempotent upsert versus two-phase commit for each, and predict the visible output latency with 60-second checkpoints.",
+              "misconception": "Exactly-once is a property of the stream processor. It is end-to-end only when sources are replayable and sinks are idempotent or transactional; one non-transactional sink breaks it.",
+              "realWorldExample": "Flink's Kafka sink uses two-phase commit, and Flink's documentation warns that its producer transaction timeout must not exceed the broker's transaction.max.timeout.ms, which defaults to 15 minutes.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.5.2.stateful-processing-and-checkpoints"
+              ]
+            },
+            {
+              "topicId": "topic.5.2.streaming-joins",
+              "title": "Stream-Stream and Stream-Table Joins",
+              "understandSpec": "Stream-stream joins must buffer both sides until a match can no longer arrive, so they need time bounds to keep state finite. Stream-table joins enrich events with the current or as-of-event-time version of a slowly changing table, which matters when the table updates after the event.",
+              "signOffGate": "Implement an interval join between ad impressions and clicks where clicks within 30 minutes count, estimate state size at 20,000 impressions per second, and choose between a current and a temporal join for enriching orders with prices.",
+              "misconception": "Joining two streams works like joining two tables. Without time bounds the join must keep every record forever, and its state grows until the job fails.",
+              "realWorldExample": "Ad attribution at online advertising platforms joins impression and click streams within time bounds; Flink SQL offers interval joins and temporal table joins for as-of enrichment.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.5.2.stateful-processing-and-checkpoints"
               ]
             }
           ]
         },
         {
           "clusterNumber": 3,
-          "code": "4.3",
-          "title": "Production Case Studies",
-          "description": "Production Case Studies within Advanced Data Systems: core mechanisms, failure modes, and trade-offs.",
+          "code": "5.3",
+          "title": "Change Data Capture",
+          "description": "Streaming the changes of operational databases into analytics: log-based capture, applying change streams to lakehouse tables, and the outbox pattern that avoids dual writes.",
           "topics": [
             {
-              "topicId": "topic.4.3.clickstream-lake-at-scale",
-              "title": "Clickstream Lake at Scale",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for clickstream Lake at Scale",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 55,
+              "topicId": "topic.5.3.change-data-capture",
+              "title": "Log-Based Change Data Capture",
+              "understandSpec": "Log-based CDC reads the database's replication log (MySQL binlog, Postgres WAL via logical decoding) to emit every insert, update and delete in commit order with low source load. It needs an initial snapshot, careful schema-change handling, and monitoring of the replication slot it holds.",
+              "signOffGate": "Set up Debezium on Postgres for an orders table: list the database settings, describe the snapshot-then-stream sequence, and diagnose why the database disk fills up after the connector is stopped for a weekend.",
+              "misconception": "Polling with updated_at is equivalent to CDC. Polling misses hard deletes and intermediate updates between polls, and adds query load, while log-based CDC captures every committed change.",
+              "realWorldExample": "Debezium is the standard open-source CDC platform on Kafka Connect; an inactive Postgres replication slot retains WAL indefinitely, a well-known cause of full disks on primaries.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.1.partitioning-incremental-loads",
+                "topic.5.1.offsets-and-delivery-semantics"
+              ]
+            },
+            {
+              "topicId": "topic.5.3.cdc-upserts-into-lakehouse",
+              "title": "Applying CDC Streams to Lakehouse Tables",
+              "understandSpec": "A CDC stream becomes a queryable table by deduplicating each micro-batch to the latest change per key by log sequence number, then MERGE-ing inserts, updates and deletes into the target. Out-of-order batches, missing deletes and file churn from frequent merges are the usual problems.",
+              "signOffGate": "Write the MERGE that applies a micro-batch containing an insert, two updates and a delete for the same key, using the log sequence number to pick the winning change, and explain what breaks if batches are applied out of order.",
+              "misconception": "Appending CDC events to a table gives you the current state. An append-only change log needs deduplication and delete handling before it represents the source table's current rows.",
+              "realWorldExample": "Databricks' APPLY CHANGES INTO and Iceberg MERGE with merge-on-read are common ways to mirror operational databases into the lakehouse, often paired with periodic compaction.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.5.3.change-data-capture",
+                "topic.3.3.copy-on-write-vs-merge-on-read"
+              ]
+            },
+            {
+              "topicId": "topic.5.3.transactional-outbox",
+              "title": "The Transactional Outbox and Dual Writes",
+              "understandSpec": "A service that writes to its database and separately publishes to Kafka can fail between the two, leaving them inconsistent. The outbox pattern writes the event to an outbox table in the same transaction as the business change, and CDC publishes it, giving atomicity without distributed transactions.",
+              "signOffGate": "Show the failure sequence that leaves an order saved but its OrderCreated event never published under dual writes, then redesign it with an outbox table and Debezium, stating the delivery guarantee consumers receive.",
+              "misconception": "Publishing to Kafka right after the database commit is safe enough. A crash or network failure between the two steps leaves the systems permanently inconsistent with no record of what was missed.",
+              "realWorldExample": "Debezium ships an outbox event router for this pattern; it is widely used in microservice architectures to publish domain events reliably without two-phase commit.",
+              "estimatedMinutes": 25,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.2.disaster-recovery-for-lakes"
+                "topic.5.3.change-data-capture"
               ]
-            },
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 6,
+      "title": "Data Quality, Contracts and Governance",
+      "description": "Keeps a growing platform trustworthy and lawful: automated quality checks, producer-owned contracts and schema compatibility, safe publishing patterns, access control for sensitive data, deletion obligations and lineage.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "6.1",
+          "title": "Data Quality and Contracts",
+          "description": "Catching bad data before consumers do: testing freshness, volume and distributions, contracts between producing and consuming teams, schema registry compatibility rules, and write-audit-publish.",
+          "topics": [
             {
-              "topicId": "topic.4.3.fraud-feature-pipelines",
-              "title": "Fraud Feature Pipelines",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for fraud Feature Pipelines",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 70,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.6.1.data-quality-checks",
+              "title": "Data Quality Checks: Freshness, Volume and Distribution",
+              "understandSpec": "Quality checks assert expectations about tables: freshness, row volume, schema, uniqueness, referential integrity and value distributions. Blocking checks stop bad data from publishing, while monitoring checks alert; thresholds must reflect seasonality or they page on every weekend.",
+              "signOffGate": "Write checks for a daily orders table covering freshness by 06:00, row count within an expected range for the weekday, unique order_id, non-null amounts and currency in an allowed set, and classify each as blocking or warning.",
+              "misconception": "Schema validation is enough to guarantee good data. A table can match its schema perfectly while missing half its rows, duplicating a day or carrying amounts in the wrong currency.",
+              "realWorldExample": "Unity Software disclosed in 2022 that ingesting bad data from a large customer degraded its ad-targeting models, with an estimated revenue impact of around $110 million.",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.4.3.clickstream-lake-at-scale"
+                "topic.1.2.retries-alerting-in-pipelines",
+                "topic.2.2.sql-transformations-with-dbt"
               ]
             },
             {
-              "topicId": "topic.4.3.billing-metering-accuracy",
-              "title": "Billing Metering Accuracy",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for billing Metering Accuracy",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 65,
+              "topicId": "topic.6.1.producer-consumer-contracts",
+              "title": "Data Contracts between Producers and Consumers",
+              "understandSpec": "A data contract is an explicit, versioned agreement owned by the producing team about a dataset's schema, semantics, quality guarantees and freshness. Enforced in the producer's CI and at ingestion, it moves breakage from downstream dashboards to the upstream pull request that caused it.",
+              "signOffGate": "Write a data contract for an order_events stream covering fields, types, semantics of status values, freshness SLO and change policy, then decide how a producer renaming a field is caught before deploy.",
+              "misconception": "Data contracts are just schemas. A schema says nothing about meaning, units, completeness or who is accountable when it changes; contracts add semantics and ownership.",
+              "realWorldExample": "PayPal published the data contract template that became the basis of the Open Data Contract Standard; GoCardless and others have written about enforcing contracts in producer CI.",
+              "estimatedMinutes": 25,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.3.fraud-feature-pipelines"
+                "topic.6.1.data-quality-checks"
               ]
             },
             {
-              "topicId": "topic.4.3.experimentation-data-platforms",
-              "title": "Experimentation Data Platforms",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for experimentation Data Platforms",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 60,
+              "topicId": "topic.6.1.schema-registry-compatibility",
+              "title": "Schema Registries and Compatibility Modes",
+              "understandSpec": "A schema registry versions the Avro, Protobuf or JSON schemas of a topic and rejects incompatible changes. BACKWARD compatibility (new readers can read old data) requires upgrading consumers first; FORWARD (old readers can read new data) requires upgrading producers first; FULL requires both.",
+              "signOffGate": "For an Avro schema change that adds a required field and another that removes an optional field, determine which compatibility modes accept each, fix the incompatible change, and state the deployment order of producers and consumers.",
+              "misconception": "Adding a field is always a safe change. Adding a field without a default breaks backward compatibility because new readers cannot fill it when reading old records.",
+              "realWorldExample": "Confluent Schema Registry defaults to BACKWARD compatibility; unregistered breaking changes to Kafka message formats are a common cause of consumer deserialisation outages.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.6.1.producer-consumer-contracts",
+                "topic.5.1.kafka-log-partitions-ordering"
+              ]
+            },
+            {
+              "topicId": "topic.6.1.write-audit-publish",
+              "title": "Write-Audit-Publish and Quarantine",
+              "understandSpec": "Write-audit-publish writes new data to a staging location or branch, runs quality checks against it, and atomically publishes only if they pass, so consumers never see bad data. Failed batches are quarantined for inspection rather than silently dropped or published.",
+              "signOffGate": "Implement write-audit-publish for a daily Iceberg table using a branch: write the steps for staging, auditing and fast-forwarding main, and specify what happens to a batch failing the uniqueness check.",
+              "misconception": "Running tests after publishing is just as good. By the time a post-publish test fails, dashboards, ML features and reverse-ETL syncs may already have consumed the bad data.",
+              "realWorldExample": "Netflix popularised write-audit-publish on Iceberg; Iceberg branches and the WAP id feature, and lakeFS branches, provide the isolated staging it needs.",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.6.1.data-quality-checks",
+                "topic.3.3.time-travel-and-snapshot-expiry"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "6.2",
+          "title": "Governance, Privacy and Lineage",
+          "description": "Meeting security and legal obligations at platform scale: classifying and masking sensitive data, honouring deletion requests in immutable storage, and tracing lineage for impact analysis and audits.",
+          "topics": [
+            {
+              "topicId": "topic.6.2.pii-classification-masking",
+              "title": "Classifying, Masking and Controlling Access to Sensitive Data",
+              "understandSpec": "Sensitive columns are tagged by classification, then protected with role-based access, column masking policies, row access policies and tokenisation. Unsalted hashing of emails or phone numbers is not anonymisation, because a dictionary of known values reverses it.",
+              "signOffGate": "Design access controls for a customers table with email, phone, country and lifetime value: assign tags, write masking and row policies for support, analytics and finance roles, and explain why SHA-256 of email is still personal data.",
+              "misconception": "Hashing personal identifiers anonymises them. Low-entropy values such as emails and phone numbers can be recovered by hashing candidate lists, so hashed identifiers remain personal data under GDPR.",
+              "realWorldExample": "Snowflake masking and row access policies, BigQuery policy tags and Unity Catalog column masks implement this; the 2006 AOL search-log release showed how pseudonymised data can be re-identified.",
+              "estimatedMinutes": 25,
               "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.2.semantic-layer-and-metrics"
+              ]
+            },
+            {
+              "topicId": "topic.6.2.retention-deletion-pipelines",
+              "title": "Retention and Deletion in Immutable Storage",
+              "understandSpec": "Regulations such as GDPR's right to erasure require deleting a person's data from every copy, but lakehouse tables keep old snapshots and files. Deletion pipelines must delete rows, rewrite or compact affected files, expire snapshots, and reach derived tables and backups; crypto-shredding can make this tractable.",
+              "signOffGate": "Design the pipeline that honours an erasure request within 30 days across raw events, a Delta table with 30-day time travel, derived marts and Kafka topics, and prove the data is unrecoverable at the end.",
+              "misconception": "Running DELETE on the table fulfils a deletion request. Time travel, old snapshots, backups, compacted Kafka topics and derived tables still hold the data until they are purged too.",
+              "realWorldExample": "Delta Lake documentation pairs DELETE with VACUUM for GDPR compliance; crypto-shredding, encrypting each user's data with its own key and destroying the key on request, is the common alternative for immutable logs and backups.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.3.time-travel-and-snapshot-expiry",
+                "topic.6.2.pii-classification-masking"
+              ]
+            },
+            {
+              "topicId": "topic.6.2.data-lineage-catalogs",
+              "title": "Lineage and Data Catalogs",
+              "understandSpec": "Lineage records which jobs read and wrote which datasets, ideally down to columns, so teams can assess the impact of a change, find the root cause of bad data, and prove where regulated data flows. Catalogs combine lineage with ownership, documentation and discovery.",
+              "signOffGate": "Using a given lineage graph, find every dashboard affected by a bug in a staging model, identify which column-level paths carry an email field into marts, and decide who must approve the fix.",
+              "misconception": "Lineage can be documented by hand in a wiki. Manual diagrams are stale within weeks; useful lineage is emitted automatically by the tools that run the jobs.",
+              "realWorldExample": "OpenLineage (with Marquez) defines a standard lineage event emitted by Airflow, Spark and dbt; DataHub (from LinkedIn) and Amundsen (from Lyft) are open-source catalogs built on such metadata.",
+              "estimatedMinutes": 20,
+              "epistemicType": "mechanistic-systems",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.4.3.billing-metering-accuracy"
+                "topic.1.2.workflow-dag-design"
               ]
             }
           ]
         }
       ]
     }
-  ],
-  "totalEstimatedMinutes": 2245
+  ]
 }

@@ -18,21 +18,23 @@
     .animate-pulse-subtle { animation: pulse-subtle 2.5s infinite ease-in-out; }
     .interactive-element { transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
 
-    /* Dynamic Theme Variables (Standalone fallback + Dashboard theme override) */
-    :root {
-      --background: var(--theme-bg, #0f172a);
-      --foreground: var(--theme-text, #f8fafc);
-      --card: var(--theme-surface, #1e293b);
-      --card-border: var(--theme-surface-elevated, rgba(128, 128, 128, 0.2));
-      --border: var(--theme-border, rgba(128, 128, 128, 0.2));
-      --muted-foreground: var(--theme-text-muted, #94a3b8);
-      --primary: var(--theme-accent, #3b82f6);
-      --primary-hover: var(--theme-accent-hover, #2563eb);
-      --primary-fg: var(--theme-primary-fg, #ffffff);
+    /* Last-resort theme values. Zero specificity so the stamped theme block and the
+       dashboard injection always win; literal values because studio-core.css aliases
+       --theme-* to these names, and var() references back would form a cycle. */
+    :where(:root) {
+      --background: #0f172a;
+      --foreground: #f8fafc;
+      --card: #1e293b;
+      --card-border: #334155;
+      --border: #334155;
+      --muted-foreground: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-fg: #ffffff;
       --primary-container: #ffcc00;
       --on-primary-container: #1a1a1a;
-      --accent-badge: var(--theme-accent-soft, rgba(37, 99, 235, 0.1));
-      --accent-badge-text: var(--theme-accent, #3b82f6);
+      --accent-badge: rgba(37, 99, 235, 0.1);
+      --accent-badge-text: #3b82f6;
     }
 
     /* Scrollbar styling */

@@ -20,7 +20,7 @@ Conventional AI chat interfaces suffer from context amnesia across sessions and 
 
 The control plane cleanly separates cognitive tutoring from mechanical state tooling:
 - **4 Agentic Chat Commands**:
-  1. `/als-onboard`: Compiles arbitrary seeds (single topic, syllabus file, URL, or goal/JD prompt) or any of 16 curated domain starter packs + flagship `system-design` pack into a time-boxed causal DAG (`tiers -> clusters -> topics`) and calibrates `pedagogy-profile.json`.
+  1. `/als-onboard`: Compiles arbitrary seeds (single topic, syllabus file, URL, or goal/JD prompt) or any of 17 curated starter courses + flagship `system-design` pack into a time-boxed causal DAG (`tiers -> clusters -> topics`) and calibrates `pedagogy-profile.json`.
   2. `/als-teach [topic] [--brief | --full-depth]`: Resolves multi-layer custom instructions (`INSTRUCTIONS.md` + global rules + profile + telemetry drift) via `analyze_pedagogy.py`, crafts an offline interactive HTML lesson using one of 6 epistemic widget classes, and audits every build via `render-lesson.py --audit-only`.
   3. `/als-complete [proof]`: Runs conversational trade-off verification, appends a domain-adaptive record to `MASTERY-LOG.md`, synthesizes personal study notes, schedules SM-2 spaced-repetition cards, advances `CURSOR.md`, and commits a local Git checkpoint.
   4. `/als-review`: Walks due SM-2 cards, diagnoses recall gaps, and highlights weak invariants without modifying `CURSOR.md`.

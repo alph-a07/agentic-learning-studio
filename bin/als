@@ -22,6 +22,8 @@ SKILLS_DIR = REPO_ROOT / "skills"
 SCRIPTS_DIR = SKILLS_DIR / "als" / "scripts"
 RESOURCES_DIR = SKILLS_DIR / "als" / "resources"
 STARTER_PACKS_DIR = RESOURCES_DIR / "starter-packs"
+# Retired starter ids that keep working for existing scripts and docs.
+STARTER_ALIASES = {"algorithms-intuition": "dsa"}
 
 # When invoked via ~/.learning-studio/bin/als outside the repo tree, resolve
 # installed skills from ~/.learning-studio/skills/als.
@@ -295,7 +297,7 @@ def _ensure_workspace_skeleton(
                 "recommendedThemeId": theme_id,
                 "typographyPreset": "technical-sans",
                 "verificationMode": "practical-micro-task",
-                "masteryLogFormat": "adr",
+                "masteryLogFormat": "adr" if domain_pack == "system-design" else "pattern-card",
                 "notesDensity": "compact-scannable",
             },
             "epistemicOverrides": {},
@@ -398,7 +400,10 @@ def cmd_init(args: argparse.Namespace) -> int:
                 )
                 _register_workspace(workspace, course_title=title, track="system-design")
             return rc
-        generated = STARTER_PACKS_DIR / f"{args.starter}.json"
+        starter_id = STARTER_ALIASES.get(args.starter, args.starter)
+        if starter_id != args.starter:
+            print(f"Note: starter '{args.starter}' is now '{starter_id}'.")
+        generated = STARTER_PACKS_DIR / f"{starter_id}.json"
         if not generated.exists():
             print(f"Starter pack not found: {generated}", file=sys.stderr)
             return 1
@@ -591,6 +596,7 @@ def main() -> int:
     _starter_choices = sorted(p.stem for p in STARTER_PACKS_DIR.glob("*.json")) if STARTER_PACKS_DIR.exists() else []
     if _starter_choices and "system-design" not in _starter_choices:
         _starter_choices = ["system-design"] + _starter_choices
+    _starter_choices += [a for a, target in STARTER_ALIASES.items() if target in _starter_choices and a not in _starter_choices]
     _track_choices = ["full-mastery", "interview-sprint", "distributed-systems", "staff-architect", "mobile-offline"]
     _theme_choices = ["slate-clean", "editorial-paper", "midnight-neon", "nordic-frost", "warm-amber", "solarized-ink", "forest-zen"]
 

@@ -1,62 +1,89 @@
 {
-  "courseTitle": "Computer Networking Starter",
+  "courseTitle": "Computer Networks",
   "domainPack": "computer-networking",
+  "summary": "From frames to TCP, DNS and TLS, with the calculations exams ask: delays, windows, subnetting, congestion.",
+  "category": "cs-fundamentals",
+  "level": "intermediate",
+  "audience": "CS undergraduates in a Computer Networks course or preparing for GATE and placements, and developers debugging latency, DNS or TLS",
+  "outcomes": [
+    "Compute transmission, propagation and queuing delay, sliding-window link utilisation, and TCP throughput limits from the bandwidth-delay product",
+    "Subnet, allocate and aggregate IPv4 address blocks with CIDR and VLSM, and resolve forwarding decisions by longest prefix match",
+    "Trace protocol exchanges packet by packet: ARP, DHCP, DNS resolution, the TCP handshake and teardown, congestion-window evolution and the TLS 1.3 handshake",
+    "Run link-state and distance-vector routing by hand and explain how OSPF and BGP turn them into Internet routing, including how BGP fails",
+    "Diagnose real latency, DNS, MTU and certificate failures using traceroute, dig, openssl and packet captures"
+  ],
+  "prerequisites": [
+    "Binary and hexadecimal arithmetic",
+    "Basic probability (binomial and exponential) for statistical multiplexing and ALOHA",
+    "Reading short Python or C programs",
+    "Graphs and shortest paths at an introductory level (helpful, not required)"
+  ],
+  "syllabusAlignment": "Taught bottom-up in Tanenbaum & Wetherall order (5th ed.: Ch 1 introduction, Ch 2 physical layer, Ch 3 data link layer, Ch 4 MAC sublayer, Ch 5 network layer, Ch 6 transport, Ch 7 application, Ch 8 security), with every topic also mapped to Kurose & Ross, Computer Networking: A Top-Down Approach (8th ed.: Ch 1 networks and the Internet, Ch 6 link layer and LANs, Ch 7 wireless, Ch 4-5 network data and control planes, Ch 3 transport, Ch 2 application, Ch 8 security). Covers the full GATE CS Computer Networks syllabus: OSI and TCP/IP layering; packet, circuit and virtual-circuit switching; framing, error detection, MAC and Ethernet bridging; shortest-path, flooding, distance-vector and link-state routing; fragmentation, IPv4, CIDR, ARP, DHCP, ICMP and NAT; UDP, TCP, sockets, flow and congestion control; DNS, SMTP, HTTP, FTP and email.",
+  "totalEstimatedMinutes": 1970,
   "tiers": [
     {
       "tierNumber": 1,
-      "title": "Protocol Foundations",
-      "description": "Tier 1 of Computer Networking Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Foundations: How the Internet Is Built and Measured",
+      "description": "Sets up the vocabulary and the arithmetic used everywhere later: what the edge and core are, why the Internet is packet switched and layered, and how the four delay components and bottleneck throughput are calculated.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "1.1",
-          "title": "Naming & Addressing",
-          "description": "Naming & Addressing within Protocol Foundations: core mechanisms, failure modes, and trade-offs.",
+          "title": "Edge, Core, Switching and Layering",
+          "description": "Maps the physical Internet from home access links to tier-1 backbones, contrasts circuit and packet switching, and introduces the OSI and TCP/IP stacks and the cost of wrapping data in headers.",
           "topics": [
             {
-              "topicId": "topic.1.1.ip-addressing-subnetting",
-              "title": "IP Addressing & Subnetting",
-              "understandSpec": "how IP Addressing & Subnetting works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 30,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "topicId": "topic.1.1.network-edge-access-and-core",
+              "title": "Network Edge, Access Networks and the Core",
+              "understandSpec": "The Internet as hosts at the edge, access networks (DSL, cable, FTTH, Wi-Fi, cellular) that attach them, and a core mesh of routers run by tiered ISPs interconnected at IXPs; why large content providers now build private WANs and peer directly, flattening the old tier-1 hierarchy.",
+              "signOffGate": "Given a laptop on home Wi-Fi streaming from a large video service, label every element on the path as edge, access or core, name where traffic most likely changes networks (ISP tier, IXP or private peering), and identify the probable bottleneck hop.",
+              "misconception": "The Internet is one network that someone owns. It is tens of thousands of independently run networks (autonomous systems) that exchange traffic through paid transit and settlement-free peering.",
+              "realWorldExample": "Netflix Open Connect and Google's edge caches sit inside access ISPs and at exchanges such as DE-CIX Frankfurt and AMS-IX, so most video traffic never crosses a tier-1 backbone.",
+              "estimatedMinutes": 20,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": []
             },
             {
-              "topicId": "topic.1.1.dns-resolution-caching",
-              "title": "DNS Resolution & Caching",
-              "understandSpec": "how DNS Resolution & Caching works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 25,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.1.1.ip-addressing-subnetting"
-              ]
-            },
-            {
-              "topicId": "topic.1.1.nat-port-translation",
-              "title": "NAT & Port Translation",
-              "understandSpec": "how NAT & Port Translation works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 40,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.1.1.dns-resolution-caching"
-              ]
-            },
-            {
-              "topicId": "topic.1.1.ipv6-transition-mechanisms",
-              "title": "IPv6 Transition Mechanisms",
-              "understandSpec": "how IPv6 Transition Mechanisms works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "topicId": "topic.1.1.circuit-vs-packet-switching",
+              "title": "Circuit, Packet and Virtual-Circuit Switching",
+              "understandSpec": "Circuit switching reserves a fixed share of every link (FDM or TDM slots) for a call, guaranteeing rate but wasting idle capacity; packet switching uses store-and-forward and statistical multiplexing, admitting more users at the cost of queuing delay and loss. Virtual circuits sit between: per-connection path setup with packet forwarding.",
+              "signOffGate": "On a 1 Mbps link where each user needs 100 kbps but is active only 10% of the time, compute how many users circuit switching supports and the probability that more than 10 of 35 packet-switched users are active at once; state which design suits a voice trunk.",
+              "misconception": "Packet switching is simply better. It wins for bursty data, but without reservation it cannot guarantee a rate or a delay bound, which is why telephony ran on circuits for a century.",
+              "realWorldExample": "The telephone network reserved a 64 kbps DS0 time slot per call end to end; VoIP shares links statistically, and MPLS label-switched paths in carrier networks are a modern form of virtual circuit.",
               "estimatedMinutes": 30,
-              "epistemicType": "mechanistic-systems",
+              "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.1.1.nat-port-translation"
+                "topic.1.1.network-edge-access-and-core"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.osi-vs-tcp-ip-layering",
+              "title": "OSI vs TCP/IP Layering",
+              "understandSpec": "Why networks are built as layers that each offer a service to the one above, how the seven OSI layers map onto the five-layer Internet stack (presentation and session fold into the application), and where real protocols such as TLS and ARP refuse to fit neatly into one layer.",
+              "signOffGate": "Classify a hub, a switch, a router, Ethernet, IP, TCP, UDP, HTTP, TLS, ARP and ICMP into OSI and TCP/IP layers, and justify where you put the two that straddle layer boundaries.",
+              "misconception": "The Internet runs the OSI model. OSI's protocols lost to TCP/IP; the seven-layer model survives mainly as shared vocabulary, as in 'Layer 7 load balancer'.",
+              "realWorldExample": "AWS sells a Network Load Balancer (layer 4, sees IPs and ports) and an Application Load Balancer (layer 7, routes on HTTP paths and headers); the layer number tells you which features each can offer.",
+              "estimatedMinutes": 20,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.1.network-edge-access-and-core"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.encapsulation-and-header-overhead",
+              "title": "Encapsulation and Header Overhead",
+              "understandSpec": "Each layer wraps the unit from above in its own header (segment, datagram, frame), and each peer reads only its own layer's header; fixed header costs (20 B TCP, 20 B IPv4, 18 B Ethernet plus preamble and inter-frame gap) cap goodput, especially for small payloads.",
+              "signOffGate": "Compute the fraction of wire bits that carry application data for a 1460-byte TCP payload over Ethernet, then for a 1-byte keystroke, counting the 64-byte minimum frame, 8-byte preamble and 12-byte inter-frame gap.",
+              "misconception": "Headers are negligible. For a 1-byte payload over TCP, IPv4 and Ethernet, about 99% of the bits on the wire are overhead, which is why Nagle's algorithm batches small writes.",
+              "realWorldExample": "VXLAN overlays used in Kubernetes and cloud VPCs add 50 bytes of outer headers, so a 1500-byte inner MTU needs a 1550-byte underlay or a smaller inner MTU, a frequent cause of mysterious stalls.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.1.osi-vs-tcp-ip-layering"
               ]
             }
           ]
@@ -64,111 +91,49 @@
         {
           "clusterNumber": 2,
           "code": "1.2",
-          "title": "Transport Protocols",
-          "description": "Transport Protocols within Protocol Foundations: core mechanisms, failure modes, and trade-offs.",
+          "title": "Delay, Loss and Throughput",
+          "description": "Derives transmission, propagation, processing and queuing delay, connects traffic intensity to loss and bufferbloat, and computes store-and-forward delay and bottleneck throughput across several hops.",
           "topics": [
             {
-              "topicId": "topic.1.2.tcp-handshake-flow-control",
-              "title": "TCP Handshake & Flow Control",
-              "understandSpec": "how TCP Handshake & Flow Control works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 20,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.1.1.ipv6-transition-mechanisms"
-              ]
-            },
-            {
-              "topicId": "topic.1.2.congestion-control-algorithms",
-              "title": "Congestion Control Algorithms",
-              "understandSpec": "how congestion Control Algorithms works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 30,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.1.2.tcp-handshake-flow-control"
-              ]
-            },
-            {
-              "topicId": "topic.1.2.udp-datagrams-quic-streams",
-              "title": "UDP Datagrams & QUIC Streams",
-              "understandSpec": "how UDP Datagrams & QUIC Streams works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 30,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.1.2.congestion-control-algorithms"
-              ]
-            },
-            {
-              "topicId": "topic.1.2.tls-1-3-handshake-optimization",
-              "title": "TLS 1.3 Handshake Optimization",
-              "understandSpec": "how TLS 1.3 Handshake Optimization works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 30,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.1.2.udp-datagrams-quic-streams"
-              ]
-            }
-          ]
-        },
-        {
-          "clusterNumber": 3,
-          "code": "1.3",
-          "title": "Link & Routing Basics",
-          "description": "Link & Routing Basics within Protocol Foundations: core mechanisms, failure modes, and trade-offs.",
-          "topics": [
-            {
-              "topicId": "topic.1.3.ethernet-switching-arp",
-              "title": "Ethernet Switching & ARP",
-              "understandSpec": "the intuition, formal core, and boundary cases of ethernet Switching & ARP",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 20,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.1.2.tls-1-3-handshake-optimization"
-              ]
-            },
-            {
-              "topicId": "topic.1.3.shortest-path-routing-intuition",
-              "title": "Shortest-Path Routing Intuition",
-              "understandSpec": "the intuition, formal core, and boundary cases of shortest-Path Routing Intuition",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 40,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.1.3.ethernet-switching-arp"
-              ]
-            },
-            {
-              "topicId": "topic.1.3.bgp-policy-basics",
-              "title": "BGP Policy Basics",
-              "understandSpec": "the intuition, formal core, and boundary cases of BGP Policy Basics",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 35,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.1.3.shortest-path-routing-intuition"
-              ]
-            },
-            {
-              "topicId": "topic.1.3.anycast-geo-routing",
-              "title": "Anycast & Geo Routing",
-              "understandSpec": "the intuition, formal core, and boundary cases of anycast & Geo Routing",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "topicId": "topic.1.2.four-components-of-nodal-delay",
+              "title": "Transmission, Propagation, Processing and Queuing Delay",
+              "understandSpec": "Nodal delay is d_proc + d_queue + d_trans + d_prop, where transmission delay L/R depends on packet size and link rate while propagation delay d/s depends only on distance and medium; which term dominates on a LAN, a long-haul fibre and a satellite hop.",
+              "signOffGate": "For a 1500-byte packet on a 10 Mbps link spanning 2000 km of fibre (2×10^8 m/s), compute transmission and propagation delay, then repeat at 10 Gbps and state which term now dominates and what that implies for buying more bandwidth.",
+              "misconception": "A faster link makes bits travel faster. Bandwidth shortens only the transmission time; propagation is fixed by the speed of light in the medium, roughly two-thirds of c in fibre.",
+              "realWorldExample": "A New York to London round trip cannot fall much below about 56 ms in fibre whatever the bandwidth, which is why trading firms paid for straighter transatlantic cables such as Hibernia Express to shave a few milliseconds.",
               "estimatedMinutes": 25,
               "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.1.3.bgp-policy-basics"
+                "topic.1.1.circuit-vs-packet-switching"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.queuing-delay-and-traffic-intensity",
+              "title": "Queuing Delay, Traffic Intensity and Packet Loss",
+              "understandSpec": "Traffic intensity La/R predicts queuing: negligible delay when small, delay growing without bound as it approaches 1, and an ever-growing queue above 1. Finite buffers turn overload into packet loss; oversized buffers turn it into latency instead.",
+              "signOffGate": "N packets of L bits arrive together at an idle link of rate R once every N·L/R seconds: derive the average queuing delay. Then compute the traffic intensity of 100 packets/s of 1500 B on a 1.5 Mbps link and predict the delay trend if load rises 20%.",
+              "misconception": "Delay rises in proportion to load. It is sharply nonlinear: moving from 80% to 95% utilisation can multiply queuing delay several times over, so links are run well below capacity.",
+              "realWorldExample": "Bufferbloat: home routers with very large buffers add hundreds of milliseconds of latency during an upload; active queue management such as fq_codel, the default in OpenWrt and many Linux distributions, fixes it.",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.2.four-components-of-nodal-delay"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.store-and-forward-and-end-to-end-throughput",
+              "title": "Store-and-Forward Delay and End-to-End Throughput",
+              "understandSpec": "A store-and-forward router must receive a whole packet before forwarding it, so P packets over N equal links take (N+P−1)·L/R; splitting a message into packets pipelines transmission across hops, and end-to-end throughput is set by the slowest (bottleneck) link.",
+              "signOffGate": "Compute the time to send a 1 MB message over 3 links of 10 Mbps as one message and as 1000-byte packets (ignore propagation and headers), then find the throughput of a flow crossing 100 Mbps, 1 Gbps and a 20 Mbps link shared equally by 4 flows.",
+              "misconception": "Throughput equals the access speed you pay for. It is the minimum rate along the whole path, so a fast fibre plan is capped by the server, a congested interconnect or the Wi-Fi hop.",
+              "realWorldExample": "Speed-test sites pick a nearby server so the access link is the bottleneck; the same line often downloads far slower from a distant server across a congested interconnect, because the bottleneck has moved.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.2.four-components-of-nodal-delay"
               ]
             }
           ]
@@ -177,61 +142,56 @@
     },
     {
       "tierNumber": 2,
-      "title": "The Modern Web",
-      "description": "Tier 2 of Computer Networking Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Physical and Data Link Layers",
+      "description": "Moves bits onto a medium and frames across a single link: signalling limits, framing, error detection and correction, sliding-window reliability, shared-medium access for Ethernet and Wi-Fi, and switched LANs. Taught first because every higher layer rides on these links.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "2.1",
-          "title": "HTTP Evolution",
-          "description": "HTTP Evolution within The Modern Web: core mechanisms, failure modes, and trade-offs.",
+          "title": "Physical Layer Essentials",
+          "description": "Covers what limits a channel's bit rate (Nyquist and Shannon), how line codes keep sender and receiver clocks aligned, and how FDM, TDM and WDM share one medium.",
           "topics": [
             {
-              "topicId": "topic.2.1.http-1-1-connection-reuse",
-              "title": "HTTP/1.1 Connection Reuse",
-              "understandSpec": "how HTTP/1.1 Connection Reuse works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 35,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.1.3.anycast-geo-routing"
-              ]
-            },
-            {
-              "topicId": "topic.2.1.http-2-multiplexing-hpack",
-              "title": "HTTP/2 Multiplexing & HPACK",
-              "understandSpec": "how HTTP/2 Multiplexing & HPACK works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 50,
-              "epistemicType": "mechanistic-systems",
+              "topicId": "topic.2.1.bandwidth-nyquist-and-shannon",
+              "title": "Bandwidth, Baud Rate, Nyquist and Shannon",
+              "understandSpec": "The difference between bandwidth in hertz, baud (symbols per second) and bit rate; Nyquist's noiseless limit 2B·log2(V) and Shannon's capacity B·log2(1+S/N) with S/N converted from decibels, and why adding signal levels stops helping once noise dominates.",
+              "signOffGate": "For a 3 kHz telephone channel, compute the Nyquist rate with binary and with 16-level signalling, then the Shannon capacity at 30 dB SNR, and state which limit binds for the 16-level case.",
+              "misconception": "Bandwidth and bit rate are the same thing. Bandwidth in Hz limits the symbol rate; the number of signal levels and the noise floor decide how many bits each symbol can carry.",
+              "realWorldExample": "V.34 dial-up modems reached 33.6 kbps, close to the Shannon limit of an analogue phone line; V.90 '56k' modems went further only because the ISP end was digital, removing one analogue conversion.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.2.1.http-1-1-connection-reuse"
+                "topic.1.1.osi-vs-tcp-ip-layering"
               ]
             },
             {
-              "topicId": "topic.2.1.http-3-over-quic",
-              "title": "HTTP/3 over QUIC",
-              "understandSpec": "how HTTP/3 over QUIC works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 40,
+              "topicId": "topic.2.1.line-coding-and-clock-recovery",
+              "title": "Line Coding: NRZ, NRZI, Manchester and 4B/5B",
+              "understandSpec": "Why bits are not sent as plain voltage levels: long runs of identical bits lose clock synchronisation and add DC bias. NRZ-L, NRZI, Manchester (a transition every bit, doubling the baud rate) and block codes such as 4B/5B and 8b/10b trade signalling rate for guaranteed transitions.",
+              "signOffGate": "Draw the NRZ-L, NRZI and Manchester waveforms for 10110001, then compute the baud rate needed to carry 100 Mbps with 4B/5B and 10 Mbps with Manchester.",
+              "misconception": "Manchester encoding is free reliability. Guaranteeing a mid-bit transition doubles the signalling rate, which is why faster Ethernets moved to denser block codes.",
+              "realWorldExample": "10BASE-T Ethernet uses Manchester (20 Mbaud for 10 Mbps); 100BASE-TX uses 4B/5B at 125 Mbaud with MLT-3; 1000BASE-X fibre uses 8b/10b, a 25% coding overhead.",
+              "estimatedMinutes": 25,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.2.1.http-2-multiplexing-hpack"
+                "topic.2.1.bandwidth-nyquist-and-shannon"
               ]
             },
             {
-              "topicId": "topic.2.1.websockets-server-push-patterns",
-              "title": "WebSockets & Server Push Patterns",
-              "understandSpec": "how webSockets & Server Push Patterns works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 35,
+              "topicId": "topic.2.1.multiplexing-and-transmission-media",
+              "title": "Multiplexing (FDM, TDM, WDM) and Transmission Media",
+              "understandSpec": "How one medium is shared: FDM splits frequency, synchronous TDM gives each source a fixed slot whether or not it has data, statistical TDM allocates slots on demand, and WDM puts many wavelengths on one fibre; plus why twisted pair, coax, fibre and radio differ in attenuation, bandwidth and noise immunity.",
+              "signOffGate": "Derive the 1.544 Mbps T1 rate from 24 voice channels sampled at 8 kHz with 8 bits per sample plus one framing bit per frame, and compute the fraction of capacity wasted when only 6 channels are active under synchronous TDM.",
+              "misconception": "TDM slots owned by idle sources get reused by busy ones. Only statistical TDM does that; synchronous TDM leaves the slot empty, the root inefficiency of circuit switching.",
+              "realWorldExample": "Modern submarine cables carry dozens of DWDM wavelengths per fibre pair at 100 Gbps or more each; T1 and E1 (2.048 Mbps, 32 slots) lines are the TDM heritage of the telephone network.",
+              "estimatedMinutes": 25,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.2.1.http-3-over-quic"
+                "topic.2.1.bandwidth-nyquist-and-shannon",
+                "topic.1.1.circuit-vs-packet-switching"
               ]
             }
           ]
@@ -239,55 +199,63 @@
         {
           "clusterNumber": 2,
           "code": "2.2",
-          "title": "CDNs & Caching",
-          "description": "CDNs & Caching within The Modern Web: core mechanisms, failure modes, and trade-offs.",
+          "title": "Framing and Error Control",
+          "description": "Shows how a receiver finds frame boundaries with stuffing, and compares parity, the Internet checksum, CRC and Hamming codes by which errors each detects or corrects and what it costs.",
           "topics": [
             {
-              "topicId": "topic.2.2.edge-caching-rules",
-              "title": "Edge Caching Rules",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind edge Caching Rules",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 40,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.2.1.websockets-server-push-patterns"
-              ]
-            },
-            {
-              "topicId": "topic.2.2.cache-control-semantics",
-              "title": "Cache-Control Semantics",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind cache-Control Semantics",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 50,
-              "epistemicType": "empirical-causal",
+              "topicId": "topic.2.2.framing-byte-and-bit-stuffing",
+              "title": "Framing: Byte Count, Byte Stuffing and Bit Stuffing",
+              "understandSpec": "How a receiver finds frame boundaries in a bit stream: a length field (fragile if corrupted), flag bytes with escape-byte stuffing, or the HDLC flag 01111110 with a 0 inserted after every five consecutive 1s, and the worst-case overhead each scheme adds.",
+              "signOffGate": "Apply HDLC bit stuffing to the payload 0111111011111100 and mark where the flags go; then byte-stuff a payload containing both FLAG and ESC bytes using PPP's 0x7E/0x7D scheme.",
+              "misconception": "A flag pattern inside the data simply ends the frame early and nothing can prevent it. Stuffing guarantees the flag never appears in the transmitted payload, and the receiver strips the stuffing.",
+              "realWorldExample": "PPP over serial and DSL links (RFC 1662) uses 0x7E flags with 0x7D escaping; HDLC and its descendants use bit stuffing; Ethernet sidesteps both with a preamble, start-frame delimiter and inter-frame gap.",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.2.2.edge-caching-rules"
+                "topic.2.1.line-coding-and-clock-recovery"
               ]
             },
             {
-              "topicId": "topic.2.2.stale-while-revalidate",
-              "title": "Stale-While-Revalidate",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind stale-While-Revalidate",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 50,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.2.2.cache-control-semantics"
-              ]
-            },
-            {
-              "topicId": "topic.2.2.pop-selection-latency",
-              "title": "PoP Selection & Latency",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind poP Selection & Latency",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 45,
-              "epistemicType": "empirical-causal",
+              "topicId": "topic.2.2.parity-and-internet-checksum",
+              "title": "Parity Bits and the Internet Checksum",
+              "understandSpec": "Single parity detects any odd number of flipped bits; two-dimensional parity can locate and correct a single error; the 16-bit one's-complement Internet checksum is cheap in software but blind to reordered 16-bit words and many multi-bit errors, so it backs up rather than replaces the link CRC.",
+              "signOffGate": "Compute the Internet checksum of the 16-bit words 0x4500, 0x0030, 0x4422 and 0x4000 with end-around carry, verify it as the receiver would, and show a word swap the checksum fails to detect.",
+              "misconception": "A matching checksum proves the data arrived intact. A one's-complement sum ignores word order, so swapped words or compensating bit errors pass undetected.",
+              "realWorldExample": "Every IPv4 router recomputes the header checksum because TTL changes per hop, and IPv6 dropped it entirely; Stone and Partridge (SIGCOMM 2000) found real corrupted packets slipping past TCP's checksum.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.2.2.stale-while-revalidate"
+                "topic.2.2.framing-byte-and-bit-stuffing"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.crc-polynomial-division",
+              "title": "Cyclic Redundancy Check (CRC)",
+              "understandSpec": "CRC treats bits as polynomial coefficients over GF(2): append r zeros, divide by an (r+1)-bit generator using XOR long division, and send the remainder. A good generator catches all single-bit errors, all odd-count errors when (x+1) is a factor, and every burst of length r or less.",
+              "signOffGate": "Compute the CRC for data 1101011111 with generator x^4 + x + 1 (10011), write the transmitted frame, then flip one bit and show that the receiver's remainder is non-zero.",
+              "misconception": "CRC protects against tampering. It is linear, so an attacker can modify data and patch the CRC trivially; integrity against adversaries needs a MAC or a signature.",
+              "realWorldExample": "Ethernet's 4-byte FCS is CRC-32 computed in NIC hardware; WEP Wi-Fi used a CRC-32 integrity check and was broken partly because bit-flips in the payload could be compensated in the CRC.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.2.2.parity-and-internet-checksum"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.hamming-codes-and-distance",
+              "title": "Hamming Distance and Hamming Codes",
+              "understandSpec": "Detecting d errors needs minimum code distance d+1 and correcting d needs 2d+1; Hamming codes put parity bits at power-of-two positions so the syndrome spells out the bad bit, needing r check bits with 2^r ≥ m + r + 1; and when forward error correction beats retransmission.",
+              "signOffGate": "Encode the data bits 1011 as a Hamming(7,4) codeword with even parity, flip bit 6, compute the syndrome that locates it, then find how many check bits a 32-bit data word needs.",
+              "misconception": "Error correction is always better than detection. On low-error wired links, detecting and retransmitting costs fewer bits; correction pays where errors are frequent or a retransmission is slow, as on radio links or in memory.",
+              "realWorldExample": "ECC server memory uses SECDED Hamming-style codes to fix single-bit flips and detect double flips; Wi-Fi and 5G use stronger LDPC codes because radio errors are common and a retransmission costs a round trip.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.2.crc-polynomial-division"
               ]
             }
           ]
@@ -295,55 +263,196 @@
         {
           "clusterNumber": 3,
           "code": "2.3",
-          "title": "Load Balancing",
-          "description": "Load Balancing within The Modern Web: core mechanisms, failure modes, and trade-offs.",
+          "title": "Flow Control and Sliding-Window ARQ",
+          "description": "Builds reliability over a lossy link from stop-and-wait to Go-Back-N and Selective Repeat, and computes the window and sequence-number space that a given bandwidth and propagation delay require.",
           "topics": [
             {
-              "topicId": "topic.2.3.l4-vs-l7-balancing",
-              "title": "L4 vs L7 Balancing",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for L4 vs L7 Balancing",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 40,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
-              "prerequisiteTopicIds": [
-                "topic.2.2.pop-selection-latency"
-              ]
-            },
-            {
-              "topicId": "topic.2.3.health-checks-failover",
-              "title": "Health Checks & Failover",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for health Checks & Failover",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 35,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.2.3.l4-vs-l7-balancing"
-              ]
-            },
-            {
-              "topicId": "topic.2.3.consistent-hashing-for-stickiness",
-              "title": "Consistent Hashing for Stickiness",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for consistent Hashing for Stickiness",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 45,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
-              "prerequisiteTopicIds": [
-                "topic.2.3.health-checks-failover"
-              ]
-            },
-            {
-              "topicId": "topic.2.3.global-server-load-balancing",
-              "title": "Global Server Load Balancing",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for global Server Load Balancing",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "topicId": "topic.2.3.stop-and-wait-utilisation",
+              "title": "Stop-and-Wait ARQ and Link Utilisation",
+              "understandSpec": "Stop-and-wait sends one frame, waits for its ACK and retransmits on timeout; a 1-bit sequence number distinguishes a retransmission from a new frame when an ACK is lost. Utilisation is 1/(1+2a) with a = propagation time / transmission time, so it collapses on long or fast links.",
+              "signOffGate": "For a 1 Gbps link, 1000-byte frames and 15 ms one-way propagation, compute sender utilisation and throughput, then show what happens to utilisation when the link is upgraded to 10 Gbps.",
+              "misconception": "Upgrading the link speeds up stop-and-wait. Utilisation actually falls as bandwidth rises, because the sender spends an even larger share of each cycle idle, waiting for the ACK.",
+              "realWorldExample": "TFTP (RFC 1350) is lock-step stop-and-wait, so firmware pushed over a high-latency WAN with TFTP crawls; Kurose's rdt3.0 example gets 0.027% utilisation on a 1 Gbps cross-country link.",
               "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.2.four-components-of-nodal-delay",
+                "topic.2.2.framing-byte-and-bit-stuffing"
+              ],
+              "calculator": "link_efficiency"
+            },
+            {
+              "topicId": "topic.2.3.go-back-n",
+              "title": "Go-Back-N ARQ",
+              "understandSpec": "Go-Back-N allows up to N unacknowledged frames, uses cumulative ACKs and one timer for the oldest frame, and has the receiver discard any out-of-order frame, so one loss forces retransmission of everything sent after it: a simple receiver bought with wasted bandwidth under loss.",
+              "signOffGate": "Trace frames 0-9 sent with window 4 when frame 2 is lost once: list every frame transmitted, every ACK returned and the total transmissions, then give the largest legal window with 3-bit sequence numbers.",
+              "misconception": "A Go-Back-N receiver buffers frames that arrive after a gap. It discards them and re-acknowledges the last in-order frame; only the sender keeps a buffer.",
+              "realWorldExample": "TCP's cumulative ACK and single retransmission timer descend from Go-Back-N, though real TCP receivers keep out-of-order data; GATE regularly asks how many frames Go-Back-N resends after a given loss pattern.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.3.stop-and-wait-utilisation"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.selective-repeat",
+              "title": "Selective Repeat ARQ",
+              "understandSpec": "Selective Repeat acknowledges each frame individually, keeps a timer per frame and buffers out-of-order frames at the receiver, so only lost frames are resent; the price is receiver memory and a sequence space at least twice the window so old and new frames stay distinguishable.",
+              "signOffGate": "Trace the same frames 0-9, window 4, frame-2-lost scenario under Selective Repeat, compare total transmissions with Go-Back-N, and construct the all-ACKs-lost case that breaks a window of 3 with 2-bit sequence numbers.",
+              "misconception": "Selective Repeat can use any window up to the sequence space minus one, like Go-Back-N. If every ACK is lost, the receiver cannot tell an old retransmission from a new frame unless the window is at most half the space.",
+              "realWorldExample": "TCP's SACK option (RFC 2018) lets the receiver report non-contiguous blocks so the sender resends only the holes, bringing Selective Repeat behaviour to TCP; QUIC ACK frames carry ranges natively.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.3.go-back-n"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.window-size-and-sequence-numbers",
+              "title": "Sizing the Window and the Sequence Number Space",
+              "understandSpec": "A sliding window keeps the pipe full when W ≥ 1 + 2a frames, giving utilisation min(1, W/(1+2a)); the sequence field must then satisfy W ≤ 2^k − 1 for Go-Back-N and W ≤ 2^(k−1) for Selective Repeat, tying link geometry directly to header size.",
+              "signOffGate": "For a 1 Mbps geostationary satellite link (270 ms one-way) with 1000-byte frames, compute the window needed for full utilisation, the minimum sequence-number bits for Go-Back-N and for Selective Repeat, and the utilisation with a 7-frame window.",
+              "misconception": "A bigger window always raises throughput. Beyond 1 + 2a frames the link is already saturated, and extra outstanding frames only add buffering and retransmission cost.",
+              "realWorldExample": "TCP's 16-bit window field caps an unscaled window at 64 KB, far too small for satellite or transcontinental paths, which is why RFC 7323 defines the window-scale option.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.3.selective-repeat"
+              ],
+              "calculator": "link_efficiency"
+            }
+          ]
+        },
+        {
+          "clusterNumber": 4,
+          "code": "2.4",
+          "title": "Medium Access Control: ALOHA, Ethernet and Wi-Fi",
+          "description": "Analyses how stations share one channel: ALOHA's throughput limits, CSMA/CD and the minimum Ethernet frame, binary exponential backoff, and why 802.11 must avoid collisions instead of detecting them.",
+          "topics": [
+            {
+              "topicId": "topic.2.4.pure-and-slotted-aloha",
+              "title": "Pure and Slotted ALOHA",
+              "understandSpec": "Random access without carrier sensing: pure ALOHA's vulnerable period of two frame times gives throughput S = G·e^(−2G), peaking at 1/(2e) ≈ 18.4%; slotting halves the vulnerable period to S = G·e^(−G), peaking at 1/e ≈ 36.8% at G = 1, at the cost of clock synchronisation.",
+              "signOffGate": "Derive the peak efficiencies of pure and slotted ALOHA, then for N stations each sending in a slot with probability p, compute the success probability for N = 10, p = 0.1 and the p that maximises it.",
+              "misconception": "Slotted ALOHA eliminates collisions because everyone starts on a slot boundary. It removes only partial overlaps; two stations picking the same slot still collide completely.",
+              "realWorldExample": "ALOHAnet linked Hawaiian islands by packet radio in 1971 and inspired Ethernet; cellular random-access channels and RFID tag arbitration still use slotted-ALOHA-style contention.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.1.multiplexing-and-transmission-media"
+              ]
+            },
+            {
+              "topicId": "topic.2.4.csma-cd-and-minimum-frame-size",
+              "title": "CSMA/CD and the Minimum Frame Size",
+              "understandSpec": "Carrier sense cannot prevent collisions because a station hears another only after the propagation delay; collision detection aborts and jams early, but only if the sender is still transmitting when the collision returns, so a frame must last at least 2·Tprop, giving L_min = 2·Tprop·R.",
+              "signOffGate": "Compute the minimum frame size for a 1 Gbps CSMA/CD network with a 1 km cable and signal speed 2×10^8 m/s, then explain how 10 Mbps Ethernet's 64-byte minimum and 512-bit slot time follow from its maximum span.",
+              "misconception": "Listening before transmitting prevents collisions. Two stations can both sense an idle medium within one propagation delay of each other and collide anyway.",
+              "realWorldExample": "Gigabit half-duplex Ethernet needed carrier extension to a 512-byte slot to keep collision detection working; modern full-duplex switched Ethernet has no shared medium, so CSMA/CD never runs.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.4.pure-and-slotted-aloha"
+              ]
+            },
+            {
+              "topicId": "topic.2.4.ethernet-frame-and-exponential-backoff",
+              "title": "Ethernet Frames and Binary Exponential Backoff",
+              "understandSpec": "The Ethernet II frame (preamble and SFD, destination and source MAC, EtherType, 46-1500 B payload, CRC-32 FCS: 64-1518 B excluding preamble), padding for short payloads, and backoff after the nth collision choosing K from 0 to 2^min(n,10) − 1 slot times, giving up after 16 attempts.",
+              "signOffGate": "Compute the padding and total frame size for a 20-byte IP packet, the maximum efficiency for 1500-byte payloads counting preamble and inter-frame gap, and the probability that two stations collide again right after their second collision.",
+              "misconception": "After a collision every station waits a fixed time and retries. The wait is random and its range doubles with each collision, spreading retries out as contention grows.",
+              "realWorldExample": "EtherType 0x0800 marks IPv4, 0x86DD IPv6 and 0x0806 ARP; data-centre and storage networks enable 9000-byte jumbo frames to cut per-frame overhead, which fails silently if one hop keeps a 1500-byte MTU.",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.4.csma-cd-and-minimum-frame-size"
+              ]
+            },
+            {
+              "topicId": "topic.2.4.csma-ca-and-hidden-terminals",
+              "title": "CSMA/CA, Hidden Terminals and RTS/CTS",
+              "understandSpec": "Why 802.11 avoids rather than detects collisions: a radio cannot hear others while transmitting, and hidden terminals cannot hear each other at all. DIFS, a random backoff that counts down only while the channel is idle, link-layer ACKs after SIFS and optional RTS/CTS reservation replace collision detection.",
+              "signOffGate": "Stations A and C are both in range of access point B but not of each other: trace what happens when both send a large frame under plain CSMA/CA and then with RTS/CTS, and explain why 802.11 needs a link-layer ACK when Ethernet does not.",
+              "misconception": "Wi-Fi uses CSMA/CD just like Ethernet. Wireless stations cannot detect a collision while sending, so 802.11 relies on collision avoidance plus explicit acknowledgements.",
+              "realWorldExample": "A Wi-Fi link showing a 1200 Mbps PHY rate typically delivers well under that in TCP goodput because of contention, backoff, ACKs and headers; RTS/CTS is usually enabled only above a frame-size threshold.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.4.csma-cd-and-minimum-frame-size"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 5,
+          "code": "2.5",
+          "title": "Switched LANs, ARP and Wi-Fi Infrastructure",
+          "description": "Connects hosts within one LAN: resolving IP to MAC addresses with ARP, how switches learn and flood, splitting broadcast domains with VLANs, and how access points bridge 802.11 to Ethernet.",
+          "topics": [
+            {
+              "topicId": "topic.2.5.arp-address-resolution",
+              "title": "ARP: Mapping IP Addresses to MAC Addresses",
+              "understandSpec": "Why a frame needs a MAC address even though the packet carries an IP address: ARP broadcasts a who-has request and caches the unicast reply; a host ARPs only for destinations on its own subnet and otherwise for its default gateway; gratuitous ARP announces changes and nothing is authenticated.",
+              "signOffGate": "Host 192.168.1.10/24 sends a packet to 192.168.1.20 and then to 8.8.8.8 with an empty ARP cache: list each ARP request's target IP, and the destination MAC and IP of the frame that finally carries each packet.",
+              "misconception": "ARP finds the MAC address of the remote server. A host never learns remote MACs; for off-subnet traffic it resolves the default gateway, and each router re-frames the packet for the next link.",
+              "realWorldExample": "ARP spoofing on shared Wi-Fi lets an attacker claim the gateway's IP and intercept traffic (arpspoof, Ettercap); keepalived and VRRP send gratuitous ARP to move a virtual IP to the standby during failover.",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.4.ethernet-frame-and-exponential-backoff",
+                "topic.1.1.encapsulation-and-header-overhead"
+              ]
+            },
+            {
+              "topicId": "topic.2.5.switch-mac-learning",
+              "title": "Switches, MAC Learning and Broadcast Domains",
+              "understandSpec": "A switch learns source-MAC-to-port mappings, forwards known unicast out of one port, floods unknown and broadcast frames, and ages entries out; this gives each port its own collision domain but leaves one broadcast domain, and a loop becomes a broadcast storm unless the Spanning Tree Protocol blocks a link.",
+              "signOffGate": "On an empty 4-port switch with hosts A to D, trace the table and the ports each frame leaves for A→B, B→A, C→A, D→broadcast and A→C; then state what happens if a cable joins two ports of the same switch with STP disabled.",
+              "misconception": "A switch splits the broadcast domain like a router does. Every port still receives broadcasts and unknown-unicast floods; only VLANs or a router create separate broadcast domains.",
+              "realWorldExample": "MAC-flooding tools such as macof fill the switch table so it floods every frame like a hub, exposing traffic; port-security limits and STP loop protection exist for exactly these failures.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.5.arp-address-resolution"
+              ]
+            },
+            {
+              "topicId": "topic.2.5.vlans-and-802-1q",
+              "title": "VLANs and 802.1Q Trunking",
+              "understandSpec": "VLANs partition one switched network into separate broadcast domains; access ports carry one VLAN untagged while trunk ports insert a 4-byte 802.1Q tag with a 12-bit VLAN ID (4094 usable), and traffic between VLANs must pass through a router or layer-3 switch.",
+              "signOffGate": "Design VLANs for a floor with staff PCs, guest Wi-Fi and IP phones on two switches joined by one trunk: label each port access or trunk, give the maximum tagged frame size, and name the device that lets guests reach the internet but not staff hosts.",
+              "misconception": "Hosts on different VLANs of the same switch can talk because they share hardware. VLANs are separate layer-2 networks whose traffic meets only at a layer-3 hop where policy applies.",
+              "realWorldExample": "The 12-bit VLAN ID was too small for multi-tenant clouds, so VXLAN introduced a 24-bit identifier (about 16 million segments) carried over UDP; double-tagging attacks exploit a misconfigured native VLAN.",
+              "estimatedMinutes": 25,
               "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.5.switch-mac-learning"
+              ]
+            },
+            {
+              "topicId": "topic.2.5.wifi-bss-addressing-and-roaming",
+              "title": "802.11 Architecture, Frame Addressing and Roaming",
+              "understandSpec": "An 802.11 BSS is a set of stations associated with an access point that bridges to Ethernet; stations find APs through beacons or probes on non-overlapping channels; data frames carry three addresses (receiver, transmitter and router or final destination); roaming between APs on one subnet keeps the IP because switches relearn the MAC.",
+              "signOffGate": "For a packet from wireless host H1 through access point AP1 to router R1 and the reply, fill in address 1, 2 and 3 of each 802.11 frame and the source and destination MAC of the Ethernet frame on the AP's wired side.",
+              "misconception": "An access point is a router. It is a link-layer bridge between 802.11 and Ethernet; the host's default gateway is still the router behind it.",
+              "realWorldExample": "Enterprise Wi-Fi plans 2.4 GHz cells on channels 1, 6 and 11 because they do not overlap; 802.11r fast transition shortens roaming handoffs so voice calls survive moving between access points.",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.2.3.consistent-hashing-for-stickiness"
+                "topic.2.5.switch-mac-learning",
+                "topic.2.4.csma-ca-and-hidden-terminals"
               ]
             }
           ]
@@ -352,61 +461,56 @@
     },
     {
       "tierNumber": 3,
-      "title": "Network Operations",
-      "description": "Tier 3 of Computer Networking Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Network Layer: IP and the Data Plane",
+      "description": "Moves packets across many links: the IPv4 datagram and fragmentation, what happens inside a router, address planning with CIDR and VLSM, longest prefix match, and the supporting protocols DHCP, NAT, ICMP and IPv6.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "3.1",
-          "title": "Diagnostics",
-          "description": "Diagnostics within Network Operations: core mechanisms, failure modes, and trade-offs.",
+          "title": "The IPv4 Datagram and the Router",
+          "description": "Separates per-packet forwarding from route computation, walks through router hardware and head-of-line blocking, decodes the IPv4 header field by field, and works fragmentation and path MTU discovery.",
           "topics": [
             {
-              "topicId": "topic.3.1.packet-capture-workflows",
-              "title": "Packet Capture Workflows",
-              "understandSpec": "the idiomatic pattern for packet Capture Workflows, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 40,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
+              "topicId": "topic.3.1.forwarding-routing-and-router-internals",
+              "title": "Forwarding vs Routing and Router Internals",
+              "understandSpec": "Forwarding is the per-packet data-plane action of moving a packet from input to output port in nanoseconds; routing is the control-plane computation of the table over milliseconds to seconds. Inside a router: input-port lookup, a switching fabric (memory, bus or crossbar), output queues, and head-of-line blocking at input queues.",
+              "signOffGate": "Classify TTL decrement, an OSPF shortest-path run, a forwarding-table lookup and BGP update processing as data or control plane; then identify the blocked packet when inputs 1 and 2 both hold a packet for output 3 and input 2's next packet wants idle output 1.",
+              "misconception": "A router runs its routing algorithm for each arriving packet. Routing runs in the background to build the forwarding table; the per-packet work is a table lookup done in hardware.",
+              "realWorldExample": "High-end routers do lookups in line-card ASICs and TCAM while a separate route processor runs BGP and OSPF; Google's B4 WAN moved the control plane to central SDN controllers programming OpenFlow-style tables.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.2.3.global-server-load-balancing"
+                "topic.1.2.store-and-forward-and-end-to-end-throughput",
+                "topic.1.1.encapsulation-and-header-overhead"
               ]
             },
             {
-              "topicId": "topic.3.1.traceroute-path-mtu",
-              "title": "Traceroute & Path MTU",
-              "understandSpec": "the idiomatic pattern for traceroute & Path MTU, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 50,
-              "epistemicType": "procedural-code",
+              "topicId": "topic.3.1.ipv4-header-fields",
+              "title": "The IPv4 Datagram Header",
+              "understandSpec": "The 20-60 byte IPv4 header: version, IHL in 32-bit words, DSCP/ECN, total length, identification, DF/MF flags, fragment offset, TTL, protocol number (1 ICMP, 6 TCP, 17 UDP), header checksum and addresses; which fields routers modify per hop and why that forces a checksum update.",
+              "signOffGate": "Read the header bytes 45 00 00 3c 1c 46 40 00 40 06 b1 e6 c0 a8 00 68 c0 a8 00 01: give the header length, total length, DF bit, TTL, transport protocol and dotted-quad source and destination.",
+              "misconception": "TTL is a lifetime in seconds. Every router decrements it by one, so in practice it is a hop limit that stops looping packets and makes traceroute possible.",
+              "realWorldExample": "Default initial TTLs differ by OS (64 on Linux and macOS, 128 on Windows), so the TTL in a capture hints at the sender's OS and hop distance; Wireshark decodes every field listed here.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.3.1.packet-capture-workflows"
+                "topic.3.1.forwarding-routing-and-router-internals"
               ]
             },
             {
-              "topicId": "topic.3.1.latency-loss-measurement",
-              "title": "Latency & Loss Measurement",
-              "understandSpec": "the idiomatic pattern for latency & Loss Measurement, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 60,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
-              "prerequisiteTopicIds": [
-                "topic.3.1.traceroute-path-mtu"
-              ]
-            },
-            {
-              "topicId": "topic.3.1.retransmission-analysis",
-              "title": "Retransmission Analysis",
-              "understandSpec": "the idiomatic pattern for retransmission Analysis, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 55,
-              "epistemicType": "procedural-code",
+              "topicId": "topic.3.1.fragmentation-and-path-mtu",
+              "title": "IP Fragmentation and Path MTU Discovery",
+              "understandSpec": "When a datagram exceeds the next link's MTU, an IPv4 router splits it into fragments whose data lengths are multiples of 8 bytes, sharing one identification value, with offsets in 8-byte units and MF set on all but the last; only the destination reassembles, so one lost fragment loses the datagram, and DF plus ICMP lets hosts discover the path MTU instead.",
+              "signOffGate": "Fragment a 4000-byte datagram (20-byte header, ID 777) onto a link with a 1500-byte MTU: give each fragment's total length, offset field and MF flag, then explain what happens if the DF bit is set.",
+              "misconception": "Routers reassemble fragments before forwarding them. Reassembly happens only at the destination host, and IPv6 routers never fragment at all.",
+              "realWorldExample": "Firewalls that drop ICMP 'fragmentation needed' create PMTUD black holes: the TCP handshake succeeds, then large segments vanish; PPPoE links (1492-byte MTU) work around this with TCP MSS clamping.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.3.1.latency-loss-measurement"
+                "topic.3.1.ipv4-header-fields"
               ]
             }
           ]
@@ -414,111 +518,132 @@
         {
           "clusterNumber": 2,
           "code": "3.2",
-          "title": "Network Security",
-          "description": "Network Security within Network Operations: core mechanisms, failure modes, and trade-offs.",
+          "title": "Addressing, Subnetting and Prefix Matching",
+          "description": "Takes IPv4 addressing from classful blocks to CIDR, with the subnetting, VLSM allocation, aggregation and longest-prefix-match calculations that dominate exam papers and real address plans.",
           "topics": [
             {
-              "topicId": "topic.3.2.tls-configuration-hardening",
-              "title": "TLS Configuration Hardening",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for TLS Configuration Hardening",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 55,
+              "topicId": "topic.3.2.classful-addressing",
+              "title": "Classful Addressing and Why It Failed",
+              "understandSpec": "Classes A (/8, leading 0), B (/16, leading 10), C (/24, leading 110), D (multicast, 1110) and E; special ranges such as 127.0.0.0/8 loopback and the RFC 1918 private blocks; and why fixed class sizes wasted addresses and exhausted class B space, forcing CIDR.",
+              "signOffGate": "Classify 10.1.2.3, 130.50.7.9, 200.1.1.1 and 224.0.0.5 by class and default mask, give the number of networks and usable hosts per network for classes A, B and C, and count the addresses wasted when a 2000-host company receives a class B.",
+              "misconception": "The first octet still decides an address's subnet mask today. Classes were abolished with CIDR in 1993; only the prefix length defines the network part.",
+              "realWorldExample": "Early whole-/8 allocations to organisations such as MIT, Ford and Apple (17.0.0.0/8) are part of why IPv4 ran out unevenly; IANA handed its last /8 blocks to the regional registries in 2011.",
+              "estimatedMinutes": 20,
               "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "recommendedWidget": "none-calm-reader",
               "prerequisiteTopicIds": [
-                "topic.3.1.retransmission-analysis"
+                "topic.3.1.ipv4-header-fields"
               ]
             },
             {
-              "topicId": "topic.3.2.ddos-mitigation-layers",
-              "title": "DDoS Mitigation Layers",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for DDoS Mitigation Layers",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 55,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.3.2.cidr-and-subnetting",
+              "title": "CIDR Notation and Subnetting",
+              "understandSpec": "CIDR writes a block as a.b.c.d/x where the first x bits are the network prefix; a /x block holds 2^(32−x) addresses and 2^(32−x) − 2 usable hosts after the network and broadcast addresses; subnetting borrows host bits to make equal smaller blocks, and ANDing with the mask tells whether two hosts share a subnet.",
+              "signOffGate": "Split 192.168.10.0/24 into 4 equal subnets, listing the network, broadcast and usable range of each, then decide whether 192.168.10.130/26 and 192.168.10.190/26 can communicate without a router.",
+              "misconception": "Every subnet loses exactly two addresses. RFC 3021 lets point-to-point links use a /31 with both addresses usable, and clouds often reserve more, so the usable count depends on context.",
+              "realWorldExample": "AWS reserves five addresses in every VPC subnet (network, router, DNS, one future-use address and broadcast), so a /28 yields 11 usable IPs; GATE sets a subnetting question almost every year.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.3.2.tls-configuration-hardening"
-              ]
+                "topic.3.2.classful-addressing"
+              ],
+              "calculator": "subnet"
             },
             {
-              "topicId": "topic.3.2.bgp-hijack-defense",
-              "title": "BGP Hijack Defense",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for BGP Hijack Defense",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 60,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "topicId": "topic.3.2.vlsm-address-planning",
+              "title": "VLSM: Variable-Length Subnet Planning",
+              "understandSpec": "Variable-length subnet masks size each subnet to its need instead of using one fixed mask; allocating the largest blocks first on boundaries aligned to their own size avoids overlaps and keeps leftover space contiguous for growth.",
+              "signOffGate": "Allocate 10.0.0.0/24 to subnets of 100, 50 and 25 hosts plus two point-to-point links: give each prefix, address range and dotted mask, and state how much contiguous space remains.",
+              "misconception": "Subnets can be handed out in the order requests arrive. A small block allocated first can misalign later large blocks, which must start on a multiple of their own size.",
+              "realWorldExample": "Kubernetes carves a per-node pod CIDR (commonly a /24) out of a cluster range, so an undersized cluster range caps the node count; enterprise IP plans and GATE problems both use largest-first VLSM.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.3.2.ddos-mitigation-layers"
-              ]
+                "topic.3.2.cidr-and-subnetting"
+              ],
+              "calculator": "subnet"
             },
             {
-              "topicId": "topic.3.2.zero-trust-network-access",
-              "title": "Zero Trust Network Access",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for zero Trust Network Access",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 45,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.3.2.supernetting-and-longest-prefix-match",
+              "title": "Supernetting, Route Aggregation and Longest Prefix Match",
+              "understandSpec": "Contiguous, aligned blocks can be advertised as one shorter prefix to shrink routing tables, so forwarding needs longest prefix match: the most specific matching entry wins, which lets a customer keep a more-specific route inside an aggregate. Lookups use tries in software and TCAM in hardware.",
+              "signOffGate": "Compute the single prefix that aggregates 200.23.16.0/24 through 200.23.23.0/24; then, with entries 200.23.16.0/21→A, 200.23.18.0/23→B and default→C, find the outgoing interface for 200.23.18.5, 200.23.20.1 and 200.24.0.1.",
+              "misconception": "The router uses the first matching entry, or the one with the lowest metric. Prefix length is compared first; a /24 beats a /22 regardless of table order.",
+              "realWorldExample": "In 2008 Pakistan Telecom announced 208.65.153.0/24, more specific than YouTube's /22, and longest prefix match pulled much of the world's YouTube traffic to Pakistan for about two hours.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.3.2.bgp-hijack-defense"
-              ]
+                "topic.3.2.vlsm-address-planning"
+              ],
+              "calculator": "subnet"
             }
           ]
         },
         {
           "clusterNumber": 3,
           "code": "3.3",
-          "title": "Programmable Networks",
-          "description": "Programmable Networks within Network Operations: core mechanisms, failure modes, and trade-offs.",
+          "title": "DHCP, NAT, ICMP and IPv6",
+          "description": "Covers the protocols that make IP usable: automatic configuration with DHCP, address sharing with NAT, error reporting and path discovery with ICMP, and what IPv6 changes and how networks migrate to it.",
           "topics": [
             {
-              "topicId": "topic.3.3.sdn-controllers-flow-tables",
-              "title": "SDN Controllers & Flow Tables",
-              "understandSpec": "the idiomatic pattern for SDN Controllers & Flow Tables, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 45,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
-              "prerequisiteTopicIds": [
-                "topic.3.2.zero-trust-network-access"
-              ]
-            },
-            {
-              "topicId": "topic.3.3.ebpf-packet-processing",
-              "title": "eBPF Packet Processing",
-              "understandSpec": "the idiomatic pattern for eBPF Packet Processing, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 55,
-              "epistemicType": "procedural-code",
+              "topicId": "topic.3.3.dhcp-dora",
+              "title": "DHCP: Discover, Offer, Request, Acknowledge",
+              "understandSpec": "How a host with no address obtains one: a broadcast Discover from 0.0.0.0 over UDP ports 67/68, then Offer, Request and Ack, with the lease renewed at half its lifetime; DHCP also delivers the mask, default gateway and DNS servers, and relay agents carry the broadcast across subnets.",
+              "signOffGate": "Trace DORA for a laptop joining a network, giving the source and destination IP and MAC of each of the four messages, then explain how a DHCP server on a different subnet receives the Discover.",
+              "misconception": "DHCP only hands out an IP address. It also sets the subnet mask, default gateway, DNS servers and lease time, so one wrong option breaks name resolution or routing for every client.",
+              "realWorldExample": "A rogue DHCP server on a LAN can hand out itself as gateway and DNS, which is why managed switches implement DHCP snooping; hosts that get no reply self-assign 169.254.0.0/16 link-local addresses.",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.3.3.sdn-controllers-flow-tables"
+                "topic.3.2.cidr-and-subnetting",
+                "topic.2.5.arp-address-resolution"
               ]
             },
             {
-              "topicId": "topic.3.3.smart-nics-offloads",
-              "title": "Smart NICs & Offloads",
-              "understandSpec": "the idiomatic pattern for smart NICs & Offloads, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 55,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
+              "topicId": "topic.3.3.nat-and-port-translation",
+              "title": "NAT and Port Address Translation",
+              "understandSpec": "A NAT router rewrites a private source IP and port to its public IP and a chosen port, keeping a translation table to reverse the replies; this stretched IPv4 but breaks end-to-end addressing, drops unsolicited inbound connections, and forces peer-to-peer applications into hole punching or relays.",
+              "signOffGate": "Fill the NAT table when 10.0.0.2:5000 and 10.0.0.3:5000 both connect to 93.184.216.34:443 through public IP 203.0.113.5, show the rewritten reply packets, and explain why an inbound SYN to 203.0.113.5:8080 is dropped.",
+              "misconception": "NAT is a firewall. Its inbound blocking is a side effect of missing table entries, not a security policy, and hole punching or port forwarding bypasses it.",
+              "realWorldExample": "ISPs run carrier-grade NAT using the shared 100.64.0.0/10 range (RFC 6598) so many customers share one public IP; WebRTC calls use STUN to learn their public mapping and fall back to TURN relays when NAT blocks a direct path.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.3.3.ebpf-packet-processing"
+                "topic.3.3.dhcp-dora"
               ]
             },
             {
-              "topicId": "topic.3.3.network-telemetry-streaming",
-              "title": "Network Telemetry Streaming",
-              "understandSpec": "the idiomatic pattern for network Telemetry Streaming, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 55,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
+              "topicId": "topic.3.3.icmp-ping-and-traceroute",
+              "title": "ICMP, ping and traceroute",
+              "understandSpec": "ICMP carries network-layer errors and probes inside IP: echo request and reply (types 8 and 0), destination unreachable (type 3, including code 4 'fragmentation needed') and time exceeded (type 11). traceroute sends probes with TTL 1, 2, 3 and so on, and collects the time-exceeded replies to reveal each hop.",
+              "signOffGate": "Interpret a traceroute where hop 4 shows * * *, hop 6 reports 180 ms and hops 7-10 report 40 ms: decide which hops are actually slow or broken, and explain how the destination signals arrival to a UDP-based traceroute.",
+              "misconception": "A hop showing high latency or loss in traceroute is the culprit. Routers rate-limit and deprioritise generating ICMP replies; only latency or loss that persists to the final hop indicates a real problem.",
+              "realWorldExample": "ISP support desks ask for mtr output, which repeats traceroute continuously; Linux traceroute sends UDP probes to high ports by default while Windows tracert uses ICMP echo, so firewalls treat them differently.",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.3.3.smart-nics-offloads"
+                "topic.3.1.fragmentation-and-path-mtu"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.ipv6-and-transition",
+              "title": "IPv6 Addressing, Header and Transition",
+              "understandSpec": "IPv6 uses 128-bit addresses and a fixed 40-byte header with extension headers, no header checksum and no router fragmentation; Neighbor Discovery replaces ARP and SLAAC lets hosts configure themselves; dual stack, tunnelling and NAT64/DNS64 carry the transition from IPv4.",
+              "signOffGate": "Compress 2001:0db8:0000:0000:0000:ff00:0042:8329 to its shortest form, list three IPv4 header fields IPv6 removed with the reason for each, and pick a transition mechanism for an IPv6-only mobile network that must reach IPv4-only sites.",
+              "misconception": "IPv6 is IPv4 with longer addresses. It changes the header, removes broadcast and router fragmentation, and replaces ARP and much of DHCP with ICMPv6 neighbour discovery.",
+              "realWorldExample": "T-Mobile US runs its mobile network IPv6-only and reaches IPv4 sites through 464XLAT (NAT64 plus a client-side translator); Happy Eyeballs (RFC 8305) races IPv6 and IPv4 so a broken IPv6 path does not stall browsers.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.1.fragmentation-and-path-mtu",
+                "topic.3.3.nat-and-port-translation"
               ]
             }
           ]
@@ -527,61 +652,55 @@
     },
     {
       "tierNumber": 4,
-      "title": "Advanced Networking",
-      "description": "Tier 4 of Computer Networking Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Network Layer: Routing",
+      "description": "Explains how forwarding tables get filled: the link-state and distance-vector algorithms and their failure modes, then the protocols that apply them inside an AS (RIP, OSPF) and between ASes (BGP), including real routing outages.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "4.1",
-          "title": "Datacenter Fabrics",
-          "description": "Datacenter Fabrics within Advanced Networking: core mechanisms, failure modes, and trade-offs.",
+          "title": "Routing Algorithms",
+          "description": "Works Dijkstra's link-state algorithm and Bellman-Ford distance vector by hand on small graphs, and shows why distance vector counts to infinity and how split horizon and poisoned reverse only partly fix it.",
           "topics": [
             {
-              "topicId": "topic.4.1.clos-fat-tree-topologies",
-              "title": "Clos/Fat-Tree Topologies",
-              "understandSpec": "how clos/Fat-Tree Topologies works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 50,
-              "epistemicType": "mechanistic-systems",
+              "topicId": "topic.4.1.link-state-dijkstra",
+              "title": "Link-State Routing and Dijkstra's Algorithm",
+              "understandSpec": "Every router floods link-state advertisements so all hold the same topology map, then runs Dijkstra to build a shortest-path tree and its forwarding table; the cost is O(n²) or O(E log V) per run, and load-sensitive link costs can make routes oscillate.",
+              "signOffGate": "Run Dijkstra from u on edges u-v 2, u-x 1, u-w 5, v-x 2, v-w 3, x-w 3, x-y 1, w-y 1, w-z 5, y-z 2: tabulate D(·) and p(·) after each step and write u's forwarding table.",
+              "misconception": "Each link-state router knows only its neighbours. Flooding gives every router the entire topology; it is distance-vector routers that see only their neighbours' summaries.",
+              "realWorldExample": "OSPF and IS-IS are both link-state protocols, and many large ISP backbones run IS-IS internally; Dijkstra traces on small weighted graphs are standard GATE and university exam questions.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.1.forwarding-routing-and-router-internals"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.distance-vector-bellman-ford",
+              "title": "Distance-Vector Routing and Bellman-Ford",
+              "understandSpec": "Each router keeps estimates D_x(y) = min over neighbours v of c(x,v) + D_v(y) and sends its vector to its neighbours whenever it changes; the computation is distributed, iterative and asynchronous, needs no global map, and converges to shortest paths while costs stay fixed.",
+              "signOffGate": "For nodes x, y and z with link costs x-y 2, y-z 1 and x-z 7, write each node's distance table after every exchange until convergence, and state the final cost and next hop from x to z.",
+              "misconception": "A distance-vector router knows the full path to each destination. It knows only a cost and a next hop; the path is implicit in the chain of neighbours.",
+              "realWorldExample": "RIP and Cisco's older IGRP are distance-vector protocols; BGP is a path-vector descendant that carries the full AS path precisely to avoid distance-vector's routing loops.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.1.link-state-dijkstra"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.count-to-infinity-and-poisoned-reverse",
+              "title": "Count-to-Infinity, Split Horizon and Poisoned Reverse",
+              "understandSpec": "Good news propagates in a few exchanges but bad news slowly: when a link cost rises, neighbours bounce stale routes through each other, raising the cost in small steps. Split horizon and poisoned reverse fix two-node loops but not loops of three or more routers, which is why RIP caps infinity at 16.",
+              "signOffGate": "With x-y 4, y-z 1 and x-z 50, the x-y cost jumps to 60: trace y's and z's distances to x round by round until stable and count the exchanges; then repeat with poisoned reverse and show a 4-node ring where it still fails.",
+              "misconception": "Poisoned reverse solves count-to-infinity. It prevents loops only between two directly connected routers; longer loops still count up to the infinity limit.",
+              "realWorldExample": "RIP defines 16 hops as infinity so counting stops quickly, which limits RIP networks to 15 hops; Kurose's x-y-z example needs 44 iterations before z switches to its direct link.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
               "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.3.3.network-telemetry-streaming"
-              ]
-            },
-            {
-              "topicId": "topic.4.1.ecmp-congestion-in-fabrics",
-              "title": "ECMP & Congestion in Fabrics",
-              "understandSpec": "how ECMP & Congestion in Fabrics works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 55,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.4.1.clos-fat-tree-topologies"
-              ]
-            },
-            {
-              "topicId": "topic.4.1.rdma-lossless-ethernet",
-              "title": "RDMA & Lossless Ethernet",
-              "understandSpec": "how RDMA & Lossless Ethernet works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 60,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.4.1.ecmp-congestion-in-fabrics"
-              ]
-            },
-            {
-              "topicId": "topic.4.1.collectives-for-ml-training",
-              "title": "Collectives for ML Training",
-              "understandSpec": "how collectives for ML Training works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 65,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.4.1.rdma-lossless-ethernet"
+                "topic.4.1.distance-vector-bellman-ford"
               ]
             }
           ]
@@ -589,117 +708,451 @@
         {
           "clusterNumber": 2,
           "code": "4.2",
-          "title": "Edge & Mobile Networks",
-          "description": "Edge & Mobile Networks within Advanced Networking: core mechanisms, failure modes, and trade-offs.",
+          "title": "Intra-AS and Inter-AS Routing Protocols",
+          "description": "Applies the algorithms to the real Internet: why routing is split by autonomous system, RIP and OSPF inside an AS, BGP's policy-driven route selection between ASes, and how leaks and hijacks happen.",
           "topics": [
             {
-              "topicId": "topic.4.2.5gran-scheduling-basics",
-              "title": "5GRAN Scheduling Basics",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind 5GRAN Scheduling Basics",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 65,
-              "epistemicType": "empirical-causal",
+              "topicId": "topic.4.2.autonomous-systems-and-rip",
+              "title": "Autonomous Systems, Intra-AS Routing and RIP",
+              "understandSpec": "Routing splits into intra-AS protocols that optimise cost inside one administration and inter-AS routing that follows business policy, for scale and autonomy; RIP is the simplest intra-AS protocol, with a hop-count metric, a 15-hop limit, advertisements every 30 seconds over UDP 520 and a 180-second route timeout.",
+              "signOffGate": "Router D's table lists z via B at 7 hops; D then receives a RIP advertisement from neighbour A listing z at 4 hops and w at 1 hop. Update D's table, and estimate how long D takes to declare A dead if A crashes.",
+              "misconception": "One routing protocol could run the whole Internet if routers were fast enough. Inter-AS routing must express policy, such as who pays whom, that no shortest-path metric can encode.",
+              "realWorldExample": "Tens of thousands of ASes are active, each numbered (Cloudflare is AS13335, Google AS15169); RIP survives in small and legacy networks, but most enterprises have moved to OSPF.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.1.count-to-infinity-and-poisoned-reverse"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.ospf-areas-and-costs",
+              "title": "OSPF: Areas, LSAs and Link Costs",
+              "understandSpec": "OSPF floods link-state advertisements reliably directly over IP (protocol 89), discovers neighbours with hellos, and organises routers into areas around backbone area 0, with border routers summarising between areas so floods and SPF runs stay local; link cost is reference bandwidth divided by interface bandwidth.",
+              "signOffGate": "With the default 100 Mbps reference bandwidth, compute OSPF costs for 10 Mbps, 100 Mbps, 1 Gbps and 10 Gbps links, show why the last three tie, and propose a reference bandwidth and area layout for a three-building campus.",
+              "misconception": "OSPF picks the path with the fewest hops. It minimises the sum of configured link costs, so a path through several fast links can beat a direct slow one.",
+              "realWorldExample": "Cisco IOS defaults to a 100 Mbps reference bandwidth, so 1 G and 10 G links both get cost 1 unless operators raise it with auto-cost reference-bandwidth; OSPF is the usual IGP in enterprise and campus networks.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.4.1.collectives-for-ml-training"
+                "topic.4.1.link-state-dijkstra",
+                "topic.4.2.autonomous-systems-and-rip"
               ]
             },
             {
-              "topicId": "topic.4.2.quic-migration-on-handover",
-              "title": "QUIC Migration on Handover",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind QUIC Migration on Handover",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 65,
+              "topicId": "topic.4.2.bgp-path-selection-and-policy",
+              "title": "BGP: Path Vectors, Route Selection and Policy",
+              "understandSpec": "BGP sessions over TCP port 179 exchange prefixes with attributes such as AS-PATH (also used for loop detection) and NEXT-HOP; eBGP runs between ASes and iBGP inside one. Selection prefers the highest LOCAL-PREF, then the shortest AS-PATH, then the closest NEXT-HOP (hot-potato), and export follows customer, peer and provider relationships.",
+              "signOffGate": "Choose the best of three routes with (LOCAL-PREF, AS-PATH length, IGP cost to NEXT-HOP) = (100, 3, 5), (200, 5, 20) and (200, 4, 30); then decide whether AS B should advertise a route learned from peer A to another peer C, and justify it.",
+              "misconception": "BGP finds the shortest path across the Internet. It finds a policy-compliant path; local preference set by business relationships overrides AS-path length.",
+              "realWorldExample": "ISPs give customer routes higher LOCAL-PREF than peer or transit routes because customers pay them; this Gao-Rexford 'valley-free' pattern explains why traffic between two networks can take a geographically odd path.",
+              "estimatedMinutes": 40,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.autonomous-systems-and-rip"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.route-leaks-hijacks-and-rpki",
+              "title": "BGP Route Leaks, Hijacks and RPKI",
+              "understandSpec": "BGP accepts announcements largely on trust: a hijack originates someone else's prefix, a leak re-advertises routes beyond their intended scope, and a withdrawal can make a network vanish. RPKI route origin validation, max-prefix limits and customer prefix filters reduce the risk, but RPKI checks only the origin AS, not the path.",
+              "signOffGate": "Given looking-glass output showing a prefix suddenly originated by an unexpected AS with a shorter AS path, diagnose whether it is a leak or a hijack, predict which networks will follow it, and list the filters or ROAs that would have stopped it.",
+              "misconception": "BGP verifies that an AS is allowed to announce a prefix. Base BGP authenticates neither origin nor path; RPKI adds origin validation only where operators publish ROAs and routers enforce them.",
+              "realWorldExample": "On 4 October 2021 a faulty backbone change led Facebook's DNS servers to withdraw their BGP routes, taking its services offline for about six hours; in June 2019 a route leak through a BGP optimiser disrupted Cloudflare and others.",
+              "estimatedMinutes": 35,
               "epistemicType": "empirical-causal",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.bgp-path-selection-and-policy",
+                "topic.3.2.supernetting-and-longest-prefix-match"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 5,
+      "title": "Transport Layer",
+      "description": "Builds process-to-process delivery on top of best-effort IP: UDP's minimal service, TCP connections, reliable delivery and timers, flow control, and the congestion-control algorithms that decide how fast the Internet actually runs.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "5.1",
+          "title": "UDP, TCP Segments and Connection Management",
+          "description": "Introduces ports and demultiplexing, UDP's 8-byte header, TCP's byte-numbered segments, and the handshake, teardown and TIME_WAIT states that appear in every server's socket listing.",
+          "topics": [
+            {
+              "topicId": "topic.5.1.ports-demultiplexing-and-udp",
+              "title": "Ports, Demultiplexing and UDP",
+              "understandSpec": "Transport protocols deliver to processes using 16-bit ports: UDP demultiplexes on destination IP and port, TCP on the full 4-tuple. UDP adds only an 8-byte header (ports, length, checksum) with no handshake, ordering or retransmission and preserves message boundaries; FTP's separate control (21) and data connections show one application using several ports.",
+              "signOffGate": "Two clients each send from port 50000 to a server's UDP port 53 and TCP port 80: state how many sockets the server uses for each protocol and which header fields select the socket, then compute the UDP length field for a 512-byte DNS query.",
+              "misconception": "UDP is unreliable, so serious applications avoid it. DNS, VoIP, games and QUIC choose UDP to control their own timing and recovery instead of inheriting TCP's.",
+              "realWorldExample": "DNS queries travel over UDP 53; because UDP has no handshake, open resolvers and memcached servers were abused for reflection attacks, including the 2018 memcached flood on GitHub that peaked around 1.35 Tbps.",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.1.ipv4-header-fields"
+              ]
+            },
+            {
+              "topicId": "topic.5.1.tcp-segment-and-sequence-numbers",
+              "title": "TCP Segment Structure and Sequence Numbers",
+              "understandSpec": "TCP numbers bytes, not segments: the sequence number is the first byte's position counted from a random ISN, and the ACK is the next byte expected. The header holds ports, seq, ack, header length, flags (SYN, ACK, FIN, RST, PSH, ECE, CWR), a 16-bit receive window, checksum and options such as MSS, window scale, SACK and timestamps.",
+              "signOffGate": "Host A (seq 42) sends 'C' to B (seq 79), B echoes it and A acknowledges: fill in seq and ack for all three segments; then compute how long a 10 Gbps sender takes to wrap the 32-bit sequence space.",
+              "misconception": "Sequence numbers count segments, starting at 0. They count bytes from a randomly chosen initial value, which also makes blind injection of spoofed segments harder.",
+              "realWorldExample": "At multi-gigabit rates the sequence space wraps in seconds, so RFC 7323 PAWS uses the timestamp option to reject old duplicates; Wireshark shows relative sequence numbers by hiding the random ISN.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.4.2.5gran-scheduling-basics"
+                "topic.5.1.ports-demultiplexing-and-udp"
               ]
             },
             {
-              "topicId": "topic.4.2.satellite-link-budgets",
-              "title": "Satellite Link Budgets",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind satellite Link Budgets",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 70,
-              "epistemicType": "empirical-causal",
+              "topicId": "topic.5.1.three-way-handshake-and-time-wait",
+              "title": "Three-Way Handshake, Teardown and TIME_WAIT",
+              "understandSpec": "SYN, SYN-ACK and ACK synchronise both ISNs and negotiate options; FIN/ACK pairs close each direction independently; the side that closes first waits in TIME_WAIT for 2×MSL to absorb delayed duplicates and resend a lost final ACK. Half-open SYN floods exhaust server state unless SYN cookies are used.",
+              "signOffGate": "Draw the client and server state transitions for connect, data transfer, client close and server close, then explain why a load-test client opening 30,000 short connections per second to one server port runs out of ephemeral ports.",
+              "misconception": "TIME_WAIT is a leak to be tuned away. It stops old segments corrupting a new connection with the same 4-tuple; Linux removed tcp_tw_recycle in 4.12 because it broke clients behind NAT.",
+              "realWorldExample": "SYN cookies, enabled by default on Linux, encode connection state in the ISN so servers survive SYN floods; reverse proxies keep upstream connections alive to avoid piling up TIME_WAIT sockets.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.5.1.tcp-segment-and-sequence-numbers"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "5.2",
+          "title": "Reliable Delivery, Timers and Flow Control",
+          "description": "Shows how TCP recovers losses with cumulative ACKs, duplicate-ACK fast retransmit and adaptive timeouts, and how the receive window stops a fast sender overrunning a slow reader.",
+          "topics": [
+            {
+              "topicId": "topic.5.2.tcp-retransmission-and-fast-retransmit",
+              "title": "TCP Reliable Delivery and Fast Retransmit",
+              "understandSpec": "TCP combines cumulative ACKs and a single retransmission timer with receiver buffering of out-of-order segments; three duplicate ACKs trigger fast retransmit before the timer fires, delayed ACKs halve ACK traffic, and SACK tells the sender exactly which blocks arrived.",
+              "signOffGate": "Segments 1-6 of 1000 bytes each are sent and segment 3 is lost: list the ACK number the receiver sends after each arrival, the moment the sender retransmits, and the ACK returned once the retransmission arrives.",
+              "misconception": "TCP waits for a timeout to detect every loss. Duplicate ACKs reveal most losses within about one RTT; the timeout is the slow fallback when too few segments follow the loss.",
+              "realWorldExample": "Nagle's algorithm combined with delayed ACKs can stall request-response protocols by tens of milliseconds, which is why latency-sensitive services set TCP_NODELAY; Linux now detects loss by time with RACK-TLP.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.5.1.three-way-handshake-and-time-wait",
+                "topic.2.3.selective-repeat"
+              ]
+            },
+            {
+              "topicId": "topic.5.2.rtt-estimation-and-timeout",
+              "title": "RTT Estimation and the Retransmission Timeout",
+              "understandSpec": "TCP smooths RTT samples with EstimatedRTT = 0.875·Est + 0.125·Sample, tracks DevRTT = 0.75·Dev + 0.25·|Sample − Est|, and sets RTO = Est + 4·Dev; Karn's algorithm ignores samples from retransmitted segments and doubles the RTO after each timeout.",
+              "signOffGate": "Starting from EstimatedRTT 100 ms and DevRTT 10 ms, process samples of 120, 80 and 200 ms and give the RTO after each; then explain why a sample taken from a retransmitted segment would corrupt the estimate.",
+              "misconception": "The timeout should equal the average RTT. An RTO near the mean fires spuriously on every slightly slow packet; the deviation term adds headroom that grows with jitter.",
+              "realWorldExample": "Data-centre incast: many servers answering one client overflow a switch buffer, and with microsecond RTTs a 200 ms minimum RTO idles the link for thousands of RTTs (Vasudevan et al., SIGCOMM 2009).",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.4.2.quic-migration-on-handover"
+                "topic.5.2.tcp-retransmission-and-fast-retransmit"
               ]
             },
             {
-              "topicId": "topic.4.2.mesh-routing-trade-offs",
-              "title": "Mesh Routing Trade-offs",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind mesh Routing Trade-offs",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 65,
-              "epistemicType": "empirical-causal",
+              "topicId": "topic.5.2.flow-control-receive-window",
+              "title": "TCP Flow Control and the Receive Window",
+              "understandSpec": "The receiver advertises rwnd = RcvBuffer − (LastByteRcvd − LastByteRead) and the sender keeps unacknowledged data within it, so a slow reader throttles a fast writer; zero-window probes recover from rwnd = 0, Clark's and Nagle's rules avoid silly window syndrome, and throughput can never exceed rwnd/RTT.",
+              "signOffGate": "Compute the maximum throughput of a connection limited to a 64 KB window over a 100 ms RTT, then the window needed to fill 1 Gbps on that path, and explain what a 'TCP ZeroWindow' from the client in Wireshark means.",
+              "misconception": "Flow control and congestion control are the same mechanism. Flow control protects the receiver's buffer through rwnd; congestion control protects the network through cwnd, and the sender obeys the smaller.",
+              "realWorldExample": "Linux autotunes socket buffers within tcp_rmem so rwnd grows with the path; an application that stops reading its socket shows up as ZeroWindow segments and a stalled transfer, not as packet loss.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.5.2.tcp-retransmission-and-fast-retransmit"
+              ],
+              "calculator": "bdp"
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "5.3",
+          "title": "Congestion Control and the Bandwidth-Delay Product",
+          "description": "Traces cwnd through slow start, congestion avoidance and fast recovery, explains AIMD fairness, sizes windows from the bandwidth-delay product, and contrasts loss-based CUBIC with model-based BBR.",
+          "topics": [
+            {
+              "topicId": "topic.5.3.slow-start-and-congestion-avoidance",
+              "title": "Slow Start and Congestion Avoidance",
+              "understandSpec": "TCP probes for capacity with a congestion window: slow start grows cwnd by one MSS per ACK (doubling every RTT) until ssthresh, then congestion avoidance adds about one MSS per RTT; on a timeout ssthresh becomes cwnd/2 and cwnd restarts at one MSS, as in TCP Tahoe.",
+              "signOffGate": "With ssthresh = 16 MSS and cwnd = 1 MSS, and a timeout when cwnd reaches 20, list cwnd at the start of each of the first 15 RTTs and mark which phase each RTT is in.",
+              "misconception": "Slow start is slow. Its growth is exponential; the name contrasts it with blasting a full window at once, which is what early TCPs did before the 1986 congestion collapses.",
+              "realWorldExample": "Van Jacobson's 1988 algorithms answered the Internet congestion collapses of 1986; Google's push for an initial window of 10 segments (RFC 6928) cut latency for short web transfers that finish inside slow start.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.5.2.flow-control-receive-window"
+              ]
+            },
+            {
+              "topicId": "topic.5.3.tahoe-reno-and-aimd-fairness",
+              "title": "Fast Recovery, Reno vs Tahoe and AIMD Fairness",
+              "understandSpec": "Reno treats three duplicate ACKs as mild congestion: ssthresh = cwnd/2, cwnd = ssthresh + 3, then congestion avoidance, while Tahoe restarts from one MSS. The additive-increase, multiplicative-decrease sawtooth converges competing flows to a fair share, with throughput near 1.22·MSS/(RTT·√p).",
+              "signOffGate": "Continue a cwnd trace in which three duplicate ACKs arrive at cwnd = 12 MSS, once for Tahoe and once for Reno, then use the Chiu-Jain diagram to show why AIMD, unlike AIAD, moves two flows toward equal shares.",
+              "misconception": "Reno reacts to every loss by restarting slow start. Only a timeout does that; duplicate ACKs prove packets are still flowing, so Reno halves the window and carries on.",
+              "realWorldExample": "NewReno (RFC 6582) fixed Reno's handling of several losses in one window; the Mathis formula shows why 10 Gbps transfers on long paths need loss rates far lower than Reno-style AIMD can tolerate.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.4.2.satellite-link-budgets"
+                "topic.5.3.slow-start-and-congestion-avoidance"
+              ]
+            },
+            {
+              "topicId": "topic.5.3.bandwidth-delay-product-and-window-scaling",
+              "title": "Bandwidth-Delay Product and Long Fat Networks",
+              "understandSpec": "The bandwidth-delay product R×RTT is the data that must be in flight to keep a path busy; any window (rwnd, cwnd or socket buffer) smaller than the BDP caps throughput at window/RTT. The window-scale option shifts the 16-bit field by up to 14 bits, and router buffers are classically sized near one BDP.",
+              "signOffGate": "For a 10 Gbps path with an 80 ms RTT, compute the BDP in bytes, the smallest window-scale shift that lets TCP reach it, and the throughput if the receiver's socket buffer is capped at 4 MB.",
+              "misconception": "A faster link always speeds up a transfer. If the window is smaller than the BDP, the sender idles every RTT waiting for ACKs and the extra bandwidth goes unused.",
+              "realWorldExample": "ESnet's fasterdata guides tell research labs to raise Linux tcp_rmem and tcp_wmem limits for transcontinental transfers, because default buffers can cap a single flow far below a 10 Gbps link.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.3.window-size-and-sequence-numbers",
+                "topic.5.2.flow-control-receive-window"
+              ],
+              "calculator": "bdp"
+            },
+            {
+              "topicId": "topic.5.3.cubic-and-bbr",
+              "title": "CUBIC vs BBR: Loss-Based and Model-Based Control",
+              "understandSpec": "CUBIC grows cwnd as a cubic function of time since the last loss, making growth independent of RTT and fast on high-BDP paths; BBR instead estimates bottleneck bandwidth and minimum RTT, paces at that rate and caps data in flight near the BDP, so it shrugs off random loss but can crowd out loss-based flows in shallow buffers.",
+              "signOffGate": "Predict the throughput of Reno, CUBIC and BBR on a 100 Mbps, 50 ms path with 1% random (non-congestion) loss, then recommend one for a video CDN's servers and one for a bulk job inside a data centre, defending each choice.",
+              "misconception": "Packet loss always means congestion. On wireless and long-haul links random loss is common, and loss-based algorithms then shrink the window needlessly; BBR separates loss from congestion.",
+              "realWorldExample": "CUBIC has been Linux's default since kernel 2.6.19; Google moved YouTube and its B4 WAN to BBR in 2016 and reported higher throughput and lower latency, and many QUIC stacks ship BBR.",
+              "estimatedMinutes": 35,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.5.3.tahoe-reno-and-aimd-fairness",
+                "topic.5.3.bandwidth-delay-product-and-window-scaling"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 6,
+      "title": "Application Layer and Security",
+      "description": "Finishes at the layer users see: sockets, DNS, email, the evolution from HTTP/1.1 to HTTP/3, CDNs, and how TLS, certificates and firewalls protect traffic, tying every earlier layer to the latency and failures developers debug.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "6.1",
+          "title": "Sockets, DNS and Email",
+          "description": "Writes networked programs against the sockets API, then follows two core application protocols end to end: hierarchical DNS resolution with caching, and SMTP/IMAP mail delivery.",
+          "topics": [
+            {
+              "topicId": "topic.6.1.socket-programming",
+              "title": "Socket Programming with TCP and UDP",
+              "understandSpec": "The Berkeley sockets API is how applications see the transport layer: socket, bind, listen and accept create a listening socket plus one connected socket per client, connect starts the handshake, and UDP uses sendto/recvfrom without connections. TCP is a byte stream, so applications must frame their own messages.",
+              "signOffGate": "Write a Python TCP echo server and client, show that one recv() can return part of a 10 KB message, fix it with length-prefixed framing, then convert the client to UDP and state what guarantees it loses.",
+              "misconception": "Each send() arrives as exactly one recv() on the other side. TCP has no message boundaries; data can be split or coalesced anywhere, so protocols such as HTTP and Redis define their own framing.",
+              "realWorldExample": "Nginx, Node.js and Redis serve thousands of sockets from one thread using non-blocking sockets and epoll, the classic answer to the C10K problem; HTTP/1.1 frames bodies with Content-Length or chunked encoding.",
+              "estimatedMinutes": 40,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.5.1.three-way-handshake-and-time-wait"
+              ]
+            },
+            {
+              "topicId": "topic.6.1.dns-hierarchy-and-resolution",
+              "title": "DNS Hierarchy and Name Resolution",
+              "understandSpec": "DNS is a distributed hierarchy of root, top-level-domain and authoritative servers; a stub resolver asks a recursive resolver, which follows referrals iteratively from the root down. Common records are A, AAAA, CNAME, NS, MX and TXT, carried over UDP 53 with TCP for large answers and zone transfers.",
+              "signOffGate": "Trace the resolution of www.example.co.uk from a cold cache: list each query, who sends it, which server answers and whether the reply is a referral or an answer; then run dig +trace and match its output to your trace.",
+              "misconception": "Your laptop contacts the root servers when it looks up a name. Stub resolvers ask a recursive resolver, and only that resolver walks the hierarchy, usually answering from its cache.",
+              "realWorldExample": "On 21 October 2016 the Mirai botnet flooded Dyn's authoritative DNS, making Twitter, GitHub, Netflix and others unreachable for many US users although their servers were up; the 13 root server identities are anycast across many sites.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.5.1.ports-demultiplexing-and-udp"
+              ]
+            },
+            {
+              "topicId": "topic.6.1.dns-caching-and-ttl",
+              "title": "DNS Caching, TTLs and Negative Caching",
+              "understandSpec": "Answers are cached in browsers, operating systems and recursive resolvers for the record's TTL, and NXDOMAIN answers are cached using the SOA minimum (RFC 2308). Long TTLs cut load and latency but slow changes; short TTLs speed failover at the price of more queries and tighter dependence on DNS availability.",
+              "signOffGate": "An A record with TTL 86400 is changed at 10:00 on Monday: predict the latest time a client could still reach the old IP, then design a migration plan, with TTL changes and timings, that limits stale answers to five minutes.",
+              "misconception": "DNS changes 'propagate' outwards across the Internet. Nothing is pushed; each cache keeps the old answer until its TTL expires, so the delay is set by the old TTL.",
+              "realWorldExample": "The JVM caches successful lookups forever when a security manager is installed (networkaddress.cache.ttl), a known way for Java services to keep calling a cloud load balancer's old IPs after they change.",
+              "estimatedMinutes": 25,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.6.1.dns-hierarchy-and-resolution"
+              ]
+            },
+            {
+              "topicId": "topic.6.1.email-smtp-and-imap",
+              "title": "Email: SMTP, IMAP and POP3",
+              "understandSpec": "SMTP pushes mail from the sender's client to its server (submission on port 587) and from server to server (port 25) after an MX lookup, using HELO, MAIL FROM, RCPT TO and DATA; IMAP keeps mail and folders on the server for many devices, POP3 downloads and usually deletes, and SPF, DKIM and DMARC authenticate senders.",
+              "signOffGate": "Trace an email from alice@gmail.com to bob@uni.edu read on a phone: name the protocol and port on each hop, the DNS record queried and the SMTP commands Gmail's server sends, then explain why SMTP alone cannot fetch mail.",
+              "misconception": "SMTP delivers mail all the way to the recipient's mail app. SMTP only pushes between servers; the recipient's client pulls mail with IMAP, POP3 or a web API.",
+              "realWorldExample": "Gmail and Yahoo began requiring SPF, DKIM and DMARC from bulk senders in February 2024, because SMTP by itself lets anyone claim any MAIL FROM address.",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.6.1.dns-hierarchy-and-resolution"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "6.2",
+          "title": "The Web and Content Delivery",
+          "description": "Compares HTTP/1.1, HTTP/2 and HTTP/3 by round trips and head-of-line blocking, adds state with cookies, and shows how CDNs and Cache-Control move content close to users.",
+          "topics": [
+            {
+              "topicId": "topic.6.2.http-1-1-and-persistent-connections",
+              "title": "HTTP/1.1: Requests, Responses and Persistent Connections",
+              "understandSpec": "HTTP is a stateless request-response protocol of methods, status codes and headers over TCP. Non-persistent connections cost two RTTs per object, persistent connections remove the repeated handshakes, and head-of-line blocking on each connection pushed browsers to open about six parallel connections per host.",
+              "signOffGate": "A page has a base HTML file and 10 small images, RTT 50 ms and negligible transmission time: compute the load time with non-persistent serial, non-persistent with 5 parallel, persistent without pipelining and persistent with pipelining.",
+              "misconception": "Keep-alive lets a browser run many requests in parallel on one connection. HTTP/1.1 answers requests on a connection strictly in order, so one slow response blocks every response behind it.",
+              "realWorldExample": "Domain sharding, image sprites and asset concatenation were all workarounds for HTTP/1.1 head-of-line blocking; curl -v prints the request line, headers and status code exactly as exchanged.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.6.1.socket-programming",
+                "topic.6.1.dns-hierarchy-and-resolution"
+              ]
+            },
+            {
+              "topicId": "topic.6.2.cookies-and-http-state",
+              "title": "Cookies and HTTP State",
+              "understandSpec": "HTTP is stateless, so servers set state with Set-Cookie and browsers return it in the Cookie header for matching domain and path; the Secure, HttpOnly, SameSite and Max-Age attributes control exposure, and third-party cookies let trackers follow users across sites.",
+              "signOffGate": "Trace a login: write the Set-Cookie header the server should send for a session ID, list the later requests that will carry it, and identify which attribute stops theft by injected JavaScript and which stops cross-site request forgery.",
+              "misconception": "Cookies keep session state on the server. A cookie is a client-held token; the server either looks state up by it or stores signed state inside it.",
+              "realWorldExample": "Chrome made SameSite=Lax the default for cookies without the attribute in 2020, breaking some cross-site login flows; Safari's Intelligent Tracking Prevention blocks third-party cookies by default.",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.6.2.http-1-1-and-persistent-connections"
+              ]
+            },
+            {
+              "topicId": "topic.6.2.http-2-multiplexing",
+              "title": "HTTP/2: Binary Framing, Streams and HPACK",
+              "understandSpec": "HTTP/2 splits messages into binary frames on numbered streams multiplexed over one TCP connection, compresses headers with HPACK, and adds per-stream flow control and prioritisation; this removes head-of-line blocking at the HTTP layer but not TCP's, since one lost segment stalls every stream.",
+              "signOffGate": "Predict whether a page with 80 resources loads faster over HTTP/2 on one connection or HTTP/1.1 on six connections at 0% and at 2% packet loss, and justify each prediction from where head-of-line blocking still occurs.",
+              "misconception": "HTTP/2 eliminates head-of-line blocking. It removes it from HTTP, but all streams share one TCP byte stream, so a single lost segment delays all of them.",
+              "realWorldExample": "The HTTP/2 Rapid Reset attack (CVE-2023-44487, October 2023) abused cheap stream cancellation to produce record request floods against Google, Cloudflare and AWS; Chrome disabled HTTP/2 server push in 2022.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.6.2.http-1-1-and-persistent-connections",
+                "topic.5.2.tcp-retransmission-and-fast-retransmit"
+              ]
+            },
+            {
+              "topicId": "topic.6.2.http-3-and-quic",
+              "title": "HTTP/3 and QUIC",
+              "understandSpec": "QUIC runs over UDP in user space, folds the TLS 1.3 handshake into connection setup for 1-RTT connections (0-RTT on resumption), delivers streams independently so a loss stalls only its own stream, and uses connection IDs that survive IP address changes; networks that block UDP force a fallback to TCP.",
+              "signOffGate": "Count the round trips before the first response byte for TCP + TLS 1.2, TCP + TLS 1.3, QUIC and QUIC 0-RTT, then explain the replay risk of 0-RTT data and which requests a server should accept in it.",
+              "misconception": "QUIC is just HTTP sent over UDP. It is a full transport with its own reliability, congestion control and encryption, carried in UDP only to pass through existing networks and kernels.",
+              "realWorldExample": "QUIC began at Google and was standardised as RFC 9000 in 2021, with HTTP/3 as RFC 9114 in 2022; when a phone moves from Wi-Fi to cellular, a QUIC connection can migrate where a TCP connection breaks.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.6.2.http-2-multiplexing",
+                "topic.5.1.three-way-handshake-and-time-wait"
+              ]
+            },
+            {
+              "topicId": "topic.6.2.cdns-and-http-caching",
+              "title": "CDNs, Cache-Control and Conditional GET",
+              "understandSpec": "CDNs place caches close to users and steer requests to them with DNS redirection or anycast; Cache-Control (max-age, no-cache, private, s-maxage) decides what may be stored and for how long, and a conditional GET with ETag or If-Modified-Since lets a cache revalidate with a cheap 304 Not Modified.",
+              "signOffGate": "Trace a request for static.shop.example through a CNAME to a CDN edge, then for responses marked 'max-age=3600', 'no-cache' with an ETag, and 'private', decide whether the edge serves from cache, revalidates or forwards to origin.",
+              "misconception": "A CDN speeds up every request. It helps only cacheable or edge-terminated traffic; a response marked private or uncacheable still goes to the origin, now with an extra hop.",
+              "realWorldExample": "Netflix Open Connect places appliances inside ISPs, an 'enter deep' design; on 8 June 2021 a customer configuration triggered a latent bug at Fastly and briefly took down many major news and government sites.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.6.1.dns-caching-and-ttl",
+                "topic.6.2.http-1-1-and-persistent-connections"
               ]
             }
           ]
         },
         {
           "clusterNumber": 3,
-          "code": "4.3",
-          "title": "Production Case Studies",
-          "description": "Production Case Studies within Advanced Networking: core mechanisms, failure modes, and trade-offs.",
+          "code": "6.3",
+          "title": "Securing the Channel",
+          "description": "Explains how TLS 1.3 agrees keys in one round trip, how certificate chains establish a server's identity, and how stateless and stateful firewalls decide which traffic may pass.",
           "topics": [
             {
-              "topicId": "topic.4.3.outage-from-bgp-leak",
-              "title": "Outage from BGP Leak",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for outage from BGP Leak",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 50,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "topicId": "topic.6.3.tls-1-3-handshake",
+              "title": "TLS 1.3 Handshake and Forward Secrecy",
+              "understandSpec": "TLS 1.3 completes in one round trip: ClientHello carries an ECDHE key share and SNI, the server replies with its key share and then sends encrypted Certificate, CertificateVerify and Finished messages. Ephemeral keys give forward secrecy, RSA key transport and weak ciphers are gone, and 0-RTT resumption trades replay safety for latency.",
+              "signOffGate": "Annotate a TLS 1.3 handshake capture: mark which messages are encrypted and which keys each side derives from what, then explain why recorded traffic stays safe if the server's private key leaks later, unlike TLS 1.2 with RSA key exchange.",
+              "misconception": "TLS encrypts traffic with the server certificate's public key. The certificate key only signs the handshake; bulk data uses symmetric keys derived from an ephemeral Diffie-Hellman exchange.",
+              "realWorldExample": "Heartbleed (2014) leaked OpenSSL server memory, including private keys, which exposed recorded RSA-key-exchange sessions; TLS 1.3 (RFC 8446, 2018) mandates ephemeral key exchange so a stolen key cannot decrypt recordings.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.4.2.mesh-routing-trade-offs"
+                "topic.5.1.three-way-handshake-and-time-wait",
+                "topic.6.2.http-1-1-and-persistent-connections"
               ]
             },
             {
-              "topicId": "topic.4.3.tls-rollout-at-scale",
-              "title": "TLS Rollout at Scale",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for TLS Rollout at Scale",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 55,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.6.3.certificates-and-pki",
+              "title": "Certificates, Chains of Trust and PKI",
+              "understandSpec": "An X.509 certificate binds a public key to the names in its Subject Alternative Name, signed by a CA; clients build a chain from the leaf through intermediates to a root in their trust store and check signatures, names, validity dates and revocation (OCSP, stapling, CRLs), while Certificate Transparency logs expose mis-issuance.",
+              "signOffGate": "A site works in browsers but curl fails with 'unable to get local issuer certificate': use openssl s_client -showcerts to diagnose a missing intermediate, then list every check a client performs on a leaf certificate.",
+              "misconception": "The padlock means the site is trustworthy. It means the connection is encrypted to whoever controls the domain name; phishing sites obtain valid certificates easily.",
+              "realWorldExample": "The 2011 DigiNotar compromise produced fraudulent Google certificates and led browsers to distrust the CA; the September 2021 expiry of the DST Root CA X3 used by Let's Encrypt broke older devices lacking the newer ISRG root.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.3.outage-from-bgp-leak"
+                "topic.6.3.tls-1-3-handshake"
               ]
             },
             {
-              "topicId": "topic.4.3.quic-adoption-postmortem",
-              "title": "QUIC Adoption Postmortem",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for QUIC Adoption Postmortem",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 60,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "topicId": "topic.6.3.firewalls-and-packet-filtering",
+              "title": "Firewalls: Stateless, Stateful and Application Gateways",
+              "understandSpec": "Stateless packet filters match each packet on addresses, ports, protocol and flags; stateful firewalls track connections so return traffic is allowed automatically; application gateways and proxies inspect content. Rule order, default deny and DMZ placement decide what actually gets through.",
+              "signOffGate": "Write an ordered ruleset for a web server that allows inbound 443 from anywhere, SSH only from 10.1.0.0/16, return traffic, and nothing else: first as a stateless ACL, then as stateful rules, and show the gap in the stateless version.",
+              "misconception": "A perimeter firewall makes the internal network safe. Once an attacker or malware is inside, a flat internal network allows lateral movement, which is why segmentation and zero-trust designs exist.",
+              "realWorldExample": "AWS security groups are stateful while network ACLs are stateless, so an ACL that allows inbound 443 but not outbound ephemeral ports silently breaks responses; Linux offers both styles through nftables and conntrack.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.4.3.tls-rollout-at-scale"
-              ]
-            },
-            {
-              "topicId": "topic.4.3.cdn-cache-stampede",
-              "title": "CDN Cache Stampede",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for CDN Cache Stampede",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 60,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.4.3.quic-adoption-postmortem"
+                "topic.3.3.nat-and-port-translation",
+                "topic.5.1.ports-demultiplexing-and-udp"
               ]
             }
           ]
         }
       ]
     }
-  ],
-  "totalEstimatedMinutes": 2200
+  ]
 }

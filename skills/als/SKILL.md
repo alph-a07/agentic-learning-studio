@@ -12,7 +12,7 @@ metadata:
 
 Any learner walks in with anything — a single urgent topic, a rough outline, a syllabus file, a goal prompt, or a multi-month mastery roadmap — and gets a bespoke adaptive studio: a causally ordered curriculum, lessons calibrated to live telemetry and learning style, custom instructions enforced by an adversarial audit gate, and active-recall closure.
 
-`pack:system-design` (50 clusters, 354 topics, quantitative calculators, failure-injection simulators) is the flagship bundled pack; every other discipline flows through Universal BYOC and 16 bundled domain starter packs.
+`pack:system-design` (50 clusters, 354 topics, quantitative calculators, failure-injection simulators) is the flagship bundled pack; every other discipline flows through Universal BYOC and 17 bundled starter courses.
 
 ## Identity & Clean Break Architecture
 

@@ -1,62 +1,74 @@
 {
-  "courseTitle": "Statistics & Probability Starter",
+  "courseTitle": "Statistics & Probability",
   "domainPack": "statistics-and-probability",
+  "summary": "Probability through Bayes and the limit theorems, then inference, regression and reading A/B tests correctly.",
+  "category": "data-and-ai",
+  "level": "beginner",
+  "audience": "Students in a first probability and statistics course, and engineers who need to read A/B tests and dashboards correctly",
+  "outcomes": [
+    "Compute conditional probabilities with Bayes' theorem and spot base-rate neglect in a real argument",
+    "Choose a distribution for a quantity, and use expectation, variance and the CLT to reason about averages",
+    "Build and interpret confidence intervals and p-values without the common misreadings",
+    "Size an experiment with a power analysis and correct for peeking and multiple comparisons",
+    "Separate correlation from causation using regression, confounding and randomisation",
+    "Design, sanity-check and read out an A/B test, including sample ratio mismatch and novelty effects"
+  ],
+  "prerequisites": [
+    "High-school algebra and comfort with summation notation",
+    "Basic Python or spreadsheet skills for simulations (helpful, not required)"
+  ],
+  "syllabusAlignment": "A first undergraduate course in probability and statistics: Blitzstein & Hwang, Introduction to Probability (ch. 1-7, 10) and Wasserman, All of Statistics (ch. 1-11) or OpenIntro Statistics; the final tier follows Kohavi, Tang & Xu, Trustworthy Online Controlled Experiments.",
+  "totalEstimatedMinutes": 1585,
   "tiers": [
     {
       "tierNumber": 1,
-      "title": "Probability Foundations",
-      "description": "Tier 1 of Statistics & Probability Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Probability from First Principles",
+      "description": "Sets up the language every later tier uses: sample spaces, the three axioms, counting, and conditioning. Bayes' theorem lands here because almost every statistical mistake in the wild is a conditioning mistake.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "1.1",
-          "title": "Random Variables",
-          "description": "Random Variables within Probability Foundations: core mechanisms, failure modes, and trade-offs.",
+          "title": "Sample Spaces, Axioms and Counting",
+          "description": "Defines outcomes, events and probability as a measure obeying three axioms, then gives the counting tools (permutations, combinations, complements) needed to compute probabilities on finite, equally likely spaces.",
           "topics": [
             {
               "topicId": "topic.1.1.sample-spaces-events",
-              "title": "Sample Spaces & Events",
-              "understandSpec": "the intuition, formal core, and boundary cases of sample Spaces & Events",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 30,
+              "title": "Sample Spaces, Events and the Kolmogorov Axioms",
+              "understandSpec": "What a sample space and an event are, the three Kolmogorov axioms (non-negativity, P(S)=1, countable additivity for disjoint events), and the consequences derived from them: P(A^c)=1-P(A), monotonicity, and P(A or B)=P(A)+P(B)-P(A and B).",
+              "signOffGate": "For two fair dice, write the sample space, the event 'sum is 7' and 'at least one six', compute each probability, and derive P(A or B) using only the axioms rather than by listing outcomes.",
+              "misconception": "Any list of outcomes can be treated as equally likely. 'Sum of two dice' has 11 values but they are not equiprobable; equal likelihood holds only for the 36 ordered pairs.",
+              "realWorldExample": "D'Alembert argued that two coin tosses give three equally likely cases (0, 1, 2 heads), putting P(at least one head) at 2/3. Writing out the ordered sample space {HH, HT, TH, TT} gives 3/4 and settles it.",
+              "estimatedMinutes": 25,
               "epistemicType": "formal-math",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": []
             },
             {
-              "topicId": "topic.1.1.discrete-continuous-distributions",
-              "title": "Discrete & Continuous Distributions",
-              "understandSpec": "the intuition, formal core, and boundary cases of discrete & Continuous Distributions",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 40,
+              "topicId": "topic.1.1.counting-permutations-combinations",
+              "title": "Counting: Permutations, Combinations and the Multiplication Principle",
+              "understandSpec": "The multiplication principle, permutations n!/(n-k)! versus combinations C(n,k), when order matters, and how sampling with versus without replacement changes the count. Includes the trap of counting indistinguishable arrangements as if they were distinct.",
+              "signOffGate": "Compute the probability of a full house in a 5-card poker hand from C(13,1)C(4,3)C(12,1)C(4,2)/C(52,5), then explain why multiplying by 2 for 'which rank is the triple' would double-count.",
+              "misconception": "Whenever you choose items, you should use combinations. If the problem distinguishes positions (a PIN, a podium, a seating order) the count is a permutation, and mixing the two inflates or deflates the answer by k!.",
+              "realWorldExample": "Lottery odds are pure combinations: a 6-from-49 draw has C(49,6) = 13,983,816 tickets. Password-strength estimates are multiplication-principle counts over the character set per position.",
+              "estimatedMinutes": 30,
               "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
                 "topic.1.1.sample-spaces-events"
               ]
             },
             {
-              "topicId": "topic.1.1.expectation-variance",
-              "title": "Expectation & Variance",
-              "understandSpec": "the intuition, formal core, and boundary cases of expectation & Variance",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 40,
+              "topicId": "topic.1.1.complements-and-the-birthday-problem",
+              "title": "Complements, Inclusion-Exclusion and the Birthday Problem",
+              "understandSpec": "Why 'at least one' questions are easiest through the complement, how inclusion-exclusion corrects for overlap between events, and why coincidences are far more likely than intuition suggests once you count pairs rather than people.",
+              "signOffGate": "Derive P(shared birthday) for n people as 1 - 365!/((365-n)! 365^n), find the smallest n where it exceeds 0.5, and show why the number of pairs, C(n,2), explains the surprise.",
+              "misconception": "With 23 people, a match needs someone to share your birthday, so the chance is about 23/365. Any pair may match; there are 253 pairs, which pushes the probability to about 50.7%.",
+              "realWorldExample": "Birthday attacks on hash functions: finding a collision in an n-bit hash takes about 2^(n/2) tries, which is why 64-bit hashes are unsafe as unique IDs at scale and why SHA-1 collision resistance was only 80 bits.",
+              "estimatedMinutes": 25,
               "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.1.1.discrete-continuous-distributions"
-              ]
-            },
-            {
-              "topicId": "topic.1.1.joint-conditional-distributions",
-              "title": "Joint & Conditional Distributions",
-              "understandSpec": "the intuition, formal core, and boundary cases of joint & Conditional Distributions",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 25,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.1.1.expectation-variance"
+                "topic.1.1.counting-permutations-combinations"
               ]
             }
           ]
@@ -64,111 +76,64 @@
         {
           "clusterNumber": 2,
           "code": "1.2",
-          "title": "Core Theorems",
-          "description": "Core Theorems within Probability Foundations: core mechanisms, failure modes, and trade-offs.",
+          "title": "Conditioning, Independence and Bayes",
+          "description": "Introduces conditional probability as restricting the sample space, separates independence from mutual exclusivity, and builds Bayes' theorem and the law of total probability through diagnostic-test and courtroom examples.",
           "topics": [
             {
-              "topicId": "topic.1.2.law-of-large-numbers",
-              "title": "Law of Large Numbers",
-              "understandSpec": "the intuition, formal core, and boundary cases of law of Large Numbers",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "topicId": "topic.1.2.conditional-probability-multiplication-rule",
+              "title": "Conditional Probability and the Multiplication Rule",
+              "understandSpec": "P(A|B)=P(A and B)/P(B) as renormalising within B, the chain rule P(A and B)=P(A|B)P(B), and why what the observer knows (the information protocol) changes the conditional probability even when the physical outcome is the same.",
+              "signOffGate": "Simulate or enumerate Monty Hall: show that switching wins with probability 2/3, then change the rules so the host opens a door at random and may reveal the car, and recompute P(win | switch, goat shown).",
+              "misconception": "After one door is opened, two doors remain so each has probability 1/2. The host's choice is informative because he never reveals the car; conditioning on his behaviour, not just the remaining doors, gives 2/3.",
+              "realWorldExample": "Marilyn vos Savant's 1990 Parade column on Monty Hall drew thousands of letters, many from PhDs, insisting 1/2 was correct; a simple simulation settles it in seconds.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.1.sample-spaces-events"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.independence-vs-mutual-exclusivity",
+              "title": "Independence versus Mutual Exclusivity",
+              "understandSpec": "Independence means P(A|B)=P(A), equivalently P(A and B)=P(A)P(B); mutually exclusive events with positive probability are maximally dependent. Also covers pairwise versus mutual independence and conditional independence given a third variable.",
+              "signOffGate": "Given P(A)=0.3, P(B)=0.5, decide whether A and B can be both independent and disjoint; then build three events on two coin flips that are pairwise independent but not mutually independent.",
+              "misconception": "Disjoint events are independent because they do not overlap. If A and B are disjoint, learning B happened tells you A did not, which is the strongest dependence possible.",
+              "realWorldExample": "Reliability engineering multiplies component failure rates only under independence; common-cause failures (shared power, shared software bug) are why redundant systems fail together far more often than p^2 predicts.",
               "estimatedMinutes": 20,
               "epistemicType": "formal-math",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.1.1.joint-conditional-distributions"
-              ]
-            },
-            {
-              "topicId": "topic.1.2.central-limit-theorem",
-              "title": "Central Limit Theorem",
-              "understandSpec": "the intuition, formal core, and boundary cases of central Limit Theorem",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 30,
-              "epistemicType": "formal-math",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.1.2.law-of-large-numbers"
+                "topic.1.2.conditional-probability-multiplication-rule"
               ]
             },
             {
-              "topicId": "topic.1.2.bayes-theorem",
-              "title": "Bayes Theorem",
-              "understandSpec": "the intuition, formal core, and boundary cases of bayes Theorem",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "topicId": "topic.1.2.total-probability-and-bayes",
+              "title": "Law of Total Probability and Bayes' Theorem",
+              "understandSpec": "Partitioning the sample space to compute P(B)=sum P(B|A_i)P(A_i), then inverting with Bayes: P(A|B)=P(B|A)P(A)/P(B). Prior, likelihood and posterior are named here, and sensitivity, specificity and prevalence are mapped onto them.",
+              "signOffGate": "A test has 90% sensitivity and a 9% false-positive rate for a condition with 1% prevalence. Compute P(disease | positive) using a table of 1,000 people, then recompute for a second independent positive test.",
+              "misconception": "A 90%-accurate test that comes back positive means you are 90% likely to be ill. That is P(positive | ill); the quantity you want is P(ill | positive), which at 1% prevalence is under 10%.",
+              "realWorldExample": "Gigerenzer found that many gynaecologists, asked about mammography screening with realistic base rates, overestimated the chance that a positive result meant cancer, often by a factor of several; natural-frequency tables fixed most answers.",
               "estimatedMinutes": 35,
               "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.1.2.central-limit-theorem"
+                "topic.1.2.conditional-probability-multiplication-rule"
               ]
             },
             {
-              "topicId": "topic.1.2.markov-chains-intuition",
-              "title": "Markov Chains Intuition",
-              "understandSpec": "the intuition, formal core, and boundary cases of markov Chains Intuition",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 35,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.1.2.bayes-theorem"
-              ]
-            }
-          ]
-        },
-        {
-          "clusterNumber": 3,
-          "code": "1.3",
-          "title": "Simulation",
-          "description": "Simulation within Probability Foundations: core mechanisms, failure modes, and trade-offs.",
-          "topics": [
-            {
-              "topicId": "topic.1.3.monte-carlo-estimation",
-              "title": "Monte Carlo Estimation",
-              "understandSpec": "the idiomatic pattern for monte Carlo Estimation, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 30,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
-              "prerequisiteTopicIds": [
-                "topic.1.2.markov-chains-intuition"
-              ]
-            },
-            {
-              "topicId": "topic.1.3.bootstrap-resampling",
-              "title": "Bootstrap Resampling",
-              "understandSpec": "the idiomatic pattern for bootstrap Resampling, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "topicId": "topic.1.2.base-rates-and-prosecutors-fallacy",
+              "title": "Base Rates and the Prosecutor's Fallacy",
+              "understandSpec": "How ignoring the prior turns P(evidence | innocent) into a false statement about P(innocent | evidence), and how an unjustified independence assumption can manufacture a tiny probability from unremarkable facts.",
+              "signOffGate": "Critique the claim 'the chance of two cot deaths in one affluent family is 1 in 73 million, so she is guilty': identify the independence error, the transposed conditional, and the competing hypothesis that must be compared.",
+              "misconception": "A one-in-a-million match probability means the defendant is almost certainly guilty. In a city of ten million, about ten innocent people match; the prior number of candidates decides the posterior.",
+              "realWorldExample": "Sally Clark was convicted in 1999 after an expert squared a 1-in-8,543 cot-death rate to get 1 in 73 million. The Royal Statistical Society publicly objected and the conviction was quashed in 2003.",
               "estimatedMinutes": 25,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.1.3.monte-carlo-estimation"
-              ]
-            },
-            {
-              "topicId": "topic.1.3.permutation-tests",
-              "title": "Permutation Tests",
-              "understandSpec": "the idiomatic pattern for permutation Tests, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 35,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
-              "prerequisiteTopicIds": [
-                "topic.1.3.bootstrap-resampling"
-              ]
-            },
-            {
-              "topicId": "topic.1.3.random-number-generation-quality",
-              "title": "Random Number Generation Quality",
-              "understandSpec": "the idiomatic pattern for random Number Generation Quality, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 20,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
-              "prerequisiteTopicIds": [
-                "topic.1.3.permutation-tests"
+                "topic.1.2.total-probability-and-bayes",
+                "topic.1.2.independence-vs-mutual-exclusivity"
               ]
             }
           ]
@@ -177,61 +142,69 @@
     },
     {
       "tierNumber": 2,
-      "title": "Inference",
-      "description": "Tier 2 of Statistics & Probability Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Random Variables, Distributions and Limit Theorems",
+      "description": "Moves from events to numeric random variables so that averages, spread and shape can be computed. Ends with the law of large numbers and the central limit theorem, which justify every sampling method in the next tier.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "2.1",
-          "title": "Estimation",
-          "description": "Estimation within Inference: core mechanisms, failure modes, and trade-offs.",
+          "title": "Random Variables and Their Moments",
+          "description": "Random variables as functions on the sample space, described by PMFs, PDFs and CDFs, then summarised by expectation, variance and covariance, with linearity of expectation as the main computational tool.",
           "topics": [
             {
-              "topicId": "topic.2.1.maximum-likelihood-estimation",
-              "title": "Maximum Likelihood Estimation",
-              "understandSpec": "the intuition, formal core, and boundary cases of maximum Likelihood Estimation",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 35,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.1.3.random-number-generation-quality"
-              ]
-            },
-            {
-              "topicId": "topic.2.1.method-of-moments",
-              "title": "Method of Moments",
-              "understandSpec": "the intuition, formal core, and boundary cases of method of Moments",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 40,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.2.1.maximum-likelihood-estimation"
-              ]
-            },
-            {
-              "topicId": "topic.2.1.standard-errors",
-              "title": "Standard Errors",
-              "understandSpec": "the intuition, formal core, and boundary cases of standard Errors",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 55,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.2.1.method-of-moments"
-              ]
-            },
-            {
-              "topicId": "topic.2.1.confidence-intervals",
-              "title": "Confidence Intervals",
-              "understandSpec": "the intuition, formal core, and boundary cases of confidence Intervals",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "topicId": "topic.2.1.random-variables-pmf-pdf-cdf",
+              "title": "Random Variables: PMF, PDF and CDF",
+              "understandSpec": "A random variable maps outcomes to numbers; discrete variables have a PMF, continuous ones a PDF whose area (not height) is probability, and both have a CDF F(x)=P(X<=x). Quantiles and percentiles are read off the inverse CDF.",
+              "signOffGate": "For X uniform on [0,2], sketch the PDF and CDF, compute P(0.5 < X <= 1.5) both ways, then explain why the PDF of a uniform on [0, 0.5] takes the value 2 without violating any axiom.",
+              "misconception": "A PDF value is a probability, so it cannot exceed 1. Density is probability per unit length; only its integral over an interval is a probability, and for any single point P(X=x)=0.",
+              "realWorldExample": "Latency dashboards report p50, p95 and p99, which are points on the empirical CDF; an SLO such as 'p99 under 300 ms' is a statement about F^-1(0.99).",
               "estimatedMinutes": 30,
               "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.2.1.standard-errors"
+                "topic.1.1.sample-spaces-events"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.expectation-and-linearity",
+              "title": "Expectation and Linearity of Expectation",
+              "understandSpec": "E[X] as the probability-weighted average, E[g(X)] via LOTUS, and linearity E[aX+bY]=aE[X]+bE[Y], which holds even when X and Y are dependent. Indicator variables turn counting problems into sums of probabilities.",
+              "signOffGate": "Using indicator variables, compute the expected number of people who get their own hat back when n hats are returned at random, and show the answer is 1 for every n even though the indicators are dependent.",
+              "misconception": "Linearity of expectation needs independence. It needs nothing; E[X+Y]=E[X]+E[Y] always. Independence is needed for E[XY]=E[X]E[Y] and for adding variances.",
+              "realWorldExample": "Expected value drives insurance pricing and casino edges: an American roulette bet on red has expected return -2/38 per unit staked, which is why the house wins over millions of spins.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.1.random-variables-pmf-pdf-cdf"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.variance-and-standard-deviation",
+              "title": "Variance, Standard Deviation and Sums of Random Variables",
+              "understandSpec": "Var(X)=E[(X-mu)^2]=E[X^2]-mu^2, why standard deviation is in the units of X, how Var(aX+b)=a^2 Var(X), and Var(X+Y)=Var(X)+Var(Y)+2Cov(X,Y), which reduces to the sum only for uncorrelated variables.",
+              "signOffGate": "Compute the variance of the sum of two dice directly from the 36 outcomes and again from Var(X1)+Var(X2); then show Var(X1 - X1) = 0 breaks the 'variances always add' rule.",
+              "misconception": "Var(X - Y) equals Var(X) - Var(Y). For independent X and Y variances add under subtraction too, Var(X - Y)=Var(X)+Var(Y); this is why the noise in an A/B difference is larger than in either arm.",
+              "realWorldExample": "Portfolio diversification is a variance-of-sums result: combining assets with correlation below 1 lowers portfolio variance below the weighted average of the individual variances (Markowitz, 1952).",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.1.expectation-and-linearity"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.covariance-and-correlation",
+              "title": "Joint Distributions, Covariance and Correlation",
+              "understandSpec": "Joint and marginal distributions, covariance as E[(X-muX)(Y-muY)], Pearson correlation as covariance scaled to [-1,1], and why zero correlation rules out only a linear relationship, not dependence.",
+              "signOffGate": "Let X be uniform on {-1,0,1} and Y=X^2. Compute Cov(X,Y) and show it is 0, then prove X and Y are dependent by comparing P(Y=1 | X=0) with P(Y=1).",
+              "misconception": "Correlation 0 means the variables are unrelated. It means no linear association; Y=X^2 on a symmetric X is perfectly determined by X and still has correlation 0.",
+              "realWorldExample": "Before 2008, many mortgage-backed securities were priced with a Gaussian copula that summarised default dependence with a single correlation; it understated how defaults cluster in a crash.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.1.variance-and-standard-deviation"
               ]
             }
           ]
@@ -239,55 +212,78 @@
         {
           "clusterNumber": 2,
           "code": "2.2",
-          "title": "Hypothesis Testing",
-          "description": "Hypothesis Testing within Inference: core mechanisms, failure modes, and trade-offs.",
+          "title": "A Field Guide to Common Distributions",
+          "description": "The handful of distributions that model most real data (Bernoulli, binomial, geometric, Poisson, exponential, normal and heavy-tailed families), each tied to the process that generates it so the learner can pick one from the story.",
           "topics": [
             {
-              "topicId": "topic.2.2.p-values-significance",
-              "title": "p-Values & Significance",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind p-Values & Significance",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 45,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.2.1.confidence-intervals"
-              ]
-            },
-            {
-              "topicId": "topic.2.2.type-i-ii-errors-power",
-              "title": "Type I/II Errors & Power",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind type I/II Errors & Power",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 35,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "step-through-execution-tracer",
-              "prerequisiteTopicIds": [
-                "topic.2.2.p-values-significance"
-              ]
-            },
-            {
-              "topicId": "topic.2.2.multiple-comparisons",
-              "title": "Multiple Comparisons",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind multiple Comparisons",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 40,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.2.2.type-i-ii-errors-power"
-              ]
-            },
-            {
-              "topicId": "topic.2.2.effect-sizes-vs-significance",
-              "title": "Effect Sizes vs Significance",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind effect Sizes vs Significance",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "topicId": "topic.2.2.bernoulli-binomial-geometric",
+              "title": "Bernoulli, Binomial and Geometric Distributions",
+              "understandSpec": "The Bernoulli trial as the building block; the binomial count of successes in n independent trials with mean np and variance np(1-p); the geometric wait until the first success with mean 1/p. The assumptions (fixed n, constant p, independence) decide whether they apply.",
+              "signOffGate": "A landing page converts at p=0.04. Compute P(at least 5 conversions in 100 visitors) from the binomial, the expected visitors until the first conversion, and name one reason real traffic breaks the constant-p assumption.",
+              "misconception": "Any count of yes/no outcomes is binomial. Clicks from the same user, or trials whose p drifts over the day, are not independent identical trials, so the binomial variance understates the real spread (overdispersion).",
+              "realWorldExample": "Conversion-rate A/B tests model each visitor as a Bernoulli trial, so the standard error of a conversion rate is sqrt(p(1-p)/n); this is the formula behind most online sample-size calculators.",
               "estimatedMinutes": 30,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "step-through-execution-tracer",
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.2.2.multiple-comparisons"
+                "topic.2.1.expectation-and-linearity"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.poisson-and-rare-events",
+              "title": "The Poisson Distribution and Rare Events",
+              "understandSpec": "The Poisson as the limit of a binomial with large n and small p, parametrised by rate lambda with mean and variance both lambda, and the assumptions of independent arrivals at a constant rate. Overdispersion (variance > mean) signals those assumptions fail.",
+              "signOffGate": "A service averages 3 errors per hour. Compute P(0 errors in an hour) and P(at least 8), then decide whether a day with 8 errors in one hour is alarming or within normal Poisson variation.",
+              "misconception": "Rare events should be spread evenly in time. Poisson arrivals cluster by chance; gaps and bursts are expected, so a burst alone is weak evidence that the rate changed.",
+              "realWorldExample": "Bortkiewicz's 1898 study of Prussian cavalrymen killed by horse kicks fit a Poisson distribution closely; the same model sizes call centres, web servers and Geiger counter readings.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.2.bernoulli-binomial-geometric"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.exponential-and-memorylessness",
+              "title": "Exponential Waiting Times and Memorylessness",
+              "understandSpec": "The exponential distribution as the waiting time between Poisson arrivals, with mean 1/lambda and CDF 1-e^(-lambda t), and the memoryless property P(T > s+t | T > s)=P(T > t), which is both its defining feature and its limitation.",
+              "signOffGate": "Requests arrive at 2 per second. Compute P(no request in the next second) and the median wait, then check whether a component that has run 1,000 hours should be modelled as exponential if its failure rate rises with age.",
+              "misconception": "If a bus is late, it must be about to arrive. Under exponential inter-arrival times the remaining wait is the same regardless of how long you have waited; only non-memoryless processes 'become due'.",
+              "realWorldExample": "Queueing models such as M/M/1, used to size thread pools and call centres, assume exponential inter-arrival and service times; hard-drive failure data (Backblaze) shows rates that vary with age, so they are not exponential.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.2.poisson-and-rare-events",
+                "topic.2.1.random-variables-pmf-pdf-cdf"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.normal-distribution-and-z-scores",
+              "title": "The Normal Distribution and z-Scores",
+              "understandSpec": "The normal family N(mu, sigma^2), standardisation z=(x-mu)/sigma, the 68-95-99.7 rule, and reading tail probabilities from Phi. Also when normality is a poor model: bounded, skewed or heavy-tailed data.",
+              "signOffGate": "Adult heights are roughly N(170, 10^2) cm. Compute the fraction above 190 cm and the 95th percentile, then explain why the same model would badly misestimate the fraction above 250 cm.",
+              "misconception": "Most real data is normally distributed. Many quantities are skewed or bounded (income, latency, counts); normality usually enters through averages via the CLT, not through the raw data.",
+              "realWorldExample": "Standardised test scores such as the SAT and IQ are scaled to a normal shape; 'six sigma' quality targets are tail probabilities of a normal model of process variation.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.1.variance-and-standard-deviation"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.skew-heavy-tails-and-log-normal",
+              "title": "Skew, Heavy Tails and Log-Normal Data",
+              "understandSpec": "How right-skewed and heavy-tailed quantities (latency, revenue per user, file sizes) behave: the mean is pulled by rare large values, the median and quantiles are more stable, and a log transform often makes the data look normal.",
+              "signOffGate": "Given a latency sample with a few 10-second outliers among 50 ms requests, compute mean, median and p99, fit a log-normal, and recommend which summary a dashboard should headline and why.",
+              "misconception": "The average is always the best summary of typical behaviour. With heavy tails the mean can sit above 90% of observations and swing wildly when one outlier enters or leaves the sample.",
+              "realWorldExample": "Dean and Barroso's 'The Tail at Scale' (2013) shows that when one user request fans out to 100 servers, a 1-in-100 slow server makes a large share of requests slow, which is why teams track p99 rather than mean latency.",
+              "estimatedMinutes": 25,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.2.2.normal-distribution-and-z-scores"
               ]
             }
           ]
@@ -295,55 +291,50 @@
         {
           "clusterNumber": 3,
           "code": "2.3",
-          "title": "Regression",
-          "description": "Regression within Inference: core mechanisms, failure modes, and trade-offs.",
+          "title": "Averages in the Long Run",
+          "description": "States and simulates the two limit theorems that make statistics possible: sample averages converge (LLN) and their fluctuations are approximately normal (CLT). Monte Carlo simulation is introduced as the practical way to check both.",
           "topics": [
             {
-              "topicId": "topic.2.3.simple-multiple-regression",
-              "title": "Simple & Multiple Regression",
-              "understandSpec": "the intuition, formal core, and boundary cases of simple & Multiple Regression",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 30,
+              "topicId": "topic.2.3.law-of-large-numbers",
+              "title": "The Law of Large Numbers",
+              "understandSpec": "The sample mean of i.i.d. variables with finite mean converges to the true mean as n grows; the error shrinks like 1/sqrt(n), not 1/n. The law says nothing about short runs compensating for past deviations.",
+              "signOffGate": "Simulate 10,000 coin flips and plot the running proportion of heads; then compute how many flips are needed for a 95% chance of being within 0.01 of 0.5, and explain why absolute head-minus-tail counts keep growing.",
+              "misconception": "After a run of reds, black is 'due' because things must even out. The LLN works by swamping early deviations with new data, not by correcting them; each spin is still independent.",
+              "realWorldExample": "At the Monte Carlo Casino in 1913, black came up 26 times in a row and gamblers reportedly lost heavily betting on red; the episode is the standard illustration of the gambler's fallacy.",
+              "estimatedMinutes": 25,
               "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.2.2.effect-sizes-vs-significance"
+                "topic.2.1.expectation-and-linearity"
               ]
             },
             {
-              "topicId": "topic.2.3.confounding-simpson-paradox",
-              "title": "Confounding & Simpson Paradox",
-              "understandSpec": "the intuition, formal core, and boundary cases of confounding & Simpson Paradox",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 40,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.2.3.simple-multiple-regression"
-              ]
-            },
-            {
-              "topicId": "topic.2.3.logistic-regression",
-              "title": "Logistic Regression",
-              "understandSpec": "the intuition, formal core, and boundary cases of logistic Regression",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 55,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.2.3.confounding-simpson-paradox"
-              ]
-            },
-            {
-              "topicId": "topic.2.3.model-diagnostics",
-              "title": "Model Diagnostics",
-              "understandSpec": "the intuition, formal core, and boundary cases of model Diagnostics",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "topicId": "topic.2.3.central-limit-theorem",
+              "title": "The Central Limit Theorem",
+              "understandSpec": "For i.i.d. variables with finite variance sigma^2, the standardised sample mean converges in distribution to N(0,1), so the mean is approximately N(mu, sigma^2/n). How fast this kicks in depends on skew, and it fails without finite variance.",
+              "signOffGate": "Draw sample means of size n=5, 30 and 200 from an exponential and from a Cauchy distribution; compare their histograms to the normal and explain why the Cauchy means never settle.",
+              "misconception": "The CLT says that with enough data the data itself becomes normal. It is the distribution of the average that becomes normal; the individual observations keep whatever shape they had.",
+              "realWorldExample": "Every normal-approximation confidence interval for a conversion rate or mean revenue in an A/B testing tool relies on the CLT; heavy-tailed revenue metrics need far larger samples before it holds.",
               "estimatedMinutes": 35,
               "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.2.3.logistic-regression"
+                "topic.2.3.law-of-large-numbers",
+                "topic.2.2.normal-distribution-and-z-scores"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.monte-carlo-simulation",
+              "title": "Monte Carlo Simulation",
+              "understandSpec": "Estimating a probability or expectation by simulating many random draws and averaging, why the error falls like 1/sqrt(N) regardless of dimension, and how to report the simulation's own standard error and fix a random seed for reproducibility.",
+              "signOffGate": "Write a simulation that estimates pi by sampling points in the unit square, report the estimate with a standard error for N=10^3, 10^5 and 10^6, and verify that a 100x larger N gives about 10x smaller error.",
+              "misconception": "More simulation runs make the answer exact. Monte Carlo error shrinks only as 1/sqrt(N), and no amount of runs fixes a wrong model or a biased random number generator.",
+              "realWorldExample": "Monte Carlo methods were developed by Ulam and von Neumann for neutron diffusion on the Manhattan Project; today they price options, estimate project schedule risk and power ray-traced rendering.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.2.3.law-of-large-numbers"
               ]
             }
           ]
@@ -352,61 +343,71 @@
     },
     {
       "tierNumber": 3,
-      "title": "Applied Statistics",
-      "description": "Tier 3 of Statistics & Probability Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "From Samples to Estimates",
+      "description": "Turns probability around: given data, what can we say about the process that generated it? Covers how samples are drawn and go wrong, sampling distributions, point estimators and MLE, and confidence intervals with their correct reading.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "3.1",
-          "title": "Experimentation",
-          "description": "Experimentation within Applied Statistics: core mechanisms, failure modes, and trade-offs.",
+          "title": "Samples and Sampling Distributions",
+          "description": "How data is collected and where bias enters, then the sampling distribution of a statistic, its standard error, the t distribution for unknown variance, and the bootstrap as a simulation-based alternative.",
           "topics": [
             {
-              "topicId": "topic.3.1.a-b-test-design",
-              "title": "A/B Test Design",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind A/B Test Design",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 55,
+              "topicId": "topic.3.1.populations-samples-and-sampling-bias",
+              "title": "Populations, Samples and Sampling Bias",
+              "understandSpec": "The difference between a population, a sampling frame and a sample; simple random, stratified and cluster sampling; and how selection, non-response and survivorship bias produce errors that a larger sample cannot fix.",
+              "signOffGate": "A product team surveys users who opened the app this week about satisfaction. Identify the frame, two biases in the estimate of 'all customers', and redesign the sample to reduce them.",
+              "misconception": "A bigger sample always gives a more accurate answer. Larger n reduces variance only; a biased frame converges confidently to the wrong value.",
+              "realWorldExample": "The 1936 Literary Digest poll mailed millions of ballots drawn largely from phone and car registries and predicted Landon would beat Roosevelt; Gallup's far smaller but more representative sample called it correctly.",
+              "estimatedMinutes": 25,
               "epistemicType": "empirical-causal",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.3.law-of-large-numbers"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.sampling-distribution-and-standard-error",
+              "title": "Sampling Distributions and the Standard Error",
+              "understandSpec": "A statistic such as the sample mean is itself a random variable with a sampling distribution; its standard deviation is the standard error, sigma/sqrt(n) for the mean. Distinguish SD (spread of data) from SE (uncertainty of an estimate).",
+              "signOffGate": "From a population of order values with SD 40, compute the SE of the mean for n=25, 100 and 400, then explain to a product manager why halving the SE took four times the data.",
+              "misconception": "Standard deviation and standard error are interchangeable names for spread. SD describes individual observations and does not shrink with n; SE describes the estimate and does.",
+              "realWorldExample": "Error bars in papers and dashboards are often SE, sometimes SD, sometimes a 95% CI; Cumming and Finch's work on error bars shows readers routinely misjudge significance because the bar type is not stated.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.2.3.model-diagnostics"
+                "topic.2.3.central-limit-theorem",
+                "topic.3.1.populations-samples-and-sampling-bias"
               ]
             },
             {
-              "topicId": "topic.3.1.sequential-testing-pitfalls",
-              "title": "Sequential Testing Pitfalls",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind sequential Testing Pitfalls",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 60,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "step-through-execution-tracer",
-              "prerequisiteTopicIds": [
-                "topic.3.1.a-b-test-design"
-              ]
-            },
-            {
-              "topicId": "topic.3.1.variance-reduction-cuped",
-              "title": "Variance Reduction (CUPED)",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind variance Reduction (CUPED)",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 60,
-              "epistemicType": "empirical-causal",
+              "topicId": "topic.3.1.students-t-and-unknown-variance",
+              "title": "Unknown Variance and Student's t Distribution",
+              "understandSpec": "Why plugging the sample SD into a z statistic understates uncertainty for small n, the t distribution with n-1 degrees of freedom and its heavier tails, and why t and z converge once n reaches a few dozen.",
+              "signOffGate": "With n=8 measurements, mean 12.1 and sample SD 1.4, construct 95% intervals using z=1.96 and t(7)=2.365, then compute how much the z interval undercovers in repeated sampling.",
+              "misconception": "The t distribution is for non-normal data. It corrects for estimating sigma from a small sample of roughly normal data; it does not fix strong skew or outliers.",
+              "realWorldExample": "William Gosset derived the t distribution while working on small-batch quality control at the Guinness brewery and published it in 1908 under the pen name 'Student'.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.3.1.sequential-testing-pitfalls"
+                "topic.3.1.sampling-distribution-and-standard-error"
               ]
             },
             {
-              "topicId": "topic.3.1.interference-network-effects",
-              "title": "Interference & Network Effects",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind interference & Network Effects",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 50,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "step-through-execution-tracer",
+              "topicId": "topic.3.1.bootstrap-resampling",
+              "title": "The Bootstrap",
+              "understandSpec": "Approximating a statistic's sampling distribution by resampling the observed data with replacement, computing percentile intervals, and knowing where it fails: tiny samples, dependent data and extreme statistics such as the maximum.",
+              "signOffGate": "Bootstrap a 95% interval for the median latency of a 200-request sample with 5,000 resamples; then bootstrap the maximum and explain why that interval is untrustworthy.",
+              "misconception": "The bootstrap creates new information from the same data. It only estimates how variable the statistic is; it inherits every bias of the original sample.",
+              "realWorldExample": "Efron introduced the bootstrap in 1979; A/B testing platforms commonly use it for medians, percentiles and ratio metrics whose standard errors have no simple closed form.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.3.1.variance-reduction-cuped"
+                "topic.3.1.sampling-distribution-and-standard-error",
+                "topic.2.3.monte-carlo-simulation"
               ]
             }
           ]
@@ -414,55 +415,50 @@
         {
           "clusterNumber": 2,
           "code": "3.2",
-          "title": "Bayesian Methods",
-          "description": "Bayesian Methods within Applied Statistics: core mechanisms, failure modes, and trade-offs.",
+          "title": "Point Estimation and Maximum Likelihood",
+          "description": "What makes an estimator good (bias, variance, MSE, consistency), then maximum likelihood as the general recipe for building estimators and the method of moments as a quick alternative.",
           "topics": [
             {
-              "topicId": "topic.3.2.prior-elicitation",
-              "title": "Prior Elicitation",
-              "understandSpec": "the intuition, formal core, and boundary cases of prior Elicitation",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 45,
+              "topicId": "topic.3.2.estimators-bias-variance-mse",
+              "title": "Estimators: Bias, Variance and Mean Squared Error",
+              "understandSpec": "An estimator is a rule applied to data; its quality is measured by bias, variance and MSE = bias^2 + variance. Covers why the sample variance divides by n-1, and why a slightly biased estimator can still have lower MSE.",
+              "signOffGate": "In the German tank problem, serials 19, 40, 42 and 60 are observed. Compare the estimator 'largest serial' with m + m/k - 1 on bias, and simulate both to compare their MSE.",
+              "misconception": "An unbiased estimator is always the best choice. Unbiasedness says nothing about variance; shrinkage estimators accept a little bias to cut MSE substantially.",
+              "realWorldExample": "Allied statisticians estimated German tank production in WWII from captured serial numbers; postwar records showed the serial-number estimates were far closer than intelligence reports.",
+              "estimatedMinutes": 30,
               "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.3.1.interference-network-effects"
+                "topic.3.1.sampling-distribution-and-standard-error"
               ]
             },
             {
-              "topicId": "topic.3.2.posterior-computation-intuition",
-              "title": "Posterior Computation Intuition",
-              "understandSpec": "the intuition, formal core, and boundary cases of posterior Computation Intuition",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 60,
+              "topicId": "topic.3.2.maximum-likelihood-estimation",
+              "title": "Maximum Likelihood Estimation",
+              "understandSpec": "The likelihood L(theta)=product of f(x_i; theta) as a function of the parameter, maximising log-likelihood by setting the derivative to zero, and the large-sample properties of MLE (consistent, asymptotically normal) alongside its small-sample bias.",
+              "signOffGate": "Derive the MLE for a Bernoulli p from 7 successes in 20 trials and for an exponential rate from observed waits 1.2, 0.4, 2.3, 0.9; then show the normal-variance MLE divides by n, not n-1.",
+              "misconception": "The likelihood is the probability that the parameter is correct. L(theta) is the probability of the data given theta; it is not a distribution over theta and need not integrate to 1.",
+              "realWorldExample": "Logistic regression, used for credit scoring and click-through prediction, is fit by maximising the Bernoulli log-likelihood; Fisher developed maximum likelihood in the 1910s-1920s.",
+              "estimatedMinutes": 40,
               "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.3.2.prior-elicitation"
+                "topic.3.2.estimators-bias-variance-mse",
+                "topic.2.2.bernoulli-binomial-geometric"
               ]
             },
             {
-              "topicId": "topic.3.2.credible-intervals",
-              "title": "Credible Intervals",
-              "understandSpec": "the intuition, formal core, and boundary cases of credible Intervals",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 60,
+              "topicId": "topic.3.2.method-of-moments",
+              "title": "The Method of Moments",
+              "understandSpec": "Estimating parameters by equating sample moments to theoretical ones and solving, why it is quick and often consistent, and why it can give estimates outside the parameter space or be less efficient than MLE.",
+              "signOffGate": "Fit a gamma distribution to service times with sample mean 4.0 and variance 8.0 using the method of moments, then explain what goes wrong if the sample variance is smaller than allowed by a model you assumed.",
+              "misconception": "Method of moments and MLE always give the same answer. They coincide for some families (normal mean, Poisson rate) but differ for others such as the gamma and uniform.",
+              "realWorldExample": "Method-of-moments estimates are common starting values for numerical MLE routines, including those that fit gamma and negative binomial models in R's MASS package.",
+              "estimatedMinutes": 20,
               "epistemicType": "formal-math",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.3.2.posterior-computation-intuition"
-              ]
-            },
-            {
-              "topicId": "topic.3.2.hierarchical-models",
-              "title": "Hierarchical Models",
-              "understandSpec": "the intuition, formal core, and boundary cases of hierarchical Models",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 55,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.3.2.credible-intervals"
+                "topic.3.2.maximum-likelihood-estimation"
               ]
             }
           ]
@@ -470,55 +466,51 @@
         {
           "clusterNumber": 3,
           "code": "3.3",
-          "title": "Time Series Basics",
-          "description": "Time Series Basics within Applied Statistics: core mechanisms, failure modes, and trade-offs.",
+          "title": "Confidence Intervals",
+          "description": "Builds intervals from an estimate plus or minus a multiple of its standard error, fixes the frequentist interpretation, and shows where the textbook Wald interval breaks for proportions near 0 or 1.",
           "topics": [
             {
-              "topicId": "topic.3.3.stationarity-autocorrelation",
-              "title": "Stationarity & Autocorrelation",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind stationarity & Autocorrelation",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 50,
-              "epistemicType": "empirical-causal",
+              "topicId": "topic.3.3.confidence-intervals",
+              "title": "Confidence Intervals and What 95% Means",
+              "understandSpec": "Constructing estimate +/- critical value x SE, the repeated-sampling meaning of 95% coverage, and the trade-off between confidence level, width and sample size. Contrast with a statement about a single realised interval.",
+              "signOffGate": "Simulate 100 samples of n=40 from a known population, draw each 95% interval, count how many cover the true mean, and then correct the sentence 'there is a 95% chance the true mean is in [4.1, 5.3]'.",
+              "misconception": "A 95% CI has a 95% probability of containing the parameter. The procedure covers the parameter 95% of the time; any one computed interval either contains it or does not.",
+              "realWorldExample": "Hoekstra et al. (2014) gave researchers and students six statements about a 95% CI, all false; most endorsed several of them, showing the misreading is common even among practitioners.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.3.2.hierarchical-models"
+                "topic.3.1.sampling-distribution-and-standard-error",
+                "topic.3.1.students-t-and-unknown-variance"
               ]
             },
             {
-              "topicId": "topic.3.3.decomposition-seasonality",
-              "title": "Decomposition & Seasonality",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind decomposition & Seasonality",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 60,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "step-through-execution-tracer",
-              "prerequisiteTopicIds": [
-                "topic.3.3.stationarity-autocorrelation"
-              ]
-            },
-            {
-              "topicId": "topic.3.3.forecasting-baselines",
-              "title": "Forecasting Baselines",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind forecasting Baselines",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 55,
-              "epistemicType": "empirical-causal",
+              "topicId": "topic.3.3.intervals-for-proportions-wald-vs-wilson",
+              "title": "Intervals for Proportions: Wald versus Wilson",
+              "understandSpec": "The Wald interval p-hat +/- z sqrt(p-hat(1-p-hat)/n) and its poor coverage for small n or p near 0 or 1, versus the Wilson score interval, which stays inside [0,1] and covers close to its nominal rate.",
+              "signOffGate": "For 0 successes out of 20 and for 2 out of 10, compute the Wald and Wilson 95% intervals, and explain which you would use to rank products with few reviews.",
+              "misconception": "The standard formula p +/- 1.96 SE works for any proportion. With 0 successes it gives a zero-width interval; its actual coverage can fall well below 95% even at moderate n.",
+              "realWorldExample": "Evan Miller's 'How Not To Sort By Average Rating' argued for ranking by the lower bound of the Wilson interval; Reddit's 'best' comment sort adopted this approach in 2009.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.3.3.decomposition-seasonality"
+                "topic.3.3.confidence-intervals",
+                "topic.2.2.bernoulli-binomial-geometric"
               ]
             },
             {
-              "topicId": "topic.3.3.change-point-detection",
-              "title": "Change-Point Detection",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind change-Point Detection",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 50,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "step-through-execution-tracer",
+              "topicId": "topic.3.3.sample-size-and-margin-of-error",
+              "title": "Sample Size and Margin of Error",
+              "understandSpec": "Solving the interval width formula for n: margin = z sqrt(p(1-p)/n), so n = z^2 p(1-p)/margin^2, with p=0.5 as the worst case. Also why margin of error covers sampling error only.",
+              "signOffGate": "Compute the sample size for a +/-3 point margin at 95% confidence, then for +/-1 point; explain what the poll's margin of error does not include when a published poll misses an election result.",
+              "misconception": "A poll's margin of error captures all its uncertainty. It covers only random sampling error; non-response, question wording and turnout modelling errors are often larger.",
+              "realWorldExample": "National polls of about 1,000 respondents report a margin of roughly +/-3 points, and polling post-mortems after the 2016 US and 2015 UK elections pointed to non-sampling errors rather than small samples.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.3.3.forecasting-baselines"
+                "topic.3.3.intervals-for-proportions-wald-vs-wilson"
               ]
             }
           ]
@@ -527,61 +519,85 @@
     },
     {
       "tierNumber": 4,
-      "title": "Statistics in Practice",
-      "description": "Tier 4 of Statistics & Probability Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Testing Claims and Modelling Relationships",
+      "description": "Covers the logic of significance testing, its error rates and how p-values are abused, then regression: fitting relationships, reading coefficients, and why observational associations do not establish causes.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "4.1",
-          "title": "Causal Inference Intro",
-          "description": "Causal Inference Intro within Statistics in Practice: core mechanisms, failure modes, and trade-offs.",
+          "title": "The Logic of Hypothesis Testing",
+          "description": "Frames a test as a proof by contradiction under a null model, defines the p-value precisely, and works through the standard tests for means, proportions and counts plus the assumption-light permutation test.",
           "topics": [
             {
-              "topicId": "topic.4.1.randomization-as-identification",
-              "title": "Randomization as Identification",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for randomization as Identification",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 65,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
-              "prerequisiteTopicIds": [
-                "topic.3.3.change-point-detection"
-              ]
-            },
-            {
-              "topicId": "topic.4.1.backdoor-frontdoor-intuition",
-              "title": "Backdoor & Frontdoor Intuition",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for backdoor & Frontdoor Intuition",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 65,
+              "topicId": "topic.4.1.null-hypotheses-and-test-statistics",
+              "title": "Null Hypotheses, Test Statistics and Rejection Regions",
+              "understandSpec": "Formulating H0 and H1, choosing a test statistic whose distribution under H0 is known, one- versus two-sided alternatives, and the duality between a level-alpha test and a (1-alpha) confidence interval.",
+              "signOffGate": "For a coin flipped 100 times with 61 heads, state H0 and H1, compute the z statistic, decide at alpha=0.05 for both one- and two-sided alternatives, and check the result against a 95% CI.",
+              "misconception": "Failing to reject H0 proves H0 is true. It means the data are compatible with H0; they may be compatible with sizeable effects too, which only power and the interval reveal.",
+              "realWorldExample": "Drug trials register H0, H1, alpha and the primary endpoint before unblinding; regulators such as the FDA judge efficacy against that pre-specified test, not against whatever was found afterwards.",
+              "estimatedMinutes": 25,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.4.1.randomization-as-identification"
+                "topic.3.3.confidence-intervals"
               ]
             },
             {
-              "topicId": "topic.4.1.difference-in-differences",
-              "title": "Difference-in-Differences",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for difference-in-Differences",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 65,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "topicId": "topic.4.1.p-values-significance",
+              "title": "p-Values and Statistical Significance",
+              "understandSpec": "The p-value as P(data at least this extreme | H0), why it is uniformly distributed when H0 is true, what alpha=0.05 controls, and what a p-value does not tell you: the probability H0 is true or the size of the effect.",
+              "signOffGate": "Simulate 1,000 A/A tests (no true difference), plot the p-value histogram and count how many fall below 0.05; then rewrite 'p=0.03 so there is a 97% chance the feature works' correctly.",
+              "misconception": "p=0.03 means a 3% chance the null hypothesis is true. It is the probability of data this extreme if H0 were true; turning it into P(H0 | data) needs a prior, as Bayes showed.",
+              "realWorldExample": "The American Statistical Association's 2016 statement on p-values listed six principles, including that a p-value does not measure the probability the hypothesis is true or the importance of a result.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.4.1.backdoor-frontdoor-intuition"
+                "topic.4.1.null-hypotheses-and-test-statistics"
               ]
             },
             {
-              "topicId": "topic.4.1.instrumental-variables-sketch",
-              "title": "Instrumental Variables Sketch",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for instrumental Variables Sketch",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 55,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.4.1.two-sample-tests",
+              "title": "Comparing Two Groups: t-Tests and z-Tests for Proportions",
+              "understandSpec": "The two-sample z test for proportions, Welch's t test for means with unequal variances, paired versus unpaired designs, and why the SE of a difference is sqrt(SE1^2 + SE2^2).",
+              "signOffGate": "Control converts 480/10,000, treatment 540/10,000. Compute the difference, its SE, z, two-sided p-value and 95% CI; then redo it with scipy and explain any small discrepancy.",
+              "misconception": "If the two groups' confidence intervals overlap, the difference is not significant. Overlapping 95% intervals can still give p < 0.05 because the SE of a difference is smaller than the sum of the two SEs.",
+              "realWorldExample": "The two-proportion z test is the default engine behind many frequentist A/B testing calculators, such as those used to compare checkout conversion rates.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.4.1.difference-in-differences"
+                "topic.4.1.p-values-significance",
+                "topic.3.1.students-t-and-unknown-variance"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.chi-square-tests",
+              "title": "Chi-Square Tests for Counts",
+              "understandSpec": "Goodness-of-fit and independence tests comparing observed to expected counts with sum (O-E)^2/E, degrees of freedom, and the rule that expected counts should not be too small (use Fisher's exact test then).",
+              "signOffGate": "An experiment meant to split 50/50 assigned 50,800 users to control and 49,200 to treatment. Compute the chi-square goodness-of-fit statistic and p-value, and decide whether the test's results can be trusted.",
+              "misconception": "A chi-square test tells you which category differs. It tests the table as a whole; follow-up residuals or post-hoc tests are needed, and those bring multiple-comparison issues.",
+              "realWorldExample": "Sample ratio mismatch checks in experimentation platforms, including those at Microsoft and LinkedIn, are chi-square goodness-of-fit tests on assignment counts.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.1.p-values-significance"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.permutation-tests",
+              "title": "Permutation Tests",
+              "understandSpec": "Building the null distribution by shuffling group labels, which is valid under exchangeability without assuming normality, and how exact permutation tests relate to Fisher's randomisation inference.",
+              "signOffGate": "Implement a permutation test for the difference in mean session length between two groups of 30 users using 10,000 shuffles, and compare its p-value with Welch's t test on the same skewed data.",
+              "misconception": "Permutation tests are assumption-free. They assume exchangeability under H0; if the groups differ in spread or in clustering, shuffling labels does not give the right null.",
+              "realWorldExample": "Fisher's 'lady tasting tea' design had 8 cups and C(8,4)=70 possible labellings, so guessing all correctly by chance had probability 1/70; it is the original randomisation test.",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.4.1.p-values-significance",
+                "topic.2.3.monte-carlo-simulation"
               ]
             }
           ]
@@ -589,55 +605,64 @@
         {
           "clusterNumber": 2,
           "code": "4.2",
-          "title": "Statistical Pitfalls",
-          "description": "Statistical Pitfalls within Statistics in Practice: core mechanisms, failure modes, and trade-offs.",
+          "title": "Errors, Power and Multiplicity",
+          "description": "Quantifies what can go wrong with a test: false positives, false negatives and power, how to size a study, how running many tests inflates false discoveries, and why significance is not importance.",
           "topics": [
             {
-              "topicId": "topic.4.2.survivorship-bias",
-              "title": "Survivorship Bias",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for survivorship Bias",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 55,
-              "epistemicType": "conceptual-framework",
+              "topicId": "topic.4.2.type-i-ii-errors-power",
+              "title": "Type I and II Errors and Statistical Power",
+              "understandSpec": "alpha = P(reject H0 | H0 true), beta = P(fail to reject | H1 true) and power = 1 - beta, and how effect size, n, variance and alpha trade against each other. Underpowered studies that do find an effect tend to exaggerate it.",
+              "signOffGate": "For a true lift from 5.0% to 5.5% conversion with 10,000 users per arm, compute power at alpha=0.05, then find how power changes if the lift is 5.0% to 6.0%.",
+              "misconception": "A significant result from a small study is more impressive because it overcame a small sample. Low power means that the significant results that do appear overestimate the effect (a 'winner's curse') and more of them are false.",
+              "realWorldExample": "Button et al. (2013) estimated the median statistical power of neuroscience studies at around 20%, implying many reported effects were inflated or false.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.4.1.p-values-significance"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.power-analysis-and-minimum-detectable-effect",
+              "title": "Power Analysis and the Minimum Detectable Effect",
+              "understandSpec": "Solving for n given alpha, power and the smallest effect worth detecting; Lehr's rule n per arm ~ 16 sigma^2/delta^2 for 80% power at alpha=0.05; and how to decide the MDE from business value rather than from what is detectable.",
+              "signOffGate": "A baseline conversion rate is 4% and the team cares about a 5% relative lift. Estimate users per arm for 80% power, convert to days at 20,000 eligible users per day, and recommend whether to run it.",
+              "misconception": "Stop the test once it reaches significance and you have saved time. The sample size must be fixed in advance; stopping on significance inflates the false-positive rate well above alpha.",
+              "realWorldExample": "Optimizely, Statsig and Evan Miller's calculators all ask for baseline rate and MDE before a test starts; small sites discover from them that detecting a 1% relative lift needs millions of users.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.4.2.type-i-ii-errors-power",
+                "topic.3.3.sample-size-and-margin-of-error"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.multiple-comparisons",
+              "title": "Multiple Comparisons, Bonferroni and False Discovery Rate",
+              "understandSpec": "Why testing m hypotheses at alpha each yields about m x alpha false positives, the family-wise error rate and Bonferroni (alpha/m), and the false discovery rate with the Benjamini-Hochberg step-up procedure as a less conservative alternative.",
+              "signOffGate": "Given p-values 0.001, 0.008, 0.012, 0.03, 0.04, 0.2, 0.5 from seven metrics, decide which are significant under no correction, Bonferroni at 0.05, and Benjamini-Hochberg at FDR 0.05.",
+              "misconception": "Each test has a 5% false-positive rate, so the study overall does too. With 20 independent tests at 0.05, the chance of at least one false positive is 1 - 0.95^20, about 64%.",
+              "realWorldExample": "Bennett et al.'s 2009 fMRI poster found 'significant' brain activity in a dead Atlantic salmon without multiple-comparison correction; xkcd 882 makes the same point with green jelly beans.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.4.2.type-i-ii-errors-power"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.effect-size-and-p-hacking",
+              "title": "Effect Size, Practical Significance and p-Hacking",
+              "understandSpec": "Separating statistical significance from practical importance using effect sizes and intervals, and how flexible analysis choices (extra metrics, subgroups, stopping rules, outlier rules) produce significant results from noise.",
+              "signOffGate": "Given a test with p=0.001 and a 0.02% lift on 40 million users, and another with p=0.08 and a 4% lift on 2,000 users, decide what each team should do next and what extra information you need.",
+              "misconception": "A smaller p-value means a bigger or more important effect. p depends on n as much as on effect size; with huge samples trivial effects are highly significant.",
+              "realWorldExample": "The Open Science Collaboration (2015) replicated 100 psychology studies and found statistically significant results in only about a third of replications; pre-registration spread partly in response.",
+              "estimatedMinutes": 25,
+              "epistemicType": "empirical-causal",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.1.instrumental-variables-sketch"
-              ]
-            },
-            {
-              "topicId": "topic.4.2.regression-to-the-mean",
-              "title": "Regression to the Mean",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for regression to the Mean",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 65,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.4.2.survivorship-bias"
-              ]
-            },
-            {
-              "topicId": "topic.4.2.base-rate-neglect",
-              "title": "Base-Rate Neglect",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for base-Rate Neglect",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 65,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
-              "prerequisiteTopicIds": [
-                "topic.4.2.regression-to-the-mean"
-              ]
-            },
-            {
-              "topicId": "topic.4.2.goodhart-effects-in-metrics",
-              "title": "Goodhart Effects in Metrics",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for goodhart Effects in Metrics",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 65,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.4.2.base-rate-neglect"
+                "topic.4.2.multiple-comparisons"
               ]
             }
           ]
@@ -645,61 +670,306 @@
         {
           "clusterNumber": 3,
           "code": "4.3",
-          "title": "Capstone Analyses",
-          "description": "Capstone Analyses within Statistics in Practice: core mechanisms, failure modes, and trade-offs.",
+          "title": "Regression, Correlation and Causation",
+          "description": "Fits and diagnoses linear relationships, shows how adding variables changes what a coefficient means, and works through confounding, Simpson's paradox and regression to the mean as reasons associations mislead.",
           "topics": [
             {
-              "topicId": "topic.4.3.eda-report",
-              "title": "EDA Report",
-              "understandSpec": "the idiomatic pattern for EDA Report, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 60,
+              "topicId": "topic.4.3.correlation-vs-causation",
+              "title": "Correlation versus Causation",
+              "understandSpec": "The ways an observed correlation between X and Y arises without X causing Y: confounding, reverse causation, selection on a collider, and chance. Drawing a small causal diagram makes each explanation explicit.",
+              "signOffGate": "Users who enable dark mode have 20% higher retention. Draw a causal diagram with at least two alternative explanations and propose the study that would distinguish them.",
+              "misconception": "A strong correlation with a plausible story is good enough evidence of cause. Confounders such as user engagement can drive both the feature and the outcome; only intervention or careful adjustment separates them.",
+              "realWorldExample": "Observational studies suggested hormone replacement therapy reduced heart disease; the randomised Women's Health Initiative trial (2002) found no such benefit, and healthier-user bias was the leading explanation.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.1.covariance-and-correlation"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.simple-linear-regression",
+              "title": "Simple Linear Regression and Least Squares",
+              "understandSpec": "Fitting y = b0 + b1 x by minimising squared residuals, with b1 = Cov(x,y)/Var(x), interpreting the slope and intercept in units, R^2 as the fraction of variance explained, and the standard error and CI of the slope.",
+              "signOffGate": "For five (ad spend, sign-ups) pairs, compute b1 and b0 by hand, interpret the slope in a sentence, compute R^2, and predict sign-ups at a spend three times the largest observed value with a caveat.",
+              "misconception": "A high R^2 means the model is correct. R^2 can be high for a curved relationship fit by a line, and extrapolation beyond the data range is unsupported regardless of R^2.",
+              "realWorldExample": "Galton coined 'regression' in the 1880s fitting children's heights to parents' heights; least squares itself dates to Legendre and Gauss in the early 1800s for orbit fitting.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.1.covariance-and-correlation",
+                "topic.3.3.confidence-intervals"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.residuals-and-regression-diagnostics",
+              "title": "Residuals and Regression Diagnostics",
+              "understandSpec": "Checking linearity, constant variance, independence and influential points using residual-versus-fitted plots, Q-Q plots and leverage, and what each violation does to estimates and standard errors.",
+              "signOffGate": "Fit a line to each of Anscombe's four datasets, show they share the same slope, intercept and R^2, and use residual plots to explain which of the four fits is appropriate.",
+              "misconception": "If the coefficients and R^2 look reasonable, the model fits. Identical summary statistics can come from a curve, an outlier-driven fit and a single high-leverage point.",
+              "realWorldExample": "Anscombe's quartet (1973) has four datasets with matching means, variances, correlation (about 0.816) and regression line but completely different scatter plots.",
+              "estimatedMinutes": 25,
               "epistemicType": "procedural-code",
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.4.2.goodhart-effects-in-metrics"
+                "topic.4.3.simple-linear-regression"
               ]
             },
             {
-              "topicId": "topic.4.3.a-b-test-readout",
-              "title": "A/B Test Readout",
-              "understandSpec": "the idiomatic pattern for A/B Test Readout, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 55,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
-              "prerequisiteTopicIds": [
-                "topic.4.3.eda-report"
-              ]
-            },
-            {
-              "topicId": "topic.4.3.regression-study",
-              "title": "Regression Study",
-              "understandSpec": "the idiomatic pattern for regression Study, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 60,
-              "epistemicType": "procedural-code",
+              "topicId": "topic.4.3.multiple-regression-and-confounding",
+              "title": "Multiple Regression and Adjusting for Confounders",
+              "understandSpec": "How a coefficient in multiple regression estimates the association holding other predictors fixed, when adjustment removes confounding, and how adjusting for a mediator or collider introduces bias instead.",
+              "signOffGate": "Regress salary on gender alone and then on gender plus job level using a provided dataset; explain why the coefficient changes and argue whether job level is a confounder or a mediator here.",
+              "misconception": "Adding more control variables always gets you closer to the causal effect. Controlling for a mediator removes part of the effect, and controlling for a collider creates a spurious association.",
+              "realWorldExample": "Pay-gap analyses split on this exact choice: 'adjusted' gaps that control for job level can hide discrimination that operates through who gets promoted.",
+              "estimatedMinutes": 35,
+              "epistemicType": "empirical-causal",
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.4.3.a-b-test-readout"
+                "topic.4.3.residuals-and-regression-diagnostics",
+                "topic.4.3.correlation-vs-causation"
               ]
             },
             {
-              "topicId": "topic.4.3.bayesian-decision-memo",
-              "title": "Bayesian Decision Memo",
-              "understandSpec": "the idiomatic pattern for bayesian Decision Memo, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 60,
-              "epistemicType": "procedural-code",
+              "topicId": "topic.4.3.simpsons-paradox",
+              "title": "Simpson's Paradox",
+              "understandSpec": "How an association can reverse when data is aggregated across groups with different sizes and base rates, and how the causal structure, not the arithmetic, tells you whether the pooled or stratified answer is right.",
+              "signOffGate": "Using kidney-stone data where treatment A wins within both small and large stones but loses overall, trace the weighted averages that cause the reversal and state which comparison a doctor should use.",
+              "misconception": "The aggregated number is always the true answer because it uses all the data. When group membership confounds treatment and outcome, the stratified comparison is the relevant one.",
+              "realWorldExample": "UC Berkeley's 1973 graduate admissions looked biased against women overall, but Bickel et al. (1975) showed most departments admitted women at similar or higher rates; women applied more to competitive departments.",
+              "estimatedMinutes": 25,
+              "epistemicType": "empirical-causal",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.4.3.regression-study"
+                "topic.4.3.multiple-regression-and-confounding"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.regression-to-the-mean",
+              "title": "Regression to the Mean",
+              "understandSpec": "When two measurements are imperfectly correlated, extreme first measurements tend to be followed by less extreme second ones, purely from noise. Selecting units because they were extreme guarantees apparent improvement or decline.",
+              "signOffGate": "A team picks the 10 worst-performing stores last quarter for a coaching programme and they improve 15%. Explain how much of this could be regression to the mean and design a comparison that measures the programme.",
+              "misconception": "If performance improves after an intervention, the intervention worked. Units selected for extreme scores drift back towards the mean anyway, so a control group selected the same way is needed.",
+              "realWorldExample": "Kahneman recounts Israeli Air Force instructors concluding that praise hurts and criticism helps, because pilots tended to fly worse after a great landing and better after a poor one: regression to the mean.",
+              "estimatedMinutes": 20,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.4.3.simple-linear-regression"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 5,
+      "title": "Bayesian Inference and Online Experiments",
+      "description": "Puts the course to work: Bayesian updating as an alternative way to express uncertainty, then the design and reading of randomised online experiments, including the specific failure modes that produce confident wrong answers.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "5.1",
+          "title": "Bayesian Inference Basics",
+          "description": "Treats parameters as uncertain quantities with priors, updates them with the likelihood, and reads the posterior directly, using the beta-binomial model as the worked case for conversion rates.",
+          "topics": [
+            {
+              "topicId": "topic.5.1.priors-likelihoods-posteriors",
+              "title": "Priors, Likelihoods and Posteriors",
+              "understandSpec": "Posterior proportional to likelihood times prior, how the posterior concentrates as data accumulates, and how strong priors, weak priors and improper priors change results at small versus large n.",
+              "signOffGate": "For a coin with a uniform prior on p, compute the posterior after 3 heads in 3 flips and after 300 heads in 500 flips; compare the posterior mean with the MLE in each case.",
+              "misconception": "Bayesian methods are subjective so the answer is whatever the analyst wants. The prior is stated explicitly and can be checked for sensitivity; with enough data, reasonable priors give similar posteriors.",
+              "realWorldExample": "Spam filters such as those described in Paul Graham's 2002 'A Plan for Spam' apply Bayes' rule to word frequencies to update the probability that a message is spam.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.2.total-probability-and-bayes",
+                "topic.3.2.maximum-likelihood-estimation"
+              ]
+            },
+            {
+              "topicId": "topic.5.1.beta-binomial-conjugate-updating",
+              "title": "Beta-Binomial Conjugate Updating",
+              "understandSpec": "A Beta(a, b) prior with k successes in n trials gives a Beta(a+k, b+n-k) posterior; a and b act as prior pseudo-counts, and sequential updating gives the same result as updating on all data at once.",
+              "signOffGate": "Start from a Beta(2, 48) prior on a conversion rate, update day by day on 12/300, 9/250 and 15/310 conversions, and show the final posterior equals a single update on the totals.",
+              "misconception": "You must rerun the whole analysis from scratch when new data arrives. Conjugate updating is sequential: today's posterior is tomorrow's prior, and the order of updates does not matter.",
+              "realWorldExample": "Thompson sampling for multi-armed bandits keeps a beta posterior per variant and serves each variant with the probability it is best; it is used for ad and headline selection.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.5.1.priors-likelihoods-posteriors",
+                "topic.2.2.bernoulli-binomial-geometric"
+              ]
+            },
+            {
+              "topicId": "topic.5.1.credible-vs-confidence-intervals",
+              "title": "Credible Intervals versus Confidence Intervals",
+              "understandSpec": "A 95% credible interval contains the parameter with 95% posterior probability given the model and prior; a confidence interval is a procedure with 95% coverage. They often agree numerically but answer different questions.",
+              "signOffGate": "For 18 conversions out of 400 with a Beta(1,1) prior, compute the 95% equal-tailed credible interval and the Wilson confidence interval; state the correct sentence a stakeholder can say about each.",
+              "misconception": "Credible and confidence intervals are the same thing with different names. They coincide only under particular priors and models; with informative priors or small samples they can differ noticeably.",
+              "realWorldExample": "Bayesian A/B testing tools report credible intervals and 'probability to be best' precisely because stakeholders want the statement a confidence interval cannot provide.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.5.1.beta-binomial-conjugate-updating",
+                "topic.3.3.confidence-intervals"
+              ]
+            },
+            {
+              "topicId": "topic.5.1.bayesian-ab-decisions",
+              "title": "Bayesian A/B Decisions: Probability to Beat Control and Expected Loss",
+              "understandSpec": "Computing P(treatment > control) and the expected loss of shipping the wrong variant by sampling from the two posteriors, and why stopping on these quantities is not automatically immune to peeking-style errors.",
+              "signOffGate": "Using Monte Carlo draws from Beta posteriors for control 200/5,000 and treatment 235/5,000, compute P(B > A) and the expected loss of shipping B, then set a loss threshold for stopping.",
+              "misconception": "Bayesian tests let you peek as often as you like with no consequences. The posterior is valid at any time, but a decision rule that stops as soon as P(B > A) > 0.95 still has a higher error rate than one fixed in advance.",
+              "realWorldExample": "VWO's SmartStats and several in-house platforms report probability to beat control and expected loss instead of p-values; Chris Stucchio's write-up of VWO's approach popularised the expected-loss rule.",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.5.1.credible-vs-confidence-intervals"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "5.2",
+          "title": "Designing Randomised Experiments",
+          "description": "Why randomisation identifies causal effects, then the concrete design decisions in an online A/B test: unit of randomisation, primary and guardrail metrics, duration and variance reduction.",
+          "topics": [
+            {
+              "topicId": "topic.5.2.randomisation-as-identification",
+              "title": "Randomisation as the Basis of Causal Inference",
+              "understandSpec": "Random assignment makes treatment independent of every confounder, observed or not, so the difference in group means estimates the average treatment effect. The potential outcomes framework states this precisely.",
+              "signOffGate": "Using potential outcomes Y(1) and Y(0), show that E[Y | T=1] - E[Y | T=0] equals the average treatment effect under random assignment, and name which step fails if users self-select into treatment.",
+              "misconception": "Randomisation guarantees the two groups are identical. It balances them only in expectation; any single split can be imbalanced by chance, which is what the p-value accounts for.",
+              "realWorldExample": "The 1948 Medical Research Council streptomycin trial for tuberculosis is widely cited as the first properly randomised clinical trial; online experiments apply the same logic to millions of users.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.3.correlation-vs-causation"
+              ]
+            },
+            {
+              "topicId": "topic.5.2.ab-test-design",
+              "title": "Designing an A/B Test: Units, Metrics and Duration",
+              "understandSpec": "Choosing the randomisation unit (user, session, device, cluster), an overall evaluation criterion, guardrail metrics, and a duration covering whole weekly cycles, and how the analysis unit must match the randomisation unit.",
+              "signOffGate": "Design a test of a new checkout page: pick the unit, the primary metric and two guardrails, compute the duration from a power analysis, and explain why randomising by page view but analysing per user is wrong.",
+              "misconception": "Randomising by page view gives more samples, so it is better. Page views from one user are correlated; treating them as independent understates the variance and produces false positives.",
+              "realWorldExample": "Kohavi et al. describe a Bing experiment changing how ad headlines were displayed that raised revenue by about 12%; it had been in the backlog for months because nobody expected much from it.",
+              "estimatedMinutes": 35,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.5.2.randomisation-as-identification",
+                "topic.4.2.power-analysis-and-minimum-detectable-effect"
+              ]
+            },
+            {
+              "topicId": "topic.5.2.variance-reduction-cuped",
+              "title": "Variance Reduction with CUPED",
+              "understandSpec": "Using a pre-experiment covariate X to adjust the metric Y as Y - theta(X - mean X), with theta = Cov(X,Y)/Var(X), which leaves the treatment effect unbiased while reducing variance by a factor of 1 - rho^2.",
+              "signOffGate": "If pre-period and in-experiment spend correlate with rho=0.6, compute the variance reduction and the equivalent increase in sample size; then explain why an in-experiment covariate must not be used.",
+              "misconception": "CUPED changes the estimated effect by adjusting for covariates. Because X is measured before assignment, its mean is equal across arms in expectation; only the noise shrinks.",
+              "realWorldExample": "Deng, Xu, Kohavi and Walker introduced CUPED at Microsoft Bing in 2013; Netflix, Booking.com and others report using similar pre-period adjustments to shorten experiments.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.5.2.ab-test-design",
+                "topic.4.3.simple-linear-regression"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "5.3",
+          "title": "Pitfalls in Reading Experiments",
+          "description": "The failure modes that make an experiment report a confident wrong answer: peeking, broken randomisation, interference between units and short-term effects. Ends with a full readout that combines every check.",
+          "topics": [
+            {
+              "topicId": "topic.5.3.peeking-and-sequential-testing",
+              "title": "Peeking and Sequential Testing",
+              "understandSpec": "Why checking a fixed-horizon test repeatedly and stopping at the first p < 0.05 inflates the false-positive rate, and how group-sequential boundaries (O'Brien-Fleming) and always-valid methods (mSPRT) allow safe early stopping.",
+              "signOffGate": "Simulate 2,000 A/A tests checked daily for 20 days, stopping at the first p < 0.05; report the realised false-positive rate, then repeat with an O'Brien-Fleming boundary and compare.",
+              "misconception": "Looking at results does no harm as long as you do not change the test. Stopping because of what you saw is the harm; each look is another chance for noise to cross the threshold.",
+              "realWorldExample": "Optimizely's Stats Engine (2015) moved to sequential testing with always-valid p-values after customers routinely peeked at fixed-horizon results; Evan Miller's 'How Not To Run an A/B Test' quantified the problem.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.power-analysis-and-minimum-detectable-effect",
+                "topic.4.1.p-values-significance"
+              ]
+            },
+            {
+              "topicId": "topic.5.3.sample-ratio-mismatch",
+              "title": "Sample Ratio Mismatch and Broken Randomisation",
+              "understandSpec": "How bugs in assignment, redirects, bot filtering or logging make the observed split differ from the designed split, why even small mismatches invalidate the comparison, and how to debug an SRM by segment and time.",
+              "signOffGate": "An SRM alarm fires on a 50/50 test at 50.6/49.4 with 2 million users. Compute the chi-square p-value, then list three mechanisms that could cause it and the segment breakdown that would isolate each.",
+              "misconception": "A 0.6-point imbalance is negligible with millions of users. At that scale it is extremely unlikely under correct randomisation, and it usually means one arm is losing a non-random set of users.",
+              "realWorldExample": "Fabijan et al. (2019) describe sample ratio mismatch as one of the most common causes of invalid experiments at Microsoft, often traced to redirects, crashes or telemetry loss in one arm.",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.1.chi-square-tests",
+                "topic.5.2.ab-test-design"
+              ]
+            },
+            {
+              "topicId": "topic.5.3.interference-and-network-effects",
+              "title": "Interference and Network Effects",
+              "understandSpec": "When one unit's treatment affects another's outcome (shared marketplaces, social feeds, ad budgets), the stable unit treatment value assumption fails and user-level tests are biased; cluster, switchback and two-sided designs respond to this.",
+              "signOffGate": "A ride-hailing app tests a driver incentive that pulls drivers towards treated riders. Explain the direction of bias in a rider-level test and propose a switchback or geo-randomised design.",
+              "misconception": "Randomising users always gives an unbiased effect. In a marketplace, treated users consume shared supply, so control users get worse service and the measured difference overstates the effect.",
+              "realWorldExample": "Lyft and DoorDash have published on switchback experiments, and LinkedIn on ego-cluster randomisation, because user-level tests were biased by shared supply or network exposure.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.5.2.randomisation-as-identification"
+              ]
+            },
+            {
+              "topicId": "topic.5.3.novelty-effects-and-twymans-law",
+              "title": "Novelty Effects, Seasonality and Twyman's Law",
+              "understandSpec": "How short tests capture novelty or primacy effects rather than steady-state behaviour, how weekly and seasonal cycles bias short or holiday-period tests, and why surprisingly large results deserve more scrutiny, not less.",
+              "signOffGate": "A redesigned feed shows +8% engagement in week one and +1% in week three. Plot the daily treatment effect, decide which number to report, and list the checks Twyman's law calls for.",
+              "misconception": "A large, significant lift is strong evidence of a great change. Extreme results are more often caused by bugs, logging errors or novelty; Twyman's law says interesting-looking figures are usually wrong.",
+              "realWorldExample": "Kohavi, Tang and Xu's 'Trustworthy Online Controlled Experiments' (2020) devotes a chapter to Twyman's law with examples where headline lifts turned out to be instrumentation bugs.",
+              "estimatedMinutes": 20,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "none-calm-reader",
+              "prerequisiteTopicIds": [
+                "topic.5.2.ab-test-design"
+              ]
+            },
+            {
+              "topicId": "topic.5.3.ab-test-readout",
+              "title": "Writing an A/B Test Readout",
+              "understandSpec": "Combining every check into a decision: SRM and data-quality checks first, then the pre-registered primary metric with an interval, guardrails, segments treated as exploratory, and a recommendation that weighs effect size against cost and risk.",
+              "signOffGate": "Given a results table with a primary metric at +1.8% (95% CI -0.2% to +3.8%), one degraded guardrail and 12 segment cuts, write a one-page readout with a ship, iterate or stop recommendation and its justification.",
+              "misconception": "The readout's job is to report whether p < 0.05. Its job is a decision; an inconclusive interval, a failed guardrail or a broken SRM check each change the recommendation regardless of p.",
+              "realWorldExample": "Experimentation teams at Microsoft and Booking.com have described review practices in which SRM and data-quality checks must pass before anyone discusses the lift on the pre-registered metric.",
+              "estimatedMinutes": 40,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.5.3.sample-ratio-mismatch",
+                "topic.5.3.peeking-and-sequential-testing",
+                "topic.4.2.effect-size-and-p-hacking"
               ]
             }
           ]
         }
       ]
     }
-  ],
-  "totalEstimatedMinutes": 2230
+  ]
 }

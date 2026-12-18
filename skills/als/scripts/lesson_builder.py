@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-lesson_builder.py — Component Node AST & Dual-Axis Compiler for System Design Studio.
+lesson_builder.py — Component Node AST & Dual-Axis Compiler for Agentic Learning Studio.
 
 Represents lessons as an ordered tree/stream of semantic typed component nodes.
 Compiles directly and losslessly to:
@@ -1542,7 +1542,7 @@ def node_from_dict(d: Dict[str, Any]) -> Node:
 
 class LessonDocument:
     """
-    Authoritative AST Document representation of a System Design Studio lesson.
+    Authoritative AST Document representation of a Agentic Learning Studio lesson.
     Maintains an ordered stream of semantic nodes and compiles losslessly to both
     Markdown and HTML formats.
     """
@@ -2660,32 +2660,36 @@ class NoteDocument:
 #    loaded by path here and re-exported so existing imports never break)
 # ==============================================================================
 
-def _load_system_design_domain():
+def _load_domain_module(filename: str, module_name: str):
     import importlib.util
     from pathlib import Path as _Path
 
     _here = _Path(__file__).resolve()
     _env_global = os.environ.get("ALS_GLOBAL_DIR")
     _candidates = [
-        _here.parents[1] / "domains" / "system_design.py",
-        _Path.cwd() / "skills" / "als" / "domains" / "system_design.py",
-        *([_Path(os.path.expanduser(_env_global)) / "skills" / "als" / "domains" / "system_design.py"] if _env_global else []),
-        _Path.home() / ".agents" / "skills" / "als" / "domains" / "system_design.py",
-        _Path.home() / ".claude" / "skills" / "als" / "domains" / "system_design.py",
-        _Path.home() / ".cursor" / "skills" / "als" / "domains" / "system_design.py",
-        _Path.home() / ".learning-studio" / "skills" / "als" / "domains" / "system_design.py",
+        _here.parents[1] / "domains" / filename,
+        _Path.cwd() / "skills" / "als" / "domains" / filename,
+        *([_Path(os.path.expanduser(_env_global)) / "skills" / "als" / "domains" / filename] if _env_global else []),
+        _Path.home() / ".agents" / "skills" / "als" / "domains" / filename,
+        _Path.home() / ".claude" / "skills" / "als" / "domains" / filename,
+        _Path.home() / ".cursor" / "skills" / "als" / "domains" / filename,
+        _Path.home() / ".learning-studio" / "skills" / "als" / "domains" / filename,
     ]
     for _cand in _candidates:
         if _cand.exists():
-            _spec = importlib.util.spec_from_file_location("_als_system_design_domain", _cand)
+            _spec = importlib.util.spec_from_file_location(module_name, _cand)
             if _spec and _spec.loader:
                 _mod = importlib.util.module_from_spec(_spec)
                 _spec.loader.exec_module(_mod)
                 return _mod
     raise ImportError(
         "Agentic Learning Studio domain pack not found; lesson_builder.py "
-        "expects skills/als/domains/system_design.py."
+        f"expects skills/als/domains/{filename}."
     )
+
+
+def _load_system_design_domain():
+    return _load_domain_module("system_design.py", "_als_system_design_domain")
 
 
 _system_design_domain = _load_system_design_domain()
@@ -2698,12 +2702,37 @@ calculate_cache_sizing = _system_design_domain.calculate_cache_sizing
 calculate_token_bucket = _system_design_domain.calculate_token_bucket
 calculate_bloom_filter = _system_design_domain.calculate_bloom_filter
 
+_cs_core_domain = _load_domain_module("cs_core.py", "_als_cs_core_domain")
+calculate_cpu_schedule = _cs_core_domain.calculate_cpu_schedule
+calculate_page_replacement = _cs_core_domain.calculate_page_replacement
+calculate_effective_access_time = _cs_core_domain.calculate_effective_access_time
+calculate_bplus_tree = _cs_core_domain.calculate_bplus_tree
+calculate_normal_form = _cs_core_domain.calculate_normal_form
+calculate_subnet = _cs_core_domain.calculate_subnet
+calculate_link_efficiency = _cs_core_domain.calculate_link_efficiency
+calculate_complexity_budget = _cs_core_domain.calculate_complexity_budget
+calculate_master_theorem = _cs_core_domain.calculate_master_theorem
+calculate_hash_table = _cs_core_domain.calculate_hash_table
+
+# Every calculator a curriculum topic may name in its `calculator` field.
+CALCULATOR_REGISTRY = {
+    "bdp": calculate_bdp,
+    "quorum": calculate_quorum,
+    "disk": calculate_disk_tps,
+    "littles_law": calculate_littles_law,
+    "consistent_hash": calculate_consistent_hash_migration,
+    "cache": calculate_cache_sizing,
+    "token_bucket": calculate_token_bucket,
+    "bloom": calculate_bloom_filter,
+    **_cs_core_domain.CS_CORE_CALCULATORS,
+}
+
 
 # ==============================================================================
 
 def main():
     import argparse
-    parser = argparse.ArgumentParser(description="System Design Studio Component AST Builder & Compiler")
+    parser = argparse.ArgumentParser(description="Agentic Learning Studio Component AST Builder & Compiler")
     parser.add_argument("--schema", choices=["lesson", "note"], nargs="?", const="lesson", help="Print canonical AST schema (lesson or note)")
     parser.add_argument("--validate", type=str, metavar="FILE", help="Validate a lesson payload AST file")
     parser.add_argument("--full-depth", action="store_true", help="Validate in full-depth mode (>= 3,500 words)")
@@ -2711,7 +2740,9 @@ def main():
     parser.add_argument("--components", action="store_true", help="List all available AST component nodes")
     parser.add_argument("--render-note", type=str, metavar="FILE", help="Compile a NoteDocument JSON to GFM Markdown")
     parser.add_argument("--from-lesson", type=str, metavar="FILE", help="Synthesize NoteDocument from lesson payload file")
-    parser.add_argument("--calc", type=str, choices=["bdp", "quorum", "disk", "littles_law", "consistent_hash", "cache", "token_bucket", "bloom"], help="Run a standard system design calculation")
+    parser.add_argument("--calc", type=str, choices=sorted(CALCULATOR_REGISTRY), help="Run a domain calculator (see --list-calcs)")
+    parser.add_argument("--calc-args", type=str, metavar="JSON", help="Keyword arguments for --calc as a JSON object; overrides the per-flag defaults")
+    parser.add_argument("--list-calcs", action="store_true", help="List every calculator with its signature and summary")
     parser.add_argument("--bandwidth", type=float, default=10000.0, help="Bandwidth in Mbps for BDP")
     parser.add_argument("--rtt", type=float, default=50.0, help="RTT in ms for BDP")
     parser.add_argument("--nodes", type=int, default=5, help="Node count for quorum / hashing")
@@ -2753,6 +2784,28 @@ def main():
         doc = NoteDocument.from_lesson(data)
         print(doc.to_markdown())
         sys.exit(0)
+
+    if args.list_calcs:
+        import inspect
+        for name, fn in sorted(CALCULATOR_REGISTRY.items()):
+            summary = (inspect.getdoc(fn) or "").strip().splitlines()[0] if inspect.getdoc(fn) else ""
+            print(f"- {name}{inspect.signature(fn)}\n    {summary}")
+        sys.exit(0)
+
+    if args.calc and args.calc_args is not None:
+        try:
+            kwargs = json.loads(args.calc_args)
+            if not isinstance(kwargs, dict):
+                raise ValueError("--calc-args must be a JSON object")
+            res = CALCULATOR_REGISTRY[args.calc](**kwargs)
+        except (ValueError, TypeError, KeyError) as exc:
+            print(json.dumps({"error": str(exc), "calculator": args.calc}), file=sys.stderr)
+            sys.exit(2)
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+        sys.exit(0)
+
+    if args.calc in _cs_core_domain.CS_CORE_CALCULATORS:
+        parser.error(f"--calc {args.calc} requires --calc-args '<json>' (see --list-calcs)")
 
     if args.calc:
         res = {}

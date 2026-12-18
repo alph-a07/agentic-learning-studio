@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 628" width="1200" height="628" role="img" aria-labelledby="li-title li-desc">
+  <title id="li-title">Agentic Learning Studio v5.0 — AI Chats Forget. Your Studio Remembers.</title>
+  <desc id="li-desc">Launch graphic showing Agentic Learning Studio (als) v5.0 transforming stateless AI chat into a repo-native learning workbench with offline HTML simulators, 18 ready-made courses (including DSA, DBMS, OS and CN), custom instructions, Git-backed notes, and SM-2 revision flashcards.</desc>
+
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070b14"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#0b1324"/>
+    </linearGradient>
+    <linearGradient id="accent-bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#ffcc00"/>
+    </linearGradient>
+    <pattern id="grid-dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#334155" opacity="0.45"/>
+    </pattern>
+    <style>
+      .disp { font-family: 'Space Grotesk', ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-weight: 800; }
+      .ui { font-family: 'Inter', ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    </style>
+  </defs>
+
+  <!-- Canvas & Subtle Engineering Dot Grid -->
+  <rect width="1200" height="628" fill="url(#bg-grad)"/>
+  <rect width="1200" height="628" fill="url(#grid-dots)"/>
+
+  <!-- Top Highlight Strip -->
+  <rect x="0" y="0" width="1200" height="6" fill="url(#accent-bar)"/>
+
+  <!-- Header Badges Row -->
+  <g transform="translate(52, 34)">
+    <!-- Compact Logo Mark -->
+    <rect x="0" y="0" width="44" height="44" rx="10" fill="#ffcc00" stroke="#0f172a" stroke-width="2"/>
+    <g stroke="#0f172a" stroke-linecap="round" stroke-linejoin="round" transform="translate(-3, -3) scale(0.195)">
+      <path d="M 131 60 A 68 68 0 0 1 131 196" fill="none" stroke-width="28"/>
+      <path d="M 75 60 L 131 60 L 131 128 L 75 128 L 75 196 L 131 196" fill="none" stroke-width="28"/>
+      <line x1="131" y1="60" x2="131" y2="196" stroke-width="28"/>
+      <circle cx="75" cy="60" r="18" fill="#0f172a" stroke="none"/>
+      <circle cx="75" cy="196" r="18" fill="#0f172a" stroke="none"/>
+      <circle cx="165" cy="128" r="20" fill="#e63b2e" stroke="none"/>
+      <circle cx="131" cy="128" r="14" fill="none" stroke="#0f172a" stroke-width="10"/>
+    </g>
+
+    <text x="60" y="20" class="disp" font-size="17" fill="#f8fafc" letter-spacing="1.2">AGENTIC LEARNING STUDIO</text>
+    <text x="60" y="39" class="mono" font-size="12" fill="#94a3b8">CLI: als  •  MIT OPEN SOURCE  •  100% LOCAL &amp; OFFLINE</text>
+
+    <!-- Right Pill -->
+    <rect x="822" y="6" width="132" height="30" rx="6" fill="#0f293d" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="888" y="26" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#38bdf8">ZERO CLOUD</text>
+
+    <rect x="966" y="6" width="130" height="30" rx="6" fill="#ffcc00"/>
+    <text x="1031" y="26" text-anchor="middle" class="mono" font-size="12" font-weight="800" fill="#090d16">v5.0 LAUNCH</text>
+  </g>
+
+  <!-- Hero Headline -->
+  <g transform="translate(52, 128)">
+    <text x="0" y="0" class="disp" font-size="48" fill="#94a3b8" letter-spacing="-1">AI CHATS FORGET.</text>
+    <text x="442" y="0" class="disp" font-size="48" fill="#ffffff" letter-spacing="-1">YOUR STUDIO <tspan fill="#38bdf8">REMEMBERS.</tspan></text>
+    <text x="0" y="38" class="ui" font-size="19" font-weight="500" fill="#cbd5e1">
+      Turn Claude Code, Cursor, Codex &amp; Antigravity into an adaptive, first-principles tutor for <tspan fill="#ffcc00" font-weight="700">any technical domain</tspan>.
+    </text>
+  </g>
+
+  <!-- LEFT COLUMN: The Broken Status Quo Card (390px wide) -->
+  <g transform="translate(52, 198)">
+    <rect x="0" y="0" width="388" height="328" rx="14" fill="#131c31" stroke="#334155" stroke-width="2"/>
+    <rect x="20" y="20" width="142" height="24" rx="5" fill="#2d1620" stroke="#fb7185" stroke-width="1"/>
+    <text x="91" y="36" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#fb7185">PLAIN AI CHAT</text>
+
+    <text x="20" y="72" class="disp" font-size="22" fill="#e2e8f0">Why Chat Study Fails</text>
+
+    <!-- Item 1 -->
+    <rect x="20" y="92" width="348" height="58" rx="8" fill="#0b1220" stroke="#1e293b" stroke-width="1"/>
+    <circle cx="42" cy="121" r="11" fill="#3b1622"/>
+    <text x="42" y="126" text-anchor="middle" class="mono" font-size="14" font-weight="700" fill="#fb7185">×</text>
+    <text x="64" y="116" class="ui" font-size="14" font-weight="700" fill="#f1f5f9">Context Amnesia on Reset</text>
+    <text x="64" y="136" class="ui" font-size="12" fill="#94a3b8">New threads lose prerequisites &amp; pacing.</text>
+
+    <!-- Item 2 -->
+    <rect x="20" y="160" width="348" height="58" rx="8" fill="#0b1220" stroke="#1e293b" stroke-width="1"/>
+    <circle cx="42" cy="189" r="11" fill="#3b1622"/>
+    <text x="42" y="194" text-anchor="middle" class="mono" font-size="14" font-weight="700" fill="#fb7185">×</text>
+    <text x="64" y="184" class="ui" font-size="14" font-weight="700" fill="#f1f5f9">Endless Markdown Walls</text>
+    <text x="64" y="204" class="ui" font-size="12" fill="#94a3b8">No interactive widgets, traces, or sims.</text>
+
+    <!-- Item 3 -->
+    <rect x="20" y="228" width="348" height="58" rx="8" fill="#0b1220" stroke="#1e293b" stroke-width="1"/>
+    <circle cx="42" cy="257" r="11" fill="#3b1622"/>
+    <text x="42" y="262" text-anchor="middle" class="mono" font-size="14" font-weight="700" fill="#fb7185">×</text>
+    <text x="64" y="252" class="ui" font-size="14" font-weight="700" fill="#f1f5f9">Illusion of Competence</text>
+    <text x="64" y="272" class="ui" font-size="12" fill="#94a3b8">Nods along without testing edge cases.</text>
+
+    <text x="20" y="310" class="mono" font-size="11" fill="#64748b">STATELESS • EPHEMERAL • TEXT-ONLY</text>
+  </g>
+
+  <!-- Connector Arrow -->
+  <g transform="translate(450, 344)">
+    <rect x="0" y="0" width="36" height="36" rx="18" fill="#38bdf8"/>
+    <path d="M 11 18 L 24 18 M 19 12 L 25 18 L 19 24" fill="none" stroke="#070b14" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- RIGHT COLUMN: Agentic Learning Studio v5 Architecture Card (652px wide) -->
+  <g transform="translate(496, 198)">
+    <!-- Card Shadow & Frame -->
+    <rect x="6" y="6" width="652" height="328" rx="14" fill="#38bdf8" opacity="0.22"/>
+    <rect x="0" y="0" width="652" height="328" rx="14" fill="#0d172a" stroke="#38bdf8" stroke-width="2.2"/>
+
+    <!-- Card Top Header -->
+    <rect x="20" y="18" width="214" height="24" rx="5" fill="#063529" stroke="#34d399" stroke-width="1"/>
+    <text x="127" y="34" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#34d399">AGENTIC LEARNING STUDIO v5.0</text>
+    <text x="632" y="34" text-anchor="end" class="mono" font-size="11" fill="#94a3b8">.learning-studio/ • Git-Tracked</text>
+
+    <!-- 2x2 Control Plane Grid (Each tile 298x86) -->
+    <!-- Tile 1: /als-onboard -->
+    <rect x="20" y="54" width="298" height="86" rx="10" fill="#16233b" stroke="#38bdf8" stroke-width="1.2"/>
+    <rect x="34" y="66" width="114" height="22" rx="5" fill="#38bdf8"/>
+    <text x="91" y="81" text-anchor="middle" class="mono" font-size="12" font-weight="800" fill="#070b14">/als-onboard</text>
+    <text x="158" y="81" class="mono" font-size="11" fill="#94a3b8">BYOC + 18 COURSES</text>
+    <text x="34" y="106" class="ui" font-size="13" font-weight="700" fill="#f8fafc">Any Topic or Syllabus → DAG</text>
+    <text x="34" y="125" class="ui" font-size="11.5" fill="#cbd5e1">Compiles prerequisites, budget &amp; pedagogy.</text>
+
+    <!-- Tile 2: /als-teach -->
+    <rect x="334" y="54" width="298" height="86" rx="10" fill="#16233b" stroke="#ffcc00" stroke-width="1.2"/>
+    <rect x="348" y="66" width="102" height="22" rx="5" fill="#ffcc00"/>
+    <text x="399" y="81" text-anchor="middle" class="mono" font-size="12" font-weight="800" fill="#070b14">/als-teach</text>
+    <text x="460" y="81" class="mono" font-size="11" fill="#94a3b8">6 WIDGET CLASSES</text>
+    <text x="348" y="106" class="ui" font-size="13" font-weight="700" fill="#f8fafc">Offline Interactive HTML Lessons</text>
+    <text x="348" y="125" class="ui" font-size="11.5" fill="#cbd5e1">Fault sims, code tracers, math &amp; case studies.</text>
+
+    <!-- Tile 3: /als-complete -->
+    <rect x="20" y="152" width="298" height="86" rx="10" fill="#16233b" stroke="#34d399" stroke-width="1.2"/>
+    <rect x="34" y="164" width="126" height="22" rx="5" fill="#34d399"/>
+    <text x="97" y="179" text-anchor="middle" class="mono" font-size="12" font-weight="800" fill="#070b14">/als-complete</text>
+    <text x="170" y="179" class="mono" font-size="11" fill="#94a3b8">PROOF &amp; NOTES</text>
+    <text x="34" y="204" class="ui" font-size="13" font-weight="700" fill="#f8fafc">Defense Gate → Living Notes</text>
+    <text x="34" y="223" class="ui" font-size="11.5" fill="#cbd5e1">Logs MASTERY-LOG, SM-2 &amp; Git commit.</text>
+
+    <!-- Tile 4: als dashboard -->
+    <rect x="334" y="152" width="298" height="86" rx="10" fill="#16233b" stroke="#a78bfa" stroke-width="1.2"/>
+    <rect x="348" y="164" width="122" height="22" rx="5" fill="#a78bfa"/>
+    <text x="409" y="179" text-anchor="middle" class="mono" font-size="12" font-weight="800" fill="#070b14">als dashboard</text>
+    <text x="480" y="179" class="mono" font-size="11" fill="#94a3b8">LOCALHOST :8420</text>
+    <text x="348" y="204" class="ui" font-size="13" font-weight="700" fill="#f8fafc">Multi-Project Visual Workbench</text>
+    <text x="348" y="223" class="ui" font-size="11.5" fill="#cbd5e1">7 themes, highlight sync, SM-2 &amp; Anki/Obsidian.</text>
+
+    <!-- Bottom Architecture Pill Strip inside card -->
+    <g transform="translate(20, 254)">
+      <rect x="0" y="0" width="612" height="54" rx="8" fill="#070d1a" stroke="#1e293b" stroke-width="1"/>
+      <rect x="12" y="12" width="136" height="30" rx="5" fill="#1e293b"/>
+      <text x="80" y="31" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#38bdf8">6 SUBAGENTS</text>
+
+      <rect x="160" y="12" width="144" height="30" rx="5" fill="#1e293b"/>
+      <text x="232" y="31" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#ffcc00">CHECK #0 RULES</text>
+
+      <rect x="316" y="12" width="144" height="30" rx="5" fill="#1e293b"/>
+      <text x="388" y="31" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#34d399">ZERO PIP DEPS</text>
+
+      <rect x="472" y="12" width="128" height="30" rx="5" fill="#1e293b"/>
+      <text x="536" y="31" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#f8fafc">1,325 TOPICS</text>
+    </g>
+  </g>
+
+  <!-- Bottom Terminal Command Bar -->
+  <g transform="translate(52, 546)">
+    <rect x="0" y="0" width="1096" height="54" rx="10" fill="#050811" stroke="#334155" stroke-width="1.5"/>
+    <circle cx="24" cy="27" r="5" fill="#fb7185"/>
+    <circle cx="42" cy="27" r="5" fill="#ffcc00"/>
+    <circle cx="60" cy="27" r="5" fill="#34d399"/>
+
+    <text x="84" y="32" class="mono" font-size="15" font-weight="700" fill="#34d399">$</text>
+    <text x="104" y="32" class="mono" font-size="14" font-weight="600" fill="#f8fafc">als init --starter system-design &amp;&amp; als dashboard</text>
+
+    <text x="1076" y="32" text-anchor="end" class="mono" font-size="12" font-weight="700" fill="#38bdf8">CLAUDE • CURSOR • CODEX • ANTIGRAVITY</text>
+  </g>
+</svg>

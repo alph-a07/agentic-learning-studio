@@ -1,62 +1,88 @@
 {
-  "courseTitle": "Operating Systems Starter",
+  "courseTitle": "Operating Systems",
   "domainPack": "operating-systems",
+  "summary": "Processes, scheduling, synchronization, virtual memory and file systems, with the numericals exams ask.",
+  "category": "cs-fundamentals",
+  "level": "intermediate",
+  "audience": "CS undergraduates in an OS course or preparing for GATE CS and placements, and engineers who want to know what the kernel does",
+  "outcomes": [
+    "Trace process creation, context switches, signals and IPC through the system calls and kernel data structures involved",
+    "Compute Gantt charts and waiting, turnaround and response times for FCFS, SJF, SRTF, priority and round-robin scheduling",
+    "Write correct synchronization with mutexes, semaphores and condition variables, and prevent, avoid or detect deadlock",
+    "Translate addresses through page tables and TLBs, and count page faults under FIFO, OPT, LRU and clock replacement",
+    "Explain how disks, SSDs, file systems and journaling keep data durable, and how VMs and containers isolate workloads"
+  ],
+  "prerequisites": [
+    "C programming, including pointers, structs and compiling multi-file programs",
+    "Basic computer organization: registers, the memory hierarchy and caches",
+    "Core data structures: queues, linked lists, trees and hash tables"
+  ],
+  "syllabusAlignment": "Silberschatz, Galvin and Gagne, Operating System Concepts (10th ed.), chapters 1-18: overview and structures, processes, threads, CPU scheduling, synchronization tools and examples, deadlocks, main and virtual memory, mass storage, I/O, file-system interface and implementation, security, protection and virtual machines; and OSTEP's three parts (virtualization, concurrency, persistence). Covers the full GATE CS Operating System syllabus: system calls, processes, threads, inter-process communication, concurrency and synchronization, deadlock, CPU and I/O scheduling, memory management and virtual memory, and file systems.",
+  "totalEstimatedMinutes": 1975,
   "tiers": [
     {
       "tierNumber": 1,
-      "title": "Core Mechanisms",
-      "description": "Tier 1 of Operating Systems Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "The Kernel, Processes and Threads",
+      "description": "Establishes what the kernel is and how programs reach it, then builds the process and thread abstractions that every later topic schedules, synchronizes or gives memory to.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "1.1",
-          "title": "Processes & Scheduling",
-          "description": "Processes & Scheduling within Core Mechanisms: core mechanisms, failure modes, and trade-offs.",
+          "title": "Operating System Structure and the Kernel Boundary",
+          "description": "The OS as resource manager, the interrupt and mode-bit mechanisms that let the kernel keep control of the machine, and the main ways kernels are structured.",
           "topics": [
             {
-              "topicId": "topic.1.1.process-lifecycle-fork-exec",
-              "title": "Process Lifecycle & Fork/Exec",
-              "understandSpec": "how process Lifecycle & Fork/Exec works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "topicId": "topic.1.1.what-an-os-does",
+              "title": "What an Operating System Does",
+              "understandSpec": "The OS as resource allocator and control program: how it virtualizes the CPU, memory and storage into processes, address spaces and files, why it must also protect programs from each other, and what separates the kernel from the system programs and libraries shipped with it.",
+              "signOffGate": "Given a C program that opens a file, allocates memory and prints a line, label each step with the OS abstraction it relies on (process, address space, file descriptor) and state which hardware resource the kernel is multiplexing in each case.",
+              "misconception": "The operating system is the desktop, shell and bundled apps. Those are user programs; the OS proper is the kernel running in privileged mode that arbitrates hardware between them.",
+              "realWorldExample": "The same statically linked Linux binary runs unchanged on a laptop and a 128-core server because the kernel hides CPU count, RAM size and disk type behind processes, memory and files; OSTEP organizes the whole subject around these three pieces.",
               "estimatedMinutes": 25,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": []
             },
             {
-              "topicId": "topic.1.1.context-switch-costs",
-              "title": "Context Switch Costs",
-              "understandSpec": "how context Switch Costs works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 25,
+              "topicId": "topic.1.1.interrupts-traps-and-exceptions",
+              "title": "Interrupts, Traps and Exceptions",
+              "understandSpec": "How a device raises a hardware interrupt, how the CPU saves state and jumps through the interrupt vector table to a handler, how traps (system-call instructions) and exceptions (page fault, divide by zero) reuse the same path, and why handlers split into a fast top half and a deferred bottom half.",
+              "signOffGate": "Trace, step by step, a keypress on a USB keyboard until the character reaches a process blocked in read(), naming where the CPU switches mode, which handler runs, and which part of the work is deferred to a bottom half.",
+              "misconception": "Interrupts, traps and exceptions are three unrelated mechanisms. They share one dispatch path through the vector table and differ in source (device, instruction, fault) and in whether the faulting instruction is restarted.",
+              "realWorldExample": "On Linux, /proc/interrupts shows per-CPU counts for each device, and softirqs finish the network receive work deferred from the NIC's hardware interrupt; a page fault is the exception every demand-paged program takes thousands of times at startup.",
+              "estimatedMinutes": 30,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.1.1.process-lifecycle-fork-exec"
+                "topic.1.1.what-an-os-does"
               ]
             },
             {
-              "topicId": "topic.1.1.scheduling-policies-fairness",
-              "title": "Scheduling Policies & Fairness",
-              "understandSpec": "how scheduling Policies & Fairness works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 40,
+              "topicId": "topic.1.1.kernel-mode-and-system-calls",
+              "title": "User Mode, Kernel Mode and System Calls",
+              "understandSpec": "Why the CPU has a mode bit and privileged instructions, how a system call crosses from user to kernel mode through a trap (syscall instruction, syscall number in a register, kernel dispatch table), what libc wrappers add on top, and why each crossing costs far more than a function call.",
+              "signOffGate": "Run strace on `cat /etc/hostname`, identify each system call with its arguments and return value, and state which of them could not be done in user mode and what happens if a user program executes a privileged instruction directly.",
+              "misconception": "printf() is a system call. It is a libc function that formats into a user-space buffer and only calls write() when the buffer is flushed, which is why buffered output can vanish when a program crashes.",
+              "realWorldExample": "Linux's vDSO serves clock_gettime() without entering the kernel because the call is so frequent, and the 2018 KPTI patches for Meltdown made every real system call more expensive by switching page tables on each crossing.",
+              "estimatedMinutes": 35,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.1.1.context-switch-costs"
+                "topic.1.1.interrupts-traps-and-exceptions"
               ]
             },
             {
-              "topicId": "topic.1.1.priority-inversion-inheritance",
-              "title": "Priority Inversion & Inheritance",
-              "understandSpec": "how priority Inversion & Inheritance works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 20,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "topicId": "topic.1.1.monolithic-micro-hybrid-kernels",
+              "title": "Monolithic, Microkernel and Hybrid Kernels",
+              "understandSpec": "Where each design puts drivers, file systems and the network stack: one address space in a monolithic kernel, user-space servers talking over IPC in a microkernel, and a mix in hybrids. The trade-off is fault isolation and verifiability against IPC overhead, with loadable modules as the monolithic compromise.",
+              "signOffGate": "Decide where a buggy USB driver crashes the whole system and where it is merely restarted, comparing Linux, QNX and Windows NT; then argue which design you would pick for a car's braking controller and for a general-purpose server.",
+              "misconception": "Microkernels are obsolete because they are slow. Second-generation designs such as L4 cut IPC cost sharply, and QNX and seL4 run in cars, medical devices and defence systems where isolation outweighs the overhead.",
+              "realWorldExample": "The 1992 Tanenbaum-Torvalds debate on comp.os.minix was over exactly this choice. Linux stayed monolithic with loadable modules, macOS's XNU combines Mach with a BSD layer, and seL4 has a machine-checked proof of functional correctness.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.1.1.scheduling-policies-fairness"
+                "topic.1.1.kernel-mode-and-system-calls"
               ]
             }
           ]
@@ -64,55 +90,50 @@
         {
           "clusterNumber": 2,
           "code": "1.2",
-          "title": "Virtual Memory",
-          "description": "Virtual Memory within Core Mechanisms: core mechanisms, failure modes, and trade-offs.",
+          "title": "Processes and Context Switching",
+          "description": "What a process looks like in memory and inside the kernel, how Unix creates, replaces and reaps processes, and what it costs to switch between them.",
           "topics": [
             {
-              "topicId": "topic.1.2.page-tables-tlb",
-              "title": "Page Tables & TLB",
-              "understandSpec": "the intuition, formal core, and boundary cases of page Tables & TLB",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 25,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.1.1.priority-inversion-inheritance"
-              ]
-            },
-            {
-              "topicId": "topic.1.2.demand-paging-page-faults",
-              "title": "Demand Paging & Page Faults",
-              "understandSpec": "the intuition, formal core, and boundary cases of demand Paging & Page Faults",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 40,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.1.2.page-tables-tlb"
-              ]
-            },
-            {
-              "topicId": "topic.1.2.working-sets-thrashing",
-              "title": "Working Sets & Thrashing",
-              "understandSpec": "the intuition, formal core, and boundary cases of working Sets & Thrashing",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "topicId": "topic.1.2.process-concept-and-pcb",
+              "title": "The Process, Its Address Space and the PCB",
+              "understandSpec": "The difference between a program on disk and a process in execution: the address-space layout (text, data, BSS, heap, stack), the process control block holding state, registers, scheduling and memory information, and the ready and device queues that long-, medium- and short-term schedulers move PCBs between.",
+              "signOffGate": "Sketch the virtual address space of a running C program with a global array, a malloc'd buffer and a recursive function, place each object in it, then list the PCB fields the kernel must save to suspend this process and resume it later.",
+              "misconception": "A program and a process are the same thing. One executable can back many concurrent processes, each with its own stack, heap, registers and PCB, sharing only the read-only text pages.",
+              "realWorldExample": "Linux's PCB is struct task_struct and /proc/<pid>/maps prints the live address-space layout; two copies of the same editor give two PIDs and two task_structs backed by one shared text segment.",
               "estimatedMinutes": 30,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.1.2.demand-paging-page-faults"
+                "topic.1.1.kernel-mode-and-system-calls"
               ]
             },
             {
-              "topicId": "topic.1.2.memory-mapped-files",
-              "title": "Memory-Mapped Files",
-              "understandSpec": "the intuition, formal core, and boundary cases of memory-Mapped Files",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "topicId": "topic.1.2.fork-exec-process-lifecycle",
+              "title": "fork(), exec() and the Process Lifecycle",
+              "understandSpec": "Why Unix splits process creation into fork() (duplicate the caller, copy-on-write) and exec() (replace the program image), how a process moves through new, ready, running, waiting and terminated, and what zombie and orphan states mean for the parent.",
+              "signOffGate": "Draw the process tree for a program that calls fork() three times in a loop and predict how many lines it prints; then explain why a child shows as <defunct> in ps and which call in the parent clears it.",
+              "misconception": "fork() copies the parent's whole address space up front, so it must be slow. Pages are shared copy-on-write and duplicated only on the first write to each page.",
+              "realWorldExample": "Every shell command is fork() followed by exec(). Redis forks to write RDB snapshots while still serving writes, which is why its resident memory can grow sharply during a save under heavy write load.",
               "estimatedMinutes": 35,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.1.2.working-sets-thrashing"
+                "topic.1.1.kernel-mode-and-system-calls",
+                "topic.1.2.process-concept-and-pcb"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.context-switching",
+              "title": "Context Switching and Its Cost",
+              "understandSpec": "What the kernel does on a context switch (save registers and program counter into the PCB, pick the next task, switch kernel stack and page-table base, restore), how this differs from a mere mode switch, and why the indirect cost of cold caches and TLB misses usually exceeds the few microseconds of direct work.",
+              "signOffGate": "Given a server doing 50,000 context switches per second at roughly 5 microseconds each, estimate the fraction of one core spent switching, then explain why the measured throughput loss is larger and which hardware feature (ASIDs/PCIDs) reduces it.",
+              "misconception": "A system call always causes a context switch. A system call is a mode switch within the same process; a context switch happens only if the kernel then decides to run a different task.",
+              "realWorldExample": "The C10K problem pushed servers such as nginx toward event loops on epoll instead of a thread per connection, largely to avoid switch and per-thread memory cost; vmstat's cs column and perf sched report the switch rate on Linux.",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.2.fork-exec-process-lifecycle"
               ]
             }
           ]
@@ -120,55 +141,100 @@
         {
           "clusterNumber": 3,
           "code": "1.3",
-          "title": "System Calls & Kernels",
-          "description": "System Calls & Kernels within Core Mechanisms: core mechanisms, failure modes, and trade-offs.",
+          "title": "Inter-Process Communication",
+          "description": "Ways processes with separate address spaces exchange data and notifications: shared memory, kernel-mediated message passing, pipes and signals.",
           "topics": [
             {
-              "topicId": "topic.1.3.syscall-overhead-batching",
-              "title": "Syscall Overhead & Batching",
-              "understandSpec": "how syscall Overhead & Batching works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "topicId": "topic.1.3.ipc-shared-memory-vs-message-passing",
+              "title": "Shared Memory vs Message Passing",
+              "understandSpec": "The two IPC models: shared memory, where the kernel maps the same physical pages into both processes and then stays out of the way, versus message passing, where every send and receive goes through the kernel. Covers direct versus mailbox naming, blocking versus non-blocking sends, and why shared memory needs explicit synchronization.",
+              "signOffGate": "Choose an IPC model for (a) a video decoder handing 8 MB frames to a renderer at 60 fps and (b) a crash-isolated browser tab sending small requests to the browser process, and justify each by copies per message, kernel crossings and failure isolation.",
+              "misconception": "Shared memory is always the faster choice. It avoids copies, but the processes still need locks or other coordination, and for small messages one kernel-mediated send can beat that coordination cost.",
+              "realWorldExample": "Chrome's renderer processes talk to the browser process over Mojo message pipes, Android apps use Binder, and PostgreSQL backends share their buffer cache through a single shared-memory segment.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.2.fork-exec-process-lifecycle"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.pipes-and-fifos",
+              "title": "Pipes and Named Pipes",
+              "understandSpec": "How pipe() creates a unidirectional kernel buffer with a read end and a write end, how fork() and dup2() wire it into a shell pipeline, the blocking rules when the buffer is full or empty, and why EOF reaches the reader only after every write end is closed; named pipes (FIFOs) extend this to unrelated processes.",
+              "signOffGate": "Write or annotate C code that implements `ls | wc -l` with pipe(), fork(), dup2() and exec(), then diagnose why wc hangs forever if the parent forgets to close its own copy of the write end.",
+              "misconception": "A pipe holds unlimited data, so the writer never waits. The kernel buffer is bounded (64 KiB by default on Linux), so a writer blocks when it is full, and writing after the reader has exited raises SIGPIPE.",
+              "realWorldExample": "Every shell pipeline such as `grep ERROR app.log | sort | uniq -c` is a chain of pipes; `yes | head -1` terminates because yes is killed by SIGPIPE once head exits and the read end closes.",
               "estimatedMinutes": 35,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.1.2.memory-mapped-files"
+                "topic.1.3.ipc-shared-memory-vs-message-passing"
               ]
             },
             {
-              "topicId": "topic.1.3.monolithic-vs-microkernel-trade-offs",
-              "title": "Monolithic vs Microkernel Trade-offs",
-              "understandSpec": "how monolithic vs Microkernel Trade-offs works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "topicId": "topic.1.3.signals",
+              "title": "Signals and Asynchronous Notification",
+              "understandSpec": "How the kernel delivers a signal by marking it pending and diverting the target to its handler on the next return to user mode, the default actions, why SIGKILL and SIGSTOP cannot be caught, how SIGCHLD lets a parent reap children, and why only async-signal-safe functions may run inside a handler.",
+              "signOffGate": "Identify the bug in a SIGINT handler that calls printf() and malloc(), rewrite it to set a volatile sig_atomic_t flag instead, and state what kill -TERM lets the process do before exiting that kill -9 does not.",
+              "misconception": "A signal handler runs the instant the signal is sent, like a function call. Delivery waits until the target next returns from kernel to user mode, and standard signals do not queue, so two SIGCHLDs can arrive as one.",
+              "realWorldExample": "Kubernetes stops a pod by sending SIGTERM and then SIGKILL after the grace period (30 s by default); a container whose PID 1 ignores SIGTERM is the reason many images add a tiny init such as tini.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.2.fork-exec-process-lifecycle",
+                "topic.1.1.interrupts-traps-and-exceptions"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 4,
+          "code": "1.4",
+          "title": "Threads",
+          "description": "Multiple flows of control inside one address space: what threads share, how runtimes map them onto kernel threads, and the pthreads pitfalls that catch everyone once.",
+          "topics": [
+            {
+              "topicId": "topic.1.4.threads-vs-processes",
+              "title": "Threads vs Processes",
+              "understandSpec": "What threads of one process share (code, heap, globals, open files) and what each owns (stack, registers, program counter, thread-local storage), why creating and switching threads is cheaper than processes, and the price: one stray write or crash takes down every thread in the process.",
+              "signOffGate": "For a web server, compare thread-per-request with process-per-request on creation cost, memory use, access to a shared cache and the blast radius of a segfault, then recommend one for a server that loads untrusted third-party plugins.",
+              "misconception": "Each thread gets its own copy of the global variables. Globals and the heap are shared by all threads; only stack locals and explicitly thread-local variables are private.",
+              "realWorldExample": "Apache httpd ships prefork (processes) and worker/event (threads) MPMs for exactly this trade-off, and Chrome isolates sites in separate processes so a crashed or compromised renderer cannot take the browser with it.",
               "estimatedMinutes": 25,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.1.3.syscall-overhead-batching"
+                "topic.1.2.process-concept-and-pcb"
               ]
             },
             {
-              "topicId": "topic.1.3.signals-interrupt-handling",
-              "title": "Signals & Interrupt Handling",
-              "understandSpec": "how signals & Interrupt Handling works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "topicId": "topic.1.4.threading-models",
+              "title": "User Threads, Kernel Threads and Threading Models",
+              "understandSpec": "How user-level threads managed by a runtime map onto kernel-scheduled threads in the many-to-one, one-to-one and many-to-many models, why many-to-one blocks the whole process on one blocking system call and cannot use multiple cores, and how modern M:N runtimes avoid that.",
+              "signOffGate": "Predict what happens to the other 99 threads when one thread does a blocking disk read under many-to-one, one-to-one and many-to-many models on a 4-core machine, and classify Linux NPTL, Go goroutines and early Java green threads.",
+              "misconception": "User-level threads are just a slower version of kernel threads. They switch faster because no kernel entry is needed; their weakness is blocking calls and no true parallelism unless mapped onto several kernel threads.",
+              "realWorldExample": "Linux NPTL and Windows use one-to-one, Go multiplexes goroutines onto OS threads with an M:N scheduler, and Java 21 virtual threads brought M:N back to the JVM decades after green threads were dropped.",
               "estimatedMinutes": 30,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.1.3.monolithic-vs-microkernel-trade-offs"
+                "topic.1.4.threads-vs-processes"
               ]
             },
             {
-              "topicId": "topic.1.3.kernel-observability-with-ebpf",
-              "title": "Kernel Observability with eBPF",
-              "understandSpec": "how kernel Observability with eBPF works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 30,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "topicId": "topic.1.4.pthreads-and-threading-issues",
+              "title": "Pthreads and Threading Pitfalls",
+              "understandSpec": "Creating, joining and detaching POSIX threads, passing arguments safely, and the classic issues: fork() in a multithreaded program copies only the calling thread, which thread receives a process-directed signal, cancellation points, and why thread pools beat unbounded thread creation.",
+              "signOffGate": "Fix a program that creates 10 pthreads in a loop passing &i as the argument and prints repeated or wrong ids; then explain why a child that calls malloc() after fork() in a multithreaded parent can deadlock.",
+              "misconception": "Calling fork() from a threaded program clones all of its threads. Only the calling thread exists in the child, so a lock another thread held at fork time stays locked forever; POSIX allows only async-signal-safe calls before exec().",
+              "realWorldExample": "Python's multiprocessing stopped defaulting to fork on macOS because forking a process whose system libraries had started threads could crash or hang; java.util.concurrent thread pools exist to cap thread creation under load.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.1.3.signals-interrupt-handling"
+                "topic.1.4.threading-models"
               ]
             }
           ]
@@ -177,61 +243,87 @@
     },
     {
       "tierNumber": 2,
-      "title": "Concurrency & Files",
-      "description": "Tier 2 of Operating Systems Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "CPU Scheduling",
+      "description": "Turns the ready queue into decisions: the metrics schedulers optimize, the classic algorithms worked through Gantt charts, and how multicore, real-time and Linux schedulers adapt them.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "2.1",
-          "title": "Synchronization",
-          "description": "Synchronization within Concurrency & Files: core mechanisms, failure modes, and trade-offs.",
+          "title": "Scheduling Criteria and Classic Algorithms",
+          "description": "Single-CPU scheduling with worked Gantt charts: FCFS, SJF, SRTF, priority with aging, round robin and the multilevel feedback queue.",
           "topics": [
             {
-              "topicId": "topic.2.1.mutexes-condition-variables",
-              "title": "Mutexes & Condition Variables",
-              "understandSpec": "the idiomatic pattern for mutexes & Condition Variables, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "topicId": "topic.2.1.scheduling-criteria",
+              "title": "Scheduling Criteria and Metrics",
+              "understandSpec": "The CPU-I/O burst cycle, preemptive versus non-preemptive scheduling and the dispatcher, and the metrics schedulers optimize: CPU utilization, throughput, turnaround time (completion minus arrival), waiting time (turnaround minus burst) and response time, which pull against each other.",
+              "signOffGate": "From a finished Gantt chart with arrival times and bursts for four processes, compute each process's turnaround, waiting and response time, and state which metric an interactive shell user cares about and which a batch payroll job does.",
+              "misconception": "Waiting time and response time are the same number. Response time stops at the first moment a process gets the CPU; waiting time adds up every interval spent in the ready queue until completion.",
+              "realWorldExample": "GATE CS scheduling questions almost always ask for average waiting or turnaround time, and mixing up the definitions loses the marks even with a correct Gantt chart; Linux's schedstat exposes per-task run-queue wait time.",
+              "estimatedMinutes": 20,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.2.context-switching"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.fcfs-sjf-and-srtf",
+              "title": "FCFS, SJF and SRTF",
+              "understandSpec": "First-come first-served and its convoy effect, why shortest-job-first is provably optimal for average waiting time when burst lengths are known, how SRTF adds preemption on each arrival, and why neither is directly implementable: the next burst must be predicted, typically by exponential averaging τ(n+1) = α·t(n) + (1-α)·τ(n).",
+              "signOffGate": "For P1 (arrival 0, burst 8), P2 (1, 4), P3 (2, 9) and P4 (3, 5), draw Gantt charts and compute average waiting time under FCFS, non-preemptive SJF and SRTF, and say which process SRTF preempts and when.",
+              "misconception": "SJF is optimal, so it should be the default everywhere. Its optimality assumes burst lengths are known in advance, and it can starve long jobs indefinitely when short ones keep arriving.",
+              "realWorldExample": "Batch schedulers that ask users for job time limits, such as Slurm's backfill scheduler on HPC clusters, approximate SJF; the convoy effect appears when one CPU-bound job holds the CPU while many short I/O-bound jobs queue behind it.",
               "estimatedMinutes": 35,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
-              "prerequisiteTopicIds": [
-                "topic.1.3.kernel-observability-with-ebpf"
-              ]
-            },
-            {
-              "topicId": "topic.2.1.semaphores-readers-writer-locks",
-              "title": "Semaphores & Readers-Writer Locks",
-              "understandSpec": "the idiomatic pattern for semaphores & Readers-Writer Locks, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 40,
-              "epistemicType": "procedural-code",
+              "epistemicType": "formal-math",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.2.1.mutexes-condition-variables"
-              ]
+                "topic.2.1.scheduling-criteria"
+              ],
+              "calculator": "cpu_schedule"
             },
             {
-              "topicId": "topic.2.1.lock-free-data-structures",
-              "title": "Lock-Free Data Structures",
-              "understandSpec": "the idiomatic pattern for lock-Free Data Structures, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 45,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
+              "topicId": "topic.2.1.priority-scheduling-and-aging",
+              "title": "Priority Scheduling, Starvation and Aging",
+              "understandSpec": "Preemptive and non-preemptive priority scheduling, why a steady stream of high-priority work can starve low-priority processes forever, how aging raises a waiting process's priority over time to bound that wait, and the convention clash where some systems treat a lower number as higher priority.",
+              "signOffGate": "Schedule P1 (burst 10, priority 3), P2 (1, 1), P3 (2, 4), P4 (1, 5) and P5 (5, 2), all arriving at 0 with 1 as the highest priority, compute average waiting time, then design an aging rule that guarantees P4 runs within a stated bound.",
+              "misconception": "Starvation is just another word for deadlock. A starved process is still runnable and would proceed if given the CPU; aging fixes starvation, whereas deadlock needs a cycle of waiting to be broken.",
+              "realWorldExample": "Silberschatz retells the report that when MIT's IBM 7094 was shut down in 1973, a low-priority job submitted in 1967 had still not run; Unix nice values and Windows dynamic priority boosts are aging in practice.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.2.1.semaphores-readers-writer-locks"
-              ]
+                "topic.2.1.fcfs-sjf-and-srtf"
+              ],
+              "calculator": "cpu_schedule"
             },
             {
-              "topicId": "topic.2.1.race-conditions-memory-models",
-              "title": "Race Conditions & Memory Models",
-              "understandSpec": "the idiomatic pattern for race Conditions & Memory Models, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 45,
-              "epistemicType": "procedural-code",
+              "topicId": "topic.2.1.round-robin-and-time-quantum",
+              "title": "Round Robin and Choosing the Time Quantum",
+              "understandSpec": "How round robin bounds response time by preempting every q time units, why a quantum that is too small drowns the CPU in context switches while one that is too large degrades into FCFS, and the rule of thumb that ~80% of CPU bursts should finish within one quantum.",
+              "signOffGate": "For P1=24, P2=3, P3=3 (all arriving at 0), compute the Gantt chart and average waiting time under RR with q=4 and q=1, and explain which you would ship for an interactive desktop and why.",
+              "misconception": "A smaller quantum always makes the system more responsive. Past a point each switch costs more than the work done in the slice, so throughput and response time both get worse.",
+              "realWorldExample": "Linux CFS replaced fixed quanta with a target latency split across runnable tasks, a direct answer to the RR quantum trade-off; exam questions on RR Gantt charts appear every year in GATE CS.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.1.fcfs-sjf-and-srtf"
+              ],
+              "calculator": "cpu_schedule"
+            },
+            {
+              "topicId": "topic.2.1.multilevel-queue-and-mlfq",
+              "title": "Multilevel Queues and the MLFQ",
+              "understandSpec": "Fixed multilevel queues that separate foreground and background classes, and the multilevel feedback queue that learns a job's behaviour: start at top priority, demote jobs that use up their allotment, keep I/O-bound jobs high, and periodically boost everyone to prevent starvation and gaming.",
+              "signOffGate": "Trace a 3-level MLFQ (quanta 8 and 16, then FCFS) for one CPU-bound job and one interactive job that runs 1 ms then blocks, show where each ends up, then show how a job could game the scheduler and which OSTEP rule closes the hole.",
+              "misconception": "MLFQ has to be told which jobs are interactive. It infers that from observed behaviour, so a job that changes phase gets reclassified, which is also why naive versions can be gamed by yielding just before the quantum ends.",
+              "realWorldExample": "Solaris, Windows and the classic BSD Unix schedulers are multilevel feedback queue designs, and OSTEP's MLFQ chapter is built around the gaming attack and the allotment-accounting and priority-boost fixes.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.2.1.lock-free-data-structures"
+                "topic.2.1.round-robin-and-time-quantum",
+                "topic.2.1.priority-scheduling-and-aging"
               ]
             }
           ]
@@ -239,111 +331,49 @@
         {
           "clusterNumber": 2,
           "code": "2.2",
-          "title": "Filesystems",
-          "description": "Filesystems within Concurrency & Files: core mechanisms, failure modes, and trade-offs.",
+          "title": "Scheduling on Real Machines",
+          "description": "Scheduling on multicore, NUMA and real-time systems, and how Linux's fair scheduler replaced fixed time slices with weighted virtual runtime.",
           "topics": [
             {
-              "topicId": "topic.2.2.inodes-directory-entries",
-              "title": "Inodes & Directory Entries",
-              "understandSpec": "how inodes & Directory Entries works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 40,
+              "topicId": "topic.2.2.multiprocessor-scheduling",
+              "title": "Multiprocessor and Multicore Scheduling",
+              "understandSpec": "Asymmetric versus symmetric multiprocessing, a shared run queue versus per-CPU run queues, processor affinity and the cache-warmth argument for it, load balancing by push and pull migration, and how NUMA and hardware threads (SMT) change where a task should run.",
+              "signOffGate": "Given four runnable tasks queued unevenly (three on CPU 0, one on CPU 1) on a two-socket NUMA box, predict what the load balancer does, then decide whether migrating a task with a 20 MB working set to the other socket helps or hurts, and why.",
+              "misconception": "Spreading work evenly across cores is always best. Migrating a task throws away its warm caches and, on NUMA, can leave its memory on a remote node, so schedulers balance lazily and prefer affinity.",
+              "realWorldExample": "Linux keeps a run queue per CPU and balances across scheduling domains that mirror cores, sockets and NUMA nodes; taskset and sched_setaffinity pin latency-sensitive work such as DPDK packet loops to dedicated cores.",
+              "estimatedMinutes": 30,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.2.1.race-conditions-memory-models"
+                "topic.2.1.multilevel-queue-and-mlfq"
               ]
             },
             {
-              "topicId": "topic.2.2.journaling-crash-consistency",
-              "title": "Journaling & Crash Consistency",
-              "understandSpec": "how journaling & Crash Consistency works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 45,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "topicId": "topic.2.2.real-time-scheduling",
+              "title": "Real-Time Scheduling and Priority Inversion",
+              "understandSpec": "Hard versus soft real-time, periodic tasks with period and deadline, rate-monotonic scheduling and its utilization bound n(2^(1/n) - 1), about 69% as n grows, earliest-deadline-first which can reach 100%, and priority inversion with its fix, priority inheritance.",
+              "signOffGate": "For P1 (period 50, burst 25) and P2 (period 80, burst 35), compute total utilization, check it against the rate-monotonic bound for two tasks, trace both RM and EDF up to time 80, and identify which one misses a deadline.",
+              "misconception": "Real-time means fast. It means predictable: a hard real-time system must meet every deadline, and a slower scheduler with bounded latency beats a faster one with occasional long stalls.",
+              "realWorldExample": "NASA's Mars Pathfinder (1997) kept resetting because a low-priority task held a mutex needed by a high-priority bus task while medium-priority work ran; enabling priority inheritance in VxWorks, uploaded remotely, fixed it.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.2.2.inodes-directory-entries"
+                "topic.2.1.priority-scheduling-and-aging"
               ]
             },
             {
-              "topicId": "topic.2.2.page-cache-writeback",
-              "title": "Page Cache & Writeback",
-              "understandSpec": "how page Cache & Writeback works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 50,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.2.2.journaling-crash-consistency"
-              ]
-            },
-            {
-              "topicId": "topic.2.2.copy-on-write-filesystems",
-              "title": "Copy-on-Write Filesystems",
-              "understandSpec": "how copy-on-Write Filesystems works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "topicId": "topic.2.2.linux-cfs",
+              "title": "Linux CFS and Fair-Share Scheduling",
+              "understandSpec": "How the Completely Fair Scheduler drops fixed quanta: each task accrues virtual runtime scaled by its nice-value weight, the runnable task with the smallest vruntime (leftmost in a red-black tree) runs next, and a target latency is divided among runnable tasks with a minimum granularity floor.",
+              "signOffGate": "Two CPU-bound tasks run at nice 0 and nice 5; compute their approximate CPU shares from the CFS weights (1024 and 335), then predict how a task waking after a long sleep is placed so it neither starves others nor is starved.",
+              "misconception": "Nice values set a fixed time slice. They set a weight; one nice step changes a task's share by roughly 10% against a competing task, and actual slices shrink as more tasks become runnable.",
+              "realWorldExample": "CFS was Linux's default scheduler from 2.6.23 (2007) until Linux 6.6 replaced it with EEVDF, which keeps weighted fairness but adds explicit latency deadlines; cgroup cpu.weight applies the same fair-share idea to containers.",
               "estimatedMinutes": 35,
               "epistemicType": "mechanistic-systems",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.2.2.page-cache-writeback"
-              ]
-            }
-          ]
-        },
-        {
-          "clusterNumber": 3,
-          "code": "2.3",
-          "title": "IO & Devices",
-          "description": "IO & Devices within Concurrency & Files: core mechanisms, failure modes, and trade-offs.",
-          "topics": [
-            {
-              "topicId": "topic.2.3.block-layer-io-schedulers",
-              "title": "Block Layer & IO Schedulers",
-              "understandSpec": "how block Layer & IO Schedulers works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 45,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.2.2.copy-on-write-filesystems"
-              ]
-            },
-            {
-              "topicId": "topic.2.3.dma-interrupt-coalescing",
-              "title": "DMA & Interrupt Coalescing",
-              "understandSpec": "how DMA & Interrupt Coalescing works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 45,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.2.3.block-layer-io-schedulers"
-              ]
-            },
-            {
-              "topicId": "topic.2.3.zero-copy-networking-paths",
-              "title": "Zero-Copy Networking Paths",
-              "understandSpec": "how zero-Copy Networking Paths works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 50,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.2.3.dma-interrupt-coalescing"
-              ]
-            },
-            {
-              "topicId": "topic.2.3.storage-latency-accounting",
-              "title": "Storage Latency Accounting",
-              "understandSpec": "how storage Latency Accounting works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 40,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.2.3.zero-copy-networking-paths"
+                "topic.2.1.multilevel-queue-and-mlfq"
               ]
             }
           ]
@@ -352,61 +382,97 @@
     },
     {
       "tierNumber": 3,
-      "title": "Modern OS Topics",
-      "description": "Tier 3 of Operating Systems Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Synchronization and Deadlock",
+      "description": "Once threads share memory and can be preempted anywhere, correctness needs locks, semaphores and monitors; this tier builds them up from atomic instructions and ends with deadlock, the price of using them carelessly.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "3.1",
-          "title": "Containers & Namespaces",
-          "description": "Containers & Namespaces within Modern OS Topics: core mechanisms, failure modes, and trade-offs.",
+          "title": "The Critical-Section Problem and Lock Primitives",
+          "description": "From the lost-update race to working locks: the critical-section requirements, Peterson's algorithm, atomic instructions, spinlocks, mutexes, semaphores and monitors.",
           "topics": [
             {
-              "topicId": "topic.3.1.namespaces-cgroups",
-              "title": "Namespaces & cgroups",
-              "understandSpec": "how namespaces & cgroups works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 40,
+              "topicId": "topic.3.1.race-conditions-and-critical-sections",
+              "title": "Race Conditions and the Critical-Section Problem",
+              "understandSpec": "Why count++ compiles to load, add and store so that two interleaved threads can lose updates, what a critical section is, and the three requirements any solution must meet: mutual exclusion, progress, and bounded waiting.",
+              "signOffGate": "Show an interleaving of two threads each doing count++ once on count = 5 that leaves 6, predict the range of final values when each of two threads increments 1,000,000 times, and state which requirement a strict-alternation solution violates.",
+              "misconception": "Race conditions only happen on multicore machines. Preemption on a single core can interleave the load-add-store sequence just as badly; multiple cores only make the bug show up more often.",
+              "realWorldExample": "The Therac-25 radiation therapy machine (1985-87) delivered massive overdoses partly because of a race between operator input and the control software; data races remain a leading cause of flaky tests, hence tools like ThreadSanitizer.",
+              "estimatedMinutes": 30,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.2.3.storage-latency-accounting"
+                "topic.1.4.threads-vs-processes"
               ]
             },
             {
-              "topicId": "topic.3.1.overlay-filesystems",
-              "title": "Overlay Filesystems",
-              "understandSpec": "how overlay Filesystems works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 60,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "topicId": "topic.3.1.petersons-solution",
+              "title": "Peterson's Solution",
+              "understandSpec": "The two-process software solution using flag[2] and turn, a proof that it satisfies mutual exclusion, progress and bounded waiting, and why it fails on modern CPUs and compilers that reorder independent loads and stores unless memory barriers are added.",
+              "signOffGate": "Prove Peterson's algorithm guarantees mutual exclusion by case analysis on which process wrote turn last, then show an interleaving that lets both processes in if each sets turn to its own id instead of the other's.",
+              "misconception": "Peterson's solution is a practical lock for today's machines. Without fences, x86 store-load reordering lets both threads read the other's flag as false and enter together; it is taught for the reasoning, not for production use.",
+              "realWorldExample": "Peterson's algorithm is a GATE CS favourite, usually as 'which property does this modified version violate'; running it unfenced on x86 and counting mutual-exclusion violations is a standard memory-model demonstration.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.3.1.namespaces-cgroups"
+                "topic.3.1.race-conditions-and-critical-sections"
               ]
             },
             {
-              "topicId": "topic.3.1.seccomp-capability-drops",
-              "title": "Seccomp & Capability Drops",
-              "understandSpec": "how seccomp & Capability Drops works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 60,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "topicId": "topic.3.1.hardware-atomics",
+              "title": "Hardware Atomics: Test-and-Set and Compare-and-Swap",
+              "understandSpec": "How atomic read-modify-write instructions such as test_and_set and compare_and_swap make a lock possible in a few lines, why a plain TAS spin lock gives mutual exclusion but not bounded waiting, how a waiting array fixes that, and the ABA problem that CAS-based lock-free code must handle.",
+              "signOffGate": "Implement acquire() and release() with compare_and_swap, then trace three contending threads and construct a schedule in which one thread loses every race, demonstrating why bounded waiting fails.",
+              "misconception": "Atomic instructions are free because they are a single instruction. A contended atomic forces the cache line to bounce between cores, so heavy CAS contention can be slower than a well-designed lock.",
+              "realWorldExample": "x86 implements CAS as LOCK CMPXCHG, and C11 atomics, Java's AtomicInteger and Go's sync/atomic compile down to it; lock-free stacks built on CAS are the textbook home of the ABA bug.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.3.1.overlay-filesystems"
+                "topic.3.1.petersons-solution"
               ]
             },
             {
-              "topicId": "topic.3.1.container-startup-costs",
-              "title": "Container Startup Costs",
-              "understandSpec": "how container Startup Costs works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 55,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "topicId": "topic.3.1.mutexes-and-spinlocks",
+              "title": "Mutex Locks and Spinlocks",
+              "understandSpec": "Busy-waiting spinlocks versus blocking mutexes that put the waiter to sleep, why spinning wins only on multiprocessors for critical sections shorter than two context switches, why spinning on a uniprocessor is pointless, and how futex-based mutexes stay in user space when uncontended.",
+              "signOffGate": "Choose a spinlock or a sleeping mutex for (a) a 50 ns per-CPU counter update in the kernel, (b) a lock held across a disk read, and (c) any lock on a single-core embedded board, and justify each with the cost of a context switch.",
+              "misconception": "Spinlocks are always wasteful, so blocking is always better. For very short critical sections on a multiprocessor, sleeping and waking costs far more than spinning for a few hundred cycles.",
+              "realWorldExample": "Linux futexes let pthread_mutex_lock take an uncontended lock with one atomic instruction and no system call; inside the kernel, spin_lock disables preemption and must never be held across anything that sleeps.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.3.1.seccomp-capability-drops"
+                "topic.3.1.hardware-atomics"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.semaphores",
+              "title": "Semaphores",
+              "understandSpec": "Dijkstra's counting and binary semaphores with wait() (P) and signal() (V), the blocking implementation with a waiting queue, and the three uses: mutual exclusion, counting a pool of resources, and ordering (S2 runs only after S1); a misplaced wait() is enough to deadlock.",
+              "signOffGate": "Given semaphores S = 1 and Q = 1, with P0 doing wait(S); wait(Q) and P1 doing wait(Q); wait(S), trace an interleaving that deadlocks; then use a semaphore initialized to 0 to force statement B in thread 2 to run after statement A in thread 1.",
+              "misconception": "A binary semaphore and a mutex are interchangeable. A mutex has an owner who must unlock it, while any thread may signal a semaphore, which is exactly what makes semaphores usable for ordering and signalling.",
+              "realWorldExample": "POSIX sem_t and Java's java.util.concurrent.Semaphore are commonly used to cap concurrent connections to a database pool, and GATE CS regularly asks for a semaphore's final value after a sequence of P and V operations.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.1.mutexes-and-spinlocks"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.monitors-and-condition-variables",
+              "title": "Monitors and Condition Variables",
+              "understandSpec": "Monitors as a construct that guarantees one active thread inside, condition variables whose wait() atomically releases the lock and whose signal() wakes a waiter, Hoare versus Mesa semantics, and why Mesa semantics (used by pthreads and Java) require re-checking the condition in a while loop.",
+              "signOffGate": "Find the bug in a bounded-queue take() that uses `if (count == 0) wait(notEmpty)` with two consumers, trace the interleaving in which a consumer removes from an empty queue, and fix it.",
+              "misconception": "signal() hands the lock straight to the woken thread, so the condition still holds when it runs. Under Mesa semantics the signaller keeps running and another thread may change the state first; spurious wakeups are also allowed.",
+              "realWorldExample": "Java's synchronized blocks with wait() and notifyAll() form a monitor, and pthread_cond_wait() must be called with the mutex held; the POSIX specification tells callers to wrap it in a loop that re-tests the predicate.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.1.semaphores"
               ]
             }
           ]
@@ -414,55 +480,50 @@
         {
           "clusterNumber": 2,
           "code": "3.2",
-          "title": "Virtualization",
-          "description": "Virtualization within Modern OS Topics: core mechanisms, failure modes, and trade-offs.",
+          "title": "Classic Synchronization Problems",
+          "description": "The three canonical coordination problems used to test any synchronization primitive and to expose deadlock and starvation in small, traceable programs.",
           "topics": [
             {
-              "topicId": "topic.3.2.hypervisors-type-1-vs-2",
-              "title": "Hypervisors Type 1 vs 2",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for hypervisors Type 1 vs 2",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 55,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "topicId": "topic.3.2.producer-consumer",
+              "title": "Producer-Consumer (Bounded Buffer)",
+              "understandSpec": "The bounded-buffer solution with three semaphores (mutex = 1, empty = n, full = 0), why the producer must call wait(empty) before wait(mutex), and the equivalent monitor solution with two condition variables.",
+              "signOffGate": "Write the producer and consumer for a 5-slot buffer using semaphores, then swap the order of wait(empty) and wait(mutex) in the producer and trace the deadlock that occurs once the buffer is full.",
+              "misconception": "One mutex around the buffer is enough. It prevents corruption, but without the counting semaphores a producer facing a full buffer must spin or drop data instead of sleeping until a slot frees up.",
+              "realWorldExample": "A Unix pipe is a kernel bounded buffer, Go's buffered channels and Java's ArrayBlockingQueue implement it directly, and the semaphore-ordering deadlock is one of the most frequently asked GATE CS synchronization questions.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.3.1.container-startup-costs"
+                "topic.3.1.semaphores",
+                "topic.3.1.monitors-and-condition-variables"
               ]
             },
             {
-              "topicId": "topic.3.2.live-migration-mechanics",
-              "title": "Live Migration Mechanics",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for live Migration Mechanics",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 45,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.3.2.readers-writers",
+              "title": "Readers-Writers",
+              "understandSpec": "Allowing many concurrent readers but exclusive writers, the first readers-writers solution with a read_count and why it can starve writers, the writer-preference variant that can starve readers, and when a reader-writer lock actually beats a plain mutex.",
+              "signOffGate": "Trace the first readers-writers solution with a steady stream of overlapping readers and one writer, show the writer starving, then modify the solution so that a waiting writer blocks newly arriving readers.",
+              "misconception": "A reader-writer lock is always faster than a mutex for read-heavy data. Updating the shared reader count bounces a cache line on every acquire, so short critical sections can run slower than with a plain mutex.",
+              "realWorldExample": "pthread_rwlock and Java's ReentrantReadWriteLock expose fairness options because of this starvation trade-off, and the Linux kernel uses RCU and seqlocks for read-mostly data such as routing tables to avoid reader-side locking.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.3.2.hypervisors-type-1-vs-2"
+                "topic.3.2.producer-consumer"
               ]
             },
             {
-              "topicId": "topic.3.2.para-virtualized-device-drivers",
-              "title": "Para-Virtualized Device Drivers",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for para-Virtualized Device Drivers",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 65,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "topicId": "topic.3.2.dining-philosophers",
+              "title": "Dining Philosophers",
+              "understandSpec": "Five philosophers and five chopsticks: why picking up the left then the right chopstick can deadlock, and the standard fixes (a global resource order, at most four seated, picking up both atomically inside a monitor), each judged against both deadlock and starvation.",
+              "signOffGate": "Show the interleaving in which all five philosophers deadlock, then propose two different fixes and state for each which Coffman condition it breaks and whether a philosopher can still starve.",
+              "misconception": "Any solution that avoids deadlock is correct. A deadlock-free solution can still starve one philosopher whose neighbours keep alternating meals, so bounded waiting has to be checked separately.",
+              "realWorldExample": "Dijkstra posed the problem in 1965 as an exam exercise; its everyday twin is two threads or database transactions locking accounts A and B in opposite orders, which deadlock under load exactly like neighbouring philosophers.",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.3.2.live-migration-mechanics"
-              ]
-            },
-            {
-              "topicId": "topic.3.2.vm-escape-surface",
-              "title": "VM Escape Surface",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for VM Escape Surface",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 45,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.3.2.para-virtualized-device-drivers"
+                "topic.3.1.semaphores"
               ]
             }
           ]
@@ -470,55 +531,63 @@
         {
           "clusterNumber": 3,
           "code": "3.3",
-          "title": "Real-Time & Embedded",
-          "description": "Real-Time & Embedded within Modern OS Topics: core mechanisms, failure modes, and trade-offs.",
+          "title": "Deadlocks",
+          "description": "The four necessary conditions and the three strategies against deadlock: rule it out structurally, avoid it with the Banker's algorithm, or detect it and recover.",
           "topics": [
             {
-              "topicId": "topic.3.3.deadline-scheduling",
-              "title": "Deadline Scheduling",
-              "understandSpec": "the intuition, formal core, and boundary cases of deadline Scheduling",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 55,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.3.2.vm-escape-surface"
-              ]
-            },
-            {
-              "topicId": "topic.3.3.interrupt-latency-budgets",
-              "title": "Interrupt Latency Budgets",
-              "understandSpec": "the intuition, formal core, and boundary cases of interrupt Latency Budgets",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 50,
-              "epistemicType": "formal-math",
+              "topicId": "topic.3.3.deadlock-conditions-and-rag",
+              "title": "Deadlock Conditions and Resource-Allocation Graphs",
+              "understandSpec": "The four Coffman conditions that must all hold for deadlock (mutual exclusion, hold and wait, no preemption, circular wait), modelling processes and resource instances as a resource-allocation graph, and why a cycle proves deadlock only when every resource type has a single instance.",
+              "signOffGate": "Draw the resource-allocation graph where P1 holds R1 and requests R2, P2 holds one instance of R2 and requests R1, and P3 holds the other instance of R2, then decide whether the system is deadlocked and explain.",
+              "misconception": "A cycle in the resource-allocation graph always means deadlock. With multiple instances per resource type a cycle is necessary but not sufficient, because a process outside the cycle may release an instance.",
+              "realWorldExample": "Two threads transferring money that lock account A then B and B then A satisfy all four conditions; the JVM's thread dump (jstack) detects and prints exactly this cycle of threads and monitors.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.3.3.deadline-scheduling"
+                "topic.3.2.dining-philosophers"
               ]
             },
             {
-              "topicId": "topic.3.3.memory-locking-for-determinism",
-              "title": "Memory Locking for Determinism",
-              "understandSpec": "the intuition, formal core, and boundary cases of memory Locking for Determinism",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 60,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "topicId": "topic.3.3.deadlock-prevention",
+              "title": "Deadlock Prevention",
+              "understandSpec": "Breaking each Coffman condition in turn: making resources sharable, requesting everything up front (low utilization, starvation), preempting resources whose state can be saved and restored, and imposing a global order on lock acquisition, the only approach widely practical in real code.",
+              "signOffGate": "For a program that locks a per-account mutex on every transfer between two accounts, design a lock-ordering rule that prevents deadlock, prove it removes circular wait, and name one other prevention approach that would not work here and why.",
+              "misconception": "Prevention means spotting deadlocks just before they happen. Prevention structurally rules out one of the four conditions; checking at runtime whether a request leads to an unsafe state is avoidance, a separate technique.",
+              "realWorldExample": "The Linux kernel's lockdep validator records every lock acquisition order observed at runtime and reports any order that could form a cycle, enforcing circular-wait prevention before a real deadlock ever occurs.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.3.3.interrupt-latency-budgets"
+                "topic.3.3.deadlock-conditions-and-rag"
               ]
             },
             {
-              "topicId": "topic.3.3.power-management-states",
-              "title": "Power Management States",
-              "understandSpec": "the intuition, formal core, and boundary cases of power Management States",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 55,
+              "topicId": "topic.3.3.bankers-algorithm",
+              "title": "Deadlock Avoidance: Safe States and the Banker's Algorithm",
+              "understandSpec": "Safe versus unsafe states, the Banker's algorithm's Max, Allocation, Need and Available matrices, the safety algorithm that searches for a safe sequence, and the resource-request algorithm that grants a request only if the resulting state is still safe.",
+              "signOffGate": "Run the safety algorithm on Silberschatz's five-process example (resource totals A=10, B=5, C=7; Available 3, 3, 2) to find a safe sequence, then decide whether P1's request (1, 0, 2) can be granted immediately.",
+              "misconception": "An unsafe state is a deadlocked state. Unsafe only means the OS can no longer guarantee completion; deadlock happens only if processes actually make their maximum requests in an unlucky order.",
+              "realWorldExample": "Banker's algorithm questions with a Need matrix and a pending request appear in nearly every GATE CS paper and OS semester exam, while general-purpose kernels skip it because processes rarely declare their maximum needs in advance.",
+              "estimatedMinutes": 40,
               "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.3.3.memory-locking-for-determinism"
+                "topic.3.3.deadlock-prevention"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.deadlock-detection-and-recovery",
+              "title": "Deadlock Detection and Recovery",
+              "understandSpec": "Detecting deadlock with a wait-for graph for single-instance resources and a Banker's-style detection algorithm for multiple instances, how often to run detection, recovery by terminating processes or preempting resources with victim selection and rollback, and the 'ignore it' choice most kernels make.",
+              "signOffGate": "Given Allocation, Request and Available matrices for four processes, run the detection algorithm and identify the deadlocked set; then pick a victim using cost criteria and explain how you stop the same process being chosen every time.",
+              "misconception": "Operating systems routinely detect and break deadlocks between user processes. Linux and Windows mostly ignore application deadlocks; detection and rollback are standard in databases, where a transaction can be aborted cleanly.",
+              "realWorldExample": "MySQL InnoDB and PostgreSQL detect lock cycles between transactions and abort one victim with a deadlock error that applications are expected to retry; PostgreSQL waits deadlock_timeout (1 s by default) before checking.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.3.bankers-algorithm"
               ]
             }
           ]
@@ -527,61 +596,98 @@
     },
     {
       "tierNumber": 4,
-      "title": "Case Studies & Labs",
-      "description": "Tier 4 of Operating Systems Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Memory Management and Virtual Memory",
+      "description": "Follows an address from the program to physical RAM: binding, allocation, paging and the TLB, then virtual memory, where page faults, replacement policies and thrashing decide performance.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "4.1",
-          "title": "Performance Investigations",
-          "description": "Performance Investigations within Case Studies & Labs: core mechanisms, failure modes, and trade-offs.",
+          "title": "Main Memory: Binding, Allocation and Paging",
+          "description": "Translating logical to physical addresses: relocation, contiguous allocation and fragmentation, paging, page-table structures, the TLB and segmentation.",
           "topics": [
             {
-              "topicId": "topic.4.1.cpu-saturation-diagnosis",
-              "title": "CPU Saturation Diagnosis",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind CPU Saturation Diagnosis",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 50,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "topicId": "topic.4.1.address-binding",
+              "title": "Address Binding, Logical and Physical Addresses",
+              "understandSpec": "When symbolic addresses become physical ones (compile, load or execution time), how the MMU's relocation and limit registers translate and check every logical address at run time, and how dynamic linking and position-independent code let shared libraries load at any address.",
+              "signOffGate": "With relocation register 14000 and limit 3000, translate logical addresses 346 and 3200, stating which one traps and why; then explain why a process that can be swapped out and back in to a different location needs execution-time binding.",
+              "misconception": "The pointer value a C program prints is a physical RAM address. It is a virtual address; two processes can print the same pointer value while referring to entirely different physical memory.",
+              "realWorldExample": "Linux loads PIE executables and shared libraries at randomized addresses under ASLR, which only works because binding is deferred to load and execution time; ldd shows where each shared library will be mapped.",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.3.3.power-management-states"
+                "topic.1.2.process-concept-and-pcb"
               ]
             },
             {
-              "topicId": "topic.4.1.io-wait-vs-cpu-bound-workloads",
-              "title": "IO Wait vs CPU Bound Workloads",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind IO Wait vs CPU Bound Workloads",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 65,
-              "epistemicType": "empirical-causal",
+              "topicId": "topic.4.1.contiguous-allocation-and-fragmentation",
+              "title": "Contiguous Allocation and Fragmentation",
+              "understandSpec": "Fixed and variable partitions, first-fit, best-fit and worst-fit placement, external versus internal fragmentation, compaction and its cost, and Knuth's 50-percent rule, under which first fit can leave about a third of memory unusable.",
+              "signOffGate": "Place processes of 212, 417, 112 and 426 KB into free partitions of 100, 500, 200, 300 and 600 KB using first fit, best fit and worst fit, and state which strategies leave a process waiting.",
+              "misconception": "Best fit always wastes the least memory. It tends to leave many tiny unusable holes, and in simulations first fit is usually just as good for utilization and faster to search.",
+              "realWorldExample": "General-purpose allocators such as glibc malloc and jemalloc fight the same external fragmentation inside a process heap, which is why long-running services can show resident memory far above their live data.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.4.1.cpu-saturation-diagnosis"
+                "topic.4.1.address-binding"
               ]
             },
             {
-              "topicId": "topic.4.1.memory-pressure-postmortems",
-              "title": "Memory Pressure Postmortems",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind memory Pressure Postmortems",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 75,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.4.1.io-wait-vs-cpu-bound-workloads"
-              ]
-            },
-            {
-              "topicId": "topic.4.1.latency-tracing-with-ebpf",
-              "title": "Latency Tracing with eBPF",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind latency Tracing with eBPF",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 55,
-              "epistemicType": "empirical-causal",
+              "topicId": "topic.4.1.paging",
+              "title": "Paging and Address Translation",
+              "understandSpec": "Splitting physical memory into frames and logical memory into equal-sized pages, translating an address by page number and offset through a per-process page table, why paging removes external fragmentation but keeps internal fragmentation in the last page, and the page-table-entry bits (valid, dirty, protection).",
+              "signOffGate": "For a 32-bit logical address space with 4 KB pages and 4-byte page-table entries, compute the page-number and offset bits and the page-table size per process, then find the physical address of logical 0x00403A10 if page 0x403 maps to frame 0x1F.",
+              "misconception": "A larger page size is strictly better because the page table gets smaller. Larger pages waste more memory to internal fragmentation and move more data per fault, so systems mix page sizes instead.",
+              "realWorldExample": "x86-64 uses 4 KB base pages plus 2 MB and 1 GB huge pages, and databases such as PostgreSQL and Oracle recommend huge pages for their large shared buffers to cut page-table and TLB overhead.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.4.1.memory-pressure-postmortems"
+                "topic.4.1.contiguous-allocation-and-fragmentation"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.multilevel-and-inverted-page-tables",
+              "title": "Multi-Level, Hashed and Inverted Page Tables",
+              "understandSpec": "Why a flat page table for a large address space is impossibly big, how hierarchical page tables allocate inner tables only for regions in use, how hashed and inverted page tables trade lookup speed for size, and how many memory references a page-table walk costs per level.",
+              "signOffGate": "Split a 32-bit address into a 10/10/12 two-level scheme, compute the page-table memory for a process using 8 MB of code at the bottom of its address space and 1 MB of stack at the top, and compare it with the 4 MB flat table.",
+              "misconception": "Multi-level page tables make translation faster. They make the table smaller in memory but each level adds a memory reference on a TLB miss; the TLB is what keeps translation fast.",
+              "realWorldExample": "x86-64 walks four levels for 48-bit virtual addresses and five with LA57, while PowerPC and IA-64 used hashed inverted page tables, sized by physical rather than virtual memory.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.4.1.paging"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.tlb-and-effective-access-time",
+              "title": "The TLB and Effective Access Time",
+              "understandSpec": "How the translation lookaside buffer caches recent page-to-frame mappings, what a TLB miss costs with a multi-level walk, how the hit ratio drives effective access time, and why context switches either flush the TLB or tag entries with address-space identifiers.",
+              "signOffGate": "With a 10 ns TLB, 100 ns memory access and a two-level page table, compute the effective access time at hit ratios 0.80, 0.90 and 0.98, then find the hit ratio needed to stay within 20% of a single memory access.",
+              "misconception": "The TLB is just a smaller copy of the page table kept in RAM. It is a separate associative cache inside the MMU, searched on every access, and must be invalidated whenever a mapping changes.",
+              "realWorldExample": "Meltdown's KPTI mitigation forced user TLB entries to be flushed on kernel entry unless the CPU supports PCID, and JVMs (-XX:+UseLargePages) and databases use huge pages so that more of their heap fits within TLB reach.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.4.1.multilevel-and-inverted-page-tables"
+              ],
+              "calculator": "effective_access_time"
+            },
+            {
+              "topicId": "topic.4.1.segmentation",
+              "title": "Segmentation",
+              "understandSpec": "Dividing the address space into variable-length logical segments (code, data, stack) addressed as <segment, offset>, translation through a segment table of base and limit, per-segment protection and sharing, the external fragmentation it brings back, and segmentation combined with paging.",
+              "signOffGate": "Using a segment table in which segment 0 has base 1400, limit 1000 and segment 2 has base 4300, limit 400, translate (2, 53) and (0, 1222), and describe what the hardware does for each.",
+              "misconception": "Modern x86-64 programs rely on segmentation for protection. In 64-bit mode segment bases are treated as zero except FS and GS, which survive mainly to point at thread-local storage; protection comes from paging.",
+              "realWorldExample": "The term 'segmentation fault' survives from segmented machines even though Linux now raises SIGSEGV for page-protection violations, and the 8086's segment:offset addressing is why DOS programmers juggled 64 KB segments.",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.1.paging"
               ]
             }
           ]
@@ -589,117 +695,426 @@
         {
           "clusterNumber": 2,
           "code": "4.2",
-          "title": "Kernel Case Studies",
-          "description": "Kernel Case Studies within Case Studies & Labs: core mechanisms, failure modes, and trade-offs.",
+          "title": "Virtual Memory",
+          "description": "Running programs larger than RAM: demand paging, copy-on-write, replacement algorithms and their anomalies, frame allocation and thrashing.",
           "topics": [
             {
-              "topicId": "topic.4.2.threading-model-choices",
-              "title": "Threading Model Choices",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for threading Model Choices",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 65,
+              "topicId": "topic.4.2.demand-paging-and-page-faults",
+              "title": "Demand Paging and Page Faults",
+              "understandSpec": "Loading pages only when first touched, the valid-invalid bit, the full page-fault sequence (trap, find a free frame, schedule the disk read, update the table, restart the instruction), and why even a tiny fault rate dominates effective access time when a fault costs milliseconds against nanoseconds.",
+              "signOffGate": "With 200 ns memory access and an 8 ms page-fault service time, compute the effective access time at a fault rate of 1 in 1,000, then derive the largest fault rate that keeps the slowdown under 10%.",
+              "misconception": "A page fault means the program has a bug. Most faults are normal demand-paging events the kernel resolves silently; only an access with no valid mapping at all becomes a segmentation fault.",
+              "realWorldExample": "On Linux, `/usr/bin/time -v` reports major faults (disk read needed) and minor faults (page already in memory) separately; a large application starts slowly after a reboot largely because of major faults on its binaries and libraries.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.4.1.tlb-and-effective-access-time"
+              ],
+              "calculator": "effective_access_time"
+            },
+            {
+              "topicId": "topic.4.2.copy-on-write-and-mmap",
+              "title": "Copy-on-Write and Memory-Mapped Files",
+              "understandSpec": "How fork() shares parent pages read-only and copies a page only when either side writes to it, how mmap() maps a file into the address space so that page faults read it and dirty pages are written back, and the MAP_SHARED versus MAP_PRIVATE distinction.",
+              "signOffGate": "After fork(), the child writes to one 4 KB page of a 1 GB heap: trace the fault, the copy and the page-table updates and count the physical memory used; then predict what another process sees after writes to a MAP_PRIVATE and a MAP_SHARED mapping.",
+              "misconception": "mmap() reads the whole file into memory when called. It only sets up mappings; data is loaded page by page on first access, so mapping a 10 GB file is instant and costs memory only for pages actually touched.",
+              "realWorldExample": "Android's Zygote preloads framework classes once and forks every app from it so those pages stay shared copy-on-write; LMDB and SQLite's optional mmap mode read database pages straight from the page cache through mmap.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.2.demand-paging-and-page-faults",
+                "topic.1.2.fork-exec-process-lifecycle"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.page-replacement-fifo-opt-lru",
+              "title": "Page Replacement: FIFO, OPT and LRU",
+              "understandSpec": "What happens when no frame is free: choosing a victim and writing it back only if dirty, and the classic policies: FIFO; the optimal policy (Belady's MIN) that evicts the page used farthest in the future and serves as a lower bound; and LRU, which approximates OPT by looking backward.",
+              "signOffGate": "For the reference string 7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1 with 3 frames, trace frame contents and count page faults under FIFO, OPT and LRU, and explain why OPT cannot be implemented in a real kernel.",
+              "misconception": "LRU is the optimal policy. OPT is optimal; LRU only approximates it by assuming the recent past predicts the future, which fails for patterns such as a loop slightly larger than memory.",
+              "realWorldExample": "This reference string is the Silberschatz worked example (15, 9 and 12 faults) and variants appear in GATE CS almost every year; CPU caches, database buffer pools and CDNs face the same victim-selection problem.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.2.demand-paging-and-page-faults"
+              ],
+              "calculator": "page_replacement"
+            },
+            {
+              "topicId": "topic.4.2.beladys-anomaly",
+              "title": "Belady's Anomaly and Stack Algorithms",
+              "understandSpec": "Why adding frames can increase page faults under FIFO, how the stack property (the pages held with n frames are always a subset of those held with n+1) rules the anomaly out for LRU and OPT, and how to tell from an algorithm's definition whether it can exhibit it.",
+              "signOffGate": "Count FIFO page faults for the reference string 1 2 3 4 1 2 5 1 2 3 4 5 with 3 frames and then 4 frames, show that the count rises, and run LRU on the same string to show that it does not.",
+              "misconception": "More memory can never hurt paging performance. Under FIFO it can, because the set of resident pages with more frames is not always a superset of the set with fewer; stack algorithms such as LRU are immune.",
+              "realWorldExample": "Bélády, Nelson and Shedler reported the anomaly at IBM in 1969 while studying paging behaviour; 'which algorithm suffers from Belady's anomaly' is a stock GATE CS and placement interview question.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.2.page-replacement-fifo-opt-lru"
+              ],
+              "calculator": "page_replacement"
+            },
+            {
+              "topicId": "topic.4.2.clock-and-lru-approximation",
+              "title": "Clock and LRU Approximation",
+              "understandSpec": "Why exact LRU needs bookkeeping on every memory reference and so is not built into hardware, how the reference bit enables the second-chance (clock) algorithm, how the enhanced version uses the (reference, dirty) pair to prefer clean victims, and how real kernels approximate LRU with active and inactive lists.",
+              "signOffGate": "Simulate the clock algorithm with 4 frames on the reference string 1 2 3 4 1 2 5 1 2 3 4 5, showing the hand position and reference bits at every step, and compare its fault count with FIFO and LRU.",
+              "misconception": "The clock algorithm is FIFO under another name. It degenerates to FIFO only when every reference bit is set; otherwise it skips recently used pages and behaves much closer to LRU.",
+              "realWorldExample": "Linux reclaims memory with active and inactive LRU lists driven by referenced bits, and since 6.1 can use the multi-generational LRU (MGLRU), developed at Google after it improved behaviour under memory pressure on Chrome OS and Android.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.2.beladys-anomaly"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.frame-allocation",
+              "title": "Frame Allocation: Equal, Proportional, Global and Local",
+              "understandSpec": "How many frames each process gets: the architectural minimum set by the instruction set, equal versus proportional allocation by size or priority, and global replacement (take frames from anyone, better throughput) versus local replacement (predictable per-process performance).",
+              "signOffGate": "With 62 free frames and processes of 10 and 127 pages, compute equal and proportional allocations; then predict how one memory-hungry process affects a latency-sensitive neighbour under global versus local replacement.",
+              "misconception": "Global replacement is unfair, so local replacement is always better. Local replacement can leave frames idle in one process while another faults heavily, so most general-purpose kernels replace globally for throughput.",
+              "realWorldExample": "Linux reclaims globally, but a container's cgroup memory.max limit forces reclaim within that cgroup first, which is local replacement in practice and why a pod can page heavily while the host still has free RAM.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.4.2.clock-and-lru-approximation"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.thrashing-and-working-set",
+              "title": "Thrashing and the Working-Set Model",
+              "understandSpec": "Why a process given fewer frames than its current locality spends more time paging than executing, the feedback loop in which low CPU utilization tempts the OS to raise multiprogramming and makes it worse, and the two controls: the working-set model with window Δ and page-fault-frequency bounds.",
+              "signOffGate": "For the reference string 2 6 1 5 7 7 7 7 5 1 6 2 3 4 1 2 3 4 4 4 3 4 3 4 4 4 and Δ = 10, compute the working set after the 10th and 26th references; then decide whether processes with working sets of 40, 55 and 30 pages fit in 110 frames.",
+              "misconception": "Thrashing is cured by a faster CPU or by running more processes to keep the CPU busy. Only giving active processes enough frames or reducing multiprogramming helps; adding processes deepens it.",
+              "realWorldExample": "A Linux host that overcommits memory with swap on disk shows high iowait, a busy kswapd and an unresponsive desktop or API; systemd-oomd and earlyoom kill processes on memory-pressure signals before the kernel OOM killer would act.",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.frame-allocation"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 5,
+      "title": "Storage, File Systems and I/O",
+      "description": "Moves from the CPU's view of devices to persistent storage: how I/O is driven, how disks and SSDs behave, and how file systems map names to blocks and survive crashes.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "5.1",
+          "title": "I/O Systems",
+          "description": "How the kernel drives devices through polling, interrupts and DMA, and the buffering and caching layer that sits between applications and hardware.",
+          "topics": [
+            {
+              "topicId": "topic.5.1.polling-and-interrupt-driven-io",
+              "title": "Polling vs Interrupt-Driven I/O",
+              "understandSpec": "How the CPU talks to a device controller through status, control and data registers (port-mapped or memory-mapped), busy-wait polling versus interrupt-driven completion, and why interrupts lose to polling at very high event rates where per-interrupt overhead causes receive livelock.",
+              "signOffGate": "A device completes an operation every 2 microseconds and handling an interrupt costs 5 microseconds; decide whether to poll or use interrupts, then repeat for a keyboard producing ten events per second, and justify both choices.",
+              "misconception": "Interrupts are always more efficient than polling. They win when events are rare; at millions of events per second, polling avoids per-interrupt overhead and is what high-speed network and storage stacks do.",
+              "realWorldExample": "Linux NAPI switches a network driver from interrupts to polling under heavy load to avoid receive livelock, and DPDK and SPDK dedicate cores to busy-polling NIC and NVMe queues for minimum latency.",
+              "estimatedMinutes": 25,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.1.latency-tracing-with-ebpf"
+                "topic.1.1.interrupts-traps-and-exceptions"
               ]
             },
             {
-              "topicId": "topic.4.2.filesystem-corruption-recovery",
-              "title": "Filesystem Corruption Recovery",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for filesystem Corruption Recovery",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 65,
-              "epistemicType": "conceptual-framework",
+              "topicId": "topic.5.1.dma",
+              "title": "Direct Memory Access",
+              "understandSpec": "How a DMA controller moves a block between device and memory without the CPU copying each word, the setup (buffer address, count, direction) and single completion interrupt, cycle stealing on the memory bus, and why DMA needs pinned buffers and an IOMMU for safety.",
+              "signOffGate": "Compute the CPU time to move a 4 KB disk block with programmed I/O at one 4-byte word per 50 ns versus DMA plus one 5 µs completion interrupt, then explain what an IOMMU stops a malicious DMA-capable device from doing.",
+              "misconception": "With DMA the CPU is completely unaffected by the transfer. The device and CPU still compete for the memory bus and caches, and the kernel must keep the buffer pinned and coherent until completion.",
+              "realWorldExample": "NICs and NVMe drives DMA directly into ring buffers in RAM; the 2019 Thunderclap research showed malicious Thunderbolt peripherals abusing DMA on systems whose IOMMU protection was weak, prompting OS hardening.",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.4.2.threading-model-choices"
+                "topic.5.1.polling-and-interrupt-driven-io"
               ]
             },
             {
-              "topicId": "topic.4.2.scheduler-tuning-trade-offs",
-              "title": "Scheduler Tuning Trade-offs",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for scheduler Tuning Trade-offs",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 75,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "topicId": "topic.5.1.buffering-caching-spooling",
+              "title": "Buffering, Caching and Spooling",
+              "understandSpec": "Why the kernel I/O subsystem buffers (to absorb speed mismatch, adapt transfer sizes and give copy semantics), how single and double buffering differ, how the page cache turns writes into delayed write-back, and why fsync() is the only durability guarantee an application gets.",
+              "signOffGate": "Diagnose why a program that writes a file and exits without fsync() loses data after a power cut even though write() returned success, and design the write-to-temp, fsync, rename sequence an editor should use to save a file atomically.",
+              "misconception": "When write() returns, the data is on disk. It is usually only in the page cache; it reaches the device during later write-back or when fsync() succeeds, and even fsync errors were historically easy to lose.",
+              "realWorldExample": "In 2018 PostgreSQL found that after a failed fsync Linux could drop the dirty pages and report success on retry ('fsyncgate'), so PostgreSQL now panics on fsync failure; print spoolers queue whole jobs on disk for one printer.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.2.filesystem-corruption-recovery"
+                "topic.5.1.dma"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "5.2",
+          "title": "Disks and Solid-State Storage",
+          "description": "The physical behaviour of storage: hard-disk geometry and access time, head-scheduling algorithms, and why flash memory needs a different set of rules.",
+          "topics": [
+            {
+              "topicId": "topic.5.2.disk-structure-and-access-time",
+              "title": "Disk Structure and Access Time",
+              "understandSpec": "Platters, tracks, sectors and cylinders, logical block addressing, and the components of an access (seek time, rotational latency of half a revolution on average, transfer time) that together explain why random I/O on a hard disk is orders of magnitude slower than sequential I/O.",
+              "signOffGate": "For a 7200 RPM disk with 4 ms average seek and 200 MB/s transfer rate, compute the average time to read one random 4 KB block and the resulting random IOPS, then compare it with reading the next 4 KB sequentially.",
+              "misconception": "Disk throughput is set by the drive's MB/s rating. That figure is for sequential transfer; for small random I/O the mechanical seek and rotation dominate and a hard disk manages only around a hundred operations per second.",
+              "realWorldExample": "Storage engines lay data out to turn random I/O into sequential I/O for exactly this reason, as in LSM-tree stores such as RocksDB and Cassandra that batch writes into large sequential files.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.5.1.buffering-caching-spooling"
+              ],
+              "calculator": "disk"
+            },
+            {
+              "topicId": "topic.5.2.disk-scheduling",
+              "title": "Disk Scheduling: FCFS, SSTF, SCAN, C-SCAN and LOOK",
+              "understandSpec": "Ordering pending requests to cut head movement: FCFS, SSTF (greedy, can starve distant requests), SCAN (the elevator), C-SCAN (more uniform waits by returning without servicing), and LOOK and C-LOOK, which reverse at the last pending request instead of the disk edge.",
+              "signOffGate": "With the head at cylinder 53 moving toward 0 on a 0-199 disk and the queue 98, 183, 37, 122, 14, 124, 65, 67, compute total head movement under FCFS, SSTF, SCAN, C-SCAN, LOOK and C-LOOK.",
+              "misconception": "SSTF is optimal because it always serves the nearest request. Greedy choices do not minimize total movement in general, and SSTF can starve requests at the far edge while new nearby ones keep arriving.",
+              "realWorldExample": "This queue and head position is the Silberschatz example (FCFS moves 640 cylinders), and disk scheduling numericals are a GATE CS staple; Linux's mq-deadline and BFQ I/O schedulers descend from these elevator ideas.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.5.2.disk-structure-and-access-time"
               ]
             },
             {
-              "topicId": "topic.4.2.zero-copy-video-pipeline",
-              "title": "Zero-Copy Video Pipeline",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for zero-Copy Video Pipeline",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 50,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.5.2.ssd-and-flash",
+              "title": "SSDs and Flash Storage",
+              "understandSpec": "Why flash has no seek: pages are read and written but only whole erase blocks can be erased, so the flash translation layer remaps writes out of place, garbage-collects and wear-levels; this causes write amplification, makes TRIM important and makes head-movement scheduling pointless.",
+              "signOffGate": "Explain why an SSD that is 95% full slows down under sustained random writes, estimate write amplification if garbage collection copies 3 valid pages for every new page written, and name the Linux I/O scheduler that suits NVMe.",
+              "misconception": "An SSD is just a fast hard disk, so the same scheduling and layout rules apply. Seek-oriented scheduling is irrelevant, while write patterns, free space and erase-block management dominate performance and lifetime.",
+              "realWorldExample": "Linux defaults NVMe devices to the 'none' I/O scheduler, file systems issue TRIM/discard so the FTL knows which pages are dead, and drive datasheets rate endurance in terabytes written (TBW).",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.4.2.scheduler-tuning-trade-offs"
+                "topic.5.2.disk-scheduling"
               ]
             }
           ]
         },
         {
           "clusterNumber": 3,
-          "code": "4.3",
-          "title": "Capstone Exercises",
-          "description": "Capstone Exercises within Case Studies & Labs: core mechanisms, failure modes, and trade-offs.",
+          "code": "5.3",
+          "title": "File-System Interface and Implementation",
+          "description": "The file abstraction and its on-disk implementation: descriptors, directories and links, block allocation, inodes, free-space tracking and crash recovery.",
           "topics": [
             {
-              "topicId": "topic.4.3.build-a-tiny-scheduler-simulator",
-              "title": "Build a Tiny Scheduler Simulator",
-              "understandSpec": "the idiomatic pattern for build a Tiny Scheduler Simulator, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 50,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
-              "prerequisiteTopicIds": [
-                "topic.4.2.zero-copy-video-pipeline"
-              ]
-            },
-            {
-              "topicId": "topic.4.3.implement-a-page-replacement-lab",
-              "title": "Implement a Page Replacement Lab",
-              "understandSpec": "the idiomatic pattern for implement a Page Replacement Lab, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 55,
-              "epistemicType": "procedural-code",
+              "topicId": "topic.5.3.file-concept-and-open-file-table",
+              "title": "Files, File Descriptors and the Open-File Table",
+              "understandSpec": "A file as a named sequence of bytes with attributes, the operations (create, open, read, write, seek, close, unlink), the per-process descriptor table pointing into a system-wide open-file table with offsets and reference counts, and sequential versus direct access.",
+              "signOffGate": "Predict the file contents when a parent opens a file, forks, and parent and child each write 5 bytes without seeking, versus when both processes open the file independently; trace the descriptor and open-file table entries in each case.",
+              "misconception": "Deleting a file frees its space immediately. unlink() removes a name; the inode and its blocks are freed only when the last link and the last open descriptor are gone.",
+              "realWorldExample": "A classic production puzzle: df reports a full disk while du finds nothing, because a process still holds a deleted log file open; `lsof +L1` lists such files and restarting the process releases the space.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.4.3.build-a-tiny-scheduler-simulator"
+                "topic.1.2.fork-exec-process-lifecycle"
               ]
             },
             {
-              "topicId": "topic.4.3.race-detector-hunt",
-              "title": "Race Detector Hunt",
-              "understandSpec": "the idiomatic pattern for race Detector Hunt, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 70,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
+              "topicId": "topic.5.3.directory-structures",
+              "title": "Directory Structures, Hard Links and Symbolic Links",
+              "understandSpec": "Single-level, two-level, tree and acyclic-graph directories, path resolution from the root or current directory, hard links as extra names for the same inode versus symbolic links as files containing a path, and why hard links to directories are forbidden.",
+              "signOffGate": "Starting from file a with link count 1, trace link counts and outcomes after `ln a b`, `ln -s a c`, `rm a`, then reading b and reading c; then explain why ln refuses to hard-link a directory or to link across file systems.",
+              "misconception": "A symbolic link and a hard link are the same thing with different syntax. A hard link is another directory entry for the same inode and survives deletion of the original name; a symlink stores a path and can dangle.",
+              "realWorldExample": "Homebrew and Nix switch package versions by repointing symlinks, while Time Machine on HFS+ was a rare user of directory hard links, which macOS otherwise forbids to keep the directory graph acyclic.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.4.3.implement-a-page-replacement-lab"
+                "topic.5.3.file-concept-and-open-file-table"
               ]
             },
             {
-              "topicId": "topic.4.3.add-a-syscall-to-a-teaching-kernel",
-              "title": "Add a Syscall to a Teaching Kernel",
-              "understandSpec": "the idiomatic pattern for add a Syscall to a Teaching Kernel, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 60,
-              "epistemicType": "procedural-code",
+              "topicId": "topic.5.3.allocation-methods",
+              "title": "Allocation Methods: Contiguous, Linked and Indexed",
+              "understandSpec": "How a file's blocks are located on disk: contiguous allocation (fast sequential and random access, external fragmentation, hard to grow), linked allocation and its FAT variant (no external fragmentation, slow random access), and indexed allocation (fast random access at the cost of index blocks).",
+              "signOffGate": "For a 100-block file, count the disk I/Os needed to add a block at the beginning, middle and end, and to read block 50, under contiguous, linked and indexed allocation, assuming the directory entry or index block is already in memory.",
+              "misconception": "Linked allocation is fine for random access because each block points to the next. Reaching block k costs k disk reads unless the pointers are kept in a table such as the FAT that can be cached in memory.",
+              "realWorldExample": "FAT32 on USB sticks uses a linked allocation table and caps files at 4 GB minus 1 byte, while ext4 uses extents, runs of contiguous blocks recorded in an index, combining the strengths of both approaches.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.4.3.race-detector-hunt"
+                "topic.5.3.directory-structures"
+              ]
+            },
+            {
+              "topicId": "topic.5.3.inodes-and-indexed-blocks",
+              "title": "Inodes and Multi-Level Indexing",
+              "understandSpec": "The Unix inode: metadata (owner, mode, size, timestamps, link count) plus 12 direct, one single-indirect, one double-indirect and one triple-indirect block pointer, why this layout favours small files, and how to compute the maximum file size and the disk reads needed to reach a given byte offset.",
+              "signOffGate": "With 4 KB blocks and 4-byte block addresses, compute the maximum file size for an inode with 12 direct, one single-, one double- and one triple-indirect pointer, and count the disk reads needed to fetch the byte at offset 10 MB.",
+              "misconception": "The file name is stored in the inode. Names live in directory entries that map to inode numbers, which is why one inode can have several hard-linked names and why a rename within one file system is cheap.",
+              "realWorldExample": "Writes can fail with 'No space left on device' while `df -h` shows free space, because every inode is taken by millions of small files; `df -i` reveals it, a common failure on mail spools and build caches on ext4.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.5.3.allocation-methods"
+              ]
+            },
+            {
+              "topicId": "topic.5.3.free-space-management",
+              "title": "Free-Space Management",
+              "understandSpec": "Tracking free blocks with a bit vector, a linked free list, grouping, or counting (start, length runs), the space and search-time cost of each, and why bitmaps and extent trees dominate in practice: they make finding contiguous free runs cheap.",
+              "signOffGate": "Compute the size of the free-space bitmap for a 1 TB disk with 4 KB blocks, then compare it with a linked free list and a counting (start, length) list when free space consists of a few long runs.",
+              "misconception": "A bitmap is too large to be practical. For 1 TB with 4 KB blocks it is only 32 MB, split per block group so that small parts can be cached, and it makes allocating contiguous runs easy.",
+              "realWorldExample": "ext4 keeps a block bitmap and an inode bitmap per block group, while XFS tracks free extents in B+ trees indexed by both start block and length, which is the counting method scaled up.",
+              "estimatedMinutes": 20,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.5.3.inodes-and-indexed-blocks"
+              ]
+            },
+            {
+              "topicId": "topic.5.3.journaling-and-crash-consistency",
+              "title": "Journaling and Crash Consistency",
+              "understandSpec": "Why appending one block needs three separate writes (data, inode, bitmap) that a crash can interrupt, what fsck must scan to repair the damage, how write-ahead journaling makes the update atomic by logging and committing before checkpointing, the data versus metadata journaling trade-off, and copy-on-write file systems as the alternative.",
+              "signOffGate": "For an append that updates a data block, the inode and the block bitmap, list the state left by a crash after each single write completes; then trace ordered-mode journaling and say what recovery replays if the crash hits before and after the commit block.",
+              "misconception": "A journaling file system never loses data. In the common metadata-only modes it keeps the structure consistent, but recently written file contents can still be lost or stale without fsync().",
+              "realWorldExample": "ext4 defaults to data=ordered metadata journaling and NTFS journals metadata, while ZFS, Btrfs and APFS avoid in-place updates altogether with copy-on-write; journaling ended hours-long fsck runs after crashes on large disks.",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.5.3.free-space-management",
+                "topic.5.1.buffering-caching-spooling"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 6,
+      "title": "Protection, Security and Virtualization",
+      "description": "Applies everything earlier to isolation: access control and attack mitigations inside one OS, then hypervisors and containers that run many isolated systems on one machine.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "6.1",
+          "title": "Protection and Security",
+          "description": "Who may access what, and how attackers try to break those rules: access matrices, memory-corruption attacks and least-privilege sandboxing.",
+          "topics": [
+            {
+              "topicId": "topic.6.1.protection-domains-and-access-matrix",
+              "title": "Protection Domains, the Access Matrix, ACLs and Capabilities",
+              "understandSpec": "The principle of least privilege, protection domains and the access matrix of domains by objects, its two practical encodings as per-object access control lists and per-domain capability lists, and how hardware rings and Unix owner/group/other bits implement simplified versions.",
+              "signOffGate": "Fill in an access matrix for three users and four files from a written policy, convert it into ACLs and into capability lists, and decide which encoding makes revoking one user's access everywhere easier and which makes listing a file's readers easier.",
+              "misconception": "Unix permission bits are a complete access-control model. They are a compressed ACL with only owner, group and other; finer policies need POSIX ACLs, and the bits say nothing about what a process does once a file is open.",
+              "realWorldExample": "A Unix file descriptor behaves like a capability, since a process that receives an open descriptor over a socket can use it without any permission check, and FreeBSD's Capsicum builds a sandbox model on exactly that idea.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.5.3.inodes-and-indexed-blocks"
+              ]
+            },
+            {
+              "topicId": "topic.6.1.memory-safety-attacks-and-mitigations",
+              "title": "Buffer Overflows and OS Mitigations",
+              "understandSpec": "How a stack buffer overflow overwrites the saved return address to hijack control flow, and the layered OS and compiler defences: non-executable stacks (NX/DEP), stack canaries and ASLR, plus why return-oriented programming and information leaks defeat any single defence on its own.",
+              "signOffGate": "Annotate the stack frame of a function that copies user input into a 64-byte char array with strcpy(), show what an 80-byte input overwrites, and state which mitigation stops the attack at each step and how ROP sidesteps NX.",
+              "misconception": "ASLR makes memory-corruption exploits impossible. It turns a reliable exploit into a guessing game, but one leaked pointer reveals the layout, which is why it is combined with NX, canaries and memory-safe languages.",
+              "realWorldExample": "The 1988 Morris worm spread partly by overflowing a buffer filled by gets() in the fingerd daemon; today Linux, Windows and macOS enable NX, ASLR and stack protectors by default.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.1.address-binding",
+                "topic.6.1.protection-domains-and-access-matrix"
+              ]
+            },
+            {
+              "topicId": "topic.6.1.privilege-separation-and-sandboxing",
+              "title": "Privilege Separation and Sandboxing",
+              "understandSpec": "Running with the least privilege possible: setuid programs and why they are risky, splitting root's powers into Linux capabilities, dropping privileges after startup, and filtering system calls with seccomp-bpf so that a compromised process can do little harm.",
+              "signOffGate": "Design a privilege-dropping plan for a web server that must bind port 443 and read a private key at startup, specifying the capability it needs, when it switches to an unprivileged user, and which system calls a seccomp filter should deny.",
+              "misconception": "Running a service as root inside a container is safe because the container isolates it. Root in a container is still root on the shared kernel unless user namespaces, capability drops and seccomp restrict it.",
+              "realWorldExample": "OpenSSH splits into a privileged monitor and an unprivileged network-facing child, Chrome's Linux renderers run under a seccomp-bpf sandbox, and Docker applies a default seccomp profile that blocks dozens of system calls.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.6.1.memory-safety-attacks-and-mitigations"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "6.2",
+          "title": "Virtual Machines and Containers",
+          "description": "Running whole operating systems or isolated process groups on shared hardware: hypervisors, memory and I/O virtualization, namespaces and cgroups.",
+          "topics": [
+            {
+              "topicId": "topic.6.2.hypervisors-and-trap-and-emulate",
+              "title": "Hypervisors and Trap-and-Emulate",
+              "understandSpec": "Type 1 (bare-metal) versus type 2 (hosted) hypervisors, trap-and-emulate where the guest kernel runs deprivileged and sensitive instructions trap to the hypervisor, the Popek-Goldberg condition that classic x86 violated, and the fixes: binary translation, paravirtualization and hardware support (VT-x, AMD-V).",
+              "signOffGate": "Trace what happens when a guest kernel executes an instruction that disables interrupts under trap-and-emulate, explain why pre-2005 x86 needed binary translation for instructions such as POPF, and classify ESXi, KVM and VirtualBox by hypervisor type.",
+              "misconception": "A virtual machine interprets every guest instruction in software. Most guest code runs directly on the CPU; only sensitive operations trap or are translated, which is why hardware-assisted VMs run close to native speed.",
+              "realWorldExample": "VMware's early products virtualized x86 with binary translation, Xen popularized paravirtualized guests, and Intel VT-x and AMD-V (2005-2006) made trap-and-emulate work directly; KVM turns the Linux kernel itself into a hypervisor.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.1.kernel-mode-and-system-calls",
+                "topic.6.1.privilege-separation-and-sandboxing"
+              ]
+            },
+            {
+              "topicId": "topic.6.2.memory-and-io-virtualization",
+              "title": "Memory and I/O Virtualization",
+              "understandSpec": "The second translation layer (guest virtual to guest physical to host physical), handled by hypervisor-maintained shadow page tables or hardware nested paging (EPT/NPT), why a nested TLB miss can cost up to 24 memory references, and I/O virtualization by emulation, paravirtual virtio drivers or device passthrough.",
+              "signOffGate": "Compute the worst-case memory references for a TLB miss with 4-level guest and 4-level host page tables under nested paging, then choose between emulated, virtio and SR-IOV passthrough networking for a latency-sensitive VM and justify it.",
+              "misconception": "Nested paging made memory virtualization free. It removed the hypervisor's shadow-table bookkeeping, but each TLB miss now walks two page-table hierarchies, which is why huge pages matter even more inside VMs.",
+              "realWorldExample": "KVM guests use virtio-net and virtio-blk paravirtual drivers by default, AWS Nitro offloads I/O virtualization to dedicated cards so instances get near bare-metal performance, and clouds offer SR-IOV networking for low latency.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.6.2.hypervisors-and-trap-and-emulate",
+                "topic.4.1.multilevel-and-inverted-page-tables"
+              ]
+            },
+            {
+              "topicId": "topic.6.2.namespaces-and-cgroups",
+              "title": "Containers: Namespaces and cgroups",
+              "understandSpec": "A container is an ordinary process tree isolated by namespaces (PID, mount, network, UTS, IPC, user) that change what it can see and limited by cgroups that cap what it can use (CPU, memory, I/O), all on one shared host kernel; against VMs the trade-off is startup time and density versus isolation strength.",
+              "signOffGate": "Use unshare or a short program to start a shell in new PID and mount namespaces, explain why ps inside shows it as PID 1, then decide whether to run untrusted customer code in plain containers, gVisor or Firecracker microVMs and defend the choice.",
+              "misconception": "Containers are lightweight virtual machines. They are processes on the host kernel with a restricted view and resource limits, so a kernel bug or misconfiguration can let code escape to the host.",
+              "realWorldExample": "Docker and Kubernetes are built on namespaces and cgroups; CVE-2019-5736 let a malicious container overwrite the host's runc binary, and AWS built Firecracker microVMs for Lambda to get VM isolation at near-container startup cost.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.6.1.privilege-separation-and-sandboxing",
+                "topic.6.2.hypervisors-and-trap-and-emulate"
               ]
             }
           ]
         }
       ]
     }
-  ],
-  "totalEstimatedMinutes": 2255
+  ]
 }

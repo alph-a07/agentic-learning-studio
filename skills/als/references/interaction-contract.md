@@ -86,7 +86,7 @@ Two major failure modes undermine system design tutoring:
    - The comprehensive lesson—including the 6 foundation questions, hardware physics, causal mechanics, interactive simulators, workload contrast cards, invariant matrix, and the **unanswered final sign-off challenge scenario**—is delivered **strictly inside the standalone interactive HTML artifact**.
    - The in-chat response must be **strictly a concise delivery bridge** (5–12 lines):
      1. Acknowledge the active topic, cluster code, and tier.
-     2. Provide a direct clickable link to the generated artifact in `<appDataDir>/brain/<conversation-id>/<topic-slug>.html` (and `.system-design/lessons/<topic-slug>.html`).
+     2. Provide a direct clickable link to the generated artifact in `<appDataDir>/brain/<conversation-id>/<topic-slug>.html` (and `.learning-studio/lessons/<topic-slug>.html`).
      3. State the core physical force or architectural problem in 2–3 sentences.
      4. Direct the learner to open the artifact in the side pane to interact with the simulator.
      5. Present the final sign-off scenario prompt to invite the learner's analysis and discussion when ready.
@@ -114,7 +114,7 @@ During workspace bootstrap or initial setup, the studio prompts the user to sele
 4. `nordic-frost` — **Nordic Frost (Polar Calm)**: Arctic cool dark palette (`#2e3440`) with frosty teal and snow-storm text for calm, focused study.
 5. `warm-amber` — **Warm Amber (Espresso Glow)**: Rich espresso and sepia tones (`#1c1917`) with warm amber/copper accents designed for low eye fatigue.
 
-The selected style is stored in `.system-design/settings.json`:
+The selected style is stored in `.learning-studio/settings.json`:
 ```json
 {
   "$schemaVersion": "2.0",
@@ -123,7 +123,7 @@ The selected style is stored in `.system-design/settings.json`:
   "inlineDiscussions": true
 }
 ```
-Learners can modify `.system-design/settings.json` at any time to switch themes. The renderer (`render-lesson.py`) automatically respects this preference.
+Learners can modify `.learning-studio/settings.json` at any time to switch themes. The renderer (`render-lesson.py`) automatically respects this preference.
 
 ---
 
@@ -161,7 +161,7 @@ Whenever the learner enters a topic for the first time—whether it is Topic 1 i
 
 ## 5. The Teaching Cursor: Living Running Context, Not a Progress Scoreboard
 
-The **Teaching Cursor** is maintained in `.system-design/CURSOR.md` and `manifest.json`.
+The **Teaching Cursor** is maintained in `.learning-studio/CURSOR.md` and `manifest.json`.
 
 **The cursor is not merely a progress tracker or completed-topic counter.** It is the **living running context and operational cognitive brain** of the learning instance. It guarantees that any agent, model, or session resumption maintains deep conceptual continuity by explicitly preserving:
 

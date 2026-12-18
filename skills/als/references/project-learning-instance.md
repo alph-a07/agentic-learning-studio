@@ -2,14 +2,14 @@
 
 ## The Core Concept: Project = Learning Instance
 
-In the System Design Studio, **a project workspace IS a learning instance**.
+In Agentic Learning Studio, **a project workspace IS a learning instance**.
 
 There are no external Notion accounts, cloud databases, or third-party drawing boards. Study notes are reader-personal and kept wherever the learner prefers. The shared engineering context is completely self-contained in the project repository:
 
 ```text
 my-learning-instance/
 ├── .git/                          # Standard version control
-├── .system-design/                # Studio instance state
+├── .learning-studio/                # Studio instance state
 │   ├── manifest.json              # Canonical machine-readable state
 │   ├── settings.json              # Studio preferences & directory paths
 │   ├── CURSOR.md                  # Living running context (brain of the instance)
@@ -26,7 +26,7 @@ my-learning-instance/
 
 ## Configurable Directory Paths & Notes (`settings.json`)
 
-By default, studio files reside under `.system-design/` and notes in `notes/`. If your project or workspace requires custom storage locations (e.g. keeping notes in an external Obsidian vault or lessons in `docs/lessons`), configure paths in `.system-design/settings.json`:
+By default, studio files reside under `.learning-studio/` and notes in `notes/`. If your project or workspace requires custom storage locations (e.g. keeping notes in an external Obsidian vault or lessons in `docs/lessons`), configure paths in `.learning-studio/settings.json`:
 
 ```json
 {
@@ -38,9 +38,9 @@ By default, studio files reside under `.system-design/` and notes in `notes/`. I
   "autoGenerateNotes": true,
   "notesStructure": "per-topic",
   "paths": {
-    "instanceDir": ".system-design",
-    "cursorDir": ".system-design",
-    "lessonsDir": ".system-design/lessons",
+    "instanceDir": ".learning-studio",
+    "cursorDir": ".learning-studio",
+    "lessonsDir": ".learning-studio/lessons",
     "notesDir": "notes"
   }
 }
@@ -75,7 +75,7 @@ The entire studio operates on exactly two shared artifacts:
 
 ## Portable & Zero-Dependency
 
-Because `.system-design/` is local plain-text JSON, Markdown, and HTML:
+Because `.learning-studio/` is local plain-text JSON, Markdown, and HTML:
 - Any agent (Antigravity, Claude Code, Cursor, Codex) reads the state in 1 local tool call.
 - The entire learning journey can be committed to GitHub/GitLab with standard `git commit`.
 - Fully functional offline with zero cloud tokens or external connectors.

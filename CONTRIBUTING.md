@@ -25,8 +25,8 @@ Thank you for your interest in contributing to **Agentic Learning Studio**! We w
 
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/alph-a07/system-design-studio.git
-   cd system-design-studio
+   git clone https://github.com/alph-a07/agentic-learning-studio.git
+   cd agentic-learning-studio
    ```
 
 2. **Run the verification test suites**:

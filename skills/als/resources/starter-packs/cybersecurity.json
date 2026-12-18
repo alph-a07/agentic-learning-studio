@@ -1,62 +1,73 @@
 {
-  "courseTitle": "Cybersecurity Starter",
+  "courseTitle": "Cybersecurity Fundamentals",
   "domainPack": "cybersecurity",
+  "summary": "Threat modelling, crypto and TLS, auth, web and memory-safety bugs, each tied to the breach it explains.",
+  "category": "software-engineering",
+  "level": "intermediate",
+  "audience": "Developers and students who want to build and assess secure systems",
+  "outcomes": [
+    "Threat-model a system with trust boundaries and STRIDE and prioritise findings by realistic risk",
+    "Choose and use cryptographic primitives, TLS and certificates correctly and spot common misuse",
+    "Find and fix injection, XSS, CSRF, SSRF, access-control and deserialisation flaws in web code",
+    "Explain how memory corruption becomes code execution and which mitigations stop each step",
+    "Harden networks, pipelines and cloud accounts, and detect and respond to an intrusion"
+  ],
+  "prerequisites": [
+    "Can read and write code in at least one language such as Python or JavaScript",
+    "Basic understanding of HTTP, TCP/IP and how web applications work",
+    "Reading simple C helps for the memory-safety cluster"
+  ],
+  "totalEstimatedMinutes": 1600,
   "tiers": [
     {
       "tierNumber": 1,
-      "title": "Threat Foundations",
-      "description": "Tier 1 of Cybersecurity Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Security Foundations and Threat Modelling",
+      "description": "Establishes the vocabulary and the habit the rest of the course relies on: stating what must be protected, from whom, and where trust changes hands, before reaching for any specific control.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "1.1",
-          "title": "Threat Modeling",
-          "description": "Threat Modeling within Threat Foundations: core mechanisms, failure modes, and trade-offs.",
+          "title": "Security Goals and Design Principles",
+          "description": "The properties a secure system must preserve and the classic design principles for preserving them, applied to identifying a system's attack surface and trust boundaries.",
           "topics": [
             {
-              "topicId": "topic.1.1.assets-trust-boundaries",
-              "title": "Assets & Trust Boundaries",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for assets & Trust Boundaries",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 25,
+              "topicId": "topic.1.1.cia-triad-and-security-properties",
+              "title": "The CIA Triad and Related Security Properties",
+              "understandSpec": "Confidentiality, integrity and availability as the core goals, extended by authenticity, non-repudiation and accountability. Real incidents usually violate more than one, and controls for one property can work against another, such as encryption without key backup turning a lost key into an availability failure.",
+              "signOffGate": "Classify five incidents (a leaked customer database, a tampered software update, a DDoS, ransomware with data-leak extortion, an unsigned admin action nobody can attribute) by which properties each violates, and name one control for each property.",
+              "misconception": "Security just means keeping data secret. Integrity and availability failures, such as altered records or encrypted servers, are often more damaging than disclosure.",
+              "realWorldExample": "Modern ransomware groups both encrypt systems (availability) and exfiltrate data to threaten publication (confidentiality), so restoring from backups alone does not end the incident.",
+              "estimatedMinutes": 20,
               "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "recommendedWidget": "none-calm-reader",
               "prerequisiteTopicIds": []
             },
             {
-              "topicId": "topic.1.1.stride-style-analysis",
-              "title": "STRIDE-Style Analysis",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for STRIDE-Style Analysis",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "topicId": "topic.1.1.saltzer-schroeder-design-principles",
+              "title": "Secure Design Principles: Least Privilege to Defence in Depth",
+              "understandSpec": "The Saltzer and Schroeder principles (economy of mechanism, fail-safe defaults, complete mediation, open design, separation of privilege, least privilege, least common mechanism, psychological acceptability) plus defence in depth, and the trade-offs when they conflict with usability or performance.",
+              "signOffGate": "For a file-sharing service design, identify which principle each of four flaws violates (permissions checked only at login, admin by default, a secret proprietary cipher, one shared service account) and propose a fix for each.",
+              "misconception": "Keeping the design secret adds security. Open design assumes the attacker knows the mechanism; only keys should be secret, and secret designs avoid the review that finds their flaws.",
+              "realWorldExample": "Saltzer and Schroeder's 1975 paper 'The Protection of Information in Computer Systems' remains the standard source; Kerckhoffs's principle is why AES was chosen in an open public competition.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.1.cia-triad-and-security-properties"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.attack-surface-and-trust-boundaries",
+              "title": "Attack Surface, Assets and Trust Boundaries",
+              "understandSpec": "Identify the assets worth protecting, every entry point an attacker can reach (APIs, file uploads, admin panels, dependencies, staff), and the trust boundaries where data crosses from less to more trusted zones. Every boundary is where validation, authentication and authorization must happen.",
+              "signOffGate": "Draw a data-flow diagram for a web app with a browser, API, background worker, database, S3 bucket and third-party payment webhook; mark every trust boundary and list what must be checked at each crossing.",
+              "misconception": "Internal services behind the firewall can trust each other's input. Once one component is compromised, unchecked internal calls let the attacker move freely; boundaries exist inside the network too.",
+              "realWorldExample": "Microsoft's Threat Modeling Tool and OWASP Threat Dragon both start from a data-flow diagram with explicit trust boundaries, because threats cluster where data crosses them.",
               "estimatedMinutes": 30,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.1.1.assets-trust-boundaries"
-              ]
-            },
-            {
-              "topicId": "topic.1.1.attack-trees-abuse-cases",
-              "title": "Attack Trees & Abuse Cases",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for attack Trees & Abuse Cases",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 40,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
-              "prerequisiteTopicIds": [
-                "topic.1.1.stride-style-analysis"
-              ]
-            },
-            {
-              "topicId": "topic.1.1.threat-modeling-a-login-flow",
-              "title": "Threat Modeling a Login Flow",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for threat Modeling a Login Flow",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 20,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.1.1.attack-trees-abuse-cases"
+                "topic.1.1.saltzer-schroeder-design-principles"
               ]
             }
           ]
@@ -64,111 +75,49 @@
         {
           "clusterNumber": 2,
           "code": "1.2",
-          "title": "Adversary Mechanics",
-          "description": "Adversary Mechanics within Threat Foundations: core mechanisms, failure modes, and trade-offs.",
+          "title": "Threat Modelling and Risk",
+          "description": "Systematically enumerating what can go wrong with STRIDE and attack trees, then ranking findings by realistic likelihood and impact rather than by severity score alone.",
           "topics": [
             {
-              "topicId": "topic.1.2.reconnaissance-enumeration",
-              "title": "Reconnaissance & Enumeration",
-              "understandSpec": "how reconnaissance & Enumeration works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 20,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.1.1.threat-modeling-a-login-flow"
-              ]
-            },
-            {
-              "topicId": "topic.1.2.exploit-development-basics",
-              "title": "Exploit Development Basics",
-              "understandSpec": "how exploit Development Basics works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "topicId": "topic.1.2.stride-style-analysis",
+              "title": "STRIDE Threat Analysis",
+              "understandSpec": "STRIDE maps threat categories to the property each violates: Spoofing (authenticity), Tampering (integrity), Repudiation (non-repudiation), Information disclosure (confidentiality), Denial of service (availability) and Elevation of privilege (authorization). Applied per element of a data-flow diagram, it turns 'think like an attacker' into a checklist.",
+              "signOffGate": "Threat-model a password-reset flow (request form, emailed token, reset endpoint) with STRIDE: give at least one concrete threat per category, the mitigation, and which threats you would accept and why.",
+              "misconception": "A threat model is a one-off document produced for an audit. It is most useful when revisited at each design change, and a quick model done early beats a thorough one done after launch.",
+              "realWorldExample": "STRIDE was devised at Microsoft by Loren Kohnfelder and Praerit Garg in 1999 and became part of the Microsoft Security Development Lifecycle used across Windows and Office.",
               "estimatedMinutes": 35,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.1.2.reconnaissance-enumeration"
+                "topic.1.1.attack-surface-and-trust-boundaries"
               ]
             },
             {
-              "topicId": "topic.1.2.privilege-escalation-paths",
-              "title": "Privilege Escalation Paths",
-              "understandSpec": "how privilege Escalation Paths works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 40,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.1.2.exploit-development-basics"
-              ]
-            },
-            {
-              "topicId": "topic.1.2.lateral-movement-patterns",
-              "title": "Lateral Movement Patterns",
-              "understandSpec": "how lateral Movement Patterns works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 25,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.1.2.privilege-escalation-paths"
-              ]
-            }
-          ]
-        },
-        {
-          "clusterNumber": 3,
-          "code": "1.3",
-          "title": "Cryptography Essentials",
-          "description": "Cryptography Essentials within Threat Foundations: core mechanisms, failure modes, and trade-offs.",
-          "topics": [
-            {
-              "topicId": "topic.1.3.hashing-salts-password-storage",
-              "title": "Hashing, Salts & Password Storage",
-              "understandSpec": "the intuition, formal core, and boundary cases of hashing, Salts & Password Storage",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 25,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.1.2.lateral-movement-patterns"
-              ]
-            },
-            {
-              "topicId": "topic.1.3.symmetric-vs-asymmetric-encryption",
-              "title": "Symmetric vs Asymmetric Encryption",
-              "understandSpec": "the intuition, formal core, and boundary cases of symmetric vs Asymmetric Encryption",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 35,
-              "epistemicType": "formal-math",
+              "topicId": "topic.1.2.attack-trees-abuse-cases",
+              "title": "Attack Trees and Abuse Cases",
+              "understandSpec": "An attack tree puts the attacker's goal at the root and decomposes it into AND/OR sub-goals down to concrete actions, which can be annotated with cost or difficulty to find the cheapest path. Abuse cases phrase the same thinking as user stories for a malicious actor.",
+              "signOffGate": "Construct an attack tree for 'read another user's private messages' in a chat app with at least three OR branches, annotate each leaf with attacker cost, and identify the cheapest path and the single control that cuts the most branches.",
+              "misconception": "Attackers go for the most technically sophisticated exploit. They take the cheapest path, which is usually phishing, password reuse or a misconfiguration rather than a novel bug.",
+              "realWorldExample": "Bruce Schneier popularised attack trees in a 1999 Dr. Dobb's article; they are still used in automotive security assessments under ISO/SAE 21434.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.1.3.hashing-salts-password-storage"
+                "topic.1.2.stride-style-analysis"
               ]
             },
             {
-              "topicId": "topic.1.3.tls-certificate-transparency",
-              "title": "TLS & Certificate Transparency",
-              "understandSpec": "the intuition, formal core, and boundary cases of TLS & Certificate Transparency",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 40,
-              "epistemicType": "formal-math",
+              "topicId": "topic.1.2.risk-rating-cvss-and-epss",
+              "title": "Rating Risk: Likelihood, Impact, CVSS and EPSS",
+              "understandSpec": "Risk combines likelihood and impact for your context. CVSS scores a vulnerability's technical severity, not its probability of exploitation; EPSS estimates exploitation probability and CISA's Known Exploited Vulnerabilities catalogue lists what is actually being exploited. Prioritisation should use all three plus asset exposure.",
+              "signOffGate": "Rank four findings for patching: a CVSS 9.8 bug in an internal-only service with EPSS 0.2%, a CVSS 7.5 bug in an internet-facing VPN listed in CISA KEV, a CVSS 6.1 XSS on the login page, and a CVSS 5.3 info leak. Justify the order.",
+              "misconception": "A higher CVSS score always means patch first. Most high-CVSS vulnerabilities are never exploited, while a medium-scored bug on an exposed system in the KEV catalogue may be under active attack.",
+              "realWorldExample": "CISA's Binding Operational Directive 22-01 requires US federal agencies to remediate KEV-listed vulnerabilities on fixed deadlines, explicitly prioritising known exploitation over raw CVSS.",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.1.3.symmetric-vs-asymmetric-encryption"
-              ]
-            },
-            {
-              "topicId": "topic.1.3.token-signing-verification",
-              "title": "Token Signing & Verification",
-              "understandSpec": "the intuition, formal core, and boundary cases of token Signing & Verification",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 20,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.1.3.tls-certificate-transparency"
+                "topic.1.2.attack-trees-abuse-cases"
               ]
             }
           ]
@@ -177,61 +126,83 @@
     },
     {
       "tierNumber": 2,
-      "title": "Offense Literacy",
-      "description": "Tier 2 of Cybersecurity Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Cryptography, TLS and PKI",
+      "description": "Teaches enough cryptography to use it correctly rather than design it: what each primitive guarantees, how they combine in TLS, and the specific misuse patterns behind real breaks.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "2.1",
-          "title": "Web Application Attacks",
-          "description": "Web Application Attacks within Offense Literacy: core mechanisms, failure modes, and trade-offs.",
+          "title": "Cryptographic Primitives and Their Misuse",
+          "description": "Symmetric ciphers and modes, hashes and MACs, public-key encryption and signatures, key exchange and randomness, each paired with the mistake that breaks it in practice.",
           "topics": [
             {
-              "topicId": "topic.2.1.injection-attacks-parameterization",
-              "title": "Injection Attacks & Parameterization",
-              "understandSpec": "the idiomatic pattern for injection Attacks & Parameterization, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "topicId": "topic.2.1.symmetric-encryption-and-modes",
+              "title": "Symmetric Encryption, Modes and AEAD",
+              "understandSpec": "AES is a block cipher; the mode decides security. ECB leaks patterns because equal blocks encrypt equally, CBC needs unpredictable IVs and is malleable without a MAC, and AEAD modes such as AES-GCM and ChaCha20-Poly1305 provide confidentiality and integrity together but fail catastrophically if a nonce is reused under the same key.",
+              "signOffGate": "Encrypt a bitmap with AES-ECB and AES-GCM in the workbench and show why the ECB output still reveals the image; then demonstrate what an attacker learns when two GCM messages share a key and nonce.",
+              "misconception": "Encryption also guarantees the data was not modified. Unauthenticated modes like CBC or CTR let attackers flip bits predictably; integrity needs a MAC or an AEAD mode.",
+              "realWorldExample": "The 'ECB penguin' image is the classic demonstration of ECB leakage, and padding-oracle attacks on unauthenticated CBC broke ASP.NET in 2010 and SSL 3.0 in the 2014 POODLE attack.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.1.cia-triad-and-security-properties"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.hashing-and-macs",
+              "title": "Hash Functions and Message Authentication Codes",
+              "understandSpec": "Cryptographic hashes provide preimage, second-preimage and collision resistance; MD5 and SHA-1 have practical collisions. A hash alone authenticates nothing because anyone can recompute it; a MAC such as HMAC needs a key, and naive SHA-256(key || message) is vulnerable to length extension.",
+              "signOffGate": "Show why an API that signs requests as SHA-256(secret || params) lets an attacker append '&admin=true' with a valid signature, then rewrite the scheme with HMAC-SHA256 and a constant-time comparison.",
+              "misconception": "Publishing a SHA-256 hash next to a download proves it is authentic. An attacker who can replace the file can usually replace the hash too; authenticity needs a signature or a MAC.",
+              "realWorldExample": "In 2009 Thai Duong and Juliano Rizzo showed Flickr's API signature scheme was vulnerable to length extension; the Flame malware in 2012 used an MD5 collision to forge a Microsoft code-signing certificate.",
               "estimatedMinutes": 30,
               "epistemicType": "procedural-code",
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.1.3.token-signing-verification"
+                "topic.2.1.symmetric-encryption-and-modes"
               ]
             },
             {
-              "topicId": "topic.2.1.cross-site-scripting-variants",
-              "title": "Cross-Site Scripting Variants",
-              "understandSpec": "the idiomatic pattern for cross-Site Scripting Variants, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 40,
-              "epistemicType": "procedural-code",
+              "topicId": "topic.2.1.asymmetric-crypto-and-signatures",
+              "title": "Public-Key Encryption and Digital Signatures",
+              "understandSpec": "Asymmetric schemes use a key pair: anyone can encrypt to or verify with the public key, only the private-key holder can decrypt or sign. They are slow, so they protect keys and signatures rather than bulk data. RSA needs proper padding (OAEP, PSS); ECDSA leaks the private key if a signing nonce repeats.",
+              "signOffGate": "Trace how a code-signing workflow proves a release came from the vendor: what is hashed, what is signed with which key, what the client verifies, and what an attacker gains by stealing the private key versus the public key.",
+              "misconception": "Signing is just encrypting with the private key. The operations and padding differ, and treating them as interchangeable has produced real forgery bugs; use a signature API, not raw RSA.",
+              "realWorldExample": "In 2010 the fail0verflow group recovered Sony's PlayStation 3 code-signing private key because Sony's ECDSA implementation reused the same nonce for every signature.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.2.1.injection-attacks-parameterization"
+                "topic.2.1.hashing-and-macs"
               ]
             },
             {
-              "topicId": "topic.2.1.csrf-samesite-cookies",
-              "title": "CSRF & SameSite Cookies",
-              "understandSpec": "the idiomatic pattern for CSRF & SameSite Cookies, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 55,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
-              "prerequisiteTopicIds": [
-                "topic.2.1.cross-site-scripting-variants"
-              ]
-            },
-            {
-              "topicId": "topic.2.1.ssrf-unsafe-redirects",
-              "title": "SSRF & Unsafe Redirects",
-              "understandSpec": "the idiomatic pattern for SSRF & Unsafe Redirects, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 45,
-              "epistemicType": "procedural-code",
+              "topicId": "topic.2.1.key-exchange-and-forward-secrecy",
+              "title": "Diffie-Hellman Key Exchange and Forward Secrecy",
+              "understandSpec": "Diffie-Hellman lets two parties derive a shared secret over a public channel, but unauthenticated DH is open to man-in-the-middle, so one side must sign its share. Using fresh (ephemeral) keys per session gives forward secrecy: stealing the server's long-term key later does not decrypt recorded traffic.",
+              "signOffGate": "Compute a toy Diffie-Hellman exchange with p=23, g=5 and private values a=6, b=15, then trace how an active attacker in the middle establishes two separate keys and why a signature on the server share stops it.",
+              "misconception": "Key exchange over an encrypted channel is secure because the maths is hard. Without authentication an active attacker simply runs two exchanges; DH alone protects only against passive eavesdroppers.",
+              "realWorldExample": "TLS 1.3 removed static RSA key exchange so every handshake uses ephemeral (EC)DHE; the 2015 Logjam attack showed export-grade 512-bit DH could be downgraded and broken.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.2.1.csrf-samesite-cookies"
+                "topic.2.1.asymmetric-crypto-and-signatures"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.randomness-and-crypto-misuse",
+              "title": "Randomness, Key Handling and Common Crypto Misuse",
+              "understandSpec": "Keys, nonces, tokens and salts must come from a cryptographically secure RNG (os.urandom, crypto.randomBytes), not Math.random or time-seeded generators. Other recurring misuse: hardcoded keys, home-made ciphers, reused nonces and comparing MACs with early-exit equality.",
+              "signOffGate": "Find the four crypto misuse bugs in a 40-line password-reset token generator (random.random() seed, MD5 token, hardcoded key, == comparison) and fix each with a standard-library call.",
+              "misconception": "Any random-looking value is fine for a token. Non-cryptographic generators are predictable from a few outputs, letting attackers forge reset links or session IDs.",
+              "realWorldExample": "From 2006 to 2008 a Debian patch to OpenSSL removed most entropy from key generation, leaving only tens of thousands of possible SSH and TLS keys per key type, all of which had to be revoked.",
+              "estimatedMinutes": 25,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.1.key-exchange-and-forward-secrecy"
               ]
             }
           ]
@@ -239,111 +210,49 @@
         {
           "clusterNumber": 2,
           "code": "2.2",
-          "title": "Authentication Attacks",
-          "description": "Authentication Attacks within Offense Literacy: core mechanisms, failure modes, and trade-offs.",
+          "title": "TLS and Public Key Infrastructure",
+          "description": "How TLS combines the primitives into an authenticated channel, how certificates prove a server's identity, and how certificates are issued, rotated and used for mutual authentication.",
           "topics": [
             {
-              "topicId": "topic.2.2.credential-stuffing-spraying",
-              "title": "Credential Stuffing & Spraying",
-              "understandSpec": "how credential Stuffing & Spraying works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 40,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.2.1.ssrf-unsafe-redirects"
-              ]
-            },
-            {
-              "topicId": "topic.2.2.session-fixation-hijacking",
-              "title": "Session Fixation & Hijacking",
-              "understandSpec": "how session Fixation & Hijacking works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "topicId": "topic.2.2.tls-13-handshake",
+              "title": "The TLS 1.3 Handshake",
+              "understandSpec": "TLS 1.3 completes in one round trip: the ClientHello carries key shares, the server replies with its share, certificate, CertificateVerify signature and Finished, and both derive traffic keys. It removed static RSA, CBC suites and renegotiation. 0-RTT resumption saves a round trip but its early data can be replayed.",
+              "signOffGate": "Read a Wireshark capture of a TLS 1.3 handshake and label each message, identify which messages are encrypted, and explain why 0-RTT early data must never carry a non-idempotent request such as a payment.",
+              "misconception": "TLS hides which website you visit. The destination IP and, without Encrypted Client Hello, the SNI hostname are visible to anyone on the path.",
+              "realWorldExample": "Cloudflare and major browsers deployed TLS 1.3 shortly after RFC 8446 was published in 2018, cutting a full round trip from new connections compared with TLS 1.2.",
               "estimatedMinutes": 35,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.2.2.credential-stuffing-spraying"
+                "topic.2.1.key-exchange-and-forward-secrecy"
               ]
             },
             {
-              "topicId": "topic.2.2.mfa-fatigue-phishing-kits",
-              "title": "MFA Fatigue & Phishing Kits",
-              "understandSpec": "how MFA Fatigue & Phishing Kits works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 55,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.2.2.session-fixation-hijacking"
-              ]
-            },
-            {
-              "topicId": "topic.2.2.passkeys-webauthn-defense",
-              "title": "Passkeys & WebAuthn Defense",
-              "understandSpec": "how passkeys & WebAuthn Defense works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 45,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.2.2.mfa-fatigue-phishing-kits"
-              ]
-            }
-          ]
-        },
-        {
-          "clusterNumber": 3,
-          "code": "2.3",
-          "title": "Infrastructure Attacks",
-          "description": "Infrastructure Attacks within Offense Literacy: core mechanisms, failure modes, and trade-offs.",
-          "topics": [
-            {
-              "topicId": "topic.2.3.subnet-port-exposure",
-              "title": "Subnet & Port Exposure",
-              "understandSpec": "how subnet & Port Exposure works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 40,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.2.2.passkeys-webauthn-defense"
-              ]
-            },
-            {
-              "topicId": "topic.2.3.cloud-metadata-ssrf",
-              "title": "Cloud Metadata SSRF",
-              "understandSpec": "how cloud Metadata SSRF works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 50,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.2.3.subnet-port-exposure"
-              ]
-            },
-            {
-              "topicId": "topic.2.3.container-escape-basics",
-              "title": "Container Escape Basics",
-              "understandSpec": "how container Escape Basics works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 55,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.2.3.cloud-metadata-ssrf"
-              ]
-            },
-            {
-              "topicId": "topic.2.3.supply-chain-compromise-patterns",
-              "title": "Supply-Chain Compromise Patterns",
-              "understandSpec": "how supply-Chain Compromise Patterns works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "topicId": "topic.2.2.certificates-chains-and-validation",
+              "title": "Certificates, Chains of Trust and Validation",
+              "understandSpec": "A client trusts a server certificate only if it chains through intermediates to a root in its trust store, is within its validity period, matches the hostname, and is not revoked. Revocation checking is often soft-fail, so Certificate Transparency logs and short lifetimes carry much of the load.",
+              "signOffGate": "Diagnose five failing connections (expired leaf, missing intermediate, hostname mismatch, self-signed cert, client with an outdated trust store) from their error messages, and state the correct fix for each instead of disabling verification.",
+              "misconception": "Setting verify=False to fix a certificate error is a harmless workaround. It removes server authentication entirely, so any on-path attacker can impersonate the server.",
+              "realWorldExample": "In 2011 the DigiNotar CA was compromised and issued a fraudulent *.google.com certificate used against users in Iran; Chrome's certificate pinning detected it and all browsers removed DigiNotar.",
               "estimatedMinutes": 30,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.2.3.container-escape-basics"
+                "topic.2.2.tls-13-handshake"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.certificate-lifecycle-acme-and-mtls",
+              "title": "Certificate Lifecycle, ACME and Mutual TLS",
+              "understandSpec": "Certificates must be issued, deployed, renewed and revoked on a schedule; ACME (Let's Encrypt, cert-manager) automates it, and short-lived certificates reduce reliance on revocation. Mutual TLS authenticates clients too, common between internal services, but needs its own CA and rotation.",
+              "signOffGate": "Choose a certificate strategy for 300 internal microservices and a public website: public CA or private CA, lifetime, renewal automation, and how you would detect an expiring certificate 14 days ahead.",
+              "misconception": "Certificates are set-and-forget for a year or two. Manual renewal is a leading cause of outages, which is why lifetimes keep shrinking and automation is the only scalable answer.",
+              "realWorldExample": "Microsoft Teams suffered a widespread outage in February 2020 because an authentication certificate was allowed to expire, a failure mode ACME-style automation is designed to remove.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.2.certificates-chains-and-validation"
               ]
             }
           ]
@@ -352,61 +261,70 @@
     },
     {
       "tierNumber": 3,
-      "title": "Defense Engineering",
-      "description": "Tier 3 of Cybersecurity Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Authentication and Authorization",
+      "description": "Covers proving who a user is and deciding what they may do: storing credentials, resisting credential attacks, sessions and tokens, delegated access, and the access-control bugs that top breach statistics.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "3.1",
-          "title": "Identity Defense",
-          "description": "Identity Defense within Defense Engineering: core mechanisms, failure modes, and trade-offs.",
+          "title": "Authentication and Sessions",
+          "description": "Storing passwords so a database leak is survivable, slowing credential attacks, choosing MFA that resists phishing, and keeping the session that follows login safe.",
           "topics": [
             {
-              "topicId": "topic.3.1.phishing-resistant-mfa",
-              "title": "Phishing-Resistant MFA",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for phishing-Resistant MFA",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 50,
+              "topicId": "topic.3.1.hashing-salts-password-storage",
+              "title": "Password Storage: Salts, Slow Hashes and Peppers",
+              "understandSpec": "Passwords must be stored with a slow, salted, memory-hard function (Argon2id, scrypt, bcrypt) so each guess is expensive and identical passwords hash differently. Fast hashes like SHA-256 let GPUs try billions of guesses per second; encryption is wrong because whoever holds the key recovers every password.",
+              "signOffGate": "Implement registration and login with Argon2id in the workbench, tune its parameters to about 250 ms per hash, and estimate how much longer a GPU cracking rig needs per guess against it than against unsalted SHA-1.",
+              "misconception": "Hashing with SHA-256 plus a salt is secure. Salts stop rainbow tables but not brute force; a general-purpose hash is far too fast for passwords.",
+              "realWorldExample": "LinkedIn's 2012 breach exposed unsalted SHA-1 password hashes that were largely cracked; Adobe's 2013 leak used reversible 3DES-ECB encryption, so identical passwords produced identical ciphertexts.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.2.1.hashing-and-macs"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.credential-stuffing-spraying",
+              "title": "Credential Stuffing, Password Spraying and Rate Limiting",
+              "understandSpec": "Credential stuffing replays username/password pairs leaked elsewhere; spraying tries a few common passwords across many accounts to stay under lockout thresholds. Defences combine per-account and per-IP rate limits, breached-password checks, bot detection and MFA; hard lockouts let attackers lock users out deliberately.",
+              "signOffGate": "Size a token-bucket limiter for a login endpoint allowing legitimate users 5 quick retries and 1 attempt per 10 s sustained, then show why a per-IP limit alone fails against a spraying botnet and add the missing control.",
+              "misconception": "Account lockout after 5 failures stops these attacks. Spraying stays under any per-account threshold, and aggressive lockout becomes a denial-of-service against real users.",
+              "realWorldExample": "NIST SP 800-63B recommends checking new passwords against breach corpora and dropping forced periodic changes; the 2024 attacks on Snowflake customer accounts used stolen credentials on accounts without MFA.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.1.hashing-salts-password-storage"
+              ],
+              "calculator": "token_bucket"
+            },
+            {
+              "topicId": "topic.3.1.mfa-and-phishing-resistance",
+              "title": "MFA and Phishing Resistance",
+              "understandSpec": "Second factors differ in what they stop: SMS is exposed to SIM swapping, TOTP codes and push approvals can be relayed or fatigued by a real-time phishing proxy, while FIDO2/WebAuthn passkeys bind each signature to the site's origin, so a look-alike domain gets nothing usable.",
+              "signOffGate": "Choose an MFA policy for staff with production access and for consumer customers, compare SMS, TOTP, push with number matching and passkeys against SIM swap, push fatigue and an adversary-in-the-middle kit, and justify each choice.",
+              "misconception": "Any MFA stops phishing. Codes and push approvals can be phished in real time; only origin-bound methods such as WebAuthn defeat adversary-in-the-middle kits.",
+              "realWorldExample": "In the 2022 0ktapus campaign Twilio staff entered credentials and TOTP codes on phishing pages, while Cloudflare, hit by the same campaign, was not breached because it required FIDO2 security keys.",
+              "estimatedMinutes": 30,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.2.3.supply-chain-compromise-patterns"
+                "topic.3.1.credential-stuffing-spraying"
               ]
             },
             {
-              "topicId": "topic.3.1.conditional-access-policies",
-              "title": "Conditional Access Policies",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for conditional Access Policies",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 60,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.3.1.session-fixation-hijacking",
+              "title": "Session Management: Fixation, Hijacking and Cookie Flags",
+              "understandSpec": "After login the session ID is the credential. It must be long and random, regenerated at login and privilege change, sent only in cookies marked Secure, HttpOnly and SameSite, and invalidated server-side on logout and after idle and absolute timeouts.",
+              "signOffGate": "Trace a session fixation attack where the attacker plants a known session ID before the victim logs in, mark the exact step where regenerating the ID breaks it, and list the cookie attributes and timeouts you would set.",
+              "misconception": "HttpOnly protects sessions from XSS. It stops script from reading the cookie, but injected script can still make authenticated requests from the victim's browser.",
+              "realWorldExample": "Firesheep, a 2010 Firefox extension, let anyone on public Wi-Fi hijack Facebook and Twitter sessions sent over plain HTTP, which pushed major sites to serve all pages over HTTPS.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.3.1.phishing-resistant-mfa"
-              ]
-            },
-            {
-              "topicId": "topic.3.1.privileged-access-management",
-              "title": "Privileged Access Management",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for privileged Access Management",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 50,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
-              "prerequisiteTopicIds": [
-                "topic.3.1.conditional-access-policies"
-              ]
-            },
-            {
-              "topicId": "topic.3.1.joiner-mover-leaver-automation",
-              "title": "Joiner-Mover-Leaver Automation",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for joiner-Mover-Leaver Automation",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 50,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.3.1.privileged-access-management"
+                "topic.3.1.mfa-and-phishing-resistance"
               ]
             }
           ]
@@ -414,111 +332,64 @@
         {
           "clusterNumber": 2,
           "code": "3.2",
-          "title": "Detection Engineering",
-          "description": "Detection Engineering within Defense Engineering: core mechanisms, failure modes, and trade-offs.",
+          "title": "Tokens, Delegation and Access Control",
+          "description": "Bearer tokens and their validation pitfalls, delegated access with OAuth and OpenID Connect, the models for expressing permissions, and the access-control bugs that follow when checks are missing.",
           "topics": [
             {
-              "topicId": "topic.3.2.detection-rules-sigma-style-logic",
-              "title": "Detection Rules & Sigma-Style Logic",
-              "understandSpec": "the idiomatic pattern for detection Rules & Sigma-Style Logic, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 55,
+              "topicId": "topic.3.2.token-signing-verification",
+              "title": "JWTs and Token Validation",
+              "understandSpec": "A JWT is a base64url-encoded, signed (not encrypted) set of claims. Verifiers must pin the expected algorithm and key, check exp, aud and iss, and accept that a stateless token cannot be revoked before expiry without extra state.",
+              "signOffGate": "Attack a verifier in the workbench that trusts the token's 'alg' header: forge a token with alg 'none' and then an HS256 token signed with the server's RSA public key, and fix the verifier so both fail.",
+              "misconception": "A JWT hides its contents. Anyone can base64-decode the payload; signing gives integrity, not confidentiality, so secrets do not belong in claims.",
+              "realWorldExample": "Tim McLean's 2015 disclosure showed several popular JWT libraries accepted alg 'none' or let RS256 keys be used as HS256 secrets, leading to fixes across the ecosystem.",
+              "estimatedMinutes": 30,
               "epistemicType": "procedural-code",
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.3.1.joiner-mover-leaver-automation"
+                "topic.3.1.session-fixation-hijacking",
+                "topic.2.1.asymmetric-crypto-and-signatures"
               ]
             },
             {
-              "topicId": "topic.3.2.log-sources-that-matter",
-              "title": "Log Sources That Matter",
-              "understandSpec": "the idiomatic pattern for log Sources That Matter, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 60,
-              "epistemicType": "procedural-code",
+              "topicId": "topic.3.2.oauth-and-openid-connect",
+              "title": "OAuth 2.0 and OpenID Connect",
+              "understandSpec": "OAuth 2.0 delegates limited access to an API without sharing passwords; OpenID Connect adds an ID token for login. The authorization code flow with PKCE, exact redirect URI matching, the state parameter and audience checks prevent code interception, CSRF and token substitution.",
+              "signOffGate": "Trace the authorization code flow with PKCE for a single-page app, from redirect to token exchange, and identify which step each of these stops: a stolen code, a forged callback, and a token issued for a different client.",
+              "misconception": "OAuth is a login protocol. OAuth grants API access; using a bare access token as proof of identity lets a token from another app log in as the user, which is why OIDC defines ID tokens.",
+              "realWorldExample": "In 2020 Bhavuk Jain found that Sign in with Apple would issue a valid signed token for any email address requested, a flaw Apple fixed and paid a $100,000 bounty for.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.3.2.detection-rules-sigma-style-logic"
+                "topic.3.2.token-signing-verification"
               ]
             },
             {
-              "topicId": "topic.3.2.alert-triage-tuning",
-              "title": "Alert Triage & Tuning",
-              "understandSpec": "the idiomatic pattern for alert Triage & Tuning, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 55,
+              "topicId": "topic.3.2.authorization-models-rbac-abac-rebac",
+              "title": "Authorization Models: RBAC, ABAC and ReBAC",
+              "understandSpec": "Role-based access control groups permissions into roles; attribute-based control evaluates policies over user, resource and context attributes; relationship-based control derives access from a graph (owner of, member of). Each trades simplicity against expressiveness, and role explosion is the typical RBAC failure.",
+              "signOffGate": "Model permissions for a document editor where owners share with users or groups, folder access is inherited and contractors cannot download after 18:00. Choose RBAC, ABAC, ReBAC or a mix, and write two example policies.",
+              "misconception": "Roles are enough for any application. Per-object sharing and contextual rules force thousands of narrowly scoped roles; relationships or attributes express them directly.",
+              "realWorldExample": "Google's 2019 Zanzibar paper described the relationship-based system behind Drive and YouTube permissions; OpenFGA and SpiceDB are open-source implementations of the same model.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.2.oauth-and-openid-connect"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.broken-access-control-and-idor",
+              "title": "Broken Access Control and IDOR",
+              "understandSpec": "Access control fails when the server trusts the client to hide what it should not use: guessable object IDs with no ownership check (IDOR), admin endpoints protected only by a hidden menu, or checks done in the UI but not the API. Every request must be authorized server-side, per object.",
+              "signOffGate": "Given an endpoint GET /api/invoices/{id} that only checks the user is logged in, exploit it by changing the ID, then fix it with an ownership check in the query and write a test that would have caught it.",
+              "misconception": "Using UUIDs instead of sequential IDs fixes IDOR. Unguessable IDs reduce discovery but leak through logs, URLs and shared links; only a server-side authorization check fixes it.",
+              "realWorldExample": "In 2019 First American Financial exposed about 885 million mortgage documents because any document could be fetched by incrementing a number in its URL without authorization.",
+              "estimatedMinutes": 30,
               "epistemicType": "procedural-code",
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.3.2.log-sources-that-matter"
-              ]
-            },
-            {
-              "topicId": "topic.3.2.threat-hunting-hypotheses",
-              "title": "Threat Hunting Hypotheses",
-              "understandSpec": "the idiomatic pattern for threat Hunting Hypotheses, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 45,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
-              "prerequisiteTopicIds": [
-                "topic.3.2.alert-triage-tuning"
-              ]
-            }
-          ]
-        },
-        {
-          "clusterNumber": 3,
-          "code": "3.3",
-          "title": "Hardening Baseline",
-          "description": "Hardening Baseline within Defense Engineering: core mechanisms, failure modes, and trade-offs.",
-          "topics": [
-            {
-              "topicId": "topic.3.3.patch-prioritization-by-exploitability",
-              "title": "Patch Prioritization by Exploitability",
-              "understandSpec": "how patch Prioritization by Exploitability works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 50,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.3.2.threat-hunting-hypotheses"
-              ]
-            },
-            {
-              "topicId": "topic.3.3.secure-defaults-baselining",
-              "title": "Secure Defaults & Baselining",
-              "understandSpec": "how secure Defaults & Baselining works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 45,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.3.3.patch-prioritization-by-exploitability"
-              ]
-            },
-            {
-              "topicId": "topic.3.3.network-segmentation",
-              "title": "Network Segmentation",
-              "understandSpec": "how network Segmentation works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 50,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.3.3.secure-defaults-baselining"
-              ]
-            },
-            {
-              "topicId": "topic.3.3.secrets-hygiene",
-              "title": "Secrets Hygiene",
-              "understandSpec": "how secrets Hygiene works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 55,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.3.3.network-segmentation"
+                "topic.3.2.authorization-models-rbac-abac-rebac"
               ]
             }
           ]
@@ -527,61 +398,70 @@
     },
     {
       "tierNumber": 4,
-      "title": "Response & Governance",
-      "description": "Tier 4 of Cybersecurity Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Application and Memory Safety Vulnerabilities",
+      "description": "Works through the vulnerability classes behind most application breaches: injection and browser-side attacks from the OWASP Top 10, server-side request and parsing flaws, and memory corruption in native code with its mitigations.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "4.1",
-          "title": "Incident Response",
-          "description": "Incident Response within Response & Governance: core mechanisms, failure modes, and trade-offs.",
+          "title": "Injection and Browser-Side Attacks",
+          "description": "Attacks where untrusted input is interpreted as code by a database, shell or browser, and attacks that abuse the browser's habit of attaching cookies to cross-site requests.",
           "topics": [
             {
-              "topicId": "topic.4.1.detection-triage-playbooks",
-              "title": "Detection & Triage Playbooks",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for detection & Triage Playbooks",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 50,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "topicId": "topic.4.1.injection-attacks-parameterization",
+              "title": "SQL Injection and Parameterised Queries",
+              "understandSpec": "SQL injection happens when input is concatenated into a query so data becomes code. Parameterised queries send code and data separately; identifiers such as table or ORDER BY columns cannot be parameters and need allow-lists. Blind and second-order injection hide in places that look safe.",
+              "signOffGate": "Exploit a login query built by string concatenation with ' OR '1'='1 and then extract a table name with a UNION, rewrite the query with parameters, and fix a sort parameter that cannot be parameterised.",
+              "misconception": "Escaping quotes or using an ORM makes injection impossible. Escaping misses numeric and identifier contexts, and ORMs still offer raw-query methods where concatenation reintroduces the bug.",
+              "realWorldExample": "The 2015 TalkTalk breach, in which attackers used SQL injection against legacy web pages to steal data on about 157,000 customers, led to a record fine from the UK ICO.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.3.3.secrets-hygiene"
+                "topic.3.2.broken-access-control-and-idor"
               ]
             },
             {
-              "topicId": "topic.4.1.containment-eradication",
-              "title": "Containment & Eradication",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for containment & Eradication",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 60,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.4.1.command-injection-and-path-traversal",
+              "title": "OS Command Injection and Path Traversal",
+              "understandSpec": "Passing input to a shell lets metacharacters (; | $()) run extra commands; the fix is calling programs with an argument array and no shell. Path traversal uses ../ or encoded variants to escape a base directory; the fix is canonicalising the path and checking it stays inside the allowed root.",
+              "signOffGate": "Exploit a thumbnail service that runs os.system('convert ' + filename) and a download handler that joins user input to /srv/files, then rewrite both safely and show your fix rejects '..%2f..%2fetc/passwd'.",
+              "misconception": "Filtering out '../' blocks path traversal. URL-encoded, double-encoded and absolute paths bypass string filters; only resolving the canonical path and comparing prefixes is reliable.",
+              "realWorldExample": "CVE-2021-41773 in Apache HTTP Server 2.4.49 allowed path traversal through encoded dot segments and, with CGI enabled, remote code execution; it was exploited within days of disclosure.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.4.1.detection-triage-playbooks"
+                "topic.4.1.injection-attacks-parameterization"
               ]
             },
             {
-              "topicId": "topic.4.1.recovery-lessons-learned",
-              "title": "Recovery & Lessons Learned",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for recovery & Lessons Learned",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 70,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "topicId": "topic.4.1.cross-site-scripting-variants",
+              "title": "Cross-Site Scripting and Content Security Policy",
+              "understandSpec": "XSS runs attacker script in a victim's browser under the site's origin. Stored, reflected and DOM-based variants differ in where the payload lives; the fix is context-aware output encoding (HTML body, attribute, JavaScript, URL) plus framework auto-escaping, with a strict CSP as a second layer.",
+              "signOffGate": "Find the stored, reflected and DOM XSS in a small comment app (including one via innerHTML and one in an href attribute), fix each with the right encoding for its context, and write a nonce-based CSP that blocks inline injected script.",
+              "misconception": "Sanitising input once on the way in prevents XSS. Safe encoding depends on the output context, so it must happen at render time; input filtering misses contexts it did not anticipate.",
+              "realWorldExample": "The 2005 Samy worm, a stored XSS on MySpace, added over a million friends to its author's profile in about a day, still the canonical example of self-propagating XSS.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.4.1.containment-eradication"
+                "topic.4.1.command-injection-and-path-traversal"
               ]
             },
             {
-              "topicId": "topic.4.1.tabletop-exercise-design",
-              "title": "Tabletop Exercise Design",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for tabletop Exercise Design",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 50,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.4.1.csrf-samesite-cookies",
+              "title": "Cross-Site Request Forgery and SameSite Cookies",
+              "understandSpec": "Browsers attach cookies to requests a malicious site triggers, so a forged form post can act as the logged-in user. Defences are synchronizer or double-submit tokens, checking the Origin header, and SameSite cookies; CORS does not prevent CSRF because simple requests are still sent.",
+              "signOffGate": "Trace a CSRF attack in which evil.example auto-submits a form to bank.example/transfer, show at which point each defence (SameSite=Lax, CSRF token, Origin check) stops it, and identify the case Lax does not cover.",
+              "misconception": "A restrictive CORS policy blocks CSRF. CORS controls whether a script can read the response; the forged request is still sent and its side effect still happens.",
+              "realWorldExample": "Zeller and Felten's 2008 study found CSRF flaws in ING Direct that allowed transfers from victims' accounts, as well as in YouTube and The New York Times; Chrome later made SameSite=Lax the default for cookies.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.4.1.recovery-lessons-learned"
+                "topic.3.1.session-fixation-hijacking",
+                "topic.4.1.cross-site-scripting-variants"
               ]
             }
           ]
@@ -589,55 +469,49 @@
         {
           "clusterNumber": 2,
           "code": "4.2",
-          "title": "Risk & Compliance",
-          "description": "Risk & Compliance within Response & Governance: core mechanisms, failure modes, and trade-offs.",
+          "title": "Server-Side Request and Parsing Attacks",
+          "description": "Flaws where the server itself is turned against its environment: fetching attacker-chosen URLs, reconstructing attacker-chosen objects, or resolving attacker-chosen entities.",
           "topics": [
             {
-              "topicId": "topic.4.2.risk-quantification-basics",
-              "title": "Risk Quantification Basics",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for risk Quantification Basics",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 60,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "topicId": "topic.4.2.ssrf-unsafe-redirects",
+              "title": "Server-Side Request Forgery",
+              "understandSpec": "SSRF tricks a server into making requests to destinations the attacker picks, reaching internal services and cloud metadata endpoints the attacker cannot reach directly. Robust fixes use allow-lists, resolve and pin the IP before connecting, block redirects to internal ranges and enforce IMDSv2 and egress rules.",
+              "signOffGate": "Bypass a URL-preview feature's deny-list of '169.254.169.254' using a decimal IP, a redirect and DNS rebinding, then redesign it with an allow-list, IP pinning and network egress controls.",
+              "misconception": "Blocking internal hostnames in the URL string stops SSRF. Alternative IP encodings, redirects and DNS that changes between check and use all bypass string checks.",
+              "realWorldExample": "The 2019 Capital One breach began with SSRF against a misconfigured WAF that fetched IAM credentials from the EC2 metadata service; SSRF was added to the OWASP Top 10 in 2021.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.1.tabletop-exercise-design"
+                "topic.4.1.command-injection-and-path-traversal"
               ]
             },
             {
-              "topicId": "topic.4.2.control-mapping-to-frameworks",
-              "title": "Control Mapping to Frameworks",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for control Mapping to Frameworks",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 60,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.4.2.insecure-deserialisation",
+              "title": "Insecure Deserialisation",
+              "understandSpec": "Native serialisation formats (Java ObjectInputStream, Python pickle, PHP unserialize, .NET BinaryFormatter) can instantiate arbitrary classes and invoke their methods during decoding, so attacker-controlled bytes can chain existing library code ('gadgets') into remote code execution.",
+              "signOffGate": "Trace how a pickled object with a __reduce__ method runs a shell command when a Flask app loads it from a cookie, then replace the cookie format with signed JSON and explain why signing alone is not enough if the key leaks.",
+              "misconception": "Deserialisation is just parsing data, so it cannot execute code. Formats that rebuild arbitrary objects run constructors and magic methods, which is enough to execute commands.",
+              "realWorldExample": "In 2015 Frohoff and Lawrence's Apache Commons Collections gadget chain gave remote code execution against WebLogic, WebSphere, JBoss and Jenkins wherever untrusted Java objects were deserialised.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.4.2.risk-quantification-basics"
+                "topic.4.2.ssrf-unsafe-redirects"
               ]
             },
             {
-              "topicId": "topic.4.2.vendor-risk-management",
-              "title": "Vendor Risk Management",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for vendor Risk Management",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 70,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "topicId": "topic.4.2.xxe-and-parser-attacks",
+              "title": "XML External Entities and Parser Attacks",
+              "understandSpec": "XML parsers that resolve external entities and DTDs can be made to read local files, make internal network requests or exhaust memory (the billion laughs attack). The fix is disabling DTDs and external entity resolution in every parser configuration, including in libraries that parse office documents and SVGs.",
+              "signOffGate": "Craft an XXE payload that reads /etc/passwd through a SOAP endpoint, then configure the parser to reject it, and identify two less obvious inputs (an SVG upload, a .docx file) that also reach an XML parser.",
+              "misconception": "Only SOAP services parse XML. Office documents, SVG images, SAML assertions and many config uploads are XML, so XXE appears in features that do not look like XML endpoints.",
+              "realWorldExample": "XXE was its own OWASP Top 10 category in 2017; bug bounty reports regularly show XXE in document-upload and SAML features at large companies.",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.4.2.control-mapping-to-frameworks"
-              ]
-            },
-            {
-              "topicId": "topic.4.2.audit-evidence-automation",
-              "title": "Audit Evidence Automation",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for audit Evidence Automation",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 55,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.4.2.vendor-risk-management"
+                "topic.4.2.insecure-deserialisation"
               ]
             }
           ]
@@ -645,61 +519,428 @@
         {
           "clusterNumber": 3,
           "code": "4.3",
-          "title": "Production Case Studies",
-          "description": "Production Case Studies within Response & Governance: core mechanisms, failure modes, and trade-offs.",
+          "title": "Memory Safety and Exploit Mitigations",
+          "description": "How memory corruption in C and C++ becomes code execution, the operating-system and compiler mitigations that raise the cost, how attackers bypass them, and why memory-safe languages change the picture.",
           "topics": [
             {
-              "topicId": "topic.4.3.ransomware-tabletop",
-              "title": "Ransomware Tabletop",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for ransomware Tabletop",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 65,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "topicId": "topic.4.3.buffer-overflows-and-stack-smashing",
+              "title": "Buffer Overflows and Stack Smashing",
+              "understandSpec": "Writing past a fixed-size stack buffer with functions like strcpy or gets overwrites saved data above it, including the return address, so the function returns to an address the attacker chose. The stack layout of locals, saved frame pointer and return address explains why.",
+              "signOffGate": "Given a C function with char buf[16] and gets(buf), draw the stack frame, compute the input length needed to overwrite the return address on x86-64, and trace what happens on return with and without a stack canary.",
+              "misconception": "Overflows only crash the program. A controlled overwrite of a return address or function pointer redirects execution, which is how crashes become exploits.",
+              "realWorldExample": "The 1988 Morris worm spread partly through a gets() buffer overflow in the BSD fingerd daemon, the first widely known internet exploitation of a stack overflow.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.4.2.audit-evidence-automation"
+                "topic.1.1.cia-triad-and-security-properties"
               ]
             },
             {
-              "topicId": "topic.4.3.cloud-credential-leak-response",
-              "title": "Cloud Credential Leak Response",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for cloud Credential Leak Response",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 65,
+              "topicId": "topic.4.3.use-after-free-and-heap-corruption",
+              "title": "Use-After-Free and Heap Corruption",
+              "understandSpec": "A use-after-free occurs when code keeps a pointer to freed memory; if the allocator reuses that chunk for attacker-controlled data, later use of the dangling pointer reads or calls through attacker values. Double frees and heap overflows corrupt allocator metadata in similar ways.",
+              "signOffGate": "Trace a C++ snippet where a callback deletes the object whose method is still running, show how the allocator hands the freed chunk to an attacker-sized string, and predict what the next virtual call does.",
+              "misconception": "Freed memory is wiped or inaccessible, so using it is harmless. The allocator hands the same address out again, so the dangling pointer now aliases whatever was allocated next.",
+              "realWorldExample": "Chromium reports that around 70% of its high-severity security bugs are memory-safety issues, with use-after-free the largest share, which motivated its MiraclePtr defence.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.3.buffer-overflows-and-stack-smashing"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.stack-canaries-dep-and-aslr",
+              "title": "Stack Canaries, DEP and ASLR",
+              "understandSpec": "Stack canaries place a secret value before the return address and abort if it changes; DEP/NX marks the stack and heap non-executable so injected shellcode cannot run; ASLR randomises where code, stack, heap and libraries load. Each stops a specific step, and an information leak or brute force on low-entropy ASLR undoes the last.",
+              "signOffGate": "For three exploit attempts (classic shellcode on the stack, overwrite past a canary, return into libc with a leaked address), identify which mitigation stops each and which bypass the attacker needs; check a binary's protections with checksec.",
+              "misconception": "With ASLR enabled, exploits cannot know any addresses. A single leaked pointer reveals a module's base, and binaries not built as PIE leave their own code at a fixed address.",
+              "realWorldExample": "Windows XP SP2 (2004) introduced DEP and Vista (2007) added ASLR, which together made the simple stack-overflow worms of the Blaster and Slammer era far harder to repeat.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.3.use-after-free-and-heap-corruption"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.rop-and-memory-safe-languages",
+              "title": "Return-Oriented Programming and Memory-Safe Languages",
+              "understandSpec": "Return-oriented programming defeats DEP by chaining short existing instruction sequences that end in ret, so no new code is injected. Control-flow integrity and hardware shadow stacks (Intel CET) target ROP; memory-safe languages such as Rust, Go, Java and Swift remove the bug classes at the source.",
+              "signOffGate": "Sketch how a ROP chain of three gadgets calls system('/bin/sh') after a stack overflow on a DEP-protected binary, then argue which single change (CET shadow stacks, CFI, or rewriting the parser in Rust) removes the most risk.",
+              "misconception": "Mitigations have made memory corruption a solved problem. ROP and data-only attacks still bypass them, which is why vendors are moving new code to memory-safe languages.",
+              "realWorldExample": "Google reported that memory-safety bugs fell from 76% of Android vulnerabilities in 2019 to 24% in 2024 as new code shifted to Rust and Kotlin, while older C++ code stayed in place.",
+              "estimatedMinutes": 30,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.4.3.ransomware-tabletop"
+                "topic.4.3.stack-canaries-dep-and-aslr"
               ]
-            },
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 5,
+      "title": "Networks, Infrastructure and the Supply Chain",
+      "description": "Extends the view from the application to everything around it: the network it runs on, the build pipeline and dependencies that produce it, and the cloud accounts that host it.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "5.1",
+          "title": "Network Security",
+          "description": "Assessing what a network exposes, filtering traffic with firewalls, segmenting to limit lateral movement, and watching traffic with intrusion detection and prevention systems.",
+          "topics": [
             {
-              "topicId": "topic.4.3.api-abuse-at-scale",
-              "title": "API Abuse at Scale",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for API Abuse at Scale",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 70,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "topicId": "topic.5.1.reconnaissance-and-port-scanning",
+              "title": "Reconnaissance and Port Scanning",
+              "understandSpec": "Attackers and authorised testers map exposure first: DNS and certificate-transparency enumeration for hostnames, then port scans (nmap SYN scans send a SYN and read SYN-ACK or RST without completing the handshake) and service detection. Scanning systems without written authorisation is illegal in most jurisdictions.",
+              "signOffGate": "Run an nmap SYN scan with service detection against the provided lab host, interpret open, closed and filtered results, and list which findings you would report first and why; state the scope you must have in writing.",
+              "misconception": "Closed and filtered ports mean the same thing. Closed means the host answered with an RST; filtered means a firewall dropped the probe, which tells you a filter exists.",
+              "realWorldExample": "Search engines such as Shodan and Censys continuously scan the IPv4 internet, so newly exposed databases and admin panels are often found by attackers within hours.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.4.3.cloud-credential-leak-response"
+                "topic.1.1.attack-surface-and-trust-boundaries"
               ]
             },
             {
-              "topicId": "topic.4.3.insider-threat-investigation",
-              "title": "Insider Threat Investigation",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for insider Threat Investigation",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 50,
+              "topicId": "topic.5.1.firewalls-and-stateful-filtering",
+              "title": "Firewalls: Packet Filters, Stateful and Application Layer",
+              "understandSpec": "Stateless packet filters match each packet on addresses and ports; stateful firewalls track connections so replies are allowed automatically; application-layer firewalls and WAFs inspect protocol content. Rules should default-deny in both directions, since unrestricted egress is how malware calls home and data leaves.",
+              "signOffGate": "Write an ordered rule set for a DMZ web server (HTTPS in from anywhere, SSH from a bastion only, outbound only to a package mirror and the app database), then test it against four injected traffic flows and fix the rule that leaks.",
+              "misconception": "Firewalls only need inbound rules. Egress filtering is what stops a compromised host from downloading tools, reaching command-and-control servers or exfiltrating data.",
+              "realWorldExample": "WannaCry spread in 2017 by exploiting SMB on TCP 445 left reachable between networks; organisations that blocked 445 at their perimeter and between segments limited its spread.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.5.1.reconnaissance-and-port-scanning"
+              ]
+            },
+            {
+              "topicId": "topic.5.1.network-segmentation",
+              "title": "Network Segmentation and Zero Trust",
+              "understandSpec": "Segmentation splits a network into zones with controlled paths between them so one compromised host cannot reach everything. Zero trust goes further: no request is trusted for coming from inside the network, and every access is authenticated, authorized and encrypted based on identity and device state.",
+              "signOffGate": "Partition 10.0.0.0/16 into zones for corporate laptops, servers, payment systems and guest Wi-Fi, give each zone's CIDR, and specify the only allowed flows between them; then explain what zero trust adds beyond the segments.",
+              "misconception": "Zero trust is a product you can buy. It is an architecture of per-request identity and device checks, and it still benefits from segmentation underneath.",
+              "realWorldExample": "In the 2013 Target breach attackers entered with an HVAC contractor's credentials and reached point-of-sale systems because the networks were not adequately segmented; Google's BeyondCorp is the reference zero-trust design.",
+              "estimatedMinutes": 30,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.4.3.api-abuse-at-scale"
+                "topic.5.1.firewalls-and-stateful-filtering"
+              ],
+              "calculator": "subnet"
+            },
+            {
+              "topicId": "topic.5.1.ids-ips-and-network-monitoring",
+              "title": "Intrusion Detection and Prevention",
+              "understandSpec": "Signature-based IDS (Snort, Suricata) match known attack patterns; anomaly-based systems flag deviations from a baseline; Zeek produces rich connection logs for investigation. An IPS sits inline and can block, so its false positives break legitimate traffic, and TLS everywhere limits what any network sensor sees.",
+              "signOffGate": "Tune a Suricata rule set on a supplied packet capture: identify the true detection among the alerts, adjust a rule causing false positives, and decide which rules are safe to run in blocking mode.",
+              "misconception": "An IDS will catch any attack on the network. Encrypted traffic, novel techniques and attacks using valid credentials pass signature checks; network detection must be paired with endpoint and log telemetry.",
+              "realWorldExample": "Suricata and Zeek are standard in security operations centres; Zeek's connection and DNS logs are a common source for hunting command-and-control beaconing even when payloads are encrypted.",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.5.1.firewalls-and-stateful-filtering"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "5.2",
+          "title": "Secure SDLC and the Software Supply Chain",
+          "description": "Building security into how software is designed, reviewed and tested, and protecting the dependencies, build systems and artifacts that turn source into running code.",
+          "topics": [
+            {
+              "topicId": "topic.5.2.secure-sdlc-and-security-testing",
+              "title": "Secure SDLC: Reviews, SAST, DAST and Fuzzing",
+              "understandSpec": "A secure development lifecycle adds security requirements and threat modelling at design, code review with security checklists, static analysis (SAST) in CI, dynamic scanning (DAST) of running apps, fuzzing of parsers, and a vulnerability disclosure process. Each finds different bug classes at different cost.",
+              "signOffGate": "Plan the security activities for a team shipping a payments API every week: which checks block a merge, which run nightly, which happen per release, and which bug classes each catches or misses.",
+              "misconception": "Running a SAST scanner in CI makes code secure. Scanners miss logic and access-control flaws and produce false positives; they complement design review and testing rather than replace them.",
+              "realWorldExample": "Microsoft's Security Development Lifecycle grew out of Bill Gates's 2002 Trustworthy Computing memo, and Google's OSS-Fuzz has found thousands of vulnerabilities in open-source projects by continuous fuzzing.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.2.stride-style-analysis"
+              ]
+            },
+            {
+              "topicId": "topic.5.2.dependency-vulnerabilities-and-sca",
+              "title": "Dependency Vulnerabilities and Software Composition Analysis",
+              "understandSpec": "Most application code is third-party, much of it transitive. Lockfiles pin exact versions, software composition analysis maps them to known CVEs, and reachability analysis tells whether vulnerable code is actually called. Patching speed depends on knowing where each library is deployed.",
+              "signOffGate": "Given a dependency tree in which log4j-core 2.14 arrives transitively through two libraries, identify which services are affected, decide between upgrading, overriding the version or removing the JNDI lookup class, and justify the order.",
+              "misconception": "We do not use that library, so the CVE does not affect us. Transitive dependencies pull it in without appearing in your manifest, which is why so many teams could not answer that question for Log4j.",
+              "realWorldExample": "Log4Shell (CVE-2021-44228) in December 2021 let a logged string trigger a JNDI lookup and remote code execution; many organisations spent weeks finding every place Log4j was embedded.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.5.2.secure-sdlc-and-security-testing"
+              ]
+            },
+            {
+              "topicId": "topic.5.2.supply-chain-compromise-patterns",
+              "title": "Supply-Chain Attacks: Typosquatting to Build Compromise",
+              "understandSpec": "Attackers target the chain rather than the app: typosquatted and dependency-confusion packages, hijacked maintainer accounts, long-term social engineering of maintainers, and compromised build systems that insert code after review. Controls include private registries, scoped package names, pinned hashes and hardened CI.",
+              "signOffGate": "For four incidents (event-stream, dependency confusion, SolarWinds SUNBURST, the xz-utils backdoor), identify the link in the chain that was attacked and choose the control that would most likely have stopped or detected each.",
+              "misconception": "Code review of our own repository protects us from supply-chain attacks. SolarWinds' malicious code was injected during the build, and xz-utils' backdoor sat in release tarballs, not in the reviewed source.",
+              "realWorldExample": "The xz-utils backdoor (CVE-2024-3094), planted by a contributor who gained maintainer trust over about two years, was found in March 2024 when Andres Freund noticed SSH logins using unexpected CPU time.",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.5.2.dependency-vulnerabilities-and-sca"
+              ]
+            },
+            {
+              "topicId": "topic.5.2.sbom-signing-and-provenance",
+              "title": "SBOMs, Artifact Signing and Build Provenance",
+              "understandSpec": "An SBOM (SPDX or CycloneDX) lists every component in an artifact; signing (Sigstore cosign, keyless via OIDC identity) proves who produced it; SLSA provenance attests how and from which source it was built. Deploy-time policy can then admit only signed artifacts with valid provenance.",
+              "signOffGate": "Generate a CycloneDX SBOM for a container image, sign the image with cosign, verify the signature and identity in a Kubernetes admission policy, and show the admission failure for an unsigned image.",
+              "misconception": "A signature proves the artifact is safe. It proves who built and signed it; a compromised build or a malicious dependency still produces a validly signed artifact, which is why provenance and SBOMs matter.",
+              "realWorldExample": "US Executive Order 14028 (2021) pushed SBOMs into federal procurement, and the Kubernetes project signs its release artifacts with Sigstore.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.5.2.supply-chain-compromise-patterns",
+                "topic.2.1.asymmetric-crypto-and-signatures"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "5.3",
+          "title": "Cloud Security",
+          "description": "The misconfigurations and identity mistakes behind most cloud breaches: who is responsible for what, exposed storage, over-privileged identities and leaked keys, and insecure container platforms.",
+          "topics": [
+            {
+              "topicId": "topic.5.3.shared-responsibility-model",
+              "title": "The Shared Responsibility Model",
+              "understandSpec": "The provider secures the infrastructure; the customer secures configuration, identity, data and workloads, with the line moving by service type (IaaS, PaaS, SaaS). Most cloud breaches happen on the customer's side of that line.",
+              "signOffGate": "Map 10 controls (hypervisor patching, OS patching on EC2, Lambda runtime patching, S3 bucket policy, IAM users, RDS encryption setting, physical security and more) to provider or customer for IaaS, PaaS and serverless.",
+              "misconception": "The cloud provider is responsible for securing my data. The provider secures the platform; bucket policies, IAM, network rules and encryption settings remain the customer's job.",
+              "realWorldExample": "Gartner has predicted that through 2025 nearly all cloud security failures would be the customer's fault, a claim echoed by the dominance of misconfiguration in published cloud breach reports.",
+              "estimatedMinutes": 20,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.1.attack-surface-and-trust-boundaries"
+              ]
+            },
+            {
+              "topicId": "topic.5.3.cloud-storage-and-misconfiguration",
+              "title": "Public Storage and Configuration Drift",
+              "understandSpec": "Object storage exposed by public ACLs or bucket policies, databases and dashboards open to 0.0.0.0/0, disabled logging and unencrypted snapshots are the common misconfigurations. Account-level guardrails (block public access, organisation policies) and continuous posture scanning catch them before attackers' scanners do.",
+              "signOffGate": "Inject three misconfigurations into a test account (a public-read bucket policy, a security group open on 9200, a public RDS snapshot), detect each with a posture tool or CLI query, and apply the guardrail that prevents each class.",
+              "misconception": "A bucket is private unless someone deliberately makes it public. A single policy statement with Principal '*', an ACL left over from testing or a copied template is enough, which is why account-wide blocks exist.",
+              "realWorldExample": "Many large exposures between 2017 and 2020 came from public S3 buckets; AWS enabled S3 Block Public Access and disabled ACLs by default for new buckets in April 2023.",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.5.3.shared-responsibility-model"
+              ]
+            },
+            {
+              "topicId": "topic.5.3.cloud-identity-attack-paths",
+              "title": "Cloud Identity Attack Paths and Leaked Keys",
+              "understandSpec": "Once attackers hold any cloud credential they enumerate permissions and escalate: iam:PassRole with ec2:RunInstances or lambda:CreateFunction lets a weak identity act as a stronger role. Leaked long-lived keys, over-broad roles and missing MFA on console users are the usual starting points.",
+              "signOffGate": "Given a compromised user with iam:PassRole and lambda:CreateFunction, trace the steps to administrator access, then fix the policy and add the detection (CloudTrail event pattern) that would flag the attempt.",
+              "misconception": "A user without admin rights cannot become admin. Combinations of individually modest permissions, such as passing a powerful role to a new function, provide escalation paths.",
+              "realWorldExample": "Rhino Security Labs published a catalogue of over twenty AWS IAM privilege escalation methods, and its open-source Pacu framework automates checking an account for them.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.5.3.cloud-storage-and-misconfiguration",
+                "topic.3.2.broken-access-control-and-idor"
+              ]
+            },
+            {
+              "topicId": "topic.5.3.container-and-kubernetes-hardening",
+              "title": "Container and Kubernetes Hardening",
+              "understandSpec": "Privileged pods, hostPath mounts, automounted service-account tokens with broad RBAC, unauthenticated dashboards and missing network policies turn one compromised pod into a cluster compromise. Pod Security Standards, least-privilege RBAC, network policies and image admission policies close the main paths.",
+              "signOffGate": "Harden a supplied Deployment manifest to meet the Pod Security 'restricted' profile (non-root, no privilege escalation, dropped capabilities, read-only root filesystem), scope its service account, and write a NetworkPolicy allowing only ingress from the gateway.",
+              "misconception": "Containers are isolated, so a compromised pod stays contained. A privileged pod or a hostPath mount of / gives root on the node, and a broad service-account token can control the whole cluster.",
+              "realWorldExample": "In 2018 RedLock found attackers mining cryptocurrency in Tesla's Kubernetes cluster through an admin console with no password, which also exposed cloud credentials.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.5.3.cloud-identity-attack-paths",
+                "topic.5.1.network-segmentation"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 6,
+      "title": "Detection, Response and the Human Factor",
+      "description": "Assumes prevention will sometimes fail and covers what happens next: logging and detecting attacks, responding to incidents without destroying evidence, and defending against attacks that target people rather than code.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "6.1",
+          "title": "Logging and Detection",
+          "description": "Recording the events that make attacks visible, turning them into detection rules mapped to attacker techniques, and handling the false-positive problem that dominates alert triage.",
+          "topics": [
+            {
+              "topicId": "topic.6.1.security-logging",
+              "title": "Security Logging: What to Record and Protect",
+              "understandSpec": "Useful security logs record authentication events, authorization failures, privilege and configuration changes and access to sensitive data, with synchronised timestamps and user, source and request identifiers. Logs must exclude secrets and personal data they do not need, be shipped off-host and be retained long enough for slow investigations.",
+              "signOffGate": "Review a sample application's log output, identify three missing security events and two entries that leak secrets or tokens, then specify retention, central storage and tamper protection for the logs.",
+              "misconception": "Logging everything at debug level gives the best security visibility. It buries the important events, raises cost, and often writes passwords, tokens and personal data into a second, less protected store.",
+              "realWorldExample": "In 2023 the US State Department detected the Storm-0558 intrusion into Microsoft-hosted email using MailItemsAccessed audit logs, which Microsoft afterwards made available to customers on standard licences.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.1.attack-surface-and-trust-boundaries"
+              ]
+            },
+            {
+              "topicId": "topic.6.1.detection-rules-sigma-style-logic",
+              "title": "Detection Rules, Sigma and MITRE ATT&CK",
+              "understandSpec": "A detection rule encodes an attacker behaviour as a query over logs, ideally targeting techniques that are hard to change (credential dumping, new persistence) rather than easily changed indicators like file hashes. Sigma gives a vendor-neutral rule format and MITRE ATT&CK a shared map for measuring coverage.",
+              "signOffGate": "Write a Sigma rule that detects creation of a new AWS IAM access key for another user outside business hours, map it to an ATT&CK technique, and test it against a sample of CloudTrail events with one true and two benign matches.",
+              "misconception": "Blocking known bad IPs and hashes is good detection. Attackers rotate infrastructure and recompile tools cheaply; behaviour-based rules survive those changes.",
+              "realWorldExample": "David Bianco's Pyramid of Pain explains why behaviour (TTP) detections cost attackers more than indicator lists; Sigma rules are shared publicly in the SigmaHQ repository.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.6.1.security-logging"
+              ]
+            },
+            {
+              "topicId": "topic.6.1.alert-triage-and-base-rates",
+              "title": "Alert Triage and the Base-Rate Problem",
+              "understandSpec": "When malicious events are rare, even an accurate detector produces mostly false positives (the base-rate fallacy, an application of Bayes' theorem). Triage capacity, alert precision and tuning decide whether real attacks are noticed among the noise.",
+              "signOffGate": "A detector catches 99% of malicious logins and falsely flags 1% of benign ones; 1 in 10,000 logins is malicious. Compute the probability that a flagged login is malicious, then estimate daily alerts at 2 million logins and propose two ways to raise precision.",
+              "misconception": "A detector that is 99% accurate means 99% of its alerts are real. With a rare base rate nearly all of its alerts can be false, so precision, not accuracy, decides analyst workload.",
+              "realWorldExample": "In the 2013 Target breach, alerts from the company's malware detection reportedly fired but were not acted on, an often-cited example of alert overload in a busy security team.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.6.1.detection-rules-sigma-style-logic"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "6.2",
+          "title": "Incident Response",
+          "description": "Running a security incident from first alert to recovery: the response lifecycle, containment that preserves evidence and does not tip off the attacker, and recovering from ransomware.",
+          "topics": [
+            {
+              "topicId": "topic.6.2.incident-response-lifecycle",
+              "title": "The Incident Response Lifecycle",
+              "understandSpec": "NIST SP 800-61 frames response as preparation, detection and analysis, containment, eradication and recovery, and post-incident activity. Preparation (contacts, playbooks, logging, legal and communication plans) decides how well every later phase goes.",
+              "signOffGate": "Walk through a tabletop exercise in which a developer's laptop beacons to a known command-and-control domain; at each branch choose the next action, who is involved, and what must be documented for legal or regulatory reporting.",
+              "misconception": "Incident response starts when the alert fires. Without prepared contacts, logs, playbooks and authority to act, the first hours are lost to working out who can do what.",
+              "realWorldExample": "The SEC's 2023 cybersecurity disclosure rules require US public companies to report material incidents within four business days of determining materiality, making prepared response plans a legal necessity.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.6.1.alert-triage-and-base-rates"
+              ]
+            },
+            {
+              "topicId": "topic.6.2.containment-and-evidence-preservation",
+              "title": "Containment and Evidence Preservation",
+              "understandSpec": "Containment limits damage while keeping evidence: isolate hosts at the network level instead of powering them off, capture volatile data (memory, connections) first following the order of volatility, image disks, and rotate credentials only once the full scope is known, so the attacker is not tipped off and keeps a foothold.",
+              "signOffGate": "Decide the containment steps for a compromised web server that holds an attacker's active session: in which order to capture memory, isolate the network, snapshot the disk and rotate keys, and what you lose by rebooting it first.",
+              "misconception": "The first step is to wipe and rebuild the compromised machine. Doing so destroys evidence of how the attacker got in and what else they touched, and they often return through the same hole.",
+              "realWorldExample": "RFC 3227 defines the order of volatility for evidence collection; responders to the 2020 SolarWinds intrusions had to assume attackers were watching email and used out-of-band channels.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.6.2.incident-response-lifecycle"
+              ]
+            },
+            {
+              "topicId": "topic.6.2.ransomware-response-and-recovery",
+              "title": "Ransomware Response and Recovery",
+              "understandSpec": "Modern ransomware operators steal data, delete or encrypt backups, then encrypt systems. Recovery depends on offline or immutable backups, a clean identity system (domain controllers) to rebuild from, and a decision process for extortion demands and disclosure prepared in advance.",
+              "signOffGate": "Plan the recovery of 400 encrypted servers where the domain controllers are also encrypted: decide what to rebuild first, how to confirm backups are clean, how to prevent reinfection, and who decides on the ransom question.",
+              "misconception": "Paying the ransom restores everything quickly. Decryptors are slow and buggy, stolen data may still be published, and paying marks the victim as willing to pay again.",
+              "realWorldExample": "In the 2017 NotPetya attack, Maersk rebuilt its network from a single domain controller in Ghana that had survived because a power outage kept it offline; Colonial Pipeline in 2021 was entered through a VPN account without MFA.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.6.2.containment-and-evidence-preservation"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "6.3",
+          "title": "Social Engineering",
+          "description": "Attacks that target people and processes rather than software, and the technical and procedural controls that work better than asking staff to never make mistakes.",
+          "topics": [
+            {
+              "topicId": "topic.6.3.phishing-and-pretexting",
+              "title": "Phishing, Vishing and Pretexting",
+              "understandSpec": "Social engineering exploits authority, urgency, familiarity and helpfulness. Phishing emails, SMS (smishing) and phone calls (vishing) use a pretext researched from public sources. Effective defences remove the payoff: phishing-resistant MFA, email authentication (SPF, DKIM, DMARC) and easy reporting.",
+              "signOffGate": "Analyse three supplied phishing samples: identify the persuasion lever, the technical tell (header, link, sender domain) and which control (DMARC, WebAuthn, link isolation, user report) would have stopped each.",
+              "misconception": "Phishing works only on careless users, so training fixes it. Well-targeted pretexts fool experienced staff; controls that make stolen credentials useless are more reliable than vigilance.",
+              "realWorldExample": "In the July 2020 Twitter breach attackers phoned employees posing as internal IT, phished credentials for an internal admin tool and used it to post from high-profile accounts.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.1.mfa-and-phishing-resistance"
+              ]
+            },
+            {
+              "topicId": "topic.6.3.help-desk-and-account-recovery-attacks",
+              "title": "Help Desk and Account Recovery Attacks",
+              "understandSpec": "Account recovery is an authentication path, often the weakest: attackers call help desks to reset passwords or enrol new MFA devices using details gathered from social media and breaches. Recovery needs identity verification as strong as login, callbacks to known numbers and alerts to the account owner.",
+              "signOffGate": "Design a help-desk procedure for resetting MFA on an administrator account that would resist a caller who knows the employee's name, ID number and manager, and decide which requests require in-person or manager verification.",
+              "misconception": "Strong MFA makes accounts safe. If the help desk will reset MFA for anyone with a plausible story, the recovery process bypasses the strongest login control.",
+              "realWorldExample": "The September 2023 MGM Resorts intrusion, attributed to the Scattered Spider group, reportedly began with a phone call to the IT help desk impersonating an employee found on LinkedIn.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.6.3.phishing-and-pretexting"
+              ]
+            },
+            {
+              "topicId": "topic.6.3.business-email-compromise",
+              "title": "Business Email Compromise and Payment Fraud",
+              "understandSpec": "Business email compromise uses a compromised or look-alike mailbox to redirect payments or request gift cards and data, often with no malware at all. Defences are procedural as much as technical: out-of-band verification of bank-detail changes, dual approval, DMARC enforcement and alerts on new mailbox forwarding rules.",
+              "signOffGate": "Evaluate a request to change a supplier's bank details that arrives from a correct-looking address during an ongoing email thread, list the checks that should happen before payment, and identify the mailbox rule an attacker would have created.",
+              "misconception": "Email filters will catch these attacks. BEC messages usually contain no links or attachments and often come from the real, compromised mailbox, so filters see normal mail.",
+              "realWorldExample": "Between 2013 and 2015 a fraudster obtained over $100 million from Google and Facebook with fake invoices from a look-alike of a real hardware supplier; the FBI's IC3 reports BEC as one of the costliest cybercrime categories.",
+              "estimatedMinutes": 20,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "none-calm-reader",
+              "prerequisiteTopicIds": [
+                "topic.6.3.phishing-and-pretexting"
               ]
             }
           ]
         }
       ]
     }
-  ],
-  "totalEstimatedMinutes": 2225
+  ]
 }

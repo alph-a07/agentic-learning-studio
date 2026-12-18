@@ -6,10 +6,7 @@
   "additionalProperties": false,
   "required": ["$schemaVersion", "courseTitle", "domainPack", "totalEstimatedMinutes", "tiers"],
   "properties": {
-    "$schemaVersion": {
-      "type": "string",
-      "const": "5.0"
-    },
+    "$schemaVersion": { "type": "string", "const": "5.0" },
     "courseTitle": { "type": "string" },
     "domainPack": { "type": "string" },
     "totalEstimatedMinutes": { "type": "integer", "minimum": 1 },
@@ -35,7 +32,7 @@
               "additionalProperties": false,
               "properties": {
                 "clusterNumber": { "type": "integer", "minimum": 1 },
-                "code": { "type": "string", "pattern": "^[A-Z]{2,4}$" },
+                "code": { "type": "string", "pattern": "^([A-Z]{2,4}|[0-9]+\\.[0-9]+)$" },
                 "title": { "type": "string" },
                 "description": { "type": "string" },
                 "topics": {
@@ -46,7 +43,7 @@
                     "required": ["topicId", "title", "understandSpec", "signOffGate", "estimatedMinutes", "epistemicType", "recommendedWidget", "prerequisiteTopicIds"],
                     "additionalProperties": false,
                     "properties": {
-                      "topicId": { "type": "string", "pattern": "^topic\\.[0-9]+(\\.[0-9]+)+$" },
+                      "topicId": { "type": "string", "pattern": "^topic\\.[0-9]+\\.[0-9]+\\.[a-z0-9][a-z0-9.-]*$" },
                       "title": { "type": "string" },
                       "understandSpec": { "type": "string" },
                       "signOffGate": { "type": "string" },
@@ -61,11 +58,23 @@
                       },
                       "prerequisiteTopicIds": {
                         "type": "array",
-                        "items": { "type": "string", "pattern": "^topic\\.[0-9]+(\\.[0-9]+)+$" }
+                        "items": { "type": "string", "pattern": "^topic\\.[0-9]+\\.[0-9]+\\.[a-z0-9][a-z0-9.-]*$" }
                       },
                       "completed": { "type": "boolean", "default": false },
                       "isBridge": { "type": "boolean", "default": false },
-                      "bridgeForTopicId": { "type": ["string", "null"], "pattern": "^topic\\.[0-9]+(\\.[0-9]+)+$" }
+                      "bridgeForTopicId": { "type": ["string", "null"], "pattern": "^topic\\.[0-9]+\\.[0-9]+\\.[a-z0-9][a-z0-9.-]*$" },
+                      "misconception": {
+                        "type": "string",
+                        "description": "The most common wrong mental model learners bring to this topic."
+                      },
+                      "realWorldExample": {
+                        "type": "string",
+                        "description": "A concrete system, incident, or exam/interview scenario where this topic decides the outcome."
+                      },
+                      "calculator": {
+                        "type": "string",
+                        "description": "Name of a lesson_builder.py --calc calculator used to derive this topic's numbers."
+                      }
                     }
                   }
                 }
@@ -73,6 +82,31 @@
             }
           }
         }
+      }
+    },
+    "courseMeta": {
+      "type": "object",
+      "description": "Catalogue metadata carried from the starter pack (summary, category, audience, level, outcomes, prerequisites, syllabusAlignment).",
+      "properties": {
+        "summary": { "type": "string" },
+        "category": {
+          "type": "string",
+          "enum": ["cs-fundamentals", "software-engineering", "data-and-ai", "product"]
+        },
+        "audience": { "type": "string" },
+        "level": {
+          "type": "string",
+          "enum": ["beginner", "intermediate", "advanced"]
+        },
+        "outcomes": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "prerequisites": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "syllabusAlignment": { "type": "string" }
       }
     }
   }

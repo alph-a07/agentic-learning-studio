@@ -5,14 +5,14 @@
 # and the 7-command mechanical CLI (`als`) across AI coding agents.
 #
 # Usage:
-#   curl -fsSL https://raw.githubusercontent.com/alph-a07/system-design-studio/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/alph-a07/agentic-learning-studio/main/install.sh | bash
 #   ./install.sh [--theme <theme>] [--notes <true|false>] [--notes-structure <mode>] [--defaults]
 
 set -e
 (set -o pipefail) 2>/dev/null && set -o pipefail || true
 
-REPO_URL="https://github.com/alph-a07/system-design-studio.git"
-ARCHIVE_URL="https://github.com/alph-a07/system-design-studio/archive/refs/heads/main.tar.gz"
+REPO_URL="${ALS_REPO_URL:-https://github.com/alph-a07/agentic-learning-studio.git}"
+ARCHIVE_URL="${ALS_ARCHIVE_URL:-https://github.com/alph-a07/agentic-learning-studio/archive/refs/heads/main.tar.gz}"
 SKILL_NAME="als"
 
 echo "=========================================================="
@@ -336,6 +336,17 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
+# GitHub names the archive's top folder after the repo, which changes on renames.
+find_archive_root() {
+  for d in "$1"/*/; do
+    if [ -f "${d}skills/$SKILL_NAME/SKILL.md" ]; then
+      printf '%s' "${d%/}"
+      return 0
+    fi
+  done
+  return 1
+}
+
 SOURCE_ROOT=""
 SOURCE_SKILLS_DIR=""
 SOURCE_AGENTS_DIR=""
@@ -356,12 +367,12 @@ else
     echo "📥 Fetching Agentic Learning Studio from GitHub via curl & tar..."
     mkdir -p "$TEMP_DIR/archive"
     curl -fsSL "$ARCHIVE_URL" | tar -xz -C "$TEMP_DIR/archive"
-    SOURCE_ROOT="$TEMP_DIR/archive/system-design-studio-main"
+    SOURCE_ROOT="$(find_archive_root "$TEMP_DIR/archive")"
   elif command -v wget >/dev/null 2>&1 && command -v tar >/dev/null 2>&1; then
     echo "📥 Fetching Agentic Learning Studio from GitHub via wget & tar..."
     mkdir -p "$TEMP_DIR/archive"
     wget -qO- "$ARCHIVE_URL" | tar -xz -C "$TEMP_DIR/archive"
-    SOURCE_ROOT="$TEMP_DIR/archive/system-design-studio-main"
+    SOURCE_ROOT="$(find_archive_root "$TEMP_DIR/archive")"
   else
     echo "❌ Error: git, curl, or wget with tar is required to install Agentic Learning Studio." >&2
     exit 1

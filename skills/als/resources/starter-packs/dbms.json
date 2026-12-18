@@ -1,0 +1,1107 @@
+{
+  "courseTitle": "Database Management Systems",
+  "domainPack": "dbms",
+  "summary": "ER modelling, SQL, normalisation, indexing, transactions and recovery, worked the way exam questions are set.",
+  "category": "cs-fundamentals",
+  "level": "intermediate",
+  "audience": "CS undergraduates taking a DBMS course or preparing for GATE CS and placements, and developers who write SQL but never learned the theory",
+  "outcomes": [
+    "Design an ER model from requirements and map it to a minimal set of relations with correct primary and foreign keys",
+    "Write and predict by hand SQL with outer joins, NULLs, correlated subqueries, GROUP BY/HAVING and window functions",
+    "Find candidate keys and canonical covers, determine the highest normal form and decompose losslessly into 3NF or BCNF",
+    "Compute B+ tree order and height, index block accesses, and sort and join costs in block transfers",
+    "Test schedules for conflict and view serializability and recoverability, and trace 2PL, timestamp ordering and log-based recovery",
+    "Choose isolation levels, indexes and NoSQL or sharded designs by naming the anomaly or cost each choice accepts"
+  ],
+  "prerequisites": [
+    "Programming in any language",
+    "Sets, relations and predicate logic from discrete mathematics",
+    "Basic data structures (trees, hashing) and Big-O notation"
+  ],
+  "syllabusAlignment": "Core undergraduate DBMS course. Silberschatz-Korth-Sudarshan, Database System Concepts (6th ed.): Ch. 1-8 (introduction, relational model, SQL, formal query languages, E-R model, relational design) and Ch. 10-16 (storage, indexing and hashing, query processing and optimisation, transactions, concurrency control, recovery). Elmasri-Navathe, Fundamentals of Database Systems (7th ed.): Ch. 1-9 (concepts, ER/EER, relational model, SQL, algebra and calculus, ER-to-relational mapping), Ch. 14-15 (normalisation), Ch. 16-22 (files, hashing, indexing, query processing, transactions, concurrency, recovery) and Ch. 24 (NoSQL). Covers the whole GATE CS Databases syllabus: ER model; relational algebra, tuple calculus and SQL; integrity constraints and normal forms; file organisation and indexing (B and B+ trees); transactions and concurrency control. Query optimisation, recovery and NoSQL follow the university syllabus beyond GATE.",
+  "totalEstimatedMinutes": 1970,
+  "tiers": [
+    {
+      "tierNumber": 1,
+      "title": "Database Systems and Conceptual Design",
+      "description": "Starts from why organisations move off flat files, then teaches the ER model and the mapping rules that turn an ER diagram into tables, so later tiers have a concrete schema to query and normalise.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "1.1",
+          "title": "Why a DBMS: Architecture and Data Independence",
+          "description": "Contrasts file-processing systems with a DBMS, then introduces the ANSI/SPARC three-level architecture and the components every query passes through on its way to disk.",
+          "topics": [
+            {
+              "topicId": "topic.1.1.file-systems-vs-dbms",
+              "title": "File Systems vs a DBMS",
+              "understandSpec": "What goes wrong when each application keeps data in its own files: redundancy and inconsistency, a new program for every new question, integrity rules buried in code, no atomic multi-file updates, unsafe concurrent access and coarse security; and which of these a DBMS fixes by centralising schema, constraints, transactions and access control.",
+              "signOffGate": "Given a college that keeps fees in one CSV per department and hostel allotments in another, list four concrete failures (e.g. a student's address differing across files, two clerks allotting the same room) and map each to the DBMS feature that prevents it.",
+              "misconception": "A DBMS is just a faster way to store files. Its value is declarative querying, enforced constraints, concurrency control and crash recovery; raw read/write speed can be lower than a flat file.",
+              "realWorldExample": "SQLite's own documentation says it competes with fopen(), not with client/server databases: browsers and phone apps embed it instead of ad hoc files precisely to get atomic commits and queries.",
+              "estimatedMinutes": 20,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "none-calm-reader",
+              "prerequisiteTopicIds": []
+            },
+            {
+              "topicId": "topic.1.1.three-schema-architecture",
+              "title": "Three-Schema Architecture and Data Independence",
+              "understandSpec": "The ANSI/SPARC split into external (user views), conceptual (logical schema) and internal (physical storage) levels, the mappings between them, and why physical data independence is easy to achieve while logical data independence is only partial: adding or splitting tables can still break applications.",
+              "signOffGate": "Classify each change as needing physical or logical data independence and name the mapping that absorbs it: adding a B+ tree index, moving a table to SSD, splitting EMPLOYEE into two tables, adding a column, renaming a column hidden behind a view.",
+              "misconception": "Data independence means applications never change when the schema changes. Physical changes are hidden reliably, but logical changes are hidden only when a view can reproduce the old shape.",
+              "realWorldExample": "In PostgreSQL you can CREATE INDEX or move a table to another tablespace without touching application SQL; a code base full of SELECT * is the usual reason adding a column still breaks reports and ORMs.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.1.file-systems-vs-dbms"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.dbms-components-and-languages",
+              "title": "DBMS Structure, Catalog and Database Languages",
+              "understandSpec": "The components a statement passes through (DDL interpreter, DML compiler, query optimiser, execution engine, buffer, transaction and storage managers), the data dictionary that records schemas and constraints, and the split between DDL, DML, DCL and TCL and between procedural and declarative DML.",
+              "signOffGate": "Trace SELECT name FROM student WHERE dept = 'CSE' from the client to the disk, naming each DBMS component it touches and what the system catalog contributes at parse time and at plan time.",
+              "misconception": "SQL runs line by line in the order it is written. It is declarative: the parser and optimiser turn it into a plan the user never wrote, which is why the same query can run with very different plans.",
+              "realWorldExample": "PostgreSQL's backend is literally a parser, rewriter, planner and executor, and its catalog is queryable through pg_catalog and information_schema, which is what psql's \\d command reads.",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.1.three-schema-architecture"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "1.2",
+          "title": "The Entity-Relationship Model",
+          "description": "Builds the vocabulary of ER and EER diagrams: attribute kinds, relationship degree and cardinality, participation, weak entities and class hierarchies, using the university and company case studies.",
+          "topics": [
+            {
+              "topicId": "topic.1.2.entities-attributes-keys",
+              "title": "Entities, Attributes and Key Attributes",
+              "understandSpec": "Entity types vs entity sets, and the attribute kinds the ER model distinguishes: simple vs composite, single-valued vs multivalued, stored vs derived, and nullable; how a key attribute identifies each entity, and why deciding attribute versus separate entity is the first design choice.",
+              "signOffGate": "Draw the ER notation for STUDENT with roll number, name (first, last), several phone numbers, date of birth and age, labelling each attribute as key, composite, multivalued or derived, and justify whether Address should be an attribute or an entity.",
+              "misconception": "Every noun in the requirements becomes an entity. Nouns that only describe something else and have no attributes of their own, such as a phone number, are usually attributes.",
+              "realWorldExample": "Elmasri-Navathe's COMPANY database and Silberschatz's university schema are the standard case studies; storing Age instead of deriving it from DateOfBirth is the textbook value that silently goes stale.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.1.file-systems-vs-dbms"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.relationships-cardinality-participation",
+              "title": "Relationships, Cardinality Ratios and Participation",
+              "understandSpec": "Relationship types and their degree (unary, binary, ternary), role names in recursive relationships, cardinality ratios 1:1, 1:N and M:N, total vs partial participation, (min,max) notation, and why a ternary relationship is not generally equivalent to three binary ones.",
+              "signOffGate": "From 'every department has exactly one head; a professor heads at most one department; a professor may advise many students', draw both relationships with cardinality and participation, then restate them in (min,max) notation.",
+              "misconception": "Cardinality and participation are the same constraint. Cardinality bounds the maximum number of related entities; participation says whether the minimum is one (total) or zero (partial).",
+              "realWorldExample": "SUPPLY(supplier, part, project) is the classic ternary relationship: three binary relationships cannot record which supplier supplied which part to which project, a distinction exam questions test directly.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.2.entities-attributes-keys"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.weak-entity-sets",
+              "title": "Weak Entity Sets and Identifying Relationships",
+              "understandSpec": "Why some entities have no key of their own, how a weak entity is identified by its owner's key plus a partial key (discriminator) through an identifying relationship with total participation, and when to model a concept as weak versus giving it a surrogate key.",
+              "signOffGate": "Model DEPENDENT of EMPLOYEE and SECTION of COURSE as weak entities, mark the partial keys, double rectangles and identifying relationships, and state the primary key each will get in the relational schema.",
+              "misconception": "A weak entity is just one with few attributes. It is defined by existence dependence and identification through an owner: deleting the owner must delete it.",
+              "realWorldExample": "Loan PAYMENT numbered 1, 2, 3 within each loan and SECTION(sec_id, semester, year) within each course are the standard Silberschatz examples; GATE often asks the minimum number of tables when a weak entity is present.",
+              "estimatedMinutes": 20,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.2.relationships-cardinality-participation"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.specialisation-generalisation-aggregation",
+              "title": "Specialisation, Generalisation and Aggregation",
+              "understandSpec": "Top-down specialisation and bottom-up generalisation in the EER model, attribute inheritance, disjoint vs overlapping and total vs partial constraints on a hierarchy, and aggregation for treating a relationship as an entity so it can take part in another relationship.",
+              "signOffGate": "Design an EER hierarchy for PERSON, STUDENT, EMPLOYEE and TEACHING_ASSISTANT, choosing disjoint or overlapping and total or partial with a reason for each, then use aggregation so a reviewer can monitor a project-guide relationship.",
+              "misconception": "Specialisation and generalisation produce different schemas. They are two design directions that reach the same hierarchy; the disjointness and completeness constraints are what change its meaning.",
+              "realWorldExample": "An e-commerce catalogue where BOOK, LAPTOP and SHIRT specialise PRODUCT with different attributes is the everyday case; Elmasri-Navathe's EMPLOYEE split into SECRETARY, TECHNICIAN and ENGINEER is the textbook one.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.2.relationships-cardinality-participation"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "1.3",
+          "title": "From ER Diagrams to Relations",
+          "description": "Applies the ER-to-relational mapping algorithm step by step, including the minimum-table questions GATE asks and the four ways to store an inheritance hierarchy.",
+          "topics": [
+            {
+              "topicId": "topic.1.3.mapping-entities-and-attributes",
+              "title": "Mapping Entities, Weak Entities and Attributes",
+              "understandSpec": "The mapping steps for strong entities (key becomes primary key, composite attributes flattened), weak entities (owner key plus partial key, ON DELETE CASCADE), multivalued attributes (a separate relation keyed by owner key and value) and derived attributes (normally not stored).",
+              "signOffGate": "Convert EMPLOYEE(ssn, name{first, last}, phones{}, dob) with weak entity DEPENDENT(dep_name, relationship) into CREATE TABLE statements, underlining primary keys and declaring every foreign key.",
+              "misconception": "A multivalued attribute can be stored as a comma-separated column. That breaks 1NF, defeats indexes and constraints, and is exactly what the separate relation in the mapping avoids.",
+              "realWorldExample": "Storing tags as 'db,sql,gate' in one column is the anti-pattern Bill Karwin's SQL Antipatterns calls Jaywalking; the fix is the multivalued-attribute table from the ER mapping algorithm.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.2.weak-entity-sets"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.mapping-relationships-by-cardinality",
+              "title": "Mapping Relationships by Cardinality",
+              "understandSpec": "Where each relationship goes: 1:N as a foreign key on the N side, 1:1 as a foreign key on the total-participation side or a merged table, M:N and n-ary as a separate relation keyed by the participants' keys, with relationship attributes travelling along; and how these rules give the minimum table count.",
+              "signOffGate": "For entities E1, E2, E3, a 1:N relationship E1-E2 with total participation of E2, and an M:N relationship E2-E3 carrying an attribute, compute the minimum number of tables and list each table's key and foreign keys.",
+              "misconception": "Every relationship needs its own table. Only M:N and n-ary relationships do; 1:N and 1:1 collapse into a foreign key, which is why minimum-table answers are smaller than the count of diamonds plus rectangles.",
+              "realWorldExample": "GATE CS has repeatedly asked for the minimum number of relations for a given ER diagram; the enrolment table between students and courses in any university ERP is the M:N relation this rule produces.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.3.mapping-entities-and-attributes"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.mapping-specialisation-hierarchies",
+              "title": "Mapping Specialisation Hierarchies",
+              "understandSpec": "The Elmasri-Navathe options for a class hierarchy (superclass plus subclass tables, subclass tables only, one table with a type discriminator, one table with Boolean flags for overlap) and their trade-offs in NULLs, joins, enforcing subclass constraints and supporting overlapping or partial specialisation.",
+              "signOffGate": "For PAYMENT specialised into CARD, UPI and NET_BANKING (disjoint, total), pick a mapping, write the tables, and defend it against the single-table option on NULLs, query cost and enforcing type-specific NOT NULL columns.",
+              "misconception": "The subclass-tables-only option works for any hierarchy. It loses entities of a partial specialisation that belong to no subclass and duplicates rows for overlapping ones.",
+              "realWorldExample": "JPA/Hibernate exposes exactly this choice as InheritanceType.JOINED, SINGLE_TABLE and TABLE_PER_CLASS; Rails single-table inheritance is the discriminator-column option.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.2.specialisation-generalisation-aggregation",
+                "topic.1.3.mapping-relationships-by-cardinality"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 2,
+      "title": "The Relational Model and Formal Query Languages",
+      "description": "Defines relations, keys and integrity constraints precisely, then covers relational algebra and tuple calculus, the formal languages SQL is compiled into and that exam questions test directly.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "2.1",
+          "title": "Relations, Keys and Integrity",
+          "description": "Formal definitions of relation, schema and instance, the hierarchy of superkeys, candidate keys and primary keys, and how foreign keys and referential actions keep related tables consistent.",
+          "topics": [
+            {
+              "topicId": "topic.2.1.relations-tuples-domains",
+              "title": "Relations, Tuples, Domains and Schemas",
+              "understandSpec": "Codd's relational model: a relation as a set of tuples over a schema of attributes with atomic domains, why tuple and attribute order carry no meaning, what NULL represents, and the gap between this set-based model and SQL tables, which allow duplicate rows.",
+              "signOffGate": "Given a table with a duplicated row, a column holding a list of phone numbers, and a meaning that depends on row order, identify each place it violates the formal definition of a relation and rewrite it so it does not.",
+              "misconception": "A relation is just a table. A formal relation has no duplicate tuples and no row order; SQL tables are bags, which is why DISTINCT and ORDER BY have to exist.",
+              "realWorldExample": "Codd's 1970 CACM paper 'A Relational Model of Data for Large Shared Data Banks' introduced the model; IBM's System R prototype and Oracle were among the first systems built on it.",
+              "estimatedMinutes": 20,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "none-calm-reader",
+              "prerequisiteTopicIds": [
+                "topic.1.1.file-systems-vs-dbms"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.superkeys-candidate-primary-keys",
+              "title": "Superkeys, Candidate Keys and Primary Keys",
+              "understandSpec": "A superkey uniquely identifies tuples, a candidate key is a minimal superkey, the primary key is the candidate the designer picks and the rest are alternate keys; why keys follow from the meaning of the data rather than the current rows, and how natural and surrogate keys trade meaning for stability.",
+              "signOffGate": "For STUDENT(roll_no, email, aadhaar, name, dept) with roll_no, email and aadhaar each unique, list three superkeys and all candidate keys, choose a primary key with a reason, and count the superkeys of an n-attribute relation whose only key is one attribute.",
+              "misconception": "If no two rows currently share a value, that column is a key. Keys come from real-world rules; a sample instance can refute a key but never prove one.",
+              "realWorldExample": "GATE asks for the number of superkeys given the candidate keys (2^(n-1) for a single-attribute key); production schemas often use surrogate BIGSERIAL or UUID keys because natural keys such as email addresses change.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "none-calm-reader",
+              "prerequisiteTopicIds": [
+                "topic.2.1.relations-tuples-domains"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.integrity-constraints-foreign-keys",
+              "title": "Integrity Constraints and Referential Actions",
+              "understandSpec": "Domain, NOT NULL, key, entity integrity (no NULL in a primary key) and referential integrity; what a foreign key guarantees, how ON DELETE/UPDATE CASCADE, SET NULL, SET DEFAULT and RESTRICT respond to a violating change, and why a foreign key may be NULL while a primary key may not.",
+              "signOffGate": "Given DEPT(dno) and EMP(eno, dno REFERENCES DEPT ON DELETE SET NULL), predict the result of deleting a department that has employees and of inserting an employee with dno 99, then repeat both under CASCADE and RESTRICT.",
+              "misconception": "A foreign key must reference the primary key and can never be NULL. It may reference any UNIQUE candidate key, and NULL is allowed unless the column is also declared NOT NULL.",
+              "realWorldExample": "MySQL's MyISAM engine parses FOREIGN KEY clauses but does not enforce them, so orphaned rows were common in older MySQL applications until InnoDB became the default engine in MySQL 5.5.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.2.1.superkeys-candidate-primary-keys"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "2.2",
+          "title": "Relational Algebra and Calculus",
+          "description": "The operators σ, π, ρ, set operations, joins and division composed into query trees, and tuple relational calculus as the declarative counterpart with its safety condition.",
+          "topics": [
+            {
+              "topicId": "topic.2.2.select-project-rename-set-ops",
+              "title": "Selection, Projection, Rename and Set Operations",
+              "understandSpec": "The unary operators σ, π and ρ, the set operators ∪, ∩ and − with their union-compatibility requirement, and Cartesian product; why π removes duplicates in the algebra, why ∩ is derivable as r − (r − s), and how operators compose into a query tree.",
+              "signOffGate": "On instructor(ID, name, dept, salary) and teaches(ID, course_id), write algebra for the names of Physics instructors earning over 90000 and the IDs of instructors who teach nothing, then run both in a relational algebra evaluator.",
+              "misconception": "Projection and selection commute freely. Pushing π below σ is valid only when the projection list keeps every attribute the selection condition uses.",
+              "realWorldExample": "Every SQL query is parsed into a relational algebra tree before optimisation; GATE CS regularly asks for the meaning or output size of a short σ/π/− expression, and the RelaX web tool runs such expressions directly.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.2.1.relations-tuples-domains"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.joins-in-relational-algebra",
+              "title": "Theta, Equi, Natural and Outer Joins",
+              "understandSpec": "Joins as selection over a Cartesian product: theta join, equijoin, natural join on all common attributes (a Cartesian product when there are none), and left, right and full outer joins that pad unmatched tuples with NULLs; plus the minimum and maximum result sizes of each.",
+              "signOffGate": "For R(A,B) = {(1,a),(2,b),(3,c)} and S(B,C) = {(a,x),(a,y),(d,z)}, compute R ⋈ S, R ⟕ S, R ⟖ S and R ⟗ S, then state the minimum and maximum size of R ⋈ S for |R| = m and |S| = n.",
+              "misconception": "A natural join always shrinks the result. With no common attributes it degenerates into a Cartesian product of m times n tuples.",
+              "realWorldExample": "SQL's NATURAL JOIN matches every same-named column, so adding a column such as updated_at to two tables silently changes the result; many style guides ban NATURAL JOIN for that reason.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.2.select-project-rename-set-ops"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.division-operator",
+              "title": "The Division Operator and 'For All' Queries",
+              "understandSpec": "Why r ÷ s answers universally quantified questions such as 'students who took every course in a set', its definition from basic operators, π_{R−S}(r) − π_{R−S}((π_{R−S}(r) × s) − r), and why an empty divisor makes every candidate qualify.",
+              "signOffGate": "Given takes(sid, cid) and the set of CS core courses, derive the sids that took all of them using ÷, then rewrite the query with only π, × and −, tracing the intermediate relation of 'missing' pairs.",
+              "misconception": "Division is just a join followed by a count. Counting works only if duplicates and courses outside the divisor set are excluded; the set-difference form states 'no missing pair' exactly.",
+              "realWorldExample": "'Find sailors who have reserved all boats' from Ramakrishnan-Gehrke and 'students who took all Biology courses' from Silberschatz are the canonical division problems, and GATE asks the same pattern.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.2.joins-in-relational-algebra"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.tuple-relational-calculus",
+              "title": "Tuple Relational Calculus and Safe Expressions",
+              "understandSpec": "Declarative queries of the form {t | P(t)} with ∃ and ∀ over tuple variables, translating between TRC, relational algebra and SQL, why unsafe expressions such as {t | ¬(t ∈ r)} describe infinite results, and Codd's theorem that safe TRC and relational algebra are equally expressive.",
+              "signOffGate": "Write TRC for 'instructors who teach at least one course' and 'instructors who teach every Comp. Sci. course', then translate the second into algebra using ÷ and into SQL using NOT EXISTS with EXCEPT.",
+              "misconception": "Relational calculus is a different, more powerful language than the algebra. Safe calculus and the algebra express exactly the same queries; calculus states what, the algebra states how.",
+              "realWorldExample": "SQL's EXISTS and NOT EXISTS descend directly from ∃ and ¬∃ in Codd's calculus; GATE CS papers frequently ask which of several TRC expressions matches an English query.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "none-calm-reader",
+              "prerequisiteTopicIds": [
+                "topic.2.2.division-operator"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 3,
+      "title": "SQL in Depth",
+      "description": "Turns the formal languages into working SQL on a real engine, from DDL and joins to NULL logic, correlated subqueries, window functions and triggers, with the edge cases that decide exam and interview answers.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "3.1",
+          "title": "Core SQL: Definition, Retrieval and Aggregation",
+          "description": "Schema definition with constraints, the logical evaluation order of SELECT, inner, outer and self joins, three-valued logic and GROUP BY/HAVING, written and run against the university schema.",
+          "topics": [
+            {
+              "topicId": "topic.3.1.ddl-types-constraints",
+              "title": "DDL: Tables, Data Types and Declarative Constraints",
+              "understandSpec": "CREATE, ALTER and DROP TABLE; choosing types (INTEGER, NUMERIC vs FLOAT for money, VARCHAR, DATE and TIMESTAMP); declaring PRIMARY KEY, UNIQUE, NOT NULL, CHECK, DEFAULT and FOREIGN KEY; and how DROP, TRUNCATE and DELETE differ.",
+              "signOffGate": "Write DDL for the university schema's department, instructor and course tables with all keys, a CHECK that salary > 29000 and a foreign key with a suitable ON DELETE action, then add a column with ALTER TABLE without losing data.",
+              "misconception": "FLOAT is fine for money because it has many digits. Binary floating point cannot represent 0.10 exactly, so sums drift; NUMERIC/DECIMAL stores exact decimal values.",
+              "realWorldExample": "MySQL accepted CHECK constraints in DDL but silently ignored them until 8.0.16, so applications relying on them stored invalid rows; PostgreSQL enforces CHECK on every insert and update.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.2.1.integrity-constraints-foreign-keys"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.select-semantics-evaluation-order",
+              "title": "SELECT Semantics and Logical Evaluation Order",
+              "understandSpec": "The logical order FROM, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, LIMIT; SQL's bag semantics and when DISTINCT is needed; why a SELECT alias cannot be used in WHERE; and INSERT, UPDATE and DELETE as set-at-a-time operations.",
+              "signOffGate": "Predict which of these fail or return duplicates, and why: SELECT dept FROM instructor; SELECT salary*1.1 AS s FROM instructor WHERE s > 100000; UPDATE instructor SET salary = salary*1.05 WHERE salary < (SELECT AVG(salary) FROM instructor).",
+              "misconception": "SQL executes in the order it is written, starting with SELECT. Logically FROM and WHERE come first, which is why WHERE cannot see SELECT aliases and why LIMIT without ORDER BY returns arbitrary rows.",
+              "realWorldExample": "Silberschatz's 'raise salaries below the average' UPDATE shows set-at-a-time semantics (the average is computed before any row changes); MySQL rejects it with error 1093 unless the subquery is wrapped in a derived table.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.1.ddl-types-constraints",
+                "topic.2.2.select-project-rename-set-ops"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.sql-joins-inner-outer-self",
+              "title": "Inner, Outer and Self Joins in SQL",
+              "understandSpec": "JOIN ... ON vs USING vs NATURAL JOIN, LEFT, RIGHT and FULL OUTER JOIN and which rows each preserves, self-joins with table aliases for hierarchies, and the trap where a WHERE predicate on the right-hand table turns a LEFT JOIN back into an inner join.",
+              "signOffGate": "Write queries for every course with its instructor (NULL if unassigned) and for employees earning more than their manager using a self-join on emp(id, name, salary, manager_id); then fix a LEFT JOIN whose WHERE r.year = 2024 drops unmatched rows.",
+              "misconception": "A condition means the same in ON and in WHERE for an outer join. In ON it decides which rows match; in WHERE it filters after NULL padding and discards the preserved rows.",
+              "realWorldExample": "'Employees Earning More Than Their Managers' is LeetCode 181 and a standard placement-interview self-join; the ON-versus-WHERE outer-join bug is a common cause of missing rows in reporting dashboards.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.1.select-semantics-evaluation-order",
+                "topic.2.2.joins-in-relational-algebra"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.null-three-valued-logic",
+              "title": "NULL Semantics and Three-Valued Logic",
+              "understandSpec": "NULL as unknown or inapplicable, comparisons that yield UNKNOWN, the AND/OR/NOT truth tables over TRUE, FALSE and UNKNOWN, WHERE keeping only TRUE rows, IS NULL vs = NULL, aggregates ignoring NULLs while COUNT(*) does not, and COALESCE.",
+              "signOffGate": "For salaries {100, NULL, 300}, compute COUNT(*), COUNT(salary), AVG(salary) and SUM(salary), and list the rows returned by WHERE salary <> 100 and by WHERE NOT (salary > 200), writing the truth value for each row.",
+              "misconception": "WHERE x <> 5 returns every row where x is not 5. Rows with x NULL evaluate to UNKNOWN and are dropped, so they appear in neither x = 5 nor x <> 5.",
+              "realWorldExample": "Oracle treats the empty string as NULL, so code comparing '' = '' behaves differently from PostgreSQL or MySQL when ported; GATE questions on aggregate results over columns with NULLs recur.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.1.select-semantics-evaluation-order"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.group-by-having",
+              "title": "Aggregation with GROUP BY and HAVING",
+              "understandSpec": "How GROUP BY partitions rows, why every non-aggregated SELECT column must be a grouping column, WHERE filtering rows before grouping versus HAVING filtering groups after, COUNT(DISTINCT), and why an aggregate without GROUP BY over an empty table still returns one row.",
+              "signOffGate": "Write a query for departments whose average salary exceeds 80000 counting only instructors hired after 2020, then show why moving the hire-date filter into HAVING fails and what SELECT dept, name, AVG(salary) ... GROUP BY dept does in PostgreSQL.",
+              "misconception": "HAVING is just a WHERE that can go anywhere. HAVING runs after grouping and may reference only grouping columns or aggregates; row filters belong in WHERE so fewer rows are grouped.",
+              "realWorldExample": "MySQL before 5.7.5 allowed non-grouped columns in SELECT and returned an arbitrary value from each group; turning ONLY_FULL_GROUP_BY on by default broke many legacy queries that depended on it.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.1.null-three-valued-logic"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "3.2",
+          "title": "Advanced SQL: Subqueries, Views, Windows and Triggers",
+          "description": "Nested and correlated subqueries, the EXISTS/IN/NOT IN distinctions, views and materialised views, window functions for ranking and running totals, and cross-table rules enforced with triggers.",
+          "topics": [
+            {
+              "topicId": "topic.3.2.nested-and-correlated-subqueries",
+              "title": "Nested and Correlated Subqueries",
+              "understandSpec": "Scalar, row and table subqueries in WHERE, FROM and SELECT; IN, ANY and ALL semantics (> ALL over an empty set is true); and correlated subqueries that reference the outer row and are logically re-evaluated per outer tuple, versus uncorrelated ones evaluated once.",
+              "signOffGate": "Write 'instructors earning more than their department's average' as a correlated subquery and as a join with a grouped derived table, then predict the result of salary > ALL (SELECT salary FROM instructor WHERE dept = 'None') when no rows match.",
+              "misconception": "A correlated subquery always runs once per outer row, so it is always slow. That is its logical meaning; optimisers routinely decorrelate it into a join or semi-join.",
+              "realWorldExample": "'Second Highest Salary' (LeetCode 176) is usually solved with SELECT MAX(salary) ... WHERE salary < (SELECT MAX(salary) ...), a staple of placement interviews.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.1.group-by-having"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.exists-in-not-in",
+              "title": "EXISTS vs IN and the NOT IN NULL Trap",
+              "understandSpec": "EXISTS tests whether a correlated subquery returns any row, IN compares against a value list, and both become semi-joins. The asymmetry is in negation: NOT IN returns no rows if the subquery yields a NULL, while NOT EXISTS behaves as expected. Also relational division with double NOT EXISTS.",
+              "signOffGate": "Given orders(customer_id) containing a NULL, predict the output of SELECT * FROM customers WHERE id NOT IN (SELECT customer_id FROM orders), rewrite it with NOT EXISTS, then write 'students who took all CS courses' with double NOT EXISTS.",
+              "misconception": "NOT IN and NOT EXISTS are interchangeable. With a NULL in the subquery, x NOT IN (...) is UNKNOWN for every x, so the NOT IN query silently returns nothing.",
+              "realWorldExample": "The PostgreSQL wiki page 'Don't Do This' lists NOT IN with a subquery as a trap for exactly this NULL behaviour and recommends NOT EXISTS instead.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.2.nested-and-correlated-subqueries",
+                "topic.2.2.tuple-relational-calculus"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.views-and-materialised-views",
+              "title": "Views, Updatable Views and Materialised Views",
+              "understandSpec": "Views as stored queries expanded at query time, their role in logical data independence and access control, when a view is updatable (one base table, no aggregates, DISTINCT or GROUP BY), WITH CHECK OPTION, and materialised views that store results and must be refreshed.",
+              "signOffGate": "Create a view of CSE students that hides their fees, decide which of three views (a single-table filter, a join, a GROUP BY) accepts an INSERT, and write a row that WITH CHECK OPTION would reject.",
+              "misconception": "A view stores a copy of the data. An ordinary view stores only its query and always reflects the base tables; only a materialised view holds data, and it is stale until refreshed.",
+              "realWorldExample": "PostgreSQL materialised views need REFRESH MATERIALIZED VIEW, with CONCURRENTLY and a unique index to avoid blocking readers; Oracle can fast-refresh them incrementally using materialised view logs.",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.1.select-semantics-evaluation-order",
+                "topic.1.1.three-schema-architecture"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.window-functions",
+              "title": "Window Functions",
+              "understandSpec": "OVER (PARTITION BY ... ORDER BY ...) computes a per-row result across related rows without collapsing them: ROW_NUMBER, RANK and DENSE_RANK and how they treat ties, LAG and LEAD, running totals with frame clauses, and why window results cannot be filtered in the same query's WHERE.",
+              "signOffGate": "For salaries 90, 80, 80, 70 in one department, write the ROW_NUMBER, RANK and DENSE_RANK columns, then write a query returning the top two distinct salaries per department and one computing a 7-day running sum of daily sales.",
+              "misconception": "Window functions are GROUP BY with different syntax. GROUP BY collapses each group to one row, while a window function keeps every row and adds a computed column.",
+              "realWorldExample": "LeetCode 185 'Department Top Three Salaries' is a standard DENSE_RANK problem; MySQL gained window functions only in 8.0, so older code used correlated subqueries for the same result.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.1.group-by-having"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.assertions-and-triggers",
+              "title": "Assertions and Triggers",
+              "understandSpec": "Rules that span rows or tables: SQL assertions (in the standard, rarely implemented), row-level vs statement-level BEFORE and AFTER triggers with OLD and NEW, typical uses such as audit logs and maintaining derived values, and why cascading or recursive triggers make behaviour hard to reason about.",
+              "signOffGate": "Write a PostgreSQL trigger that records every salary change in salary_audit(emp_id, old_salary, new_salary, changed_at), then state why 'a department's total salary cannot exceed its budget' needs a trigger rather than a CHECK.",
+              "misconception": "A CHECK constraint can enforce any business rule. CHECK sees only the current row; rules involving other rows or tables need a trigger, an assertion or application logic.",
+              "realWorldExample": "CREATE ASSERTION is part of the SQL standard, yet PostgreSQL, MySQL and Oracle do not implement it; audit-trail triggers are the common workaround in banking and ERP schemas.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.1.ddl-types-constraints"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 4,
+      "title": "Relational Database Design and Normalisation",
+      "description": "Gives the theory for judging a schema: functional dependencies, closures, keys and canonical covers, normal forms from 1NF to 4NF, and decomposition algorithms with their lossless-join and dependency-preservation guarantees.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "4.1",
+          "title": "Functional Dependencies",
+          "description": "From update anomalies to FDs, Armstrong's axioms, attribute closure, systematic candidate-key finding and minimal covers: the calculations underneath every normal-form question.",
+          "topics": [
+            {
+              "topicId": "topic.4.1.anomalies-and-functional-dependencies",
+              "title": "Redundancy, Update Anomalies and Functional Dependencies",
+              "understandSpec": "How a badly grouped schema causes insertion, deletion and modification anomalies, the definition of a functional dependency X → Y (tuples agreeing on X agree on Y), trivial vs non-trivial FDs, and why FDs come from the meaning of the data rather than from one table instance.",
+              "signOffGate": "For STUDENT_COURSE(roll, name, dept, hod, course, grade), show one insertion, one deletion and one update anomaly, list the FDs the semantics imply, and identify which FDs a given four-row instance rules out.",
+              "misconception": "An FD holds if the current rows satisfy it. An instance can disprove an FD, but only the application's rules can establish one.",
+              "realWorldExample": "A sales sheet that repeats the customer's address on every order row shows all three anomalies; GATE regularly gives a table instance and asks which FDs it can or cannot satisfy.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.2.1.superkeys-candidate-primary-keys"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.armstrong-axioms-attribute-closure",
+              "title": "Armstrong's Axioms and Attribute Closure",
+              "understandSpec": "Reflexivity, augmentation and transitivity as sound and complete rules for deriving FDs, the derived union, decomposition and pseudotransitivity rules, and the attribute-closure algorithm X⁺, which decides whether X → Y follows from F and whether X is a superkey in polynomial time.",
+              "signOffGate": "For R(A,B,C,D,E) with F = {A → B, B → C, CD → E}, compute {A}⁺ and {A,D}⁺ step by step, decide whether AD is a superkey, and derive AD → E using only Armstrong's axioms.",
+              "misconception": "From AB → C you can conclude A → C and B → C. The decomposition rule splits right-hand sides only; a left-hand side can never be split.",
+              "realWorldExample": "Attribute closure is the workhorse behind every GATE key and normal-form question, and schema-design tools run the same algorithm to check whether a proposed key really determines the whole relation.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.1.anomalies-and-functional-dependencies"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.finding-candidate-keys",
+              "title": "Finding All Candidate Keys",
+              "understandSpec": "A systematic method: attributes never on a right-hand side belong to every key, attributes only on right-hand sides belong to none, then grow the core with closures; identifying prime attributes; and why the number of candidate keys can be exponential in the number of attributes.",
+              "signOffGate": "For R(A,B,C,D) with F = {AB → C, C → D, D → A}, find every candidate key using closures, list the prime attributes, and check your answer with the normal_form calculator.",
+              "misconception": "A relation has one candidate key, the first one you find. Cycles such as C → D → A create several keys, and missing one changes which attributes are prime and hence the 3NF verdict.",
+              "realWorldExample": "GATE CS has asked several times for the number of candidate keys of a relation with cyclic FDs; getting the prime attributes wrong is the usual reason 3NF answers are marked wrong.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.1.armstrong-axioms-attribute-closure"
+              ],
+              "calculator": "normal_form"
+            },
+            {
+              "topicId": "topic.4.1.canonical-cover",
+              "title": "Canonical Cover and Equivalence of FD Sets",
+              "understandSpec": "Computing a minimal (canonical) cover: split right-hand sides, remove extraneous left-side attributes by closure, then drop redundant FDs; why the result is not unique; and testing whether two FD sets F and G are equivalent by checking that each is implied by the other.",
+              "signOffGate": "Compute a canonical cover of F = {A → BC, B → C, A → B, AB → C} for R(A,B,C), showing each extraneous attribute and redundant FD removed, then decide whether F is equivalent to G = {A → B, B → C}.",
+              "misconception": "An FD can be dropped whenever its right side appears in another FD. It is redundant only if the remaining FDs imply it, which must be checked with a closure each time.",
+              "realWorldExample": "Silberschatz uses this F to illustrate canonical covers; 3NF synthesis in every textbook starts from a canonical cover, so a wrong cover yields extra or missing tables.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.1.armstrong-axioms-attribute-closure"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "4.2",
+          "title": "Normal Forms",
+          "description": "1NF, 2NF, 3NF, BCNF and 4NF defined precisely, each with the dependency it forbids, the redundancy it removes and the example that separates it from the next form.",
+          "topics": [
+            {
+              "topicId": "topic.4.2.first-and-second-normal-form",
+              "title": "First and Second Normal Form",
+              "understandSpec": "1NF as atomic values with no repeating groups, 2NF as no partial dependency of a non-prime attribute on part of a candidate key, why a relation whose candidate keys are all single attributes is automatically in 2NF, and the decomposition that removes a partial dependency.",
+              "signOffGate": "For ENROL(roll, course, student_name, credits, grade) with roll → student_name, course → credits and {roll, course} → grade, identify each partial dependency, decompose to 2NF, and confirm the verdict with the normal_form calculator.",
+              "misconception": "2NF removes all redundancy that depends on the key. It removes only partial dependencies on a composite key; transitive dependencies can remain.",
+              "realWorldExample": "Storing items as 'pen, notebook' in one orders column is the everyday 1NF violation; PostgreSQL array and JSONB columns reopen the same atomicity debate in practice.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.1.finding-candidate-keys"
+              ],
+              "calculator": "normal_form"
+            },
+            {
+              "topicId": "topic.4.2.third-normal-form",
+              "title": "Third Normal Form and Transitive Dependencies",
+              "understandSpec": "3NF stated two ways: no transitive dependency of a non-prime attribute on a key, and Zaniolo's test that for every non-trivial X → A either X is a superkey or A is prime; why the prime-attribute clause exists, and what redundancy 3NF still allows.",
+              "signOffGate": "For R(A,B,C,D) with F = {A → B, B → C, C → D}, find the key, show R is in 2NF but not 3NF, decompose it into 3NF relations, and verify each fragment with the normal_form calculator.",
+              "misconception": "A relation is in 3NF once every non-key attribute depends on the key. It must depend on the key directly; A → B → C makes C transitively dependent and violates 3NF.",
+              "realWorldExample": "EMP(emp_id, dept_id, dept_name), repeating the department name for every employee, is the standard transitive dependency; most OLTP schemas treat 3NF as the practical default.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.2.first-and-second-normal-form"
+              ],
+              "calculator": "normal_form"
+            },
+            {
+              "topicId": "topic.4.2.boyce-codd-normal-form",
+              "title": "Boyce-Codd Normal Form and 3NF vs BCNF",
+              "understandSpec": "BCNF requires the left side of every non-trivial FD to be a superkey; it differs from 3NF only when overlapping candidate keys make a dependent attribute prime. The trade-off: BCNF removes that redundancy but may be unreachable without losing a dependency.",
+              "signOffGate": "For R(student, course, instructor) with {student, course} → instructor and instructor → course, find both candidate keys, show R is in 3NF but not BCNF, and decompose to BCNF, naming the dependency that is lost.",
+              "misconception": "BCNF is always the right target because it is stricter. When decomposition loses a dependency, enforcing it needs a join or trigger on every update, so 3NF is often the better choice.",
+              "realWorldExample": "Student-course-instructor is the classic Silberschatz and Elmasri example of a relation in 3NF but not BCNF; GATE routinely asks for the highest normal form of a given relation.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.2.third-normal-form"
+              ],
+              "calculator": "normal_form"
+            },
+            {
+              "topicId": "topic.4.2.multivalued-dependencies-4nf",
+              "title": "Multivalued Dependencies and 4NF",
+              "understandSpec": "A multivalued dependency X ↠ Y says the set of Y values for an X is independent of the other attributes; why two independent multivalued facts in one relation force a cross product of rows, how 4NF removes non-trivial MVDs whose left side is not a superkey, and a brief look at join dependencies and 5NF.",
+              "signOffGate": "For COURSE_INFO(course, teacher, textbook) where teachers and textbooks are independent per course, write the rows needed when a course has 2 teachers and 3 books, identify the MVDs, and decompose into 4NF.",
+              "misconception": "A relation in BCNF has no redundancy left. BCNF considers only FDs; an all-key relation holding independent multivalued facts is in BCNF yet repeats values, which 4NF removes.",
+              "realWorldExample": "Elmasri-Navathe's EMP(Ename, Pname, Dname), mixing an employee's projects and dependents, is the standard MVD example; one table per independent fact is what every tagging or skills schema does.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.2.boyce-codd-normal-form"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "4.3",
+          "title": "Decomposition and Design Trade-offs",
+          "description": "Tests for lossless joins and dependency preservation, the 3NF synthesis and BCNF decomposition algorithms, and when to denormalise on purpose for read-heavy workloads.",
+          "topics": [
+            {
+              "topicId": "topic.4.3.lossless-join-decomposition",
+              "title": "Lossless-Join Decomposition",
+              "understandSpec": "Why a decomposition must let the natural join reproduce exactly the original relation, the binary test (R1 ∩ R2 → R1 or R1 ∩ R2 → R2 must follow from F), spurious tuples when it fails, and the tableau (chase) method for decompositions into more than two relations.",
+              "signOffGate": "For R(A,B,C,D,E) with F = {A → BC, CD → E, B → D, E → A}, test whether {(A,B,C), (A,D,E)} and {(A,B,C), (C,D,E)} are lossless, and construct spurious tuples for the one that is lossy.",
+              "misconception": "A lossy decomposition loses rows. It produces extra, spurious rows after the join; what is lost is the knowledge of which combinations were real.",
+              "realWorldExample": "Splitting a table on a non-key column during a refactor and rejoining it later is how reports start double-counting; GATE regularly asks whether a given decomposition is lossless.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.1.armstrong-axioms-attribute-closure"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.dependency-preservation",
+              "title": "Dependency-Preserving Decomposition",
+              "understandSpec": "A decomposition preserves dependencies when the FDs enforceable inside individual fragments together imply all of F, so constraints can be checked without joins; testing it with projected closures, and why losslessness and dependency preservation are independent properties.",
+              "signOffGate": "Show that splitting R(A,B,C) with F = {A → B, B → C, C → A} into (A,B) and (B,C) still preserves C → A, then show that splitting R(A,B,C) with F = {A → B, B → C} into (A,B) and (A,C) is lossless but loses B → C.",
+              "misconception": "A lossless decomposition keeps every constraint checkable locally. Losslessness concerns the data and preservation concerns the constraints; a decomposition can have either without the other.",
+              "realWorldExample": "When a dependency is not preserved, teams end up enforcing it with triggers that join fragments on every insert, the practical cost of forcing BCNF on relations like student-course-instructor.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.3.lossless-join-decomposition"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.3nf-synthesis-bcnf-decomposition-denormalisation",
+              "title": "3NF Synthesis, BCNF Decomposition and Denormalisation",
+              "understandSpec": "The 3NF synthesis algorithm (one relation per canonical-cover FD plus a key relation if needed), which is always lossless and dependency preserving; the BCNF decomposition algorithm, always lossless but not always preserving; and when deliberate denormalisation for read performance is worth the anomalies.",
+              "signOffGate": "Run 3NF synthesis on R(A,B,C,D,E) with F = {A → B, C → D, AC → E}, then decide whether a product catalogue read 1,000 times per write should store category_name redundantly, naming the anomaly you accept and how you contain it.",
+              "misconception": "Normalising to the highest normal form is always the goal. Normalisation trades write anomalies for joins; read-heavy analytics schemas such as star schemas denormalise on purpose.",
+              "realWorldExample": "Data warehouses built on Kimball's star schema keep wide denormalised dimension tables for fast aggregation while the OLTP source stays in 3NF; the ETL step translates between the two designs.",
+              "estimatedMinutes": 35,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.1.canonical-cover",
+                "topic.4.2.boyce-codd-normal-form",
+                "topic.4.3.dependency-preservation"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 5,
+      "title": "Storage, Indexing and Query Processing",
+      "description": "Moves below the logical schema to blocks, indexes and execution: how data sits on disk, how B+ trees and hash indexes find it, and how the engine evaluates and optimises a query in terms of block transfers.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "5.1",
+          "title": "File Organisation, Indexes and Hashing",
+          "description": "Blocking factors and file organisations, primary, clustering and secondary indexes, B-tree and B+ tree structure, order and splits, and static versus extendible hashing, all with block-access arithmetic.",
+          "topics": [
+            {
+              "topicId": "topic.5.1.records-blocks-file-organisation",
+              "title": "Records, Blocks and File Organisation",
+              "understandSpec": "How fixed- and variable-length records are packed into disk blocks (slotted pages), blocking factor bfr = ⌊B/R⌋ and spanned vs unspanned records, and the cost of search, insert and delete in heap, sorted and hashed files measured in block accesses.",
+              "signOffGate": "For 30,000 fixed-length 100-byte records in 1,024-byte blocks (unspanned), compute the blocking factor, the number of blocks, the average blocks read by a linear search on a key, and the blocks read by binary search on a sorted file.",
+              "misconception": "Disk cost is proportional to the number of records read. The unit of I/O is the block, so cost depends on how many blocks are touched, not how many records they hold.",
+              "realWorldExample": "PostgreSQL stores tables as unordered heaps of 8 KB slotted pages, while MySQL InnoDB stores rows inside a clustered B+ tree in primary-key order; the same query touches very different blocks on each.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.1.dbms-components-and-languages"
+              ],
+              "calculator": "bplus_tree"
+            },
+            {
+              "topicId": "topic.5.1.primary-clustering-secondary-indexes",
+              "title": "Primary, Clustering and Secondary Indexes",
+              "understandSpec": "Primary indexes on the ordering key (sparse), clustering indexes on a non-key ordering field, secondary indexes on any other field (dense, with an indirection level for duplicates), why a file has at most one primary or clustering index, and how multilevel indexes cut search to about log base fan-out of the index size.",
+              "signOffGate": "For the 3,000-block file of the previous topic with 15-byte index entries, compute the blocks of a primary index and the block accesses using binary search on it and using a multilevel index, then repeat for a dense secondary index on a non-ordering key.",
+              "misconception": "Dense indexes are always better because every record has an entry. A sparse primary index is far smaller and works because the file is sorted; a secondary index must be dense because the file is not.",
+              "realWorldExample": "In MySQL InnoDB the primary key is the clustered index and every secondary index entry stores the primary key, so a long primary key inflates every index on the table.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.5.1.records-blocks-file-organisation"
+              ]
+            },
+            {
+              "topicId": "topic.5.1.b-trees-and-b-plus-trees",
+              "title": "B-Trees and B+ Trees: Structure, Order and Height",
+              "understandSpec": "Balanced multiway search trees with one node per block: B-trees keep record pointers in every node, B+ trees keep them only in leaves, which are linked for range scans; computing the order from block, key and pointer sizes, the half-full occupancy rule, and why height stays small for millions of keys.",
+              "signOffGate": "With 512-byte blocks, 10-byte keys and 8-byte pointers, compute the order of a B+ tree internal node and of a leaf (key plus record pointer, plus one next-leaf pointer), then use bplus_tree to find the height for 1,000,000 records at 69% fill.",
+              "misconception": "A B+ tree is a binary search tree stored on disk. Each node holds hundreds of keys on a 4 KB page, so fan-out, not 2, sets the height; that is why a lookup costs three or four block reads.",
+              "realWorldExample": "B+ trees are the default index in PostgreSQL, InnoDB, SQL Server and Oracle; GATE frequently asks for the order of a B+ tree node given block, key and pointer sizes.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.5.1.primary-clustering-secondary-indexes"
+              ],
+              "calculator": "bplus_tree"
+            },
+            {
+              "topicId": "topic.5.1.b-plus-tree-insertion-deletion",
+              "title": "B+ Tree Insertion, Splits and Deletion",
+              "understandSpec": "Insertion that descends to a leaf and splits it when full, copying the middle key up, versus internal-node splits that move the key up; root splits as the only way height grows; and deletion with redistribution from a sibling or merging on underflow.",
+              "signOffGate": "Insert 10, 20, 30, 40, 50, 60, 70, 80 into an empty B+ tree whose nodes hold at most 3 keys, drawing the tree after every split and marking keys copied up versus moved up; then delete 40 and show the borrow or merge.",
+              "misconception": "A B+ tree grows by adding levels below the leaves. It grows only at the root, when a split propagates all the way up, which is why every leaf stays at the same depth.",
+              "realWorldExample": "Inserting ascending keys with 50/50 splits leaves most leaves half full; PostgreSQL's btree special-cases splits of the rightmost leaf to pack the left page to its fill factor, so serial IDs give dense indexes.",
+              "estimatedMinutes": 40,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.5.1.b-trees-and-b-plus-trees"
+              ]
+            },
+            {
+              "topicId": "topic.5.1.static-and-extendible-hashing",
+              "title": "Static and Extendible Hashing",
+              "understandSpec": "Static hashing with a fixed bucket count, overflow chains and degradation as data grows; extendible hashing with a directory of 2^d pointers, global and local depth, splitting only the overflowing bucket and doubling the directory only when its local depth equals the global depth; and why hash indexes cannot answer range queries.",
+              "signOffGate": "Trace an extendible hash index with bucket capacity 2, initial global depth 1 and low-order bits as hash values 0001, 0100, 1000, 1100, 0110, 1110 arrive, showing each bucket split, the local depths and every directory doubling.",
+              "misconception": "Extendible hashing rehashes the whole file when it grows. Only the overflowing bucket splits; the directory doubles by copying pointers, without moving other buckets' records.",
+              "realWorldExample": "PostgreSQL's hash index grows by splitting one bucket at a time and became crash-safe (WAL-logged) only in version 10; B+ trees stay the default because hashes cannot serve range predicates or ORDER BY.",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.5.1.primary-clustering-secondary-indexes"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "5.2",
+          "title": "Query Processing and Optimisation",
+          "description": "Cost models, selection and sorting algorithms, the four join algorithms with their block-transfer formulas, equivalence rules, cost-based join ordering and reading real EXPLAIN plans.",
+          "topics": [
+            {
+              "topicId": "topic.5.2.query-cost-and-selection-algorithms",
+              "title": "Query Cost Model and Selection Algorithms",
+              "understandSpec": "The parse, optimise, evaluate pipeline; cost measured in block transfers and seeks; selection algorithms (linear scan, binary search, primary-index equality, secondary-index equality and range, conjunctive selection by intersecting record-pointer sets) with their costs; and why a secondary index can lose to a full scan.",
+              "signOffGate": "For a 10,000-block relation with a height-3 secondary B+ tree index, estimate the cost of an equality selection returning 20 records and a range selection returning 20,000 records, via the index and via a linear scan, and pick the cheaper plan for each.",
+              "misconception": "If an index exists, the optimiser should always use it. A non-clustered index costs about one random block read per matching record, so above a few percent selectivity a sequential scan wins.",
+              "realWorldExample": "PostgreSQL's random_page_cost (default 4.0) versus seq_page_cost (1.0) encodes exactly this trade-off; lowering random_page_cost on SSDs is a common tuning step that makes index scans more attractive.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.5.1.primary-clustering-secondary-indexes",
+                "topic.2.2.select-project-rename-set-ops"
+              ]
+            },
+            {
+              "topicId": "topic.5.2.external-merge-sort",
+              "title": "External Merge Sort",
+              "understandSpec": "Sorting data larger than memory with M buffer blocks: create ⌈b/M⌉ sorted runs, then merge M − 1 runs at a time; the pass count ⌈log_{M−1}(b/M)⌉ and the resulting block-transfer cost, and why sorting underlies ORDER BY, GROUP BY, DISTINCT and sort-merge join.",
+              "signOffGate": "Sort a 10,000-block relation with M = 101 buffer blocks: compute the number of initial runs, merge passes and total block transfers (excluding the final write), then repeat with M = 11 and explain the difference.",
+              "misconception": "Sorting a table larger than memory needs as many passes as there are runs. Each pass merges M − 1 runs, so the pass count grows logarithmically and two or three passes sort very large tables.",
+              "realWorldExample": "PostgreSQL's EXPLAIN ANALYZE reports 'Sort Method: external merge Disk: ...' when a sort exceeds work_mem; raising work_mem for that session is the usual way to keep the sort in memory.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.5.2.query-cost-and-selection-algorithms"
+              ]
+            },
+            {
+              "topicId": "topic.5.2.nested-loop-and-block-nested-loop-joins",
+              "title": "Nested-Loop and Block Nested-Loop Joins",
+              "understandSpec": "The tuple nested-loop join with worst-case cost n_r·b_s + b_r block transfers, block nested-loop reading the inner relation once per outer block (b_r·b_s + b_r) or once per M − 2 outer blocks, and why the smaller relation should usually be the outer one.",
+              "signOffGate": "For student (5,000 tuples, 100 blocks) and takes (10,000 tuples, 400 blocks), compute worst-case block transfers for nested-loop and block nested-loop joins with each relation as outer, then with M = 12 buffer blocks.",
+              "misconception": "Nested-loop joins are always the slowest choice. With a tiny outer input, or an inner that fits in memory, they beat sort- and hash-based joins because there is no preprocessing.",
+              "realWorldExample": "Silberschatz uses these student and takes sizes as its running join example; SQLite implements every join as a nested loop and relies on indexes, including automatic ones, for the inner side.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.5.2.query-cost-and-selection-algorithms"
+              ]
+            },
+            {
+              "topicId": "topic.5.2.index-nl-sort-merge-hash-joins",
+              "title": "Index Nested-Loop, Sort-Merge and Hash Joins",
+              "understandSpec": "Index nested-loop join (b_r + n_r·c, with c the cost of one index lookup), sort-merge join (b_r + b_s once both inputs are sorted, equijoins only), and hash join (partition both inputs on the join key, then build and probe, about 3(b_r + b_s) without recursive partitioning); which conditions and memory each needs.",
+              "signOffGate": "For the student-takes join, estimate the cost of index nested-loop with a height-3 B+ tree on takes(ID), sort-merge with both inputs already sorted, and hash join without recursive partitioning, then choose one for a query whose outer input has 10 rows.",
+              "misconception": "Hash join is always best for equijoins. It needs memory for the build side, cannot handle inequality conditions, and loses to index nested-loop when the outer input is tiny.",
+              "realWorldExample": "PostgreSQL's planner chooses between Nested Loop, Merge Join and Hash Join plan nodes on these costs; MySQL added hash join only in 8.0.18, replacing block nested-loop for equijoins.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.5.2.external-merge-sort",
+                "topic.5.2.nested-loop-and-block-nested-loop-joins"
+              ]
+            },
+            {
+              "topicId": "topic.5.2.equivalence-rules-heuristic-optimisation",
+              "title": "Equivalence Rules and Heuristic Optimisation",
+              "understandSpec": "The relational algebra equivalences an optimiser relies on (cascading and commuting σ, pushing σ and π below joins, join commutativity and associativity, turning σ over × into a join) and the heuristic plan: select early, project early, do the most restrictive joins first and avoid Cartesian products.",
+              "signOffGate": "Rewrite π_name(σ_{dept='CS' ∧ year=2024}(instructor × teaches)) into an efficient equivalent query tree, naming the equivalence rule applied at each step and estimating how much each intermediate result shrinks.",
+              "misconception": "Query rewriting changes the result to make it faster. Equivalence rules guarantee identical results on every database instance; only the cost changes.",
+              "realWorldExample": "PostgreSQL's planner pushes WHERE predicates down into scans and join conditions automatically, which is why hand-moving a filter into a subquery usually leaves EXPLAIN unchanged.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.5.2.query-cost-and-selection-algorithms",
+                "topic.2.2.joins-in-relational-algebra"
+              ]
+            },
+            {
+              "topicId": "topic.5.2.join-ordering-and-explain",
+              "title": "Cost-Based Join Ordering and Reading EXPLAIN",
+              "understandSpec": "Why join orders explode ((2(n−1))!/(n−1)! for n relations), System R dynamic programming over left-deep trees, cardinality estimation from statistics and histograms, and reading an EXPLAIN plan: node types, estimated vs actual rows, and spotting the misestimate behind a bad plan.",
+              "signOffGate": "Count the join orders for 3 and 5 relations, choose the best left-deep order for r1 ⋈ r2 ⋈ r3 given their sizes and selectivities, then read a PostgreSQL EXPLAIN ANALYZE output and identify the node whose row estimate is off by 100x.",
+              "misconception": "Adding an index is the fix for every slow query. Many slow plans come from bad row estimates and join order, fixed by ANALYZE, extended statistics or a rewrite rather than another index.",
+              "realWorldExample": "The System R optimiser (Selinger et al., 1979) introduced dynamic programming over left-deep join trees and still shapes commercial optimisers; PostgreSQL switches to its genetic optimiser (GEQO) at 12 or more FROM items.",
+              "estimatedMinutes": 40,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.5.2.index-nl-sort-merge-hash-joins",
+                "topic.5.2.equivalence-rules-heuristic-optimisation"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 6,
+      "title": "Transactions, Concurrency, Recovery and Beyond",
+      "description": "Covers how a DBMS keeps data correct under concurrent access and crashes, from serializability theory through locking, timestamps, MVCC and logging to ARIES, and ends with how NoSQL and distributed stores relax those guarantees.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "6.1",
+          "title": "Transactions and Schedules",
+          "description": "ACID properties and transaction states, then the schedule theory exams test: conflict and view serializability via precedence graphs, and the recoverable, cascadeless and strict hierarchy.",
+          "topics": [
+            {
+              "topicId": "topic.6.1.acid-and-transaction-states",
+              "title": "Transactions, ACID and Transaction States",
+              "understandSpec": "A transaction as a unit of work made of read(X) and write(X) ending in commit or abort; what each ACID property means and which component provides it (recovery manager for atomicity and durability, concurrency control for isolation, constraints plus the programmer for consistency); and the active, partially committed, failed, aborted and committed states.",
+              "signOffGate": "For a transfer of 500 from account A to B, inject a crash after write(A) but before write(B): show the state sequence, state which ACID property is at risk, and name the component that restores it on restart.",
+              "misconception": "The C in ACID means replicas stay consistent with each other. It means a transaction moves the database between states that satisfy integrity constraints, largely the programmer's job; replica consistency is a separate distributed-systems notion.",
+              "realWorldExample": "Money transfer in any core-banking system is the canonical example; MySQL's old default engine MyISAM had no transactions, so a crash in the middle of a multi-row update could leave it half applied.",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.1.dbms-components-and-languages"
+              ]
+            },
+            {
+              "topicId": "topic.6.1.conflict-serializability",
+              "title": "Schedules, Conflict Serializability and Precedence Graphs",
+              "understandSpec": "Serial vs interleaved schedules, conflicting operations (same item, different transactions, at least one write), conflict equivalence by swapping adjacent non-conflicting operations, and the precedence-graph test: conflict serializable iff the graph is acyclic, with a topological sort giving the serial order.",
+              "signOffGate": "Draw precedence graphs for S1 = r1(A) w1(A) r2(A) w2(A) r1(B) w1(B) r2(B) w2(B) and S2 = r1(A) r2(A) w1(A) w2(A), decide conflict serializability for each, and give the equivalent serial order where one exists.",
+              "misconception": "A schedule is serializable only if transactions run one after another. Interleaving is fine as long as the precedence graph has no cycle; serializability is about equivalence, not literal order.",
+              "realWorldExample": "S2 is the lost update that happens when two users book the last seat concurrently without locking; GATE regularly asks whether a schedule is conflict serializable or how many conflict-equivalent serial orders it has.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.6.1.acid-and-transaction-states"
+              ]
+            },
+            {
+              "topicId": "topic.6.1.view-serializability",
+              "title": "View Serializability and Blind Writes",
+              "understandSpec": "View equivalence (same initial reads, same reads-from pairs, same final writes), why every conflict-serializable schedule is view serializable but not conversely, how blind writes create view-serializable schedules with cyclic precedence graphs, and why testing view serializability is NP-complete.",
+              "signOffGate": "For S = r1(A) w2(A) w1(A) w3(A), show that the precedence graph has a cycle, then prove S is view equivalent to the serial order T1, T2, T3 by checking initial reads, reads-from pairs and final writes.",
+              "misconception": "A cycle in the precedence graph means the schedule is not serializable at all. It rules out conflict serializability only; with blind writes the schedule can still be view serializable.",
+              "realWorldExample": "This four-operation schedule is Silberschatz's standard example; real schedulers enforce conflict serializability because the view test is NP-complete, which is why 2PL and SSI target the stricter property.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.6.1.conflict-serializability"
+              ]
+            },
+            {
+              "topicId": "topic.6.1.recoverable-cascadeless-strict-schedules",
+              "title": "Recoverable, Cascadeless and Strict Schedules",
+              "understandSpec": "Recoverability (a transaction commits only after every transaction it read from commits), cascading rollback when a reader of uncommitted data must also abort, cascadeless schedules that read only committed data, strict schedules that also forbid overwriting uncommitted writes, and how they nest: strict ⊂ cascadeless ⊂ recoverable.",
+              "signOffGate": "Classify each schedule as non-recoverable, recoverable, cascadeless or strict: w1(A) r2(A) c2 c1; w1(A) r2(A) c1 c2; w1(A) c1 r2(A) c2; w1(A) w2(A) c1 c2, and name the abort that triggers a cascade where one exists.",
+              "misconception": "A serializable schedule is automatically safe under aborts. Serializability and recoverability are independent; a serializable schedule can still commit a transaction that read data later rolled back.",
+              "realWorldExample": "Strict two-phase locking, used by most lock-based engines, produces strict schedules precisely so undo can restore before-images without cascading; GATE often pairs these definitions with a short schedule.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.6.1.conflict-serializability"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "6.2",
+          "title": "Concurrency Control",
+          "description": "Lock-based protocols with 2PL and its strict variants, deadlock prevention and detection, timestamp ordering with the Thomas write rule, MVCC and snapshot isolation, and the SQL isolation levels engines actually ship.",
+          "topics": [
+            {
+              "topicId": "topic.6.2.two-phase-locking",
+              "title": "Two-Phase Locking and Its Variants",
+              "understandSpec": "Shared and exclusive locks with the compatibility matrix, basic 2PL (a growing then a shrinking phase) guaranteeing conflict serializability, strict 2PL holding exclusive locks until commit for cascadeless recovery, rigorous 2PL holding all locks, lock upgrades, and why 2PL does not prevent deadlock.",
+              "signOffGate": "Given T1: X(A) r(A) w(A) U(A) X(B) r(B) w(B) U(B), decide whether it follows 2PL, fix it to be strict 2PL, and trace a concurrent T2 on A and B to show each lock point and the serial order it implies.",
+              "misconception": "2PL means acquiring all locks at the start. That is conservative (static) 2PL; basic 2PL only forbids acquiring a lock after the first release.",
+              "realWorldExample": "MySQL InnoDB and SQL Server hold row locks taken by writes until commit, i.e. strict 2PL for writes; long transactions holding those locks are a common cause of lock-wait timeouts in production.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.6.1.recoverable-cascadeless-strict-schedules"
+              ]
+            },
+            {
+              "topicId": "topic.6.2.deadlock-handling",
+              "title": "Deadlock Prevention, Detection and Recovery",
+              "understandSpec": "Deadlock under locking, prevention with timestamps (wait-die: an older requester waits, a younger one aborts; wound-wait: an older requester preempts the holder, a younger one waits), timeouts, detection with a wait-for graph and victim selection, and starvation when the same victim is chosen repeatedly.",
+              "signOffGate": "With TS(T1)=5, TS(T2)=10, TS(T3)=15, decide what happens under wait-die and under wound-wait when T1 requests a lock held by T2 and when T3 requests a lock held by T2; then draw a wait-for graph with a cycle and pick a victim.",
+              "misconception": "A prevention scheme aborts only transactions that are really deadlocked. Wait-die and wound-wait abort on potential conflicts, so they roll back some transactions that would never have deadlocked.",
+              "realWorldExample": "InnoDB detects cycles in its wait-for graph, tries to roll back the transaction that modified the fewest rows and reports 'Deadlock found when trying to get lock'; SHOW ENGINE INNODB STATUS prints the latest deadlock.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.6.2.two-phase-locking"
+              ]
+            },
+            {
+              "topicId": "topic.6.2.timestamp-ordering-thomas-write-rule",
+              "title": "Timestamp Ordering and the Thomas Write Rule",
+              "understandSpec": "Basic timestamp ordering with R-TS(Q) and W-TS(Q): a read is rejected if a younger transaction already wrote Q, a write if a younger one already read or wrote Q, and the rejected transaction restarts with a new timestamp; the Thomas write rule ignores obsolete writes and so admits some non-conflict-serializable schedules.",
+              "signOffGate": "With TS(T1)=1 and TS(T2)=2, trace r1(A) w2(A) w1(A) under basic timestamp ordering and under the Thomas write rule, updating R-TS(A) and W-TS(A) after each step and stating which operation is rejected or ignored.",
+              "misconception": "Timestamp ordering can deadlock just like locking. Transactions never wait for each other; a conflict causes a restart instead, which avoids deadlock but can starve long transactions.",
+              "realWorldExample": "Timestamp ideas underlie optimistic and multiversion schemes, and Google Spanner orders transactions by TrueTime commit timestamps; GATE tests the Thomas write rule with short schedules like this one.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.6.1.conflict-serializability"
+              ]
+            },
+            {
+              "topicId": "topic.6.2.mvcc-and-snapshot-isolation",
+              "title": "MVCC and Snapshot Isolation",
+              "understandSpec": "Multiversion concurrency control keeps old row versions so readers see a consistent snapshot without blocking writers; snapshot isolation's first-committer-wins rule for write-write conflicts; why SI still permits write skew; and the garbage-collection cost of old versions.",
+              "signOffGate": "Two doctors are on call and each transaction removes itself after checking that at least two are on call; trace both under snapshot isolation to show write skew, then compare two fixes (SELECT ... FOR UPDATE, SERIALIZABLE) and what each costs.",
+              "misconception": "Snapshot isolation is the same as serializable. It prevents dirty reads, non-repeatable reads and lost updates, but write skew slips through because the two transactions write different rows.",
+              "realWorldExample": "Oracle's SERIALIZABLE level is really snapshot isolation and allows write skew; PostgreSQL 9.1 added Serializable Snapshot Isolation (SSI), and its VACUUM exists to reclaim dead MVCC row versions.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.6.2.two-phase-locking"
+              ]
+            },
+            {
+              "topicId": "topic.6.2.isolation-levels-and-anomalies",
+              "title": "SQL Isolation Levels and Read Anomalies",
+              "understandSpec": "The ANSI levels READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ and SERIALIZABLE defined by the anomalies they forbid (dirty read, non-repeatable read, phantom), what real engines actually provide at each level, and how to pick a level for a given workload.",
+              "signOffGate": "For an inventory app with a 'check stock then decrement' flow and a nightly report, choose an isolation level for each, write one interleaving that produces a non-repeatable read and one that produces a phantom, and name the level that stops each.",
+              "misconception": "REPEATABLE READ prevents phantoms because rows cannot change. The ANSI definition allows phantoms at that level; whether they appear depends on the engine's locking or snapshot implementation.",
+              "realWorldExample": "PostgreSQL defaults to READ COMMITTED and MySQL InnoDB to REPEATABLE READ, so identical code sees different anomalies; Berenson et al.'s 1995 'A Critique of ANSI SQL Isolation Levels' showed the ANSI definitions were ambiguous.",
+              "estimatedMinutes": 35,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.6.2.mvcc-and-snapshot-isolation"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "6.3",
+          "title": "Recovery",
+          "description": "Log-based recovery under the write-ahead logging rule, undo and redo with immediate and deferred modification, checkpoints that bound restart work, and the ARIES algorithm used by commercial engines.",
+          "topics": [
+            {
+              "topicId": "topic.6.3.log-based-recovery-wal",
+              "title": "Log-Based Recovery, WAL and Undo/Redo",
+              "understandSpec": "Failure classes (transaction, system crash, media), update log records <T, X, old, new>, the write-ahead logging rule (log record before data page, commit record forced before acknowledging), deferred modification (redo only) vs immediate modification (undo and redo), and the steal/no-force buffer policy that needs both.",
+              "signOffGate": "Given the log <T0 start>, <T0, A, 1000, 950>, <T0, B, 2000, 2050>, <T0 commit>, <T1 start>, <T1, C, 700, 600> and a crash, state which transactions are redone and undone, the final values of A, B and C, and what changes under deferred modification.",
+              "misconception": "Committed data is safe only once it is written to the data file. Durability comes from forcing the log at commit; data pages can be written much later because redo from the log rebuilds them.",
+              "realWorldExample": "PostgreSQL's WAL with fsync at commit implements exactly this rule; turning off synchronous_commit trades a small window of lost recent commits after a crash for lower commit latency, without risking corruption.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.6.1.acid-and-transaction-states"
+              ]
+            },
+            {
+              "topicId": "topic.6.3.checkpoints-and-restart",
+              "title": "Checkpoints and Restart Recovery",
+              "understandSpec": "Why recovery without checkpoints would scan the whole log, what a checkpoint does (flush log and dirty pages, write <checkpoint L> listing active transactions), how restart then limits redo to work after the checkpoint and undo to transactions active at or after it, and how fuzzy checkpoints avoid pausing updates.",
+              "signOffGate": "A log has T1 committing before <checkpoint {T2, T3}>, T2 committing after it, T3 still active, and T4 starting and committing after it, then a crash: list the transactions to ignore, redo and undo, and the point from which the log is scanned.",
+              "misconception": "Transactions that committed before the checkpoint must be redone after a crash. Their updates were flushed when the checkpoint was taken, so only later work needs redo.",
+              "realWorldExample": "PostgreSQL's checkpoint_timeout and max_wal_size control checkpoint frequency, trading restart time against I/O bursts; GATE asks for undo and redo lists from a log containing a checkpoint.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.6.3.log-based-recovery-wal"
+              ]
+            },
+            {
+              "topicId": "topic.6.3.aries-overview",
+              "title": "ARIES Recovery: An Overview",
+              "understandSpec": "ARIES's log sequence numbers and pageLSN, the dirty page and transaction tables, the three restart passes (analysis, redo that repeats history, undo), compensation log records that keep undo correct across repeated crashes, fuzzy checkpoints, and why ARIES supports steal/no-force buffering with fine-grained locking.",
+              "signOffGate": "Walk a short log through ARIES restart: build the transaction and dirty page tables in analysis, find the LSN where redo starts, decide whether each update is reapplied by comparing it with the pageLSN, and write the CLRs produced during undo.",
+              "misconception": "Redo should reapply only committed transactions. ARIES redoes every logged update, including those of losers, to repeat history exactly, then undoes losers while logging compensation records.",
+              "realWorldExample": "ARIES was developed by C. Mohan and colleagues at IBM and published in 1992 for DB2; Microsoft SQL Server's crash recovery runs the same analysis, redo and undo phases.",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.6.3.checkpoints-and-restart"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 4,
+          "code": "6.4",
+          "title": "Beyond Relational Databases",
+          "description": "NoSQL data models, the CAP theorem and quorum consistency, and replication and sharding basics, so learners can say what a relational guarantee costs and when giving it up is justified.",
+          "topics": [
+            {
+              "topicId": "topic.6.4.nosql-data-models",
+              "title": "NoSQL Data Models",
+              "understandSpec": "Key-value, document, wide-column and graph models, what each gives up from the relational model (joins, enforced schema, multi-row transactions, ad hoc queries) in exchange for scale-out or flexible schemas, and modelling data around access patterns rather than entities.",
+              "signOffGate": "For a social app needing user profiles, posts with comments, a follower graph and like counters, choose a store and model for each piece, write the document or key design for one, and state which relational guarantee you give up.",
+              "misconception": "NoSQL means schemaless, so no design is needed. The schema moves into application code and access patterns, and a poor key or document design is harder to fix later than a missing column.",
+              "realWorldExample": "DynamoDB single-table design, MongoDB documents embedding comments, Cassandra partition-key tables and Neo4j friend-of-friend queries each fit one access pattern; MongoDB added multi-document ACID transactions in 4.0.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.3.3nf-synthesis-bcnf-decomposition-denormalisation",
+                "topic.6.1.acid-and-transaction-states"
+              ]
+            },
+            {
+              "topicId": "topic.6.4.cap-and-consistency",
+              "title": "CAP Theorem and Consistency Models",
+              "understandSpec": "CAP as a statement about network partitions: while one lasts, a replicated store must choose between linearisable consistency and answering every request; PACELC's latency-versus-consistency trade-off when there is no partition; and eventual consistency with tunable quorums where R + W > N.",
+              "signOffGate": "For a store with N = 3 replicas, decide which of (R=1, W=1), (R=2, W=2) and (R=1, W=3) guarantee reading the latest write, then choose which side of CAP a shopping cart and a bank balance should favour during a partition.",
+              "misconception": "CAP means picking any two of three properties at all times. Without a partition a system can be both consistent and available; the choice is forced only while a partition lasts, and tolerating partitions is not optional.",
+              "realWorldExample": "Brewer stated the conjecture in 2000 and Gilbert and Lynch proved it in 2002; Amazon's Dynamo paper favoured availability for the shopping cart, while Google Spanner chooses consistency.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.6.4.nosql-data-models"
+              ]
+            },
+            {
+              "topicId": "topic.6.4.replication-and-sharding",
+              "title": "Replication and Sharding Basics",
+              "understandSpec": "Leader-follower replication (synchronous vs asynchronous, replication lag and read-your-writes) and sharding by range or hash on a shard key: how the key choice decides hot spots, cross-shard queries and rebalancing cost, and why joins and transactions get hard once data is split.",
+              "signOffGate": "For a 500-million-row orders table, pick a shard key among order_id, customer_id and created_at, justify it against hot spots and the query 'all orders of one customer', and describe what a user sees when reading a lagging async replica right after a write.",
+              "misconception": "Adding read replicas scales writes too. Every replica applies every write, so replicas scale reads only; writes scale by sharding.",
+              "realWorldExample": "Instagram sharded PostgreSQL into thousands of logical shards keyed by user ID, embedding the shard ID in generated IDs; YouTube built Vitess to shard MySQL for the same reason.",
+              "estimatedMinutes": 35,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.6.4.cap-and-consistency"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

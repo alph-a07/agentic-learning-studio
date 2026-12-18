@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 render-lesson.py
-Deterministic HTML lesson renderer for System Design Studio.
+Deterministic HTML lesson renderer for Agentic Learning Studio.
 Generates beautiful, accessible, interactive HTML lesson artifacts with embedded
 simulators, workload contrasts, invariant tables, and reality checks.
 Supports 5 distinct visual theme variants and respects .system-design/settings.json

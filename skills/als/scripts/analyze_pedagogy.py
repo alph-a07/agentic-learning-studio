@@ -244,9 +244,20 @@ def compile_directive(
         'topicId': topic_meta.get('topicId', 'unknown'),
         'generatedAt': _utc_now_iso(),
         **directive,
+        'topicBrief': _topic_brief(topic_meta),
         'resolvedCustomInstructions': resolved_instructions.for_crafting_directive(),
         'driftFlags': [asdict(f) for f in drift_flags],
     }
+
+
+def _topic_brief(topic_meta: dict) -> dict:
+    """Curriculum-authored teaching anchors the crafter must honour for this topic."""
+    brief = {'title': topic_meta.get('title', '')}
+    for key in ('understandSpec', 'signOffGate', 'misconception', 'realWorldExample', 'calculator'):
+        value = topic_meta.get(key)
+        if value:
+            brief[key] = value
+    return brief
 
 
 # ──────────────────────────────────────────────────────────────────────────────

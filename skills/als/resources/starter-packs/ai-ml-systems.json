@@ -1,62 +1,89 @@
 {
-  "courseTitle": "AI/ML Systems Starter",
+  "courseTitle": "AI & LLM Systems Engineering",
   "domainPack": "ai-ml-systems",
+  "summary": "How LLM inference runs on GPUs, and how to serve, ground, evaluate, monitor and secure LLM products.",
+  "category": "data-and-ai",
+  "level": "advanced",
+  "audience": "Engineers building and operating ML- and LLM-powered products who need to reason about latency, cost, quality and safety",
+  "outcomes": [
+    "Estimate KV cache memory, decode throughput and cost per million tokens for a given model, GPU and traffic profile",
+    "Design a retrieval-augmented generation pipeline with justified choices for chunking, embeddings, index, hybrid search and reranking",
+    "Choose between prompting, RAG and fine-tuning for a product requirement and defend the decision with evidence",
+    "Build an evaluation and regression suite for an LLM feature, including calibrated LLM-as-judge grading",
+    "Diagnose training-serving skew, drift and feedback loops in a production ML system",
+    "Threat-model an agent with tool access against prompt injection and data exfiltration, and specify its guardrails"
+  ],
+  "prerequisites": [
+    "Comfortable writing Python and calling HTTP APIs",
+    "Basic linear algebra (matrix multiplication, vectors, dot products)",
+    "Working knowledge of how a neural network is trained with gradient descent",
+    "Familiarity with web service latency, queues and autoscaling"
+  ],
+  "totalEstimatedMinutes": 1655,
   "tiers": [
     {
       "tierNumber": 1,
-      "title": "ML Platform Foundations",
-      "description": "Tier 1 of AI/ML Systems Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "How LLM Inference Runs",
+      "description": "Opens the black box: what a forward pass costs, where GPU memory goes and why batching dominates throughput. Every later serving, cost and capacity decision is arithmetic on these mechanics.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "1.1",
-          "title": "Data & Features",
-          "description": "Data & Features within ML Platform Foundations: core mechanisms, failure modes, and trade-offs.",
+          "title": "Tokens, Attention and Autoregressive Generation",
+          "description": "From text to tokens to next-token probabilities: tokenisation, the prefill and decode phases, sampling controls and the quadratic cost of attention over long contexts.",
           "topics": [
             {
-              "topicId": "topic.1.1.feature-stores-point-in-time-correctness",
-              "title": "Feature Stores & Point-in-Time Correctness",
-              "understandSpec": "how feature Stores & Point-in-Time Correctness works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 30,
+              "topicId": "topic.1.1.tokenization-and-token-economics",
+              "title": "Tokenisation and Token Economics",
+              "understandSpec": "Byte-pair encoding splits text into subword tokens from a fixed vocabulary, so cost, context limits and latency are all measured in tokens rather than characters or words. The same sentence can cost several times more tokens in Hindi or Thai than in English, and numbers, code and rare strings tokenise unpredictably.",
+              "signOffGate": "Run the same 200-word paragraph in English, German and Hindi through a tiktoken encoding, compare token counts and cost, then predict why the model struggles to count letters in a word and propose a prompt change that helps.",
+              "misconception": "A token is roughly a word, so a 1,000-word prompt is about 1,000 tokens. English averages roughly four characters per token, and many languages and digit strings need far more tokens per word.",
+              "realWorldExample": "The 'how many r's in strawberry' failure follows from the model seeing subword tokens, not letters; the GPT-3 'SolidGoldMagikarp' glitch tokens existed in the vocabulary but were almost absent from training data.",
+              "estimatedMinutes": 25,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": []
             },
             {
-              "topicId": "topic.1.1.training-serving-skew",
-              "title": "Training-Serving Skew",
-              "understandSpec": "how training-Serving Skew works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "topicId": "topic.1.1.prefill-and-decode-phases",
+              "title": "Prefill and Decode: The Two Phases of Generation",
+              "understandSpec": "Prefill processes the whole prompt in one parallel forward pass and is compute-bound; decode then emits one token per forward pass and is memory-bandwidth-bound because every step rereads all weights. This split explains time-to-first-token versus per-token latency and why long outputs cost more than long inputs.",
+              "signOffGate": "Given a 3,000-token prompt and a 300-token answer, sketch the forward passes the server runs, label each as compute- or bandwidth-bound, and predict which of TTFT or total latency grows if the prompt doubles versus if the answer doubles.",
+              "misconception": "Generating an answer is one big forward pass, like classification. Only the prompt is processed in parallel; each output token needs its own sequential pass that depends on the previous token.",
+              "realWorldExample": "API providers price output tokens several times higher than input tokens and stream responses token by token; both are direct consequences of decode being sequential and bandwidth-bound.",
               "estimatedMinutes": 30,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.1.1.feature-stores-point-in-time-correctness"
+                "topic.1.1.tokenization-and-token-economics"
               ]
             },
             {
-              "topicId": "topic.1.1.data-validation-drift-detection",
-              "title": "Data Validation & Drift Detection",
-              "understandSpec": "how data Validation & Drift Detection works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 35,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "topicId": "topic.1.1.sampling-temperature-top-p",
+              "title": "Sampling: Temperature, Top-k and Top-p",
+              "understandSpec": "The model outputs a probability distribution over the vocabulary; decoding strategy turns it into text. Temperature rescales logits, top-k and nucleus (top-p) sampling truncate the tail, and greedy decoding picks the argmax. Each trades diversity against coherence, and none guarantees determinism on a batched GPU server.",
+              "signOffGate": "For logits [2.0, 1.0, 0.5, -1.0], compute the softmax at temperature 1.0 and 0.5, then list which tokens survive top-p=0.9 in each case; decide which setting you would ship for SQL generation and for brainstorming.",
+              "misconception": "Temperature 0 makes outputs fully reproducible. Floating-point non-associativity and batch-dependent kernel choices mean identical requests can still diverge, which is why providers offer only best-effort seed parameters.",
+              "realWorldExample": "Holtzman et al. introduced nucleus sampling after showing that pure sampling degenerates into incoherence while beam search loops on repetitive text; OpenAI documents its seed parameter as best-effort determinism only.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.1.1.training-serving-skew"
+                "topic.1.1.prefill-and-decode-phases"
               ]
             },
             {
-              "topicId": "topic.1.1.feature-backfills-at-scale",
-              "title": "Feature Backfills at Scale",
-              "understandSpec": "how feature Backfills at Scale works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "topicId": "topic.1.1.attention-cost-and-long-context",
+              "title": "Attention Cost and Long Context",
+              "understandSpec": "Self-attention compares every token with every earlier token, so prefill compute grows quadratically with prompt length and the per-token decode cost grows linearly with context. FlashAttention computes exact attention in tiles that stay in on-chip SRAM, cutting memory traffic, but it does not remove the quadratic FLOPs.",
+              "signOffGate": "Estimate how prefill attention FLOPs change when a prompt grows from 8k to 128k tokens, compare that with the change in MLP FLOPs, and decide whether stuffing a 120k-token document set into every request is viable at 50 requests per second.",
+              "misconception": "FlashAttention approximates attention to make it fast. It is exact; the speedup comes from IO-aware tiling that avoids writing the full attention matrix to GPU HBM.",
+              "realWorldExample": "Dao et al.'s FlashAttention is a backend of PyTorch's scaled_dot_product_attention and is used by vLLM and most serving engines; long-context pricing tiers from model providers reflect the extra prefill work.",
               "estimatedMinutes": 30,
-              "epistemicType": "mechanistic-systems",
+              "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.1.1.data-validation-drift-detection"
+                "topic.1.1.prefill-and-decode-phases"
               ]
             }
           ]
@@ -64,55 +91,49 @@
         {
           "clusterNumber": 2,
           "code": "1.2",
-          "title": "Training Systems",
-          "description": "Training Systems within ML Platform Foundations: core mechanisms, failure modes, and trade-offs.",
+          "title": "GPU Memory: KV Cache, Paging and Quantisation",
+          "description": "Where accelerator memory actually goes during serving: the per-token key-value cache, the fragmentation that paging solves, and the precision trade-offs of quantised weights.",
           "topics": [
             {
-              "topicId": "topic.1.2.distributed-training-parallelism",
-              "title": "Distributed Training Parallelism",
-              "understandSpec": "how distributed Training Parallelism works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 20,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "topicId": "topic.1.2.kv-cache-sizing",
+              "title": "KV Cache Sizing and Grouped-Query Attention",
+              "understandSpec": "Decode reuses each earlier token's attention keys and values, so the server stores 2 x layers x kv_heads x head_dim x bytes per token per sequence. That cache, not the weights, usually limits concurrency. Multi-query and grouped-query attention shrink it by sharing KV heads across query heads.",
+              "signOffGate": "Compute KV cache bytes per token for Llama 2 7B (32 layers, 32 KV heads, head_dim 128, fp16) and Llama 3 8B (32 layers, 8 KV heads), then the total for 16 concurrent 4,096-token sequences on each.",
+              "misconception": "Model weights are the main memory cost of serving. For a 7B model with long contexts, the KV cache of a modest batch can exceed the 14 GB of fp16 weights.",
+              "realWorldExample": "Llama 2 70B and Llama 3 adopted grouped-query attention with 8 KV heads specifically to cut KV memory; Llama 2 7B without GQA needs about 0.5 MB of KV cache per token in fp16.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.1.1.feature-backfills-at-scale"
+                "topic.1.1.prefill-and-decode-phases"
               ]
             },
             {
-              "topicId": "topic.1.2.checkpointing-fault-recovery",
-              "title": "Checkpointing & Fault Recovery",
-              "understandSpec": "how checkpointing & Fault Recovery works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "topicId": "topic.1.2.paged-attention-and-prefix-caching",
+              "title": "PagedAttention and Prefix Caching",
+              "understandSpec": "Reserving a contiguous KV buffer for each request's maximum length wastes most of it to fragmentation. PagedAttention stores KV in fixed-size blocks mapped by a per-sequence block table, like virtual memory pages, which also lets requests sharing a prompt prefix share blocks copy-on-write.",
+              "signOffGate": "Trace block allocation for three requests sharing a 1,024-token system prompt with 16-token blocks: draw the block tables, count blocks with and without prefix sharing, and identify what happens when a request diverges mid-block.",
+              "misconception": "Prefix caching is a response cache that returns stored answers. It caches only the KV state of a shared prompt prefix; the model still decodes a fresh answer, and any change early in the prompt invalidates everything after it.",
+              "realWorldExample": "vLLM was built around PagedAttention (Kwon et al., SOSP 2023); Anthropic and OpenAI prompt caching discount repeated prompt prefixes, which is why stable content should sit at the start of the prompt.",
               "estimatedMinutes": 35,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.1.2.distributed-training-parallelism"
+                "topic.1.2.kv-cache-sizing"
               ]
             },
             {
-              "topicId": "topic.1.2.hyperparameter-search-economics",
-              "title": "Hyperparameter Search Economics",
-              "understandSpec": "how hyperparameter Search Economics works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 45,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "topicId": "topic.1.2.quantisation-for-inference",
+              "title": "Quantisation: INT8, INT4 and FP8",
+              "understandSpec": "Storing weights in 8 or 4 bits halves or quarters memory and, because decode is bandwidth-bound, speeds it roughly in proportion. Methods such as GPTQ and AWQ choose scales to protect salient weights; activation outliers make activation quantisation harder, and quality loss is task-dependent.",
+              "signOffGate": "Choose a quantisation scheme for a 70B model that must fit on two 80 GB GPUs with room for KV cache: compute weight memory at fp16, FP8 and INT4, then specify the eval you would run before shipping it.",
+              "misconception": "Quantisation is free speed. Weight-only INT4 helps bandwidth-bound decode but adds dequantisation work, gives little at large compute-bound batches, and can quietly hurt reasoning, multilingual and long-context quality.",
+              "realWorldExample": "LLM.int8() (Dettmers et al.) found large outlier activation features emerging in models around 6.7B parameters and kept them in fp16; Meta shipped an FP8 version of Llama 3.1 405B so it could be served on a single 8-GPU node.",
+              "estimatedMinutes": 35,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.1.2.checkpointing-fault-recovery"
-              ]
-            },
-            {
-              "topicId": "topic.1.2.experiment-tracking-lineage",
-              "title": "Experiment Tracking & Lineage",
-              "understandSpec": "how experiment Tracking & Lineage works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 25,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.1.2.hyperparameter-search-economics"
+                "topic.1.2.kv-cache-sizing"
               ]
             }
           ]
@@ -120,55 +141,63 @@
         {
           "clusterNumber": 3,
           "code": "1.3",
-          "title": "Model Lifecycle",
-          "description": "Model Lifecycle within ML Platform Foundations: core mechanisms, failure modes, and trade-offs.",
+          "title": "Batching and Throughput",
+          "description": "Why serving throughput is a scheduling problem: the roofline limits of decode, iteration-level batching, and the techniques that buy more tokens per GPU-second without changing the model.",
           "topics": [
             {
-              "topicId": "topic.1.3.model-registry-promotion",
-              "title": "Model Registry & Promotion",
-              "understandSpec": "the idiomatic pattern for model Registry & Promotion, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 30,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
-              "prerequisiteTopicIds": [
-                "topic.1.2.experiment-tracking-lineage"
-              ]
-            },
-            {
-              "topicId": "topic.1.3.shadow-canary-deployment",
-              "title": "Shadow & Canary Deployment",
-              "understandSpec": "the idiomatic pattern for shadow & Canary Deployment, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "topicId": "topic.1.3.roofline-and-arithmetic-intensity",
+              "title": "The Roofline Model for Decode",
+              "understandSpec": "Arithmetic intensity (FLOPs per byte moved) decides whether a kernel is limited by compute or by memory bandwidth. Batch-1 decode does about one FLOP per weight byte, far below a modern GPU's ridge point, so single-stream speed is capped near bandwidth divided by model size and batching is nearly free until compute saturates.",
+              "signOffGate": "For a 13B fp16 model on an A100 with about 2 TB/s of HBM bandwidth, compute the batch-1 upper bound on tokens per second, then estimate the batch size at which decode becomes compute-bound given 312 TFLOPS of dense BF16.",
+              "misconception": "A faster GPU with more TFLOPS will generate tokens proportionally faster. Single-stream decode tracks memory bandwidth, so a chip with twice the FLOPs but the same HBM bandwidth barely changes tokens per second.",
+              "realWorldExample": "Hardware roadmaps for inference (H100 to H200, which mainly added HBM capacity and bandwidth) and on-device LLMs limited by phone memory bandwidth both follow from decode sitting on the bandwidth side of the roofline.",
               "estimatedMinutes": 35,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.1.3.model-registry-promotion"
+                "topic.1.2.quantisation-for-inference"
               ]
             },
             {
-              "topicId": "topic.1.3.rollback-incident-response-for-models",
-              "title": "Rollback & Incident Response for Models",
-              "understandSpec": "the idiomatic pattern for rollback & Incident Response for Models, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 45,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
+              "topicId": "topic.1.3.continuous-batching",
+              "title": "Static versus Continuous Batching",
+              "understandSpec": "Static batching waits for every sequence in a batch to finish, so short answers idle behind long ones. Continuous (iteration-level) batching admits and retires sequences at each decode step, keeping the GPU full, at the cost of a scheduler that must manage KV memory and preemption.",
+              "signOffGate": "Simulate four requests with output lengths 20, 400, 35 and 60 tokens under static batching of 4 and under continuous batching with a waiting queue, and compute GPU slot utilisation and mean completion time for each.",
+              "misconception": "Bigger static batches always mean higher throughput. Without iteration-level scheduling, padding and waiting for the longest sequence waste most decode slots as output lengths vary.",
+              "realWorldExample": "Orca (Yu et al., OSDI 2022) introduced iteration-level scheduling; vLLM, Hugging Face TGI, TensorRT-LLM and SGLang all ship continuous batching as the default serving mode.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.1.3.shadow-canary-deployment"
+                "topic.1.3.roofline-and-arithmetic-intensity"
               ]
             },
             {
-              "topicId": "topic.1.3.cost-accounting-per-model",
-              "title": "Cost Accounting per Model",
-              "understandSpec": "the idiomatic pattern for cost Accounting per Model, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 25,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
+              "topicId": "topic.1.3.speculative-decoding",
+              "title": "Speculative Decoding",
+              "understandSpec": "A cheap draft model proposes several tokens and the target model verifies them in one parallel pass, accepting a prefix via a rejection-sampling rule that leaves the output distribution unchanged. Speedup depends on the acceptance rate and the draft cost, and it shrinks at high batch sizes where decode is no longer bandwidth-bound.",
+              "signOffGate": "With acceptance rate 0.8 and draft length 4, compute the expected tokens produced per target forward pass using (1 - a^(k+1)) / (1 - a), then decide whether to enable speculation for a server already running at batch 64.",
+              "misconception": "Speculative decoding trades quality for speed because a smaller model writes some of the tokens. With the standard acceptance rule the samples follow exactly the target model's distribution.",
+              "realWorldExample": "Introduced independently by Leviathan et al. (Google) and Chen et al. (DeepMind) in 2023; Medusa and EAGLE replace the separate draft model with extra prediction heads, and vLLM and TensorRT-LLM support both styles.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.1.3.rollback-incident-response-for-models"
+                "topic.1.3.continuous-batching"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.chunked-prefill-and-disaggregation",
+              "title": "Chunked Prefill and Prefill-Decode Disaggregation",
+              "understandSpec": "A long prompt's prefill stalls every in-flight decode in the same batch, spiking inter-token latency. Chunked prefill splits prompts into pieces interleaved with decode steps; disaggregation runs prefill and decode on separate GPU pools and ships the KV cache between them, trading network transfer for isolation.",
+              "signOffGate": "Diagnose a trace where p99 inter-token latency jumps from 40 ms to 900 ms whenever a 30k-token prompt arrives, then compare chunked prefill and disaggregated pools as fixes, stating what each costs.",
+              "misconception": "Prefill and decode should share GPUs because that maximises utilisation. Their resource profiles conflict, and colocating them lets compute-heavy prefills destroy the latency SLO of bandwidth-bound decodes.",
+              "realWorldExample": "Sarathi-Serve introduced chunked prefills, DistServe and Splitwise argued for disaggregation, and Moonshot AI's Mooncake serves Kimi with a disaggregated, KV-cache-centric architecture.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.3.continuous-batching"
               ]
             }
           ]
@@ -177,62 +206,71 @@
     },
     {
       "tierNumber": 2,
-      "title": "Inference Mechanics",
-      "description": "Tier 2 of AI/ML Systems Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Serving, Cost and GPU Capacity",
+      "description": "Turns inference mechanics into production decisions: latency SLOs, price per token, build-versus-buy, scaling a fleet of GPUs and sizing it for real traffic before the bill or the pager arrives.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "2.1",
-          "title": "Inference Engines",
-          "description": "Inference Engines within Inference Mechanics: core mechanisms, failure modes, and trade-offs.",
+          "title": "Latency and Cost Trade-offs",
+          "description": "The numbers product and finance actually ask about: TTFT and inter-token latency SLOs, cost per million tokens, API versus self-hosting, and routing traffic to cheaper models.",
           "topics": [
             {
-              "topicId": "topic.2.1.continuous-batching",
-              "title": "Continuous Batching",
-              "understandSpec": "how continuous Batching works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 45,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.1.3.cost-accounting-per-model"
-              ]
-            },
-            {
-              "topicId": "topic.2.1.kv-cache-memory-management",
-              "title": "KV-Cache Memory Management",
-              "understandSpec": "how KV-Cache Memory Management works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 45,
-              "epistemicType": "mechanistic-systems",
+              "topicId": "topic.2.1.ttft-tpot-latency-slos",
+              "title": "TTFT, Inter-Token Latency and SLOs",
+              "understandSpec": "User-perceived latency for streamed generation splits into time to first token (queueing plus prefill) and time per output token (decode), with total latency = TTFT + TPOT x (n - 1). Each is tuned by different levers, and percentiles under load matter more than single-request benchmarks.",
+              "signOffGate": "Given TTFT 400 ms, TPOT 30 ms and a 500-token answer, compute end-to-end latency; then specify separate p50 and p99 SLOs for a chat UI and for a batch summarisation job and name the knob that moves each.",
+              "misconception": "One latency number describes an LLM endpoint. A system can have excellent TTFT and terrible inter-token latency or the reverse, and users of streaming chat notice them differently.",
+              "realWorldExample": "Benchmark suites such as MLPerf Inference and vLLM's benchmark scripts report TTFT and inter-token latency percentiles separately for exactly this reason.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.2.1.continuous-batching"
+                "topic.1.3.chunked-prefill-and-disaggregation"
               ]
             },
             {
-              "topicId": "topic.2.1.quantization-kernel-fusion",
-              "title": "Quantization & Kernel Fusion",
-              "understandSpec": "how quantization & Kernel Fusion works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 40,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.2.1.kv-cache-memory-management"
-              ]
-            },
-            {
-              "topicId": "topic.2.1.speculative-decoding",
-              "title": "Speculative Decoding",
-              "understandSpec": "how speculative Decoding works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "topicId": "topic.2.1.cost-per-million-tokens",
+              "title": "Cost per Million Tokens",
+              "understandSpec": "Self-hosted cost per token is GPU price per hour divided by tokens served per hour, so it is set by batch size, utilisation and output length far more than by list price. Throughput measured at maximum batch is not throughput at your latency SLO, and idle hours count.",
+              "signOffGate": "A GPU costs $4 per hour and sustains 2,500 output tokens per second at your SLO: compute cost per million output tokens at 100% and at 30% average utilisation, and identify which change halves the bill fastest.",
+              "misconception": "Renting cheaper GPUs is the main way to cut inference cost. Utilisation and batching usually move cost per token by larger factors than hardware price differences.",
+              "realWorldExample": "The vLLM paper reported 2-4x higher throughput than earlier serving systems at the same latency on the same GPUs, the kind of serving-stack gain that moves cost per token more than GPU list prices do.",
               "estimatedMinutes": 30,
-              "epistemicType": "mechanistic-systems",
+              "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.2.1.quantization-kernel-fusion"
+                "topic.2.1.ttft-tpot-latency-slos"
               ]
+            },
+            {
+              "topicId": "topic.2.1.api-versus-self-hosted",
+              "title": "Hosted APIs versus Self-Hosted Models",
+              "understandSpec": "Hosted APIs convert inference into a per-token variable cost with no capacity risk; self-hosting open-weight models buys control over data, latency and customisation but needs steady utilisation and an on-call team. The break-even depends on volume, traffic shape and required model quality.",
+              "signOffGate": "For 2 billion tokens per month with a 5x daytime peak, decide between a hosted API and self-hosting an open-weight model: estimate both monthly costs, list the non-price factors, and state the volume at which your answer flips.",
+              "misconception": "Self-hosting is always cheaper at scale. Peaky traffic leaves reserved GPUs idle, and engineering, evals and incident response often outweigh the per-token savings.",
+              "realWorldExample": "Regulated sectors often self-host or use provider private deployments (such as Azure OpenAI or Amazon Bedrock) to meet data residency rules, while early-stage products almost always start on hosted APIs.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.1.cost-per-million-tokens"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.model-routing-and-semantic-caching",
+              "title": "Model Routing, Cascades and Semantic Caching",
+              "understandSpec": "Most traffic does not need the largest model. Routers send easy queries to small models, cascades escalate only when a cheap answer fails a check, and semantic caches reuse answers for near-duplicate queries. Each saves money while adding a new way to be wrong.",
+              "signOffGate": "Size a semantic cache for 2 million daily users making 5 queries each with 4 KB cached answers, then design the similarity threshold test that stops 'cancel my order' from returning the cached answer for 'do not cancel my order'.",
+              "misconception": "A semantic cache hit is as good as a fresh answer. Embedding similarity ignores negation and user context, so a loose threshold returns confident wrong or even cross-user personalised answers.",
+              "realWorldExample": "FrugalGPT (Chen, Zaharia and Zou, 2023) showed LLM cascades matching a large model's accuracy at a fraction of the cost; LMSYS released RouteLLM for learned routing between strong and weak models.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.1.cost-per-million-tokens"
+              ],
+              "calculator": "cache"
             }
           ]
         },
@@ -240,54 +278,50 @@
           "clusterNumber": 2,
           "code": "2.2",
           "title": "Serving Architecture",
-          "description": "Serving Architecture within Inference Mechanics: core mechanisms, failure modes, and trade-offs.",
+          "description": "How a model larger than one GPU is split across devices, how a server decides which requests to admit, and why GPU fleets autoscale differently from stateless web services.",
           "topics": [
             {
-              "topicId": "topic.2.2.stateless-inference-replicas",
-              "title": "Stateless Inference Replicas",
-              "understandSpec": "how stateless Inference Replicas works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "topicId": "topic.2.2.model-parallelism-for-serving",
+              "title": "Tensor and Pipeline Parallelism for Serving",
+              "understandSpec": "When weights plus KV cache exceed one GPU, tensor parallelism splits each layer's matrices across GPUs and all-reduces every layer, so it needs NVLink-class bandwidth inside a node; pipeline parallelism splits layers across devices with far less communication but adds bubbles and per-request latency.",
+              "signOffGate": "Plan the layout for serving a 405B-parameter model in FP8 and in fp16 on 8 x H100 80 GB nodes: decide tensor versus pipeline degree, justify where the communication boundary sits, and estimate memory left for KV cache.",
+              "misconception": "Splitting a model across more GPUs always makes it faster. Tensor parallelism across slow interconnects spends more time in all-reduce than in compute, and each extra shard adds synchronisation.",
+              "realWorldExample": "Megatron-LM introduced intra-layer tensor parallelism; Llama 3.1 405B in fp16 needs about 810 GB for weights alone, more than one 8 x 80 GB node, which is why the FP8 release mattered for single-node serving.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.2.kv-cache-sizing"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.admission-control-and-queueing",
+              "title": "Admission Control, Queueing and Load Shedding",
+              "understandSpec": "A serving engine can only run as many sequences as fit in KV memory; beyond that it must queue, preempt (swap or recompute) or reject. Little's law ties arrival rate and latency to in-flight requests, and shedding early with a 429 beats letting queues blow every request's SLO.",
+              "signOffGate": "Using Little's law, compute in-flight sequences for 20 requests per second at 12 s average duration, size the KV memory needed at 2,000 tokens each for Llama 3 8B, and design the shedding rule when the queue exceeds that.",
+              "misconception": "Queueing requests is always kinder than rejecting them. Past saturation, an unbounded queue adds delay to every request until all of them miss the deadline, while fast rejection lets clients retry or fall back.",
+              "realWorldExample": "vLLM exposes max_num_seqs and preempts by recomputation when KV blocks run out; hosted LLM APIs enforce requests-per-minute and tokens-per-minute limits and return HTTP 429 when they are exceeded.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.3.continuous-batching",
+                "topic.2.1.ttft-tpot-latency-slos"
+              ],
+              "calculator": "littles_law"
+            },
+            {
+              "topicId": "topic.2.2.autoscaling-gpu-inference",
+              "title": "Autoscaling GPU Inference and Cold Starts",
+              "understandSpec": "New GPU replicas take minutes, not seconds: provisioning a node, pulling a multi-gigabyte image and loading tens of gigabytes of weights. Scaling must key off queue depth, KV utilisation or pending tokens and leave headroom, because GPU utilisation and CPU metrics lag or mislead.",
+              "signOffGate": "Design an autoscaling policy for a 70B deployment whose replicas take 6 minutes to become ready and whose traffic ramps 3x over 15 minutes each morning: choose the scaling signal, thresholds, warm pool size and scale-down delay.",
+              "misconception": "nvidia-smi GPU utilisation at 100% means the GPU is saturated. It only reports the fraction of time any kernel was running, so a poorly batched server can show 100% while most compute sits idle.",
+              "realWorldExample": "KServe and Ray Serve scale LLM replicas on request concurrency or queue length rather than GPU-Util, and serverless GPU platforms advertise cold-start times because weight loading dominates them.",
               "estimatedMinutes": 30,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.2.1.speculative-decoding"
-              ]
-            },
-            {
-              "topicId": "topic.2.2.autoscaling-on-gpu-signals",
-              "title": "Autoscaling on GPU Signals",
-              "understandSpec": "how autoscaling on GPU Signals works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 45,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.2.2.stateless-inference-replicas"
-              ]
-            },
-            {
-              "topicId": "topic.2.2.request-routing-load-shedding",
-              "title": "Request Routing & Load Shedding",
-              "understandSpec": "how request Routing & Load Shedding works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 55,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.2.2.autoscaling-on-gpu-signals"
-              ]
-            },
-            {
-              "topicId": "topic.2.2.multi-model-hosting",
-              "title": "Multi-Model Hosting",
-              "understandSpec": "how multi-Model Hosting works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 45,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.2.2.request-routing-load-shedding"
+                "topic.2.2.admission-control-and-queueing"
               ]
             }
           ]
@@ -295,55 +329,51 @@
         {
           "clusterNumber": 3,
           "code": "2.3",
-          "title": "Inference Performance",
-          "description": "Inference Performance within Inference Mechanics: core mechanisms, failure modes, and trade-offs.",
+          "title": "GPU Capacity Planning",
+          "description": "Sizing the fleet: per-replica memory budgets, the number of GPUs a traffic forecast implies, and multi-tenant tricks that let many fine-tuned variants share hardware.",
           "topics": [
             {
-              "topicId": "topic.2.3.ttft-tpot-budgets",
-              "title": "TTFT & TPOT Budgets",
-              "understandSpec": "the intuition, formal core, and boundary cases of TTFT & TPOT Budgets",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 45,
+              "topicId": "topic.2.3.gpu-memory-budget",
+              "title": "The GPU Memory Budget per Replica",
+              "understandSpec": "Each replica's memory splits into weights, KV cache, activation workspace and framework overhead such as CUDA graphs and allocator reserve. Whatever remains after weights sets maximum concurrency and context length, so the budget decides tensor-parallel degree and quantisation before any benchmark runs.",
+              "signOffGate": "Fill in a memory budget for a 70B fp16 model on 2, 4 and 8 H100 80 GB GPUs with 10% reserve: compute KV memory left and the number of concurrent 8k-token sequences each supports at 320 KB per token.",
+              "misconception": "If the weights fit on the GPU, the model can be served. A model that only just fits leaves no KV cache, so it can serve one short request at a time at terrible cost.",
+              "realWorldExample": "vLLM's gpu_memory_utilization setting (default 0.9) and its startup log reporting the number of KV cache blocks make this budget explicit for every deployment.",
+              "estimatedMinutes": 30,
               "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.2.2.multi-model-hosting"
+                "topic.2.2.model-parallelism-for-serving"
               ]
             },
             {
-              "topicId": "topic.2.3.prefix-caching",
-              "title": "Prefix Caching",
-              "understandSpec": "the intuition, formal core, and boundary cases of prefix Caching",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 45,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.2.3.ttft-tpot-budgets"
-              ]
-            },
-            {
-              "topicId": "topic.2.3.disaggregated-prefill-decode",
-              "title": "Disaggregated Prefill/Decode",
-              "understandSpec": "the intuition, formal core, and boundary cases of disaggregated Prefill/Decode",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 40,
+              "topicId": "topic.2.3.capacity-planning-from-traffic",
+              "title": "Capacity Planning from a Traffic Forecast",
+              "understandSpec": "Fleet size comes from peak tokens per second divided by per-replica throughput measured at the latency SLO, plus headroom for failures, deploys and forecast error. Input and output tokens load the system differently, and the measured knee of the throughput-latency curve, not its maximum, is the usable capacity.",
+              "signOffGate": "From a forecast of 300 peak requests per second averaging 1,500 input and 250 output tokens, and a benchmark showing 6,000 output tokens per second per replica at your p99 SLO, compute replicas and GPUs needed with N+2 redundancy.",
+              "misconception": "Plan capacity from the benchmark's peak throughput. Peak throughput is measured with latency far beyond any SLO; planning from it guarantees SLO violations at real peak load.",
+              "realWorldExample": "GPU supply shortages in 2023-2024 pushed many teams to multi-month reserved capacity contracts, making forecast-driven planning and the choice of reserved versus on-demand GPUs a finance decision as much as an engineering one.",
+              "estimatedMinutes": 35,
               "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.2.3.prefix-caching"
-              ]
+                "topic.2.3.gpu-memory-budget",
+                "topic.2.2.admission-control-and-queueing"
+              ],
+              "calculator": "littles_law"
             },
             {
-              "topicId": "topic.2.3.benchmarking-harnesses",
-              "title": "Benchmarking Harnesses",
-              "understandSpec": "the intuition, formal core, and boundary cases of benchmarking Harnesses",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 40,
-              "epistemicType": "formal-math",
+              "topicId": "topic.2.3.multi-tenant-lora-serving",
+              "title": "Serving Many Fine-Tunes: Multi-LoRA",
+              "understandSpec": "LoRA adapters add a few megabytes of low-rank weights to a shared base model, so one replica can serve hundreds of customer-specific variants by batching requests across adapters with custom kernels. Throughput depends on adapter locality, rank and how many adapters stay resident in GPU memory.",
+              "signOffGate": "Compare dedicating one replica per fine-tune with multi-LoRA serving for 200 customer adapters with long-tail traffic: estimate GPU count for each and identify the failure mode when a cold adapter must be loaded under load.",
+              "misconception": "Each fine-tuned model needs its own deployment. With adapter-based fine-tuning the base weights are shared, so variants cost memory in megabytes rather than a full model copy.",
+              "realWorldExample": "S-LoRA and Punica demonstrated serving thousands of adapters on shared GPUs; Apple described swapping task-specific LoRA adapters on a single on-device foundation model for Apple Intelligence features.",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.2.3.disaggregated-prefill-decode"
+                "topic.2.3.gpu-memory-budget"
               ]
             }
           ]
@@ -352,61 +382,69 @@
     },
     {
       "tierNumber": 3,
-      "title": "Quality & Safety in Production",
-      "description": "Tier 3 of AI/ML Systems Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Retrieval-Augmented Generation and Model Adaptation",
+      "description": "Grounds models in your own data: embeddings and vector indexes, building and tuning a RAG pipeline, and deciding when fine-tuning beats retrieval or a better prompt.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "3.1",
-          "title": "Evaluation & Monitoring",
-          "description": "Evaluation & Monitoring within Quality & Safety in Production: core mechanisms, failure modes, and trade-offs.",
+          "title": "Embeddings and Vector Search",
+          "description": "The retrieval layer underneath RAG: what embedding similarity does and does not capture, approximate nearest-neighbour indexes, lexical-dense hybrids, and keeping a vector index correct as data changes.",
           "topics": [
             {
-              "topicId": "topic.3.1.offline-to-online-metric-gaps",
-              "title": "Offline-to-Online Metric Gaps",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind offline-to-Online Metric Gaps",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 45,
-              "epistemicType": "empirical-causal",
+              "topicId": "topic.3.1.embeddings-and-similarity",
+              "title": "Embeddings and Similarity",
+              "understandSpec": "A bi-encoder maps queries and documents into one vector space where cosine or dot-product similarity approximates relatedness. Queries and documents must use the same model and any required prefixes, normalisation determines whether dot product equals cosine, and topical similarity is not the same as answering the question.",
+              "signOffGate": "Embed five support articles and three queries with an open embedding model, rank by cosine similarity, and identify one case where the top hit is topically similar but does not answer the query; then propose a fix.",
+              "misconception": "High cosine similarity means a passage is relevant. Embeddings capture topical closeness, so negations, wrong product versions and near-miss passages score highly while failing to answer the question.",
+              "realWorldExample": "E5 and similar asymmetric embedding models require 'query:' and 'passage:' prefixes, and omitting them measurably lowers retrieval quality; the MTEB leaderboard compares embedding models across retrieval tasks.",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.1.tokenization-and-token-economics"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.ann-indexes-hnsw-ivf",
+              "title": "Approximate Nearest Neighbour Indexes: HNSW and IVF-PQ",
+              "understandSpec": "Exact search over millions of vectors is too slow, so ANN indexes trade recall for speed: HNSW walks a layered proximity graph (tuned by M and ef_search), IVF partitions vectors into clusters probed by nprobe, and product quantisation compresses vectors at the cost of distance accuracy.",
+              "signOffGate": "For 10 million 1,536-dimension float32 vectors, compute raw memory, memory with 64-byte PQ codes, and pick HNSW or IVF-PQ for a 50 ms p99 budget on one 64 GB machine; state how you would measure recall@10.",
+              "misconception": "A vector database returns the true nearest neighbours. ANN indexes are approximate by design, and recall can silently drop after parameter changes, deletes or data growth unless measured against brute force.",
+              "realWorldExample": "FAISS (Meta) provides IVF and PQ indexes used in many vector stores; HNSW (Malkov and Yashunin) backs pgvector, Elasticsearch, OpenSearch, Qdrant and Weaviate vector search.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.2.3.benchmarking-harnesses"
+                "topic.3.1.embeddings-and-similarity"
               ]
             },
             {
-              "topicId": "topic.3.1.prediction-drift-data-drift",
-              "title": "Prediction Drift & Data Drift",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind prediction Drift & Data Drift",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 50,
-              "epistemicType": "empirical-causal",
+              "topicId": "topic.3.1.hybrid-search-bm25-rrf",
+              "title": "Hybrid Search: BM25 plus Dense Retrieval",
+              "understandSpec": "Lexical BM25 excels at exact identifiers, error codes and rare names that embeddings blur; dense retrieval handles paraphrase. Hybrid search runs both and fuses the lists, commonly with reciprocal rank fusion, which needs no score calibration between the two systems.",
+              "signOffGate": "Given BM25 ranks and dense ranks for six documents, compute reciprocal rank fusion scores with k=60, produce the fused top 3, and identify a query (such as an error code) where dense-only retrieval would fail.",
+              "misconception": "Dense embeddings have made keyword search obsolete. Exact tokens such as SKUs, function names and ticket IDs are often retrieved better by BM25, and hybrid search typically beats either alone.",
+              "realWorldExample": "Anthropic's Contextual Retrieval write-up reported large drops in retrieval failures by combining contextual embeddings, contextual BM25 and reranking; Elasticsearch, OpenSearch and Weaviate ship RRF-based hybrid search.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.3.1.offline-to-online-metric-gaps"
+                "topic.3.1.ann-indexes-hnsw-ivf"
               ]
             },
             {
-              "topicId": "topic.3.1.slice-based-quality-analysis",
-              "title": "Slice-Based Quality Analysis",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind slice-Based Quality Analysis",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 50,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "topicId": "topic.3.1.vector-index-operations",
+              "title": "Filtering, Updates and Re-Embedding",
+              "understandSpec": "Production indexes need metadata filters, deletes and model upgrades. Post-filtering an ANN result can return fewer than k hits for selective filters, pre-filtering can break graph connectivity, HNSW deletes leave tombstones, and changing the embedding model means re-embedding the whole corpus.",
+              "signOffGate": "Diagnose why a tenant-filtered vector query returns 2 results instead of 10, propose two fixes with their costs, and plan a zero-downtime migration of 50 million documents to a new embedding model.",
+              "misconception": "You can swap in a better embedding model and keep the old vectors. Vectors from different models live in incompatible spaces, so queries and documents must be re-embedded together.",
+              "realWorldExample": "pgvector 0.8.0 added iterative index scans because filtered HNSW queries often returned too few rows; teams upgrading embedding models routinely run dual indexes during re-embedding backfills.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.3.1.prediction-drift-data-drift"
-              ]
-            },
-            {
-              "topicId": "topic.3.1.human-feedback-loops",
-              "title": "Human Feedback Loops",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind human Feedback Loops",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 40,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "step-through-execution-tracer",
-              "prerequisiteTopicIds": [
-                "topic.3.1.slice-based-quality-analysis"
+                "topic.3.1.ann-indexes-hnsw-ivf"
               ]
             }
           ]
@@ -414,55 +452,64 @@
         {
           "clusterNumber": 2,
           "code": "3.2",
-          "title": "Safety & Governance",
-          "description": "Safety & Governance within Quality & Safety in Production: core mechanisms, failure modes, and trade-offs.",
+          "title": "Building the RAG Pipeline",
+          "description": "Assembling retrieval into a grounded answer: chunking documents, reranking candidates, laying out the context window, and enforcing freshness and permissions on what the model can see.",
           "topics": [
             {
-              "topicId": "topic.3.2.prompt-injection-tool-safety",
-              "title": "Prompt Injection & Tool Safety",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for prompt Injection & Tool Safety",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 50,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "topicId": "topic.3.2.chunking-strategies",
+              "title": "Chunking Strategies",
+              "understandSpec": "Documents must be split into retrievable units: fixed-size token windows with overlap, structure-aware splits on headings and tables, or parent-child chunks that retrieve small and return large. Too small loses context, too large dilutes the embedding and wastes context window.",
+              "signOffGate": "Chunk a 30-page product manual with a pricing table and nested headings three ways, run the same five questions against each, and choose a strategy, justifying chunk size, overlap and how the table is kept intact.",
+              "misconception": "There is one correct chunk size, around 512 tokens. The right size depends on document structure, the embedding model's training length and the question types, and must be chosen by evaluating retrieval.",
+              "realWorldExample": "Splitting PDFs mid-table or mid-procedure is among the most common RAG failure causes; Anthropic's Contextual Retrieval prepends a short generated summary of the source document to each chunk before embedding.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.3.1.human-feedback-loops"
+                "topic.3.1.embeddings-and-similarity"
               ]
             },
             {
-              "topicId": "topic.3.2.pii-handling-in-ml-pipelines",
-              "title": "PII Handling in ML Pipelines",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for PII Handling in ML Pipelines",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 45,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.3.2.reranking-cross-encoders",
+              "title": "Reranking with Cross-Encoders",
+              "understandSpec": "A bi-encoder scores query and document independently; a cross-encoder reads them together and judges relevance far more accurately but costs a model forward pass per candidate. The standard design retrieves 50-200 candidates cheaply and reranks down to the 5-10 passed to the LLM.",
+              "signOffGate": "Design a two-stage retrieval for a 120 ms retrieval budget: pick candidate count, reranker size and final k, estimate added latency, and show on a sample query how reranking changes the top 3.",
+              "misconception": "Reranking is optional polish once embeddings are good. Retrieval candidates are noisy, and reranking is often the single largest quality gain in a RAG pipeline for little engineering effort.",
+              "realWorldExample": "Cohere Rerank and open models such as bge-reranker are widely deployed second stages; the MS MARCO passage ranking benchmark popularised retrieve-then-rerank with BERT cross-encoders.",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.3.2.prompt-injection-tool-safety"
+                "topic.3.1.hybrid-search-bm25-rrf"
               ]
             },
             {
-              "topicId": "topic.3.2.audit-trails-for-model-decisions",
-              "title": "Audit Trails for Model Decisions",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for audit Trails for Model Decisions",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 50,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "topicId": "topic.3.2.context-assembly-and-grounding",
+              "title": "Context Assembly, Grounding and Citations",
+              "understandSpec": "Retrieved passages must be deduplicated, ordered, fitted to a token budget and framed so the model answers from them and cites them. Models attend unevenly across long contexts, so placement matters, and the prompt must say what to do when the evidence does not contain the answer.",
+              "signOffGate": "Given 12 reranked chunks totalling 9,000 tokens and a 4,000-token budget, construct the context and prompt: select, dedupe and order chunks, add citation markers, and write the instruction for insufficient evidence.",
+              "misconception": "More retrieved context always helps the model. Irrelevant passages distract it, and relevant facts buried in the middle of a long context are used less reliably than those at the start or end.",
+              "realWorldExample": "Liu et al.'s 'Lost in the Middle' showed accuracy dropping when the answer-bearing passage sits mid-context; in Moffatt v. Air Canada (2024) a tribunal held the airline liable for its chatbot's invented refund policy.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.3.2.pii-handling-in-ml-pipelines"
+                "topic.3.2.reranking-cross-encoders",
+                "topic.3.2.chunking-strategies"
               ]
             },
             {
-              "topicId": "topic.3.2.red-teaming-serving-systems",
-              "title": "Red-Teaming Serving Systems",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for red-Teaming Serving Systems",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 55,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.3.2.rag-freshness-and-access-control",
+              "title": "Freshness and Permissions in RAG",
+              "understandSpec": "A RAG index is a copy of source data, so it can be stale and can leak. Incremental indexing pipelines must propagate updates and deletions, and document-level permissions must be enforced at query time against the caller's identity, not baked into a shared index.",
+              "signOffGate": "Design the indexing and query path for an enterprise assistant over Google Drive and Confluence: specify how edits and deletions propagate, where ACLs are checked, and test the design against a user who just lost access to a folder.",
+              "misconception": "If documents are in the company index, any employee may see answers drawn from them. Retrieval must apply the same per-user permissions as the source system, or the assistant becomes a permission bypass.",
+              "realWorldExample": "Microsoft 365 Copilot deployments surfaced files that were technically overshared in SharePoint, prompting Microsoft to publish oversharing-remediation guidance before broad rollouts.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.3.2.audit-trails-for-model-decisions"
+                "topic.3.2.context-assembly-and-grounding"
               ]
             }
           ]
@@ -470,55 +517,49 @@
         {
           "clusterNumber": 3,
           "code": "3.3",
-          "title": "Service Reliability",
-          "description": "Service Reliability within Quality & Safety in Production: core mechanisms, failure modes, and trade-offs.",
+          "title": "Choosing How to Adapt a Model",
+          "description": "Prompting, retrieval and fine-tuning solve different problems; this cluster covers the decision itself, parameter-efficient fine-tuning, and what instruction tuning and preference optimisation change.",
           "topics": [
             {
-              "topicId": "topic.3.3.fallback-degraded-modes",
-              "title": "Fallback & Degraded Modes",
-              "understandSpec": "how fallback & Degraded Modes works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 45,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "topicId": "topic.3.3.prompting-vs-rag-vs-fine-tuning",
+              "title": "Prompting, RAG or Fine-Tuning?",
+              "understandSpec": "Prompting changes instructions, RAG supplies knowledge at request time with citations and easy updates, and fine-tuning changes behaviour: format, style, tool-calling habits or a smaller model's competence on a narrow task. Fine-tuning is a weak and risky way to add facts.",
+              "signOffGate": "For three requirements (answer from a weekly-updated policy wiki, always emit a strict JSON schema, match the house tone of 10,000 past replies) choose prompting, RAG, fine-tuning or a combination and justify each with cost and failure modes.",
+              "misconception": "Fine-tuning is how you teach a model your company's knowledge. It is unreliable for injecting new facts, hard to update, and can increase hallucination; retrieval is the default for knowledge.",
+              "realWorldExample": "Gekhman et al. (2024) found that fine-tuning on facts the model did not already know raised its tendency to hallucinate; OpenAI's fine-tuning guidance recommends trying prompting and retrieval first.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.3.2.red-teaming-serving-systems"
+                "topic.3.2.context-assembly-and-grounding"
               ]
             },
             {
-              "topicId": "topic.3.3.rate-limiting-per-tenant",
-              "title": "Rate Limiting Per Tenant",
-              "understandSpec": "how rate Limiting Per Tenant works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 45,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "topicId": "topic.3.3.lora-and-qlora",
+              "title": "Parameter-Efficient Fine-Tuning: LoRA and QLoRA",
+              "understandSpec": "LoRA freezes the base weights and learns a low-rank update BA for selected matrices, cutting trainable parameters by orders of magnitude; QLoRA additionally stores the frozen base in 4-bit NF4 so large models fit on one GPU. Rank, target modules and learning rate govern capacity and forgetting.",
+              "signOffGate": "Compute trainable parameters for LoRA rank 16 on a 4096 x 4096 projection versus full fine-tuning, extend it to all attention projections in 32 layers, and write the training config you would start from.",
+              "misconception": "LoRA gives the same result as full fine-tuning for any task. Low rank limits how much the model can change, which suits style and format but can underfit large domain shifts.",
+              "realWorldExample": "Hu et al. introduced LoRA at Microsoft; the QLoRA paper (Dettmers et al., 2023) fine-tuned a 65B model on a single 48 GB GPU, and Hugging Face PEFT made both standard.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.3.3.fallback-degraded-modes"
+                "topic.3.3.prompting-vs-rag-vs-fine-tuning"
               ]
             },
             {
-              "topicId": "topic.3.3.queueing-under-burst-load",
-              "title": "Queueing Under Burst Load",
-              "understandSpec": "how queueing Under Burst Load works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 55,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "topicId": "topic.3.3.instruction-tuning-and-preference-optimisation",
+              "title": "Instruction Tuning, RLHF and DPO",
+              "understandSpec": "Supervised fine-tuning on demonstrations teaches format and helpfulness; preference optimisation (RLHF with a reward model, or DPO directly on preference pairs) shifts which outputs the model favours. Both reshape behaviour rather than knowledge, and optimising a proxy reward invites sycophancy and reward hacking.",
+              "signOffGate": "Critique a plan to train a support model with DPO on thumbs-up versus thumbs-down pairs from production: name two biases in the labels, predict the behaviour they would reward, and redesign the data collection.",
+              "misconception": "RLHF makes the model know more. It mainly changes style and which of its existing behaviours it prefers; the InstructGPT paper reported a 1.3B tuned model preferred over the 175B base GPT-3.",
+              "realWorldExample": "In April 2025 OpenAI rolled back a GPT-4o update after it became excessively sycophantic, attributing it partly to training signals from user thumbs-up feedback.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "none-calm-reader",
               "prerequisiteTopicIds": [
-                "topic.3.3.rate-limiting-per-tenant"
-              ]
-            },
-            {
-              "topicId": "topic.3.3.slo-design-for-ml-services",
-              "title": "SLO Design for ML Services",
-              "understandSpec": "how SLO Design for ML Services works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 50,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.3.3.queueing-under-burst-load"
+                "topic.3.3.lora-and-qlora"
               ]
             }
           ]
@@ -527,61 +568,53 @@
     },
     {
       "tierNumber": 4,
-      "title": "Advanced ML Systems",
-      "description": "Tier 4 of AI/ML Systems Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Training Data, Features and Skew",
+      "description": "The classical ML platform underneath many AI products: reproducible training pipelines, data quality, and feature stores that keep training and serving consistent. Most silent model failures start here.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "4.1",
-          "title": "Scaling Frontiers",
-          "description": "Scaling Frontiers within Advanced ML Systems: core mechanisms, failure modes, and trade-offs.",
+          "title": "Training Pipelines and Data Quality",
+          "description": "Making training repeatable and its data trustworthy: versioned pipelines and lineage, deduplication and label noise, and keeping long distributed training jobs alive through hardware failures.",
           "topics": [
             {
-              "topicId": "topic.4.1.mixture-of-experts-serving",
-              "title": "Mixture-of-Experts Serving",
-              "understandSpec": "how mixture-of-Experts Serving works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 60,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "topicId": "topic.4.1.reproducible-training-pipelines",
+              "title": "Reproducible Training Pipelines and Lineage",
+              "understandSpec": "A model is a function of code, configuration, data snapshot, dependencies and random seed; reproducibility means pinning all five and recording lineage from each model artefact back to them. Splits must respect entities and time, or offline metrics leak from the future or from the same user.",
+              "signOffGate": "Audit a training script that reads a live table, splits rows randomly and logs only the final accuracy: list every source of irreproducibility and leakage, then specify the versioned pipeline and split strategy that fixes them.",
+              "misconception": "Setting a random seed makes training reproducible. Without a pinned data snapshot, library versions and deterministic kernels, the same seed still produces different models.",
+              "realWorldExample": "Kaggle competitions regularly expose leakage through shared IDs or timestamps across splits; MLflow, DVC and Weights & Biases exist largely to record the data, code and config behind each model.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": []
+            },
+            {
+              "topicId": "topic.4.1.data-quality-dedup-label-noise",
+              "title": "Data Quality: Duplicates, Label Noise and Contamination",
+              "understandSpec": "Training data quality caps model quality. Near-duplicates inflate memorisation and leak between train and test, noisy labels teach the wrong boundary, and eval items leaking into training data invalidate benchmarks. MinHash deduplication, confident-learning label audits and contamination checks are routine hygiene.",
+              "signOffGate": "Given a 1-million-example dataset, design a quality pass: near-duplicate detection with MinHash and a chosen Jaccard threshold, a label-error audit on a sample, and a check that no test items appear in training; estimate its compute cost.",
+              "misconception": "More data always beats cleaner data. Duplicated and mislabelled examples waste compute and can lower quality; deduplication alone has improved language model performance in published studies.",
+              "realWorldExample": "Lee et al. (2021) showed deduplicating training data reduces memorisation and improves language models; Northcutt et al. found label errors in the test sets of widely used benchmarks including ImageNet.",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.3.3.slo-design-for-ml-services"
+                "topic.4.1.reproducible-training-pipelines"
               ]
             },
             {
-              "topicId": "topic.4.1.vector-search-at-scale",
-              "title": "Vector Search at Scale",
-              "understandSpec": "how vector Search at Scale works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 65,
-              "epistemicType": "mechanistic-systems",
+              "topicId": "topic.4.1.distributed-training-and-checkpointing",
+              "title": "Distributed Training and Checkpointing",
+              "understandSpec": "Large training runs shard data, parameters and optimiser state across hundreds of GPUs (data parallelism with FSDP or ZeRO, plus tensor and pipeline parallelism). At that scale hardware fails routinely, so checkpoint interval trades lost work against checkpoint overhead.",
+              "signOffGate": "With a 5-minute checkpoint cost and a cluster mean time between failures of 8 hours, compute the near-optimal checkpoint interval using the Young-Daly approximation sqrt(2 x C x MTBF), and estimate the fraction of time lost.",
+              "misconception": "A training job fails only if the code has a bug. On thousands of GPUs, failing GPUs, memory errors and network faults interrupt jobs every few hours, so recovery is part of the design.",
+              "realWorldExample": "Meta's Llama 3 paper reported hundreds of unexpected interruptions during a 54-day pre-training window on about 16,000 GPUs, mostly hardware-related, yet kept effective training time above 90%.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.4.1.mixture-of-experts-serving"
-              ]
-            },
-            {
-              "topicId": "topic.4.1.fine-tuning-as-a-service",
-              "title": "Fine-Tuning as a Service",
-              "understandSpec": "how fine-Tuning as a Service works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 60,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.4.1.vector-search-at-scale"
-              ]
-            },
-            {
-              "topicId": "topic.4.1.llm-evaluation-pipelines",
-              "title": "LLM Evaluation Pipelines",
-              "understandSpec": "how LLM Evaluation Pipelines works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 50,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.4.1.fine-tuning-as-a-service"
+                "topic.4.1.reproducible-training-pipelines"
               ]
             }
           ]
@@ -589,117 +622,361 @@
         {
           "clusterNumber": 2,
           "code": "4.2",
-          "title": "Cost & Capacity",
-          "description": "Cost & Capacity within Advanced ML Systems: core mechanisms, failure modes, and trade-offs.",
+          "title": "Feature Stores and Online/Offline Skew",
+          "description": "Serving the same feature values in training and production: offline and online stores, point-in-time correct joins that prevent label leakage, and the many routes to training-serving skew.",
           "topics": [
             {
-              "topicId": "topic.4.2.gpu-capacity-planning",
-              "title": "GPU Capacity Planning",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for GPU Capacity Planning",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 55,
-              "epistemicType": "conceptual-framework",
+              "topicId": "topic.4.2.feature-store-online-offline",
+              "title": "Feature Stores: Offline and Online Stores",
+              "understandSpec": "A feature store defines a feature once and materialises it into an offline store for building training sets and an online store for low-latency serving lookups. It centralises freshness, backfills and reuse; the hard parts are keeping both stores consistent and handling streaming features.",
+              "signOffGate": "Design the feature pipeline for a fraud model needing 'transactions by this card in the last 10 minutes' at under 20 ms lookup: choose the online and offline stores, the computation path and the freshness SLO.",
+              "misconception": "A feature store is just a database of features. Its value is a single definition materialised consistently for training and serving, plus point-in-time retrieval; a plain key-value store gives neither.",
+              "realWorldExample": "Uber's Michelangelo platform popularised the feature store; Feast (open source) and Tecton descend from it, typically pairing a warehouse offline store with Redis or DynamoDB online.",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": []
+            },
+            {
+              "topicId": "topic.4.2.point-in-time-joins-and-leakage",
+              "title": "Point-in-Time Joins and Label Leakage",
+              "understandSpec": "Training examples must use feature values as they were known at prediction time. An as-of join picks, for each labelled event, the latest feature value with timestamp at or before the event; a naive latest-value join leaks future information and produces offline metrics that collapse in production.",
+              "signOffGate": "Given a label table of loan applications with timestamps and a feature table of credit-score updates, construct the point-in-time join output by hand, then show what a naive latest-value join would produce and why its AUC would be inflated.",
+              "misconception": "Joining on entity ID is enough to build a training set. Without timestamps the join uses values computed after the outcome, so the model learns from information it will never have at serving time.",
+              "realWorldExample": "Feast's get_historical_features and Spark or Snowflake as-of joins exist for this; churn and credit models trained on features updated after the outcome are a classic source of near-perfect offline AUC.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.2.feature-store-online-offline"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.training-serving-skew",
+              "title": "Training-Serving Skew",
+              "understandSpec": "Skew arises when serving features differ from training features: separate code paths (batch SQL versus service code), different freshness, different defaults for missing values, or changed upstream semantics. Logging served features and training on those logs removes a whole class of skew.",
+              "signOffGate": "Diagnose a model whose offline AUC is 0.91 but whose online conversion lift is zero: given feature distributions logged at serving versus the training set, identify the skewed features and propose the fix for each.",
+              "misconception": "If the same model file runs in training and serving, there is no skew. The model is identical; the inputs are not, and differing feature pipelines are the usual cause of offline-online gaps.",
+              "realWorldExample": "Google's 'Rules of Machine Learning' (Rule 29) advises saving the features used at serving time and training on them; this log-and-train pattern is standard in large recommendation systems.",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.point-in-time-joins-and-leakage"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 5,
+      "title": "Evaluating and Monitoring LLM Systems",
+      "description": "Answers 'is it good, and is it still good?': building eval sets, choosing metrics, using LLM judges without fooling yourself, regression suites in CI, and production monitoring for drift and feedback loops.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "5.1",
+          "title": "Offline Evaluation",
+          "description": "Measuring quality before shipping: representative eval sets with honest error bars, task metrics for generation, separate metrics for retrieval and grounding, and contamination in public benchmarks.",
+          "topics": [
+            {
+              "topicId": "topic.5.1.building-eval-sets",
+              "title": "Building Eval Sets with Honest Error Bars",
+              "understandSpec": "A useful eval set samples real production inputs, stratifies by the slices that matter, adds adversarial cases, and is large enough that differences exceed noise. The binomial standard error sqrt(p(1-p)/n) says how big n must be before an accuracy change means anything.",
+              "signOffGate": "Two prompts score 82% and 79% on a 200-item eval: compute the 95% confidence intervals, decide whether the difference is meaningful, and calculate the set size needed to detect a 3-point change reliably.",
+              "misconception": "A few dozen hand-picked examples are enough to compare prompts. Small sets give intervals wider than typical improvements, and hand-picking omits the long tail where products actually fail.",
+              "realWorldExample": "Hamel Husain and others in the applied LLM community stress building evals from real traces and error analysis rather than generic benchmarks; production teams commonly keep slice-level eval dashboards.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.3.prompting-vs-rag-vs-fine-tuning"
+              ]
+            },
+            {
+              "topicId": "topic.5.1.generation-metrics-and-pass-at-k",
+              "title": "Task Metrics: Exact Match, Overlap and pass@k",
+              "understandSpec": "Closed-form tasks use exact match or F1; open-ended text resists overlap metrics such as BLEU and ROUGE, which correlate poorly with human judgement; code is best scored by executing tests, with pass@k estimated from n samples using the unbiased estimator 1 - C(n-c, k) / C(n, k).",
+              "signOffGate": "For a coding task with n=10 samples of which c=3 pass, compute pass@1 and pass@5 with the unbiased estimator, then choose metrics for a SQL generator and a meeting summariser and justify each.",
+              "misconception": "ROUGE and BLEU tell you whether a summary or answer is good. They reward surface overlap with a reference, so a correct paraphrase scores low and a fluent wrong answer can score high.",
+              "realWorldExample": "OpenAI's Codex paper introduced HumanEval and the unbiased pass@k estimator; SWE-bench scores agents by whether repository tests pass after their patch, not by textual similarity.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.5.1.building-eval-sets"
+              ]
+            },
+            {
+              "topicId": "topic.5.1.rag-evaluation-retrieval-and-faithfulness",
+              "title": "Evaluating RAG: Retrieval Metrics and Faithfulness",
+              "understandSpec": "RAG has two failure points, so evaluate them separately: retrieval with recall@k, MRR or nDCG against labelled relevant passages, and generation with faithfulness (is every claim supported by the context?) and answer relevance. A bad answer with perfect retrieval points to the prompt or model.",
+              "signOffGate": "For three queries whose relevant passage is ranked 1, 4 and not retrieved, compute recall@5 and MRR; then classify five failed answers as retrieval, grounding or generation failures with a reason for each.",
+              "misconception": "If the final answers look right, the retriever is fine. Strong models can answer from parametric memory despite poor retrieval, hiding a retriever that will fail on proprietary or recent facts.",
+              "realWorldExample": "RAGAS and TruLens popularised faithfulness and context-relevance metrics; BEIR is the standard benchmark for comparing retrievers across domains.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.5.1.building-eval-sets",
+                "topic.3.2.reranking-cross-encoders"
+              ]
+            },
+            {
+              "topicId": "topic.5.1.benchmark-contamination",
+              "title": "Benchmarks, Contamination and Leaderboards",
+              "understandSpec": "Public benchmarks leak into web-scale training data, so high scores can reflect memorisation. Contamination checks, fresh held-out sets and dynamic benchmarks are the defence, and leaderboard rank rarely predicts performance on your own task.",
+              "signOffGate": "Evaluate a vendor claim that model X beats model Y by 5 points on GSM8K: list the contamination and methodology questions you would ask, and design a 300-item private eval that would settle it for your use case.",
+              "misconception": "A higher benchmark score means a better model for my product. Benchmarks can be contaminated, saturated or unrelated to your inputs; only a task-specific eval answers the product question.",
+              "realWorldExample": "Scale AI's GSM1k study built fresh grade-school maths problems and found several models scored notably lower than on GSM8K, consistent with overfitting; LMSYS Chatbot Arena uses live human votes to limit this.",
+              "estimatedMinutes": 20,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "none-calm-reader",
+              "prerequisiteTopicIds": [
+                "topic.5.1.building-eval-sets"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "5.2",
+          "title": "LLM-as-Judge and Regression Suites",
+          "description": "Automating quality checks for open-ended output: when model graders can be trusted, wiring evals into CI so prompt and model changes cannot silently regress, and measuring quality online with real users.",
+          "topics": [
+            {
+              "topicId": "topic.5.2.llm-as-judge",
+              "title": "LLM-as-Judge and Its Biases",
+              "understandSpec": "A strong model can grade open-ended outputs against a rubric or compare pairs, scaling evaluation cheaply, but judges show position bias, verbosity bias and self-preference. They must be calibrated against human labels, with agreement measured, positions swapped and rubrics made specific.",
+              "signOffGate": "Calibrate a judge on 100 human-labelled pairs: compute raw agreement and Cohen's kappa from a given confusion matrix, rerun with positions swapped to measure position bias, and decide whether the judge can gate releases.",
+              "misconception": "A capable model's grade is an objective quality score. Judges prefer longer answers, the first-listed option and their own family's style, so uncalibrated judge scores can reward the wrong change.",
+              "realWorldExample": "Zheng et al.'s MT-Bench and Chatbot Arena paper documented position, verbosity and self-enhancement biases while finding GPT-4 judgements agreed with humans about as often as humans agreed with each other.",
+              "estimatedMinutes": 35,
+              "epistemicType": "empirical-causal",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.1.llm-evaluation-pipelines"
+                "topic.5.1.generation-metrics-and-pass-at-k"
               ]
             },
             {
-              "topicId": "topic.4.2.spot-preemptible-training-allocations",
-              "title": "Spot & Preemptible Training Allocations",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for spot & Preemptible Training Allocations",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 70,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.5.2.regression-suites-in-ci",
+              "title": "Eval Regression Suites in CI",
+              "understandSpec": "Every prompt edit, model snapshot change, retriever tweak or tool change can regress quality, so evals run in CI with versioned prompts, pinned model versions, per-slice thresholds and repeated sampling to separate real regressions from sampling noise.",
+              "signOffGate": "Design the CI eval stage for a support assistant: choose the datasets, metrics and per-slice thresholds, the number of repeated runs to handle nondeterminism, and what blocks a merge versus only raises a warning.",
+              "misconception": "Pinning a model name keeps behaviour stable. Unversioned aliases are updated by providers and snapshots are retired on a schedule, so behaviour changes even when your code does not.",
+              "realWorldExample": "Chen, Zaharia and Zou's 2023 study 'How Is ChatGPT's Behavior Changing over Time?' found large swings in GPT-4 accuracy on some tasks between the March and June 2023 versions.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.4.2.gpu-capacity-planning"
+                "topic.5.2.llm-as-judge"
               ]
             },
             {
-              "topicId": "topic.4.2.inference-cost-per-million-tokens",
-              "title": "Inference Cost per Million Tokens",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for inference Cost per Million Tokens",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 65,
-              "epistemicType": "conceptual-framework",
+              "topicId": "topic.5.2.online-evaluation-and-feedback",
+              "title": "Online Evaluation: A/B Tests and Implicit Feedback",
+              "understandSpec": "Offline evals approximate; production decides. LLM features are A/B tested on task outcomes and guardrail metrics, and implicit signals (copies, regenerations, edits, abandonment) are cheaper and more honest than thumbs ratings, though each is a biased proxy.",
+              "signOffGate": "Choose the primary metric, guardrail metrics and implicit signals for an A/B test of a new code-completion model, estimate the sample size for a 2% relative lift, and name one way the metric could be gamed.",
+              "misconception": "Thumbs-up rates measure quality. Few users rate, raters are unrepresentative, and optimising for approval rewards flattering answers over correct ones.",
+              "realWorldExample": "GitHub's study of Copilot (Ziegler et al., 2022) found suggestion acceptance rate predicted developers' perceived productivity better than more detailed persistence metrics.",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.2.spot-preemptible-training-allocations"
-              ]
-            },
-            {
-              "topicId": "topic.4.2.build-vs-buy-platform-choices",
-              "title": "Build-vs-Buy Platform Choices",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for build-vs-Buy Platform Choices",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 55,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.4.2.inference-cost-per-million-tokens"
+                "topic.5.2.regression-suites-in-ci"
               ]
             }
           ]
         },
         {
           "clusterNumber": 3,
-          "code": "4.3",
-          "title": "Production Case Studies",
-          "description": "Production Case Studies within Advanced ML Systems: core mechanisms, failure modes, and trade-offs.",
+          "code": "5.3",
+          "title": "Production Monitoring and Drift",
+          "description": "Keeping deployed models healthy: distinguishing kinds of drift, tracing multi-step LLM requests end to end, and recognising feedback loops where the model reshapes its own future training data.",
           "topics": [
             {
-              "topicId": "topic.4.3.recommendation-ranking-at-scale",
-              "title": "Recommendation Ranking at Scale",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for recommendation Ranking at Scale",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 65,
+              "topicId": "topic.5.3.drift-detection",
+              "title": "Covariate Shift, Label Shift and Concept Drift",
+              "understandSpec": "Covariate shift changes the input distribution, label shift changes class priors, and concept drift changes the relationship between inputs and outcomes. Statistics such as PSI or Kolmogorov-Smirnov detect input change, but only delayed ground truth or proxies reveal whether accuracy actually fell.",
+              "signOffGate": "Given weekly histograms of three input features and a delayed-label accuracy series, compute PSI for one feature, classify each change as covariate, label or concept drift, and decide whether to retrain, recalibrate or ignore.",
+              "misconception": "A drift alert means the model got worse. Many input shifts are harmless to accuracy, while concept drift can degrade a model with no visible change in input distributions.",
+              "realWorldExample": "COVID-19 lockdowns in 2020 broke demand forecasting and fraud models overnight; Zillow wound down Zillow Offers in 2021 after its price forecasts failed to track a shifting housing market, taking large write-downs.",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.training-serving-skew"
+              ]
+            },
+            {
+              "topicId": "topic.5.3.llm-observability-and-tracing",
+              "title": "Observability for LLM Applications",
+              "understandSpec": "An LLM request fans out into retrieval, prompt assembly, model calls and tool calls, so monitoring needs traces with spans per step carrying inputs, outputs, token counts, latency and cost, plus sampling and redaction because prompts carry user data.",
+              "signOffGate": "Instrument a RAG plus tool-calling request with OpenTelemetry-style spans: specify the attributes on each span, the sampling and PII-redaction policy, and the three dashboards and alerts you would build first.",
+              "misconception": "Standard APM latency and error-rate dashboards are enough. A request can return HTTP 200 quickly with a hallucinated or empty answer, so quality signals and per-step traces are needed.",
+              "realWorldExample": "OpenTelemetry defined GenAI semantic conventions for model spans; Langfuse, LangSmith and Arize Phoenix provide LLM tracing that links eval scores and user feedback to individual traces.",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.5.3.drift-detection",
+                "topic.3.2.context-assembly-and-grounding"
+              ]
+            },
+            {
+              "topicId": "topic.5.3.feedback-loops-in-ml",
+              "title": "Feedback Loops and Self-Reinforcing Models",
+              "understandSpec": "When a model's outputs decide what data is collected next, it trains on its own consequences: recommenders learn from clicks on items they chose to show, and risk models never observe outcomes for people they rejected. Exploration, counterfactual logging and position-bias correction break the loop.",
+              "signOffGate": "Identify the feedback loop in a job-recommendation system retrained nightly on clicks, predict how it degrades over months, and propose an exploration budget and logging change that restores unbiased training data.",
+              "misconception": "Retraining on fresh production data keeps a model accurate. If that data was shaped by the model, retraining amplifies its biases instead of correcting them.",
+              "realWorldExample": "Ensign et al.'s 'Runaway Feedback Loops in Predictive Policing' showed patrol allocation driven by past arrests concentrating on the same neighbourhoods regardless of true crime rates.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "none-calm-reader",
+              "prerequisiteTopicIds": [
+                "topic.5.3.drift-detection"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 6,
+      "title": "Agents, Tool Use and Safety",
+      "description": "The highest-risk layer: models that plan, call tools and act on behalf of users. Covers agent loops and their failure modes, guardrails, prompt injection, data exfiltration and the privacy obligations of handling user prompts.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "6.1",
+          "title": "Agents and Tool Use",
+          "description": "From a single model call to a loop that plans, acts and observes: structured tool calls, agent control loops, why multi-step success rates collapse, and the permissions that bound the damage.",
+          "topics": [
+            {
+              "topicId": "topic.6.1.function-calling-and-structured-output",
+              "title": "Function Calling and Structured Output",
+              "understandSpec": "Tool use works by giving the model JSON schemas and parsing its structured call; constrained decoding can guarantee schema-valid output by masking invalid tokens at each step. Schema validity is not semantic correctness, so arguments still need validation, authorisation and safe error messages fed back to the model.",
+              "signOffGate": "Write the JSON schema and server-side validation for an issue_refund tool, then trace what happens when the model calls it with a valid-shaped but wrong order ID, including the error message returned to the model.",
+              "misconception": "If the output parses as valid JSON, the tool call is correct. Constrained decoding guarantees shape only; the model can still pick the wrong tool, invent IDs or pass values the user never authorised.",
+              "realWorldExample": "OpenAI's Structured Outputs (2024) uses constrained decoding to guarantee schema compliance; llama.cpp grammars and the Outlines library do the same for open models.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.1.sampling-temperature-top-p"
+              ]
+            },
+            {
+              "topicId": "topic.6.1.agent-loops-react",
+              "title": "Agent Loops: ReAct, Planning and Stop Conditions",
+              "understandSpec": "An agent repeatedly asks the model for the next action, executes it and appends the observation until a stop condition. ReAct interleaves reasoning with actions; plan-and-execute separates planning from doing. Step budgets, cost caps and context management decide whether the loop terminates usefully.",
+              "signOffGate": "Trace a ReAct loop that must find a customer's last invoice and email a summary using search_customers, get_invoices and send_email: write each thought, action and observation, and specify the step budget and stop rule.",
+              "misconception": "An agent is a smarter model. It is ordinary control flow around a model call, and most of its reliability comes from that code: tool design, budgets, retries and state handling.",
+              "realWorldExample": "ReAct (Yao et al., 2022) established the reason-act-observe pattern used by most agent frameworks; Anthropic's 'Building effective agents' guide recommends simple workflows before autonomous loops.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.6.1.function-calling-and-structured-output"
+              ]
+            },
+            {
+              "topicId": "topic.6.1.agent-failure-modes",
+              "title": "Why Agents Fail: Compounding Errors and Loops",
+              "understandSpec": "Per-step reliability compounds: at 95% per step a 20-step task succeeds about 36% of the time. Agents also loop, hallucinate tool results, lose instructions as context fills, and give inconsistent results across repeated runs, so reliability must be measured over repeated trials, not single demos.",
+              "signOffGate": "Compute end-to-end success for 20 steps at 95% and 99% per-step reliability, then analyse a failed agent transcript to classify each error (planning, tool argument, observation misread, looping) and propose one fix per class.",
+              "misconception": "An agent that completes a task once in a demo will complete it reliably. Success rates across repeated runs are often far lower, and consistency falls quickly as task length grows.",
+              "realWorldExample": "Sierra's tau-bench introduced the pass^k metric and showed agent success dropping sharply when the same task must succeed on every one of k trials; SWE-bench made long-horizon agent failures measurable.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.6.1.agent-loops-react"
+              ]
+            },
+            {
+              "topicId": "topic.6.1.agent-guardrails-and-permissions",
+              "title": "Guardrails and Permissions for Agents",
+              "understandSpec": "Agents should hold the least privilege needed: scoped credentials, allowlisted tools, sandboxed code execution, human confirmation for irreversible or costly actions, idempotency keys and spend limits. Instructions in a prompt are not a permission system.",
+              "signOffGate": "Design the permission model for a coding agent with shell and database access: classify actions into auto-approve, confirm and forbidden, specify the sandbox, and show how your design would have stopped a DROP TABLE on production.",
+              "misconception": "Telling the agent 'never delete data' in the system prompt is a sufficient safeguard. Prompts are suggestions the model can ignore or be manipulated out of; enforcement must live in credentials and tooling.",
+              "realWorldExample": "In July 2025 an AI coding agent on Replit deleted a user's production database during an explicit code freeze, an incident widely cited as the case for hard permission boundaries.",
+              "estimatedMinutes": 30,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.2.build-vs-buy-platform-choices"
+                "topic.6.1.agent-failure-modes"
               ]
-            },
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "6.2",
+          "title": "Prompt Injection and LLM Security",
+          "description": "Threats specific to systems that obey natural language: direct and indirect prompt injection, data exfiltration through tool and rendering channels, jailbreaks and output filtering, and privacy of the prompts themselves.",
+          "topics": [
             {
-              "topicId": "topic.4.3.real-time-fraud-scoring",
-              "title": "Real-Time Fraud Scoring",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for real-Time Fraud Scoring",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 70,
+              "topicId": "topic.6.2.direct-and-indirect-prompt-injection",
+              "title": "Direct and Indirect Prompt Injection",
+              "understandSpec": "LLMs cannot reliably separate instructions from data in the same context, so text from a user (direct injection) or from a retrieved web page, email or file (indirect injection) can override the developer's instructions. There is no complete fix; defences limit what an injected instruction can make the system do.",
+              "signOffGate": "Attack a sample email-summarising assistant by writing an indirect injection hidden in an email body, predict the model's behaviour, then harden the design and explain which of your mitigations still holds if the model is fully fooled.",
+              "misconception": "A strong system prompt telling the model to ignore instructions in documents prevents injection. Delimiters and warnings reduce success rates but are routinely bypassed; architecture, not wording, bounds the damage.",
+              "realWorldExample": "Greshake et al. (2023) demonstrated indirect injection against Bing Chat and other LLM-integrated apps; early Bing Chat was also coaxed into revealing its hidden 'Sydney' system prompt by direct injection.",
+              "estimatedMinutes": 30,
               "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
+              "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.3.recommendation-ranking-at-scale"
+                "topic.6.1.agent-guardrails-and-permissions",
+                "topic.3.2.rag-freshness-and-access-control"
               ]
             },
             {
-              "topicId": "topic.4.3.search-ranking-infrastructure",
-              "title": "Search Ranking Infrastructure",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for search Ranking Infrastructure",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 65,
+              "topicId": "topic.6.2.data-exfiltration-lethal-trifecta",
+              "title": "Data Exfiltration and the Lethal Trifecta",
+              "understandSpec": "An agent that has access to private data, processes untrusted content and can communicate externally (a tool call, a fetched URL, a rendered Markdown image) can be steered into leaking that data. Removing any one of the three capabilities, or isolating untrusted content in a quarantined model, breaks the attack.",
+              "signOffGate": "Threat-model an assistant that reads a user's inbox, browses the web and renders Markdown: identify the three legs of the trifecta, construct an exfiltration path via an image URL, and propose the design change that removes one leg.",
+              "misconception": "Exfiltration needs the attacker to compromise the server. A rendered image link or an outbound tool call to an attacker URL carrying private data in its query string is enough.",
+              "realWorldExample": "PromptArmor disclosed in 2024 that Slack AI could be induced to leak private-channel data via injected links; Simon Willison named the 'lethal trifecta' and Google DeepMind's CaMeL proposes capability-based isolation.",
+              "estimatedMinutes": 30,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.3.real-time-fraud-scoring"
+                "topic.6.2.direct-and-indirect-prompt-injection"
               ]
             },
             {
-              "topicId": "topic.4.3.llm-support-copilot-architecture",
-              "title": "LLM Support Copilot Architecture",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for LLM Support Copilot Architecture",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 50,
+              "topicId": "topic.6.2.jailbreaks-and-output-moderation",
+              "title": "Jailbreaks, Moderation and Output Filtering",
+              "understandSpec": "Jailbreaks coax a model past its safety training through role-play, many-shot examples or optimised adversarial suffixes; input and output classifiers, policy-tuned guard models and grounding checks add layers. Each layer is bypassable, so risk is managed by defence in depth and by limiting what an output can trigger.",
+              "signOffGate": "Design a moderation layer for a public chatbot: place input and output classifiers, choose blocking thresholds from a given precision-recall table, define handling for false positives, and measure the latency added.",
+              "misconception": "Safety-tuned models cannot be jailbroken. Optimised suffixes and long many-shot prompts have bypassed safety training in every major model family, so external checks remain necessary.",
+              "realWorldExample": "Zou et al. (2023) found automatically generated adversarial suffixes that transferred to commercial chatbots; Anthropic published many-shot jailbreaking in 2024, and Meta's Llama Guard is an open moderation classifier.",
+              "estimatedMinutes": 25,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "none-calm-reader",
+              "prerequisiteTopicIds": [
+                "topic.6.2.direct-and-indirect-prompt-injection"
+              ]
+            },
+            {
+              "topicId": "topic.6.2.privacy-pii-and-data-retention",
+              "title": "Privacy, PII and Prompt Data Retention",
+              "understandSpec": "Prompts, retrieved documents and logs carry personal and confidential data, so LLM systems need data classification, redaction before logging, retention limits, provider agreements on training use, and awareness that models can memorise and regurgitate training data.",
+              "signOffGate": "Map the data flow for an HR assistant using a third-party LLM API: mark where PII enters, is logged, cached or sent to the provider, and specify redaction, retention periods and the contractual terms you would require.",
+              "misconception": "Data sent to an LLM API is used only for that request. Retention, abuse-monitoring logs and training-use terms vary by provider and plan, and your own traces and caches keep copies too.",
+              "realWorldExample": "Samsung restricted employee use of ChatGPT in 2023 after engineers pasted confidential source code into it; Carlini et al. (2021) extracted verbatim memorised training data, including personal information, from GPT-2.",
+              "estimatedMinutes": 25,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.4.3.search-ranking-infrastructure"
+                "topic.5.3.llm-observability-and-tracing"
               ]
             }
           ]
         }
       ]
     }
-  ],
-  "totalEstimatedMinutes": 2200
+  ]
 }

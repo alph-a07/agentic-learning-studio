@@ -46,6 +46,9 @@ class Topic:
     isBridge: bool = False
     bridgeForTopicId: Optional[str] = None
     completed: bool = False
+    misconception: str = ""
+    realWorldExample: str = ""
+    calculator: str = ""
 
 @dataclass
 class Cluster:
@@ -71,14 +74,24 @@ class CurriculumManifest:
     createdAt: str = ""
     updatedAt: str = ""
     tiers: list[Tier] = None
+    courseMeta: Optional[dict] = None
 
     def __post_init__(self):
         if self.tiers is None:
             self.tiers = []
+        if self.courseMeta is None:
+            self.courseMeta = {}
         now = _utc_now_iso()
         if not self.createdAt:
             self.createdAt = now
         self.updatedAt = now
+
+
+_CLUSTER_FIELDS = set(Cluster.__dataclass_fields__)
+_TIER_FIELDS = set(Tier.__dataclass_fields__)
+# Catalogue metadata a starter pack may declare at its top level; carried into
+# manifest.courseMeta so the dashboard and agents can show course context.
+COURSE_META_KEYS = ("summary", "category", "audience", "level", "outcomes", "prerequisites", "syllabusAlignment")
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -118,12 +131,17 @@ def load_generated_curriculum(path: Path) -> CurriculumManifest:
             for topic_data in cluster_data.get('topics', []):
                 _topic_fields = set(Topic.__dataclass_fields__)
                 topics.append(Topic(**{k: v for k, v in topic_data.items() if k in _topic_fields}))
-            # Remove topics from cluster_data to avoid duplicate
-            cluster_dict = {k: v for k, v in cluster_data.items() if k != 'topics'}
+            cluster_dict = {k: v for k, v in cluster_data.items() if k in _CLUSTER_FIELDS and k != 'topics'}
+            cluster_dict.setdefault('description', '')
             clusters.append(Cluster(**cluster_dict, topics=topics))
-        # Remove clusters from tier_data to avoid duplicate
-        tier_dict = {k: v for k, v in tier_data.items() if k != 'clusters'}
+        tier_dict = {k: v for k, v in tier_data.items() if k in _TIER_FIELDS and k != 'clusters'}
+        tier_dict.setdefault('description', '')
         tiers.append(Tier(**tier_dict, clusters=clusters))
+
+    course_meta = dict(data.get('courseMeta') or {})
+    for key in COURSE_META_KEYS:
+        if key in data and key not in course_meta:
+            course_meta[key] = data[key]
 
     manifest = CurriculumManifest(
         courseTitle=data.get('courseTitle', 'Untitled Course'),
@@ -132,6 +150,7 @@ def load_generated_curriculum(path: Path) -> CurriculumManifest:
         createdAt=data.get('createdAt', ''),
         updatedAt=data.get('updatedAt', ''),
         tiers=tiers,
+        courseMeta=course_meta,
     )
     return manifest
 
@@ -285,7 +304,30 @@ def write_settings_json(output_path: Path, domain_pack: str, course_title: str =
     output_path.write_text(json.dumps(data, indent=2), encoding='utf-8')
 
 
-def write_pedagogy_profile_placeholder(output_path: Path):
+MASTERY_FORMAT_BY_EPISTEMIC = {
+    "mechanistic-systems": "adr",
+    "procedural-code": "pattern-card",
+    "formal-math": "derivation-card",
+    "empirical-causal": "mechanism-card",
+    "conceptual-framework": "case-rubric",
+}
+
+
+def default_mastery_format(manifest: "CurriculumManifest") -> str:
+    """ADRs suit system design; other courses get the card format of their dominant topic type."""
+    if manifest.domainPack == "system-design":
+        return "adr"
+    counts: dict[str, int] = {}
+    for tier in manifest.tiers:
+        for cluster in tier.clusters:
+            for topic in cluster.topics:
+                fmt = MASTERY_FORMAT_BY_EPISTEMIC.get(topic.epistemicType)
+                if fmt:
+                    counts[fmt] = counts.get(fmt, 0) + 1
+    return max(counts, key=counts.get) if counts else "pattern-card"
+
+
+def write_pedagogy_profile_placeholder(output_path: Path, mastery_format: str = "adr"):
     """Write placeholder pedagogy-profile.json (will be filled by als-pedagogy-analyzer)."""
     data = {
         "schemaVersion": "5.0",
@@ -305,7 +347,7 @@ def write_pedagogy_profile_placeholder(output_path: Path):
             "recommendedThemeId": "slate-clean",
             "typographyPreset": "technical-sans",
             "verificationMode": "practical-micro-task",
-            "masteryLogFormat": "adr",
+            "masteryLogFormat": mastery_format,
             "notesDensity": "compact-scannable"
         },
         "epistemicOverrides": {}
@@ -565,7 +607,7 @@ def compile_curriculum(
 
     if force or not (ws_dir / "pedagogy-profile.json").exists():
         print("  Writing pedagogy-profile.json (placeholder)...")
-        write_pedagogy_profile_placeholder(ws_dir / "pedagogy-profile.json")
+        write_pedagogy_profile_placeholder(ws_dir / "pedagogy-profile.json", default_mastery_format(manifest))
 
     if force or not (ws_dir / "experience-telemetry.json").exists():
         print("  Writing experience-telemetry.json...")

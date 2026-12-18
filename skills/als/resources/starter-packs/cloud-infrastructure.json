@@ -1,62 +1,73 @@
 {
-  "courseTitle": "Cloud Infrastructure Starter",
+  "courseTitle": "Cloud Infrastructure & DevOps",
   "domainPack": "cloud-infrastructure",
+  "summary": "Networking, Kubernetes, Terraform, CI/CD, SLOs and incident response, through the decisions real teams make.",
+  "category": "software-engineering",
+  "level": "intermediate",
+  "audience": "Engineers who deploy and operate services on AWS, GCP or Azure and Kubernetes",
+  "outcomes": [
+    "Plan a VPC with subnets, routing, security groups and load balancers, and diagnose why traffic is not arriving",
+    "Run services on Kubernetes with correct requests, limits, probes, scheduling constraints and autoscaling",
+    "Manage infrastructure with Terraform state and modules and ship changes with blue-green, canary and safe rollbacks",
+    "Define SLOs and burn-rate alerts, lead an incident, and design for zone and region failure",
+    "Apply least-privilege IAM, workload identity, tested backups and cost controls to a cloud account"
+  ],
+  "prerequisites": [
+    "Comfortable on a Linux command line",
+    "Basic TCP/IP and HTTP concepts",
+    "Has deployed or written at least one web service"
+  ],
+  "totalEstimatedMinutes": 1725,
   "tiers": [
     {
       "tierNumber": 1,
-      "title": "Cloud Foundations",
-      "description": "Tier 1 of Cloud Infrastructure Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Linux and Network Foundations for Cloud",
+      "description": "Builds the host and network mental model every later tier assumes: what a cloud VM actually runs, how packets reach it inside a VPC, and how DNS and load balancers put it in front of users.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "1.1",
-          "title": "Networks & Identity",
-          "description": "Networks & Identity within Cloud Foundations: core mechanisms, failure modes, and trade-offs.",
+          "title": "Linux on Cloud Hosts",
+          "description": "The Linux skills an operator uses daily on cloud machines: how services start and stop cleanly, how to tell a firewall drop from a dead process, and how an instance learns who it is at boot.",
           "topics": [
             {
-              "topicId": "topic.1.1.vpc-subnet-design",
-              "title": "VPC & Subnet Design",
-              "understandSpec": "how VPC & Subnet Design works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 35,
+              "topicId": "topic.1.1.processes-signals-and-graceful-shutdown",
+              "title": "Processes, Signals and Graceful Shutdown",
+              "understandSpec": "How systemd and container runtimes start services and stop them with SIGTERM followed by SIGKILL after a grace period, why a process must trap SIGTERM to finish in-flight requests, and why a shell-form entrypoint as PID 1 swallows signals so the app never hears them.",
+              "signOffGate": "Given a Dockerfile with ENTRYPOINT \"npm start\" in shell form and a pod with the default 30 s grace period, trace what happens to an in-flight request on scale-down, then rewrite the entrypoint and handler so it drains instead of being killed.",
+              "misconception": "Stopping a service is instant and safe because the orchestrator waits for requests to finish. It only sends a signal and a timer; if the process ignores SIGTERM it is SIGKILLed mid-request.",
+              "realWorldExample": "Kubernetes sends SIGTERM, waits terminationGracePeriodSeconds (30 s by default), then SIGKILLs. Tools such as tini and dumb-init exist solely to act as a signal-forwarding PID 1 inside containers.",
+              "estimatedMinutes": 30,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": []
             },
             {
-              "topicId": "topic.1.1.security-groups-nacls",
-              "title": "Security Groups & NACLs",
-              "understandSpec": "how security Groups & NACLs works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 40,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.1.1.vpc-subnet-design"
-              ]
-            },
-            {
-              "topicId": "topic.1.1.iam-least-privilege-design",
-              "title": "IAM Least-Privilege Design",
-              "understandSpec": "how IAM Least-Privilege Design works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 40,
-              "epistemicType": "mechanistic-systems",
+              "topicId": "topic.1.1.linux-network-diagnostics",
+              "title": "Diagnosing Connectivity with ip, ss, dig, curl and tcpdump",
+              "understandSpec": "A repeatable order for debugging 'cannot connect': resolve the name (dig), check the route (ip route), check the listener (ss -ltnp), then the handshake (curl -v, tcpdump). The key distinction is connection refused (an RST: reachable host, nothing listening) versus a timeout (packets silently dropped by a firewall, security group or missing route).",
+              "signOffGate": "Diagnose three captured symptoms: curl returns 'Connection refused' in 1 ms, curl hangs for 75 s, and dig returns NXDOMAIN. For each, name the layer at fault, the command that confirms it, and the cloud setting you would inspect next.",
+              "misconception": "A timeout and a refused connection are the same failure. Refused proves the packet reached the host and the port is closed; a timeout means something on the path dropped it, which points at security groups, NACLs or routing.",
+              "realWorldExample": "Nearly every 'the service is down' ticket in a new VPC turns out to be a security group without the right inbound rule, which shows up as a SYN with no SYN-ACK in tcpdump on the client.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
               "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.1.1.security-groups-nacls"
+                "topic.1.1.processes-signals-and-graceful-shutdown"
               ]
             },
             {
-              "topicId": "topic.1.1.private-connectivity-patterns",
-              "title": "Private Connectivity Patterns",
-              "understandSpec": "how private Connectivity Patterns works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 25,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "topicId": "topic.1.1.cloud-init-and-instance-metadata",
+              "title": "cloud-init and the Instance Metadata Service",
+              "understandSpec": "How an instance configures itself at first boot from user data via cloud-init, and how it reads its identity, region and temporary role credentials from the link-local metadata endpoint 169.254.169.254. Covers why IMDSv2's PUT-issued session token and hop limit defend against SSRF credential theft.",
+              "signOffGate": "Write the two curl commands that fetch an IMDSv2 token and then the instance's role credentials, and explain why an SSRF bug that can only issue GET requests with attacker-chosen URLs can read IMDSv1 credentials but not IMDSv2 ones.",
+              "misconception": "Credentials on an instance are safe because they never touch disk. Any code that can make the instance send an HTTP request to 169.254.169.254 can read them unless IMDSv2 is enforced.",
+              "realWorldExample": "The 2019 Capital One breach used an SSRF through a misconfigured web application firewall to pull IAM role credentials from IMDSv1 and then read S3 buckets; AWS released IMDSv2 later that year and has since made it the default for new instance types.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.1.1.iam-least-privilege-design"
+                "topic.1.1.linux-network-diagnostics"
               ]
             }
           ]
@@ -64,55 +75,64 @@
         {
           "clusterNumber": 2,
           "code": "1.2",
-          "title": "Infrastructure as Code",
-          "description": "Infrastructure as Code within Cloud Foundations: core mechanisms, failure modes, and trade-offs.",
+          "title": "VPC Design and Routing",
+          "description": "Carving a private address space into subnets, deciding which ones can reach the internet and how, and filtering traffic with stateful and stateless rules before connecting VPCs to each other.",
           "topics": [
             {
-              "topicId": "topic.1.2.terraform-style-workflows",
-              "title": "Terraform-Style Workflows",
-              "understandSpec": "the idiomatic pattern for terraform-Style Workflows, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 25,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
+              "topicId": "topic.1.2.vpc-cidr-and-subnet-planning",
+              "title": "VPC CIDR and Subnet Planning",
+              "understandSpec": "Choosing a VPC CIDR from RFC 1918 space that will not overlap with peers or on-premises ranges, splitting it into per-AZ public, private and data subnets with room to grow, and accounting for the five addresses AWS reserves in every subnet and for Kubernetes pods that consume VPC IPs.",
+              "signOffGate": "Split 10.20.0.0/16 into 8 equal subnets, give each subnet's range and usable host count after AWS's 5 reserved addresses, and assign them to public, private and data tiers across three AZs with spare blocks left for growth.",
+              "misconception": "A /24 per subnet is plenty and the VPC can be resized later. An EKS cluster using the VPC CNI gives every pod a VPC IP, so small subnets exhaust quickly, and overlapping CIDRs can never be peered.",
+              "realWorldExample": "Teams that picked 10.0.0.0/16 for every account later found they could not peer or attach those VPCs to a Transit Gateway without renumbering, a common landing-zone migration cost.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.1.1.private-connectivity-patterns"
-              ]
+                "topic.1.1.linux-network-diagnostics"
+              ],
+              "calculator": "subnet"
             },
             {
-              "topicId": "topic.1.2.state-drift-management",
-              "title": "State & Drift Management",
-              "understandSpec": "the idiomatic pattern for state & Drift Management, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 25,
-              "epistemicType": "procedural-code",
+              "topicId": "topic.1.2.route-tables-internet-and-nat-gateways",
+              "title": "Route Tables, Internet Gateways and NAT",
+              "understandSpec": "What makes a subnet 'public': a route table entry sending 0.0.0.0/0 to an internet gateway, plus instances with public IPs. Private subnets reach out through a NAT gateway that rewrites source addresses and allows no inbound connections; one NAT per AZ avoids a cross-AZ single point of failure.",
+              "signOffGate": "Trace a packet from a pod in a private subnet to api.github.com and back: each route table lookup, where source NAT happens, and which component fails if the AZ hosting the only NAT gateway goes down.",
+              "misconception": "A subnet is public because of a checkbox on the subnet. It is public only because its route table points the default route at an internet gateway; the same instance in a subnet routed to NAT is unreachable from outside.",
+              "realWorldExample": "AWS's reference VPC design places one NAT gateway per AZ precisely so that an AZ outage does not cut outbound access for the surviving AZs' private subnets.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.1.2.terraform-style-workflows"
+                "topic.1.2.vpc-cidr-and-subnet-planning"
               ]
             },
             {
-              "topicId": "topic.1.2.module-design-for-reuse",
-              "title": "Module Design for Reuse",
-              "understandSpec": "the idiomatic pattern for module Design for Reuse, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 45,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
+              "topicId": "topic.1.2.security-groups-vs-nacls",
+              "title": "Security Groups versus Network ACLs",
+              "understandSpec": "Security groups are stateful allow-lists attached to network interfaces, so return traffic is automatic and rules can reference other groups; NACLs are stateless, ordered allow/deny rules on subnets, so return traffic on ephemeral ports must be allowed explicitly. Defaults and evaluation order differ.",
+              "signOffGate": "An app in subnet A can open TCP connections to a database in subnet B but every query times out after the handshake. Given both NACLs and security groups, find the missing rule and fix it without opening all ports.",
+              "misconception": "NACL and security group rules behave the same way, so allowing port 5432 inbound is enough. A stateless NACL also needs an outbound rule for the ephemeral return ports (1024-65535) or responses are dropped.",
+              "realWorldExample": "Referencing a security group ID instead of a CIDR (for example 'allow 5432 from sg-app') is how most production VPCs keep database access tied to the app tier as instances scale in and out.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.1.2.state-drift-management"
+                "topic.1.2.route-tables-internet-and-nat-gateways"
               ]
             },
             {
-              "topicId": "topic.1.2.policy-as-code-guardrails",
-              "title": "Policy as Code Guardrails",
-              "understandSpec": "the idiomatic pattern for policy as Code Guardrails, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 25,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
+              "topicId": "topic.1.2.private-connectivity-patterns",
+              "title": "Peering, Transit Gateways and Private Endpoints",
+              "understandSpec": "The options for connecting networks without the public internet: VPC peering (simple, non-transitive), a hub-and-spoke transit gateway (transitive, centrally routed, per-GB charged), and private endpoints (gateway endpoints for S3/DynamoDB, PrivateLink interface endpoints) that expose a single service rather than a whole network.",
+              "signOffGate": "Design connectivity for 12 VPCs across 3 accounts that must all reach a shared services VPC and S3, but not each other. Choose peering, transit gateway, PrivateLink or gateway endpoints for each path and justify the choice by cost and blast radius.",
+              "misconception": "If VPC A peers with B and B peers with C, A can reach C. Peering is non-transitive; A-to-C needs its own peering or a transit gateway.",
+              "realWorldExample": "SaaS vendors such as Snowflake and Datadog offer PrivateLink endpoints so customers can send data without traversing the internet or exposing their VPC to the vendor's network.",
+              "estimatedMinutes": 35,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.1.2.module-design-for-reuse"
+                "topic.1.2.security-groups-vs-nacls"
               ]
             }
           ]
@@ -120,55 +140,50 @@
         {
           "clusterNumber": 3,
           "code": "1.3",
-          "title": "Compute Primitives",
-          "description": "Compute Primitives within Cloud Foundations: core mechanisms, failure modes, and trade-offs.",
+          "title": "DNS and Load Balancing",
+          "description": "How clients find a service by name and how traffic is spread across healthy backends, including the difference between balancing connections and balancing requests.",
           "topics": [
             {
-              "topicId": "topic.1.3.vms-vs-containers-vs-serverless",
-              "title": "VMs vs Containers vs Serverless",
-              "understandSpec": "how VMs vs Containers vs Serverless works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 35,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.1.2.policy-as-code-guardrails"
-              ]
-            },
-            {
-              "topicId": "topic.1.3.autoscaling-groups",
-              "title": "Autoscaling Groups",
-              "understandSpec": "how autoscaling Groups works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 35,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.1.3.vms-vs-containers-vs-serverless"
-              ]
-            },
-            {
-              "topicId": "topic.1.3.spot-preemptible-capacity",
-              "title": "Spot & Preemptible Capacity",
-              "understandSpec": "how spot & Preemptible Capacity works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 45,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.1.3.autoscaling-groups"
-              ]
-            },
-            {
-              "topicId": "topic.1.3.image-hardening-patching",
-              "title": "Image Hardening & Patching",
-              "understandSpec": "how image Hardening & Patching works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "topicId": "topic.1.3.dns-resolution-records-and-ttls",
+              "title": "DNS Resolution, Records and TTLs",
+              "understandSpec": "How a stub resolver, recursive resolver and authoritative servers cooperate; A, AAAA, CNAME, ALIAS and NS records; why a CNAME cannot sit at the zone apex; and how TTLs and negative caching decide how long a change or a mistake persists in caches you do not control.",
+              "signOffGate": "Trace the queries for www.example.com from a laptop with a cold cache, then compute the worst-case time for clients to see a changed A record whose TTL was 3600 s when you lowered it to 60 s only five minutes before the change.",
+              "misconception": "Lowering a TTL takes effect immediately. Resolvers keep the old record until the old TTL expires, so TTLs must be lowered at least one old-TTL period before a migration.",
+              "realWorldExample": "Route 53 and Cloudflare offer ALIAS/CNAME-flattening records because apex domains such as example.com cannot be a CNAME to a load balancer's hostname.",
               "estimatedMinutes": 30,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.1.3.spot-preemptible-capacity"
+                "topic.1.1.linux-network-diagnostics"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.load-balancing-l4-vs-l7",
+              "title": "Load Balancing at Layer 4 versus Layer 7",
+              "understandSpec": "An L4 balancer (AWS NLB, GCP passthrough LB) forwards TCP/UDP connections and can preserve client IPs; an L7 balancer (ALB, Envoy, NGINX) terminates HTTP and TLS, routes on host, path and headers, and balances individual requests. The trade-off is features and per-request fairness versus latency, cost and protocol neutrality.",
+              "signOffGate": "A gRPC service behind an L4 balancer shows one backend at 90% CPU and four nearly idle. Diagnose why, then choose between an L7 balancer, client-side balancing or connection max-age, and state what each costs.",
+              "misconception": "A load balancer spreads requests evenly whatever the layer. An L4 balancer spreads connections; long-lived HTTP/2 or gRPC connections pin all of a client's requests to one backend.",
+              "realWorldExample": "Kubernetes ClusterIP Services balance at L4, which is why gRPC traffic between pods is a well-known source of hot backends and why meshes such as Linkerd and Istio add per-request L7 balancing.",
+              "estimatedMinutes": 35,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.3.dns-resolution-records-and-ttls"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.health-checks-and-connection-draining",
+              "title": "Health Checks and Connection Draining",
+              "understandSpec": "How a balancer decides a target is healthy (interval, timeout, healthy/unhealthy thresholds), how deregistration delay lets in-flight requests finish before removal, and why a health check that calls downstream dependencies can take an entire fleet out of rotation at once.",
+              "signOffGate": "Given a target group with a 10 s interval, unhealthy threshold 3 and a 300 s deregistration delay, compute the worst-case time to stop sending traffic to a crashed instance and to finish a deploy of 10 instances one at a time, then tune both.",
+              "misconception": "A deep health check that tests the database is safer. When the shared database blips, every target fails the check together and the balancer has nothing left to route to.",
+              "realWorldExample": "AWS ALB target groups default to a 300 s deregistration delay, a frequent cause of rolling deploys that take far longer than expected until it is lowered to match real request durations.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.3.load-balancing-l4-vs-l7",
+                "topic.1.1.processes-signals-and-graceful-shutdown"
               ]
             }
           ]
@@ -177,117 +192,106 @@
     },
     {
       "tierNumber": 2,
-      "title": "Platform Engineering",
-      "description": "Tier 2 of Cloud Infrastructure Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Compute, Containers and Kubernetes",
+      "description": "Moves up from hosts to the units teams actually deploy: choosing between VMs, containers and functions, understanding what a container is at the kernel level, and running containers on Kubernetes.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "2.1",
-          "title": "Kubernetes Essentials",
-          "description": "Kubernetes Essentials within Platform Engineering: core mechanisms, failure modes, and trade-offs.",
+          "title": "Choosing a Compute Model",
+          "description": "Comparing VMs, containers and serverless functions on startup time, operational burden, scaling behaviour and cost shape, then the scaling machinery that comes with each.",
           "topics": [
             {
-              "topicId": "topic.2.1.pods-probes-resource-limits",
-              "title": "Pods, Probes & Resource Limits",
-              "understandSpec": "how pods, Probes & Resource Limits works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 40,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "topicId": "topic.2.1.vms-vs-containers-vs-serverless",
+              "title": "VMs, Containers and Serverless: Choosing the Unit of Compute",
+              "understandSpec": "What each model abstracts away (hardware, OS, or the whole server), and how they differ on cold start, maximum run time, state, pricing (per hour, per node, per request and GB-second) and who patches the OS. The decision usually turns on traffic shape and team operating capacity, not raw performance.",
+              "signOffGate": "Choose a compute model for three workloads: a bursty webhook receiver idle 95% of the day, a steady 2,000 rps API, and a nightly 4-hour batch job. Justify each by cost shape, latency tolerance and operational load.",
+              "misconception": "Serverless is always cheaper because you pay only when code runs. At sustained high utilisation, per-request pricing usually exceeds the cost of reserved VMs or containers doing the same work.",
+              "realWorldExample": "Amazon Prime Video's 2023 engineering post described moving an audio/video monitoring pipeline from Step Functions and Lambda to a monolith on ECS, which they reported cut that workload's cost by about 90%.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.1.3.image-hardening-patching"
+                "topic.1.3.load-balancing-l4-vs-l7"
               ]
             },
             {
-              "topicId": "topic.2.1.deployments-rollout-safety",
-              "title": "Deployments & Rollout Safety",
-              "understandSpec": "how deployments & Rollout Safety works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 35,
+              "topicId": "topic.2.1.autoscaling-groups-and-launch-templates",
+              "title": "Autoscaling Groups and Launch Templates",
+              "understandSpec": "How an autoscaling group keeps a fleet at a desired size from a launch template, replaces unhealthy instances, and scales on target-tracking or step policies. Instance warm-up, cooldowns and boot time decide whether scaling keeps up with a spike or arrives after it.",
+              "signOffGate": "An ASG targets 50% CPU, instances take 4 minutes to boot and warm up, and traffic doubles in 60 seconds. Predict what users experience, then propose two changes (scheduled scaling, warm pools, lower target) and their cost.",
+              "misconception": "Autoscaling absorbs any spike. It reacts to metrics after the fact and new capacity arrives minutes later, so sudden spikes need headroom or pre-scaling.",
+              "realWorldExample": "Retailers pre-scale ahead of known events such as Black Friday sales using scheduled actions because reactive scaling cannot boot instances as fast as traffic arrives at the opening minute.",
+              "estimatedMinutes": 30,
               "epistemicType": "mechanistic-systems",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.2.1.pods-probes-resource-limits"
+                "topic.2.1.vms-vs-containers-vs-serverless"
               ]
             },
             {
-              "topicId": "topic.2.1.services-ingress-routing",
-              "title": "Services, Ingress & Routing",
-              "understandSpec": "how services, Ingress & Routing works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 55,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.2.1.deployments-rollout-safety"
-              ]
-            },
-            {
-              "topicId": "topic.2.1.config-secrets-delivery",
-              "title": "Config & Secrets Delivery",
-              "understandSpec": "how config & Secrets Delivery works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 35,
-              "epistemicType": "mechanistic-systems",
+              "topicId": "topic.2.1.serverless-concurrency-and-cold-starts",
+              "title": "Serverless Concurrency and Cold Starts",
+              "understandSpec": "Function platforms scale by running one request per execution environment, so required concurrency equals request rate times duration (Little's Law). Cold starts add latency when new environments initialise, and account or per-function concurrency limits throttle traffic once reached.",
+              "signOffGate": "A Lambda function averages 400 ms and must handle 3,000 rps. Compute the concurrency needed, compare it with the default regional limit of 1,000, and decide between a quota increase, reserved or provisioned concurrency, and cutting duration.",
+              "misconception": "Making a function faster only improves latency. Concurrency is rate times duration, so halving duration also halves the concurrent environments needed and the risk of throttling.",
+              "realWorldExample": "AWS Lambda's default regional concurrency quota of 1,000 is a common cause of 429 throttling during launches; provisioned concurrency and Java SnapStart exist specifically to remove cold-start latency.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.2.1.services-ingress-routing"
-              ]
+                "topic.2.1.vms-vs-containers-vs-serverless"
+              ],
+              "calculator": "littles_law"
             }
           ]
         },
         {
           "clusterNumber": 2,
           "code": "2.2",
-          "title": "Platform as a Product",
-          "description": "Platform as a Product within Platform Engineering: core mechanisms, failure modes, and trade-offs.",
+          "title": "Containers from First Principles",
+          "description": "Demystifies containers as ordinary Linux processes with isolation and limits, then covers how images are built, layered, addressed and kept small.",
           "topics": [
             {
-              "topicId": "topic.2.2.internal-developer-platforms",
-              "title": "Internal Developer Platforms",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for internal Developer Platforms",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "topicId": "topic.2.2.namespaces-and-cgroups",
+              "title": "Namespaces and cgroups: What a Container Really Is",
+              "understandSpec": "A container is a process tree that the kernel places in its own namespaces (pid, net, mnt, uts, ipc, user) so it sees a private view of the system, and in cgroups that cap and account for its CPU, memory and I/O. All containers on a host share one kernel, which is the main isolation difference from a VM.",
+              "signOffGate": "Use unshare and a cgroup memory limit to start a shell that sees itself as PID 1 and is killed when it allocates past 100 MB, then show the same process from the host's ps output and explain what isolates it and what does not.",
+              "misconception": "Containers are lightweight VMs with their own kernel. They are host processes sharing the host kernel, so a kernel vulnerability or a privileged container can affect the whole node.",
+              "realWorldExample": "CVE-2019-5736 let a malicious container overwrite the host's runc binary and gain root on the node, a direct consequence of containers sharing the host kernel and runtime.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.1.processes-signals-and-graceful-shutdown"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.images-layers-and-registries",
+              "title": "Images, Layers and Registries",
+              "understandSpec": "An OCI image is a stack of content-addressed filesystem layers plus a config, mounted with a union filesystem such as overlayfs. Instruction order decides build-cache reuse, deleting a file in a later layer does not remove it from earlier ones, and tags are mutable pointers while digests are immutable.",
+              "signOffGate": "Given a Dockerfile that copies the whole repo before running npm install, trace which layers rebuild when one source file changes, reorder it for cache reuse, and show how to pin the base image by digest.",
+              "misconception": "Running 'RUN rm secrets.env' in a later step removes the secret from the image. It remains in the earlier layer and anyone who pulls the image can extract it.",
+              "realWorldExample": "Researchers scanning public Docker Hub images have repeatedly found live cloud keys and private keys left in intermediate layers, which is why build secrets should use BuildKit secret mounts.",
               "estimatedMinutes": 30,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.2.1.config-secrets-delivery"
+                "topic.2.2.namespaces-and-cgroups"
               ]
             },
             {
-              "topicId": "topic.2.2.golden-paths-templates",
-              "title": "Golden Paths & Templates",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for golden Paths & Templates",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 35,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.2.2.building-minimal-images",
+              "title": "Building Small, Non-Root Images",
+              "understandSpec": "Multi-stage builds keep compilers out of the runtime image; distroless or scratch bases shrink the attack surface and the number of CVEs a scanner reports; running as a non-root user with a read-only root filesystem limits what a compromised process can do.",
+              "signOffGate": "Refactor a 1.2 GB single-stage Go service image into a multi-stage build on a distroless base that runs as a non-root user, and report the size and scanner finding counts before and after.",
+              "misconception": "A smaller image is only about faster pulls. Fewer packages means fewer exploitable binaries and far fewer vulnerability findings to triage on every scan.",
+              "realWorldExample": "Google's distroless images and Chainguard's minimal images are widely adopted because they ship no shell or package manager, removing tools attackers typically use after gaining code execution.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.2.2.internal-developer-platforms"
-              ]
-            },
-            {
-              "topicId": "topic.2.2.environment-provisioning",
-              "title": "Environment Provisioning",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for environment Provisioning",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 40,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
-              "prerequisiteTopicIds": [
-                "topic.2.2.golden-paths-templates"
-              ]
-            },
-            {
-              "topicId": "topic.2.2.platform-slos-support-model",
-              "title": "Platform SLOs & Support Model",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for platform SLOs & Support Model",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 35,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.2.2.environment-provisioning"
+                "topic.2.2.images-layers-and-registries"
               ]
             }
           ]
@@ -295,55 +299,130 @@
         {
           "clusterNumber": 3,
           "code": "2.3",
-          "title": "Networking at Scale",
-          "description": "Networking at Scale within Platform Engineering: core mechanisms, failure modes, and trade-offs.",
+          "title": "Kubernetes Objects and the Control Loop",
+          "description": "The core Kubernetes model: declarative objects stored in etcd and reconciled by controllers, the workload objects that run pods, and the Service and Ingress layers that route traffic to them.",
           "topics": [
             {
-              "topicId": "topic.2.3.load-balancing-l4-vs-l7",
-              "title": "Load Balancing L4 vs L7",
-              "understandSpec": "how load Balancing L4 vs L7 works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 45,
+              "topicId": "topic.2.3.control-plane-and-reconciliation",
+              "title": "The Control Plane and Reconciliation Loops",
+              "understandSpec": "The API server is the only component that talks to etcd; the scheduler assigns pods to nodes; controllers continuously compare desired state with observed state and act to close the gap; kubelets run what is assigned. Reconciliation is level-triggered, so the system self-heals after missed events.",
+              "signOffGate": "Draw the sequence of API writes and controller actions from 'kubectl apply' of a 3-replica Deployment to three running containers, then predict what happens if you delete one pod by hand and if you stop the controller manager.",
+              "misconception": "kubectl tells nodes to start containers. It only writes desired state to the API server; controllers and kubelets watch for changes and do the work asynchronously.",
+              "realWorldExample": "Operators such as the Prometheus Operator and Crossplane extend Kubernetes with custom resources and controllers that reuse this same reconcile loop for databases and cloud resources.",
+              "estimatedMinutes": 30,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.2.2.platform-slos-support-model"
+                "topic.2.2.namespaces-and-cgroups"
               ]
             },
             {
-              "topicId": "topic.2.3.dns-routing-failover",
-              "title": "DNS Routing & Failover",
-              "understandSpec": "how DNS Routing & Failover works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 45,
+              "topicId": "topic.2.3.pods-replicasets-and-deployments",
+              "title": "Pods, ReplicaSets and Rolling Deployments",
+              "understandSpec": "A pod is the scheduling unit: containers sharing a network namespace and volumes. A Deployment manages ReplicaSets and performs rolling updates bounded by maxSurge and maxUnavailable, keeping old ReplicaSets for rollback.",
+              "signOffGate": "For a Deployment with 10 replicas, maxSurge 25% and maxUnavailable 25%, step through a rolling update and state the minimum available and maximum total pods at each stage; then run 'kubectl rollout undo' and show which ReplicaSet scales up.",
+              "misconception": "Each container should be its own pod for isolation. Containers that must share localhost or a volume, such as an app and its log-shipping sidecar, belong in the same pod; unrelated services do not.",
+              "realWorldExample": "Kubernetes defaults both maxSurge and maxUnavailable to 25%; teams serving user traffic often set maxUnavailable to 0 so a deploy never drops below desired capacity, at the cost of needing room for surge pods.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.3.control-plane-and-reconciliation"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.services-and-cluster-networking",
+              "title": "Services, kube-proxy and Cluster DNS",
+              "understandSpec": "Each pod gets its own IP, but pods are ephemeral, so a Service gives a stable virtual IP and DNS name (svc.namespace.svc.cluster.local) backed by EndpointSlices of ready pods. kube-proxy implements ClusterIP with iptables or IPVS rules; NodePort and LoadBalancer types expose it outside the cluster.",
+              "signOffGate": "A Service returns connection refused although its pods are Running. Walk through checking the selector, EndpointSlices, targetPort and readiness to find the fault, and explain why pinging the ClusterIP proves nothing.",
+              "misconception": "A ClusterIP is an address bound to some machine. It is a virtual IP that exists only as NAT rules on every node, which is why it often does not answer ping.",
+              "realWorldExample": "Large clusters moved kube-proxy from iptables to IPVS or eBPF dataplanes such as Cilium because iptables rule updates grow linearly with the number of Services and endpoints.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.2.3.pods-replicasets-and-deployments"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.ingress-and-gateway-api",
+              "title": "Ingress Controllers and the Gateway API",
+              "understandSpec": "An Ingress object is only routing configuration; an ingress controller (ingress-nginx, AWS Load Balancer Controller, Traefik) turns it into a real L7 proxy with host and path rules and TLS termination. The Gateway API splits infrastructure-owner and app-owner concerns and standardises features that Ingress left to annotations.",
+              "signOffGate": "Write an Ingress (or HTTPRoute) that serves api.example.com/v1 and /v2 from two Services with TLS from a cert-manager certificate, and identify which component actually opens port 443.",
+              "misconception": "Creating an Ingress exposes the service. Without an ingress controller running in the cluster nothing reads the object and no traffic flows.",
+              "realWorldExample": "The 2025 IngressNightmare vulnerabilities in the ingress-nginx admission webhook let attackers with network access to it run code in the controller, which typically can read Secrets across the cluster.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.2.3.services-and-cluster-networking",
+                "topic.1.3.load-balancing-l4-vs-l7"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 4,
+          "code": "2.4",
+          "title": "Scheduling, Health and Scaling in Kubernetes",
+          "description": "How Kubernetes decides where pods run, how much CPU and memory they get, when they receive traffic or are restarted, and how pods and nodes scale with load.",
+          "topics": [
+            {
+              "topicId": "topic.2.4.resource-requests-limits-and-qos",
+              "title": "Resource Requests, Limits and QoS Classes",
+              "understandSpec": "Requests reserve capacity for scheduling; limits are enforced at runtime. Exceeding a CPU limit causes CFS throttling (slower, not killed); exceeding a memory limit gets the container OOMKilled. Requests and limits together set the Guaranteed, Burstable or BestEffort QoS class that decides eviction order under node pressure.",
+              "signOffGate": "A Java pod with request 500m / limit 1 CPU and memory limit 512Mi shows p99 latency spikes and restarts with exit code 137. Diagnose both symptoms from the metrics given and set new values with reasons.",
+              "misconception": "Setting limits equal to the node size is harmless headroom. Requests are what the scheduler uses, so low requests overpack nodes, and tight CPU limits throttle bursty services even when the node is idle.",
+              "realWorldExample": "Exit code 137 (OOMKilled) is one of the most common Kubernetes restart causes; JVMs before container-aware ergonomics sized the heap from host memory and were killed by their cgroup limit.",
+              "estimatedMinutes": 35,
               "epistemicType": "mechanistic-systems",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.2.3.load-balancing-l4-vs-l7"
+                "topic.2.3.pods-replicasets-and-deployments"
               ]
             },
             {
-              "topicId": "topic.2.3.egress-control-nat-costs",
-              "title": "Egress Control & NAT Costs",
-              "understandSpec": "how egress Control & NAT Costs works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 50,
+              "topicId": "topic.2.4.liveness-readiness-and-startup-probes",
+              "title": "Liveness, Readiness and Startup Probes",
+              "understandSpec": "Readiness failure removes a pod from Service endpoints without restarting it; liveness failure restarts the container; a startup probe delays the other two for slow starters. Liveness should test only the process itself, never shared dependencies.",
+              "signOffGate": "A liveness probe hits /health, which queries the database. Predict what happens to all 40 pods when the database has a 20-second failover, then fix the probe design so the same event causes no restarts.",
+              "misconception": "Liveness and readiness are interchangeable health checks. A liveness probe that depends on the database turns a brief database blip into a fleet-wide restart storm.",
+              "realWorldExample": "Restart loops caused by liveness probes on dependencies, or by probes that time out under load, are a recurring theme in published Kubernetes incident write-ups and in the k8s.af failure stories collection.",
+              "estimatedMinutes": 30,
               "epistemicType": "mechanistic-systems",
               "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.2.3.dns-routing-failover"
+                "topic.2.4.resource-requests-limits-and-qos",
+                "topic.1.3.health-checks-and-connection-draining"
               ]
             },
             {
-              "topicId": "topic.2.3.service-mesh-trade-offs",
-              "title": "Service Mesh Trade-offs",
-              "understandSpec": "how service Mesh Trade-offs works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 45,
-              "epistemicType": "mechanistic-systems",
+              "topicId": "topic.2.4.scheduling-affinity-taints-and-pdbs",
+              "title": "Scheduling: Affinity, Taints and Disruption Budgets",
+              "understandSpec": "How the scheduler filters and scores nodes using resource requests, node affinity, taints and tolerations, and topology spread constraints, and how PodDisruptionBudgets limit voluntary evictions during drains and upgrades.",
+              "signOffGate": "Place a 6-replica API across 3 AZs so losing one AZ leaves at least 4 pods, keep it off GPU nodes, and write a PDB so node upgrades never take more than one pod at a time. Specify each constraint.",
+              "misconception": "A PodDisruptionBudget protects pods from any outage. It only limits voluntary disruptions such as drains; a node crash or AZ failure ignores it.",
+              "realWorldExample": "GPU node pools on GKE and EKS are typically tainted so ordinary workloads cannot land on expensive accelerators, with training jobs given the matching toleration.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.4.resource-requests-limits-and-qos"
+              ]
+            },
+            {
+              "topicId": "topic.2.4.pod-and-cluster-autoscaling",
+              "title": "Horizontal Pod Autoscaling and Cluster Autoscaling",
+              "understandSpec": "The HPA computes desiredReplicas = ceil(currentReplicas x currentMetric / targetMetric), with CPU utilisation measured against requests. When new pods cannot be scheduled, Cluster Autoscaler or Karpenter adds nodes; scale-down is blocked by PDBs, local storage and unmovable pods.",
+              "signOffGate": "An HPA targets 60% CPU; 8 pods average 90% of their requests. Compute the new replica count, then explain the delay before those pods serve traffic if 3 of them stay Pending until new nodes join.",
+              "misconception": "The HPA scales on actual CPU cores used. It scales on usage as a percentage of requests, so wrong requests make the HPA scale too early or far too late.",
+              "realWorldExample": "Karpenter, open-sourced by AWS, provisions right-sized nodes directly from pending pod requirements instead of resizing fixed node groups, shortening the pending-to-running time during spikes.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.2.3.egress-control-nat-costs"
+                "topic.2.4.scheduling-affinity-taints-and-pdbs",
+                "topic.2.1.autoscaling-groups-and-launch-templates"
               ]
             }
           ]
@@ -352,61 +431,55 @@
     },
     {
       "tierNumber": 3,
-      "title": "Reliability & Security",
-      "description": "Tier 3 of Cloud Infrastructure Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Infrastructure as Code and Delivery",
+      "description": "Makes infrastructure and releases reproducible: describing cloud resources in Terraform, building and promoting artifacts through a pipeline, and shipping changes with strategies that limit the blast radius.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "3.1",
-          "title": "Observability",
-          "description": "Observability within Reliability & Security: core mechanisms, failure modes, and trade-offs.",
+          "title": "Terraform and Infrastructure as Code",
+          "description": "Declarative provisioning with Terraform: the plan/apply cycle, the state file that ties code to real resources, and module and environment layouts that keep changes reviewable and contained.",
           "topics": [
             {
-              "topicId": "topic.3.1.metrics-logs-traces-strategy",
-              "title": "Metrics, Logs & Traces Strategy",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind metrics, Logs & Traces Strategy",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 55,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "topicId": "topic.3.1.terraform-plan-apply-and-the-graph",
+              "title": "Terraform Plan, Apply and the Dependency Graph",
+              "understandSpec": "Terraform builds a dependency graph from resource references, diffs desired configuration against state and provider reads to produce a plan, then applies changes in parallel graph order. Some attribute changes force replacement (destroy then create), which the plan marks and reviewers must catch.",
+              "signOffGate": "Read a plan showing '-/+ aws_db_instance.main (forces replacement)' after renaming a parameter. Identify why replacement is forced, predict the consequence for the data, and rewrite the change using lifecycle rules or a moved block to avoid it.",
+              "misconception": "Terraform applies changes in place like a script. Certain attribute changes destroy and recreate the resource, and a casual apply can delete a production database.",
+              "realWorldExample": "Teams add 'prevent_destroy' lifecycle rules and require plan review in pull requests (for example via Atlantis or HCP Terraform runs) because forced replacements are easy to miss in long plans.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.2.3.service-mesh-trade-offs"
+                "topic.1.2.vpc-cidr-and-subnet-planning"
               ]
             },
             {
-              "topicId": "topic.3.1.slo-definition-error-budgets",
-              "title": "SLO Definition & Error Budgets",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind SLO Definition & Error Budgets",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 55,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "step-through-execution-tracer",
+              "topicId": "topic.3.1.state-locking-and-drift",
+              "title": "State, Locking and Drift",
+              "understandSpec": "The state file maps resource addresses to real cloud IDs and caches attributes, so it must live in a shared, locked, versioned backend (for example S3 with a lock, or GCS). Drift appears when someone changes resources outside Terraform; refresh-only plans detect it and import or code changes reconcile it.",
+              "signOffGate": "Two engineers apply at once against a local state file, and later someone edits a security group in the console. Diagnose the resulting corruption and drift, then specify the backend, locking and drift-detection setup that prevents both.",
+              "misconception": "The .tfstate file is a disposable cache that Terraform can rebuild. Losing it orphans every resource from Terraform's control; it also contains secrets in plain text and must be protected.",
+              "realWorldExample": "HCP Terraform and Spacelift run scheduled drift detection, and S3 backends gained native lockfiles so teams no longer need a separate DynamoDB lock table.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.3.1.metrics-logs-traces-strategy"
+                "topic.3.1.terraform-plan-apply-and-the-graph"
               ]
             },
             {
-              "topicId": "topic.3.1.alerting-on-burn-rate",
-              "title": "Alerting on Burn Rate",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind alerting on Burn Rate",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 55,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "topicId": "topic.3.1.modules-and-environment-layout",
+              "title": "Modules and Environment Layout",
+              "understandSpec": "Modules package resources behind input variables and outputs, pinned by version so environments upgrade deliberately. Splitting state by environment and component (network, data, apps) limits blast radius and plan time; workspaces versus directories versus Terragrunt is the main layout choice.",
+              "signOffGate": "Propose a repository and state layout for dev, staging and prod across network, EKS and RDS components; justify state boundaries by blast radius and who owns each, and show how prod pins a module version that dev has already tested.",
+              "misconception": "One big root module for everything is simplest. A single state means every plan touches everything, one mistake can affect all environments, and locks serialise every team.",
+              "realWorldExample": "The terraform-aws-modules community modules (VPC, EKS) are among the most downloaded on the Terraform Registry and are usually consumed with pinned versions per environment.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.3.1.slo-definition-error-budgets"
-              ]
-            },
-            {
-              "topicId": "topic.3.1.incident-dashboards",
-              "title": "Incident Dashboards",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind incident Dashboards",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 55,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "step-through-execution-tracer",
-              "prerequisiteTopicIds": [
-                "topic.3.1.alerting-on-burn-rate"
+                "topic.3.1.state-locking-and-drift"
               ]
             }
           ]
@@ -414,55 +487,50 @@
         {
           "clusterNumber": 2,
           "code": "3.2",
-          "title": "Cloud Security",
-          "description": "Cloud Security within Reliability & Security: core mechanisms, failure modes, and trade-offs.",
+          "title": "CI/CD Pipelines",
+          "description": "Pipelines that build an artifact once, promote it through environments, keep deployed state in Git, and authenticate to the cloud without long-lived keys.",
           "topics": [
             {
-              "topicId": "topic.3.2.workload-identity",
-              "title": "Workload Identity",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for workload Identity",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 45,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
-              "prerequisiteTopicIds": [
-                "topic.3.1.incident-dashboards"
-              ]
-            },
-            {
-              "topicId": "topic.3.2.network-segmentation",
-              "title": "Network Segmentation",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for network Segmentation",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 45,
+              "topicId": "topic.3.2.build-once-promote-artifacts",
+              "title": "Build Once, Promote the Same Artifact",
+              "understandSpec": "A pipeline should build one immutable artifact per commit, identify it by digest, test it, and promote that exact digest through staging and production, injecting environment config at deploy time. Rebuilding per environment lets untested differences reach production.",
+              "signOffGate": "Sketch a pipeline for a containerised service from pull request to production, marking where tests run, where the image is built, how its digest flows to each environment, and where a human approval sits.",
+              "misconception": "Rebuilding from the same commit gives an identical artifact. Floating base images and unpinned dependencies make rebuilds differ, so production may run something staging never tested.",
+              "realWorldExample": "Container registries such as ECR and Artifact Registry support immutable tags and digest pinning so deployment manifests can reference exactly what CI tested.",
+              "estimatedMinutes": 25,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.3.2.workload-identity"
+                "topic.2.2.images-layers-and-registries"
               ]
             },
             {
-              "topicId": "topic.3.2.secrets-kms-rotation",
-              "title": "Secrets & KMS Rotation",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for secrets & KMS Rotation",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 60,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "topicId": "topic.3.2.gitops-and-pull-based-delivery",
+              "title": "GitOps and Pull-Based Delivery",
+              "understandSpec": "In GitOps, the desired state of each cluster lives in a Git repository and an in-cluster agent (Argo CD, Flux) continuously pulls and reconciles it. CI no longer needs cluster credentials, every change is a reviewed commit, and manual drift is reverted automatically.",
+              "signOffGate": "Trace a release through a GitOps flow: CI pushes image digest X, a bot opens a PR to the environment repo, merge triggers sync. Then predict what Argo CD does when someone runs 'kubectl scale' by hand, with and without self-heal.",
+              "misconception": "GitOps just means storing YAML in Git. The defining property is a reconciler pulling from Git and correcting drift; YAML in Git applied by a push pipeline is not GitOps.",
+              "realWorldExample": "Argo CD and Flux are both CNCF graduated projects; Intuit created Argo CD to manage deployments across its many Kubernetes clusters.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.3.2.network-segmentation"
+                "topic.3.2.build-once-promote-artifacts",
+                "topic.2.3.control-plane-and-reconciliation"
               ]
             },
             {
-              "topicId": "topic.3.2.cloud-posture-management",
-              "title": "Cloud Posture Management",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for cloud Posture Management",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 40,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.3.2.securing-the-pipeline-with-oidc",
+              "title": "Securing the Pipeline: OIDC Federation and Pinned Dependencies",
+              "understandSpec": "CI systems can exchange a short-lived OIDC token for cloud credentials (GitHub Actions to AWS AssumeRoleWithWebIdentity, GCP Workload Identity Federation), removing stored keys. The role trust policy must constrain the token's subject claim, and third-party actions should be pinned to commit SHAs.",
+              "signOffGate": "Write an AWS role trust policy that lets only the main branch of org/payments assume a deploy role via GitHub OIDC, then identify the flaw in a policy that checks only the audience claim.",
+              "misconception": "Using OIDC instead of access keys makes the pipeline secure by itself. A trust policy that does not restrict the 'sub' claim lets any repository on GitHub assume the role.",
+              "realWorldExample": "In March 2025 the tj-actions/changed-files GitHub Action was compromised and its tags repointed to code that printed CI secrets into build logs; workflows pinned to a commit SHA were unaffected.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.3.2.secrets-kms-rotation"
+                "topic.3.2.build-once-promote-artifacts"
               ]
             }
           ]
@@ -470,55 +538,64 @@
         {
           "clusterNumber": 3,
           "code": "3.3",
-          "title": "Resilience Patterns",
-          "description": "Resilience Patterns within Reliability & Security: core mechanisms, failure modes, and trade-offs.",
+          "title": "Deployment Strategies and Rollback",
+          "description": "Release techniques that limit how many users a bad change can hurt, how fast it can be undone, and how to keep database changes compatible with rolling back.",
           "topics": [
             {
-              "topicId": "topic.3.3.multi-az-design",
-              "title": "Multi-AZ Design",
-              "understandSpec": "how multi-AZ Design works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 55,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "topicId": "topic.3.3.blue-green-deployments",
+              "title": "Blue-Green Deployments",
+              "understandSpec": "Run the new version (green) alongside the old (blue) at full capacity, test it, then switch traffic at the load balancer and keep blue for instant rollback. Costs: double capacity during the switch, and a shared database that both versions must be compatible with.",
+              "signOffGate": "Decide between blue-green and rolling deployment for a stateful payments API with a 200-instance fleet and a schema change, stating where traffic is switched (DNS or load balancer), the rollback time of each, and the extra cost.",
+              "misconception": "Blue-green makes rollback free in all cases. It is instant only if the old version still works against the current database and data written by the new version.",
+              "realWorldExample": "AWS CodeDeploy and Elastic Beanstalk offer blue-green modes that swap target groups or environment URLs; switching at the load balancer avoids the delay of waiting for DNS TTLs to expire.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.3.2.cloud-posture-management"
+                "topic.1.3.health-checks-and-connection-draining",
+                "topic.2.3.pods-replicasets-and-deployments"
               ]
             },
             {
-              "topicId": "topic.3.3.backup-restore-drills",
-              "title": "Backup & Restore Drills",
-              "understandSpec": "how backup & Restore Drills works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 60,
-              "epistemicType": "mechanistic-systems",
+              "topicId": "topic.3.3.canary-releases-and-automated-analysis",
+              "title": "Canary Releases and Automated Analysis",
+              "understandSpec": "Route a small, increasing share of traffic (1%, 5%, 25%...) to the new version and compare its error rate and latency with the baseline before each step. Statistical noise at low traffic, sticky sessions and metrics that lag are what make canary judgments hard.",
+              "signOffGate": "A canary at 5% of 2,000 rps shows 0.4% errors against 0.2% baseline after 10 minutes. Estimate how many requests that comparison rests on, decide whether to promote, and tune step size and duration for a low-traffic service.",
+              "misconception": "A canary that shows no errors after a minute is safe. At low traffic a minute may contain too few requests to detect a doubled error rate, and slow leaks need longer windows.",
+              "realWorldExample": "Netflix and Google built Kayenta for automated canary analysis in Spinnaker; Argo Rollouts and Flagger provide the same stepped traffic shifting with metric gates on Kubernetes.",
+              "estimatedMinutes": 35,
+              "epistemicType": "empirical-causal",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.3.3.multi-az-design"
+                "topic.3.3.blue-green-deployments"
               ]
             },
             {
-              "topicId": "topic.3.3.chaos-experiments-safely",
-              "title": "Chaos Experiments Safely",
-              "understandSpec": "how chaos Experiments Safely works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 50,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "topicId": "topic.3.3.feature-flags-decouple-deploy-from-release",
+              "title": "Feature Flags: Separating Deploy from Release",
+              "understandSpec": "Feature flags let code ship dark and be enabled per user, percentage or region without a deploy, and turned off in seconds. They also add combinatorial states, so stale flags must be removed and flag changes themselves treated as production changes.",
+              "signOffGate": "Plan the release of a new checkout flow behind a flag: rollout percentages, who can flip it, the kill-switch path, the metrics watched at each step and the date the flag and old code are deleted.",
+              "misconception": "Flags are harmless configuration that can be left forever. Old flags and dead code paths can be reactivated by accident, and a flag flip can cause an outage as easily as a deploy.",
+              "realWorldExample": "Knight Capital lost about $440 million in 45 minutes in 2012 after a deploy missed one of eight servers and a repurposed flag reactivated obsolete trading code on it.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.3.3.backup-restore-drills"
+                "topic.3.3.canary-releases-and-automated-analysis"
               ]
             },
             {
-              "topicId": "topic.3.3.capacity-load-testing",
-              "title": "Capacity & Load Testing",
-              "understandSpec": "how capacity & Load Testing works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 55,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "topicId": "topic.3.3.rollbacks-and-expand-contract-migrations",
+              "title": "Rollbacks, Roll-Forward and Expand-Contract Migrations",
+              "understandSpec": "Rollback only works if the previous version can run against current data. Expand-contract (add the new column, dual-write, backfill, switch reads, remove the old) keeps every step backward compatible. Staged rollout of config and content matters as much as code.",
+              "signOffGate": "Split 'rename column user_name to username' on a table serving live traffic into expand-contract steps, marking after which step a code rollback is still safe and which deploy contains each change.",
+              "misconception": "Rolling back the code undoes the change. Schema changes, data written by the new version and pushed configuration persist after a code rollback and can keep the system broken.",
+              "realWorldExample": "On 19 July 2024 a CrowdStrike Falcon content update, pushed to all customers at once rather than in stages, crashed roughly 8.5 million Windows machines that then needed manual recovery.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.3.3.chaos-experiments-safely"
+                "topic.3.3.blue-green-deployments"
               ]
             }
           ]
@@ -527,61 +604,55 @@
     },
     {
       "tierNumber": 4,
-      "title": "Cost & Evolution",
-      "description": "Tier 4 of Cloud Infrastructure Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Observability, Reliability and Incident Response",
+      "description": "Turns running systems into measurable ones: the signals to collect, reliability targets expressed as SLOs and error budgets, how to run an incident, and designs that tolerate zone and region failures.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "4.1",
-          "title": "FinOps",
-          "description": "FinOps within Cost & Evolution: core mechanisms, failure modes, and trade-offs.",
+          "title": "Observability Signals",
+          "description": "Metrics, logs and traces as complementary tools: what each answers, what each costs, and how to alert on what users experience instead of every internal fluctuation.",
           "topics": [
             {
-              "topicId": "topic.4.1.unit-cost-modeling",
-              "title": "Unit Cost Modeling",
-              "understandSpec": "the intuition, formal core, and boundary cases of unit Cost Modeling",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 60,
-              "epistemicType": "formal-math",
+              "topicId": "topic.4.1.metrics-logs-and-cardinality",
+              "title": "Metrics, Logs and the Cardinality Problem",
+              "understandSpec": "Metrics are cheap aggregated time series for dashboards and alerts; logs are detailed per-event records for investigation; traces show a request across services. Every unique label combination is a separate time series, so unbounded labels like user ID explode storage and query cost.",
+              "signOffGate": "Estimate the number of Prometheus series for a request counter labelled by method (5), status (8), endpoint (40) and pod (60), then estimate it again after someone adds a user_id label for 100,000 users, and propose a fix.",
+              "misconception": "More labels always give better observability. High-cardinality labels belong in logs or traces; on metrics they can overwhelm the time-series database.",
+              "realWorldExample": "Prometheus and hosted metrics vendors bill and scale by active series, and an accidental high-cardinality label is a classic cause of both monitoring outages and surprise bills.",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.3.3.capacity-load-testing"
+                "topic.2.3.services-and-cluster-networking"
               ]
             },
             {
-              "topicId": "topic.4.1.rightsizing-savings-plans",
-              "title": "Rightsizing & Savings Plans",
-              "understandSpec": "the intuition, formal core, and boundary cases of rightsizing & Savings Plans",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 70,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.4.1.distributed-tracing-and-opentelemetry",
+              "title": "Distributed Tracing and OpenTelemetry",
+              "understandSpec": "A trace is a tree of spans sharing a trace ID that is propagated between services in headers such as W3C traceparent. OpenTelemetry standardises the APIs and the collector. Head sampling is cheap but misses rare errors; tail sampling keeps interesting traces at higher cost.",
+              "signOffGate": "Given span timings for a checkout request across gateway, cart, pricing and payment services, identify the critical path and the span responsible for a 1.8 s p99, and explain what breaks if one service drops the traceparent header.",
+              "misconception": "Tracing a sample of 1% of requests catches every problem. Head sampling decides before the outcome is known, so rare slow or failing requests are mostly discarded unless tail sampling is used.",
+              "realWorldExample": "OpenTelemetry, formed from the merger of OpenTracing and OpenCensus, is a CNCF project supported by most observability vendors, so instrumentation is no longer tied to one backend.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.4.1.unit-cost-modeling"
+                "topic.4.1.metrics-logs-and-cardinality"
               ]
             },
             {
-              "topicId": "topic.4.1.egress-cost-traps",
-              "title": "Egress Cost Traps",
-              "understandSpec": "the intuition, formal core, and boundary cases of egress Cost Traps",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 65,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "topicId": "topic.4.1.alerting-on-symptoms",
+              "title": "Alerting on Symptoms, Not Causes",
+              "understandSpec": "Pages should fire on user-visible symptoms (error rate, latency, availability) that need human action now; causes such as high CPU or a full queue belong on dashboards or tickets. Every page must be actionable, otherwise alert fatigue makes responders ignore the one that matters.",
+              "signOffGate": "Classify 10 existing alerts (CPU > 80%, 5xx rate > 1%, disk 85%, pod restarted, p99 > 2 s, and others) as page, ticket or delete, and rewrite two cause-based pages as symptom-based ones.",
+              "misconception": "Alerting on every possible cause catches problems earlier. Most cause alerts fire without user impact, train people to ignore pages, and still miss novel failure modes that only symptoms reveal.",
+              "realWorldExample": "Rob Ewaschuk's 'My Philosophy on Alerting', reproduced in Google's SRE book, is the standard reference for symptom-based paging and is widely used in on-call reviews.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.1.rightsizing-savings-plans"
-              ]
-            },
-            {
-              "topicId": "topic.4.1.chargeback-showback",
-              "title": "Chargeback & Showback",
-              "understandSpec": "the intuition, formal core, and boundary cases of chargeback & Showback",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 55,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.4.1.egress-cost-traps"
+                "topic.4.1.metrics-logs-and-cardinality"
               ]
             }
           ]
@@ -589,117 +660,334 @@
         {
           "clusterNumber": 2,
           "code": "4.2",
-          "title": "Migration Strategy",
-          "description": "Migration Strategy within Cost & Evolution: core mechanisms, failure modes, and trade-offs.",
+          "title": "SLOs and Error Budgets",
+          "description": "Expressing reliability as a measurable target, spending the allowed unreliability deliberately, alerting on how fast it is being spent, and sizing capacity to meet the target.",
           "topics": [
             {
-              "topicId": "topic.4.2.strangler-migration-to-cloud",
-              "title": "Strangler Migration to Cloud",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for strangler Migration to Cloud",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 50,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "topicId": "topic.4.2.slis-slos-and-error-budgets",
+              "title": "SLIs, SLOs and Error Budgets",
+              "understandSpec": "An SLI is a ratio of good events to valid events measured close to the user (for example successful requests at the load balancer); an SLO is a target for it over a window; the error budget is 1 - SLO. The budget policy decides when feature work pauses for reliability work.",
+              "signOffGate": "Define an availability and a latency SLI for a checkout API, set 99.9% SLOs over 30 days, compute the allowed downtime in minutes and the number of failed requests allowed at 50 million requests, and write a one-paragraph budget policy.",
+              "misconception": "The SLO should be as close to 100% as possible. Each extra nine costs far more and leaves no budget for releases; the target should match what users notice and what dependencies can deliver.",
+              "realWorldExample": "Google's SRE books popularised error budgets as the agreement between product and SRE teams: when the budget is exhausted, launches stop until reliability recovers.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.4.1.chargeback-showback"
+                "topic.4.1.alerting-on-symptoms"
               ]
             },
             {
-              "topicId": "topic.4.2.data-gravity-transfer-costs",
-              "title": "Data Gravity & Transfer Costs",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for data Gravity & Transfer Costs",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 60,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.4.2.burn-rate-alerting",
+              "title": "Multi-Window Burn-Rate Alerts",
+              "understandSpec": "Burn rate is how fast the error budget is being consumed relative to the SLO window: a burn rate of 1 spends exactly the budget over the window. Paging on a high burn rate over both a long and a short window catches fast outages quickly and resets soon after recovery, unlike fixed error-rate thresholds.",
+              "signOffGate": "For a 99.9% 30-day SLO, compute the error rate that corresponds to burn rate 14.4, show that sustaining it for 1 hour spends 2% of the budget, and design a page and a ticket rule using 1h/5m and 6h/30m windows.",
+              "misconception": "Alerting when the error rate exceeds the SLO threshold for 5 minutes is good enough. It pages on short blips that barely touch the budget and misses slow burns that exhaust it over days.",
+              "realWorldExample": "The Google SRE Workbook chapter 'Alerting on SLOs' introduced the 14.4x/1h and 6x/6h burn-rate thresholds now used in tools such as Sloth, Pyrra and Datadog SLO alerts.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.4.2.strangler-migration-to-cloud"
+                "topic.4.2.slis-slos-and-error-budgets"
               ]
             },
             {
-              "topicId": "topic.4.2.landing-zone-design",
-              "title": "Landing Zone Design",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for landing Zone Design",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 75,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "topicId": "topic.4.2.capacity-planning-and-load-testing",
+              "title": "Capacity Planning and Load Testing",
+              "understandSpec": "Little's Law (L = lambda x W) links request rate, latency and concurrency, which converts a traffic forecast into threads, connections and pods. Load tests find the knee where latency rises sharply, and capacity must keep headroom for the loss of one AZ.",
+              "signOffGate": "A service must handle 4,000 rps at 250 ms average latency and each pod runs 50 concurrent requests. Compute in-flight requests and pods needed, then add capacity so losing one of three AZs still keeps utilisation below 70%.",
+              "misconception": "Capacity scales linearly, so twice the pods handle twice the load at the same latency. Shared dependencies, connection pools and queueing make latency rise sharply near saturation, which only load testing reveals.",
+              "realWorldExample": "Database connection pool exhaustion during traffic spikes, where latency growth multiplies in-flight requests until the pool runs out, is a direct application of Little's Law seen in many postmortems.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.4.2.data-gravity-transfer-costs"
-              ]
-            },
-            {
-              "topicId": "topic.4.2.exit-portability-planning",
-              "title": "Exit & Portability Planning",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for exit & Portability Planning",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 65,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.4.2.landing-zone-design"
-              ]
+                "topic.4.2.slis-slos-and-error-budgets",
+                "topic.2.4.pod-and-cluster-autoscaling"
+              ],
+              "calculator": "littles_law"
             }
           ]
         },
         {
           "clusterNumber": 3,
           "code": "4.3",
-          "title": "Production Case Studies",
-          "description": "Production Case Studies within Cost & Evolution: core mechanisms, failure modes, and trade-offs.",
+          "title": "Incident Response",
+          "description": "Running an outage as a coordinated response: clear roles and severity, restoring service before understanding root cause, and learning afterwards without blame.",
           "topics": [
             {
-              "topicId": "topic.4.3.eks-platform-at-scale",
-              "title": "EKS Platform at Scale",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for EKS Platform at Scale",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 55,
+              "topicId": "topic.4.3.incident-command-and-severity",
+              "title": "Incident Command, Roles and Severity",
+              "understandSpec": "An incident commander coordinates and decides, an operations lead changes production, a communications lead updates stakeholders, and a scribe keeps the timeline. Severity levels set by user impact decide who is paged and how often updates go out.",
+              "signOffGate": "Run a branching tabletop: checkout errors rise to 15% at 02:00. Assign roles, set severity, write the first status update, and choose the next action at each branch as new symptoms appear.",
+              "misconception": "The most senior engineer should both lead and debug. An incident commander who is also typing commands loses the overall picture; coordination is a separate job.",
+              "realWorldExample": "PagerDuty's public incident response documentation and Google's Incident Management at Google (IMAG) both adapt the fire-service Incident Command System to software outages.",
+              "estimatedMinutes": 25,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.2.exit-portability-planning"
+                "topic.4.1.alerting-on-symptoms"
               ]
             },
             {
-              "topicId": "topic.4.3.zero-downtime-region-evacuation",
-              "title": "Zero-Downtime Region Evacuation",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for zero-Downtime Region Evacuation",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 70,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.4.3.mitigate-first-debugging",
+              "title": "Mitigate First, Diagnose Later",
+              "understandSpec": "During an incident the priority is restoring service: roll back the last change, shift traffic away from a bad zone, disable a flag, or shed load, before finding root cause. Correlating the start of impact with recent changes is the fastest diagnostic step.",
+              "signOffGate": "Given a timeline of deploys, config pushes and a 5xx graph, identify the most likely trigger, choose a mitigation that can be applied in under five minutes, and state the evidence that would show it worked.",
+              "misconception": "You must understand the bug before acting or you might make things worse. Most outages follow a change, and reverting it is usually lower risk than debugging live while users are failing.",
+              "realWorldExample": "Google SRE data cited in the SRE book attributes roughly 70% of outages to changes in a live system, which is why rollback is the default first mitigation.",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.3.eks-platform-at-scale"
+                "topic.4.3.incident-command-and-severity",
+                "topic.3.3.rollbacks-and-expand-contract-migrations"
               ]
             },
             {
-              "topicId": "topic.4.3.gpu-fleet-for-training",
-              "title": "GPU Fleet for Training",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for GPU Fleet for Training",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 70,
+              "topicId": "topic.4.3.blameless-postmortems",
+              "title": "Blameless Postmortems",
+              "understandSpec": "A postmortem reconstructs the timeline, the contributing factors (technical and organisational) and the detection and response gaps, then assigns owned, dated action items. Blamelessness keeps people reporting the facts that reveal systemic causes.",
+              "signOffGate": "Critique a sample postmortem that ends with 'engineer X ran the wrong command; retrain X', rewrite its root-cause section around contributing factors, and propose three action items that would prevent recurrence by anyone.",
+              "misconception": "A postmortem's job is to find who made the mistake. Human error is a symptom of a system that allowed it; blame hides the safeguards that were missing.",
+              "realWorldExample": "Cloudflare's postmortem of its 2 July 2019 outage, in which a WAF regular expression with catastrophic backtracking exhausted CPU worldwide, is a widely cited example of a detailed blameless write-up.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "none-calm-reader",
+              "prerequisiteTopicIds": [
+                "topic.4.3.mitigate-first-debugging"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 4,
+          "code": "4.4",
+          "title": "Designing for Failure",
+          "description": "Architectural patterns that keep services up when zones, regions or dependencies fail, and that avoid turning partial failures into total ones.",
+          "topics": [
+            {
+              "topicId": "topic.4.4.multi-az-and-static-stability",
+              "title": "Multi-AZ Design and Static Stability",
+              "understandSpec": "Availability zones are independently powered and networked data centre groups within a region. A statically stable design pre-provisions enough capacity in the remaining AZs and does not need control-plane actions (launching instances, changing DNS) to survive losing one.",
+              "signOffGate": "Simulate losing one of three AZs for a service running 6 pods at 60% utilisation with one NAT gateway and a single-AZ Redis. List what fails, then redesign it to be statically stable and state the added cost.",
+              "misconception": "Spreading instances across AZs is enough for zone failure. Shared single-AZ dependencies and plans that rely on autoscaling during the event (when the control plane may be impaired) still cause outages.",
+              "realWorldExample": "The December 2021 AWS us-east-1 outage impaired control-plane APIs for hours; services that needed to launch capacity or change configuration to recover were hit hardest, which AWS's Builders' Library describes as the case for static stability.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.capacity-planning-and-load-testing",
+                "topic.1.2.route-tables-internet-and-nat-gateways"
+              ]
+            },
+            {
+              "topicId": "topic.4.4.timeouts-retries-and-backoff",
+              "title": "Timeouts, Retries and Exponential Backoff",
+              "understandSpec": "Every network call needs a timeout shorter than its caller's; retries should be few, use exponential backoff with jitter, and target idempotent operations only. Retrying at every layer multiplies load on a struggling dependency and turns a slowdown into an outage.",
+              "signOffGate": "Three service layers each make up to 3 attempts on failure. Compute the worst-case load multiplier on the database when it slows down, then redesign with timeouts, a retry budget and jitter, and simulate the result.",
+              "misconception": "Retries always improve reliability. Under overload, synchronized retries add traffic exactly when the dependency can least handle it; with three layers of 3 attempts the bottom sees up to 27 times the load.",
+              "realWorldExample": "Marc Brooker's AWS Architecture Blog post 'Exponential Backoff and Jitter' showed that full jitter sharply reduces contention, and AWS SDKs implement jittered backoff by default.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.4.multi-az-and-static-stability"
+              ]
+            },
+            {
+              "topicId": "topic.4.4.multi-region-failover-and-dns",
+              "title": "Multi-Region Failover and DNS",
+              "understandSpec": "Active-passive regions fail over with DNS health checks or global load balancers; active-active needs data replicated across regions and conflict handling. Asynchronous replication means a non-zero RPO, and DNS failover speed is bounded by TTLs and clients that cache longer than told.",
+              "signOffGate": "Choose active-passive or active-active for a payments ledger and for a product catalogue, given replication lag of 2 s and a 60 s DNS TTL. State expected RPO and RTO for each and what must be pre-provisioned in the passive region.",
+              "misconception": "Multi-region makes a service immune to outages. It adds replication lag, failover bugs and cost; untested failover often fails when needed, and data written just before failover can be lost.",
+              "realWorldExample": "AWS advises relying on Route 53 health checks, which run on the data plane, rather than editing DNS records during an incident, because record changes use a control plane that may itself be impaired.",
+              "estimatedMinutes": 35,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.3.zero-downtime-region-evacuation"
+                "topic.4.4.multi-az-and-static-stability",
+                "topic.1.3.dns-resolution-records-and-ttls"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 5,
+      "title": "Identity, Data Protection and Cost",
+      "description": "Covers the controls that decide whether an incident becomes a breach, data loss or a budget crisis: least-privilege identity and secrets, storage durability with tested restores, and keeping the cloud bill predictable.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "5.1",
+          "title": "Identity and Secrets",
+          "description": "How cloud IAM decides whether a request is allowed, how to grant workloads exactly the permissions they need without static keys, and how secrets and encryption keys are managed.",
+          "topics": [
+            {
+              "topicId": "topic.5.1.iam-policy-evaluation",
+              "title": "How IAM Evaluates a Request",
+              "understandSpec": "AWS IAM starts from implicit deny, applies identity and resource policies, and any explicit deny wins; organisation SCPs and permission boundaries cap the maximum permissions regardless of what identity policies grant. Cross-account access needs both the caller's permission and the resource's trust.",
+              "signOffGate": "Given an identity policy allowing s3:* on a bucket, an SCP denying s3:DeleteObject, and a bucket policy allowing only a VPC endpoint, trace whether GetObject from a laptop and DeleteObject from the VPC are allowed and why.",
+              "misconception": "An Allow anywhere grants access. An explicit Deny in any applicable policy, or a missing allow in an SCP or boundary, overrides it.",
+              "realWorldExample": "AWS Organizations SCPs are commonly used to deny disabling CloudTrail or leaving approved regions, guardrails that even account administrators cannot bypass.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.2.private-connectivity-patterns"
               ]
             },
             {
-              "topicId": "topic.4.3.finops-turnaround",
-              "title": "FinOps Turnaround",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for finOps Turnaround",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 55,
-              "epistemicType": "conceptual-framework",
+              "topicId": "topic.5.1.least-privilege-in-practice",
+              "title": "Least Privilege in Practice",
+              "understandSpec": "Least privilege means granting only the actions and resources a principal actually uses, scoped with conditions such as source VPC, tags or MFA. In practice it is iterative: start narrow, use access logs and policy generators to tighten, and avoid wildcards on actions and resources.",
+              "signOffGate": "Rewrite a policy granting 's3:*' on '*' for an image-resizing service so it can only read from one prefix and write to another, deny unencrypted uploads, and describe how you would confirm nothing else is used.",
+              "misconception": "Least privilege is a one-time setup at launch. Permissions accumulate as features change, so unused permissions must be found and removed continuously with tools like access analyzers.",
+              "realWorldExample": "IAM Access Analyzer can generate a policy from CloudTrail activity and flag unused permissions; GCP's IAM Recommender does the same from observed usage.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.5.1.iam-policy-evaluation"
+              ]
+            },
+            {
+              "topicId": "topic.5.1.workload-identity",
+              "title": "Workload Identity Instead of Static Keys",
+              "understandSpec": "Workloads should obtain short-lived credentials from the platform: instance roles, EKS IRSA or Pod Identity, GKE Workload Identity and Azure workload identity bind a Kubernetes service account to a cloud role via OIDC tokens, so no access key is ever stored.",
+              "signOffGate": "Draw the token flow from a pod's projected service-account token to temporary AWS credentials under IRSA, and identify which claim in the role trust policy stops a pod in another namespace from assuming the same role.",
+              "misconception": "Putting access keys in a Kubernetes Secret is fine because Secrets are protected. Static keys do not expire, leak through logs, images and repos, and give every pod that can read the Secret the same access.",
+              "realWorldExample": "GitHub secret scanning partners with AWS, Google and others to revoke keys pushed to public repositories because attackers' bots harvest leaked keys within minutes of a push.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.4.3.gpu-fleet-for-training"
+                "topic.5.1.least-privilege-in-practice",
+                "topic.1.1.cloud-init-and-instance-metadata"
+              ]
+            },
+            {
+              "topicId": "topic.5.1.secrets-and-kms-envelope-encryption",
+              "title": "Secrets Management and KMS Envelope Encryption",
+              "understandSpec": "KMS keys never leave the service; to encrypt large data you request a data key, encrypt locally, and store the data key encrypted under the KMS key (envelope encryption). Secrets managers add access control, audit and rotation. Kubernetes Secrets are only base64-encoded unless etcd encryption is enabled.",
+              "signOffGate": "Trace envelope encryption of a 2 GB backup file with GenerateDataKey from start to decryption, and explain why calling KMS Encrypt directly on the file fails and what rotating the KMS key does to existing ciphertexts.",
+              "misconception": "A Kubernetes Secret is encrypted. It is base64-encoded and stored in etcd in plain text unless encryption at rest with a KMS provider is configured.",
+              "realWorldExample": "AWS KMS Encrypt accepts at most 4 KB of plaintext, which is why S3, EBS and RDS encryption all use envelope encryption with per-object or per-volume data keys.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.5.1.workload-identity"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "5.2",
+          "title": "Storage, Backups and Disaster Recovery",
+          "description": "Matching block, object and file storage to workloads, and making sure data can actually be restored within the recovery point and time the business needs.",
+          "topics": [
+            {
+              "topicId": "topic.5.2.block-object-and-file-storage",
+              "title": "Block, Object and File Storage",
+              "understandSpec": "Block volumes (EBS, Persistent Disk) attach to one instance in one zone and give low-latency random I/O; object stores (S3, GCS) offer HTTP access, very high durability and regional scope; file systems (EFS, Filestore) provide shared POSIX access at higher latency. Consistency, scope and cost per GB differ.",
+              "signOffGate": "Choose storage for a PostgreSQL primary, user-uploaded images, a shared ML dataset read by 50 pods, and nightly logs, giving the zone or region scope, access pattern and performance limit that drove each choice.",
+              "misconception": "Object storage is just a slow disk you can mount. It has no in-place partial writes or POSIX locking, and treating it as a filesystem breaks databases and many tools.",
+              "realWorldExample": "S3 became strongly read-after-write consistent for all operations in December 2020; before that, applications listing just-written objects had to cope with eventual consistency.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.1.vms-vs-containers-vs-serverless"
+              ]
+            },
+            {
+              "topicId": "topic.5.2.backups-snapshots-and-restore-testing",
+              "title": "Backups, Snapshots and Restore Testing",
+              "understandSpec": "Snapshots of a running volume are crash-consistent, not application-consistent; databases need native backups or point-in-time recovery. The 3-2-1 rule, cross-account copies and immutable storage (S3 Object Lock) protect against deletion and ransomware. A backup counts only once a restore has been tested.",
+              "signOffGate": "Inject three failures into a backup plan (nightly job silently failing, snapshot in the same account as a compromised admin, untested 4 TB restore) and for each, state how it would be detected and the change that fixes it.",
+              "misconception": "Having automated backups means the data is safe. Backups fail silently, can be deleted by the same credentials as production, and restores often take far longer than anyone measured.",
+              "realWorldExample": "In January 2017 GitLab accidentally deleted a production database directory and found several backup methods had not been working; it restored from a six-hour-old copy and published the full account.",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.5.2.block-object-and-file-storage"
+              ]
+            },
+            {
+              "topicId": "topic.5.2.disaster-recovery-rpo-rto",
+              "title": "Disaster Recovery Strategies, RPO and RTO",
+              "understandSpec": "RPO is how much data loss is acceptable and RTO is how long recovery may take. The standard strategies, backup and restore, pilot light, warm standby, and multi-site active-active, trade lower RPO and RTO for higher steady-state cost and complexity.",
+              "signOffGate": "For an internal wiki (RPO 24 h, RTO 1 day) and an order system (RPO 1 min, RTO 15 min), choose a DR strategy, list what runs in the recovery region in steady state, and estimate the relative cost of each.",
+              "misconception": "Multi-AZ already counts as disaster recovery. AZ redundancy does not protect against region-wide failures, accidental deletion, corruption replicated to every copy, or a compromised account.",
+              "realWorldExample": "AWS's 'Disaster Recovery of Workloads on AWS' whitepaper defines the backup/restore, pilot light, warm standby and multi-site strategies that most cloud DR plans are classified against.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.5.2.backups-snapshots-and-restore-testing",
+                "topic.4.4.multi-region-failover-and-dns"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "5.3",
+          "title": "Cloud Cost Management",
+          "description": "Making cloud spend visible, attributable and proportional to usage: allocation and unit costs, buying capacity efficiently, and the data transfer charges that surprise most teams.",
+          "topics": [
+            {
+              "topicId": "topic.5.3.cost-allocation-and-unit-economics",
+              "title": "Cost Allocation and Unit Economics",
+              "understandSpec": "Tag or label resources by team, service and environment, enforce tags in IaC, and use showback or chargeback so owners see their spend. Normalising cost by a business unit (per 1,000 requests, per customer, per GB processed) shows whether growth is efficient.",
+              "signOffGate": "From a month's bill of $84,000 with 30% untagged spend and 1.2 billion requests, compute the cost per million requests, propose a tagging policy enforced at plan time, and list the first three reports you would build.",
+              "misconception": "Cost management is about shrinking the total bill. A rising bill can be healthy if cost per unit of business value is falling; the unit cost is the number to manage.",
+              "realWorldExample": "The FinOps Foundation framework and AWS Cost and Usage Reports both centre on allocation and unit metrics, and many teams enforce mandatory tags with SCPs or policy-as-code checks.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "none-calm-reader",
+              "prerequisiteTopicIds": [
+                "topic.3.1.modules-and-environment-layout"
+              ]
+            },
+            {
+              "topicId": "topic.5.3.rightsizing-commitments-and-spot",
+              "title": "Rightsizing, Commitments and Spot Capacity",
+              "understandSpec": "Rightsize first (match instance size to observed usage), then commit to a baseline with Savings Plans, reserved instances or committed-use discounts, and run interruptible work on spot capacity, which is reclaimed with about two minutes' notice on AWS and 30 seconds on GCP.",
+              "signOffGate": "A fleet runs 40 m5.2xlarge instances at 15% average CPU around the clock, plus a nightly batch job. Plan the order of rightsizing, commitment and spot changes, and state the interruption-handling the batch job needs.",
+              "misconception": "Buying a three-year commitment immediately saves the most. Committing before rightsizing locks in waste, and over-committing pays for capacity you no longer use.",
+              "realWorldExample": "Compute Savings Plans apply across EC2 families, regions, Fargate and Lambda, which is why they replaced standard reserved instances for most AWS customers with changing fleets.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.5.3.cost-allocation-and-unit-economics",
+                "topic.2.1.autoscaling-groups-and-launch-templates"
+              ]
+            },
+            {
+              "topicId": "topic.5.3.data-transfer-and-nat-costs",
+              "title": "Data Transfer and NAT Gateway Costs",
+              "understandSpec": "Cloud providers charge for internet egress, for traffic between zones (on AWS, typically $0.01/GB in each direction) and for NAT gateway processing (about $0.045/GB in us-east-1). Chatty cross-AZ services and pulling S3 data through NAT can cost more than the compute.",
+              "signOffGate": "A cluster pulls 50 TB per month from S3 through a NAT gateway and replicates 20 TB across AZs. Estimate the monthly transfer cost at list prices, then cut it with a gateway endpoint and zone-aware routing and recompute.",
+              "misconception": "Traffic inside one region is free. Cross-AZ traffic and NAT processing are billed per GB, and they rarely show up in architecture diagrams until the bill arrives.",
+              "realWorldExample": "Adding a free S3 gateway endpoint to remove NAT processing charges is one of the most common single fixes in AWS cost reviews, and Kubernetes topology-aware routing exists partly to cut cross-zone charges.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.2.route-tables-internet-and-nat-gateways",
+                "topic.1.2.private-connectivity-patterns"
               ]
             }
           ]
         }
       ]
     }
-  ],
-  "totalEstimatedMinutes": 2275
+  ]
 }

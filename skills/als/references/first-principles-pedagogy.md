@@ -7,7 +7,7 @@ A chronic failure in system design education is **ephemeral pattern matching**:
 * Treating popular open-source software (Kafka, Redis, Cassandra, Kubernetes) as magic black boxes rather than specific implementations of immutable algorithmic primitives.
 * Technology choices decay rapidly (tools change every 3-5 years), but **the laws of physics and information theory do not change**.
 
-The System Design Studio teaches system design for **longevity** by synthesizing two complementary schools of thought:
+Agentic Learning Studio teaches system design for **longevity** by synthesizing two complementary schools of thought:
 1. **Martin Kleppmann's Mechanistic First Principles** (*Designing Data-Intensive Applications*): Bottom-up mastery of physical constraints, storage layouts, replication models, consensus, and failure modes.
 2. **Alex Xu's Heuristic Problem-Solving Frameworks** (*System Design Interview*): Top-down scoping, quantitative back-of-the-envelope sizing, component boundaries, and high-stakes trade-off defense.
 
@@ -95,7 +95,7 @@ Whenever a component or protocol is introduced, the tutor must establish:
 
 ## 4. Synthesis: How Every Topic is Structured
 
-Every topic in the System Design Studio follows this dual Kleppmann-Xu synthesis:
+Every topic in Agentic Learning Studio follows this dual Kleppmann-Xu synthesis:
 
 1. **Top-Down Framing (Xu)**: Real-world business need, API contract, traffic profile, and back-of-the-envelope constraints.
 2. **Physical Motivation (Kleppmann)**: The hardware limit or network barrier that makes trivial solutions impossible.

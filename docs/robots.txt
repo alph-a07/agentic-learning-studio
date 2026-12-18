@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://alph-a07.github.io/system-design-studio/sitemap.xml
+Sitemap: https://alph-a07.github.io/agentic-learning-studio/sitemap.xml

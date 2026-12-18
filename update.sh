@@ -7,7 +7,7 @@ set -e
 (set -o pipefail) 2>/dev/null && set -o pipefail || true
 
 SKILL_NAME="als"
-ARCHIVE_URL="https://github.com/alph-a07/system-design-studio/archive/refs/heads/main.tar.gz"
+ARCHIVE_URL="${ALS_ARCHIVE_URL:-https://github.com/alph-a07/agentic-learning-studio/archive/refs/heads/main.tar.gz}"
 
 echo "=========================================================="
 echo "   Agentic Learning Studio — Universal Updater (v5.0.1)   "
@@ -96,7 +96,12 @@ else
     exit 1
   fi
   tar -xzf "$TEMP_DIR/als.tar.gz" -C "$TEMP_DIR"
-  SOURCE_ROOT="$TEMP_DIR/system-design-studio-main"
+  for d in "$TEMP_DIR"/*/; do
+    if [ -f "${d}skills/$SKILL_NAME/SKILL.md" ]; then
+      SOURCE_ROOT="${d%/}"
+      break
+    fi
+  done
 fi
 
 SOURCE_SKILLS_DIR="$SOURCE_ROOT/skills"

@@ -68,9 +68,9 @@
 
 ## 6. Visual Artifacts & Active Diagrams
 
-- **Visual Backend Engine**: `mermaid` (saving locally to `.system-design/diagrams/`)
+- **Visual Backend Engine**: `mermaid` (saving locally to `.learning-studio/diagrams/`)
 - **Active Diagrams in Workspace**: None yet.
-- **Immediate Planned Visual**: Side-by-side sequence timeline comparing TCP packet loss retransmission stall vs UDP datagram drop in `.system-design/diagrams/diagram.0.1.tcp-udp-delivery.mmd`.
+- **Immediate Planned Visual**: Side-by-side sequence timeline comparing TCP packet loss retransmission stall vs UDP datagram drop in `.learning-studio/diagrams/diagram.0.1.tcp-udp-delivery.mmd`.
 
 ---
 

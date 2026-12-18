@@ -147,6 +147,10 @@ INSTANCE_DIR="${TARGET_DIR}/.learning-studio"
 LESSONS_DIR="${INSTANCE_DIR}/lessons"
 mkdir -p "${LESSONS_DIR}" "${INSTANCE_DIR}/highlights" "${RESOLVED_NOTES_DIR}"
 
+if [ "$STARTER_PACK" = "algorithms-intuition" ]; then
+  STARTER_PACK="dsa"
+fi
+
 if [ "$STARTER_PACK" = "system-design" ] && [ -f "${SCRIPT_DIR}/configure-curriculum.py" ]; then
   echo "🎯 Configuring flagship System Design track (full-mastery)..."
   python3 "${SCRIPT_DIR}/configure-curriculum.py" \

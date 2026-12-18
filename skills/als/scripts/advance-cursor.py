@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 advance-cursor.py
-Idempotent state transition helper for System Design Studio.
+Idempotent state transition helper for Agentic Learning Studio.
 Atomically updates manifest.json, CURSOR.md, and CURRICULUM.md when a topic is completed,
 an example is logged, a question is deferred, or a lesson artifact is generated.
 """
@@ -47,6 +47,21 @@ def extract_cluster_reality_checks(inst_dir, cluster_code):
         '2. *"Derive the quantitative trade-off or latency impact when the primary assumption fails."*'
     ]
 
+def _topic_brief(inst_dir, topic_id):
+    """understandSpec / misconception / realWorldExample for a v5 topic, or {}."""
+    try:
+        with open(os.path.join(inst_dir, "manifest.json"), "r", encoding="utf-8") as f:
+            manifest = json.load(f)
+    except Exception:
+        return {}
+    for tier in manifest.get("tiers", []) or []:
+        for cluster in tier.get("clusters", []) or []:
+            for topic in cluster.get("topics", []) or []:
+                if topic.get("topicId") == topic_id or topic.get("id") == topic_id:
+                    return topic
+    return {}
+
+
 def log_adr_record(inst_dir, topic_id, topic_title, cluster_title, cluster_code, evidence, discussion_summary, hypothesis, today_str, target_filename="DECISIONS.md"):
     decisions_path = os.path.join(inst_dir, target_filename)
     if not os.path.exists(decisions_path):
@@ -66,9 +81,19 @@ def log_adr_record(inst_dir, topic_id, topic_title, cluster_title, cluster_code,
     next_num = (max([int(x) for x in existing_adrs]) + 1) if existing_adrs else 1
     adr_id = f"ADR-{next_num:03d}"
 
+    brief = _topic_brief(inst_dir, topic_id)
     claim_text = evidence.strip() if evidence else "Verified cold in chat defense without notes."
-    discussion_text = discussion_summary.strip() if discussion_summary else "Learner evaluated physical failure modes and quantitative boundaries during self evaluation."
-    hypo_text = hypothesis.strip() if hypothesis else "Assumed naive architectural approach prior to stress testing failure boundaries."
+    discussion_text = discussion_summary.strip() if discussion_summary else (
+        f"Passed the sign-off check: {brief['signOffGate']}" if brief.get("signOffGate")
+        else "Learner evaluated physical failure modes and quantitative boundaries during self evaluation.")
+    hypo_text = hypothesis.strip() if hypothesis else (
+        brief.get("misconception") or "Assumed naive architectural approach prior to stress testing failure boundaries.")
+    context_text = brief.get("understandSpec") or "Evaluating architectural choices under physical network/hardware boundaries, uncoordinated failure modes, and latency floors."
+    if brief.get("realWorldExample"):
+        consequences = f"- **In Practice**: {brief['realWorldExample']}"
+    else:
+        consequences = ("- **Guaranteed (Gain)**: Verified operational ordering, bounded blast radius, and deterministic recovery.\n"
+                        "- **Non-Guarantee (Tax)**: Coordination overhead, queueing jitter under packet loss, and protocol complexity.")
 
     adr_entry = f"""## {adr_id}: {topic_title} Architectural Defense
 - **Date**: {today_str}
@@ -77,7 +102,7 @@ def log_adr_record(inst_dir, topic_id, topic_title, cluster_title, cluster_code,
 - **Status**: Accepted (Verified Sign-Off Gate)
 
 ### Context & Problem Statement
-Evaluating architectural choices under physical network/hardware boundaries, uncoordinated failure modes, and latency floors.
+{context_text}
 - **Initial Hypothesis**: {hypo_text}
 
 ### Invariant Claim & Decision
@@ -87,8 +112,7 @@ Evaluating architectural choices under physical network/hardware boundaries, unc
 {discussion_text}
 
 ### Consequences & Non-Negotiable Invariants
-- **Guaranteed (Gain)**: Verified operational ordering, bounded blast radius, and deterministic recovery.
-- **Non-Guarantee (Tax)**: Coordination overhead, queueing jitter under packet loss, and protocol complexity.
+{consequences}
 
 ---
 
@@ -191,9 +215,13 @@ def log_mastery_record(inst_dir, topic_id, topic_title, cluster_title, cluster_c
     pattern-card, mechanism-card, or case-rubric in MASTERY-LOG.md;
     legacy system-design workspaces keep writing DECISIONS.md ADRs."""
     fmt = _resolve_mastery_format(inst_dir, topic_id)
+    brief = _topic_brief(inst_dir, topic_id)
     claim_text = evidence.strip() if evidence else "Verified cold in chat defense without notes."
-    discussion_text = discussion_summary.strip() if discussion_summary else "Learner defended the core claim and its boundary conditions during self evaluation."
-    hypo_text = hypothesis.strip() if hypothesis else "Assumed the naive approach prior to stress-testing boundary conditions."
+    discussion_text = discussion_summary.strip() if discussion_summary else (
+        f"Passed the sign-off check: {brief['signOffGate']}" if brief.get("signOffGate")
+        else "Learner defended the core claim and its boundary conditions during self evaluation.")
+    hypo_text = hypothesis.strip() if hypothesis else (
+        brief.get("misconception") or "Assumed the naive approach prior to stress-testing boundary conditions.")
     legacy = os.path.basename(os.path.normpath(inst_dir)) == ".system-design" or os.path.exists(os.path.join(inst_dir, "DECISIONS.md"))
     if fmt == "adr":
         target = "DECISIONS.md" if legacy else "MASTERY-LOG.md"

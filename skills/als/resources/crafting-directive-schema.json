@@ -6,18 +6,9 @@
   "additionalProperties": false,
   "required": ["$schemaVersion", "topicId", "generatedAt", "pedagogicalArchetype", "persona", "wordCountBand", "maxParagraphWords", "minVisualBlocks", "widgetClass", "jargonTooltipPolicy", "analogyAnchors", "codeLanguage", "verificationMode", "masteryLogFormat", "resolvedCustomInstructions", "domainPack", "epistemicType", "driftFlags"],
   "properties": {
-    "$schemaVersion": {
-      "type": "string",
-      "const": "5.0"
-    },
-    "topicId": {
-      "type": "string",
-      "pattern": "^topic\\.[0-9]+(\\.[0-9]+)+$"
-    },
-    "generatedAt": {
-      "type": "string",
-      "format": "date-time"
-    },
+    "$schemaVersion": { "type": "string", "const": "5.0" },
+    "topicId": { "type": "string", "pattern": "^topic\\.[0-9]+(\\.[0-9]+)+$" },
+    "generatedAt": { "type": "string", "format": "date-time" },
     "pedagogicalArchetype": {
       "type": "string",
       "enum": ["first-principles-mechanistic", "code-craft-iterative", "feynman-intuitive", "causal-pathway-explorer", "case-method-adversarial", "pareto-sprint-brief"]
@@ -32,16 +23,8 @@
       "maxItems": 2,
       "items": { "type": "integer", "minimum": 100 }
     },
-    "maxParagraphWords": {
-      "type": "integer",
-      "minimum": 50,
-      "maximum": 300
-    },
-    "minVisualBlocks": {
-      "type": "integer",
-      "minimum": 0,
-      "maximum": 10
-    },
+    "maxParagraphWords": { "type": "integer", "minimum": 50, "maximum": 300 },
+    "minVisualBlocks": { "type": "integer", "minimum": 0, "maximum": 10 },
     "widgetClass": {
       "type": "string",
       "enum": ["fault-injection-simulator", "interactive-code-workbench", "parameter-intuition-sandbox", "step-through-execution-tracer", "branching-scenario-simulator", "diagram-only", "none-calm-reader"]
@@ -54,9 +37,7 @@
       "type": "array",
       "items": { "type": "string" }
     },
-    "codeLanguage": {
-      "type": "string"
-    },
+    "codeLanguage": { "type": "string" },
     "verificationMode": {
       "type": "string",
       "enum": ["practical-micro-task", "socratic-probe", "interview-grill", "autonomous-reflection", "zero-gate-reading"]
@@ -77,12 +58,27 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "turnEphemeral": { "type": ["string", "null"] },
-        "projectSection": { "type": "object", "additionalProperties": { "type": "string" } },
-        "projectGlobal": { "type": ["string", "null"] },
-        "userGlobal": { "type": ["string", "null"] },
-        "analyzerProfile": { "type": "object", "additionalProperties": { "type": "string" } },
-        "studioDefaults": { "type": "object", "additionalProperties": { "type": "string" } }
+        "turnEphemeral": {
+          "type": ["string", "null"]
+        },
+        "projectSection": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "projectGlobal": {
+          "type": ["string", "null"]
+        },
+        "userGlobal": {
+          "type": ["string", "null"]
+        },
+        "analyzerProfile": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "studioDefaults": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        }
       }
     },
     "driftFlags": {
@@ -92,11 +88,26 @@
         "additionalProperties": false,
         "required": ["type", "severity", "message"],
         "properties": {
-          "type": { "type": "string", "enum": ["pacing-overrun", "mastery-streak", "modality-shift", "explicit-friction"] },
+          "type": {
+            "type": "string",
+            "enum": ["pacing-overrun", "mastery-streak", "modality-shift", "explicit-friction"]
+          },
           "severity": { "type": "integer", "minimum": 1, "maximum": 3 },
           "message": { "type": "string" },
           "autoAdjusted": { "type": "boolean" }
         }
+      }
+    },
+    "topicBrief": {
+      "type": "object",
+      "description": "Curriculum-authored anchors for this topic: understandSpec, signOffGate, and (when the course provides them) misconception, realWorldExample, and calculator.",
+      "properties": {
+        "title": { "type": "string" },
+        "understandSpec": { "type": "string" },
+        "signOffGate": { "type": "string" },
+        "misconception": { "type": "string" },
+        "realWorldExample": { "type": "string" },
+        "calculator": { "type": "string" }
       }
     }
   }

@@ -15,6 +15,7 @@ Validates the entire product end-to-end across:
 """
 
 import os
+import re
 import sys
 import json
 import glob
@@ -606,8 +607,9 @@ class SystemDesignStudioE2ETest(unittest.TestCase):
                 self.assertEqual(resp.status, 200)
                 html = resp.read().decode("utf-8")
                 self.assertIn("Agentic Learning Studio", html)
-                self.assertIn("Revision Mode", html)
-                self.assertIn("Curriculum Syllabus", html)
+                self.assertIn('id="nav-tab-curriculum"', html)
+                self.assertIn('id="nav-tab-revision"', html)
+                self.assertIn('id="curriculum-today"', html)
 
             # 2. Test GET /api/status
             with urllib.request.urlopen(f"{base_url}/api/status", timeout=2.0) as resp:
@@ -713,58 +715,71 @@ class SystemDesignStudioE2ETest(unittest.TestCase):
             if proc.stderr: proc.stderr.close()
 
     # =========================================================================
-    # SUITE 8D: Revamped Docs Landing Page & Contrast Validation
+    # SUITE 8D: Docs site (landing page + course catalogue)
     # =========================================================================
     def test_08d_docs_landing_page_revamp_and_contrast(self):
-        index_path = os.path.join(REPO_ROOT, "docs/index.html")
-        self.assertTrue(os.path.isfile(index_path))
-
-        with open(index_path, "r", encoding="utf-8") as f:
+        docs = os.path.join(REPO_ROOT, "docs")
+        with open(os.path.join(docs, "index.html"), "r", encoding="utf-8") as f:
             html = f.read()
+        with open(os.path.join(docs, "courses.html"), "r", encoding="utf-8") as f:
+            courses = f.read()
         self.assertEqual(html.count('src="assets/logo.svg"'), 2)
 
-        # 1. Invariant: Internal script leaks are removed from product page
-        self.assertNotIn("➔ render-lesson.py", html)
-        self.assertNotIn("➔ advance-cursor.py", html)
-        self.assertNotIn("➔ sync-status.py", html)
-        self.assertNotIn("➔ git-checkpoint.py", html)
-        self.assertNotIn("➔ manage-projects.py", html)
+        # 1. Internal script names never leak onto the product page
+        for leak in ("render-lesson.py", "advance-cursor.py", "sync-status.py", "git-checkpoint.py",
+                     "manage-projects.py", "launch-test-dashboard", "/als-update"):
+            self.assertNotIn(leak, html)
+            self.assertNotIn(leak, courses)
 
-        # 2. Invariant: Unintimidating single-command quickstart is prominent
-        self.assertIn("curl -fsSL https://raw.githubusercontent.com/alph-a07/system-design-studio/main/install.sh | bash", html)
+        # 2. One-line install is the primary call to action
+        self.assertIn("curl -fsSL https://raw.githubusercontent.com/alph-a07/agentic-learning-studio/main/install.sh | bash", html)
+        self.assertIn('id="install"', html)
 
-        # 3. Invariant: High-value features are proudly displayed
-        self.assertIn("Adaptive Learning Paths", html)
-        self.assertIn("Rich HTML Lessons &amp; Simulators", html)
-        self.assertIn("All Questions Answered Without Asking", html)
-        self.assertIn("Self Evaluation on Your Terms", html)
-        self.assertIn("Auto-Generated Notes &amp; Rich Editor", html)
-        self.assertIn("Local Dashboard &amp; 7 Themes", html)
-        self.assertNotIn("launch-test-dashboard", html)
-        self.assertNotIn("/als-update", html)
+        # 3. Problem/solution framing, the core loop, and BYOT/BYOC are on the homepage
+        self.assertIn('id="problem"', html)
+        self.assertIn('id="how-it-works"', html)
+        self.assertIn('id="features"', html)
+        for page in (html, courses):
+            self.assertIn("Bring your own topic", page)
+            self.assertIn("Bring your own curriculum", page)
+            self.assertIn("/als-onboard", page)
+            self.assertIn('href="courses.html"', page)
 
-        # 4. Invariant: Dark & Light mode toggle and flawless contrast principles
+        # 4. The catalogue lists every bundled starter pack plus System Design, grouped by domain only
+        packs_dir = os.path.join(REPO_ROOT, "skills/als/resources/starter-packs")
+        pack_ids = sorted(f[:-5] for f in os.listdir(packs_dir) if f.endswith(".json"))
+        for pack_id in pack_ids + ["system-design"]:
+            self.assertIn(f'id="{pack_id}"', courses, pack_id)
+            self.assertIn(f"als init --starter {pack_id}", courses, pack_id)
+        for hook in ('id="catalog"', 'id="course-search"', 'id="result-count"', 'id="empty-state"', 'data-filter="cs-fundamentals"'):
+            self.assertIn(hook, courses)
+        for page in (html, courses):
+            for label in ("Flagship", "For students", 'data-filter="students"'):
+                self.assertNotIn(label, page)
+
+        # 5. Theme toggle, shared script, and contrast-safe tokens
         self.assertIn("toggleDarkMode()", html)
-        self.assertIn("contrast", html)
-        # Ensure yellow containers don't have white text (contrast failure check)
-        self.assertNotIn("bg-primary-container text-white", html)
-        # Ensure text-surface-dim is not used inside dark cards (WCAG AA contrast fix)
-        self.assertNotIn("text-surface-dim", html)
-
-        # 5. Invariant: CSS Secondary token passes >= 4.5:1 WCAG AA contrast for regular text
-        styles_path = os.path.join(REPO_ROOT, "docs/styles.css")
-        with open(styles_path, "r", encoding="utf-8") as sf:
+        self.assertIn('src="site.js"', html)
+        self.assertIn('src="site.js"', courses)
+        with open(os.path.join(docs, "styles.css"), "r", encoding="utf-8") as sf:
             styles = sf.read()
         self.assertIn("--secondary: #dc2626;", styles)
-        self.assertIn("background-color: #dc2626 !important;", styles)
+        self.assertIn("--yellow: #ffcc00;", styles)
 
-        # 6. Invariant: The removed docs curriculum route is no longer published or linked
-        self.assertFalse(os.path.exists(os.path.join(REPO_ROOT, "docs/curriculum.html")))
+        # 6. The retired curriculum route stays gone; the catalogue is in the sitemap
+        self.assertFalse(os.path.exists(os.path.join(docs, "curriculum.html")))
         self.assertNotIn("curriculum.html", html)
-        with open(os.path.join(REPO_ROOT, "docs/sitemap.xml"), "r", encoding="utf-8") as sitemap:
-            self.assertNotIn("curriculum.html", sitemap.read())
+        with open(os.path.join(docs, "sitemap.xml"), "r", encoding="utf-8") as sitemap:
+            sitemap_xml = sitemap.read()
+        self.assertNotIn("curriculum.html", sitemap_xml)
+        self.assertIn("courses.html", sitemap_xml)
 
-        with open(os.path.join(REPO_ROOT, "docs/assets/logo.svg"), "r", encoding="utf-8") as logo:
+        # 7. Every local asset referenced by the pages exists
+        for page in (html, courses):
+            for ref in re.findall(r'(?:src|href)="((?:assets/)[^"#?]+)"', page):
+                self.assertTrue(os.path.isfile(os.path.join(docs, ref)), ref)
+
+        with open(os.path.join(docs, "assets/logo.svg"), "r", encoding="utf-8") as logo:
             logo_svg = logo.read()
         self.assertIn('fill="#ffcc00"', logo_svg)
         self.assertIn(">als</text>", logo_svg)
@@ -934,7 +949,8 @@ class SystemDesignStudioE2ETest(unittest.TestCase):
         self.assertTrue(os.access(qa_launch_script, os.X_OK))
         gitattr = open(os.path.join(REPO_ROOT, ".gitattributes"), "r", encoding="utf-8").read()
         self.assertIn("launch-test-dashboard.sh export-ignore", gitattr)
-        self.assertIn("scripts/launch-test-dashboard.py export-ignore", gitattr)
+        self.assertIn("/scripts/ export-ignore", gitattr)
+        self.assertNotIn("\nscripts/ export-ignore", gitattr)
 
         # 3. Test launch-dummy-dashboard.sh script
         self.assertTrue(os.path.isfile(launch_script))

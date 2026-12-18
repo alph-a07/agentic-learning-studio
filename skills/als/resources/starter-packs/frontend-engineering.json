@@ -1,62 +1,75 @@
 {
-  "courseTitle": "Frontend Engineering Starter",
+  "courseTitle": "Frontend Engineering",
   "domainPack": "frontend-engineering",
+  "summary": "How browsers and frameworks work under your components: rendering, the event loop, hydration, Web Vitals.",
+  "category": "software-engineering",
+  "level": "intermediate",
+  "audience": "Web developers who build UIs with a framework and want to understand the browser and framework internals beneath them",
+  "outcomes": [
+    "Trace how a DOM or style change flows through style, layout, paint and composite, and predict its cost",
+    "Predict execution order across tasks, microtasks and rendering, and keep the main thread responsive",
+    "Explain how virtual-DOM and signal-based frameworks decide what to re-render, and remove wasted work",
+    "Choose between CSR, SSR, SSG and streaming, and diagnose hydration and caching bugs",
+    "Diagnose LCP, CLS and INP regressions from field data and enforce performance budgets in CI",
+    "Build accessible, XSS- and CSRF-resistant interfaces and test them the way users use them"
+  ],
+  "prerequisites": [
+    "Working knowledge of HTML, CSS and JavaScript",
+    "Has built at least one app with a component framework such as React, Vue or Svelte",
+    "Basic HTTP: requests, responses, status codes and headers"
+  ],
+  "totalEstimatedMinutes": 1740,
   "tiers": [
     {
       "tierNumber": 1,
-      "title": "Browser Foundations",
-      "description": "Tier 1 of Frontend Engineering Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "From Bytes to Pixels",
+      "description": "Starts where every frontend problem eventually lands: how the browser parses, styles, lays out, paints and composites a page, and how one main thread schedules all of it.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "1.1",
-          "title": "Rendering & Layout",
-          "description": "Rendering & Layout within Browser Foundations: core mechanisms, failure modes, and trade-offs.",
+          "title": "Parsing, the Cascade and the Critical Path",
+          "description": "Follows HTML and CSS from the network into the DOM, the CSSOM and computed styles, and shows which resources block the first paint and why.",
           "topics": [
             {
               "topicId": "topic.1.1.the-rendering-pipeline",
-              "title": "The Rendering Pipeline",
-              "understandSpec": "how the Rendering Pipeline works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 30,
+              "title": "The Rendering Pipeline: Parse, Style, Layout, Paint, Composite",
+              "understandSpec": "The stages a browser runs to turn HTML and CSS into pixels: DOM and CSSOM construction, style resolution into a layout tree, layout geometry, paint into display lists, and compositing of layers on the GPU, and why a change that re-enters the pipeline at an earlier stage costs more than one that re-enters later.",
+              "signOffGate": "Given three changes to a card element (width 300px to 320px, a new background-color, transform: translateX(20px)), state which pipeline stages each one re-runs, rank them by cost, and confirm one ranking in the DevTools Performance panel.",
+              "misconception": "The browser re-renders the whole page on every change. Engines track dirty state and invalidate only the affected stages and subtrees, so the cost depends on which property changed and where.",
+              "realWorldExample": "Chromium's RenderingNG architecture splits this pipeline across the main, compositor and GPU threads; Paul Lewis's CSS Triggers reference catalogued which properties trigger layout, paint or only compositing in each engine.",
+              "estimatedMinutes": 35,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": []
             },
             {
-              "topicId": "topic.1.1.layout-reflow-mechanics",
-              "title": "Layout & Reflow Mechanics",
-              "understandSpec": "how layout & Reflow Mechanics works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 30,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.1.1.the-rendering-pipeline"
-              ]
-            },
-            {
-              "topicId": "topic.1.1.compositing-animation",
-              "title": "Compositing & Animation",
-              "understandSpec": "how compositing & Animation works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 45,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.1.1.layout-reflow-mechanics"
-              ]
-            },
-            {
               "topicId": "topic.1.1.critical-rendering-path",
-              "title": "Critical Rendering Path",
-              "understandSpec": "how critical Rendering Path works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "title": "HTML Parsing, Render-Blocking CSS and Script Loading",
+              "understandSpec": "Why a classic <script> blocks the HTML parser, why CSS blocks rendering and also blocks later script execution, how the preload scanner fetches ahead of the parser, and when async, defer, type=module or preload shorten the path to first paint.",
+              "signOffGate": "For a page whose <head> holds two stylesheets, a synchronous analytics script and a deferred app bundle, draw the network and parse waterfall, mark first paint, then reorder or re-attribute the tags to paint earlier and justify each change.",
+              "misconception": "async and defer are interchangeable. Async scripts execute as soon as they arrive, in any order and possibly mid-parse; deferred scripts wait until parsing finishes and run in document order.",
+              "realWorldExample": "TCP slow start with the RFC 6928 initial window of ten segments delivers only about 14 KB in the first round trip, which is why performance guides advise inlining critical CSS so first paint needs only the first flight of HTML.",
               "estimatedMinutes": 35,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.1.1.compositing-animation"
+                "topic.1.1.the-rendering-pipeline"
+              ],
+              "calculator": "bdp"
+            },
+            {
+              "topicId": "topic.1.1.cascade-specificity-and-style-resolution",
+              "title": "The Cascade, Specificity and Style Resolution",
+              "understandSpec": "How the browser picks each element's value: origin and importance, cascade layers, specificity compared as an (id, class, type) triple, then source order, followed by inheritance and computed-value resolution, and why :where() and @layer exist to stop specificity escalation.",
+              "signOffGate": "Given five rules targeting the same button (an id selector, two class selectors, an !important type selector inside @layer base, and an inline style), predict the final color and justify each comparison in cascade order.",
+              "misconception": "Specificity is a single number, so eleven classes beat one id. It is compared component by component, and no number of class selectors ever outranks a single id selector.",
+              "realWorldExample": "Tailwind CSS v4 emits its base, component and utility styles into native cascade layers, so utilities win by layer order rather than by specificity hacks or !important.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.1.the-rendering-pipeline"
               ]
             }
           ]
@@ -64,55 +77,49 @@
         {
           "clusterNumber": 2,
           "code": "1.2",
-          "title": "JavaScript Runtime",
-          "description": "JavaScript Runtime within Browser Foundations: core mechanisms, failure modes, and trade-offs.",
+          "title": "Layout, Paint and the Frame",
+          "description": "Explains what makes geometry and painting expensive, how to keep animation on the compositor, and how much work fits in one display refresh.",
           "topics": [
             {
-              "topicId": "topic.1.2.event-loop-task-queues",
-              "title": "Event Loop & Task Queues",
-              "understandSpec": "the idiomatic pattern for event Loop & Task Queues, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 20,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
-              "prerequisiteTopicIds": [
-                "topic.1.1.critical-rendering-path"
-              ]
-            },
-            {
-              "topicId": "topic.1.2.microtasks-long-tasks",
-              "title": "Microtasks & Long Tasks",
-              "understandSpec": "the idiomatic pattern for microtasks & Long Tasks, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 40,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
-              "prerequisiteTopicIds": [
-                "topic.1.2.event-loop-task-queues"
-              ]
-            },
-            {
-              "topicId": "topic.1.2.memory-leaks-in-spas",
-              "title": "Memory Leaks in SPAs",
-              "understandSpec": "the idiomatic pattern for memory Leaks in SPAs, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 30,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
-              "prerequisiteTopicIds": [
-                "topic.1.2.microtasks-long-tasks"
-              ]
-            },
-            {
-              "topicId": "topic.1.2.web-workers",
-              "title": "Web Workers",
-              "understandSpec": "the idiomatic pattern for web Workers, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "topicId": "topic.1.2.layout-reflow-mechanics",
+              "title": "Layout, Reflow and Forced Synchronous Layout",
+              "understandSpec": "When the browser must recompute geometry, why reading offsetHeight or getBoundingClientRect after a style write forces layout immediately instead of once per frame, and how batching all reads before all writes turns n layouts per frame into one.",
+              "signOffGate": "Profile a loop that sets each of 500 list items' height from its own offsetWidth; identify the layout thrashing in the flame chart, rewrite it as a read pass followed by a write pass, and report layout counts before and after.",
+              "misconception": "Setting style properties is what costs time. Writes are cheap and deferred; the cost appears when a later read forces the engine to flush pending style and layout synchronously.",
+              "realWorldExample": "Paul Irish's widely cited list 'What forces layout/reflow' documents dozens of APIs such as scrollTop, innerText and getComputedStyle that flush layout; libraries like FastDOM were built to batch reads and writes.",
               "estimatedMinutes": 35,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.1.2.memory-leaks-in-spas"
+                "topic.1.1.the-rendering-pipeline"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.compositing-animation",
+              "title": "Paint, Layers and Compositor-Only Animation",
+              "understandSpec": "Why animating transform and opacity can run on the compositor thread without layout or paint, what promotes an element to its own layer (will-change, 3D transforms, video, canvas), and the GPU memory cost of layer explosion on phones.",
+              "signOffGate": "Rewrite a sidebar that slides in by animating left from -300px to 0 so it runs on the compositor; verify with paint flashing and the Layers panel, and name one case where adding will-change makes performance worse.",
+              "misconception": "Putting will-change: transform on everything makes a page faster. Each promoted layer costs GPU memory and compositing work, so blanket promotion can exhaust memory and slow every frame.",
+              "realWorldExample": "Chromium keeps a CSS transform or opacity animation smooth even while a long JavaScript task blocks the main thread, which is why spinners built on transform keep turning under load while ones animating width or top freeze.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.2.layout-reflow-mechanics"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.frame-budget-and-requestanimationframe",
+              "title": "The Frame Budget and requestAnimationFrame",
+              "understandSpec": "What fits in a 16.7 ms frame at 60 Hz (8.3 ms at 120 Hz) once the browser's own style, layout and paint work is subtracted, where requestAnimationFrame callbacks run in the frame lifecycle, and why setTimeout-driven animation drifts and drops frames.",
+              "signOffGate": "Compute the JavaScript budget per frame on a 120 Hz display if style, layout and paint take 4 ms, then convert a setInterval(fn, 16) animation to requestAnimationFrame using the timestamp argument so it moves at the same speed at 60 Hz and 120 Hz.",
+              "misconception": "requestAnimationFrame always fires 60 times a second. It follows the display's refresh rate and pauses in background tabs, so animation must be driven by elapsed time, not by frame count.",
+              "realWorldExample": "Canvas games and carousels that move a fixed number of pixels per callback run twice as fast on 120 Hz and 144 Hz monitors, a common bug that time-based animation with the rAF timestamp avoids.",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.2.compositing-animation"
               ]
             }
           ]
@@ -120,55 +127,63 @@
         {
           "clusterNumber": 3,
           "code": "1.3",
-          "title": "HTML/CSS Craft",
-          "description": "HTML/CSS Craft within Browser Foundations: core mechanisms, failure modes, and trade-offs.",
+          "title": "The Event Loop and the Main Thread",
+          "description": "Models the single main thread as tasks, microtasks and rendering steps, then shows how to break up long work or move it to another thread.",
           "topics": [
             {
-              "topicId": "topic.1.3.semantic-html",
-              "title": "Semantic HTML",
-              "understandSpec": "the idiomatic pattern for semantic HTML, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 25,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
+              "topicId": "topic.1.3.event-loop-task-queues",
+              "title": "The Event Loop and Task Queues",
+              "understandSpec": "The HTML event loop model: one main thread takes a task (script, timer, input event, message), runs it to completion, drains the microtask queue, then may render, and why run-to-completion means one slow handler delays every click, timer and frame queued behind it.",
+              "signOffGate": "Trace the console output and the earliest repaint for a script that logs, schedules setTimeout(0), adds a click listener and then runs a 200 ms busy loop while the user clicks twice.",
+              "misconception": "setTimeout(fn, 0) runs fn right after the current line. It queues a task that runs only after the current task and all microtasks finish, and browsers clamp deeply nested timers to at least 4 ms.",
+              "realWorldExample": "Philip Roberts' JSConf EU 2014 talk 'What the heck is the event loop anyway?' and its Loupe visualiser remain the standard teaching model; Node.js runs a different, phase-based loop built on libuv.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.1.2.web-workers"
+                "topic.1.2.frame-budget-and-requestanimationframe"
               ]
             },
             {
-              "topicId": "topic.1.3.modern-css-layout-with-flex-grid",
-              "title": "Modern CSS Layout with Flex & Grid",
-              "understandSpec": "the idiomatic pattern for modern CSS Layout with Flex & Grid, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 35,
+              "topicId": "topic.1.3.microtasks-promises-and-starvation",
+              "title": "Microtasks, Promises and Starvation",
+              "understandSpec": "Why promise reactions, queueMicrotask and MutationObserver callbacks run at a microtask checkpoint after every task and before rendering, how await splits an async function into microtasks, and how microtasks that keep scheduling microtasks starve rendering.",
+              "signOffGate": "Predict the exact output order of a snippet mixing console.log, setTimeout, Promise.resolve().then, queueMicrotask and an async function with two awaits; then show why a recursive queueMicrotask loop freezes the tab while a recursive setTimeout loop does not.",
+              "misconception": "Promises run in parallel with other code. They run on the same thread; .then callbacks are merely deferred to the microtask queue and block rendering while they execute.",
+              "realWorldExample": "The 'what order does this print' puzzle mixing setTimeout and Promise.then is a staple frontend interview question; Vue's nextTick batches DOM updates by scheduling a flush as a microtask.",
+              "estimatedMinutes": 30,
               "epistemicType": "procedural-code",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.1.3.semantic-html"
+                "topic.1.3.event-loop-task-queues"
               ]
             },
             {
-              "topicId": "topic.1.3.responsive-design-systems",
-              "title": "Responsive Design Systems",
-              "understandSpec": "the idiomatic pattern for responsive Design Systems, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 35,
+              "topicId": "topic.1.3.long-tasks-and-yielding",
+              "title": "Long Tasks and Yielding to the Main Thread",
+              "understandSpec": "Why any task over 50 ms counts as a long task, how chunking work and yielding with setTimeout, scheduler.postTask or scheduler.yield lets input and rendering interleave, and the trade-off between total throughput and responsiveness.",
+              "signOffGate": "Take a function that filters and renders 20,000 rows in one 400 ms task; split it into batches that yield between chunks, measure Total Blocking Time before and after in Lighthouse, and choose a batch size.",
+              "misconception": "Wrapping heavy code in an async function makes it non-blocking. CPU-bound work in an async function still runs on the main thread; only yielding back to the event loop lets input through.",
+              "realWorldExample": "Chromium's Long Animation Frames API reports main-thread blocking in the field with script attribution, and React's scheduler yields to the browser about every 5 ms for exactly this reason.",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.3.microtasks-promises-and-starvation"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.web-workers",
+              "title": "Web Workers and Off-Main-Thread Work",
+              "understandSpec": "What a dedicated worker can and cannot do (no DOM access, its own event loop), the cost of postMessage structured cloning versus transferring an ArrayBuffer, and when moving work off the main thread pays back its messaging overhead.",
+              "signOffGate": "Move a 50 MB CSV parse from the main thread into a worker, transferring the ArrayBuffer instead of cloning it; measure main-thread blocking before and after, and explain what the sender's buffer looks like after the transfer.",
+              "misconception": "Workers make slow code faster. They add parallelism, not speed, and serialising large objects across postMessage can cost more than the work moved.",
+              "realWorldExample": "Partytown runs third-party scripts in a web worker to free the main thread, Google's Comlink wraps postMessage in an RPC-style proxy, and Squoosh runs its WebAssembly image codecs in workers.",
+              "estimatedMinutes": 30,
               "epistemicType": "procedural-code",
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.1.3.modern-css-layout-with-flex-grid"
-              ]
-            },
-            {
-              "topicId": "topic.1.3.accessibility-semantics",
-              "title": "Accessibility Semantics",
-              "understandSpec": "the idiomatic pattern for accessibility Semantics, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 35,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
-              "prerequisiteTopicIds": [
-                "topic.1.3.responsive-design-systems"
+                "topic.1.3.long-tasks-and-yielding"
               ]
             }
           ]
@@ -177,61 +192,55 @@
     },
     {
       "tierNumber": 2,
-      "title": "App Architecture",
-      "description": "Tier 2 of Frontend Engineering Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "The Platform Underneath Every Framework",
+      "description": "Covers the DOM, CSS layout and JavaScript semantics that frameworks abstract over but never remove, so framework behaviour stops looking like magic.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "2.1",
-          "title": "Component & State Architecture",
-          "description": "Component & State Architecture within App Architecture: core mechanisms, failure modes, and trade-offs.",
+          "title": "The DOM and Events",
+          "description": "Treats the DOM as a live tree with real mutation costs, follows events through capture and bubble, and finds the leaks that single-page apps create.",
           "topics": [
             {
-              "topicId": "topic.2.1.component-composition-patterns",
-              "title": "Component Composition Patterns",
-              "understandSpec": "the idiomatic pattern for component Composition Patterns, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 40,
+              "topicId": "topic.2.1.dom-tree-and-mutation-cost",
+              "title": "The DOM, Live Collections and Mutation Cost",
+              "understandSpec": "The DOM as a mutable tree of nodes exposed to JavaScript, the difference between live HTMLCollections and static NodeLists, why many single insertions cost more than one DocumentFragment insertion, and which DOM reads are cheap and which flush layout.",
+              "signOffGate": "Debug a loop that removes every element with class 'item' using getElementsByClassName but leaves half of them behind; fix it two ways and explain the live-collection behaviour that caused the bug.",
+              "misconception": "querySelectorAll and getElementsByClassName return the same thing. The first is a static snapshot; the second is live and shrinks as you remove matching elements mid-loop.",
+              "realWorldExample": "Svelte compiles components into direct createElement, insertBefore and textContent calls, showing fine-grained DOM mutation without a virtual DOM; MDN's HTMLCollection page warns explicitly about mutating a live collection during iteration.",
+              "estimatedMinutes": 25,
               "epistemicType": "procedural-code",
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.1.3.accessibility-semantics"
+                "topic.1.2.layout-reflow-mechanics"
               ]
             },
             {
-              "topicId": "topic.2.1.state-colocation",
-              "title": "State Colocation",
-              "understandSpec": "the idiomatic pattern for state Colocation, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "topicId": "topic.2.1.event-propagation-and-delegation",
+              "title": "Event Dispatch: Capture, Bubble and Delegation",
+              "understandSpec": "How an event travels from the window down to its target in the capture phase and back up in the bubble phase, the difference between stopPropagation and preventDefault, why focus and mouseenter do not bubble, and how one delegated listener on a parent replaces thousands of per-item listeners.",
+              "signOffGate": "For nested div > ul > li > button with capture and bubble listeners on each, list the callback order for one click; then replace 1,000 per-row click handlers with a single delegated handler that uses event.target.closest().",
+              "misconception": "stopPropagation cancels the browser's default action. It only stops the event reaching other listeners; preventDefault is what stops a link navigating or a form submitting.",
+              "realWorldExample": "React 17 moved its delegated event listeners from document to the app's root container so that multiple React versions and non-React code on the same page stop interfering through stopPropagation.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.1.dom-tree-and-mutation-cost"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.memory-leaks-in-spas",
+              "title": "Detached DOM, Listeners and Memory Leaks in SPAs",
+              "understandSpec": "Why single-page apps leak memory where multi-page sites never did: window listeners that capture component state, timers and subscriptions never cleaned up, and detached DOM subtrees kept alive by a single JavaScript reference, and how heap snapshots reveal them.",
+              "signOffGate": "Take heap snapshots while navigating to and away from a chart page five times, filter for detached nodes, identify the retaining path, and fix the leak by passing an AbortController signal to addEventListener.",
+              "misconception": "Garbage collection means JavaScript cannot leak. The collector frees only unreachable objects, and one forgotten listener or cache entry keeps an entire detached subtree reachable.",
+              "realWorldExample": "Meta open-sourced MemLab to find exactly these leaks in single-page apps by diffing heap snapshots across navigations, and Chrome DevTools' Memory panel highlights detached DOM elements.",
               "estimatedMinutes": 35,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.2.1.component-composition-patterns"
-              ]
-            },
-            {
-              "topicId": "topic.2.1.server-vs-client-state",
-              "title": "Server vs Client State",
-              "understandSpec": "the idiomatic pattern for server vs Client State, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 50,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
-              "prerequisiteTopicIds": [
-                "topic.2.1.state-colocation"
-              ]
-            },
-            {
-              "topicId": "topic.2.1.routing-deep-linking",
-              "title": "Routing & Deep Linking",
-              "understandSpec": "the idiomatic pattern for routing & Deep Linking, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 40,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
-              "prerequisiteTopicIds": [
-                "topic.2.1.server-vs-client-state"
+                "topic.2.1.event-propagation-and-delegation"
               ]
             }
           ]
@@ -239,55 +248,63 @@
         {
           "clusterNumber": 2,
           "code": "2.2",
-          "title": "Data Fetching",
-          "description": "Data Fetching within App Architecture: core mechanisms, failure modes, and trade-offs.",
+          "title": "CSS Layout Models",
+          "description": "Works through the layout algorithms themselves, from block flow and margin collapse to flexbox, grid and stacking contexts, so layouts can be predicted rather than nudged.",
           "topics": [
             {
-              "topicId": "topic.2.2.fetch-caching-revalidation",
-              "title": "Fetch Caching & Revalidation",
-              "understandSpec": "how fetch Caching & Revalidation works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 30,
+              "topicId": "topic.2.2.box-model-and-formatting-contexts",
+              "title": "The Box Model, Formatting Contexts and Margin Collapse",
+              "understandSpec": "How content-box and border-box change size arithmetic, how block and inline formatting contexts lay out flow content, when adjacent vertical margins collapse, and how a new block formatting context (display: flow-root, overflow other than visible, flex items) contains floats and stops collapse.",
+              "signOffGate": "Given a parent with no padding or border containing a child with margin-top: 24px, predict where the gap appears and why; then fix it three ways and say which fix has no side effects.",
+              "misconception": "Adjacent margins always add up. Vertical margins between blocks collapse to the larger one, and a child's top margin escapes through a parent that has no border or padding.",
+              "realWorldExample": "display: flow-root was added to CSS specifically to replace the clearfix hack that Bootstrap and countless sites used for about a decade to make containers enclose their floats.",
+              "estimatedMinutes": 25,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.2.1.routing-deep-linking"
+                "topic.1.1.cascade-specificity-and-style-resolution"
               ]
             },
             {
-              "topicId": "topic.2.2.optimistic-updates",
-              "title": "Optimistic Updates",
-              "understandSpec": "how optimistic Updates works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 45,
-              "epistemicType": "mechanistic-systems",
+              "topicId": "topic.2.2.flexbox-sizing-algorithm",
+              "title": "Flexbox: flex-basis, Grow, Shrink and min-width: auto",
+              "understandSpec": "How the flex algorithm sizes items on the main axis: start from flex-basis, distribute positive free space by flex-grow or overflow by flex-shrink weighted by basis, and why the automatic minimum size (min-width: auto) stops items shrinking below their content.",
+              "signOffGate": "Compute the final widths of items with flex: 1 1 100px, flex: 2 1 100px and flex: 0 0 150px in a 600px container; then diagnose why a long URL inside a flex: 1 item overflows its row and fix it.",
+              "misconception": "flex: 1 makes items equal width. It sets flex-basis to 0 and grows from there, but min-width: auto still lets content-heavy items stay wider than their siblings.",
+              "realWorldExample": "The flex item that overflows because of a long word or <pre> block, fixed with min-width: 0, is among the most-asked CSS layout problems; it is specified behaviour from CSS Flexbox Level 1, not a browser bug.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.2.2.fetch-caching-revalidation"
+                "topic.2.2.box-model-and-formatting-contexts"
               ]
             },
             {
-              "topicId": "topic.2.2.streaming-suspense",
-              "title": "Streaming & Suspense",
-              "understandSpec": "how streaming & Suspense works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 40,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "topicId": "topic.2.2.css-grid-tracks-and-placement",
+              "title": "CSS Grid: Tracks, fr Units and Placement",
+              "understandSpec": "How grid defines row and column tracks from the container, how fr shares leftover space after fixed and content-sized tracks, why 1fr means minmax(auto, 1fr) and can overflow, and how auto-fill and auto-fit with minmax() build responsive galleries without media queries.",
+              "signOffGate": "Write a grid-template-columns value for a gallery that fits as many 240px-minimum columns as the container allows, then explain why a long word blows out a 1fr column and fix it with minmax(0, 1fr).",
+              "misconception": "Grid replaces flexbox. Grid is two-dimensional and container-driven, flexbox is one-dimensional and content-driven, and most real layouts use both.",
+              "realWorldExample": "Subgrid reached all major engines in 2023, letting titles and footers in independently authored cards align across a row, a layout that previously needed fixed heights or JavaScript measurement.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.2.2.optimistic-updates"
+                "topic.2.2.flexbox-sizing-algorithm"
               ]
             },
             {
-              "topicId": "topic.2.2.websocket-sse-patterns",
-              "title": "WebSocket & SSE Patterns",
-              "understandSpec": "how webSocket & SSE Patterns works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "topicId": "topic.2.2.stacking-contexts-and-z-index",
+              "title": "Stacking Contexts and Why z-index: 9999 Fails",
+              "understandSpec": "How painting order is decided within a stacking context, which properties create a new one (positioned with z-index, opacity below 1, transform, filter, isolation: isolate, will-change), and why a descendant's z-index can never escape its ancestor's context.",
+              "signOffGate": "Diagnose why a dropdown with z-index: 1000 renders under a sibling header with z-index: 10 when the dropdown's ancestor has transform: translateZ(0); propose two fixes, one using a portal and one using isolation.",
+              "misconception": "A higher z-index always wins. z-index only orders boxes inside the same stacking context, so an ancestor's context caps how high its descendants can paint.",
+              "realWorldExample": "Radix UI and similar libraries render menus and tooltips through portals, and the native <dialog> and popover APIs use the top layer, largely to escape stacking-context traps in the host page.",
               "estimatedMinutes": 30,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.2.2.streaming-suspense"
+                "topic.2.2.box-model-and-formatting-contexts"
               ]
             }
           ]
@@ -295,55 +312,49 @@
         {
           "clusterNumber": 3,
           "code": "2.3",
-          "title": "Performance Engineering",
-          "description": "Performance Engineering within App Architecture: core mechanisms, failure modes, and trade-offs.",
+          "title": "JavaScript Semantics Frameworks Depend On",
+          "description": "Revisits the language features that framework bugs are made of: closures that go stale, prototype lookup and this binding, and the ES module graph.",
           "topics": [
             {
-              "topicId": "topic.2.3.inp-optimization",
-              "title": "INP Optimization",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind INP Optimization",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "topicId": "topic.2.3.closures-and-stale-state",
+              "title": "Scope, Closures and Stale Closures",
+              "understandSpec": "How functions capture variables from their lexical environment by reference, why var in a loop shares one binding while let creates one per iteration, and how a callback created during one render keeps seeing that render's values later.",
+              "signOffGate": "Predict the output of a for loop using var that schedules setTimeout(() => console.log(i)) three times and fix it with let; then fix a React setInterval effect that always logs count = 0 without adding count to its dependencies.",
+              "misconception": "A closure copies variable values when it is created. It captures the binding and sees later reassignments, but each React render creates fresh bindings, so an old callback sees old values.",
+              "realWorldExample": "Stale closures are why React ships the exhaustive-deps lint rule and the updater form setCount(c => c + 1); Dan Abramov's 'Making setInterval Declarative with React Hooks' works through this exact case.",
               "estimatedMinutes": 30,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.2.2.websocket-sse-patterns"
+                "topic.1.3.event-loop-task-queues"
               ]
             },
             {
-              "topicId": "topic.2.3.code-splitting-strategies",
-              "title": "Code Splitting Strategies",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind code Splitting Strategies",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 40,
-              "epistemicType": "empirical-causal",
+              "topicId": "topic.2.3.prototypes-and-this",
+              "title": "Prototypes, this Binding and Classes",
+              "understandSpec": "How property lookup walks the [[Prototype]] chain, why class syntax is sugar over constructor functions and prototypes, how the call site sets this (method call, plain call, new, bind, arrow functions), and how merging untrusted objects can pollute Object.prototype.",
+              "signOffGate": "Show why passing obj.method as an onClick callback logs undefined for this.name and fix it two ways; then demonstrate how deep-merging the JSON {\"__proto__\": {\"isAdmin\": true}} can give every object an isAdmin property.",
+              "misconception": "JavaScript classes copy methods into each instance as Java does. Methods live once on the prototype and instances delegate to it, so changing the prototype changes every instance.",
+              "realWorldExample": "Prototype pollution in lodash's defaultsDeep (CVE-2019-10744) reached a huge number of projects through transitive dependencies, and prototype pollution remains a recurring class of npm security advisories.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.2.3.inp-optimization"
+                "topic.2.3.closures-and-stale-state"
               ]
             },
             {
-              "topicId": "topic.2.3.image-font-strategy",
-              "title": "Image & Font Strategy",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind image & Font Strategy",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 45,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "topicId": "topic.2.3.es-modules-and-module-graphs",
+              "title": "ES Modules: Static Imports, Live Bindings and Cycles",
+              "understandSpec": "Why ES module imports are static and hoisted, which lets tools build the module graph and tree-shake it, how imports are live read-only bindings rather than copies, how circular imports can hit the temporal dead zone, and how ESM differs from CommonJS require().",
+              "signOffGate": "Given a.js and b.js that import each other and each read the other's exported const at top level, predict which one throws a ReferenceError for each entry point, then restructure the code to remove the cycle.",
+              "misconception": "import copies the exported value the way require() does. ESM imports are live views of the exporting module's binding, so they reflect later updates and cannot be reassigned by the importer.",
+              "realWorldExample": "Packages that went ESM-only, such as node-fetch v3 and chalk v5, triggered waves of ERR_REQUIRE_ESM errors in CommonJS projects, showing what the module-system split costs in practice.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.2.3.code-splitting-strategies"
-              ]
-            },
-            {
-              "topicId": "topic.2.3.bundle-analysis",
-              "title": "Bundle Analysis",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind bundle Analysis",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 45,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "step-through-execution-tracer",
-              "prerequisiteTopicIds": [
-                "topic.2.3.image-font-strategy"
+                "topic.2.3.closures-and-stale-state"
               ]
             }
           ]
@@ -352,61 +363,70 @@
     },
     {
       "tierNumber": 3,
-      "title": "Quality & Safety",
-      "description": "Tier 3 of Frontend Engineering Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Framework Internals: Rendering and State",
+      "description": "Opens up the framework layer: how reconciliation and signals decide what to update, where state should live, and how server data is fetched, cached and kept fresh.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "3.1",
-          "title": "Testing & Quality Gates",
-          "description": "Testing & Quality Gates within Quality & Safety: core mechanisms, failure modes, and trade-offs.",
+          "title": "Reactivity and Reconciliation",
+          "description": "Compares the virtual-DOM diff with fine-grained signals, explains what triggers re-renders, and puts effects back in their narrow role of syncing with the outside world.",
           "topics": [
             {
-              "topicId": "topic.3.1.testing-frontend-logic",
-              "title": "Testing Frontend Logic",
-              "understandSpec": "the idiomatic pattern for testing Frontend Logic, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 50,
+              "topicId": "topic.3.1.virtual-dom-reconciliation-and-keys",
+              "title": "Virtual DOM Reconciliation and Keys",
+              "understandSpec": "How a virtual-DOM framework renders a new element tree, diffs it against the previous one with O(n) heuristics (a different element type means replace; keys match children across reorders), commits the minimal DOM mutations, and why index keys misassign state when a list reorders.",
+              "signOffGate": "Render three to-do items with uncontrolled text inputs using the array index as key, type into the first input, then insert an item at the top; predict which input now holds the text and fix it with stable ids.",
+              "misconception": "The virtual DOM is faster than the real DOM. It is extra work on top of DOM updates; its value is letting you write declarative code while the diff limits mutations to what changed.",
+              "realWorldExample": "React's documentation describes trading the O(n^3) general tree-diff algorithm for an O(n) heuristic, while Rich Harris's essay 'Virtual DOM is pure overhead' argued for Svelte's compile-time alternative.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.1.dom-tree-and-mutation-cost"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.rerenders-memoization-and-referential-equality",
+              "title": "Re-render Triggers, Memoization and Referential Equality",
+              "understandSpec": "What makes a component re-render (its own state change, a parent re-render, a context change), why props compared with Object.is let inline objects and arrow functions defeat React.memo, and when useMemo and useCallback help versus only add cost.",
+              "signOffGate": "Profile a 1,000-row list where typing in a search box re-renders every row; find the unstable prop with the React DevTools profiler, fix it, and decide whether the right fix is memo, moving state down, or both.",
+              "misconception": "Every re-render is a DOM update, so every re-render is a bug. A re-render runs the component and diffs its output; the DOM changes only if the output changed, and many re-renders are cheap.",
+              "realWorldExample": "The React Compiler, which Meta runs in production on Instagram, inserts memoization automatically, showing how much hand-written useMemo and useCallback existed only to keep references stable.",
+              "estimatedMinutes": 35,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.1.virtual-dom-reconciliation-and-keys",
+                "topic.2.3.closures-and-stale-state"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.signals-and-fine-grained-reactivity",
+              "title": "Signals and Fine-Grained Reactivity",
+              "understandSpec": "How signals record which computations read which values at runtime so a write re-runs only dependent effects and DOM bindings instead of a whole component, how computed values are cached lazily, and the glitch problem that push-pull propagation solves.",
+              "signOffGate": "Build a counter with a signal, a computed doubled value and an effect that logs it; trace which functions re-run when the signal changes, then contrast that with the work React does for the same update.",
+              "misconception": "Signals are just event emitters with a new name. They track dependencies automatically and propagate through a dependency graph, removing the manual subscribe and unsubscribe bookkeeping of emitters.",
+              "realWorldExample": "SolidJS, Preact Signals, Vue's ref and computed, Svelte 5 runes and Angular signals all use this model, and a TC39 proposal aims to standardise a shared signal primitive for JavaScript.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.1.virtual-dom-reconciliation-and-keys"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.effects-and-external-synchronisation",
+              "title": "Effects, Cleanup and Synchronising with External Systems",
+              "understandSpec": "What effects are for (synchronising with something outside the framework: subscriptions, timers, imperative widgets), why each effect needs a cleanup that undoes its setup, and why deriving state or handling events inside effects causes extra renders and race conditions.",
+              "signOffGate": "Refactor a component that copies props into state with useEffect and fetches in another effect without cleanup; delete the derived-state effect and add an AbortController so a fast prop change never shows stale data.",
+              "misconception": "React Strict Mode running effects twice is a bug to work around. It mounts, unmounts and remounts deliberately in development to expose effects whose cleanup does not undo their setup.",
+              "realWorldExample": "The React team's guide 'You Might Not Need an Effect' names derived state, event-specific logic and chains of effects as the most common misuse; React 18 added Strict Mode's double invocation to surface missing cleanups.",
+              "estimatedMinutes": 30,
               "epistemicType": "procedural-code",
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.2.3.bundle-analysis"
-              ]
-            },
-            {
-              "topicId": "topic.3.1.visual-regression-testing",
-              "title": "Visual Regression Testing",
-              "understandSpec": "the idiomatic pattern for visual Regression Testing, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 50,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
-              "prerequisiteTopicIds": [
-                "topic.3.1.testing-frontend-logic"
-              ]
-            },
-            {
-              "topicId": "topic.3.1.accessibility-audits-with-wcag",
-              "title": "Accessibility Audits with WCAG",
-              "understandSpec": "the idiomatic pattern for accessibility Audits with WCAG, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 60,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
-              "prerequisiteTopicIds": [
-                "topic.3.1.visual-regression-testing"
-              ]
-            },
-            {
-              "topicId": "topic.3.1.performance-budgets-in-ci",
-              "title": "Performance Budgets in CI",
-              "understandSpec": "the idiomatic pattern for performance Budgets in CI, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 45,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
-              "prerequisiteTopicIds": [
-                "topic.3.1.accessibility-audits-with-wcag"
+                "topic.3.1.rerenders-memoization-and-referential-equality"
               ]
             }
           ]
@@ -414,55 +434,63 @@
         {
           "clusterNumber": 2,
           "code": "3.2",
-          "title": "Security & Privacy",
-          "description": "Security & Privacy within Quality & Safety: core mechanisms, failure modes, and trade-offs.",
+          "title": "State Management",
+          "description": "Decides where each piece of state belongs, from local component state to global stores and the URL, and separates server-owned data from client-owned UI state.",
           "topics": [
             {
-              "topicId": "topic.3.2.xss-prevention-patterns",
-              "title": "XSS Prevention Patterns",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for XSS Prevention Patterns",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 55,
+              "topicId": "topic.3.2.state-colocation",
+              "title": "Where State Lives: Colocation and Lifting State",
+              "understandSpec": "The rule of keeping state as close as possible to where it is used, lifting it to the nearest common ancestor only when siblings must share it, and the cost of a single global store or context for everything: wider re-renders and harder reasoning.",
+              "signOffGate": "Given a page with a modal-open flag, a form draft, the current user and a product list all held in one top-level context, place each piece of state in its proper home and predict which components stop re-rendering.",
+              "misconception": "Global state is simpler because everything is in one place. It couples unrelated components and turns every update into a potential re-render of the whole tree.",
+              "realWorldExample": "Kent C. Dodds' article 'State Colocation will make your React app faster' and the React docs' 'Sharing State Between Components' both treat lifting state as a deliberate, local move rather than a default.",
+              "estimatedMinutes": 25,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.3.1.performance-budgets-in-ci"
+                "topic.3.1.rerenders-memoization-and-referential-equality"
               ]
             },
             {
-              "topicId": "topic.3.2.csp-trusted-types",
-              "title": "CSP & Trusted Types",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for CSP & Trusted Types",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 60,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.3.2.xss-prevention-patterns"
-              ]
-            },
-            {
-              "topicId": "topic.3.2.token-storage-risks",
-              "title": "Token Storage Risks",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for token Storage Risks",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 65,
+              "topicId": "topic.3.2.server-vs-client-state",
+              "title": "Server State vs Client State",
+              "understandSpec": "Why data owned by a server (product lists, profiles) is really a cache with staleness, ownership and invalidation concerns, unlike client-owned UI state (open panels, form drafts), and why keeping both in one store breeds manual loading flags and stale-data bugs.",
+              "signOffGate": "Classify ten pieces of state from an e-commerce app (cart, product details, selected tab, auth session, search query and others) as server, client or URL state, and decide where each lives and what invalidates it.",
+              "misconception": "Data fetched from an API is just more application state. It is a snapshot of data someone else owns and can change at any time, so it needs a freshness policy, not only a setter.",
+              "realWorldExample": "TanStack Query and SWR emerged because Redux codebases accumulated hand-written isLoading, error and refetch logic for every endpoint; Redux Toolkit later added RTK Query for the same reason.",
+              "estimatedMinutes": 30,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.3.2.csp-trusted-types"
+                "topic.3.2.state-colocation"
               ]
             },
             {
-              "topicId": "topic.3.2.third-party-script-governance",
-              "title": "Third-Party Script Governance",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for third-Party Script Governance",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 45,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.3.2.global-stores-and-selectors",
+              "title": "Global Stores: Reducers, Selectors and Tearing",
+              "understandSpec": "How a Flux-style store keeps state outside the component tree, why reducers must be pure and updates immutable so change detection is a reference check, how memoised selectors limit re-renders, and how useSyncExternalStore prevents tearing under concurrent rendering.",
+              "signOffGate": "Write a reducer and a memoised selector for a to-do list store, then find the bug where calling state.items.push() inside the reducer leaves the UI unchanged, and name the equality check that failed.",
+              "misconception": "Immutability is a style preference. Stores and memoisation compare references, so a mutated object looks unchanged and subscribers silently skip the update.",
+              "realWorldExample": "Redux Toolkit wraps reducers in Immer so mutation-style code produces immutable updates, and smaller stores such as Zustand subscribe components through useSyncExternalStore.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.3.2.token-storage-risks"
+                "topic.3.2.server-vs-client-state"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.routing-deep-linking",
+              "title": "The URL as State: Routing and Deep Linking",
+              "understandSpec": "How client-side routers use the History API (pushState, popstate) to change the URL without a reload, why filters, tabs and pagination belong in the URL so links and the back button work, and why the server must answer every route with the app or a rendered page.",
+              "signOffGate": "Fix an SPA where refreshing /orders/42 returns a 404 from the static host and applying a filter breaks the back button; specify the server rewrite rule and which state moves into query parameters.",
+              "misconception": "Client-side routing means the server no longer cares about URLs. Every deep link and refresh hits the server first, so it must serve the app shell or a server-rendered page for each client route.",
+              "realWorldExample": "Netlify's '/* /index.html 200' rewrite and nginx's try_files $uri /index.html exist for exactly this problem; GitHub keeps the file path and selected line range in the URL so code links are shareable.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.2.state-colocation"
               ]
             }
           ]
@@ -470,55 +498,64 @@
         {
           "clusterNumber": 3,
           "code": "3.3",
-          "title": "Delivery Tooling",
-          "description": "Delivery Tooling within Quality & Safety: core mechanisms, failure modes, and trade-offs.",
+          "title": "Data Fetching and Caching",
+          "description": "Follows server data through HTTP caches and client query caches, then handles the timing problems: waterfalls, races and optimistic updates that must be undone.",
           "topics": [
             {
-              "topicId": "topic.3.3.build-pipelines",
-              "title": "Build Pipelines",
-              "understandSpec": "how build Pipelines works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 55,
+              "topicId": "topic.3.3.fetch-caching-revalidation",
+              "title": "HTTP Caching: Cache-Control, ETags and stale-while-revalidate",
+              "understandSpec": "How browsers and CDNs decide whether to reuse a response: max-age freshness, no-cache (store but revalidate) versus no-store, conditional requests with ETag and If-None-Match returning 304, immutable for content-hashed assets, and stale-while-revalidate for background refresh.",
+              "signOffGate": "Write Cache-Control headers for index.html, app.3f9a1c.js, /api/user and /api/products, justify each one, and trace the requests a returning visitor makes one hour later.",
+              "misconception": "Cache-Control: no-cache means the response is never cached. It is stored but must be revalidated before each reuse; no-store is the directive that forbids storing it.",
+              "realWorldExample": "Build tools such as Vite and webpack emit content-hashed filenames so assets can be served with 'max-age=31536000, immutable' while the HTML stays short-lived; RFC 9111 now defines HTTP caching.",
+              "estimatedMinutes": 35,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.3.2.third-party-script-governance"
+                "topic.3.2.server-vs-client-state"
               ]
             },
             {
-              "topicId": "topic.3.3.type-safety-lint-discipline",
-              "title": "Type Safety & Lint Discipline",
-              "understandSpec": "how type Safety & Lint Discipline works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 50,
+              "topicId": "topic.3.3.client-query-caches",
+              "title": "Client Query Caches: Deduplication, Staleness and Invalidation",
+              "understandSpec": "How a query cache keys requests, deduplicates concurrent fetches for the same key, shows cached data while refetching once it is stale, garbage-collects unused entries, and why invalidating by key after a mutation beats hand-patching every list.",
+              "signOffGate": "Configure staleTime and invalidation for a product page and a cart badge in TanStack Query or SWR, then predict how many network requests fire when three components mount with the same key and the window regains focus.",
+              "misconception": "A longer cache time means fewer requests. Staleness decides refetching, not cache lifetime; with TanStack Query's default staleTime of 0, cached data is shown but refetched on every mount and window focus.",
+              "realWorldExample": "SWR is named after the HTTP stale-while-revalidate directive and applies the same idea in memory, while Apollo Client's normalised cache takes the alternative approach of storing GraphQL entities by id.",
+              "estimatedMinutes": 30,
               "epistemicType": "mechanistic-systems",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.3.3.build-pipelines"
+                "topic.3.3.fetch-caching-revalidation"
               ]
             },
             {
-              "topicId": "topic.3.3.preview-environments",
-              "title": "Preview Environments",
-              "understandSpec": "how preview Environments works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 50,
+              "topicId": "topic.3.3.request-waterfalls-and-races",
+              "title": "Request Waterfalls and Race Conditions",
+              "understandSpec": "How fetching inside nested components creates sequential waterfalls where each request waits for its parent to render, how to hoist or parallelise fetches, and how out-of-order responses in search-as-you-type show stale results unless earlier requests are aborted or ignored.",
+              "signOffGate": "Given a search box whose requests for 'r', 're' and 'rea' resolve in the order 're', 'rea', 'r', show what the UI ends up displaying, then fix it with AbortController and debouncing and redraw the timeline.",
+              "misconception": "Responses arrive in the order requests were sent. Latency varies per request, so a slow early response can overwrite a fast later one unless the code checks which request is still current.",
+              "realWorldExample": "Remix and Next.js route loaders start data requests for all nested routes in parallel before rendering, a design Remix promoted explicitly to remove component-level fetch waterfalls.",
+              "estimatedMinutes": 30,
               "epistemicType": "mechanistic-systems",
               "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.3.3.type-safety-lint-discipline"
+                "topic.3.3.client-query-caches",
+                "topic.3.1.effects-and-external-synchronisation"
               ]
             },
             {
-              "topicId": "topic.3.3.release-rollback-strategy",
-              "title": "Release & Rollback Strategy",
-              "understandSpec": "how release & Rollback Strategy works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 55,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "topicId": "topic.3.3.optimistic-updates",
+              "title": "Optimistic Updates and Rollback",
+              "understandSpec": "Updating the UI before the server confirms a mutation, snapshotting the previous cache so a failure can roll it back, reconciling with the server's response, and recognising when optimism is wrong: payments, irreversible actions and operations that often fail.",
+              "signOffGate": "Implement an optimistic 'like' toggle that snapshots the cache, rolls back and shows a toast when the server returns 500, and still ends in the right state when the user clicks twice before the first request returns.",
+              "misconception": "Optimistic UI just means hiding the spinner. It is a promise to the user that must be reversible, so it needs rollback, ordering of overlapping requests and an honest signal when the server disagrees.",
+              "realWorldExample": "React 19's useOptimistic hook and TanStack Query's onMutate and onError context pattern formalise snapshot and rollback; issue trackers such as Linear apply changes locally first and reconcile in the background.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.3.3.preview-environments"
+                "topic.3.3.client-query-caches"
               ]
             }
           ]
@@ -527,61 +564,70 @@
     },
     {
       "tierNumber": 4,
-      "title": "Advanced Frontend",
-      "description": "Tier 4 of Frontend Engineering Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Rendering Strategies and Web Performance",
+      "description": "Moves from correctness to speed: where HTML is generated, how hydration and streaming behave, how Core Web Vitals are measured in the field, and how to ship less JavaScript.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "4.1",
-          "title": "Advanced Architecture",
-          "description": "Advanced Architecture within Advanced Frontend: core mechanisms, failure modes, and trade-offs.",
+          "title": "Server Rendering, Hydration and Streaming",
+          "description": "Compares client, server and static rendering, then explains hydration, streaming with Suspense and the newer islands and server-component models that ship less code.",
           "topics": [
             {
-              "topicId": "topic.4.1.micro-frontend-boundaries",
-              "title": "Micro-Frontend Boundaries",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for micro-Frontend Boundaries",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 55,
+              "topicId": "topic.4.1.csr-ssr-ssg-isr",
+              "title": "CSR, SSR, SSG and ISR: Choosing Where HTML Is Made",
+              "understandSpec": "The trade-offs between rendering HTML in the browser, per request on a server, once at build time, or at build time with timed regeneration: time to first byte, time to visible content, freshness, personalisation, hosting cost and crawlability.",
+              "signOffGate": "Choose a rendering strategy for a marketing page, a logged-in dashboard, a 2-million-item product catalogue updated hourly and a news homepage; defend each choice in terms of TTFB, LCP and freshness.",
+              "misconception": "SSR is always faster than client rendering. It shows content sooner but adds server work to TTFB and still ships JavaScript to hydrate, so a slow server or backend can make it slower overall.",
+              "realWorldExample": "Next.js supports all four modes per route, and its Incremental Static Regeneration popularised serving a cached static page while regenerating it in the background after a revalidate interval.",
+              "estimatedMinutes": 30,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.3.3.release-rollback-strategy"
+                "topic.3.3.fetch-caching-revalidation"
               ]
             },
             {
-              "topicId": "topic.4.1.offline-pwas-service-workers",
-              "title": "Offline PWAs & Service Workers",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for offline PWAs & Service Workers",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 65,
+              "topicId": "topic.4.1.hydration-and-mismatches",
+              "title": "Hydration and Hydration Mismatches",
+              "understandSpec": "How hydration attaches event handlers and state to server-rendered HTML by re-running components on the client, why the page is visible but inert until it finishes, and why output that differs between server and client (dates, locale, window checks) causes mismatches.",
+              "signOffGate": "Diagnose a hydration error in a component that renders new Date().toLocaleTimeString() and reads localStorage during render; fix both without suppressing the warning and describe the client re-render React falls back to.",
+              "misconception": "Server-rendered pages are interactive as soon as they appear. Buttons do nothing until the JavaScript has downloaded, executed and hydrated that part of the tree.",
+              "realWorldExample": "The SSR 'uncanny valley', where users tap visible buttons that do nothing, motivated React 18's selective hydration, which hydrates the region being interacted with first, and Qwik's resumability, which skips hydration.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.1.csr-ssr-ssg-isr",
+                "topic.3.1.virtual-dom-reconciliation-and-keys"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.streaming-suspense",
+              "title": "Streaming HTML and Suspense Boundaries",
+              "understandSpec": "How a server flushes the page shell immediately and streams slower sections as their Suspense boundaries resolve, using inline scripts to slot them into place, and the edge cases: status code and headers are fixed once streaming starts, and boundary placement decides perceived speed.",
+              "signOffGate": "Plan Suspense boundaries for a product page with a fast header, a 300 ms price API and a 2 s recommendations API; sketch the streamed HTML chunks over time and say what happens if the price API returns 404 after the shell was sent.",
+              "misconception": "Streaming makes the slow API faster. Total server time is unchanged; streaming lets the fast parts paint first instead of waiting for the slowest query.",
+              "realWorldExample": "React 18's renderToPipeableStream and the Next.js App Router's loading.js are built on this model; Facebook's BigPipe, described in 2010, streamed page sections called pagelets in the same spirit.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.1.hydration-and-mismatches"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.islands-and-server-components",
+              "title": "Islands, Partial Hydration and Server Components",
+              "understandSpec": "Why shipping and hydrating JavaScript for a whole page is wasteful when most of it is static, how islands architecture hydrates only interactive widgets, and how React Server Components render on the server, send serialised output and confine state and effects to 'use client' modules.",
+              "signOffGate": "Take a blog post page with a static article, a comment form and a like button; mark which parts become server components or islands, list what must cross the serialisation boundary, and estimate the JavaScript removed.",
+              "misconception": "Server components are just SSR. SSR still ships and hydrates every component's code; server components never send their code to the browser at all.",
+              "realWorldExample": "Astro popularised islands with directives such as client:load and client:visible, and the Next.js App Router made React Server Components the default for new routes.",
+              "estimatedMinutes": 35,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.4.1.micro-frontend-boundaries"
-              ]
-            },
-            {
-              "topicId": "topic.4.1.canvas-webgl-rendering",
-              "title": "Canvas & WebGL Rendering",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for canvas & WebGL Rendering",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 60,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
-              "prerequisiteTopicIds": [
-                "topic.4.1.offline-pwas-service-workers"
-              ]
-            },
-            {
-              "topicId": "topic.4.1.design-systems-at-scale",
-              "title": "Design Systems at Scale",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for design Systems at Scale",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 65,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.4.1.canvas-webgl-rendering"
+                "topic.4.1.streaming-suspense"
               ]
             }
           ]
@@ -589,55 +635,80 @@
         {
           "clusterNumber": 2,
           "code": "4.2",
-          "title": "Emerging Platform",
-          "description": "Emerging Platform within Advanced Frontend: core mechanisms, failure modes, and trade-offs.",
+          "title": "Core Web Vitals and Performance Budgets",
+          "description": "Breaks LCP, CLS and INP into diagnosable parts, separates lab measurements from field data, and turns targets into budgets a build can enforce.",
           "topics": [
             {
-              "topicId": "topic.4.2.webassembly-in-the-browser",
-              "title": "WebAssembly in the Browser",
-              "understandSpec": "how webAssembly in the Browser works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 60,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.4.1.design-systems-at-scale"
-              ]
-            },
-            {
-              "topicId": "topic.4.2.view-transitions",
-              "title": "View Transitions",
-              "understandSpec": "how view Transitions works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 55,
-              "epistemicType": "mechanistic-systems",
+              "topicId": "topic.4.2.largest-contentful-paint",
+              "title": "Largest Contentful Paint and Its Four Subparts",
+              "understandSpec": "What LCP measures (render time of the largest image or text block in the viewport), the 2.5 s 'good' threshold at the 75th percentile of page loads, and how splitting it into TTFB, resource load delay, load duration and render delay shows which part to fix.",
+              "signOffGate": "Given a field LCP of 4.1 s split into 600 ms TTFB, 1.8 s load delay, 900 ms load duration and 800 ms render delay for a hero image, rank preload, fetchpriority, removing lazy-loading and a CDN by expected gain.",
+              "misconception": "LCP is mostly about compressing the hero image. Field data often shows the largest share is load delay, the time before the browser even discovers or requests the image.",
+              "realWorldExample": "Google's web.dev guidance identifies loading='lazy' on the hero image and client-rendered hero content as frequent causes of poor LCP, and the fetchpriority attribute was added so pages can promote the LCP image.",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.4.2.webassembly-in-the-browser"
+                "topic.1.1.critical-rendering-path",
+                "topic.4.1.csr-ssr-ssg-isr"
               ]
             },
             {
-              "topicId": "topic.4.2.local-first-sync-ui",
-              "title": "Local-First Sync UI",
-              "understandSpec": "how local-First Sync UI works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 75,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.4.2.view-transitions"
-              ]
-            },
-            {
-              "topicId": "topic.4.2.edge-rendering",
-              "title": "Edge Rendering",
-              "understandSpec": "how edge Rendering works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 60,
-              "epistemicType": "mechanistic-systems",
+              "topicId": "topic.4.2.cumulative-layout-shift",
+              "title": "Cumulative Layout Shift: Sources and Scoring",
+              "understandSpec": "How each unexpected layout shift is scored as impact fraction times distance fraction, how shifts are grouped into session windows with the worst window reported, why shifts within 500 ms of user input are excluded, and the usual culprits: unsized images, late ads, web fonts and injected banners.",
+              "signOffGate": "Compute the layout shift score when a cookie banner pushes content that fills 60% of the viewport down by 25% of the viewport height, then list three fixes and say which keeps the banner but removes the shift.",
+              "misconception": "CLS only counts during page load. It is measured over the whole page lifetime, so infinite scroll, late-loading ads and client-side transitions keep adding to it after load.",
+              "realWorldExample": "News sites whose ad slots load late were the canonical CLS offenders; reserving space with aspect-ratio or min-height and setting width and height on images are the standard fixes in Google's case studies.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.4.2.local-first-sync-ui"
+                "topic.4.2.largest-contentful-paint",
+                "topic.1.2.layout-reflow-mechanics"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.inp-optimization",
+              "title": "Interaction to Next Paint",
+              "understandSpec": "How INP measures the latency from a tap, click or key press to the next frame (input delay, processing time and presentation delay), reports close to the worst interaction of a visit against a 200 ms 'good' threshold, and why it replaced First Input Delay in March 2024.",
+              "signOffGate": "Given a trace of a 350 ms interaction on a filter checkbox (120 ms input delay behind a third-party script, 180 ms handler, 50 ms rendering), propose one fix per phase and estimate the new interaction latency.",
+              "misconception": "INP is about how fast event handlers run. Input delay from unrelated long tasks and presentation delay from large re-renders often dominate, not the handler itself.",
+              "realWorldExample": "FID measured only the input delay of the first interaction and most sites passed it; INP covers every interaction for the whole visit, and far more sites failed it when it became a Core Web Vital.",
+              "estimatedMinutes": 35,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.3.long-tasks-and-yielding",
+                "topic.3.1.rerenders-memoization-and-referential-equality"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.lab-vs-field-data",
+              "title": "Lab Data vs Field Data: Lighthouse, CrUX and RUM",
+              "understandSpec": "Why a synthetic Lighthouse run with simulated throttling on one emulated device answers a different question from field data (the Chrome UX Report or your own RUM) aggregated at the 75th percentile, and how to use lab tests to debug and field data to decide.",
+              "signOffGate": "Explain why a page scores 98 in Lighthouse yet fails INP in CrUX, name a metric a standard Lighthouse page-load run cannot measure, and design a RUM setup with the web-vitals library that attributes slow interactions to elements.",
+              "misconception": "A high Lighthouse score means users get a fast experience. A page-load run reports Total Blocking Time instead of INP and tests one simulated device, while real users bring slow phones, cold caches and interactions.",
+              "realWorldExample": "Google Search's page experience signals use CrUX field data rather than Lighthouse scores, and the web-vitals library's attribution build reports the element and script behind each poor metric.",
+              "estimatedMinutes": 25,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.inp-optimization"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.performance-budgets",
+              "title": "Performance Budgets and Enforcing Them in CI",
+              "understandSpec": "How to set budgets on quantities you control (JavaScript bytes, request count, lab LCP on a fixed profile) derived from a target device and network, why a kilobyte of JavaScript costs more than a kilobyte of image (parse, compile, execute), and how to fail builds that exceed them.",
+              "signOffGate": "Derive a JavaScript budget for interactivity within 3 s on a mid-range Android phone over a slow 4G profile, express it as a size-limit or Lighthouse CI configuration, and decide what happens when a feature PR exceeds it.",
+              "misconception": "100 KB of JavaScript costs the same as a 100 KB image. Images decode off the main thread; JavaScript must be parsed, compiled and executed on it, which can take seconds on low-end phones.",
+              "realWorldExample": "Alex Russell's recurring 'performance inequality gap' analyses derive JavaScript budgets from median Android hardware and networks; size-limit, bundlewatch and Lighthouse CI budgets are common enforcement tools.",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.4.2.lab-vs-field-data"
               ]
             }
           ]
@@ -645,61 +716,256 @@
         {
           "clusterNumber": 3,
           "code": "4.3",
-          "title": "Production Case Studies",
-          "description": "Production Case Studies within Advanced Frontend: core mechanisms, failure modes, and trade-offs.",
+          "title": "Bundling and Shipping Less Code",
+          "description": "Shows what bundlers actually do, why tree shaking fails, how to split code without creating waterfalls, and how images and fonts drive both LCP and CLS.",
           "topics": [
             {
-              "topicId": "topic.4.3.checkout-performance-rescue",
-              "title": "Checkout Performance Rescue",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for checkout Performance Rescue",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 65,
+              "topicId": "topic.4.3.bundlers-and-tree-shaking",
+              "title": "Bundlers, Tree Shaking and the sideEffects Flag",
+              "understandSpec": "What a bundler does (resolve the module graph, transform, concatenate, minify, hash), why tree shaking only works on static ESM exports, how the package.json sideEffects flag lets a bundler drop unused modules, and why barrel files and CommonJS defeat it.",
+              "signOffGate": "Analyse a bundle where importing { debounce } from 'lodash' pulls in the whole library; show it in a bundle-analyser treemap, fix it two ways, and explain why the fix works for lodash-es but not for lodash.",
+              "misconception": "Tree shaking removes all unused code automatically. Bundlers keep any module that might have side effects, so CommonJS packages and barrels without sideEffects: false often ship whole.",
+              "realWorldExample": "Vite uses esbuild for fast development transforms and Rollup for production bundles, and is moving to the Rust-based Rolldown; webpack-bundle-analyzer and source-map-explorer show what actually shipped.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.2.3.es-modules-and-module-graphs"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.code-splitting-strategies",
+              "title": "Code Splitting and Lazy Loading",
+              "understandSpec": "How dynamic import() creates split points that become separate chunks, splitting by route versus by component or interaction, prefetching likely next chunks, and the failure modes: waterfalls from nested lazy chunks and chunk-load errors after a deploy deletes old files.",
+              "signOffGate": "Split a 900 KB single-bundle admin app into route chunks plus a lazily loaded chart library, draw the request timeline for a first visit to /reports, then handle the ChunkLoadError a user in an old tab hits after a new deploy.",
+              "misconception": "More, smaller chunks are always better. Each chunk is a request and possibly another round trip, so over-splitting creates waterfalls and duplicates shared code.",
+              "realWorldExample": "React.lazy with Suspense and Next.js's automatic per-route splitting are the common implementations; SPAs that delete old hashed assets on deploy see bursts of chunk-load errors from tabs left open.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.3.bundlers-and-tree-shaking"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.image-font-strategy",
+              "title": "Images and Web Fonts",
+              "understandSpec": "How responsive images (srcset with width descriptors plus sizes) let the browser pick a file for the layout width and device pixel ratio, the savings from AVIF and WebP, why width and height attributes prevent shifts, and how font-display and fallback metric overrides trade invisible text against layout shift.",
+              "signOffGate": "Write the <img> markup for a hero shown at 100vw on phones and 50vw above 1024px with 480w, 960w and 1920w files; then pick a font-display value and size-adjust approach for a brand font and justify it against CLS and LCP.",
+              "misconception": "Adding loading='lazy' to every image is a free win. Lazy-loading the above-the-fold hero delays its request until layout runs, which directly worsens LCP.",
+              "realWorldExample": "Next.js's next/image and next/font generate srcset values and size-adjusted fallback fonts automatically, and Google Fonts exposes font-display through its display=swap URL parameter.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.4.2.largest-contentful-paint",
+                "topic.4.2.cumulative-layout-shift"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 5,
+      "title": "Accessibility, Security and Testing",
+      "description": "Finishes with the qualities users and attackers test for you if you do not: accessible semantics and focus, defences against XSS and CSRF, and tests that exercise the UI as users do.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "5.1",
+          "title": "Accessibility",
+          "description": "Builds from the accessibility tree and native semantics to ARIA widgets, focus management in single-page apps, and audits against WCAG.",
+          "topics": [
+            {
+              "topicId": "topic.5.1.semantic-html-and-the-accessibility-tree",
+              "title": "Semantic HTML and the Accessibility Tree",
+              "understandSpec": "How the browser derives an accessibility tree of roles, names, states and relationships from the DOM, how screen readers and other assistive technologies consume it, and why native elements (button, a, label, headings, landmarks) bring keyboard support and semantics a styled div lacks.",
+              "signOffGate": "Audit a 'button' built as <div class=\"btn\" onclick>: list what it lacks for keyboard and screen-reader users, inspect it in the DevTools accessibility tree, replace it, and state the accessible name of an icon button with aria-label.",
+              "misconception": "Accessibility is mostly alt text and colour contrast. Roles, names, keyboard operability and heading structure decide whether a screen-reader or keyboard user can use the page at all.",
+              "realWorldExample": "Robles v. Domino's Pizza, which the US Supreme Court declined to review in 2019, let a blind customer's ADA claim over an unusable website and app proceed, raising the legal stakes of inaccessible markup.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.2.1.dom-tree-and-mutation-cost"
+              ]
+            },
+            {
+              "topicId": "topic.5.1.aria-roles-states-and-the-first-rule",
+              "title": "ARIA Roles, States and the First Rule of ARIA",
+              "understandSpec": "What ARIA can and cannot do (it changes semantics in the accessibility tree, never behaviour), the first rule of ARIA (use a native element when one exists), and how to build a custom widget such as tabs with correct roles, states and keyboard interaction from the ARIA Authoring Practices Guide.",
+              "signOffGate": "Implement an accessible tab list with role=tablist, tab and tabpanel, aria-selected, aria-controls and arrow-key roving tabindex; then spot the bug in a version that adds role=button to a div but no keydown handler.",
+              "misconception": "Adding ARIA attributes makes a component accessible. ARIA only changes what is announced; without matching keyboard behaviour it makes a widget worse by promising interactions that do not exist.",
+              "realWorldExample": "WebAIM's annual Million report has repeatedly found that home pages using ARIA average more detected accessibility errors than pages without it, a symptom of ARIA added without the behaviour it implies.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.5.1.semantic-html-and-the-accessibility-tree"
+              ]
+            },
+            {
+              "topicId": "topic.5.1.focus-management-in-spas",
+              "title": "Focus Management, Modals and Route Changes",
+              "understandSpec": "Why client-side navigation leaves keyboard and screen-reader focus on a link that no longer exists, how to move focus to the new view or announce the change, and how modals must contain focus, make the background inert, close on Escape and return focus to the trigger.",
+              "signOffGate": "Fix a modal that lets Tab escape to the page behind it and loses the user's place on close, using <dialog> with showModal() or the inert attribute; then decide where focus goes after a client-side route change.",
+              "misconception": "Focus outlines are ugly, so outline: none is fine if the design looks cleaner. Removing visible focus makes keyboard use impossible; :focus-visible shows it for keyboard users only.",
+              "realWorldExample": "User testing of client-side routing with screen-reader users, run by Marcy Sutton for Gatsby in 2019, found that moving focus to a predictable place after navigation plus an announcement worked best.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.5.1.aria-roles-states-and-the-first-rule",
+                "topic.3.2.routing-deep-linking"
+              ]
+            },
+            {
+              "topicId": "topic.5.1.accessibility-audits-with-wcag",
+              "title": "Auditing Against WCAG: Automated and Manual Testing",
+              "understandSpec": "How WCAG 2.2 success criteria are organised (perceivable, operable, understandable, robust; levels A, AA, AAA), what automated tools such as axe-core can detect, why keyboard-only and screen-reader passes are still required, and how the 4.5:1 AA contrast ratio is computed.",
+              "signOffGate": "Run axe on a sign-up form and triage its findings, then do a keyboard-only and a VoiceOver or NVDA pass and record two failures axe missed; compute whether #767676 text on white meets AA for 16px body text.",
+              "misconception": "A clean axe or Lighthouse accessibility score means the page is accessible. Automated rules catch only part of the problem; focus order, meaningful names and usable flows need a human.",
+              "realWorldExample": "The European Accessibility Act made accessibility a legal requirement for many consumer digital products and services in the EU from June 2025, with EN 301 549 (aligned with WCAG) as the reference standard.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.5.1.focus-management-in-spas"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "5.2",
+          "title": "Frontend Security",
+          "description": "Covers the attacks that target the browser side of an app, XSS, CSRF, token theft and compromised third-party scripts, and the platform defences against each.",
+          "topics": [
+            {
+              "topicId": "topic.5.2.xss-prevention-patterns",
+              "title": "Cross-Site Scripting: Contexts and Output Encoding",
+              "understandSpec": "How reflected, stored and DOM-based XSS let attacker input run as script in your origin, why escaping must match the output context (HTML text, attribute, URL, JavaScript), what frameworks escape automatically, and the escape hatches: innerHTML, dangerouslySetInnerHTML, v-html and javascript: URLs.",
+              "signOffGate": "Find the XSS in a React profile page that renders the user's bio with dangerouslySetInnerHTML and the website field as <a href={user.website}>; write a payload for each, then fix both and name the output context.",
+              "misconception": "React escapes everything, so React apps cannot have XSS. JSX escapes text content, but raw HTML props, javascript: URLs in href and direct DOM access bypass it.",
+              "realWorldExample": "The 2005 Samy worm spread a stored XSS payload to over a million MySpace profiles in under a day; DOMPurify is the widely used sanitiser when raw user HTML must be rendered.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.2.1.dom-tree-and-mutation-cost"
+              ]
+            },
+            {
+              "topicId": "topic.5.2.csp-trusted-types",
+              "title": "Content Security Policy and Trusted Types",
+              "understandSpec": "How a Content Security Policy limits which scripts a page may run, why host allowlists are easily bypassed and nonce- or hash-based strict CSP with 'strict-dynamic' is recommended, how report-only mode enables safe rollout, and how Trusted Types lock down DOM XSS sinks such as innerHTML.",
+              "signOffGate": "Write a strict CSP header for a server-rendered app with one inline bootstrap script and a third-party analytics loader, deploy it in report-only mode, and triage three violation reports to decide which are real problems.",
+              "misconception": "An allowlist of trusted domains is a strong CSP. If any allowed host serves JSONP endpoints, user uploads or old library versions, attackers can load script from it.",
+              "realWorldExample": "Google's 2016 study 'CSP Is Dead, Long Live CSP!' found the large majority of deployed allowlist policies bypassable and proposed strict-dynamic; Google has since rolled out Trusted Types across many of its web apps.",
+              "estimatedMinutes": 35,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.2.edge-rendering"
+                "topic.5.2.xss-prevention-patterns"
               ]
             },
             {
-              "topicId": "topic.4.3.design-system-adoption",
-              "title": "Design System Adoption",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for design System Adoption",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 65,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.5.2.csrf-samesite-and-cors",
+              "title": "CSRF, SameSite Cookies and What CORS Does Not Do",
+              "understandSpec": "How cross-site request forgery rides on cookies the browser attaches automatically, how SameSite=Lax defaults and CSRF tokens block it, and why CORS controls whether a script may read a cross-origin response, not whether the request is sent.",
+              "signOffGate": "Given a bank endpoint POST /transfer that accepts form-encoded bodies and a session cookie, write the attacker's auto-submitting form, decide whether SameSite=Lax stops it, and state why adding a CORS policy would not.",
+              "misconception": "CORS protects my API from cross-site attacks. Simple cross-origin requests are still sent with cookies; CORS only stops the attacker's script from reading the response.",
+              "realWorldExample": "Chrome began treating cookies without a SameSite attribute as Lax by default in 2020, closing a large class of CSRF attacks, while Rails and Django still enable CSRF tokens by default.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.4.3.checkout-performance-rescue"
+                "topic.5.2.xss-prevention-patterns"
               ]
             },
             {
-              "topicId": "topic.4.3.real-time-collaborative-editing",
-              "title": "Real-Time Collaborative Editing",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for real-Time Collaborative Editing",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 75,
+              "topicId": "topic.5.2.token-storage-risks",
+              "title": "Storing Auth Tokens: Cookies, localStorage and the BFF Pattern",
+              "understandSpec": "The trade-off between tokens in localStorage (readable by any XSS and exfiltrated in one line) and HttpOnly Secure cookies (unreadable by script but sent automatically, so CSRF defences are needed), and why a backend-for-frontend that keeps tokens server-side is the current recommendation.",
+              "signOffGate": "Compare three designs for an SPA calling an OAuth-protected API (access token in localStorage, token in memory with a refresh cookie, a BFF with a session cookie) and rank them against XSS exfiltration, CSRF and session lifetime.",
+              "misconception": "HttpOnly cookies make XSS harmless. Script cannot read the cookie, but injected code can still send authenticated requests from the victim's browser while the page is open.",
+              "realWorldExample": "The IETF draft 'OAuth 2.0 for Browser-Based Applications' recommends the backend-for-frontend pattern as the most secure architecture for JavaScript apps that call OAuth-protected APIs.",
+              "estimatedMinutes": 30,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.3.design-system-adoption"
+                "topic.5.2.csrf-samesite-and-cors"
               ]
             },
             {
-              "topicId": "topic.4.3.internationalisation-at-scale",
-              "title": "Internationalisation at Scale",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for internationalisation at Scale",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 55,
+              "topicId": "topic.5.2.third-party-script-governance",
+              "title": "Third-Party Scripts and Supply-Chain Risk",
+              "understandSpec": "Why every third-party script runs with full access to your origin, how Subresource Integrity pins a script to a hash and why it cannot work for scripts that change, and the available controls: self-hosting, CSP, sandboxed iframes, workers and dependency review.",
+              "signOffGate": "Threat-model the checkout page of a store that loads a tag manager, a chat widget and a payment form; place each in the page, an iframe or a worker, and write the integrity attribute for the one script that can be pinned.",
+              "misconception": "A script from a reputable CDN is safe to include. If the domain or package changes hands or is compromised, every site including it serves the attacker's code.",
+              "realWorldExample": "In 2018 Magecart attackers altered a script on British Airways' payment page to skim card data, and in 2024 the polyfill.io domain served malicious code to sites still loading it after it changed ownership.",
+              "estimatedMinutes": 30,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.4.3.real-time-collaborative-editing"
+                "topic.5.2.csp-trusted-types"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "5.3",
+          "title": "Testing Frontend Code",
+          "description": "Chooses what to test at which level, writes component tests through the accessibility tree, and keeps browser-driven end-to-end tests fast and trustworthy.",
+          "topics": [
+            {
+              "topicId": "topic.5.3.testing-strategy-for-frontends",
+              "title": "Testing Strategy: Unit, Integration and End-to-End",
+              "understandSpec": "What each test level buys for a UI (unit tests for pure logic, component and integration tests for behaviour against a real DOM, end-to-end tests for critical journeys in a real browser), the cost and flakiness at each level, and why the testing trophy shifts weight to integration tests.",
+              "signOffGate": "Plan the test suite for a checkout flow with a price calculator, an address form and payment: assign each behaviour to unit, integration or end-to-end tests, estimate run time, and justify the split.",
+              "misconception": "100% code coverage means the UI works. Coverage shows which lines ran, not which behaviours were checked; snapshot-heavy suites reach full coverage while asserting nothing a user would notice.",
+              "realWorldExample": "Kent C. Dodds' testing trophy and the small, medium and large test sizes in Google's 'Software Engineering at Google' are the two common frames for balancing test levels.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.2.state-colocation"
+              ]
+            },
+            {
+              "topicId": "topic.5.3.testing-library-and-user-centric-queries",
+              "title": "Component Tests Through the Accessibility Tree",
+              "understandSpec": "Why Testing Library queries by role, label and text instead of CSS classes or component internals, how that ties tests to what users and assistive technology perceive, how findBy queries await asynchronous UI, and how MSW mocks the network at the request layer.",
+              "signOffGate": "Rewrite a test that finds the submit button by '.btn-primary' and inspects component state into one using getByRole('button', { name: /sign up/i }) and user-event, with MSW returning a 422 and an assertion that the error appears.",
+              "misconception": "Thorough tests check a component's internal state. Testing implementation details breaks on every refactor while missing bugs users see; assert on rendered output and behaviour instead.",
+              "realWorldExample": "Testing Library's guiding principle, 'The more your tests resemble the way your software is used, the more confidence they can give you', is why its docs recommend getByRole as the first query to reach for.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.5.3.testing-strategy-for-frontends",
+                "topic.5.1.semantic-html-and-the-accessibility-tree"
+              ]
+            },
+            {
+              "topicId": "topic.5.3.end-to-end-testing-and-flakiness",
+              "title": "End-to-End Tests, Visual Regression and Flakiness",
+              "understandSpec": "How browser automation (Playwright, Cypress) drives real pages, why fixed sleeps and shared test data make tests flaky, how auto-waiting and web-first assertions remove timing races, and where screenshot-based visual regression tests catch CSS breakage that functional tests miss.",
+              "signOffGate": "Diagnose a Playwright test that fails one run in ten after clicking 'Save' using its trace viewer; replace waitForTimeout(2000) with a web-first assertion, isolate its test data, and add a screenshot assertion for the confirmation card.",
+              "misconception": "A flaky test is bad luck, so automatic retries fix it. Flakiness usually signals a real race in the test or the app, and retries hide timing bugs that users may also hit.",
+              "realWorldExample": "Google's testing blog has reported that a significant fraction of its tests show some flakiness and treats it as an infrastructure problem; Playwright's trace viewer and services such as Chromatic and Percy support diagnosis and visual diffs.",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.5.3.testing-library-and-user-centric-queries"
               ]
             }
           ]
         }
       ]
     }
-  ],
-  "totalEstimatedMinutes": 2260
+  ]
 }

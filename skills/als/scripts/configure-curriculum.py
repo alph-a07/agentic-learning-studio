@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 configure-curriculum.py
-Curriculum Track Generator, Pruner, and Restructuring Engine for System Design Studio.
+Curriculum Track Generator, Pruner, and Restructuring Engine for Agentic Learning Studio.
 Generates tailored CURRICULUM.md and manifest.json for curated goals (Interview Sprint,
 Distributed Infrastructure, Staff Architect, Mobile/Offline, Full Mastery) or custom filter/reorder criteria.
 Strictly adheres to Tier > Cluster > Topic taxonomy.
@@ -275,7 +275,7 @@ def export_curriculum(filtered_tiers, title, output_dir):
 
     curriculum_lines = [
         f"# {title}\n",
-        f"> **Project Curriculum Track**: Scoped to project. Generated on {datetime.date.today().isoformat()} via System Design Studio.\n",
+        f"> **Project Curriculum Track**: Scoped to project. Generated on {datetime.date.today().isoformat()} via Agentic Learning Studio.\n",
         "---\n"
     ]
 
@@ -414,7 +414,7 @@ def export_curriculum(filtered_tiers, title, output_dir):
             print(f"⚠️ Git checkpoint error: {e}")
 
 def main():
-    parser = argparse.ArgumentParser(description="Configure, prune, or select curriculum tracks for System Design Studio")
+    parser = argparse.ArgumentParser(description="Configure, prune, or select curriculum tracks for Agentic Learning Studio")
     parser.add_argument("--template", help="Path to CURRICULUM-template.md")
     parser.add_argument("--track", choices=list(TRACK_DEFINITIONS.keys()), help="Curated track name")
     parser.add_argument("--include-tiers", help="Comma-separated tier codes to include (e.g. 0,1,2)")

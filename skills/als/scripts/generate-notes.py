@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 generate-notes.py
-Automated Study Notes Synthesizer for System Design Studio.
+Automated Study Notes Synthesizer for Agentic Learning Studio.
 Compiles rich, comprehensive markdown notes post-topic delivery upon verified completion.
 
 PEDAGOGICAL CONTRACT (Active Learning Cognitive Abstraction):
@@ -502,7 +502,7 @@ def write_note_single_file(notes_dir, tier, cluster, topic, note_content, domain
     neutral_path = os.path.join(notes_dir, "STUDY-NOTES.md")
     if domain_pack == "system-design" or os.path.exists(legacy_path):
         target_path = legacy_path
-        master_title = "# System Design Studio — Master Study Notes\n"
+        master_title = "# Agentic Learning Studio — Master Study Notes\n"
     else:
         target_path = neutral_path
         master_title = "# Agentic Learning Studio — Master Study Notes\n"

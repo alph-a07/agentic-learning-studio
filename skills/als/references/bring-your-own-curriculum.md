@@ -2,15 +2,21 @@
 
 ## Overview
 
-While System Design Studio ships with the authoritative **50-cluster canonical roadmap** (354 topics covering LLD, HLD, distributed systems, infrastructure, and mobile), it is fundamentally **curriculum-agnostic**.
+Agentic Learning Studio ships with a flagship System Design course (354 topics across 50 clusters) and a catalogue of starter courses, but it is curriculum-agnostic. There are three ways to bring your own material:
 
-Engineers, tech leads, interview coaches, and engineering teams can bring their own specialized roadmaps, internal architectures, or custom domains with zero code modifications.
+| Path | You provide | Command |
+| --- | --- | --- |
+| **BYOT** (bring your own topic) | A subject or goal in plain words, e.g. "Rust async for backend engineers" | `/als-onboard Rust async for backend engineers` |
+| **BYOC** (bring your own curriculum) | A syllabus, course outline, notes file, or repo | `/als-onboard path/to/syllabus.md` or `als init --inspect <file> --output seed.json` |
+| **Structured Markdown** | A syllabus already in the format below | `als init --byo path/to/syllabus.md --title "My Course"` |
+
+BYOT and BYOC go through `/als-onboard`, which classifies the source, proposes a prerequisite-ordered course, and compiles it once you approve. Structured Markdown skips the interview and imports deterministically.
 
 ---
 
-## 1. Bringing Your Own Curriculum (Markdown Syllabus)
+## 1. Structured Markdown Syllabus
 
-You can write any markdown syllabus in plain text and import it with 1 command. System Design Studio enforces a clean, deterministic 3-level taxonomy: **Tier (Level 1) > Cluster (Level 2) > Topic (Level 3) + Sign-Off Gate**.
+The importer enforces a 3-level taxonomy: **Tier (Level 1) > Cluster (Level 2) > Topic (Level 3) + Sign-Off Gate**.
 
 ### Syllabus Format Standard:
 ```markdown
@@ -35,20 +41,19 @@ You can write any markdown syllabus in plain text and import it with 1 command. 
 
 ### Import Command:
 ```bash
-python3 skills/system-design-studio/scripts/import-curriculum.py \
-  --input path/to/my-syllabus.md \
-  --instance-dir .system-design \
-  --title "Cloud-Native Resiliency & Sharding" \
-  --auto-fix
+als init --byo path/to/my-syllabus.md --title "Cloud-Native Resiliency & Sharding"
 ```
 
-The script automatically:
-1. Validates the `Tier > Cluster > Topic` hierarchy (with line-numbered diagnostics or `--auto-fix`).
-2. Parses clusters and topics into structured JSON objects.
-3. Generates `.system-design/manifest.json` schema v3.2.
-4. Generates `.system-design/CURRICULUM.md` with interactive checkboxes.
-5. Initializes `.system-design/CURSOR.md` targeting Tier 1, Cluster 1, Topic 1 with pristine state.
-6. Scaffolds `.system-design/lessons/` for HTML or Markdown artifacts.
+To validate without writing anything, or to normalise a syllabus with missing tiers, clusters, or gates, call the importer directly:
+```bash
+python3 ~/.learning-studio/skills/als/scripts/import-curriculum.py --input my-syllabus.md --check-only
+python3 ~/.learning-studio/skills/als/scripts/import-curriculum.py --input my-syllabus.md --instance-dir .learning-studio --auto-fix
+```
+
+The importer:
+1. Validates the `Tier > Cluster > Topic` hierarchy with line-numbered diagnostics (or normalises it with `--auto-fix`).
+2. Writes `.learning-studio/manifest.json`, `CURRICULUM.md` (with checkboxes), and `CURSOR.md` pointing at the first topic.
+3. Scaffolds `.learning-studio/lessons/` and registers the workspace so `als dashboard` can open it.
 
 ---
 
@@ -56,7 +61,7 @@ The script automatically:
 
 By default, the studio invents fresh fictional problems to prevent codebase leakage. However, if a learner or team wants all exercises grounded in their specific engineering vertical:
 
-In `.system-design/CURSOR.md` and `manifest.json`:
+In `.learning-studio/CURSOR.md` and `manifest.json`:
 ```json
 {
   "cursor": {
@@ -72,7 +77,7 @@ When configured, the tutor anchors its primary traces and examples around that d
 
 ## 3. Customizing the HTML Lesson Simulator & Theme
 
-All lesson artifacts are compiled from [`skills/system-design-studio/resources/lesson-template.html`](../resources/lesson-template.html).
+All lesson artifacts are compiled from [`skills/als/resources/lesson-template.html`](../resources/lesson-template.html).
 
 You can customize:
 1. **Color Themes & Ramps**: Supports Graphite, Ink, or Warm ramps directly via CSS variables.
@@ -83,10 +88,10 @@ You can customize:
 
 ## 4. Packaging as an Antigravity Plugin
 
-To distribute this skill as an Antigravity plugin within your organization:
-1. Ensure `plugin.json` at repository root points to `skills/system-design-studio`.
-2. Install in your agent environment:
+To distribute the skill inside your organisation:
+1. Keep `plugin.json` at the repository root pointing at `skills/als`.
+2. Install it in your agent environment:
    ```bash
-   agy plugin add /path/to/system-design-studio
+   agy plugin add /path/to/agentic-learning-studio
    ```
-3. Or distribute via the team's internal marketplace repository.
+3. Or publish it through your team's internal marketplace repository.

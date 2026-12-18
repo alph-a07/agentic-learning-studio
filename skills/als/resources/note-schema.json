@@ -1,8 +1,8 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://system-design-studio.dev/schemas/note-schema.json",
-  "title": "System Design Studio Note AST Document Schema",
-  "description": "Standard schema for active-learning study notes synthesized in System Design Studio following the 4-phase cognitive contract.",
+  "title": "Agentic Learning Studio Note AST Document Schema",
+  "description": "Standard schema for active-learning study notes synthesized in Agentic Learning Studio following the 4-phase cognitive contract.",
   "type": "object",
   "required": [
     "topic_id",

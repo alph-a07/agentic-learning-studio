@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 serve-dashboard.py
-Interactive Curriculum Studio, Project Workbench & Real-Time Living Cursor for System Design Studio.
+Interactive Curriculum Studio, Project Workbench & Real-Time Living Cursor for Agentic Learning Studio.
 - Dual-direction read-write workbench: dashboard updates disk; agents keep data fresh; live sync reflects changes without manual refresh.
 - Projects Manager: cards-on-dashboard home view to switch, initialize, and manage learning instances.
 - Single Unified Curriculum View: real-time topic status updates (not started, in progress, completed) with collapsible tiers/clusters, inline lessons, notes, and ADR defense.
@@ -1119,12 +1119,15 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       display: flex;
       flex-direction: column;
       transform: translateX(100%);
-      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.22s;
       pointer-events: none;
+      visibility: hidden;
     }
     .hl-drawer.is-open {
       transform: translateX(0);
       pointer-events: auto;
+      visibility: visible;
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .hl-drawer-header {
       display: flex;
@@ -4237,6 +4240,233 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       letter-spacing: 0.06em;
       margin-bottom: 8px;
     }
+
+    /* CALM LAYER: sentence case, quieter chrome, Today panel, topic briefs */
+    .view-title, .tier-title, .cluster-name, .nav-tab-btn, .btn-primary, .btn-ghost,
+    .status-pill, .tier-jump-btn, .focus-action-btn, .status-option-title, .modal-header h3 {
+      text-transform: none !important;
+      letter-spacing: 0 !important;
+    }
+    .view-title { font-size: 28px; font-weight: 700; letter-spacing: -0.02em !important; }
+    .brand-title { text-transform: none; font-weight: 700; font-size: 16px; }
+    .view-subtitle { font-size: 14px; }
+    .nav-tab-btn { font-size: 13px; font-weight: 600; }
+    .btn-primary, .btn-ghost { font-size: 13px; font-weight: 600; }
+    .tier-title { font-size: 16px; font-weight: 700; }
+    .cluster-name { font-size: 14px; font-weight: 600; }
+    .status-pill { font-family: var(--font-body); font-size: 12px; font-weight: 600; min-width: 92px; }
+    .topic-index-badge { cursor: default; background: transparent; border-color: transparent; min-width: 44px; }
+    .topic-index-badge:hover { background: transparent; color: var(--on-surface-variant); }
+    .search-hints-row { text-transform: none; letter-spacing: 0; }
+
+    button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--tertiary);
+      outline-offset: 2px;
+    }
+    /* The switcher's select is borderless inside its own box, so the box carries the focus state. */
+    .nav-project-select:focus, .nav-project-select:focus-visible { outline: none; }
+    .nav-project-dropdown:focus-within { outline: none; }
+    .nav-project-dropdown:has(.nav-project-select:focus-visible) {
+      border-color: var(--tertiary);
+      box-shadow: 0 0 0 1px var(--tertiary), 3px 3px 0px var(--shadow-color);
+    }
+
+    .today-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .today-panel[hidden] { display: none; }
+    .today-card {
+      background: var(--surface-container-lowest);
+      border: 2px solid var(--border-color);
+      padding: 20px;
+      min-width: 0;
+    }
+    .today-continue { border-left: 8px solid var(--primary-container); box-shadow: 4px 4px 0 var(--shadow-color); display: flex; flex-direction: column; }
+    .today-continue .today-actions { margin-top: auto; padding-top: 18px; }
+    .today-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin: 0 0 8px;
+    }
+    .today-topic { font-family: var(--font-headline); font-size: 24px; font-weight: 700; line-height: 1.2; margin: 0; color: var(--on-surface); }
+    .today-meta { font-size: 13px; color: var(--on-surface-variant); margin: 6px 0 0; }
+    .today-goal { font-size: 14px; line-height: 1.55; color: var(--on-surface); margin: 12px 0 0; max-width: 62ch; }
+    .today-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .today-hint { font-size: 13px; color: var(--on-surface-variant); }
+    .today-gate { font-size: 13px; line-height: 1.5; color: var(--on-surface-variant); margin: 10px 0 0; max-width: 62ch; }
+    .today-gate b { color: var(--on-surface); font-weight: 600; }
+    .today-big { font-family: var(--font-headline); font-size: 40px; font-weight: 700; line-height: 1; margin: 0 0 8px; color: var(--on-surface); }
+    .today-big small { font-size: 20px; margin-left: 2px; }
+    .today-review-text { font-size: 13px; line-height: 1.5; color: var(--on-surface-variant); margin: 0 0 14px; }
+    .today-review button[hidden] { display: none; }
+    .today-bar { height: 8px; background: var(--surface-container-high); border: 1px solid var(--border-color); margin-bottom: 8px; }
+    .today-bar span { display: block; height: 100%; background: var(--emerald-light); }
+    .today-next { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+    .today-next button {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: 0;
+      border-left: 2px solid var(--border-color);
+      padding: 4px 0 4px 10px;
+      cursor: pointer;
+      color: var(--on-surface);
+      font: 500 13px/1.35 var(--font-body);
+    }
+    .today-next button:hover span { text-decoration: underline; }
+    .today-next small { display: block; font-size: 12px; color: var(--on-surface-variant); }
+
+    .topic-list-row { flex-wrap: wrap; }
+    .topic-left { flex: 1 1 320px; }
+    .topic-title-btn {
+      background: none;
+      border: 0;
+      padding: 4px 0;
+      text-align: left;
+      cursor: pointer;
+      min-width: 0;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .topic-title-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .topic-title-btn[aria-expanded="true"] { font-weight: 600; }
+    .topic-minutes { font-size: 12px; color: var(--on-surface-variant); white-space: nowrap; }
+    .topic-bridge {
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 1px 6px;
+    }
+    .topic-actions { gap: 4px; }
+    .topic-primary { min-width: 96px; justify-content: center; }
+    .topic-primary-quiet { opacity: 0; transition: opacity 0.12s ease; }
+    .topic-list-row:hover .topic-primary-quiet,
+    .topic-list-row:focus-within .topic-primary-quiet { opacity: 1; }
+    .icon-btn-quiet {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: none;
+      border: 1.5px solid transparent;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+    }
+    .icon-btn-quiet:hover { border-color: var(--border-color); color: var(--on-surface); background: var(--surface-container-high); }
+    .topic-detail {
+      flex: 1 1 100%;
+      margin: 4px 0 4px 56px;
+      padding: 14px 16px;
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--primary-container);
+    }
+    .topic-detail[hidden] { display: none; }
+    .topic-detail dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; margin: 0; }
+    .topic-detail dt { font-size: 12px; font-weight: 600; color: var(--on-surface-variant); margin-bottom: 2px; }
+    .topic-detail dd { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--on-surface); }
+    .topic-detail-empty { font-size: 13px; color: var(--on-surface-variant); margin: 0; }
+    .topic-detail-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--on-surface-variant);
+    }
+    .link-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      font: inherit;
+      color: var(--tertiary);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    html.dark .link-btn { color: var(--primary-container); }
+    .form-help { font-size: 12.5px; line-height: 1.5; color: var(--on-surface-variant); margin: 6px 0 0; }
+    .topic-flash { animation: topicFlash 1.6s ease-out; }
+    @keyframes topicFlash { 0%, 40% { background: color-mix(in srgb, var(--primary-container) 30%, transparent); } 100% { background: transparent; } }
+
+    @media (max-width: 1100px) {
+      .today-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .today-continue { grid-column: 1 / -1; }
+    }
+    @media (max-width: 640px) {
+      main.studio-main { padding: 16px 12px 48px; }
+      .view-header { margin-bottom: 16px; padding-bottom: 12px; }
+      .view-title { font-size: 22px; }
+      .view-header > div:last-child { width: 100%; }
+      .view-header > div:last-child > button { flex: 1 1 0; justify-content: center; min-height: 44px; }
+      .today-panel { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .today-card { padding: 16px; }
+      .today-topic { font-size: 20px; }
+      .today-actions > button { flex: 1 1 auto; justify-content: center; min-height: 44px; }
+      .today-review, .today-progress { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; }
+      .today-review > .today-eyebrow, .today-progress > .today-eyebrow, .today-review > button,
+      .today-progress > .today-bar, .today-progress > .today-next, .today-progress > p:not(.today-big) { grid-column: 1 / -1; }
+      .today-review .today-big, .today-progress .today-big { font-size: 32px; }
+      .search-hints-row, .view-mode-toggle { display: none !important; }
+      .toolbar-actions { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; width: 100%; }
+      .toolbar-select { width: 100%; min-height: 44px; font-size: 14px; }
+      .tier-jump-bar {
+        display: flex !important;
+        overflow-x: auto !important;
+        flex-wrap: nowrap;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .tier-jump-bar::-webkit-scrollbar { display: none; }
+      .tier-jump-btn { flex: 0 0 auto; white-space: nowrap !important; min-height: 40px; }
+      .tier-jump-btn > span:not(.tier-jump-count):not(.tier-level-dot) { max-width: 16ch; overflow: hidden; text-overflow: ellipsis; }
+      .tier-header { padding: 12px; }
+      .tier-badge { display: none; }
+      .cluster-stats-pill { font-size: 11px; }
+      .topic-list-row { padding: 10px 12px; gap: 6px 8px; align-items: center; }
+      .topic-left { display: contents; }
+      .topic-index-badge { display: none; }
+      .topic-title-btn { flex: 1 1 100%; order: -1; white-space: normal; font-size: 15px; }
+      .status-pill { min-width: 0; min-height: 36px; }
+      .topic-actions { width: auto !important; flex: 0 0 auto !important; margin-left: auto; flex-wrap: nowrap !important; }
+      .topic-primary { min-height: 40px; min-width: 0; }
+      .topic-primary-quiet { opacity: 1; }
+      .cluster-header { flex-wrap: wrap; gap: 6px; }
+      .cluster-progress-micro-bar { display: none; }
+      .cluster-name { white-space: normal; }
+      .icon-btn-quiet { width: 40px; height: 40px; }
+      .topic-detail { margin-left: 0; order: 10; }
+      .topic-detail dl { grid-template-columns: minmax(0, 1fr); }
+
+      .modal-overlay { padding: 0 !important; align-items: stretch !important; }
+      .modal-overlay .modal-box {
+        width: 100% !important;
+        max-width: none !important;
+        height: 100% !important;
+        max-height: none !important;
+        min-height: 100dvh;
+        margin: 0 !important;
+        border-left: 0 !important;
+        border-right: 0 !important;
+        box-shadow: none !important;
+        overflow-y: auto;
+      }
+      .modal-header { position: sticky; top: 0; z-index: 2; background: inherit; }
+      .modal-close-btn { min-width: 44px; min-height: 44px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -4273,11 +4503,11 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         </button>
         <button id="nav-tab-curriculum" class="nav-tab-btn" onclick="switchTab('curriculum')">
           <span class="material-symbols-outlined" style="font-size:15px; margin-right:4px;">account_tree</span>
-          <span>Curriculum Syllabus</span>
+          <span>Course</span>
         </button>
         <button id="nav-tab-revision" class="nav-tab-btn" onclick="switchTab('revision')">
           <span class="material-symbols-outlined" style="font-size:15px; margin-right:4px;">psychology</span>
-          <span>Revision Mode</span>
+          <span>Review</span>
         </button>
       </nav>
 
@@ -4337,17 +4567,17 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
     <section id="panel-projects" class="view-panel active">
       <div class="view-header">
         <div>
-          <h1 class="view-title">PROJECT WORKSPACES</h1>
-          <p class="view-subtitle">Local-first learning instances tracked via Git repositories.</p>
+          <h1 class="view-title">Projects</h1>
+          <p class="view-subtitle">Each project is a folder with its own course, progress and notes. Switch any time.</p>
         </div>
         <div style="display:flex; align-items:center; gap:8px;">
           <button class="btn-ghost" onclick="refreshData(true)" title="Rescan disk for workspaces">
             <span class="material-symbols-outlined" style="font-size:16px; margin-right:4px;">sync</span>
-            <span>Rescan Disk</span>
+            <span>Rescan</span>
           </button>
           <button class="btn-primary" onclick="openNewProjectModal()">
             <span class="material-symbols-outlined" style="font-size:16px;">add</span>
-            <span>New Workspace</span>
+            <span>New project</span>
           </button>
         </div>
       </div>
@@ -4361,51 +4591,30 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
     <section id="panel-curriculum" class="view-panel">
       <div class="view-header">
         <div>
-          <h1 class="view-title" id="curriculum-view-project-title">CURRICULUM SYLLABUS</h1>
-          <p class="view-subtitle" id="curriculum-view-meta">Mastery progression, hardware invariants, and interactive lessons.</p>
+          <h1 class="view-title" id="curriculum-view-project-title">Course</h1>
+          <p class="view-subtitle" id="curriculum-view-meta">Your progress through the course.</p>
         </div>
         <div style="display:flex; align-items:center; gap:8px;">
           <button class="btn-ghost" onclick="toggleAllTiers()">
             <span class="material-symbols-outlined" style="font-size:15px;">unfold_more</span>
-            <span>Expand / Collapse All</span>
+            <span>Expand all</span>
           </button>
           <button class="btn-primary" onclick="openNewNoteModal()">
             <span class="material-symbols-outlined" style="font-size:15px;">post_add</span>
-            <span>Quick Note</span>
+            <span>Quick note</span>
           </button>
         </div>
       </div>
 
-      <!-- FORWARD-ASSISTED ARCHITECTURAL FOCUS STRIP (CALM & MINIMAL) -->
-      <div id="curriculum-focus-strip" class="focus-strip" style="display:none;">
-        <div class="focus-strip-left">
-          <span class="status-dot pulse" style="background-color:var(--primary-container);"></span>
-          <span class="focus-strip-label">ACTIVE FOCUS:</span>
-          <span id="focus-strip-topic-title" class="focus-strip-title">Loading active topic...</span>
-          <span id="focus-strip-cluster-tag" class="focus-strip-tag"></span>
-        </div>
-        <div class="focus-strip-actions">
-          <button id="btn-focus-open-lesson" class="focus-action-btn primary" title="Open lesson artifact">
-            <span class="material-symbols-outlined" style="font-size:14px;">play_arrow</span>
-            <span>Open Lesson</span>
-          </button>
-          <button class="focus-action-btn ghost" onclick="copyAgentCommand('/als-teach')" title="Copy chat command to deliver lesson">
-            <span>/als-teach</span>
-            <span class="material-symbols-outlined copy-icon" style="font-size:11px; opacity:0.6;">content_copy</span>
-          </button>
-          <button class="focus-action-btn ghost" onclick="copyAgentCommand('/als-complete')" title="Copy chat command for sign-off verification">
-            <span>/als-complete</span>
-            <span class="material-symbols-outlined copy-icon" style="font-size:11px; opacity:0.6;">content_copy</span>
-          </button>
-        </div>
-      </div>
+      <!-- TODAY: continue, reviews due, next up -->
+      <section id="curriculum-today" class="today-panel" aria-label="Today" hidden></section>
 
       <!-- CALM UNIFIED CURRICULUM COMMAND BAR -->
       <div class="curriculum-toolbar">
         <div class="toolbar-primary-row">
           <div class="search-input-wrapper">
             <span class="material-symbols-outlined search-leading-icon">search</span>
-            <input type="text" id="curriculum-search" class="search-input" placeholder="Search topics, codes (e.g. 0.1.1), widgets, or #tags... (Press /)" oninput="handleSearch(this.value)" onkeydown="if(event.key==='Escape'){clearSearch();}" />
+            <input type="text" id="curriculum-search" class="search-input" placeholder="Search topics, ideas or codes like 0.1.1  (press /)" oninput="handleSearch(this.value)" onkeydown="if(event.key==='Escape'){clearSearch();}" />
             <button id="search-clear-btn" class="search-clear-btn" onclick="clearSearch()" title="Clear search (Esc)">
               <span class="material-symbols-outlined" style="font-size:13px;">close</span>
             </button>
@@ -4415,7 +4624,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
           <div class="toolbar-actions">
             <!-- Learning Track Filter -->
             <select id="curriculum-track-select" class="toolbar-select" onchange="setTrackFilter(this.value)" title="Filter syllabus by learning track">
-              <option value="all">Track: All Syllabus (50 Clusters)</option>
+              <option value="all">All clusters</option>
               <option value="interview-sprint">Track: Senior Interview Sprint (15)</option>
               <option value="distributed-core">Track: Distributed Systems (T0 &amp; T2)</option>
               <option value="mobile-offline">Track: Mobile &amp; Offline-First (T0 &amp; T3)</option>
@@ -4423,10 +4632,10 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
 
             <!-- Topic Completion Status Filter -->
             <select id="curriculum-status-select" class="toolbar-select" onchange="setTopicFilterSelect(this.value)" title="Filter by completion status">
-              <option value="all">Status: All Topics</option>
-              <option value="active">Status: Active Focus</option>
-              <option value="completed">Status: Verified Only</option>
-              <option value="unseen">Status: Not Started</option>
+              <option value="all">All topics</option>
+              <option value="active">Current topic</option>
+              <option value="completed">Done</option>
+              <option value="unseen">To do</option>
             </select>
 
             <!-- Layout View Mode Switcher -->
@@ -4443,7 +4652,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
 
         <!-- Subtle Inline Quick Tag Links -->
         <div class="search-hints-row" id="search-hints-row">
-          <span style="font-weight:700; opacity:0.65;">QUICK TAGS:</span>
+          <span style="font-weight:600; opacity:0.7;">Try:</span>
           <button class="tag-hint-link" onclick="applySearchTag('transport')">#transport</button>
           <span style="opacity:0.35;">·</span>
           <button class="tag-hint-link" onclick="applySearchTag('database')">#database</button>
@@ -4505,8 +4714,8 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
     <section id="panel-revision" class="view-panel">
       <div class="view-header" style="flex-wrap:wrap; gap:12px; margin-bottom:12px;">
         <div>
-          <h1 class="view-title">INVARIANT REVISION DECK</h1>
-          <p class="view-subtitle">Active recall of failure modes, sizing math, and non-negotiable trade-offs derived from accepted ADRs and study notes.</p>
+          <h1 class="view-title">Review</h1>
+          <p class="view-subtitle">Cards from topics you have completed come back on a spaced schedule. Answer from memory first, then rate yourself honestly.</p>
         </div>
         <div id="revision-deck-stats" style="display:flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:12px; font-weight:700;">
           <span class="badge-status" id="revision-counter">Loading cards...</span>
@@ -4519,7 +4728,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         <div class="revision-search-row">
           <div class="search-input-wrapper revision-search-wrapper">
             <span class="material-symbols-outlined search-leading-icon">search</span>
-            <input type="text" id="revision-search" class="search-input" placeholder="Search revision cards, formulas, failure modes, invariants... (Press /)" oninput="handleRevisionSearch(this.value)" onkeydown="if(event.key==='Escape'){clearRevisionSearch();}" autocomplete="off">
+            <input type="text" id="revision-search" class="search-input" placeholder="Search cards  (press /)" oninput="handleRevisionSearch(this.value)" onkeydown="if(event.key==='Escape'){clearRevisionSearch();}" autocomplete="off">
             <span id="revision-search-count-badge" class="search-count-badge" style="display:none;"></span>
             <button id="revision-search-clear" class="search-clear-btn" onclick="clearRevisionSearch()" title="Clear search (Esc)">
               <span class="material-symbols-outlined" style="font-size:13px;">close</span>
@@ -4771,48 +4980,44 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
   <div id="new-project-modal" class="modal-overlay">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 style="font-family:var(--font-headline); font-size:16px; font-weight:700; text-transform:uppercase;">
-          Initialize New Learning Workspace
-        </h3>
-        <button class="modal-close-btn" onclick="closeModal('new-project-modal')">
+        <h3 style="font-family:var(--font-headline); font-size:18px; font-weight:700;">Start a new course</h3>
+        <button class="modal-close-btn" onclick="closeModal('new-project-modal')" aria-label="Close">
           <span class="material-symbols-outlined">close</span>
         </button>
       </div>
       <form onsubmit="handleCreateProject(event)">
         <div class="form-group">
-          <label class="form-label">Workspace Name</label>
-          <input type="text" id="new-project-name" class="form-input" placeholder="e.g. Rust Async Runtime or Distributed Core" required />
-        </div>
-        <div class="form-group">
-          <label class="form-label">Starter Domain Pack (v5.0 — 16 Curated Domains)</label>
+          <label class="form-label" for="new-project-starter">Course</label>
           <select id="new-project-starter" class="form-input" onchange="toggleNewProjectTrackVisibility()">
-            <option value="">System Design Roadmap (Default Track Selector Below)</option>
+            <option value="">System Design (354 topics, most complete)</option>
           </select>
+          <p id="new-project-starter-summary" class="form-help"></p>
         </div>
         <div class="form-group" id="new-project-track-group">
-          <label class="form-label">System Design Track</label>
+          <label class="form-label" for="new-project-track">System Design track</label>
           <select id="new-project-track" class="form-input">
-            <option value="full-mastery">Full 50-Cluster Mastery Track (354 Topics)</option>
-            <option value="interview-sprint">Senior Interview Sprint (Core Distributed Systems)</option>
-            <option value="distributed-systems">Distributed Systems &amp; Storage Infrastructure</option>
-            <option value="mobile-offline">Mobile &amp; Offline-First Systems</option>
+            <option value="full-mastery">Full course: all 50 modules (354 topics)</option>
+            <option value="interview-sprint">Interview sprint: core distributed systems</option>
+            <option value="distributed-systems">Distributed systems and storage</option>
+            <option value="mobile-offline">Mobile and offline-first systems</option>
           </select>
         </div>
         <div class="form-group">
-          <label class="form-label">Custom Directory Path (Optional, defaults to studio projects)</label>
-          <input type="text" id="new-project-path" class="form-input" placeholder="e.g. ~/Developer/rust-async-studio" />
+          <label class="form-label" for="new-project-name">Project name</label>
+          <input type="text" id="new-project-name" class="form-input" placeholder="e.g. OS for semester 5" required />
         </div>
-        <div style="font-family:var(--font-mono); font-size:10.5px; color:var(--on-surface-variant); margin-top:4px;">
-          Want custom syllabus / BYOC? Run <code>/als-onboard</code> in chat after creating or directly from any prompt.
+        <div class="form-group">
+          <label class="form-label" for="new-project-path">Folder <span style="font-weight:400; opacity:0.7;">(optional)</span></label>
+          <input type="text" id="new-project-path" class="form-input" placeholder="Defaults to your studio projects folder" />
         </div>
-        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:20px;">
-          <button type="button" class="btn-ghost" onclick="closeModal('new-project-modal')">
-            <span class="material-symbols-outlined" style="font-size:14px;">close</span>
-            <span>Cancel</span>
-          </button>
+        <p class="form-help" style="margin-top:4px;">
+          Want something that is not listed, or your own syllabus? Create the project, then run <code>/als-onboard</code> with a topic or a syllabus file in your agent.
+        </p>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:20px; flex-wrap:wrap;">
+          <button type="button" class="btn-ghost" onclick="closeModal('new-project-modal')">Cancel</button>
           <button type="submit" class="btn-primary">
-            <span class="material-symbols-outlined" style="font-size:15px;">rocket_launch</span>
-            <span>Initialize Workspace</span>
+            <span class="material-symbols-outlined" style="font-size:15px;">add</span>
+            <span>Create project</span>
           </button>
         </div>
       </form>
@@ -4841,8 +5046,8 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
           <div style="display:flex; align-items:center; gap:12px; min-width:0;">
             <span class="material-symbols-outlined" style="color:#10b981; font-size:24px; flex-shrink:0;">check_circle</span>
             <div style="text-align:left; min-width:0;">
-              <div class="status-option-title opt-title-verified" style="color:#10b981;">VERIFIED</div>
-              <div class="status-option-desc">Invariant defended &amp; recorded in manifest</div>
+              <div class="status-option-title opt-title-verified" style="color:#10b981;">Done</div>
+              <div class="status-option-desc">You passed the sign-off check; it is recorded in your progress</div>
             </div>
           </div>
           <span class="status-selected-pill verified" id="check-verified" style="display:none;">
@@ -4855,8 +5060,8 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
           <div style="display:flex; align-items:center; gap:12px; min-width:0;">
             <span class="material-symbols-outlined status-opt-active-icon" style="font-size:24px; flex-shrink:0;">pending</span>
             <div style="text-align:left; min-width:0;">
-              <div class="status-option-title opt-title-active">ACTIVE FOCUS</div>
-              <div class="status-option-desc">Currently learning or in active dialectic</div>
+              <div class="status-option-title opt-title-active">Current topic</div>
+              <div class="status-option-desc">What /als-teach will pick up next</div>
             </div>
           </div>
           <span class="status-selected-pill active" id="check-in-progress" style="display:none;">
@@ -4869,8 +5074,8 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
           <div style="display:flex; align-items:center; gap:12px; min-width:0;">
             <span class="material-symbols-outlined" style="color:var(--on-surface-variant); font-size:24px; flex-shrink:0;">radio_button_unchecked</span>
             <div style="text-align:left; min-width:0;">
-              <div class="status-option-title opt-title-not-started" style="color:var(--on-surface);">NOT STARTED</div>
-              <div class="status-option-desc">Unseen curriculum topic</div>
+              <div class="status-option-title opt-title-not-started" style="color:var(--on-surface);">Not started</div>
+              <div class="status-option-desc">You have not studied this topic yet</div>
             </div>
           </div>
           <span class="status-selected-pill not-started" id="check-not-started" style="display:none;">
@@ -4884,10 +5089,10 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         <div style="display:flex; align-items:flex-start; gap:8px;">
           <span class="material-symbols-outlined" style="color:#ef4444; font-size:18px;">warning</span>
           <div style="font-size:12px; line-height:1.4;">
-            <strong style="color:var(--on-surface);">Warning: Resetting Verification</strong>
-            <p style="margin:4px 0 8px 0; color:var(--on-surface-variant);">This will remove the verification entry for this topic from your repository manifest. Are you sure you want to proceed?</p>
+            <strong style="color:var(--on-surface);">Mark this topic as not done?</strong>
+            <p style="margin:4px 0 8px 0; color:var(--on-surface-variant);">This removes its sign-off from your progress. Your notes and lesson are kept.</p>
             <div style="display:flex; gap:8px;">
-              <button type="button" class="btn-primary" style="background:#ef4444; color:#fff; border-color:#dc2626;" onclick="executeConfirmedStatusChange()">Yes, Update Status</button>
+              <button type="button" class="btn-primary" style="background:#ef4444; color:#fff; border-color:#dc2626;" onclick="executeConfirmedStatusChange()">Yes, change it</button>
               <button type="button" class="btn-ghost" onclick="cancelStatusConfirmation()">Cancel</button>
             </div>
           </div>
@@ -5111,7 +5316,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       </div>
 
       <div class="shortcut-group" style="margin-bottom:0;">
-        <div class="shortcut-group-title">Revision Mode (Spaced Recall)</div>
+        <div class="shortcut-group-title">Review (spaced recall)</div>
         <div class="shortcut-row">
           <span class="shortcut-desc">Reveal defended invariant &amp; sizing math</span>
           <div class="shortcut-keys"><kbd>Space</kbd></div>
@@ -5855,7 +6060,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         const navNamePill = document.getElementById('nav-active-project-name');
         if (navNamePill) navNamePill.innerText = instName;
         const curProjTitle = document.getElementById('curriculum-view-project-title');
-        if (curProjTitle) curProjTitle.innerText = `${instName} — CURRICULUM`;
+        if (curProjTitle) curProjTitle.innerText = instName;
 
         // Render curriculum syllabus while preserving open tier state
         renderCurriculum(m);
@@ -5949,14 +6154,14 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
           const verified = p.progress?.verifiedTopics ?? p.progress?.completed ?? 0;
           const total = p.progress?.totalTopics ?? p.progress?.total ?? (p.track === 'full-mastery' ? 354 : (p.track === 'interview-sprint' ? 114 : 0));
           const pct = total > 0 ? Math.round((verified / total) * 100) : 0;
-          const focusTitle = p.progress?.activeTopicTitle || p.activeTopicTitle || 'Foundation Initialization';
+          const focusTitle = p.progress?.activeTopicTitle || p.activeTopicTitle || '';
 
           card.innerHTML = `
             <div>
               <div class="card-top-row">
                 <span class="${isActive ? 'badge-active' : 'badge-registered'}">
                   <span class="material-symbols-outlined" style="font-size:12px; margin-right:3px;">${isActive ? 'check_circle' : 'folder'}</span>
-                  ${isActive ? 'ACTIVE WORKSPACE' : 'REGISTERED'}
+                  ${isActive ? 'Active' : 'Project'}
                 </span>
                 <span class="git-branch-tag">
                   <span class="material-symbols-outlined" style="font-size:13px; margin-right:2px; vertical-align:-2px;">fork_right</span>
@@ -5967,25 +6172,23 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
               <div class="project-track">${p.domainPack ? `<span style="background:var(--surface-container-high); border:1px solid var(--border-color); padding:1px 6px; border-radius:3px; font-family:var(--font-mono); font-size:10px; margin-right:6px;">${escapeHtml(p.domainPack)}</span>` : ''}${(p.track && p.track !== p.domainPack) ? escapeHtml(p.track) : (!p.domainPack ? escapeHtml(p.track || 'Adaptive Mastery Track') : '')}</div>
               
               <div class="progress-metric-text">
-                <span>PROGRESS</span>
-                <span>${verified} / ${total} Topics (${pct}%)</span>
+                <span>Progress</span>
+                <span>${verified} of ${total} topics (${pct}%)</span>
               </div>
               <div class="progress-bar-container">
                 <div class="progress-bar-fill" style="width: ${pct}%;"></div>
               </div>
 
-              <div class="active-topic-snippet" title="${focusTitle}">
-                <strong>Focus:</strong> ${focusTitle}
-              </div>
+              ${focusTitle ? `<div class="active-topic-snippet" title="${escapeHtml(focusTitle)}"><strong>Up next:</strong> ${escapeHtml(focusTitle)}</div>` : ''}
             </div>
 
             <div class="card-footer">
               <button class="btn-primary" onclick="handleOpenProject('${p.id}')">
-                <span>Open Curriculum</span>
+                <span>Open course</span>
                 <span class="material-symbols-outlined" style="font-size:14px; margin-left:4px;">arrow_forward</span>
               </button>
-              ${!isActive ? `<button class="btn-ghost" onclick="handleSwitchProject('${p.id}')"><span class="material-symbols-outlined" style="font-size:14px; margin-right:3px;">swap_horiz</span>Switch</button>` : ''}
-              <button class="btn-ghost" style="color:var(--secondary);" onclick="handleDeleteProject('${p.id}', '${p.name.replace(/'/g, "\\\\'")}')" title="Delete Workspace">
+              ${!isActive ? `<button class="btn-ghost" onclick="handleSwitchProject('${p.id}')"><span class="material-symbols-outlined" style="font-size:14px; margin-right:3px;">swap_horiz</span>Make active</button>` : ''}
+              <button class="btn-ghost" style="color:var(--secondary);" onclick="handleDeleteProject('${escJsArg(p.id)}', '${escJsArg(p.name)}')" title="Remove project" aria-label="Remove ${escapeHtml(p.name)}">
                 <span class="material-symbols-outlined" style="font-size:16px;">delete</span>
               </button>
             </div>
@@ -5997,7 +6200,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         const navSelect = document.getElementById('nav-project-select');
         if (navSelect && projects.length > 0) {
           navSelect.innerHTML = projects.map(p => `
-            <option value="${p.id}" ${p.id === activeId ? 'selected' : ''}>${p.name}</option>
+            <option value="${escapeHtml(p.id)}" ${p.id === activeId ? 'selected' : ''}>${escapeHtml(p.name)}</option>
           `).join('');
           navSelect.value = activeId || (projects[0] ? projects[0].id : '');
         }
@@ -6008,12 +6211,8 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         scaffoldCard.onclick = openNewProjectModal;
         scaffoldCard.innerHTML = `
           <span class="material-symbols-outlined" style="font-size:36px; color:var(--primary-container); margin-bottom:8px;">add_circle</span>
-          <div style="font-family:var(--font-headline); font-size:14px; font-weight:800; text-transform:uppercase;">
-            Initialize New Workspace
-          </div>
-          <div style="font-family:var(--font-mono); font-size:11px; color:var(--on-surface-variant); margin-top:4px;">
-            Create a learning track in this machine
-          </div>
+          <div style="font-family:var(--font-headline); font-size:15px; font-weight:700;">Start a new course</div>
+          <div style="font-size:12.5px; color:var(--on-surface-variant); margin-top:4px;">Pick a ready-made course or bring your own</div>
         `;
         grid.appendChild(scaffoldCard);
       } catch (e) {
@@ -6076,11 +6275,25 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       }
     }
 
+    let starterCatalog = [];
+    const STARTER_CATEGORY_LABELS = {
+      'cs-fundamentals': 'CS fundamentals',
+      'software-engineering': 'Software engineering',
+      'data-and-ai': 'Data & AI',
+      'product': 'Product'
+    };
+
     function toggleNewProjectTrackVisibility() {
       const starterEl = document.getElementById('new-project-starter');
       const trackGroup = document.getElementById('new-project-track-group');
-      if (trackGroup && starterEl) {
-        trackGroup.style.display = starterEl.value ? 'none' : 'block';
+      const summary = document.getElementById('new-project-starter-summary');
+      if (!starterEl) return;
+      if (trackGroup) trackGroup.style.display = starterEl.value ? 'none' : 'block';
+      if (summary) {
+        const pack = starterCatalog.find(p => p.id === starterEl.value);
+        summary.textContent = pack
+          ? [pack.summary, pack.audience ? `For: ${pack.audience}` : ''].filter(Boolean).join(' ')
+          : 'Low-level design, distributed systems, high-level design case studies and mobile system design.';
       }
     }
 
@@ -6091,8 +6304,15 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         try {
           const packs = await alsFetchJson('/api/onboard/starters');
           if (Array.isArray(packs) && packs.length) {
-            starterSel.innerHTML = '<option value="">System Design Roadmap (Default Track Selector Below)</option>' +
-              packs.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.title)} (${p.topics} topics)</option>`).join('');
+            starterCatalog = packs;
+            const groups = {};
+            packs.forEach(p => { (groups[p.category || 'other'] = groups[p.category || 'other'] || []).push(p); });
+            const order = ['cs-fundamentals', 'software-engineering', 'data-and-ai', 'product', 'other'];
+            starterSel.innerHTML = '<option value="">System Design (354 topics, most complete)</option>' +
+              order.filter(k => groups[k]).map(k => `<optgroup label="${escapeHtml(STARTER_CATEGORY_LABELS[k] || 'Other')}">` +
+                groups[k].sort((x, y) => x.title.localeCompare(y.title)).map(p =>
+                  `<option value="${escapeHtml(p.id)}">${escapeHtml(p.title)} (${p.topics} topics${p.level ? ', ' + escapeHtml(p.level) : ''})</option>`
+                ).join('') + '</optgroup>').join('');
           }
         } catch (e) {}
       }
@@ -6114,14 +6334,14 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         });
         if (res.ok) {
           closeModal('new-project-modal');
-          showToast('New workspace initialized');
+          showToast('Project created');
           refreshData();
         } else {
           const err = await res.json().catch(() => ({}));
-          alert('Failed to initialize workspace: ' + (err.error || 'Please check path and permissions.'));
+          alert('Could not create the project: ' + (err.error || 'check the folder path and permissions.'));
         }
       } catch (e) {
-        alert('Failed to initialize workspace');
+        alert('Could not create the project.');
       }
     }
 
@@ -6158,7 +6378,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
               code: `T${tier.tierNumber ?? (tIdx + 1)}`,
               name: tier.title || tier.name || `Tier ${tIdx + 1}`,
               subtitle: tier.description || tier.subtitle || 'Adaptive Curriculum Tier',
-              level: (m.domainPack || 'BYOC').toUpperCase(),
+              level: '',
               color: palette[tIdx % palette.length],
               textColor: textPalette[tIdx % textPalette.length]
             },
@@ -6203,6 +6423,189 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       };
     }
 
+    function findLessonPath(topic) {
+      if (!topic) return '';
+      const allLessons = globalStatus?.lessons || [];
+      const explicit = topic.lessonArtifact || '';
+      if (explicit) {
+        const html = explicit.replace(/\.md$/, '.html');
+        if (allLessons.some(l => (l.path || l.filename) === html)) return html;
+      }
+      const cleanId = (topic.id || '').replace(/^topic\./, '').toLowerCase();
+      const dashedId = cleanId.replace(/\./g, '-');
+      const titleSlug = (topic.title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const hit = allLessons.find(l => {
+        const fname = (l.filename || '').toLowerCase();
+        if (!fname.endsWith('.html')) return false;
+        return (cleanId && fname.includes(cleanId)) || (dashedId && fname.includes(dashedId)) ||
+          (titleSlug.length >= 6 && fname.includes(titleSlug));
+      });
+      return hit ? (hit.path || hit.filename) : '';
+    }
+
+    function clusterLabel(cluster) {
+      return (cluster?.title || '').replace(/^\d+\.\s*\[[^\]]+\]\s*/, '').trim();
+    }
+
+    let todayDue = { loadedAt: 0, due: null, total: 0 };
+    async function refreshTodayDue(force = false) {
+      if (!force && Date.now() - todayDue.loadedAt < 30000) return;
+      todayDue.loadedAt = Date.now();
+      try {
+        const res = await fetch('/api/revisions');
+        if (!res.ok) return;
+        const data = await res.json();
+        const list = data.revisions || [];
+        todayDue.due = list.filter(r => r.isDue).length;
+        todayDue.total = list.length;
+      } catch (e) {
+        return;
+      }
+      paintTodayDue();
+    }
+
+    function paintTodayDue() {
+      const box = document.getElementById('today-review');
+      if (!box) return;
+      const { due, total } = todayDue;
+      const count = box.querySelector('.today-big');
+      const text = box.querySelector('.today-review-text');
+      const btn = box.querySelector('button');
+      if (due === null) return;
+      count.textContent = String(due);
+      if (!total) {
+        text.textContent = 'Cards appear here after you complete your first topic.';
+        btn.hidden = true;
+      } else if (!due) {
+        text.textContent = `Nothing due. ${total} card${total === 1 ? '' : 's'} scheduled for later.`;
+        btn.hidden = false;
+        btn.querySelector('span:last-child').textContent = 'Browse cards';
+      } else {
+        text.textContent = `card${due === 1 ? '' : 's'} due for review. A few minutes keeps them from fading.`;
+        btn.hidden = false;
+        btn.querySelector('span:last-child').textContent = 'Start review';
+      }
+    }
+
+    function renderToday(norm, activeTopic, activeCluster) {
+      const panel = document.getElementById('curriculum-today');
+      if (!panel) return;
+      const flat = [];
+      norm.clusters.forEach(c => (c.topics || []).forEach(t => flat.push({ topic: t, cluster: c })));
+      if (!flat.length) { panel.hidden = true; return; }
+      const done = flat.filter(x => x.topic.completed).length;
+      const pct = Math.round((done / flat.length) * 100);
+      const activeIdx = activeTopic ? flat.findIndex(x => x.topic.id === activeTopic.id) : -1;
+      const upcoming = flat.slice(activeIdx + 1).filter(x => !x.topic.completed).slice(0, 3);
+
+      let continueHtml;
+      if (activeTopic) {
+        const safeId = escJsArg(activeTopic.id);
+        const safeTitle = escJsArg(activeTopic.title || activeTopic.id);
+        const lesson = findLessonPath(activeTopic);
+        const goal = activeTopic.understandSpec || '';
+        const minutes = activeTopic.estimatedMinutes ? `${activeTopic.estimatedMinutes} min` : '';
+        const primary = lesson
+          ? `<button type="button" class="btn-primary" onclick="openLessonModal('${safeId}', '${safeTitle}', '${escJsArg(lesson)}')"><span class="material-symbols-outlined" style="font-size:16px;">play_arrow</span><span>Open lesson</span></button>
+             <button type="button" class="btn-ghost" onclick="copyAgentCommand('/als-complete')" title="Paste into your agent when you are ready for the sign-off check"><span>Copy /als-complete</span></button>`
+          : `<button type="button" class="btn-primary" onclick="copyAgentCommand('/als-teach')" title="Paste into your agent to generate this lesson"><span class="material-symbols-outlined" style="font-size:16px;">content_copy</span><span>Copy /als-teach</span></button>
+             <span class="today-hint">Paste it into your agent to build this lesson.</span>`;
+        continueHtml = `
+          <div class="today-card today-continue">
+            <p class="today-eyebrow">${done ? 'Continue' : 'Start here'}</p>
+            <h2 class="today-topic">${escapeHtml(activeTopic.title || activeTopic.id)}</h2>
+            <p class="today-meta">${escapeHtml(clusterLabel(activeCluster))}${minutes ? ` · ${minutes}` : ''}</p>
+            ${goal ? `<p class="today-goal">${escapeHtml(goal)}</p>` : ''}
+            ${activeTopic.signOffGate ? `<p class="today-gate"><b>Done when you can:</b> ${escapeHtml(activeTopic.signOffGate)}</p>` : ''}
+            <div class="today-actions">${primary}</div>
+          </div>`;
+      } else {
+        continueHtml = `
+          <div class="today-card today-continue">
+            <p class="today-eyebrow">Course complete</p>
+            <h2 class="today-topic">Every topic is signed off.</h2>
+            <p class="today-goal">Keep reviews going so it sticks, or add topics by asking your agent.</p>
+          </div>`;
+      }
+
+      const nextHtml = upcoming.length
+        ? `<ol class="today-next">${upcoming.map(x => `<li><button type="button" onclick="jumpToTopic('${escJsArg(x.topic.id)}')"><span>${escapeHtml(x.topic.title || x.topic.id)}</span><small>${escapeHtml(clusterLabel(x.cluster))}</small></button></li>`).join('')}</ol>`
+        : '<p class="today-review-text">Nothing queued after this topic.</p>';
+
+      panel.innerHTML = `
+        ${continueHtml}
+        <div class="today-card today-review" id="today-review">
+          <p class="today-eyebrow">Review</p>
+          <p class="today-big">${todayDue.due === null ? '–' : todayDue.due}</p>
+          <p class="today-review-text">Checking your cards…</p>
+          <button type="button" class="btn-ghost" onclick="switchTab('revision')" hidden><span class="material-symbols-outlined" style="font-size:15px;">psychology</span><span>Start review</span></button>
+        </div>
+        <div class="today-card today-progress">
+          <p class="today-eyebrow">Progress</p>
+          <p class="today-big">${pct}<small>%</small></p>
+          <div class="today-bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Course progress"><span style="width:${pct}%"></span></div>
+          <p class="today-review-text">${done} of ${flat.length} topics done</p>
+          <p class="today-eyebrow" style="margin-top:14px;">Next up</p>
+          ${nextHtml}
+        </div>`;
+      panel.hidden = false;
+      paintTodayDue();
+      refreshTodayDue();
+    }
+
+    function jumpToTopic(topicId) {
+      if (currentSearchTerm || currentTopicFilter !== 'all' || currentTierFilter !== 'all' || currentTrackFilter !== 'all') {
+        resetCurriculumFilters();
+      }
+      const row = document.querySelector(`.topic-list-row[data-topic-id="${CSS.escape(topicId)}"]`);
+      if (!row) return;
+      const tier = row.closest('.tier-accordion');
+      if (tier && !tier.classList.contains('open')) {
+        toggleTier(tier.id.replace(/^tier-acc-/, ''));
+      }
+      row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      row.classList.add('topic-flash');
+      setTimeout(() => row.classList.remove('topic-flash'), 1600);
+      const toggle = row.querySelector('.topic-title-btn');
+      if (toggle && toggle.getAttribute('aria-expanded') !== 'true') toggle.click();
+    }
+
+    function toggleTopicDetail(btn) {
+      const row = btn.closest('.topic-list-row');
+      const detail = row && row.querySelector('.topic-detail');
+      if (!detail) return;
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      detail.hidden = !open;
+    }
+
+    function renderTopicDetail(t, topicCode) {
+      const rows = [
+        ['You will be able to', t.understandSpec],
+        ['Sign-off check', t.signOffGate],
+        ['Common misconception', t.misconception],
+        ['In the real world', t.realWorldExample],
+      ].filter(([, v]) => v);
+      const prereqs = (t.prerequisiteTopicIds || []).length;
+      const facts = [
+        t.epistemicType ? `Type: ${t.epistemicType}` : '',
+        t.recommendedWidget ? `Lesson style: ${t.recommendedWidget}` : '',
+        t.calculator ? `Calculator: ${t.calculator}` : '',
+        prereqs ? `${prereqs} prerequisite${prereqs === 1 ? '' : 's'}` : '',
+      ].filter(Boolean);
+      const body = rows.length
+        ? `<dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${escapeHtml(v)}</dd></div>`).join('')}</dl>`
+        : '<p class="topic-detail-empty">Ask your agent for this topic and the lesson will cover what it means, why it matters, and how to check you understood it.</p>';
+      return `
+        <div class="topic-detail" hidden>
+          ${body}
+          <div class="topic-detail-foot">
+            <span>${escapeHtml(topicCode)}${facts.length ? ' · ' + escapeHtml(facts.join(' · ')) : ''}</span>
+            <button type="button" class="link-btn" onclick="copyAgentCommand('/als-teach ${escJsArg(t.id)}')">Copy /als-teach ${escapeHtml(t.id)}</button>
+          </div>
+        </div>`;
+    }
+
     // Render Curriculum Syllabus (Single Unified View with State Preservation)
     function renderCurriculum(manifest) {
       const container = document.getElementById('curriculum-tree-container');
@@ -6213,6 +6616,9 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       const wasRenderedBefore = existingTiers.length > 0;
       const openTierIds = new Set(
         Array.from(document.querySelectorAll('.tier-accordion.open')).map(el => el.id)
+      );
+      const openDetailIds = new Set(
+        Array.from(document.querySelectorAll('.topic-title-btn[aria-expanded="true"]')).map(el => el.closest('.topic-list-row')?.dataset.topicId)
       );
 
       container.innerHTML = '';
@@ -6232,14 +6638,14 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       if (trackSelect) {
         if (isSysDesign) {
           trackSelect.innerHTML = [
-            `<option value="all">All Modules (${clusters.length} Clusters)</option>`,
+            `<option value="all">All clusters (${clusters.length})</option>`,
             '<option value="interview-sprint">Track: Senior Interview Sprint (15)</option>',
             '<option value="distributed-core">Track: Distributed Systems (T0 &amp; T2)</option>',
             '<option value="mobile-offline">Track: Mobile &amp; Offline-First (T0 &amp; T3)</option>'
           ].join('');
           trackSelect.value = ['all', 'interview-sprint', 'distributed-core', 'mobile-offline'].includes(currentTrackFilter) ? currentTrackFilter : 'all';
         } else {
-          trackSelect.innerHTML = `<option value="all">All Modules (${clusters.length} Clusters)</option>`;
+          trackSelect.innerHTML = `<option value="all">All clusters (${clusters.length})</option>`;
           currentTrackFilter = 'all';
           trackSelect.value = 'all';
         }
@@ -6250,13 +6656,16 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       if (hintsRow) {
         if (isSysDesign) {
           const sdTags = [['transport','#transport'],['database','#database'],['consensus','#consensus'],['cache','#cache'],['mobile','#mobile'],['invariant','#invariants'],['0.1','#0.1'],['2.1','#2.1']];
-          hintsRow.innerHTML = '<span style="font-weight:700; opacity:0.65;">QUICK TAGS:</span>' + sdTags.map(([q, lbl]) => `<button class="tag-hint-link" onclick="applySearchTag('${escJsArg(q)}')">${escapeHtml(lbl)}</button>`).join('<span style="opacity:0.35;">·</span>');
+          hintsRow.innerHTML = '<span style="font-weight:600; opacity:0.7;">Try:</span>' + sdTags.map(([q, lbl]) => `<button class="tag-hint-link" onclick="applySearchTag('${escJsArg(q)}')">${escapeHtml(lbl)}</button>`).join('<span style="opacity:0.35;">·</span>');
         } else {
           const dynTags = [];
           const seenT = new Set();
           clusters.forEach(c => {
             const cleanTitle = (c.title || '').replace(/^\d+(?:\.\d+)?\.?\s*(?:\[[^\]]+\]\s*)?/, '').trim();
-            const firstWord = (cleanTitle.split(/[\s,/&:-]+/).find(w => w.length >= 4) || '').toLowerCase();
+            const genericWords = new Set(['operating', 'system', 'systems', 'introduction', 'basics', 'fundamentals', 'with', 'from', 'into', 'their', 'what', 'how', 'and', 'the']);
+            const firstWord = (cleanTitle.split(/[\s,/&:()]+/)
+              .map(w => w.toLowerCase().replace(/[^a-z0-9-]/g, ''))
+              .find(w => w.length >= 4 && !genericWords.has(w)) || '');
             if (firstWord && !seenT.has(firstWord) && dynTags.length < 5) {
               seenT.add(firstWord);
               dynTags.push([firstWord, `#${firstWord}`]);
@@ -6269,7 +6678,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
             }
           });
           if (dynTags.length) {
-            hintsRow.innerHTML = '<span style="font-weight:700; opacity:0.65;">QUICK TAGS:</span>' + dynTags.map(([q, lbl]) => `<button class="tag-hint-link" onclick="applySearchTag('${escJsArg(q)}')">${escapeHtml(lbl)}</button>`).join('<span style="opacity:0.35;">·</span>');
+            hintsRow.innerHTML = '<span style="font-weight:600; opacity:0.7;">Try:</span>' + dynTags.map(([q, lbl]) => `<button class="tag-hint-link" onclick="applySearchTag('${escJsArg(q)}')">${escapeHtml(lbl)}</button>`).join('<span style="opacity:0.35;">·</span>');
           } else {
             hintsRow.innerHTML = '';
           }
@@ -6315,26 +6724,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         });
       });
 
-      const focusStrip = document.getElementById('curriculum-focus-strip');
-      if (focusStrip) {
-        if (activeTopicObj) {
-          focusStrip.style.display = 'flex';
-          const titleEl = document.getElementById('focus-strip-topic-title');
-          const clusterEl = document.getElementById('focus-strip-cluster-tag');
-          const openLessonBtn = document.getElementById('btn-focus-open-lesson');
-          if (titleEl) titleEl.innerText = activeTopicObj.title || activeTopicObj.id;
-          if (clusterEl) {
-            const cCode = activeClusterObj?.code || (activeClusterObj?.title?.match(/\[([^\]]+)\]/) || [])[1] || '';
-            const cClean = (activeClusterObj?.title || '').replace(/^\d+\.\s*\[[^\]]+\]\s*/, '') || '';
-            clusterEl.innerText = cCode ? `[${cCode}] ${cClean}` : (activeClusterObj?.title || '');
-          }
-          if (openLessonBtn) {
-            openLessonBtn.onclick = () => openLessonModal(activeTopicObj.id, activeTopicObj.title, activeTopicObj.lessonArtifact || '');
-          }
-        } else {
-          focusStrip.style.display = 'none';
-        }
-      }
+      renderToday(norm, activeTopicObj, activeClusterObj);
 
       // Filter Tiers & Clusters
       const tiersList = [];
@@ -6401,6 +6791,8 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
                 (t.id || '') + ' ' +
                 (t.epistemicType || '') + ' ' +
                 (t.recommendedWidget || '') + ' ' +
+                (t.understandSpec || '') + ' ' +
+                (t.misconception || '') + ' ' +
                 topicCode + ' ' +
                 clusterCode + ' ' +
                 cleanTitle + ' ' +
@@ -6425,37 +6817,40 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
             const safeArtifact = escJsArg(topicLessonArtifact);
 
             if (isCompleted) {
-              statusBadge = `<button type="button" class="status-pill status-completed" onclick="openTopicStatusMenu(event, '${safeId}', 'verified', '${safeTitle}')" title="Status: Verified (Click to change)"><span class="material-symbols-outlined" style="font-size:13px;">check_circle</span><span>VERIFIED</span><span class="material-symbols-outlined status-caret">arrow_drop_down</span></button>`;
+              statusBadge = `<button type="button" class="status-pill status-completed" onclick="openTopicStatusMenu(event, '${safeId}', 'verified', '${safeTitle}')" title="Done. Click to change status" aria-label="Status: done. Change status"><span class="material-symbols-outlined" style="font-size:13px;">check_circle</span><span>Done</span><span class="material-symbols-outlined status-caret">arrow_drop_down</span></button>`;
             } else if (isActive) {
-              statusBadge = `<button type="button" class="status-pill status-active" onclick="openTopicStatusMenu(event, '${safeId}', 'in_progress', '${safeTitle}')" title="Status: Active Focus (Click to change)"><span class="material-symbols-outlined" style="font-size:13px;">pending</span><span>ACTIVE</span><span class="material-symbols-outlined status-caret">arrow_drop_down</span></button>`;
+              statusBadge = `<button type="button" class="status-pill status-active" onclick="openTopicStatusMenu(event, '${safeId}', 'in_progress', '${safeTitle}')" title="Current topic. Click to change status" aria-label="Status: current topic. Change status"><span class="material-symbols-outlined" style="font-size:13px;">pending</span><span>Current</span><span class="material-symbols-outlined status-caret">arrow_drop_down</span></button>`;
             } else {
-              statusBadge = `<button type="button" class="status-pill status-unseen" onclick="openTopicStatusMenu(event, '${safeId}', 'not_started', '${safeTitle}')" title="Status: Unseen (Click to change)"><span class="material-symbols-outlined" style="font-size:13px;">radio_button_unchecked</span><span>UNSEEN</span><span class="material-symbols-outlined status-caret">arrow_drop_down</span></button>`;
+              statusBadge = `<button type="button" class="status-pill status-unseen" onclick="openTopicStatusMenu(event, '${safeId}', 'not_started', '${safeTitle}')" title="Not started. Click to change status" aria-label="Status: not started. Change status"><span class="material-symbols-outlined" style="font-size:13px;">radio_button_unchecked</span><span>To do</span><span class="material-symbols-outlined status-caret">arrow_drop_down</span></button>`;
             }
 
-            const estPill = t.estimatedMinutes ? `<span style="font-family:var(--font-mono); font-size:10px; color:var(--on-surface-variant); border:1px solid var(--border-color); padding:1px 5px; border-radius:3px;">${t.estimatedMinutes}m</span>` : '';
-            const bridgePill = t.isBridge ? `<span style="font-family:var(--font-mono); font-size:9.5px; font-weight:700; background:var(--primary-container); color:var(--on-primary-container); padding:1px 5px; border-radius:3px;">BRIDGE</span>` : '';
+            const estPill = t.estimatedMinutes ? `<span class="topic-minutes">${t.estimatedMinutes} min</span>` : '';
+            const bridgePill = t.isBridge ? `<span class="topic-bridge" title="Added to fill a prerequisite gap">Bridge</span>` : '';
+            const lessonPath = findLessonPath(t) || topicLessonArtifact;
+            let primaryAction;
+            if (lessonPath) {
+              primaryAction = `<button class="${isActive ? 'btn-primary' : 'btn-ghost'} topic-primary" onclick="openLessonModal('${safeId}', '${safeTitle}', '${escJsArg(lessonPath)}')" title="Open the lesson"><span class="material-symbols-outlined" style="font-size:14px;">play_circle</span><span>${isCompleted ? 'Revisit' : 'Lesson'}</span></button>`;
+            } else if (isActive) {
+              primaryAction = `<button class="btn-primary topic-primary" onclick="copyAgentCommand('/als-teach')" title="Copy the command, then paste it into your agent to build this lesson"><span class="material-symbols-outlined" style="font-size:14px;">content_copy</span><span>/als-teach</span></button>`;
+            } else {
+              primaryAction = `<button class="btn-ghost topic-primary topic-primary-quiet" onclick="copyAgentCommand('/als-teach ${safeId}')" title="Copy the command to learn this topic out of order"><span class="material-symbols-outlined" style="font-size:14px;">content_copy</span><span>Teach</span></button>`;
+            }
 
             topicsHtml += `
-              <div class="topic-list-row ${isActive ? 'active-focus-row' : ''}">
+              <div class="topic-list-row ${isActive ? 'active-focus-row' : ''}" data-topic-id="${escapeHtml(t.id)}">
                 <div class="topic-left">
-                  <span class="topic-index-badge" onclick="copyAgentCommand('/als-teach ${safeId}')" title="Topic Code ${escapeHtml(topicCode)} (Click to copy /als-teach command)">${escapeHtml(topicCode)}</span>
+                  <span class="topic-index-badge" title="Topic ${escapeHtml(topicCode)}">${escapeHtml(topicCode)}</span>
                   ${statusBadge}
-                  <span class="topic-title-text" title="${escapeHtml(t.title)}">${escapeHtml(t.title)}</span>
+                  <button type="button" class="topic-title-text topic-title-btn" aria-expanded="${openDetailIds.has(t.id)}" onclick="toggleTopicDetail(this)" title="Show what this topic covers">${escapeHtml(t.title)}</button>
                   ${bridgePill}
                   ${estPill}
-                  ${isActive ? '<span class="active-focus-pill" style="margin-left:6px;"><span class="material-symbols-outlined" style="font-size:11px;">my_location</span>ACTIVE FOCUS</span>' : ''}
                 </div>
                 <div class="topic-actions">
-                  <button class="btn-ghost" onclick="openLessonModal('${safeId}', '${safeTitle}', '${safeArtifact}')" title="Open Lesson">
-                    <span class="material-symbols-outlined" style="font-size:13px;">play_circle</span>
-                    <span>Lesson</span>
-                  </button>
-                  <button class="btn-ghost" onclick="openTopicNote('${safeClusterId}', '${safeId}', '${safeTitle}')" title="Open Notes">
-                    <span class="material-symbols-outlined" style="font-size:13px;">edit_note</span>
-                    <span>Notes</span>
-                  </button>
-                  ${isCompleted ? `<button class="btn-ghost" onclick="openADRModal('${safeId}', '${safeTitle}')" title="View Mastery Record"><span class="material-symbols-outlined" style="font-size:13px;">gavel</span><span>Log</span></button>` : ''}
+                  ${primaryAction}
+                  <button class="icon-btn-quiet" onclick="openTopicNote('${safeClusterId}', '${safeId}', '${safeTitle}')" title="Notes" aria-label="Notes for ${escapeHtml(t.title)}"><span class="material-symbols-outlined" style="font-size:17px;">edit_note</span></button>
+                  ${isCompleted ? `<button class="icon-btn-quiet" onclick="openADRModal('${safeId}', '${safeTitle}')" title="Sign-off record" aria-label="Sign-off record for ${escapeHtml(t.title)}"><span class="material-symbols-outlined" style="font-size:17px;">verified</span></button>` : ''}
                 </div>
+                ${renderTopicDetail(t, topicCode).replace('<div class="topic-detail" hidden>', openDetailIds.has(t.id) ? '<div class="topic-detail">' : '<div class="topic-detail" hidden>')}
               </div>
             `;
           });
@@ -6470,10 +6865,10 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
                     <span class="cluster-name" title="${escapeHtml(cleanTitle)}">${escapeHtml(cleanTitle)}</span>
                   </div>
                   <div class="cluster-meta-right">
-                    <div class="cluster-progress-micro-bar" title="${clusterVerifiedCount}/${clusterTopicsCount} Verified (${clusterPct}%)">
+                    <div class="cluster-progress-micro-bar" title="${clusterVerifiedCount} of ${clusterTopicsCount} done (${clusterPct}%)">
                       <div class="cluster-progress-micro-fill" style="width: ${clusterPct}%;"></div>
                     </div>
-                    <span class="cluster-stats-pill">${clusterVerifiedCount}/${clusterTopicsCount} Verified</span>
+                    <span class="cluster-stats-pill">${clusterVerifiedCount}/${clusterTopicsCount} done</span>
                   </div>
                 </div>
                 <div>${topicsHtml}</div>
@@ -6497,13 +6892,13 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
               <div style="min-width:0;">
                 <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                   <span class="tier-title">${escapeHtml(meta.name)}</span>
-                  <span class="tier-level-badge" style="background-color:${meta.color}; color:${meta.textColor || '#ffffff'};">${escapeHtml(meta.level)}</span>
+                  ${meta.level ? `<span class="tier-level-badge" style="background-color:${meta.color}; color:${meta.textColor || '#ffffff'};">${escapeHtml(meta.level)}</span>` : ''}
                 </div>
                 <div class="tier-subtitle">${escapeHtml(meta.subtitle)}</div>
               </div>
             </div>
             <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
-              <span class="tier-badge">${tierVerifiedCount} / ${tierTopicsCount} Verified (${tierPct}%)</span>
+              <span class="tier-badge">${tierVerifiedCount} of ${tierTopicsCount} done</span>
             </div>
           </div>
           <div class="tier-content" id="tier-content-${escapeHtml(tier.id)}">
@@ -6537,7 +6932,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       // Update meta text
       const pct = Math.round((totalVerifiedCount / (totalTopicsCount || 1)) * 100);
-      document.getElementById('curriculum-view-meta').innerText = `${totalVerifiedCount} of ${totalTopicsCount} Topics Verified (${pct}% Mastery Track). Real-time Git tracked state.`;
+      document.getElementById('curriculum-view-meta').innerText = `${totalVerifiedCount} of ${totalTopicsCount} topics done (${pct}%)`;
     }
 
     function resetCurriculumFilters() {
@@ -8938,13 +9333,13 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         if (!revisionsList.length) {
           container.innerHTML = `
             <div class="flashcard" style="text-align:center; justify-content:center;">
-              <div style="font-family:var(--font-headline); font-size:20px; font-weight:700;">No Revision Cards Yet</div>
+              <div style="font-family:var(--font-headline); font-size:20px; font-weight:700;">No review cards yet</div>
               <p style="font-size:13px; color:var(--on-surface-variant); margin-top:8px;">
-                Verify topic gates or complete active learning dialectics to populate invariant flashcards.
+                Each topic you sign off becomes a card here, scheduled to come back just before you would forget it.
               </p>
               <div style="margin-top:16px;">
                 <button class="btn-primary" onclick="switchTab('curriculum')">
-                  <span>Go to Curriculum Syllabus</span>
+                  <span>Go to course</span>
                   <span class="material-symbols-outlined" style="font-size:14px; margin-left:4px;">arrow_forward</span>
                 </button>
               </div>
@@ -8956,18 +9351,18 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
               <div style="width:56px; height:56px; border:3px solid #000; background:#10b981; color:#000; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; margin:0 auto 16px auto; box-shadow:4px 4px 0px #000;">
                 <span class="material-symbols-outlined" style="font-size:32px;">verified</span>
               </div>
-              <div style="font-family:var(--font-headline); font-size:22px; font-weight:800; letter-spacing:-0.5px;">All Due Cards Reviewed!</div>
+              <div style="font-family:var(--font-headline); font-size:22px; font-weight:800; letter-spacing:-0.5px;">You're done for today</div>
               <p style="font-size:14px; color:var(--on-surface-variant); max-width:540px; margin:10px auto; line-height:1.5;">
-                You've completed all scheduled retrieval reviews for today. Spaced intervals strengthen structural invariants before the forgetting curve takes hold.
+                Every card due today is reviewed. The next ones come back on their scheduled day.
               </p>
               <div style="display:flex; justify-content:center; gap:12px; margin-top:20px; flex-wrap:wrap;">
                 <button class="btn-primary" onclick="setRevisionFilter('all', document.querySelector('.revision-filter-btn[data-filter=all]'))">
                   <span class="material-symbols-outlined" style="font-size:16px;">style</span>
-                  <span>Review All Deck Cards (${revisionsList.length})</span>
+                  <span>Browse all cards (${revisionsList.length})</span>
                 </button>
                 <button class="btn-ghost" onclick="switchTab('curriculum')">
                   <span class="material-symbols-outlined" style="font-size:16px;">arrow_forward</span>
-                  <span>Continue Curriculum</span>
+                  <span>Back to course</span>
                 </button>
               </div>
             </div>
@@ -9028,7 +9423,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
                   <button class="btn-ghost" style="padding:2px 8px; font-size:10px;" onclick="openLessonModal('${rev.topicId}', '${escapeHtml(rev.topicTitle || '')}')" title="Open Topic Lesson">
                     <span class="material-symbols-outlined" style="font-size:12px;">school</span><span>Lesson</span>
                   </button>
-                  <button class="btn-ghost" style="padding:2px 8px; font-size:10px;" onclick="openTopicNote('${rev.clusterId || 'general'}', '${rev.topicId}', '${escapeHtml(rev.topicTitle || '')}')" title="Open Topic Notes">
+                  <button class="btn-ghost" style="padding:2px 8px; font-size:10px;" onclick="openTopicNote('${escJsArg(rev.clusterId || 'general')}', '${escJsArg(rev.topicId)}', '${escJsArg(rev.topicTitle || '')}')" title="Open topic notes">
                     <span class="material-symbols-outlined" style="font-size:12px;">edit_note</span><span>Notes</span>
                   </button>
                 ` : ''}
@@ -9038,13 +9433,13 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
             <div style="display:flex; align-items:center; gap:8px; margin-top:4px;">
               <span class="flashcard-challenge-pill">
                 <span class="material-symbols-outlined" style="font-size:14px;">crisis_alert</span>
-                <span>Active Scenario Challenge</span>
+                <span>Recall</span>
               </span>
               <span style="font-family:var(--font-mono); font-size:11px; color:var(--on-surface-variant); font-weight:700;">${escapeHtml(rev.topicTitle || '')}</span>
             </div>
 
             <div class="flashcard-prompt-text">
-              "${escapeHtml(rev.realityCheckPrompt || rev.invariant || 'Defend this architectural invariant under high packet loss.')}"
+              ${escapeHtml(rev.realityCheckPrompt || `Explain ${rev.topicTitle || 'this topic'} from memory, then check yourself.`)}
             </div>
 
             ${rev.naiveTrap ? `
@@ -9052,7 +9447,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
                 <div style="display:flex; align-items:center; justify-content:space-between; cursor:pointer;">
                   <span style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:#f59e0b; display:flex; align-items:center; gap:4px;">
                     <span class="material-symbols-outlined" style="font-size:15px;">warning</span>
-                    <span>Naive Intuition Trap (What caught your model?):</span>
+                    <span>Common misconception</span>
                   </span>
                   <span class="material-symbols-outlined" style="font-size:16px; color:var(--on-surface-variant);">${trapRevealed ? 'expand_less' : 'expand_more'}</span>
                 </div>
@@ -9062,7 +9457,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
                   </div>
                 ` : `
                   <div style="margin-top:4px; font-family:var(--font-body); font-size:11px; color:var(--on-surface-variant); font-style:italic;">
-                    Click to inspect the naive assumption before answering...
+                    Answer first, then click to see the usual mistake.
                   </div>
                 `}
               </div>
@@ -9073,34 +9468,46 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
                 <div class="defense-card-section invariant-sec">
                   <div class="defense-section-label" style="color:#10b981;">
                     <span class="material-symbols-outlined" style="font-size:15px;">verified</span>
-                    <span>Verified Mechanical Invariant</span>
+                    <span>What you showed at sign-off</span>
                   </div>
-                  <div class="defense-section-body">${escapeHtml(rev.invariant)}</div>
+                  <div class="defense-section-body">${escapeHtml(rev.invariant || rev.defenseAnswer || '')}</div>
                 </div>
 
+                ${rev.failureBoundary ? `
                 <div class="defense-card-section failure-sec">
                   <div class="defense-section-label" style="color:#ef4444;">
                     <span class="material-symbols-outlined" style="font-size:15px;">dangerous</span>
-                    <span>Failure Boundary & Blast Radius</span>
+                    <span>Where it breaks</span>
                   </div>
-                  <div class="defense-section-body">${escapeHtml(rev.failureBoundary || 'Evaluated failure modes and partition bounds under high load.')}</div>
-                </div>
+                  <div class="defense-section-body">${escapeHtml(rev.failureBoundary)}</div>
+                </div>` : ''}
 
+                ${rev.formula ? `
                 <div class="defense-card-section formula-sec">
                   <div class="defense-section-label" style="color:#3b82f6;">
                     <span class="material-symbols-outlined" style="font-size:15px;">functions</span>
-                    <span>Production Bound & Sizing Math</span>
+                    <span>The numbers</span>
                   </div>
-                  <div class="defense-section-body mono">${escapeHtml(rev.formula || 'Quantitative trade-off defended during sign-off.')}</div>
-                </div>
+                  <div class="defense-section-body mono">${escapeHtml(rev.formula)}</div>
+                </div>` : ''}
 
+                ${rev.ruleOfThumb ? `
                 <div class="defense-card-section rule-sec">
                   <div class="defense-section-label" style="color:#f59e0b;">
                     <span class="material-symbols-outlined" style="font-size:15px;">lightbulb</span>
-                    <span>Operational Rule of Thumb</span>
+                    <span>Rule of thumb</span>
                   </div>
-                  <div class="defense-section-body">${escapeHtml(rev.ruleOfThumb || 'Apply deterministic invariants to isolate blast radius.')}</div>
-                </div>
+                  <div class="defense-section-body">${escapeHtml(rev.ruleOfThumb)}</div>
+                </div>` : ''}
+
+                ${rev.realWorldExample ? `
+                <div class="defense-card-section rule-sec">
+                  <div class="defense-section-label" style="color:#f59e0b;">
+                    <span class="material-symbols-outlined" style="font-size:15px;">public</span>
+                    <span>In the real world</span>
+                  </div>
+                  <div class="defense-section-body">${escapeHtml(rev.realWorldExample)}</div>
+                </div>` : ''}
               </div>
             ` : ''}
           </div>
@@ -9109,13 +9516,13 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
             ${!revisionRevealed ? `
               <button class="btn-primary" style="width:100%; justify-content:center; padding:13px; font-size:13px;" onclick="revealRevisionCard()">
                 <span class="material-symbols-outlined" style="font-size:17px;">visibility</span>
-                <span>Reveal Defended Invariant & Sizing Math (Spacebar)</span>
+                <span>Show answer (Space)</span>
               </button>
             ` : `
               <div>
                 <div style="font-family:var(--font-mono); font-size:11px; text-transform:uppercase; font-weight:700; color:var(--on-surface-variant); margin-bottom:8px; display:flex; align-items:center; gap:4px;">
                   <span class="material-symbols-outlined" style="font-size:14px;">psychology</span>
-                  <span>Rate Your Recall Precision (Key 1, 2, or 3):</span>
+                  <span>How well did you recall it? (keys 1, 2, 3)</span>
                 </div>
                 <div class="flashcard-ratings">
                   <button class="btn-ghost" style="flex:1; justify-content:center; color:#ef4444; border-color:#ef4444; padding:10px;" onclick="rateRevision('learning')" title="Key [1]">
@@ -9413,7 +9820,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
     async function alsLoadStarters() {
       const sel = document.getElementById('als-starter-select');
       const data = await alsFetchJson('/api/onboard/starters');
-      if (Array.isArray(data)) sel.innerHTML = data.map(p => `<option value="${p.id}">${p.title} (${p.topics} topics)</option>`).join('');
+      if (Array.isArray(data)) sel.innerHTML = data.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.title)} (${p.topics} topics)</option>`).join('');
     }
     async function alsPreviewStarter() {
       const id = document.getElementById('als-starter-select').value;
@@ -9694,7 +10101,11 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
     // Boot
     window.addEventListener('DOMContentLoaded', () => {
       initTheme();
-      refreshData();
+      refreshData().then(() => {
+        const q = new URLSearchParams(window.location.search);
+        const hasCourse = normalizeManifestData(globalStatus?.manifest).clusters.length > 0;
+        if (hasCourse && !q.get('tab') && !q.get('lesson')) switchTab('curriculum');
+      });
       setupSSE();
       checkEagerAutoUpdate();
 
@@ -10607,7 +11018,18 @@ p, .editorial-lead, h1, h2, h3, h4, h5, h6, li, blockquote,
                     except Exception:
                         continue
                     topic_count = sum(len(c.get("topics", []) or []) for t in pdata.get("tiers", []) or [] for c in t.get("clusters", []) or [])
-                    packs.append({"id": fname[:-5], "title": pdata.get("courseTitle", fname), "domainPack": pdata.get("domainPack", ""), "topics": topic_count})
+                    packs.append({
+                        "id": fname[:-5],
+                        "title": pdata.get("courseTitle", fname),
+                        "domainPack": pdata.get("domainPack", ""),
+                        "topics": topic_count,
+                        "summary": pdata.get("summary", ""),
+                        "category": pdata.get("category", ""),
+                        "level": pdata.get("level", ""),
+                        "audience": pdata.get("audience", ""),
+                        "hours": round((pdata.get("totalEstimatedMinutes") or 0) / 60),
+                        "tiers": [t.get("title", "") for t in pdata.get("tiers", []) or []],
+                    })
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_cors()
@@ -10793,6 +11215,8 @@ p, .editorial-lead, h1, h2, h3, h4, h5, h6, li, blockquote,
             else:
                 target_dir = os.path.abspath(os.path.expanduser(custom_path))
 
+            if starter == "algorithms-intuition":
+                starter = "dsa"
             if starter:
                 packs_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "resources", "starter-packs")
                 pack_file = os.path.join(packs_dir, f"{starter}.json")

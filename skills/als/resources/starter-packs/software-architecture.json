@@ -1,62 +1,88 @@
 {
-  "courseTitle": "Software Architecture Starter",
+  "courseTitle": "Software Architecture",
   "domainPack": "software-architecture",
+  "summary": "Structural decisions for senior engineers: modularity, DDD, microservices or not, events, ADRs, migrations.",
+  "category": "software-engineering",
+  "level": "advanced",
+  "audience": "Senior engineers and tech leads who make or review structural decisions across services and teams",
+  "outcomes": [
+    "Analyse a codebase's coupling and dependency direction and restructure it around stable, deep modules",
+    "Find bounded contexts and aggregate boundaries with DDD and map the relationships between teams' models",
+    "Choose between a monolith, a modular monolith and microservices, and design event-driven workflows with sagas",
+    "Specify quality attributes as measurable scenarios and argue trade-offs with ATAM-style analysis and ADRs",
+    "Evolve APIs and event schemas without lockstep releases using compatibility rules and consumer-driven contracts",
+    "Plan incremental migrations with fitness functions and strangler fig, and align team topology with the target design"
+  ],
+  "prerequisites": [
+    "Several years building and operating production software in a team",
+    "Working knowledge of object-oriented design, relational databases and HTTP APIs",
+    "Exposure to message queues or distributed systems concepts such as replication and eventual consistency"
+  ],
+  "totalEstimatedMinutes": 1535,
   "tiers": [
     {
       "tierNumber": 1,
-      "title": "Architecture Foundations",
-      "description": "Tier 1 of Software Architecture Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Modularity and Design Principles",
+      "description": "Builds the vocabulary every later decision relies on: what coupling and cohesion actually measure, where SOLID helps and where it over-abstracts, and how layered, hexagonal and clean architectures direct dependencies.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "1.1",
-          "title": "Modularity & Boundaries",
-          "description": "Modularity & Boundaries within Architecture Foundations: core mechanisms, failure modes, and trade-offs.",
+          "title": "Coupling, Cohesion and Information Hiding",
+          "description": "Reason precisely about why some systems are cheap to change and others are not: kinds and strengths of coupling, connascence, information hiding, deep modules, and enforcing module boundaries in code.",
           "topics": [
             {
               "topicId": "topic.1.1.cohesion-coupling-dependency-direction",
-              "title": "Cohesion, Coupling & Dependency Direction",
-              "understandSpec": "the idiomatic pattern for cohesion, Coupling & Dependency Direction, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 25,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
+              "title": "Coupling, Cohesion and Dependency Direction",
+              "understandSpec": "Coupling as the degree to which a change in one module forces changes in another, cohesion as how strongly a module's parts belong together, why volatile modules should depend on stable ones rather than the reverse, and reading a dependency graph for cycles and hubs.",
+              "signOffGate": "Given the import graph of a 12-package service with a cycle between billing and accounts, compute afferent and efferent coupling and instability for three packages, identify the dependency to invert, and redraw the graph.",
+              "misconception": "Low coupling means few dependencies. What matters is the strength and direction of each dependency and how often its target changes; one dependency on a volatile module can hurt more than ten on a stable one.",
+              "realWorldExample": "Stevens, Myers and Constantine introduced coupling and cohesion in 'Structured Design' (IBM Systems Journal, 1974); Robert Martin's instability and abstractness metrics are computed by tools such as JDepend and NDepend.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": []
             },
             {
-              "topicId": "topic.1.1.package-module-boundaries",
-              "title": "Package & Module Boundaries",
-              "understandSpec": "the idiomatic pattern for package & Module Boundaries, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 40,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
+              "topicId": "topic.1.1.connascence",
+              "title": "Connascence: Grading the Strength of Coupling",
+              "understandSpec": "Connascence as a scale for coupling, from static forms (name, type, meaning, position, algorithm) to dynamic ones (execution order, timing, value, identity), with the rules that stronger forms should be refactored into weaker ones and kept local, since degree and locality matter as much as kind.",
+              "signOffGate": "Classify the connascence in five snippets (a magic status code 3, positional arguments to createUser, two services hashing passwords identically, an init() that must precede use, a shared mutable singleton) and refactor two to weaker forms.",
+              "misconception": "Any coupling across a module boundary is bad and should be removed. Some coupling is the purpose of an interface; the aim is to make it weak, such as connascence of name, and local, not to eliminate it.",
+              "realWorldExample": "Meilir Page-Jones introduced connascence in the 1990s and Jim Weirich's conference talks spread it; it explains why keyword arguments and named constants beat positional parameters and magic numbers.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
                 "topic.1.1.cohesion-coupling-dependency-direction"
               ]
             },
             {
-              "topicId": "topic.1.1.anti-corruption-layers",
-              "title": "Anti-Corruption Layers",
-              "understandSpec": "the idiomatic pattern for anti-Corruption Layers, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 40,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
+              "topicId": "topic.1.1.information-hiding-deep-modules",
+              "title": "Information Hiding and Deep Modules",
+              "understandSpec": "Parnas's criterion of decomposing by design decisions likely to change rather than by processing steps, Ousterhout's deep modules (a simple interface over substantial functionality) versus shallow ones, and how information leakage shows up as changes that always touch several modules together.",
+              "signOffGate": "Decompose Parnas's KWIC index system two ways, by processing steps and by hidden design decisions, then predict which modules change under each when the line storage format moves from memory to disk.",
+              "misconception": "Small classes and short methods produce good modularity. Many shallow modules each expose an interface nearly as complex as their implementation; depth, how much an interface hides, is the measure that counts.",
+              "realWorldExample": "Parnas's 1972 paper 'On the Criteria To Be Used in Decomposing Systems into Modules' used the KWIC example; Ousterhout's A Philosophy of Software Design cites the Unix file API as a deep interface.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.1.1.package-module-boundaries"
+                "topic.1.1.cohesion-coupling-dependency-direction"
               ]
             },
             {
-              "topicId": "topic.1.1.strangler-migrations",
-              "title": "Strangler Migrations",
-              "understandSpec": "the idiomatic pattern for strangler Migrations, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 20,
+              "topicId": "topic.1.1.package-module-boundaries",
+              "title": "Enforcing Module Boundaries in Code",
+              "understandSpec": "Turning intended boundaries into enforced ones: a public API and private internals per module, build-level visibility (Java modules, Bazel visibility, Go internal packages), and architecture tests that fail CI when a forbidden dependency appears, so the design does not erode one import at a time.",
+              "signOffGate": "Write ArchUnit or import-linter rules for a service with domain, application and infrastructure layers and three feature modules: forbid domain importing infrastructure and cross-module access to internals, and show the failing test for a violation.",
+              "misconception": "A clear diagram and code review are enough to keep boundaries intact. Under deadline pressure one convenient import crosses the line and others follow; only automated checks stop boundaries eroding.",
+              "realWorldExample": "Go refuses imports of an internal/ directory from outside its parent tree; Shopify built Packwerk to enforce package boundaries in its Rails monolith; ArchUnit expresses such rules as ordinary JUnit tests.",
+              "estimatedMinutes": 25,
               "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.1.1.anti-corruption-layers"
+                "topic.1.1.information-hiding-deep-modules"
               ]
             }
           ]
@@ -64,55 +90,63 @@
         {
           "clusterNumber": 2,
           "code": "1.2",
-          "title": "Architecture Decisions",
-          "description": "Architecture Decisions within Architecture Foundations: core mechanisms, failure modes, and trade-offs.",
+          "title": "SOLID in Context",
+          "description": "Read SOLID as heuristics about change rather than rules about classes: what each principle protects against, the concrete smell it addresses, and the over-engineering that follows from applying it everywhere.",
           "topics": [
             {
-              "topicId": "topic.1.2.adr-writing-review",
-              "title": "ADR Writing & Review",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for ADR Writing & Review",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 20,
+              "topicId": "topic.1.2.single-responsibility-actors",
+              "title": "Single Responsibility as Reasons to Change",
+              "understandSpec": "SRP restated as 'a module should be responsible to one actor', so code serving different stakeholders (finance's pay calculation, HR's hours report) is separated even when it looks alike, and why splitting by technical step rather than by actor creates coupling instead of removing it.",
+              "signOffGate": "An Employee class has calculatePay (finance), reportHours (HR operations) and save (DBAs), sharing a regularHours helper. Show the bug a finance-driven change introduces into HR's report, then refactor along actor lines.",
+              "misconception": "SRP means a class should do only one thing. 'One thing' has no natural limit and leads to fragmentation; the useful test is whether different groups of people will request changes to the same code for different reasons.",
+              "realWorldExample": "Robert Martin's Clean Architecture uses this Employee example to recast SRP around actors; validation code that looks duplicated but belongs to two departments is a common case where merging creates the bug.",
+              "estimatedMinutes": 25,
               "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.1.1.strangler-migrations"
+                "topic.1.1.cohesion-coupling-dependency-direction"
               ]
             },
             {
-              "topicId": "topic.1.2.context-maps-bounded-contexts",
-              "title": "Context Maps & Bounded Contexts",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for context Maps & Bounded Contexts",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 40,
+              "topicId": "topic.1.2.open-closed-liskov",
+              "title": "Open-Closed and Liskov Substitution",
+              "understandSpec": "Open-closed as protecting stable code from predictable kinds of change through extension points, and Liskov substitution as the behavioural contract that makes those extension points safe: subtypes may not strengthen preconditions, weaken postconditions or break invariants.",
+              "signOffGate": "Show why Square extending Rectangle breaks a caller that sets width then height, identify the substitution problem when Collections.unmodifiableList is passed where a List is mutated, and propose a design for each that restores substitutability.",
+              "misconception": "If a subclass compiles against the parent's interface, it is substitutable. Substitutability is behavioural: a subtype that throws on add() or silently changes another field satisfies the type checker and still breaks callers.",
+              "realWorldExample": "Barbara Liskov stated the principle in her 1987 keynote 'Data Abstraction and Hierarchy'; the JDK's immutable collections throwing UnsupportedOperationException are a frequently cited deliberate compromise of it.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.2.single-responsibility-actors"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.interface-segregation-dependency-inversion",
+              "title": "Interface Segregation and Dependency Inversion",
+              "understandSpec": "Interface segregation as giving each client a role interface containing only what it uses, and dependency inversion as letting high-level policy own the abstractions that low-level details implement, so source-code dependencies point against the flow of control.",
+              "signOffGate": "A ReportService imports a PostgresClient with 40 methods and uses 3. Write the role interface owned by the reporting module, draw the new dependency arrows, and explain what changes when reports move to BigQuery.",
+              "misconception": "Dependency inversion means using a dependency-injection container. Injection is a wiring technique; inversion is about who owns the interface, and injecting a concrete PostgresClient through a container still couples policy to detail.",
+              "realWorldExample": "Hexagonal ports are dependency inversion applied at the application boundary; Go's small consumer-side interfaces such as io.Reader are a widely cited example of interface segregation in a standard library.",
+              "estimatedMinutes": 25,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.1.2.adr-writing-review"
+                "topic.1.2.open-closed-liskov"
               ]
             },
             {
-              "topicId": "topic.1.2.trade-off-analysis-atam-style",
-              "title": "Trade-off Analysis (ATAM-Style)",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for trade-off Analysis (ATAM-Style)",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 45,
+              "topicId": "topic.1.2.cost-of-abstraction",
+              "title": "When SOLID Over-Engineers",
+              "understandSpec": "Recognising speculative generality: interfaces with one implementation, strategy hierarchies for variation that never arrives, and indirection that makes code harder to read and change; using the rule of three and the reversibility of a change to decide when an abstraction earns its keep.",
+              "signOffGate": "Review a pull request adding PaymentProviderFactory, AbstractPaymentProvider and a single StripePaymentProvider to a product with one payment provider; argue for or against merging and state what evidence would change your answer.",
+              "misconception": "More abstraction always makes code more flexible. Each abstraction bets on one axis of change; when the real change arrives along another axis, the abstraction must be dismantled before the work can begin.",
+              "realWorldExample": "Sandi Metz's essay 'The Wrong Abstraction' argues that duplication is far cheaper than the wrong abstraction, and Fowler's Refactoring catalogues speculative generality as a code smell.",
+              "estimatedMinutes": 25,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.1.2.context-maps-bounded-contexts"
-              ]
-            },
-            {
-              "topicId": "topic.1.2.revisiting-decisions-safely",
-              "title": "Revisiting Decisions Safely",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for revisiting Decisions Safely",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 35,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.1.2.trade-off-analysis-atam-style"
+                "topic.1.2.interface-segregation-dependency-inversion"
               ]
             }
           ]
@@ -120,55 +154,64 @@
         {
           "clusterNumber": 3,
           "code": "1.3",
-          "title": "Quality Attributes",
-          "description": "Quality Attributes within Architecture Foundations: core mechanisms, failure modes, and trade-offs.",
+          "title": "Layered, Hexagonal and Clean Architecture",
+          "description": "Compare the styles that organise one deployable around its domain: their dependency rules, how each isolates infrastructure and supports testing, and the ceremony each imposes on small changes.",
           "topics": [
             {
-              "topicId": "topic.1.3.availability-fault-tolerance-budgets",
-              "title": "Availability & Fault Tolerance Budgets",
-              "understandSpec": "the intuition, formal core, and boundary cases of availability & Fault Tolerance Budgets",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 30,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.1.2.revisiting-decisions-safely"
-              ]
-            },
-            {
-              "topicId": "topic.1.3.performance-budgets-by-tier",
-              "title": "Performance Budgets by Tier",
-              "understandSpec": "the intuition, formal core, and boundary cases of performance Budgets by Tier",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 40,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.1.3.availability-fault-tolerance-budgets"
-              ]
-            },
-            {
-              "topicId": "topic.1.3.security-as-an-architecture-attribute",
-              "title": "Security as an Architecture Attribute",
-              "understandSpec": "the intuition, formal core, and boundary cases of security as an Architecture Attribute",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 35,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.1.3.performance-budgets-by-tier"
-              ]
-            },
-            {
-              "topicId": "topic.1.3.modifiability-measurement",
-              "title": "Modifiability Measurement",
-              "understandSpec": "the intuition, formal core, and boundary cases of modifiability Measurement",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "topicId": "topic.1.3.layered-architecture",
+              "title": "Layered Architecture and Its Failure Modes",
+              "understandSpec": "Presentation, business, persistence and database layers with strict or relaxed layering, the separation of concerns they buy, and their characteristic failures: the architecture sinkhole, where requests pass through layers that add nothing, and domain logic leaking into controllers or SQL.",
+              "signOffGate": "Trace a 'get user profile' request through a strictly layered service where three of four layers only forward the call; estimate the share of sinkhole requests across 20 endpoints and decide which layers to open or collapse.",
+              "misconception": "Layers make it easy to swap the database. In typical layered code the business layer depends directly on persistence types, so the database leaks upward and replacing it touches every layer.",
+              "realWorldExample": "Mark Richards' Software Architecture Patterns names the sinkhole anti-pattern and warns that mostly pass-through requests suggest the layering is wrong; classic Java EE applications follow this style.",
               "estimatedMinutes": 25,
-              "epistemicType": "formal-math",
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.1.cohesion-coupling-dependency-direction"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.hexagonal-ports-adapters",
+              "title": "Hexagonal Architecture: Ports and Adapters",
+              "understandSpec": "Placing the application core behind ports (interfaces it owns, both driving and driven) with adapters for HTTP, CLI, databases and brokers outside, so the core can be exercised by tests without infrastructure, and the cost in mapping code between core and adapter models.",
+              "signOffGate": "Redesign a checkout service as ports and adapters: name its driving ports, its driven ports (payments, inventory, order store) and their adapters; then write a test that runs checkout through the driving port with in-memory adapters.",
+              "misconception": "Hexagonal architecture is about having six layers or six sides. The hexagon is just a drawing; the idea is two kinds of port, driving and driven, with the core depending on none of its adapters.",
+              "realWorldExample": "Alistair Cockburn described Ports and Adapters in 2005 so applications could be driven equally by users, programs and tests; Netflix's engineering blog described using it to swap data sources without touching business logic.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.1.3.security-as-an-architecture-attribute"
+                "topic.1.2.interface-segregation-dependency-inversion",
+                "topic.1.3.layered-architecture"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.clean-architecture-dependency-rule",
+              "title": "Clean Architecture and the Dependency Rule",
+              "understandSpec": "Concentric entities, use cases, interface adapters and frameworks under one rule: source dependencies point inward only, and data crossing a boundary takes forms the inner circle defines; comparing it with hexagonal and onion architecture and judging when the extra mapping is justified.",
+              "signOffGate": "A use case class imports an ORM entity, a JSON serializer and an HTTP status enum. Identify each dependency-rule violation and restructure so the use case compiles without any framework on the classpath.",
+              "misconception": "Clean architecture means one folder per circle. Folder names enforce nothing; the dependency rule is about which modules may import which, and a project can have the folders while its entities import the ORM.",
+              "realWorldExample": "Robert Martin's 2012 post 'The Clean Architecture' unified hexagonal, onion (Jeffrey Palermo, 2008), DCI and BCE ideas under a single dependency rule, expanded in his 2017 book.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.3.hexagonal-ports-adapters"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.vertical-slice-architecture",
+              "title": "Vertical Slices versus Horizontal Layers",
+              "understandSpec": "Organising code by feature, with each request handler owning its query, logic and mapping, instead of by technical layer; trading duplication across slices for changes that stay inside one folder, and recognising when a shared domain model is still needed for invariants spanning features.",
+              "signOffGate": "Count the files touched to add 'cancel order' in a layered codebase versus a vertical-slice one, then identify a rule (an order cannot be cancelled after shipping) that must live in a shared domain model rather than in the slice.",
+              "misconception": "Vertical slices mean no shared code at all. Slices share infrastructure and, where invariants span features, a domain model; what they avoid is forcing every feature through the same generic layers.",
+              "realWorldExample": "Jimmy Bogard, author of MediatR, popularised Vertical Slice Architecture in .NET; Django's app-per-feature convention is a coarser version of the same organising principle.",
+              "estimatedMinutes": 20,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.3.clean-architecture-dependency-rule"
               ]
             }
           ]
@@ -177,61 +220,81 @@
     },
     {
       "tierNumber": 2,
-      "title": "Data Architecture",
-      "description": "Tier 2 of Software Architecture Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Domain-Driven Design",
+      "description": "Finds the boundaries the rest of the architecture should follow: strategic design to split a large domain into bounded contexts and map their relationships, then tactical patterns that keep invariants inside one consistency boundary.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "2.1",
-          "title": "Data Ownership",
-          "description": "Data Ownership within Data Architecture: core mechanisms, failure modes, and trade-offs.",
+          "title": "Strategic Design",
+          "description": "Divide a large domain into parts that can be modelled, owned and changed independently, and make the technical and political relationships between those parts explicit.",
           "topics": [
             {
-              "topicId": "topic.2.1.database-per-service-trade-offs",
-              "title": "Database per Service Trade-offs",
-              "understandSpec": "how database per Service Trade-offs works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 45,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "topicId": "topic.2.1.ubiquitous-language",
+              "title": "Ubiquitous Language",
+              "understandSpec": "A shared, precise vocabulary between domain experts and developers, used in conversation, code and tests; how one word meaning different things to different departments signals a context boundary; and why translating between business and code terms is a steady source of bugs.",
+              "signOffGate": "From an interview transcript in which sales, warehouse and finance each use 'order' and 'customer' differently, build a glossary per group, mark the conflicting terms, and propose where the model should split.",
+              "misconception": "The ubiquitous language is one company-wide glossary. It is ubiquitous within a bounded context; forcing one meaning of 'customer' on sales and support yields a bloated model that fits neither.",
+              "realWorldExample": "Eric Evans introduced the term in Domain-Driven Design (2003); an insurance 'policy' in underwriting versus claims, or a 'shipment' in booking versus transport, are standard examples of shifting meaning.",
+              "estimatedMinutes": 20,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "none-calm-reader",
+              "prerequisiteTopicIds": []
+            },
+            {
+              "topicId": "topic.2.1.subdomains-core-supporting-generic",
+              "title": "Core, Supporting and Generic Subdomains",
+              "understandSpec": "Classifying parts of the business as core (competitive advantage: build and invest), supporting (necessary and specific: build simply) or generic (solved problems: buy or adopt), and using that to decide where senior engineers, rigorous modelling and custom code go.",
+              "signOffGate": "For a food-delivery company, classify dispatch and routing, restaurant onboarding, payments, identity and courier payroll; justify build, buy or simplify for each, and name the one where you would apply full DDD rigour.",
+              "misconception": "Everything the company builds is core and deserves equal design effort. Treating generic subdomains such as auth as core wastes effort, and treating the real differentiator as generic hands it to a vendor.",
+              "realWorldExample": "Evans' chapter on distillation defines the core domain; companies routinely buy identity (Auth0, Okta) and payments (Stripe, Adyen) as generic subdomains while building pricing or matching in-house.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.1.3.modifiability-measurement"
+                "topic.2.1.ubiquitous-language"
               ]
             },
             {
-              "topicId": "topic.2.1.shared-database-anti-patterns",
-              "title": "Shared Database Anti-Patterns",
-              "understandSpec": "how shared Database Anti-Patterns works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 40,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "topicId": "topic.2.1.bounded-contexts",
+              "title": "Bounded Contexts",
+              "understandSpec": "A bounded context as the explicit boundary within which one model and its language are consistent, usually owned by one team; finding boundaries from language shifts, differing invariants and change cadence; and why boundaries rarely follow database tables.",
+              "signOffGate": "Split a monolithic e-commerce model in which Product has 60 fields used by catalogue, pricing, inventory and shipping into bounded contexts; for each, list the Product attributes it owns and the identifier the contexts share.",
+              "misconception": "A bounded context is the same thing as a microservice. It is a model boundary; one service can host several small contexts, and one context can span several deployables, though aligning the two is often convenient.",
+              "realWorldExample": "Vaughn Vernon's Implementing Domain-Driven Design follows a SaaS company split into Identity and Access, Collaboration, and Agile Project Management contexts that each model users and roles differently.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.2.1.database-per-service-trade-offs"
+                "topic.2.1.ubiquitous-language"
               ]
             },
             {
-              "topicId": "topic.2.1.cqrs-read-models",
-              "title": "CQRS Read Models",
-              "understandSpec": "how CQRS Read Models works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 40,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "topicId": "topic.2.1.context-maps",
+              "title": "Context Maps and Integration Relationships",
+              "understandSpec": "Mapping relationships between bounded contexts with the DDD patterns (partnership, shared kernel, customer-supplier, conformist, anticorruption layer, open host service with a published language, separate ways), each reflecting a power relationship between teams as much as a technical choice.",
+              "signOffGate": "Draw the context map for an insurer whose claims team depends on a legacy policy system owned by a department that will not change its API; label each relationship and justify where an anticorruption layer is worth its cost.",
+              "misconception": "A context map is a diagram of which service calls which. Its value is recording who adapts to whom; whether a relationship is conformist or customer-supplier decides whose roadmap absorbs each change.",
+              "realWorldExample": "Evans catalogued these relationships in 2003; the DDD Crew's open-source context-mapping cheat sheet and the Context Mapper DSL are common modern tools for drawing and maintaining them.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.2.1.shared-database-anti-patterns"
+                "topic.2.1.bounded-contexts"
               ]
             },
             {
-              "topicId": "topic.2.1.event-sourcing-honestly",
-              "title": "Event Sourcing Honestly",
-              "understandSpec": "how event Sourcing Honestly works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 45,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "topicId": "topic.2.1.anti-corruption-layers",
+              "title": "Anticorruption Layers",
+              "understandSpec": "An anticorruption layer as a translating boundary (facades, adapters, translators) that stops a legacy or third-party model from leaking into your context, the ongoing cost of maintaining the translation, and when conforming to the upstream model is the cheaper choice.",
+              "signOffGate": "Design an anticorruption layer between a new pricing context and a mainframe that encodes discounts as overloaded 3-character codes; specify the translator, its tests, and the behaviour when the mainframe adds a new code.",
+              "misconception": "An anticorruption layer is just an API wrapper. A wrapper that passes the upstream's concepts through unchanged protects nothing; the layer must translate into your model's terms and absorb the upstream's quirks.",
+              "realWorldExample": "Evans introduced the pattern for integrating with legacy systems; AWS Prescriptive Guidance pairs it with strangler fig migrations so new services can call a monolith without adopting its model.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.2.1.cqrs-read-models"
+                "topic.2.1.context-maps"
               ]
             }
           ]
@@ -239,111 +302,64 @@
         {
           "clusterNumber": 2,
           "code": "2.2",
-          "title": "Integration Patterns",
-          "description": "Integration Patterns within Data Architecture: core mechanisms, failure modes, and trade-offs.",
+          "title": "Tactical Design and Discovery",
+          "description": "Model inside one bounded context: entities and value objects, aggregates sized to the invariants they protect, domain events that record what happened, and EventStorming to discover all of these with domain experts.",
           "topics": [
             {
-              "topicId": "topic.2.2.synchronous-vs-asynchronous-apis",
-              "title": "Synchronous vs Asynchronous APIs",
-              "understandSpec": "how synchronous vs Asynchronous APIs works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 30,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "topicId": "topic.2.2.entities-value-objects",
+              "title": "Entities and Value Objects",
+              "understandSpec": "Entities defined by an identity that persists through change versus value objects defined only by their attributes, immutable and replaceable; why money, date ranges and addresses should be value objects with their own validation, and how primitive obsession spreads rules across a codebase.",
+              "signOffGate": "Refactor an Order that stores amount as a float and currency as a string, and a Booking whose date range is validated in three services, into value objects; show where the rules now live and which bugs become unrepresentable.",
+              "misconception": "Anything stored in its own table is an entity. Persistence shape is irrelevant; an address may have its own table and still be a value object, because the domain never cares which address instance it is.",
+              "realWorldExample": "Fowler's Money pattern in Patterns of Enterprise Application Architecture and immutable types such as java.time.LocalDate embody value objects; floating-point money rounding is a classic production bug they prevent.",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.2.1.event-sourcing-honestly"
+                "topic.2.1.ubiquitous-language"
               ]
             },
             {
-              "topicId": "topic.2.2.message-brokers-delivery-semantics",
-              "title": "Message Brokers & Delivery Semantics",
-              "understandSpec": "how message Brokers & Delivery Semantics works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "topicId": "topic.2.2.aggregate-boundaries",
+              "title": "Aggregates and Consistency Boundaries",
+              "understandSpec": "An aggregate as a cluster of objects with one root that enforces invariants transactionally, with Vernon's rules: protect true invariants inside, keep aggregates small, reference other aggregates by identity, and use eventual consistency between them; and how aggregate size drives contention.",
+              "signOffGate": "An Order aggregate contains its Customer and every Product, and checkout fails under load with optimistic-lock conflicts. Identify the true invariants, redraw the aggregate boundaries, and say which rules become eventually consistent.",
+              "misconception": "An aggregate should contain everything related to its root so the whole object graph stays consistent. Large aggregates load and lock too much and conflict constantly; only rules that must hold at commit belong inside.",
+              "realWorldExample": "Vaughn Vernon's three-part essay 'Effective Aggregate Design' sets out the small-aggregate rules, using a Scrum product aggregate holding backlog items, releases and sprints that failed under concurrent edits.",
               "estimatedMinutes": 35,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.2.2.synchronous-vs-asynchronous-apis"
-              ]
-            },
-            {
-              "topicId": "topic.2.2.api-gateway-bff-patterns",
-              "title": "API Gateway & BFF Patterns",
-              "understandSpec": "how API Gateway & BFF Patterns works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 50,
-              "epistemicType": "mechanistic-systems",
+              "epistemicType": "conceptual-framework",
               "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.2.2.message-brokers-delivery-semantics"
+                "topic.2.2.entities-value-objects"
               ]
             },
             {
-              "topicId": "topic.2.2.transactional-outbox",
-              "title": "Transactional Outbox",
-              "understandSpec": "how transactional Outbox works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 30,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "topicId": "topic.2.2.domain-events",
+              "title": "Domain Events",
+              "understandSpec": "Domain events as named facts in the past tense (OrderPlaced, PaymentCaptured) raised by aggregates, used to trigger side effects inside a context and to integrate across contexts; distinguishing internal domain events from public integration events and choosing each one's payload.",
+              "signOffGate": "List the domain events of an order's lifecycle from placement to refund, mark which are published to other contexts, and design the public OrderShipped integration event so shipping internals can change without breaking subscribers.",
+              "misconception": "Domain events are messages on a broker. They are a modelling concept first; many are handled in-process within one transaction, and only a curated subset should be published as integration events.",
+              "realWorldExample": "Domain events were added to DDD practice after Evans' 2003 book; Microsoft's eShopOnContainers reference app separates in-process domain events dispatched via MediatR from integration events on a bus.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.2.2.api-gateway-bff-patterns"
-              ]
-            }
-          ]
-        },
-        {
-          "clusterNumber": 3,
-          "code": "2.3",
-          "title": "Consistency Design",
-          "description": "Consistency Design within Data Architecture: core mechanisms, failure modes, and trade-offs.",
-          "topics": [
-            {
-              "topicId": "topic.2.3.cap-pacelc-reasoning",
-              "title": "CAP & PACELC Reasoning",
-              "understandSpec": "the intuition, formal core, and boundary cases of CAP & PACELC Reasoning",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 40,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.2.2.transactional-outbox"
+                "topic.2.2.aggregate-boundaries"
               ]
             },
             {
-              "topicId": "topic.2.3.strong-vs-eventual-per-data-class",
-              "title": "Strong vs Eventual per Data Class",
-              "understandSpec": "the intuition, formal core, and boundary cases of strong vs Eventual per Data Class",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 40,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.2.2.event-storming",
+              "title": "EventStorming for Discovering Boundaries",
+              "understandSpec": "Running a big-picture EventStorming workshop: domain experts and engineers place domain events on a timeline, add commands, actors, policies and hot spots, then use pivotal events and shifts in language to propose bounded contexts and aggregate candidates.",
+              "signOffGate": "Given 30 domain events from a car-rental workshop, order them on a timeline, mark three pivotal events and two hot spots, and propose the bounded contexts the pivotal events suggest.",
+              "misconception": "EventStorming is a technique for designing event-driven microservices. It is a discovery workshop; its output is shared understanding and candidate boundaries, valid even if the system never uses a broker.",
+              "realWorldExample": "Alberto Brandolini created EventStorming around 2013 and describes it in Introducing EventStorming; teams commonly run it to find bounded contexts before splitting a monolith.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.2.3.cap-pacelc-reasoning"
-              ]
-            },
-            {
-              "topicId": "topic.2.3.crdt-choices",
-              "title": "CRDT Choices",
-              "understandSpec": "the intuition, formal core, and boundary cases of CRDT Choices",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 40,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.2.3.strong-vs-eventual-per-data-class"
-              ]
-            },
-            {
-              "topicId": "topic.2.3.consensus-where-it-pays",
-              "title": "Consensus Where It Pays",
-              "understandSpec": "the intuition, formal core, and boundary cases of consensus Where It Pays",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 45,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.2.3.crdt-choices"
+                "topic.2.2.domain-events",
+                "topic.2.1.bounded-contexts"
               ]
             }
           ]
@@ -352,61 +368,84 @@
     },
     {
       "tierNumber": 3,
-      "title": "Resilience & Scale",
-      "description": "Tier 3 of Software Architecture Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Distribution: Monoliths, Services and Events",
+      "description": "Decides how many deployables to have and how they talk: the monolith-to-microservices spectrum, synchronous and event-driven integration, and the workflow patterns (sagas, CQRS, event sourcing) that distribution forces on you.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "3.1",
-          "title": "Failure Design",
-          "description": "Failure Design within Resilience & Scale: core mechanisms, failure modes, and trade-offs.",
+          "title": "Monolith, Modular Monolith or Microservices",
+          "description": "Choose deployment granularity from team count, change patterns and operational maturity, and recognise the costs that appear only once a network sits between modules.",
           "topics": [
             {
-              "topicId": "topic.3.1.timeouts-retries-backoff",
-              "title": "Timeouts, Retries & Backoff",
-              "understandSpec": "how timeouts, Retries & Backoff works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 55,
-              "epistemicType": "mechanistic-systems",
+              "topicId": "topic.3.1.monolith-modular-monolith-microservices",
+              "title": "Choosing Deployment Granularity",
+              "understandSpec": "The real trade-offs between a monolith, a modular monolith and microservices: independent deployment, scaling and team autonomy against network failures, distributed data, operational overhead and harder cross-boundary refactoring, and why team count usually decides more than load.",
+              "signOffGate": "For a 6-engineer startup, a 120-engineer marketplace with a 40-minute monolith build, and a regulated bank with batch workloads, recommend a granularity, list the evidence that would change your mind, and name the first boundary to cut.",
+              "misconception": "Microservices are needed to scale. A monolith scales horizontally behind a load balancer; microservices mainly scale the number of teams that can deploy independently, at a significant operational cost.",
+              "realWorldExample": "Amazon Prime Video's 2023 post described moving a monitoring pipeline from distributed serverless components into a single process and cutting its infrastructure cost by over 90%; Stack Overflow long ran on a small monolithic fleet.",
+              "estimatedMinutes": 35,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.1.bounded-contexts"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.modular-monolith",
+              "title": "The Modular Monolith",
+              "understandSpec": "One deployable divided into modules aligned with bounded contexts, each with a public API, private internals and its own tables, communicating through interfaces or in-process events, so boundaries are enforced and later extractable without paying network costs up front.",
+              "signOffGate": "Plan the modularisation of a Rails or Spring monolith with 900 models: choose the first three modules, define their public interfaces, decide how to split shared tables, and pick the tool and metric for tracking boundary violations.",
+              "misconception": "A modular monolith is only a halfway house on the road to microservices. Many organisations keep it as the end state, because it gives clear ownership without distributed failure modes.",
+              "realWorldExample": "Shopify describes its core as a modular monolith and built Packwerk to track dependency and privacy violations between packages; Spring Modulith supports the same structure for Spring Boot applications.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.1.monolith-modular-monolith-microservices",
+                "topic.1.1.package-module-boundaries"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.microservice-prerequisites",
+              "title": "Microservice Prerequisites and Operational Cost",
+              "understandSpec": "The capabilities a team needs before splitting services pays off (rapid provisioning, monitoring and tracing, automated deployment, on-call ownership, a platform for repeated concerns such as templates, discovery and secrets) and estimating the per-service operational tax.",
+              "signOffGate": "Audit an organisation planning to split a monolith into 30 services while deploying weekly by hand with no tracing; rank the missing prerequisites and estimate the on-call and platform staffing the split implies.",
+              "misconception": "Microservices let every team move faster from day one. Without automated deploys, observability and a platform, each new service adds manual work and debugging becomes cross-team archaeology.",
+              "realWorldExample": "Martin Fowler's 2014 'MicroservicePrerequisites' names rapid provisioning, basic monitoring and rapid application deployment; Netflix and Uber built substantial internal platforms to make hundreds of services operable.",
+              "estimatedMinutes": 25,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "none-calm-reader",
+              "prerequisiteTopicIds": [
+                "topic.3.1.monolith-modular-monolith-microservices"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.distributed-monolith",
+              "title": "The Distributed Monolith",
+              "understandSpec": "The anti-pattern where services must deploy together, share a database or call each other in long synchronous chains, giving microservices' costs without their independence; detecting it from lockstep releases, shared schemas and availability that multiplies down call chains.",
+              "signOffGate": "A release log shows 7 of 9 services always deploying together, and one request path makes 6 synchronous hops at 99.9% each. Diagnose the coupling, compute the path's availability, and propose two merges or boundary changes.",
+              "misconception": "Splitting code into separate repositories and deployables decouples it. If services share tables, events with internal shapes or synchronous call chains, the coupling remains and every change still crosses teams.",
+              "realWorldExample": "Segment's 2018 post 'Goodbye Microservices' describes consolidating over 140 per-destination services, which shared libraries and had to be updated together, back into a single service to regain velocity.",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
               "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.2.3.consensus-where-it-pays"
+                "topic.3.1.microservice-prerequisites"
               ]
             },
             {
-              "topicId": "topic.3.1.circuit-breakers-bulkheads",
-              "title": "Circuit Breakers & Bulkheads",
-              "understandSpec": "how circuit Breakers & Bulkheads works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 45,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "topicId": "topic.3.1.database-per-service-trade-offs",
+              "title": "Data Ownership and Database per Service",
+              "understandSpec": "Why each service should own its data and expose it only through its API, what that costs (no cross-service joins or transactions, duplicated reference data, reporting via a separate pipeline), and intermediate steps such as schema-per-service on a shared server.",
+              "signOffGate": "Three services read and write the same customers table. Plan the ownership transfer to a Customer service: the API or events others will use, where reporting queries move, and a step order that avoids a big-bang cutover.",
+              "misconception": "Sharing a database between services is fine if each touches only its own tables. Once one service reads another's tables, that schema becomes a public API nobody can change without coordinating every reader.",
+              "realWorldExample": "Amazon's early-2000s API mandate, as recounted in Steve Yegge's widely circulated 2011 memo, required teams to expose data only through service interfaces, with no direct reads of another team's data store.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.3.1.timeouts-retries-backoff"
-              ]
-            },
-            {
-              "topicId": "topic.3.1.backpressure-load-shedding",
-              "title": "Backpressure & Load Shedding",
-              "understandSpec": "how backpressure & Load Shedding works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 50,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.3.1.circuit-breakers-bulkheads"
-              ]
-            },
-            {
-              "topicId": "topic.3.1.graceful-degradation-design",
-              "title": "Graceful Degradation Design",
-              "understandSpec": "how graceful Degradation Design works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 55,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.3.1.backpressure-load-shedding"
+                "topic.3.1.distributed-monolith"
               ]
             }
           ]
@@ -414,55 +453,77 @@
         {
           "clusterNumber": 2,
           "code": "3.2",
-          "title": "Scaling Patterns",
-          "description": "Scaling Patterns within Resilience & Scale: core mechanisms, failure modes, and trade-offs.",
+          "title": "Integration and Event-Driven Architecture",
+          "description": "Pick how services communicate and what that does to coupling: synchronous calls versus messages, the different things people mean by event-driven, broker semantics, reliable publishing and edge APIs.",
           "topics": [
             {
-              "topicId": "topic.3.2.stateless-tier-scaling",
-              "title": "Stateless Tier Scaling",
-              "understandSpec": "how stateless Tier Scaling works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 50,
+              "topicId": "topic.3.2.synchronous-vs-asynchronous-integration",
+              "title": "Synchronous and Asynchronous Integration",
+              "understandSpec": "Temporal coupling in request/response calls (both sides must be up and fast) versus messaging (the sender continues, the receiver catches up), how availability composes down synchronous chains, and the costs of asynchrony: eventual consistency, harder debugging and pending states users can see.",
+              "signOffGate": "An order flow calls payment, inventory, fraud and email synchronously. Compute end-to-end availability at 99.9% each, decide which calls must stay synchronous for the user's response, and redesign the rest as messages.",
+              "misconception": "Making a call asynchronous removes the dependency. The dependency remains but moves in time, so failures surface later as stuck or inconsistent state that needs monitoring, retries and compensation.",
+              "realWorldExample": "Large retailers confirm an order immediately and report payment and fulfilment outcomes later by email, a visible example of moving work out of the synchronous path; ride-hailing and food-delivery flows work the same way.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.1.distributed-monolith"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.event-driven-styles",
+              "title": "Event Notification, State Transfer and Event Sourcing",
+              "understandSpec": "Distinguishing patterns all called event-driven: event notification (thin event, consumers call back for data), event-carried state transfer (fat event, consumers keep a local copy), event sourcing (events are the system of record) and CQRS, with the coupling and consistency each creates.",
+              "signOffGate": "Design CustomerAddressChanged twice, as a thin notification and as carried state, and for each analyse the load on the Customer service, staleness at consumers, and what breaks when the address schema changes.",
+              "misconception": "Event-driven automatically means loosely coupled. Fat events couple consumers to the producer's schema, thin events create callback load, and flows spread across many services become hard to follow end to end.",
+              "realWorldExample": "Martin Fowler's 2017 talk and article 'What do you mean by \"Event-Driven\"?' separated these four patterns after seeing teams use the term for very different designs.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.2.synchronous-vs-asynchronous-integration"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.message-brokers-delivery-semantics",
+              "title": "Logs versus Queues: Broker Semantics",
+              "understandSpec": "Log-based brokers (Kafka, Pulsar) with retained, partitioned, replayable streams and per-partition ordering versus queue brokers (RabbitMQ, SQS) with per-message acknowledgement and competing consumers; delivery guarantees, partition keys for ordering, and the consequences for replay and consumer scaling.",
+              "signOffGate": "Choose a broker and partitioning for order status changes needing per-order ordering, image thumbnail jobs, and an audit stream that new services must replay from the start; state the delivery guarantee each consumer must handle.",
+              "misconception": "Kafka guarantees global message ordering. Ordering holds only within a partition; events for one order stay ordered only if they share a partition key, and adding partitions remaps keys.",
+              "realWorldExample": "LinkedIn built Kafka (open-sourced in 2011) as a distributed commit log for activity data; its exactly-once semantics cover Kafka-to-Kafka transactional processing, not arbitrary external side effects.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.2.event-driven-styles"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.transactional-outbox",
+              "title": "Transactional Outbox and Change Data Capture",
+              "understandSpec": "Why a service cannot atomically update its database and publish to a broker, how a transactional outbox (event row committed with the state change, relayed later) or log-based change data capture solves it, and the architectural result: consumers receive at-least-once, per-aggregate-ordered events.",
+              "signOffGate": "Compare an outbox-table relay with Debezium tailing the orders table directly: for each, state what the published event contract is coupled to, the ordering guarantee, and what happens when the orders schema changes.",
+              "misconception": "Change data capture on internal tables gives a free event stream. Publishing raw row changes turns the service's internal schema into a contract; an outbox lets the service publish deliberately designed events instead.",
+              "realWorldExample": "Debezium supports both raw table capture and an outbox event router; Chris Richardson's microservices.io catalogues transactional outbox, polling publisher and transaction log tailing as related patterns.",
+              "estimatedMinutes": 25,
               "epistemicType": "mechanistic-systems",
               "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.3.1.graceful-degradation-design"
+                "topic.3.2.message-brokers-delivery-semantics"
               ]
             },
             {
-              "topicId": "topic.3.2.sharding-partition-keys",
-              "title": "Sharding & Partition Keys",
-              "understandSpec": "how sharding & Partition Keys works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 50,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "topicId": "topic.3.2.api-gateway-bff-patterns",
+              "title": "API Gateways and Backends for Frontends",
+              "understandSpec": "An API gateway as the edge for routing, authentication, rate limiting and TLS, versus a backend for frontend that aggregates and shapes data for one client type; and the failure where business logic accumulates in a shared gateway, recreating a monolith that every team must change.",
+              "signOffGate": "A mobile app makes 11 calls to render its home screen over a slow network. Design a BFF for it, decide which cross-cutting concerns stay in the gateway, and state who owns the BFF and why.",
+              "misconception": "One API gateway should serve every client through one aggregated API. A shared aggregation layer becomes a bottleneck no team owns; separate BFFs let each client team shape its own API.",
+              "realWorldExample": "Sam Newman's 2015 article named the backend-for-frontend pattern, drawing on SoundCloud's move off its monolith; Netflix's API layer let device teams write their own server-side adapters for the same reason.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.3.2.stateless-tier-scaling"
-              ]
-            },
-            {
-              "topicId": "topic.3.2.read-scaling-caching-layers",
-              "title": "Read Scaling & Caching Layers",
-              "understandSpec": "how read Scaling & Caching Layers works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 55,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.3.2.sharding-partition-keys"
-              ]
-            },
-            {
-              "topicId": "topic.3.2.multi-region-active-passive",
-              "title": "Multi-Region Active-Passive",
-              "understandSpec": "how multi-Region Active-Passive works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 55,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.3.2.read-scaling-caching-layers"
+                "topic.3.2.synchronous-vs-asynchronous-integration"
               ]
             }
           ]
@@ -470,55 +531,64 @@
         {
           "clusterNumber": 3,
           "code": "3.3",
-          "title": "Evolutionary Architecture",
-          "description": "Evolutionary Architecture within Resilience & Scale: core mechanisms, failure modes, and trade-offs.",
+          "title": "Sagas, CQRS and Event Sourcing",
+          "description": "Coordinate work that spans services without distributed transactions, and judge when separating reads from writes, or storing events as the source of truth, pays for its considerable complexity.",
           "topics": [
             {
-              "topicId": "topic.3.3.fitness-functions",
-              "title": "Fitness Functions",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for fitness Functions",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 45,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "topicId": "topic.3.3.sagas-choreography-orchestration",
+              "title": "Sagas: Choreography versus Orchestration",
+              "understandSpec": "A saga as a sequence of local transactions with compensating actions in place of a distributed transaction; choreography (each service reacts to events) versus orchestration (a coordinator issues commands), trading decentralisation against visibility of the overall process and cyclic event dependencies.",
+              "signOffGate": "Sketch a trip-booking saga (flight, hotel, car, payment) both ways; trace the run where no car is available, list each compensating step in order, and argue which style you would ship and why.",
+              "misconception": "Choreography is always better because there is no central point of failure. With many steps the process exists only implicitly across services, making it hard to see state, change the order or debug stuck instances.",
+              "realWorldExample": "Garcia-Molina and Salem introduced sagas in 1987 for long-lived database transactions; Uber's Cadence and its successor Temporal are widely used engines for orchestrated workflows.",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.3.2.multi-region-active-passive"
+                "topic.3.2.transactional-outbox"
               ]
             },
             {
-              "topicId": "topic.3.3.canary-shadow-releases",
-              "title": "Canary & Shadow Releases",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for canary & Shadow Releases",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 45,
+              "topicId": "topic.3.3.compensation-design",
+              "title": "Compensating Actions and Pivot Transactions",
+              "understandSpec": "Designing compensations as semantic undos (refund rather than delete) that may themselves fail, ordering steps so compensatable ones precede the pivot transaction and only retriable ones follow it, and countering isolation anomalies such as other sagas reading in-flight state.",
+              "signOffGate": "Order the steps of a loan disbursement saga (credit check, reserve funds, sign contract, transfer money, send notification) into compensatable, pivot and retriable groups, and design a countermeasure for another saga reading the reserved funds.",
+              "misconception": "A compensating action restores the system exactly to its prior state. Sent emails, charged cards and stock already seen by others cannot be unsent; compensation is a new business action that offsets the effect.",
+              "realWorldExample": "Chris Richardson's Microservices Patterns classifies saga steps as compensatable, pivot and retriable and lists countermeasures such as semantic locks; airline cancellation fees are compensations with a real business cost.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.3.sagas-choreography-orchestration"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.cqrs-read-models",
+              "title": "CQRS and Read Models",
+              "understandSpec": "Separating the write model that enforces invariants from read models shaped for queries and kept current by events or change data capture; what it buys (independent scaling and per-query schemas) and what it costs (lag between write and read, more moving parts, rebuild tooling).",
+              "signOffGate": "A dashboard query joins 7 tables and times out. Design a read model fed by order events, state the staleness users see right after placing an order, and design the UI's handling of that read-your-own-writes gap.",
+              "misconception": "CQRS requires event sourcing and separate databases. It only separates read and write models; it can run on one database with a denormalised view, and most systems using it do not event-source.",
+              "realWorldExample": "Greg Young coined CQRS from Bertrand Meyer's command-query separation principle; an Elasticsearch index fed from a primary database is a widely deployed read model, usually without the CQRS label.",
+              "estimatedMinutes": 30,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.3.3.fitness-functions"
+                "topic.2.2.domain-events",
+                "topic.3.2.transactional-outbox"
               ]
             },
             {
-              "topicId": "topic.3.3.backward-compatibility-discipline",
-              "title": "Backward Compatibility Discipline",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for backward Compatibility Discipline",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 55,
+              "topicId": "topic.3.3.event-sourcing-honestly",
+              "title": "Event Sourcing: Benefits and Hidden Costs",
+              "understandSpec": "Storing every state change as an immutable event and deriving current state by replay or snapshots; the gains (complete audit, temporal queries, new projections from history) and the costs: event schema evolution and upcasting, erasure obligations under GDPR, projection rebuild time and a steep learning curve.",
+              "signOffGate": "Evaluate event sourcing for a bank ledger and for a user profile service and decide for each; for the ledger, design snapshotting, one upcaster for a changed event, and erasure of a customer's personal data.",
+              "misconception": "Event sourcing is just keeping an audit log. An audit log sits beside the state; in event sourcing the events are the state, so every event version ever written must stay readable for the life of the stream.",
+              "realWorldExample": "Accounting ledgers are the classic natural fit; EventStoreDB and Axon are dedicated event stores, and crypto-shredding (deleting a per-subject encryption key) is the usual answer to GDPR erasure in immutable streams.",
+              "estimatedMinutes": 35,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.3.3.canary-shadow-releases"
-              ]
-            },
-            {
-              "topicId": "topic.3.3.decommissioning-legacy-safely",
-              "title": "Decommissioning Legacy Safely",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for decommissioning Legacy Safely",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 45,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.3.3.backward-compatibility-discipline"
+                "topic.3.3.cqrs-read-models"
               ]
             }
           ]
@@ -527,61 +597,70 @@
     },
     {
       "tierNumber": 4,
-      "title": "Architecture in Practice",
-      "description": "Tier 4 of Software Architecture Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Quality Attributes, Contracts and Decisions",
+      "description": "Makes architecture decisions explicit and testable: quality attributes as measurable scenarios, trade-off analysis, contracts that evolve without breaking consumers, and decision records that explain the system to successors.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "4.1",
-          "title": "Deployment Architecture",
-          "description": "Deployment Architecture within Architecture in Practice: core mechanisms, failure modes, and trade-offs.",
+          "title": "Quality Attributes and Trade-offs",
+          "description": "Turn vague goals such as scalable or highly available into measurable scenarios, compose availability across dependencies, and analyse how one design choice moves several attributes at once.",
           "topics": [
             {
-              "topicId": "topic.4.1.immutable-infrastructure",
-              "title": "Immutable Infrastructure",
-              "understandSpec": "the idiomatic pattern for immutable Infrastructure, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 50,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
+              "topicId": "topic.4.1.quality-attribute-scenarios",
+              "title": "Quality Attribute Scenarios",
+              "understandSpec": "Specifying quality requirements as six-part scenarios (source, stimulus, artifact, environment, response, response measure) so that 'the system must be scalable' becomes testable, and building a utility tree that ranks scenarios by business value and architectural difficulty.",
+              "signOffGate": "Rewrite 'the platform must be highly available, fast and easy to change' as three six-part scenarios for a ticketing site during a major on-sale, and rank them in a utility tree by importance and difficulty (H/M/L each).",
+              "misconception": "Quality attributes can be stated as adjectives in a requirements document. Without a stimulus and a response measure they cannot be designed for, tested or traded against each other.",
+              "realWorldExample": "Bass, Clements and Kazman's Software Architecture in Practice, from the SEI, defines the six-part scenario; ISO/IEC 25010 is the standard catalogue of software product quality characteristics.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "none-calm-reader",
               "prerequisiteTopicIds": [
-                "topic.3.3.decommissioning-legacy-safely"
+                "topic.3.1.monolith-modular-monolith-microservices"
               ]
             },
             {
-              "topicId": "topic.4.1.blue-green-canary-deploys",
-              "title": "Blue-Green & Canary Deploys",
-              "understandSpec": "the idiomatic pattern for blue-Green & Canary Deploys, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 70,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
+              "topicId": "topic.4.1.availability-composition",
+              "title": "Composing Availability Across Dependencies",
+              "understandSpec": "How availability multiplies across serial dependencies (three 99.9% services give about 99.7%) and improves with redundancy (1 - (1 - a)^n for independent replicas), why correlated failures break the independence assumption, and how this bounds the SLO a service can honestly promise.",
+              "signOffGate": "A checkout path depends serially on gateway, auth, cart and pricing at 99.95% each, plus payments deployed as two independent replicas at 99.5% each. Compute end-to-end availability and decide which change improves it most.",
+              "misconception": "Redundancy multiplies nines, so two 99% replicas always give 99.99%. That holds only for independent failures; shared deploys, configuration, regions and dependencies correlate failures and shrink the gain.",
+              "realWorldExample": "The December 2021 AWS us-east-1 outage disrupted services that were redundant across instances but shared regional infrastructure, a textbook correlated failure; the Google SRE book works through the same dependency arithmetic.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.4.1.immutable-infrastructure"
+                "topic.4.1.quality-attribute-scenarios"
               ]
             },
             {
-              "topicId": "topic.4.1.feature-flag-architecture",
-              "title": "Feature Flag Architecture",
-              "understandSpec": "the idiomatic pattern for feature Flag Architecture, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 65,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
+              "topicId": "topic.4.1.cap-pacelc-reasoning",
+              "title": "CAP and PACELC as Design Constraints",
+              "understandSpec": "What the CAP theorem actually states (during a network partition a replicated store must choose between linearizable consistency and availability), why it is not 'pick two of three', and how PACELC adds the everyday latency-versus-consistency choice when there is no partition.",
+              "signOffGate": "For a 5-node majority-quorum cluster, compute how many nodes can be cut off while writes stay linearizable; then classify a cart, an account balance, a username registry and a social feed by the consistency each needs during and outside partitions.",
+              "misconception": "Systems pick two of consistency, availability and partition tolerance. Partitions are not optional in a distributed system; the only choice is how to behave during one, and most of the time the real trade-off is latency.",
+              "realWorldExample": "Brewer's 2000 conjecture was proved by Gilbert and Lynch in 2002; Abadi's PACELC (2012) classes Dynamo-style stores such as Cassandra as PA/EL, and Amazon's Dynamo paper chose availability for shopping carts.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.4.1.blue-green-canary-deploys"
-              ]
+                "topic.4.1.availability-composition"
+              ],
+              "calculator": "quorum"
             },
             {
-              "topicId": "topic.4.1.observability-by-design",
-              "title": "Observability by Design",
-              "understandSpec": "the idiomatic pattern for observability by Design, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 65,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
+              "topicId": "topic.4.1.trade-off-analysis-atam-style",
+              "title": "Trade-off Analysis with ATAM",
+              "understandSpec": "Running an ATAM-style evaluation: present business drivers and the architecture, build the utility tree, analyse architectural approaches against top scenarios, and record sensitivity points, trade-off points, risks and non-risks, so trade-offs are argued from scenarios rather than preferences.",
+              "signOffGate": "For a proposal to add a read-through cache in front of the pricing service, identify one sensitivity point, one trade-off point between latency and consistency, two risks and one non-risk, each tied to a named scenario.",
+              "misconception": "Architecture evaluation means a review board approving or rejecting a design. ATAM's output is a list of risks and trade-offs tied to scenarios; it informs the decision rather than grading the architect.",
+              "realWorldExample": "The Architecture Tradeoff Analysis Method was developed at Carnegie Mellon's Software Engineering Institute; lighter variants such as lightweight ATAM and risk-storming workshops are common in industry.",
+              "estimatedMinutes": 35,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.1.feature-flag-architecture"
+                "topic.4.1.quality-attribute-scenarios"
               ]
             }
           ]
@@ -589,55 +668,63 @@
         {
           "clusterNumber": 2,
           "code": "4.2",
-          "title": "Team Topologies",
-          "description": "Team Topologies within Architecture in Practice: core mechanisms, failure modes, and trade-offs.",
+          "title": "API and Contract Evolution",
+          "description": "Change interfaces between teams without lockstep releases: precise compatibility rules, schema evolution in binary formats, consumer-driven contracts, and versioning policies with real deprecation.",
           "topics": [
             {
-              "topicId": "topic.4.2.team-types-interaction-modes",
-              "title": "Team Types & Interaction Modes",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for team Types & Interaction Modes",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 60,
+              "topicId": "topic.4.2.tolerant-reader-compatibility",
+              "title": "Backward, Forward and Full Compatibility",
+              "understandSpec": "Defining compatibility precisely (backward: new readers handle old data; forward: old readers handle new data), why both matter during rolling deploys and replay of stored events, the tolerant reader pattern, and Hyrum's law: every observable behaviour eventually becomes someone's dependency.",
+              "signOffGate": "For a JSON event consumed by five services, classify six changes (add optional field, remove field, rename field, add enum value, seconds to milliseconds, reorder an array) as backward, forward, both or breaking, and name the consumer behaviour that makes each safe.",
+              "misconception": "If the new schema still validates, the change is compatible. Semantic changes such as units, the meaning of null or the order of a list break consumers without altering the schema at all.",
+              "realWorldExample": "Hyrum Wright formulated Hyrum's law from Google's experience with large-scale API migrations; Martin Fowler's Tolerant Reader article describes consumers that ignore unknown fields and read only what they need.",
+              "estimatedMinutes": 30,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.1.observability-by-design"
+                "topic.3.2.event-driven-styles"
               ]
             },
             {
-              "topicId": "topic.4.2.platform-teams-internal",
-              "title": "Platform Teams Internal",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for platform Teams Internal",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 70,
+              "topicId": "topic.4.2.schema-evolution-protobuf-avro",
+              "title": "Schema Evolution with Protobuf, Avro and a Registry",
+              "understandSpec": "How Protobuf stays compatible through field numbers and reserved tags, how Avro resolves writer and reader schemas using defaults, and how a schema registry enforces BACKWARD, FORWARD or FULL compatibility at publish time for event streams.",
+              "signOffGate": "Evolve an Avro OrderPlaced schema by adding a currency field and removing a coupon field; state which change needs a default for BACKWARD compatibility, what the registry would reject, and the Protobuf equivalent using reserved.",
+              "misconception": "Removing a Protobuf field is safe once nobody reads it. Its number must also be reserved for good; if a later field reuses the number, old data and old clients decode the stale values into the new field.",
+              "realWorldExample": "Confluent Schema Registry defaults to BACKWARD compatibility per subject, and Google's Protocol Buffers documentation instructs authors to reserve the numbers and names of deleted fields.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.4.2.tolerant-reader-compatibility"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.consumer-driven-contracts",
+              "title": "Consumer-Driven Contracts Between Teams",
+              "understandSpec": "Using consumer-driven contracts as the agreement between teams: consumers declare exactly what they depend on, providers verify every contract in CI, and a broker tells each team whether a version is safe to deploy, replacing shared end-to-end environments as the integration gate.",
+              "signOffGate": "Design the contract-testing workflow for 12 services owned by 5 teams: where contracts live, when verification runs, how can-i-deploy gates production, and how a provider learns that it may delete a field.",
+              "misconception": "Contract tests make providers subordinate to their consumers. Contracts reveal which fields are actually used, so providers can remove unused ones with confidence; negotiating real changes still happens between teams.",
+              "realWorldExample": "Ian Robinson's 2006 article 'Consumer-Driven Contracts: A Service Evolution Pattern' on martinfowler.com introduced the idea; Pact and the Pact Broker implement it at many organisations.",
+              "estimatedMinutes": 25,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.4.2.team-types-interaction-modes"
+                "topic.4.2.tolerant-reader-compatibility"
               ]
             },
             {
-              "topicId": "topic.4.2.architecture-guilds",
-              "title": "Architecture Guilds",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for architecture Guilds",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 75,
+              "topicId": "topic.4.2.versioning-deprecation-policy",
+              "title": "Versioning Strategy and Deprecation Policy",
+              "understandSpec": "Choosing between never-break (additive evolution only), versioned endpoints, and date-pinned versions with server-side transformation; publishing a deprecation policy backed by telemetry on who still calls old versions; and handling the long tail of consumers who never migrate.",
+              "signOffGate": "Write a deprecation policy for a public API with 3,000 integrators: support window, communication channels, telemetry, brownouts before removal, and the escalation for the last 50 heavy users still on the old version.",
+              "misconception": "Announcing a deprecation date is enough for clients to migrate. Many integrators never read announcements; usage telemetry, direct contact and scheduled brownouts are what move the long tail.",
+              "realWorldExample": "Stripe pins accounts to dated versions and transforms responses server-side; GitHub runs scheduled brownouts before removing deprecated features; Google's AIP-180 and AIP-185 set compatibility and versioning rules.",
+              "estimatedMinutes": 25,
               "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "recommendedWidget": "none-calm-reader",
               "prerequisiteTopicIds": [
-                "topic.4.2.platform-teams-internal"
-              ]
-            },
-            {
-              "topicId": "topic.4.2.decision-escalation-paths",
-              "title": "Decision Escalation Paths",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for decision Escalation Paths",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 55,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.4.2.architecture-guilds"
+                "topic.4.2.consumer-driven-contracts"
               ]
             }
           ]
@@ -645,61 +732,207 @@
         {
           "clusterNumber": 3,
           "code": "4.3",
-          "title": "Case Studies",
-          "description": "Case Studies within Architecture in Practice: core mechanisms, failure modes, and trade-offs.",
+          "title": "Recording and Communicating Decisions",
+          "description": "Leave a trail that explains why the system looks the way it does: architecture decision records, diagrams at the right level of abstraction, and judging which decisions deserve slow deliberation.",
           "topics": [
             {
-              "topicId": "topic.4.3.monolith-to-services-case",
-              "title": "Monolith-to-Services Case",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for monolith-to-Services Case",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 55,
+              "topicId": "topic.4.3.adr-writing-review",
+              "title": "Architecture Decision Records",
+              "understandSpec": "Recording significant decisions as short, immutable documents (title, status, context, decision, consequences) kept next to the code, superseding rather than editing them, and deciding what is architecturally significant: costly to reverse, cross-team, or shaping quality attributes.",
+              "signOffGate": "Write an ADR choosing Postgres over DynamoDB for an order service, with two rejected options and their trade-offs, then write the follow-up ADR that partially supersedes it when a high-write events table moves to Kafka.",
+              "misconception": "ADRs are design documents written before work starts and updated as plans change. An ADR captures one decision in its context at the time; changing course means a new ADR that supersedes it, preserving the history.",
+              "realWorldExample": "Michael Nygard's 2011 post 'Documenting Architecture Decisions' defined the format; adr-tools and the MADR template are widely used, and the Thoughtworks Technology Radar placed lightweight ADRs in its Adopt ring.",
+              "estimatedMinutes": 25,
               "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "recommendedWidget": "none-calm-reader",
               "prerequisiteTopicIds": [
-                "topic.4.2.decision-escalation-paths"
+                "topic.4.1.trade-off-analysis-atam-style"
               ]
             },
             {
-              "topicId": "topic.4.3.event-driven-redesign-case",
-              "title": "Event-Driven Redesign Case",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for event-Driven Redesign Case",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 65,
+              "topicId": "topic.4.3.c4-model-diagrams",
+              "title": "C4 Diagrams: Context, Containers, Components",
+              "understandSpec": "Describing a system at four zoom levels (system context, containers, components, code) with consistent notation, choosing the level that suits each audience, and keeping diagrams honest by generating them from a model (diagrams as code) instead of hand-drawn boxes that drift.",
+              "signOffGate": "Draw the system context and container diagrams for a ride-hailing backend with rider and driver apps, a payments provider and a maps API; label every arrow with protocol and purpose, and state which audience each diagram serves.",
+              "misconception": "One detailed diagram showing every service and queue documents the architecture best. Mixing abstraction levels makes a diagram unreadable for every audience; separate zoom levels let each reader find their answer.",
+              "realWorldExample": "Simon Brown created the C4 model and the Structurizr tooling for diagrams as code; PlantUML and Mermaid both ship C4 extensions used in many internal architecture repositories.",
+              "estimatedMinutes": 25,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.4.3.monolith-to-services-case"
+                "topic.4.3.adr-writing-review"
               ]
             },
             {
-              "topicId": "topic.4.3.multi-region-failover-case",
-              "title": "Multi-Region Failover Case",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for multi-Region Failover Case",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 70,
+              "topicId": "topic.4.3.reversibility-last-responsible-moment",
+              "title": "Reversible Decisions and the Last Responsible Moment",
+              "understandSpec": "Classifying decisions as one-way doors (data stores, public APIs, language) or two-way doors (cheap to undo), spending analysis in proportion, deferring irreversible choices until the cost of delay exceeds the value of more information, and designing to make choices reversible.",
+              "signOffGate": "Classify eight decisions for a new product (primary database, web framework, cloud provider, public URL scheme, internal queue library, monorepo, logging vendor, event schema format) as one-way or two-way, and make two one-way ones cheaper to reverse.",
+              "misconception": "Good architects make all the big decisions up front. Early decisions are made with the least information; the skill is spotting which are expensive to reverse and keeping the rest open or cheap to change.",
+              "realWorldExample": "Jeff Bezos's 2015 Amazon shareholder letter separates Type 1 (one-way door) from Type 2 decisions; the 'last responsible moment' comes from Mary and Tom Poppendieck's Lean Software Development.",
+              "estimatedMinutes": 25,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.3.event-driven-redesign-case"
+                "topic.4.3.adr-writing-review"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 5,
+      "title": "Evolving Systems and Organisations",
+      "description": "Keeps architecture healthy over years: automated fitness functions, incremental migration away from legacy systems, and aligning team structure with the architecture you want, since the organisation shapes the system either way.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "5.1",
+          "title": "Evolutionary Architecture and Migration",
+          "description": "Change a running system's structure incrementally and safely: guard characteristics with fitness functions, replace legacy behind an interception layer, swap implementations behind abstractions, and verify new code against old before cutover.",
+          "topics": [
+            {
+              "topicId": "topic.5.1.fitness-functions",
+              "title": "Architectural Fitness Functions",
+              "understandSpec": "Fitness functions as automated, objective checks of an architectural characteristic (dependency rules, latency budgets, coupling trends, security scans, independent deployability), run in CI or continuously in production, so the architecture is protected by tests and not by review alone.",
+              "signOffGate": "Specify four fitness functions for a modular monolith heading towards service extraction (one structural, one performance, one for data ownership, one for deploy independence), giving each a threshold and where it runs.",
+              "misconception": "Fitness functions are just more unit tests. They check system-wide characteristics such as dependency structure, latency or coupling trends, and some run in production; their subject is the architecture, not one function.",
+              "realWorldExample": "Building Evolutionary Architectures by Ford, Parsons and Kua introduced the term; ArchUnit rules, Packwerk checks and performance budgets enforced in CI are common implementations.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.1.package-module-boundaries",
+                "topic.4.1.quality-attribute-scenarios"
               ]
             },
             {
-              "topicId": "topic.4.3.architecture-review-board-case",
-              "title": "Architecture Review Board Case",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for architecture Review Board Case",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 60,
+              "topicId": "topic.5.1.strangler-fig-migration",
+              "title": "Strangler Fig Migration",
+              "understandSpec": "Replacing a legacy system incrementally by putting an interception layer (proxy, gateway or event router) in front of it, moving one capability at a time to new code and retiring the old parts instead of a big-bang rewrite; and the hard part, migrating data and shared state alongside behaviour.",
+              "signOffGate": "Plan the strangler migration of a monolithic insurance quoting system: choose the interception point, the first capability to move and why, how data stays synchronised during the transition, and the criteria for removing the old path.",
+              "misconception": "A strangler fig migration is quick because you only rewrite pieces. It usually takes years with two systems running side by side; teams that do not budget for the long middle period stall half-migrated.",
+              "realWorldExample": "Martin Fowler named the pattern in 2004 after strangler fig trees; Netscape's ground-up rewrite, which Joel Spolsky called 'the single worst strategic mistake', is the cautionary big-bang counterexample.",
+              "estimatedMinutes": 35,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.1.anti-corruption-layers",
+                "topic.5.1.fitness-functions"
+              ]
+            },
+            {
+              "topicId": "topic.5.1.branch-by-abstraction",
+              "title": "Branch by Abstraction",
+              "understandSpec": "Replacing a component deep inside a codebase on trunk: introduce an abstraction over the old implementation, migrate callers to it, build the new implementation behind it with a toggle, switch over, then delete the old code and often the abstraction, all without long-lived branches.",
+              "signOffGate": "Walk through replacing an in-house ORM with a standard one in a 300k-line codebase using branch by abstraction: list each commit-sized step, where the toggle sits, and how you would run both implementations to compare results.",
+              "misconception": "Branch by abstraction needs a version-control branch. The point is to avoid one: all work merges to trunk continuously, and the abstraction plus a toggle take the branch's place.",
+              "realWorldExample": "Paul Hammant named the technique in 2007 and Martin Fowler's article describes it; it is standard practice in trunk-based teams, where long-lived branches are not allowed.",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.5.1.strangler-fig-migration"
+              ]
+            },
+            {
+              "topicId": "topic.5.1.parallel-run-verification",
+              "title": "Parallel Runs, Shadow Traffic and Dark Launches",
+              "understandSpec": "Gaining confidence before cutover by running old and new implementations side by side: shadowing production traffic to the new path, comparing results and recording mismatches, suppressing the candidate's side effects, and deciding when mismatch rates are low enough to switch.",
+              "signOffGate": "Design a parallel run for a rewritten pricing engine: how requests are duplicated, how side effects are suppressed, which mismatches are expected (timestamps, float rounding), and the mismatch threshold and duration required before cutover.",
+              "misconception": "If the new system's tests pass, comparing it with the old one in production is redundant. Production inputs contain cases nobody wrote tests for; diffs against the old system's real outputs find them.",
+              "realWorldExample": "GitHub's open-source Scientist library ran old and new code paths side by side during refactors of permissions and merging, reporting mismatches; Twitter's Diffy compared responses between service versions on shadow traffic.",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.5.1.branch-by-abstraction"
+              ]
+            },
+            {
+              "topicId": "topic.5.1.decommissioning-legacy-safely",
+              "title": "Decommissioning Legacy Safely",
+              "understandSpec": "Finishing a migration: proving nothing still uses the old system through traffic logs, data lineage and dependency scans; scream tests and staged shutdown; archiving data under retention rules; and removing code, infrastructure and runbooks so the old path cannot quietly return.",
+              "signOffGate": "Write the decommissioning plan for a legacy reporting database: how to find every reader (including nightly scripts and spreadsheets), the staged shutdown with a scream test, data retention, and the evidence needed before deletion.",
+              "misconception": "Once traffic reaches zero, the old system can be switched off. Quarterly jobs, year-end reports and disaster-recovery paths may not run for months; removal needs a long observation window and owner sign-off.",
+              "realWorldExample": "Martin Fowler's site hosts a 'Patterns of Legacy Displacement' catalogue covering transitional architecture and retirement; year-end and leap-day batch jobs are the classic readers missed by short observation windows.",
+              "estimatedMinutes": 20,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "none-calm-reader",
+              "prerequisiteTopicIds": [
+                "topic.5.1.parallel-run-verification"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "5.2",
+          "title": "Conway's Law and Team Topologies",
+          "description": "Treat team structure as an architectural input: Conway's law, deliberately shaping teams to get the system you want, team types and interaction modes, and cognitive load as a limit on how much each team can own.",
+          "topics": [
+            {
+              "topicId": "topic.5.2.conways-law",
+              "title": "Conway's Law",
+              "understandSpec": "Conway's observation that systems mirror the communication structures of the organisations that build them, why it holds (interfaces get negotiated where people communicate), reading an architecture's seams from the org chart, and the empirical evidence for this mirroring.",
+              "signOffGate": "Given an org chart with separate frontend, backend and DBA teams and a feature that needs all three, predict the system structure and delivery delays this organisation produces, and identify two coupling problems the architecture will show.",
+              "misconception": "Conway's law is a joke about bureaucracy. It is an empirical regularity: studies of matched open-source and commercial products found module structure tracking team structure, so ignoring it lets the organisation redraw your design.",
+              "realWorldExample": "Melvin Conway's 1968 paper 'How Do Committees Invent?' stated the law; MacCormack, Rusnak and Baldwin's Harvard studies found commercial products more tightly coupled than comparable open-source ones.",
+              "estimatedMinutes": 25,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.1.cohesion-coupling-dependency-direction"
+              ]
+            },
+            {
+              "topicId": "topic.5.2.inverse-conway-maneuver",
+              "title": "The Inverse Conway Manoeuvre",
+              "understandSpec": "Deliberately shaping team boundaries and communication paths to match the architecture you want, before or alongside the technical change; the risks of reorganising without changing the code; and why team-aligned service ownership is a prerequisite for independent deployment.",
+              "signOffGate": "An organisation wants order, catalogue and fulfilment services but has teams organised by technical layer. Propose the new team structure, the order in which people and code move, and the signals that show the manoeuvre is working.",
+              "misconception": "Reorganising teams is a management concern separate from architecture. Team boundaries determine which interfaces get designed carefully; changing the code without changing the teams lets it drift back to the old shape.",
+              "realWorldExample": "Jonny LeRoy and Matt Simons described the manoeuvre in a 2010 Cutter IT Journal article; Amazon's two-pizza teams owning services end to end are the most cited real-world application.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.5.2.conways-law",
+                "topic.2.1.bounded-contexts"
+              ]
+            },
+            {
+              "topicId": "topic.5.2.team-types-interaction-modes",
+              "title": "Team Types and Interaction Modes",
+              "understandSpec": "Team Topologies' four team types (stream-aligned, platform, enabling, complicated-subsystem) and three interaction modes (collaboration, X-as-a-Service, facilitating), assigning ownership so most change stays within one stream-aligned team, and knowing when a collaboration should end.",
+              "signOffGate": "Assign team types and interaction modes for a payments company with 9 teams, including a fraud-model team and a Kubernetes team; draw the topology and identify one collaboration that should become X-as-a-Service within six months.",
+              "misconception": "A platform team is a shared-services team that works through a ticket queue. A platform should be a product consumed self-service; a ticket queue makes every stream-aligned team wait on it.",
+              "realWorldExample": "Matthew Skelton and Manuel Pais defined these types and modes in Team Topologies (2019); it is often contrasted with Spotify's squads and tribes, which former Spotify staff have described as more aspiration than practice.",
+              "estimatedMinutes": 30,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.4.3.multi-region-failover-case"
+                "topic.5.2.inverse-conway-maneuver"
+              ]
+            },
+            {
+              "topicId": "topic.5.2.cognitive-load-boundaries",
+              "title": "Cognitive Load as a Boundary Constraint",
+              "understandSpec": "Using team cognitive load (intrinsic, extraneous, germane) to size services and ownership so a team owns no more domain and infrastructure than it can reason about; spotting overload from on-call pain and slow onboarding; and fixing it by moving boundaries, platforming or cutting scope.",
+              "signOffGate": "A stream-aligned team of 6 owns 14 services in two languages plus its own Kafka cluster, and its lead time has doubled in a year. Diagnose the load, rank three remedies, and say which boundary you would move first and why.",
+              "misconception": "Smaller services are always easier to own. A team owning many small services carries every deployment, alert and integration between them; cognitive load caps how many a team can sustain.",
+              "realWorldExample": "Team Topologies applies John Sweller's cognitive load theory to team design; the DORA research programme links loosely coupled architecture and team autonomy to software delivery performance.",
+              "estimatedMinutes": 25,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.5.2.team-types-interaction-modes",
+                "topic.3.1.microservice-prerequisites"
               ]
             }
           ]
         }
       ]
     }
-  ],
-  "totalEstimatedMinutes": 2240
+  ]
 }

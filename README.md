@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://alph-a07.github.io/system-design-studio">
+  <a href="https://alph-a07.github.io/agentic-learning-studio">
     <img src="docs/assets/logo-badge.svg" width="120" height="120" alt="Agentic Learning Studio Logo" />
   </a>
 </p>
@@ -14,8 +14,8 @@
   <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Agent%20Skills-Standard-059669?style=flat-square" alt="Agent Skills Standard" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-0ea5e9?style=flat-square" alt="License: MIT" /></a>
   <a href="README.md"><img src="https://img.shields.io/badge/Agents-Antigravity%20%7C%20Claude%20%7C%20Cursor%20%7C%20Codex-6366f1?style=flat-square" alt="Universal Agents" /></a>
-  <a href="https://alph-a07.github.io/system-design-studio"><img src="https://img.shields.io/badge/Docs-Live%20Site-10b981?style=flat-square" alt="Documentation" /></a>
-  <a href="https://github.com/alph-a07/system-design-studio"><img src="https://img.shields.io/github/stars/alph-a07/system-design-studio?style=flat-square&logo=github&color=ffcc00&label=Star%20Repo" alt="GitHub Stars" /></a>
+  <a href="https://alph-a07.github.io/agentic-learning-studio"><img src="https://img.shields.io/badge/Docs-Live%20Site-10b981?style=flat-square" alt="Documentation" /></a>
+  <a href="https://github.com/alph-a07/agentic-learning-studio"><img src="https://img.shields.io/github/stars/alph-a07/agentic-learning-studio?style=flat-square&logo=github&color=ffcc00&label=Star%20Repo" alt="GitHub Stars" /></a>
   <a href="https://github.com/sponsors/alph-a07"><img src="https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?style=flat-square&logo=github-sponsors&logoColor=white" alt="GitHub Sponsors" /></a>
 </p>
 
@@ -25,7 +25,7 @@
 
 Most technical study stops at static summaries or stateless chat threads that nod along to hand-waving explanations. When an architecture interview probes tail-latency amplification—or a compiler, database, ML loss curve, or product strategy trade-off breaks in practice—context resets wipe away what you thought you understood.
 
-**Agentic Learning Studio (`als`) v5.0** runs inside your local repository with **Antigravity, Claude Code, Cursor, or Codex**. Originally built as System Design Studio (which remains the flagship 50-cluster, 354-topic `system-design` domain pack), `als` now handles **any subject**—from a pasted syllabus, job description, or single urgent topic—via guided onboarding, standalone zero-CDN interactive HTML lessons, direct-manipulation widgets, conversational verification, and git-backed notes.
+**Agentic Learning Studio (`als`) v5.0** runs inside your local repository with **Antigravity, Claude Code, Cursor, or Codex**. Originally built as System Design Studio (still the most complete course: the 50-cluster, 354-topic `system-design` pack), `als` now handles **any subject**—from a pasted syllabus, job description, or single urgent topic—via guided onboarding, standalone zero-CDN interactive HTML lessons, direct-manipulation widgets, conversational verification, and git-backed notes.
 
 ```text
   ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -42,10 +42,10 @@ Most technical study stops at static summaries or stateless chat threads that no
 
 ## Core Architecture
 
-### 1. Guided BYOC Onboarding & 16 Domain Starter Packs
+### 1. Guided BYOC Onboarding & 17 Starter Courses
 Start from a structured starter pack or Bring Your Own Curriculum (BYOC) from any URL, Markdown syllabus, PDF outline, or goal prompt:
-- **Flagship Track (`--starter system-design`)**: The 50-cluster, 354-topic Systems Engineering syllabus (Network Transport, LLD, Distributed Infra, Mobile Sync, Production ADRs) plus focused interview/backend/mobile goal tracks.
-- **16 Ready Starter Packs**: `ai-ml-systems`, `algorithms-intuition`, `backend-engineering`, `cloud-infrastructure`, `computer-networking`, `cybersecurity`, `data-engineering`, `databases-internals`, `frontend-engineering`, `language-internals`, `machine-learning-foundations`, `mobile-development`, `operating-systems`, `product-strategy`, `software-architecture`, and `statistics-and-probability`.
+- **System Design (`--starter system-design`)**: The most complete course, a 50-cluster, 354-topic syllabus (Network Transport, LLD, Distributed Infra, Mobile Sync, Production ADRs) plus focused interview/backend/mobile goal tracks.
+- **17 Starter Courses**, focused starting points of 50 to 66 topics that you can extend: `computer-networking`, `dbms`, `dsa`, `operating-systems`, `ai-ml-systems`, `backend-engineering`, `cloud-infrastructure`, `cybersecurity`, `data-engineering`, `databases-internals`, `frontend-engineering`, `language-internals`, `machine-learning-foundations`, `mobile-development`, `product-strategy`, `software-architecture`, and `statistics-and-probability`. Every topic ships a specific outcome, a sign-off check, the common misconception, and a real-world example.
 - **Automatic Gap Bridging**: Compiles prerequisites into a 3-level causal DAG (`Tiers -> Clusters -> Topics`) and splices bridge topics automatically (`compile_curriculum.py --splice-bridge`) whenever a prerequisite gap surfaces.
 
 ### 2. Pedagogy-Driven Directive Engine & 6 Widget Classes
@@ -82,10 +82,10 @@ Requires Python 3.10+ and standard shell (`bash` / PowerShell). Zero external Py
 
 ```bash
 # macOS / Linux:
-curl -fsSL https://raw.githubusercontent.com/alph-a07/system-design-studio/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/alph-a07/agentic-learning-studio/main/install.sh | bash
 
 # Windows (PowerShell):
-irm https://raw.githubusercontent.com/alph-a07/system-design-studio/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/alph-a07/agentic-learning-studio/main/install.ps1 | iex
 ```
 
 Auto-detects Antigravity, Claude Code, Cursor IDE, Codex, and `.agents`, installs the `als` skills, subagents, and CLI binary, and adds `als` to your `PATH`.
@@ -96,7 +96,7 @@ Auto-detects Antigravity, Claude Code, Cursor IDE, Codex, and `.agents`, install
 # Option A: Let /als-onboard interview you and design any curriculum in chat:
 als init
 
-# Option B: Compile a curated starter pack or flagship system-design syllabus:
+# Option B: Compile a starter course or the System Design syllabus:
 als init --starter system-design
 # or:
 als init --starter machine-learning-foundations
@@ -208,7 +208,7 @@ Updates are strictly **on-demand** with zero background telemetry and preserve a
 als update
 
 # Or via universal updater:
-curl -fsSL https://raw.githubusercontent.com/alph-a07/system-design-studio/main/update.sh | bash
+curl -fsSL https://raw.githubusercontent.com/alph-a07/agentic-learning-studio/main/update.sh | bash
 ```
 
 ---

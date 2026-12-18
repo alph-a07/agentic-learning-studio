@@ -32,7 +32,7 @@ If `--refresh` is NOT passed and `<ws-dir>/lessons/<slug>.html` + `.generated-<s
    Ask for the learner's quick working mental model on the topic's central dilemma while/before delivering so their opening intuition feeds active learning.
 2. **Invoke `als-lesson-crafter`**:
    Pass:
-   - Topic metadata + `understandSpec` + `signOffGate` from `CURRICULUM.md` / `manifest.json`
+   - Topic metadata + `understandSpec` + `signOffGate` from `CURRICULUM.md` / `manifest.json` (the directive's `topicBrief` also carries the course-authored `misconception`, `realWorldExample`, and `calculator` when the course provides them)
    - Active-project `CURSOR.md` anchors (completed topics to build on, `deferredQueue`, `examplesTaken`, backward anchor, forward hook)
    - Path & full JSON of `<ws-dir>/lessons/.crafting-directive-<slug>.json`
    - Instruct it to build the AST with `lesson_builder.py` (using v5 universal nodes matching `widgetClass`: `fault-injection-simulator`, `interactive-code-workbench`, `parameter-intuition-sandbox`, `step-through-execution-tracer`, `branching-scenario-simulator`, `diagram-only`, or `none-calm-reader`), save directly to `<ws-dir>/lessons/.generated-<slug>.json`, and return ONLY a 4-line status confirmation.

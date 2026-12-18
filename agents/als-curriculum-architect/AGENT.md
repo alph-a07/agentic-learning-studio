@@ -14,7 +14,7 @@ Transform any learner seed into a **causally ordered, time-budgeted curriculum**
 ## Input
 - **Seed Bundle** (`.seed-bundle.json`): Output from `ingest_curriculum_source.py` (`skills/als/scripts/ingest_curriculum_source.py`)
 - **Learner Profile** (`learner-profile.json`): Time budget, session length, baseline, preferences
-- **Domain Pack Metadata** (optional): For curated packs like `system-design` or the 16 bundled domain packs under `skills/als/resources/starter-packs/`, provides canonical clusters
+- **Domain Pack Metadata** (optional): For curated packs like `system-design` or the 17 bundled starter courses under `skills/als/resources/starter-packs/`, provides canonical clusters
 
 ## Output
 - **`.generated-curriculum.json`**: Full curriculum manifest v5.0 ready for deterministic `compile_curriculum.py` compilation (idempotent across re-runs when `--force` is not passed)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 import-curriculum.py
-Bring-Your-Own-Curriculum (BYO) Validator and Adapter for System Design Studio.
+Bring-Your-Own-Curriculum (BYO) Validator and Adapter for Agentic Learning Studio.
 Strictly enforces the 3-level taxonomy: Tier (Level 1) > Cluster (Level 2) > Topic (Level 3) + Sign-Off Gate.
 Parses, validates, and generates a fully-functional .system-design/ learning instance.
 """

@@ -14,7 +14,7 @@ import argparse
 import urllib.request
 import re
 
-REMOTE_PLUGIN_URL = "https://raw.githubusercontent.com/alph-a07/system-design-studio/main/plugin.json"
+REMOTE_PLUGIN_URL = "https://raw.githubusercontent.com/alph-a07/agentic-learning-studio/main/plugin.json"
 CACHE_TTL_SECONDS = 12 * 3600
 
 

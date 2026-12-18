@@ -1,62 +1,102 @@
 {
-  "courseTitle": "Backend Engineering Starter",
+  "courseTitle": "Backend Engineering",
   "domainPack": "backend-engineering",
+  "summary": "Owning production services: API design, auth, caching, queues, rate limits, observability and safe releases.",
+  "category": "software-engineering",
+  "level": "intermediate",
+  "audience": "Developers who can build endpoints and now need to own, operate and debug production backend services",
+  "outcomes": [
+    "Design HTTP APIs whose methods, errors, pagination and versions let clients retry and upgrade safely",
+    "Use a relational database and cache from application code without N+1 queries, lost updates or stale reads",
+    "Build background processing that survives crashes, duplicates and retries using idempotency and the outbox",
+    "Instrument a service with structured logs, histogram metrics, traces and SLO burn-rate alerts",
+    "Contain dependency failures with timeouts, circuit breakers, load shedding and graceful shutdown",
+    "Ship changes with integration and contract tests, safe migrations and canary or flag-based releases"
+  ],
+  "prerequisites": [
+    "Comfortable building a CRUD web service in at least one language and framework",
+    "Basic SQL (SELECT, JOIN, INSERT, UPDATE) and HTTP request/response concepts",
+    "Familiarity with running code in containers or on a cloud VM"
+  ],
+  "totalEstimatedMinutes": 1600,
   "tiers": [
     {
       "tierNumber": 1,
-      "title": "API Foundations",
-      "description": "Tier 1 of Backend Engineering Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "HTTP and API Design",
+      "description": "Starts at the wire: what HTTP methods, status codes and headers promise, who may call what, and how to shape an API that clients can retry, page through and keep using as it changes.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "1.1",
-          "title": "API Design & Contracts",
-          "description": "API Design & Contracts within API Foundations: core mechanisms, failure modes, and trade-offs.",
+          "title": "Resources and HTTP Semantics",
+          "description": "Model resources and map operations onto HTTP methods, status codes and validators so that caches, proxies and client retries behave correctly without special knowledge of your service.",
           "topics": [
             {
               "topicId": "topic.1.1.rest-resource-design",
-              "title": "REST Resource Design",
-              "understandSpec": "the idiomatic pattern for REST Resource Design, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 20,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
+              "title": "REST Resource Modelling",
+              "understandSpec": "Modelling an API as nouns (orders, orders/{id}/items) rather than RPC verbs, when a sub-resource or a state-transition resource (POST /orders/{id}/cancellation) is cleaner than PATCHing a status field, and how URL design leaks or hides your database schema.",
+              "signOffGate": "Given a ticket-booking domain (events, seats, holds, bookings, refunds), design the resource URLs and methods for hold, confirm and refund; justify one place you chose a state-transition resource over PATCH.",
+              "misconception": "REST means CRUD over database tables. Resources are the client's view of the domain; one resource may span several tables, and actions like cancel or refund are often resources of their own.",
+              "realWorldExample": "Stripe models refunds as a separate /v1/refunds resource that references a charge rather than a PATCH on the charge, which keeps an audit trail and lets one charge carry several partial refunds.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": []
             },
             {
-              "topicId": "topic.1.1.idempotent-writes",
-              "title": "Idempotent Writes",
-              "understandSpec": "the idiomatic pattern for idempotent Writes, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 30,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
+              "topicId": "topic.1.1.http-methods-and-status-codes",
+              "title": "Methods, Safety, Idempotency and Status Codes",
+              "understandSpec": "What RFC 9110 means by safe (GET, HEAD) and idempotent (PUT, DELETE) methods, why intermediaries may retry idempotent requests on their own, and how to choose between 400, 401, 403, 404, 409, 422, 429 and 503 so clients can tell retryable errors from fatal ones.",
+              "signOffGate": "Classify ten failures (expired token, duplicate email, rate limited, order owned by another tenant, database failover, …) into a status code, mark each retryable or not, and defend returning 404 rather than 403 for one of them.",
+              "misconception": "PUT and DELETE are idempotent, so they must return the same response every time. Idempotency is about server state after repeats, not identical responses: a second DELETE may legitimately return 404.",
+              "realWorldExample": "Proxies retry failed upstream requests: since version 1.9.13, NGINX no longer passes non-idempotent requests such as POST to the next upstream by default, precisely because a repeat could place an order twice.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
                 "topic.1.1.rest-resource-design"
               ]
             },
             {
               "topicId": "topic.1.1.api-error-models",
-              "title": "API Error Models",
-              "understandSpec": "the idiomatic pattern for API Error Models, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 30,
+              "title": "Error Responses with Problem Details",
+              "understandSpec": "Designing a stable error contract with RFC 9457 Problem Details (type, title, status, detail, instance), machine-readable codes clients can branch on, field-level validation errors, and why error bodies must never leak stack traces, SQL or internal hostnames.",
+              "signOffGate": "Write the Problem Details JSON for a signup request that fails three field validations and for a card declined by the issuer; show how a client branches on each without parsing the human-readable message.",
+              "misconception": "The HTTP status code is enough for clients to handle errors. Many distinct failures share 400 or 409; without a stable machine-readable code, clients end up string-matching messages that you later reword.",
+              "realWorldExample": "Stripe errors carry a type plus a code such as card_declined and a decline_code like insufficient_funds, so checkout UIs can show precise messages; RFC 9457 (2023) standardises the general shape and obsoletes RFC 7807.",
+              "estimatedMinutes": 20,
               "epistemicType": "procedural-code",
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.1.1.idempotent-writes"
+                "topic.1.1.http-methods-and-status-codes"
               ]
             },
             {
-              "topicId": "topic.1.1.versioning-deprecation",
-              "title": "Versioning & Deprecation",
-              "understandSpec": "the idiomatic pattern for versioning & Deprecation, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 20,
-              "epistemicType": "procedural-code",
+              "topicId": "topic.1.1.conditional-requests-etags",
+              "title": "ETags and Conditional Requests",
+              "understandSpec": "How ETag and Last-Modified validators let clients revalidate with If-None-Match (a 304 saves the body, not the round trip) and prevent lost updates with If-Match (412 Precondition Failed), and the difference between strong and weak ETags.",
+              "signOffGate": "Trace two clients that GET the same document (ETag \"v7\"), both edit it, and both PUT with If-Match: \"v7\"; write out each request and response, including the 412, and what the losing client must do next.",
+              "misconception": "A 304 response means the request was free. The client still pays a full round trip and the server still authorises the request and computes the validator; only the body transfer is saved.",
+              "realWorldExample": "GitHub's REST API returns ETags and does not count 304 responses to conditional requests against the primary rate limit, so polling clients that send If-None-Match get far more headroom.",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.1.1.api-error-models"
+                "topic.1.1.http-methods-and-status-codes"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.idempotent-writes",
+              "title": "Idempotency Keys for Unsafe Writes",
+              "understandSpec": "Making POST safe to retry with a client-generated idempotency key: store the key, a request fingerprint and the response atomically with the side effect, replay the stored response on repeats, reject a reused key with a different body, and handle a repeat that arrives while the first is in flight.",
+              "signOffGate": "Implement idempotency-key middleware for POST /payments backed by a table (key, request_hash, status, response); show what happens when the client times out and retries 2 s later while the original request is still running.",
+              "misconception": "Checking whether the key exists before doing the work is enough. Unless the key is recorded in the same transaction as the side effect, or as a locked in-progress row, two concurrent retries both pass the check.",
+              "realWorldExample": "Stripe accepts an Idempotency-Key header on POST requests and returns the saved result for repeats, pruning keys after at least 24 hours; the IETF httpapi working group has a draft standardising the header.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.1.http-methods-and-status-codes"
               ]
             }
           ]
@@ -64,53 +104,73 @@
         {
           "clusterNumber": 2,
           "code": "1.2",
-          "title": "AuthN/AuthZ for APIs",
-          "description": "AuthN/AuthZ for APIs within API Foundations: core mechanisms, failure modes, and trade-offs.",
+          "title": "Authentication, Authorization and Trust Boundaries",
+          "description": "Establish who is calling and what they may touch: server sessions versus signed tokens, OAuth 2.0 and OpenID Connect flows, per-object authorization, and inputs that turn your own server against you.",
           "topics": [
             {
-              "topicId": "topic.1.2.oauth2-oidc-flows",
-              "title": "OAuth2 & OIDC Flows",
-              "understandSpec": "how OAuth2 & OIDC Flows works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "topicId": "topic.1.2.session-cookies-password-storage",
+              "title": "Sessions, Cookies and Password Storage",
+              "understandSpec": "Server-side sessions keyed by an opaque random ID in a cookie with HttpOnly, Secure and SameSite flags; why passwords are stored with a slow, salted hash (Argon2id, bcrypt, scrypt) rather than SHA-256; and how session fixation and CSRF arise and are blocked.",
+              "signOffGate": "Review a login handler that stores SHA-256(password), sets a non-HttpOnly cookie containing the raw user ID, and keeps the same session ID after login; list each flaw, the attack it enables, and the fix.",
+              "misconception": "Hashing passwords with SHA-256 and a salt is secure. Fast hashes let GPUs test billions of guesses per second; password hashes must be deliberately slow and memory-hard to make offline cracking expensive.",
+              "realWorldExample": "The 2012 LinkedIn breach exposed millions of unsalted SHA-1 password hashes, most of which were later cracked; OWASP's Password Storage Cheat Sheet recommends Argon2id, falling back to scrypt or bcrypt.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": []
+            },
+            {
+              "topicId": "topic.1.2.jwt-pitfalls",
+              "title": "JWTs and Their Pitfalls",
+              "understandSpec": "What a signed JWT is (base64url header, claims, signature) and is not (encrypted, revocable), why verification must pin the algorithm and check exp, aud and iss, and why stateless tokens force a choice between short lifetimes, refresh tokens and a server-side denylist.",
+              "signOffGate": "Given a verifier that reads the alg header to decide how to verify, construct the forged tokens an attacker would send using alg none and the RS256-to-HS256 key confusion; then fix the verifier and design logout for 15-minute access tokens.",
+              "misconception": "A JWT is encrypted, so the claims inside are private. A signed JWT is only base64url-encoded, so anyone holding it can read the claims; and once issued it stays valid until exp unless the server keeps some state.",
+              "realWorldExample": "In 2015 several JWT libraries accepted tokens with alg set to none, or verified HS256 tokens using the RSA public key as the HMAC secret, letting attackers forge tokens; libraries then made algorithm allow-lists mandatory.",
               "estimatedMinutes": 35,
               "epistemicType": "mechanistic-systems",
               "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.1.1.versioning-deprecation"
+                "topic.1.2.session-cookies-password-storage"
               ]
             },
             {
-              "topicId": "topic.1.2.api-key-rotation",
-              "title": "API Key Rotation",
-              "understandSpec": "how API Key Rotation works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 25,
+              "topicId": "topic.1.2.oauth2-oidc-flows",
+              "title": "OAuth 2.0 and OpenID Connect",
+              "understandSpec": "OAuth 2.0 as delegated authorization (access tokens for APIs) and OIDC as the authentication layer on top (an ID token for the client), the authorization code flow with PKCE, why the implicit flow is deprecated, and how scopes, audiences and refresh tokens fit together.",
+              "signOffGate": "Trace the authorization code + PKCE flow for a single-page app that signs in with Google and calls your API: list each redirect and back-channel request, where code_verifier and code_challenge appear, and which token your API validates.",
+              "misconception": "Signing users in means obtaining an OAuth access token. An access token tells an API what the bearer may do, not who the user is; authentication needs an OIDC ID token whose audience is the client.",
+              "realWorldExample": "RFC 9700, the OAuth 2.0 Security Best Current Practice (2025), says the implicit grant should not be used, forbids the password grant and requires PKCE for public clients; Google, Okta and Auth0 sign-in are built on this flow.",
+              "estimatedMinutes": 40,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.2.jwt-pitfalls"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.scoped-authorization",
+              "title": "Object-Level Authorization and BOLA",
+              "understandSpec": "Separating authentication from authorization, enforcing access on every object lookup (tenant and owner scoping in the query, not just a role check on the route), choosing RBAC versus attribute- or relationship-based models, and why UUIDs in URLs do not replace an access check.",
+              "signOffGate": "Find the broken object-level authorization in GET /invoices/{id}, which loads by ID and then checks role == 'customer'; rewrite the query to scope by tenant and owner, and write the test proving user A cannot read user B's invoice.",
+              "misconception": "Unguessable IDs such as UUIDs make an object-level check unnecessary. IDs leak through logs, referrers, shared links and other endpoints; only a per-request authorization check stops access.",
+              "realWorldExample": "Broken Object Level Authorization is item 1 in both the 2019 and 2023 OWASP API Security Top 10; Google's Zanzibar paper describes relationship-based authorization at scale, which OpenFGA and SpiceDB reimplement.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
                 "topic.1.2.oauth2-oidc-flows"
               ]
             },
             {
-              "topicId": "topic.1.2.scoped-authorization",
-              "title": "Scoped Authorization",
-              "understandSpec": "how scoped Authorization works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 30,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.1.2.api-key-rotation"
-              ]
-            },
-            {
-              "topicId": "topic.1.2.rate-limiting-by-client",
-              "title": "Rate Limiting by Client",
-              "understandSpec": "how rate Limiting by Client works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "topicId": "topic.1.2.ssrf-injection-defense",
+              "title": "Injection and SSRF at the Service Boundary",
+              "understandSpec": "Why parameterised queries stop SQL injection where escaping does not reliably, how server-side request forgery turns a URL-fetching feature into access to internal services and cloud metadata, and the layered defence: allow-lists, checking the resolved IP on every connection, and egress controls.",
+              "signOffGate": "Attack a 'fetch image from URL' endpoint: list five URLs that reach internal targets (169.254.169.254, localhost, a hostname resolving to 10.0.0.5, a redirect, an IPv6 form), then design a fetcher that defeats each one.",
+              "misconception": "Blocking the strings 'localhost' and '169.254.169.254' stops SSRF. Decimal IPs, IPv6 forms, redirects and hostnames that resolve to private addresses all bypass string checks; the resolved address must be validated.",
+              "realWorldExample": "The 2019 Capital One breach used SSRF through a misconfigured web application firewall to reach the EC2 instance metadata service and obtain IAM credentials; AWS later promoted IMDSv2, which requires a session token.",
               "estimatedMinutes": 35,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
                 "topic.1.2.scoped-authorization"
               ]
@@ -120,55 +180,63 @@
         {
           "clusterNumber": 3,
           "code": "1.3",
-          "title": "API Performance",
-          "description": "API Performance within API Foundations: core mechanisms, failure modes, and trade-offs.",
+          "title": "Evolving and Scaling the API Contract",
+          "description": "Keep the contract usable as data grows and requirements change: stable pagination over large collections, versioning without breaking integrators, and when a binary RPC protocol over HTTP/2 beats JSON.",
           "topics": [
             {
               "topicId": "topic.1.3.cursor-pagination-patterns",
-              "title": "Cursor Pagination Patterns",
-              "understandSpec": "how cursor Pagination Patterns works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "title": "Offset versus Cursor Pagination",
+              "understandSpec": "Why LIMIT/OFFSET pagination slows down with depth and skips or repeats rows as data changes, how keyset (cursor) pagination on an indexed, unique sort key such as (created_at, id) fixes both, and what it gives up: random page access and cheap total counts.",
+              "signOffGate": "Write the keyset query for page 2 of orders sorted by created_at DESC with id as tiebreaker, encode the cursor opaquely, and show which row a concurrent insert would make OFFSET-based paging return twice.",
+              "misconception": "Sorting by created_at alone gives a stable cursor. Timestamps collide; without a unique tiebreaker such as id in both ORDER BY and WHERE, rows sharing a timestamp are skipped or repeated across pages.",
+              "realWorldExample": "Stripe list endpoints page with starting_after and ending_before object IDs, and Slack's Web API moved to cursor-based pagination with next_cursor because offset paging was slow and inconsistent on large workspaces.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.1.rest-resource-design"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.versioning-deprecation",
+              "title": "API Versioning and Deprecation",
+              "understandSpec": "Which changes are backward compatible (new optional fields, new endpoints) and which break clients (renames, tighter validation, changed types or enum sets), the options of URL, header and date-based versions, and running a deprecation with Sunset headers, usage telemetry and deadlines.",
+              "signOffGate": "Classify eight proposed changes (add a nullable field, add an enum value, make a field required, change amount from float to integer cents, …) as safe or breaking for existing clients, and plan the deprecation for the breaking ones.",
+              "misconception": "Adding a field or an enum value is always safe. Strict deserialisers reject unknown fields and exhaustive switch statements fail on unknown enum values; additions are only safe for clients written as tolerant readers.",
+              "realWorldExample": "Stripe pins each account to a dated API version and transforms responses through version-change modules, so it can ship breaking changes without breaking old integrations; RFC 8594 defines the Sunset response header.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.1.api-error-models"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.grpc-and-protobuf",
+              "title": "gRPC and Protocol Buffers",
+              "understandSpec": "How gRPC runs typed RPCs over HTTP/2 with Protobuf encoding, its four call types (unary, server, client and bidirectional streaming), deadlines propagated across hops, why field numbers rather than names define the wire format, and when JSON over HTTP remains the better public choice.",
+              "signOffGate": "Write a .proto for an inventory service with one unary and one server-streaming RPC, then evolve it: remove a field safely using reserved, add a new one, and describe what an old client sees when it decodes the new message.",
+              "misconception": "Renaming a Protobuf field breaks binary clients. The wire format carries field numbers, not names (JSON transcoding aside); what breaks clients is reusing or renumbering a field or changing its type incompatibly.",
+              "realWorldExample": "Google built gRPC as the open successor to its internal Stubby RPC system; etcd and the Kubernetes container runtime interface use it, and browsers still need gRPC-Web or a JSON gateway because they cannot drive raw HTTP/2 frames.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.3.versioning-deprecation"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.http2-connection-reuse",
+              "title": "Connection Reuse, HTTP/2 and Load Balancing",
+              "understandSpec": "Why TCP and TLS handshakes make connection reuse essential, how HTTP/2 multiplexes many streams over one connection, and the consequence that long-lived connections pin traffic to one backend behind an L4 load balancer unless requests are balanced at L7 or by the client.",
+              "signOffGate": "Diagnose a deployment where three new gRPC pods receive no traffic after scaling from 3 to 6 replicas behind a Kubernetes ClusterIP Service; explain the cause and compare two fixes with their costs.",
+              "misconception": "Adding replicas behind a Service spreads load automatically. kube-proxy balances connections, not requests; HTTP/2 clients keep one connection open, so new pods stay idle until clients reconnect.",
+              "realWorldExample": "This imbalance is a well-known gRPC-on-Kubernetes failure; standard fixes are a headless Service with client-side round robin, a mesh such as Linkerd or Istio balancing per request, or a server-side MaxConnectionAge.",
               "estimatedMinutes": 30,
               "epistemicType": "mechanistic-systems",
               "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.1.2.rate-limiting-by-client"
-              ]
-            },
-            {
-              "topicId": "topic.1.3.request-validation",
-              "title": "Request Validation",
-              "understandSpec": "how request Validation works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 35,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.1.3.cursor-pagination-patterns"
-              ]
-            },
-            {
-              "topicId": "topic.1.3.compression-caching-headers",
-              "title": "Compression & Caching Headers",
-              "understandSpec": "how compression & Caching Headers works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 35,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.1.3.request-validation"
-              ]
-            },
-            {
-              "topicId": "topic.1.3.bff-aggregation-patterns",
-              "title": "BFF Aggregation Patterns",
-              "understandSpec": "how BFF Aggregation Patterns works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 20,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.1.3.compression-caching-headers"
+                "topic.1.3.grpc-and-protobuf"
               ]
             }
           ]
@@ -177,58 +245,79 @@
     },
     {
       "tierNumber": 2,
-      "title": "Data Layer",
-      "description": "Tier 2 of Backend Engineering Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Data Access and Caching",
+      "description": "Most production latency and many outages trace back to the database. This tier covers pooling, query shape, transactions and locking, caching in front of the store, and changing schemas on live tables.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "2.1",
-          "title": "OLTP Data Modeling",
-          "description": "OLTP Data Modeling within Data Layer: core mechanisms, failure modes, and trade-offs.",
+          "title": "Talking to the Database",
+          "description": "Use a relational database correctly from application code: sized connection pools, queries that use indexes, no hidden N+1 loops, isolation levels chosen on purpose, and explicit concurrency control.",
           "topics": [
             {
-              "topicId": "topic.2.1.sql-modeling-for-oltp",
-              "title": "SQL Modeling for OLTP",
-              "understandSpec": "how SQL Modeling for OLTP works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 35,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.1.3.bff-aggregation-patterns"
-              ]
+              "topicId": "topic.2.1.connection-pooling",
+              "title": "Connection Pools and Pool Sizing",
+              "understandSpec": "Why opening a database connection per request is expensive, how a pool bounds concurrency into the database, sizing it with Little's law (busy connections = queries per second × mean hold time), and why a bigger pool often lowers throughput once the database's cores and disks saturate.",
+              "signOffGate": "A service runs 20 pods and issues 1,200 queries/s with a mean connection hold time of 25 ms against a Postgres server allowing 200 connections. Compute the busy connections, size the per-pod pool, and decide whether PgBouncer is needed.",
+              "misconception": "More connections mean more throughput. Past a few active connections per database core, extra ones add context switching and lock contention; requests then queue inside the database instead of in the pool, where waiting is cheaper.",
+              "realWorldExample": "HikariCP's 'About Pool Sizing' guide starts from connections = (cores × 2) + effective spindle count; Postgres forks a backend process per connection, which is why PgBouncer in transaction mode often sits in front of it.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [],
+              "calculator": "littles_law"
             },
             {
               "topicId": "topic.2.1.indexing-strategies",
-              "title": "Indexing Strategies",
-              "understandSpec": "how indexing Strategies works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 50,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "title": "Indexes for the Queries You Actually Run",
+              "understandSpec": "Reading EXPLAIN ANALYZE for sequential versus index scans and misestimated row counts; designing composite B-tree indexes in leftmost-prefix order to serve both WHERE and ORDER BY; covering indexes; and the write and storage cost each extra index adds.",
+              "signOffGate": "Given SELECT * FROM orders WHERE tenant_id = ? AND status = 'open' ORDER BY created_at DESC LIMIT 50, whose plan sorts 2M rows, design the index, predict the new plan, and say why an existing index on (tenant_id) becomes redundant.",
+              "misconception": "One index per column covers any combination of them. A query that filters on tenant_id and sorts by created_at needs a composite index in that order; separate single-column indexes rarely serve the filter and the sort together.",
+              "realWorldExample": "Markus Winand's Use The Index, Luke is the standard practitioner reference; pg_stat_statements and the MySQL slow query log are how teams find the handful of queries that dominate database time.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.2.1.sql-modeling-for-oltp"
+                "topic.2.1.connection-pooling"
               ]
             },
             {
-              "topicId": "topic.2.1.transactions-isolation-levels",
-              "title": "Transactions & Isolation Levels",
-              "understandSpec": "how transactions & Isolation Levels works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 55,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "topicId": "topic.2.1.n-1-query-discipline",
+              "title": "N+1 Queries and ORM Loading",
+              "understandSpec": "How ORM lazy loading turns one list page into 1 + N queries, spotting it from query logs or per-request query counts, and the fixes: eager joins, batched IN queries, or DataLoader-style batching in GraphQL, each with its own over-fetching cost.",
+              "signOffGate": "A Django view renders 50 posts with author and tags and the log shows 101 queries. Rewrite it with select_related and prefetch_related, predict the new query count, and add a test that fails if the count regresses.",
+              "misconception": "N+1 only matters when N is large. Each query costs a network round trip; at 1 ms each, 200 small queries add 200 ms even when every one is an index lookup.",
+              "realWorldExample": "Rails offers includes and the Bullet gem to flag N+1 queries; Facebook released DataLoader to batch and cache per-request lookups in GraphQL resolvers, where nested fields make N+1 the default behaviour.",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
                 "topic.2.1.indexing-strategies"
               ]
             },
             {
-              "topicId": "topic.2.1.n-1-query-discipline",
-              "title": "N+1 & Query Discipline",
-              "understandSpec": "how N+1 & Query Discipline works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "topicId": "topic.2.1.transactions-isolation-levels",
+              "title": "Transactions and Isolation Levels",
+              "understandSpec": "What ACID transactions guarantee, the anomalies each isolation level permits (dirty read, non-repeatable read, phantom, lost update, write skew), the defaults in Postgres (Read Committed) and MySQL InnoDB (Repeatable Read), and why Serializable requires retrying aborted transactions.",
+              "signOffGate": "Two doctors are on call; each, in its own Read Committed transaction, checks that another doctor is on call and then goes off call. Trace the interleaving that leaves nobody on call and give two fixes, one using Serializable with retry.",
+              "misconception": "Wrapping code in a transaction makes it safe from concurrent requests. At the default Read Committed level two transactions can both read, decide and write, producing lost updates or write skew.",
+              "realWorldExample": "The on-call doctors example comes from Kleppmann's Designing Data-Intensive Applications; Postgres implements Serializable as Serializable Snapshot Isolation and reports conflicts as SQLSTATE 40001, which clients must catch and retry.",
               "estimatedMinutes": 40,
               "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.1.connection-pooling"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.optimistic-locking",
+              "title": "Optimistic and Pessimistic Concurrency Control",
+              "understandSpec": "Preventing lost updates in read-modify-write flows with a version column (UPDATE … WHERE id = ? AND version = ?, zero rows means conflict), with SELECT … FOR UPDATE row locks, or with a single guarded atomic UPDATE, and choosing between them by contention level.",
+              "signOffGate": "Implement stock reservation three ways (guarded atomic UPDATE, version column, FOR UPDATE) and predict how each behaves when 100 requests hit the last 5 units of one product at the same moment.",
+              "misconception": "Optimistic locking is always faster because it takes no locks. On a hot row most attempts conflict and retry, wasting work; a row lock or one atomic conditional UPDATE serialises them more cheaply.",
+              "realWorldExample": "JPA/Hibernate's @Version and Rails' lock_version column implement optimistic locking; flash sales are the textbook case where one hot inventory row forces atomic decrements or a queue in front of checkout.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
                 "topic.2.1.transactions-isolation-levels"
@@ -239,55 +328,65 @@
         {
           "clusterNumber": 2,
           "code": "2.2",
-          "title": "Caching Systems",
-          "description": "Caching Systems within Data Layer: core mechanisms, failure modes, and trade-offs.",
+          "title": "Caching and Invalidation",
+          "description": "Put caches in front of slow reads without serving wrong data: cache-aside sizing and TTLs, the invalidation race, stampedes on hot keys, and HTTP caching in CDNs and browsers.",
           "topics": [
             {
               "topicId": "topic.2.2.cache-aside-ttl-design",
-              "title": "Cache-Aside & TTL Design",
-              "understandSpec": "how cache-Aside & TTL Design works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "title": "Cache-Aside, TTLs and Cache Sizing",
+              "understandSpec": "The cache-aside read path (check the cache, on a miss read the database and populate), choosing TTLs from how stale each field may be, sizing memory from the hot working set rather than the whole dataset, and how the hit ratio drives database load.",
+              "signOffGate": "For 2M daily users making 30 reads each on 4 KB profile objects with a 20% hot set, compute cache memory and read QPS, then show how database load changes when the hit ratio falls from 95% to 80%.",
+              "misconception": "A 90% hit ratio means the database does 90% less work, so small changes in hit ratio do not matter. Database load tracks the miss ratio: dropping from 99% to 98% hits doubles the traffic reaching the database.",
+              "realWorldExample": "Memcached in front of MySQL at Facebook and Redis in front of Postgres at many startups follow cache-aside; a cache cluster restarting cold, sending every read to the database at once, is a classic cause of overload.",
               "estimatedMinutes": 30,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.2.1.n-1-query-discipline"
-              ]
+                "topic.2.1.indexing-strategies"
+              ],
+              "calculator": "cache"
             },
             {
-              "topicId": "topic.2.2.cache-stampede-protection",
-              "title": "Cache Stampede Protection",
-              "understandSpec": "how cache Stampede Protection works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 40,
+              "topicId": "topic.2.2.cache-invalidation-strategies",
+              "title": "Invalidation and the Stale-Set Race",
+              "understandSpec": "Delete-on-write versus update-on-write versus write-through, the race in which a slow reader repopulates the cache with a value read before a concurrent write committed, and the fixes: TTL as an upper bound, versioned keys, leases, or invalidation driven from the database change log.",
+              "signOffGate": "Trace the interleaving where reader R misses, reads balance=100, writer W commits balance=50 and deletes the key, and R then sets balance=100; state how long the stale value survives and fix it two different ways.",
+              "misconception": "Deleting the cache key after every database write keeps the cache consistent. A reader that fetched the old row before the write can still set it after the delete; deletion narrows the window but does not close it.",
+              "realWorldExample": "Facebook's 'Scaling Memcache at Facebook' (NSDI 2013) introduced leases to stop stale sets and thundering herds, and invalidates memcache from the MySQL commit log using its mcsqueal daemons.",
+              "estimatedMinutes": 35,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
                 "topic.2.2.cache-aside-ttl-design"
               ]
             },
             {
-              "topicId": "topic.2.2.distributed-cache-coherence",
-              "title": "Distributed Cache Coherence",
-              "understandSpec": "how distributed Cache Coherence works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 55,
+              "topicId": "topic.2.2.cache-stampede-protection",
+              "title": "Cache Stampedes on Hot Keys",
+              "understandSpec": "Why one expiring hot key can send thousands of concurrent misses to the database, the three standard defences (request coalescing, probabilistic early refresh, serving stale while one worker recomputes), and jittered TTLs to avoid many keys expiring together.",
+              "signOffGate": "A key is read 5,000 times per second and takes 300 ms to recompute. Estimate the database queries during one expiry without protection, then with single-flight and with stale-while-revalidate, and pick one for a homepage feed.",
+              "misconception": "A cache stampede is a capacity problem fixed by adding cache nodes. It is a coordination problem at expiry time; more nodes do nothing when every request for one key misses at the same instant.",
+              "realWorldExample": "Go's golang.org/x/sync/singleflight package implements request coalescing, and the XFetch algorithm (Vattani, Chierichetti and Lowenstein, VLDB 2015) gives optimal probabilistic early recomputation.",
+              "estimatedMinutes": 30,
               "epistemicType": "mechanistic-systems",
               "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.2.2.cache-stampede-protection"
+                "topic.2.2.cache-aside-ttl-design"
               ]
             },
             {
               "topicId": "topic.2.2.cdn-rules-for-apis",
-              "title": "CDN Rules for APIs",
-              "understandSpec": "how CDN Rules for APIs works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 40,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "title": "HTTP Caching, CDNs and Personalised Responses",
+              "understandSpec": "How Cache-Control directives (public, private, max-age, s-maxage, no-store, stale-while-revalidate) and Vary decide what browsers and CDNs may store, how cache keys are built, and why caching an authenticated response in a shared cache leaks one user's data to another.",
+              "signOffGate": "Write Cache-Control and Vary headers for four endpoints: a public product page, a logged-in cart, a price list that varies by Accept-Language, and a JS bundle with a content hash in its filename; justify each choice.",
+              "misconception": "A CDN never caches responses to requests that carry cookies. Many CDNs can be set to ignore cookies or cache by URL alone; without private or no-store, a misconfigured edge serves one user's page to everyone.",
+              "realWorldExample": "On 25 December 2015 a Steam caching configuration change, made while handling a traffic surge, caused account pages containing other users' personal details to be served to the wrong people for over an hour.",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.2.2.distributed-cache-coherence"
+                "topic.1.1.conditional-requests-etags",
+                "topic.2.2.cache-aside-ttl-design"
               ]
             }
           ]
@@ -295,55 +394,49 @@
         {
           "clusterNumber": 3,
           "code": "2.3",
-          "title": "Async Processing",
-          "description": "Async Processing within Data Layer: core mechanisms, failure modes, and trade-offs.",
+          "title": "Schema Changes on Live Systems",
+          "description": "Change tables that serve traffic around the clock: the expand-and-contract sequence, the lock behaviour that turns a one-line ALTER into an outage, and backfilling millions of rows without hurting replicas.",
           "topics": [
             {
-              "topicId": "topic.2.3.job-queues-workers",
-              "title": "Job Queues & Workers",
-              "understandSpec": "how job Queues & Workers works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "topicId": "topic.2.3.expand-contract-migrations",
+              "title": "Expand and Contract Schema Migrations",
+              "understandSpec": "Splitting a breaking schema change into backward-compatible steps (add the new column, dual-write, backfill, switch reads, stop writing the old column, drop it) so old and new application versions can run side by side during a rolling deploy and each step can be rolled back.",
+              "signOffGate": "Plan the zero-downtime rename of users.fullname to display_name: list each deploy, what the code reads and writes at that step, and the point after which rolling back requires a data fix.",
+              "misconception": "Run the migration, then deploy the code that uses it, and nothing breaks. During a rolling deploy old and new code run together for minutes, so any step that breaks the old code's queries causes errors mid-deploy.",
+              "realWorldExample": "Martin Fowler's 'Parallel Change' article names the pattern; Stripe's 'Online migrations at scale' post describes moving subscription data with dual writes and phased read switching on live traffic.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.2.1.transactions-isolation-levels"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.migration-locking-hazards",
+              "title": "Lock Queues and Online DDL",
+              "understandSpec": "Why DDL needing an ACCESS EXCLUSIVE lock in Postgres, even a fast statement, waits behind a long-running transaction and then blocks every query queued after it; using lock_timeout with retries, CREATE INDEX CONCURRENTLY, and knowing which ALTERs rewrite the table.",
+              "signOffGate": "Diagnose an outage where ALTER TABLE orders ADD COLUMN note text stalled all order reads for four minutes while a 10-minute analytics query was running; explain the lock queue and write the safe migration script.",
+              "misconception": "Adding a nullable column is instant, so it is safe at peak. The change is quick, but acquiring its lock waits behind any open transaction on the table, and every later query waits behind the DDL.",
+              "realWorldExample": "GitHub built gh-ost for triggerless online MySQL schema changes; Postgres 11 made ADD COLUMN with a constant default skip the table rewrite, and Rails' strong_migrations gem flags unsafe DDL in review.",
               "estimatedMinutes": 30,
               "epistemicType": "mechanistic-systems",
               "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.2.2.cdn-rules-for-apis"
+                "topic.2.3.expand-contract-migrations"
               ]
             },
             {
-              "topicId": "topic.2.3.webhooks-delivery-guarantees",
-              "title": "Webhooks & Delivery Guarantees",
-              "understandSpec": "how webhooks & Delivery Guarantees works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 45,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "topicId": "topic.2.3.batched-backfills",
+              "title": "Backfills Without Melting the Database",
+              "understandSpec": "Backfilling a new column across millions of rows in small primary-key-ranged batches, each in its own short transaction, throttled on replica lag and database load, resumable from a checkpoint, and idempotent so a crashed run can simply be restarted.",
+              "signOffGate": "Write a backfill that copies fullname into display_name for 80M rows in batches of 5,000 by id range, pauses when replica lag exceeds 5 s, records progress and is safe to rerun; estimate its runtime at 20 batches/s.",
+              "misconception": "One UPDATE over the whole table is simplest and the database will cope. A single huge transaction holds locks throughout, bloats WAL and undo, stalls replicas, and must roll back entirely if it fails.",
+              "realWorldExample": "gh-ost and pt-online-schema-change both copy rows in chunks while watching replica lag, and Stripe's online migration write-up describes backfilling through batch jobs rather than one large update.",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.2.3.job-queues-workers"
-              ]
-            },
-            {
-              "topicId": "topic.2.3.event-driven-crud",
-              "title": "Event-Driven CRUD",
-              "understandSpec": "how event-Driven CRUD works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 45,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.2.3.webhooks-delivery-guarantees"
-              ]
-            },
-            {
-              "topicId": "topic.2.3.scheduled-work-cron-safety",
-              "title": "Scheduled Work & Cron Safety",
-              "understandSpec": "how scheduled Work & Cron Safety works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 30,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.2.3.event-driven-crud"
+                "topic.2.3.migration-locking-hazards"
               ]
             }
           ]
@@ -352,61 +445,97 @@
     },
     {
       "tierNumber": 3,
-      "title": "Reliability & Observability",
-      "description": "Tier 3 of Backend Engineering Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Asynchronous Work and Concurrency",
+      "description": "Move work off the request path and keep it correct: queues with at-least-once delivery, retries that do not amplify outages, events published reliably, and concurrent requests racing for the same rows or quotas.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "3.1",
-          "title": "Failure Handling",
-          "description": "Failure Handling within Reliability & Observability: core mechanisms, failure modes, and trade-offs.",
+          "title": "Queues, Retries and Reliable Messaging",
+          "description": "Run background jobs that survive crashes and duplicates: delivery guarantees, idempotent consumers, backoff with jitter, dead-letter queues, the outbox for publishing events, and outbound webhooks.",
           "topics": [
             {
-              "topicId": "topic.3.1.timeouts-bounded-retries",
-              "title": "Timeouts & Bounded Retries",
-              "understandSpec": "how timeouts & Bounded Retries works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 50,
+              "topicId": "topic.3.1.job-queues-workers",
+              "title": "Job Queues and Delivery Guarantees",
+              "understandSpec": "Why work leaves the request path (latency, retries, smoothing spikes), how brokers deliver at-least-once using acknowledgements and visibility timeouts, why exactly-once delivery cannot be guaranteed end to end, and how a job longer than its visibility timeout runs twice.",
+              "signOffGate": "An SQS consumer has a 30 s visibility timeout and a job that sometimes takes 45 s. Trace what happens to the message and its side effects, then fix it two ways.",
+              "misconception": "The broker guarantees exactly-once delivery, so consumers need not deduplicate. Exactly-once claims cover only the broker's own boundary; a consumer that crashes after acting but before acking will see the message again.",
+              "realWorldExample": "Amazon SQS standard queues are at-least-once and can deliver duplicates, and FIFO queues deduplicate only within a 5-minute window; Sidekiq, Celery and BullMQ expose the same ack-after-work trade-off.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.1.idempotent-writes"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.idempotent-consumers",
+              "title": "Idempotent Consumers",
+              "understandSpec": "Making a consumer safe under redelivery: naturally idempotent writes (set status = shipped), a processed-message table written in the same transaction as the side effect, conditional writes, and what to do when the side effect is an external call that cannot join your transaction.",
+              "signOffGate": "Write a consumer for OrderPaid that sends a receipt email and adds loyalty points; make the points idempotent with a processed_messages table, and state what guarantee you can and cannot give for the email.",
+              "misconception": "Logging the message ID after processing makes a consumer idempotent. If the side effect and the ID record are not committed atomically, a crash between them still causes a duplicate or a lost effect.",
+              "realWorldExample": "The 'Idempotent Consumer' pattern on microservices.io records message IDs in the business database; Kafka's idempotent producer prevents duplicate writes to a partition but does nothing for a consumer's own side effects.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.1.job-queues-workers"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.retries-backoff-jitter",
+              "title": "Retries, Exponential Backoff and Jitter",
+              "understandSpec": "Which failures are worth retrying (timeouts, 503, 429 with Retry-After) and which are not (400, 409), capped exponential backoff, why full jitter spreads synchronised clients, how retries at every layer multiply load, and retry budgets that bound the multiplication.",
+              "signOffGate": "Three service layers each retry a failed call 3 times. Compute the worst-case attempts reaching the database for one user request, then design a policy with capped backoff, full jitter and a 10% retry budget and list the delay ranges for attempts 1-4.",
+              "misconception": "Retrying failed requests always improves reliability. During overload, retries add load to the component that is already failing; without backoff, jitter and budgets they turn a brief blip into a sustained outage.",
+              "realWorldExample": "Marc Brooker's 2015 AWS Architecture Blog post 'Exponential Backoff and Jitter' showed full jitter sharply reducing total work under contention; gRPC's retry policy includes retry throttling to cap retry traffic.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.1.job-queues-workers"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.dead-letter-queues",
+              "title": "Dead-Letter Queues and Poison Messages",
+              "understandSpec": "How a message that always fails (malformed payload, missing referenced record, a code bug) blocks or burns a queue, moving it to a dead-letter queue after N receives, alerting on DLQ depth, and redriving safely after the fix, including the ordering consequences for FIFO consumers.",
+              "signOffGate": "A deploy introduces a bug that fails 2% of OrderPaid messages. Choose maxReceiveCount, design the DLQ alarm and redrive runbook, and explain what happens to per-customer ordering when the failed messages are redriven later.",
+              "misconception": "A dead-letter queue is where bad messages go to be forgotten. It is an operational queue: without an alarm on its depth and a tested redrive path, it silently holds lost orders until a customer complains.",
+              "realWorldExample": "Amazon SQS moves a message to a configured DLQ after maxReceiveCount receives and offers redrive back to the source queue; Kafka has no built-in DLQ, so Kafka Connect and Spring Kafka add dead-letter topics.",
+              "estimatedMinutes": 25,
               "epistemicType": "mechanistic-systems",
               "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.2.3.scheduled-work-cron-safety"
+                "topic.3.1.retries-backoff-jitter"
               ]
             },
             {
-              "topicId": "topic.3.1.circuit-breakers-bulkheads",
-              "title": "Circuit Breakers & Bulkheads",
-              "understandSpec": "how circuit Breakers & Bulkheads works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 45,
+              "topicId": "topic.3.1.transactional-outbox",
+              "title": "The Transactional Outbox",
+              "understandSpec": "The dual-write problem (commit to the database, then publish to the broker, crash in between) and how the outbox pattern fixes it: insert the event in the same transaction as the state change and relay it afterwards by polling or change data capture, giving at-least-once publication.",
+              "signOffGate": "Mark the two crash points in code that saves an order and then calls kafka.send(), rewrite it with an outbox table and a relay, and state the ordering and duplicate guarantees consumers now get.",
+              "misconception": "Publishing the event inside the database transaction makes the two atomic. The broker is not part of the transaction; if the commit fails after the publish, consumers act on an order that never existed.",
+              "realWorldExample": "Debezium's outbox event router streams an outbox table from the Postgres or MySQL log into Kafka; the pattern is how teams avoid lost or phantom events without distributed XA transactions.",
+              "estimatedMinutes": 35,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.3.1.timeouts-bounded-retries"
+                "topic.3.1.idempotent-consumers"
               ]
             },
             {
-              "topicId": "topic.3.1.graceful-shutdown",
-              "title": "Graceful Shutdown",
-              "understandSpec": "how graceful Shutdown works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 55,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "topicId": "topic.3.1.webhooks-delivery-guarantees",
+              "title": "Sending and Receiving Webhooks",
+              "understandSpec": "Treating webhooks as at-least-once, possibly out-of-order HTTP callbacks: signing payloads with HMAC and a timestamp against spoofing and replay, retrying with backoff, and on the receiving side acknowledging fast, deduplicating by event ID and re-fetching current state.",
+              "signOffGate": "Implement a payment webhook receiver that verifies an HMAC-SHA256 signature over timestamp.body with a 5-minute tolerance, rejects replays, deduplicates by event ID, and returns 2xx within 1 s by queueing the work.",
+              "misconception": "Webhooks arrive once and in order, so the handler can apply them directly. Providers retry and send concurrently; payment_failed can arrive after payment_succeeded, so receivers must dedupe and reconcile against current state.",
+              "realWorldExample": "Stripe signs webhooks in the Stripe-Signature header (timestamp plus HMAC-SHA256), retries live-mode deliveries for up to three days with exponential backoff, and documents that event order is not guaranteed.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.3.1.circuit-breakers-bulkheads"
-              ]
-            },
-            {
-              "topicId": "topic.3.1.health-readiness-probes",
-              "title": "Health & Readiness Probes",
-              "understandSpec": "how health & Readiness Probes works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 45,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.3.1.graceful-shutdown"
+                "topic.3.1.idempotent-consumers"
               ]
             }
           ]
@@ -414,111 +543,64 @@
         {
           "clusterNumber": 2,
           "code": "3.2",
-          "title": "Observability",
-          "description": "Observability within Reliability & Observability: core mechanisms, failure modes, and trade-offs.",
+          "title": "Concurrency, Locks and Rate Limits",
+          "description": "Handle many requests contending for the same resource: check-then-act races, distributed locks and their limits, rate limiting with token buckets, and scheduled jobs that must not run twice.",
           "topics": [
             {
-              "topicId": "topic.3.2.structured-logging",
-              "title": "Structured Logging",
-              "understandSpec": "the idiomatic pattern for structured Logging, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 50,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
+              "topicId": "topic.3.2.race-conditions-in-handlers",
+              "title": "Check-Then-Act Races in Request Handlers",
+              "understandSpec": "Why 'if not exists then insert' and 'if balance >= x then debit' fail under concurrent requests, and how to make the database enforce the rule instead: unique constraints with INSERT … ON CONFLICT, conditional updates, and serialisable transactions rather than application-level checks.",
+              "signOffGate": "Reproduce a double coupon redemption by firing 20 concurrent requests at a handler that checks redeemed = false and then sets it; fix it with one conditional UPDATE and show the rows-affected check.",
+              "misconception": "Races only happen under heavy load, so low-traffic services can ignore them. A double-click or a client retry is enough to send two concurrent requests, and attackers trigger races deliberately with parallel requests.",
+              "realWorldExample": "In 2015 Egor Homakov showed that concurrent requests could transfer the same Starbucks gift card balance twice; PortSwigger's 2023 single-packet attack research made such races reliably exploitable over HTTP/2.",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.3.1.health-readiness-probes"
+                "topic.2.1.optimistic-locking"
               ]
             },
             {
-              "topicId": "topic.3.2.metrics-golden-signals",
-              "title": "Metrics & Golden Signals",
-              "understandSpec": "the idiomatic pattern for metrics & Golden Signals, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 45,
-              "epistemicType": "procedural-code",
+              "topicId": "topic.3.2.distributed-locks-and-leases",
+              "title": "Distributed Locks, Leases and Fencing Tokens",
+              "understandSpec": "What a distributed lock can and cannot guarantee: locks expire as leases, so a process paused by GC or a partition may act after losing the lock; fencing tokens checked by the storage layer close that gap, and many uses are better served by a database constraint.",
+              "signOffGate": "Trace client A taking a 10 s lease, pausing 15 s in GC, then writing after client B has acquired the lease; add monotonically increasing fencing tokens and show the storage rejecting A's late write.",
+              "misconception": "A Redis lock with an expiry guarantees mutual exclusion. Expiry plus process pauses lets two holders believe they own the lock; without fencing at the resource, the lock is an efficiency hint, not a safety guarantee.",
+              "realWorldExample": "Martin Kleppmann's 2016 essay 'How to do distributed locking' critiques Redis's Redlock on exactly this point; ZooKeeper zxids and etcd revisions can serve as fencing tokens.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.3.2.structured-logging"
+                "topic.3.2.race-conditions-in-handlers"
               ]
             },
             {
-              "topicId": "topic.3.2.distributed-tracing",
-              "title": "Distributed Tracing",
-              "understandSpec": "the idiomatic pattern for distributed Tracing, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 65,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
+              "topicId": "topic.3.2.token-bucket-rate-limiting",
+              "title": "Rate Limiting with Token Buckets",
+              "understandSpec": "The token bucket (capacity B, refill rate r) allowing bursts up to B while bounding the long-run rate to r, compared with fixed-window, sliding-window and leaky-bucket limiters; keying limits by API key, user or IP; enforcing atomically in Redis; and returning 429 with Retry-After.",
+              "signOffGate": "Configure a bucket for an API promising 10 requests/s sustained with bursts of 50; compute how many of 120 requests sent evenly over the first 2 s succeed, how long a drained client waits, and write the atomic Redis Lua check.",
+              "misconception": "A fixed window of 600 requests per minute enforces 10 per second. A client can send 600 at 0:59 and 600 more at 1:00, doubling the rate across the boundary; token buckets and sliding windows avoid this.",
+              "realWorldExample": "Stripe's 2017 post 'Scaling your API with rate limiters' describes token-bucket limiters in Redis; GitHub's REST API allows 5,000 requests per hour for authenticated users and reports the remainder in x-ratelimit headers.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.3.2.metrics-golden-signals"
-              ]
+                "topic.3.2.race-conditions-in-handlers"
+              ],
+              "calculator": "token_bucket"
             },
             {
-              "topicId": "topic.3.2.alerting-on-slo-burn-rate",
-              "title": "Alerting on SLO Burn Rate",
-              "understandSpec": "the idiomatic pattern for alerting on SLO Burn Rate, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 45,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
-              "prerequisiteTopicIds": [
-                "topic.3.2.distributed-tracing"
-              ]
-            }
-          ]
-        },
-        {
-          "clusterNumber": 3,
-          "code": "3.3",
-          "title": "Backend Security",
-          "description": "Backend Security within Reliability & Observability: core mechanisms, failure modes, and trade-offs.",
-          "topics": [
-            {
-              "topicId": "topic.3.3.input-validation-at-boundaries",
-              "title": "Input Validation at Boundaries",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for input Validation at Boundaries",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 50,
-              "epistemicType": "conceptual-framework",
+              "topicId": "topic.3.2.scheduled-work-cron-safety",
+              "title": "Scheduled Jobs That Run Exactly When Intended",
+              "understandSpec": "Failure modes of cron in a replicated service: every replica running the job, overlapping runs when a job outlasts its interval, runs missed during deploys, daylight-saving gaps and repeats, and the fixes: one scheduler, a lock row or leader election, and idempotent, catch-up-aware jobs.",
+              "signOffGate": "A nightly invoice job runs in all 4 replicas of a Kubernetes Deployment via an in-process scheduler. Diagnose the duplicate invoices, then redesign it as a CronJob with a concurrency policy and an idempotency key per billing period.",
+              "misconception": "Cron runs a job exactly once per scheduled time. Triggers can fire twice, not at all, or overlap; the Kubernetes documentation says a CronJob may create zero or two Jobs for one schedule, so jobs must be idempotent.",
+              "realWorldExample": "Kubernetes CronJob offers concurrencyPolicy (Allow, Forbid, Replace) and startingDeadlineSeconds; in US time zones a job at 02:30 local time is skipped on the spring change and one at 01:30 runs twice in autumn.",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.3.2.alerting-on-slo-burn-rate"
-              ]
-            },
-            {
-              "topicId": "topic.3.3.secrets-management",
-              "title": "Secrets Management",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for secrets Management",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 55,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.3.3.input-validation-at-boundaries"
-              ]
-            },
-            {
-              "topicId": "topic.3.3.ssrf-injection-defense",
-              "title": "SSRF & Injection Defense",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for SSRF & Injection Defense",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 50,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
-              "prerequisiteTopicIds": [
-                "topic.3.3.secrets-management"
-              ]
-            },
-            {
-              "topicId": "topic.3.3.audit-logging",
-              "title": "Audit Logging",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for audit Logging",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 45,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.3.3.ssrf-injection-defense"
+                "topic.3.2.distributed-locks-and-leases"
               ]
             }
           ]
@@ -527,61 +609,81 @@
     },
     {
       "tierNumber": 4,
-      "title": "Scale & Evolution",
-      "description": "Tier 4 of Backend Engineering Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Observability and Reliability",
+      "description": "Know what production is doing and keep it up when dependencies fail: logs, metrics and traces that answer new questions, SLOs that define good enough, and timeouts, breakers and shedding that contain failure.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "4.1",
-          "title": "Scaling Services",
-          "description": "Scaling Services within Scale & Evolution: core mechanisms, failure modes, and trade-offs.",
+          "title": "Logs, Metrics, Traces and SLOs",
+          "description": "Instrument a service so an on-call engineer can go from an alert to the failing request: structured logs, histogram metrics, distributed traces, and SLO-based alerting that pages only on real user pain.",
           "topics": [
             {
-              "topicId": "topic.4.1.stateless-service-design",
-              "title": "Stateless Service Design",
-              "understandSpec": "how stateless Service Design works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 50,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.3.3.audit-logging"
-              ]
+              "topicId": "topic.4.1.structured-logging",
+              "title": "Structured Logging and Correlation IDs",
+              "understandSpec": "Emitting logs as key-value events (usually JSON) with a request or trace ID on every line, choosing levels so production logs stay useful, logging the context needed to debug while keeping secrets and personal data out, and the cost of log volume at scale.",
+              "signOffGate": "Rewrite five printf-style log lines from a checkout handler as structured events carrying trace_id, user_id and order_id, redact the card number and token, and write the query that finds every line for one failed order.",
+              "misconception": "More logging always makes debugging easier. Unstructured, high-volume logs are expensive to store and hard to query; a few well-keyed events tied to a trace ID answer more questions than thousands of free-text lines.",
+              "realWorldExample": "Twitter disclosed in 2018 that a bug had written unmasked passwords to an internal log and asked users to change their passwords; OpenTelemetry's log data model attaches trace and span IDs to each record.",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": []
             },
             {
-              "topicId": "topic.4.1.horizontal-scaling-bottlenecks",
-              "title": "Horizontal Scaling Bottlenecks",
-              "understandSpec": "how horizontal Scaling Bottlenecks works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 65,
-              "epistemicType": "mechanistic-systems",
+              "topicId": "topic.4.1.metrics-golden-signals",
+              "title": "Metrics, Golden Signals and Percentiles",
+              "understandSpec": "The four golden signals (latency, traffic, errors, saturation) and the RED and USE methods; counters, gauges and histograms; why p99 latency must come from histograms because percentiles cannot be averaged across hosts; and how high-cardinality labels overwhelm a metrics backend.",
+              "signOffGate": "Two hosts with equal traffic report p99 latencies of 100 ms and 900 ms. State what you can and cannot conclude about the fleet p99, then define Prometheus metrics for an HTTP service and flag one label that would explode cardinality.",
+              "misconception": "Averaging the per-host p99s gives the service p99. Percentiles do not compose; the fleet p99 needs the underlying distributions, which is why histograms with shared buckets are summed before the quantile is computed.",
+              "realWorldExample": "Google's SRE book defines the four golden signals, and Tom Wilkie's RED and Brendan Gregg's USE methods shape most dashboards; adding user_id as a Prometheus label is a classic cardinality incident.",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.4.1.stateless-service-design"
+                "topic.4.1.structured-logging"
               ]
             },
             {
-              "topicId": "topic.4.1.database-sharding",
-              "title": "Database Sharding",
-              "understandSpec": "how database Sharding works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 65,
+              "topicId": "topic.4.1.distributed-tracing",
+              "title": "Distributed Tracing and Context Propagation",
+              "understandSpec": "A trace as a tree of spans linked by trace and parent IDs propagated in headers (W3C traceparent), instrumenting with OpenTelemetry, how head sampling misses rare slow requests while tail sampling keeps them at a buffering cost, and carrying context across queues.",
+              "signOffGate": "A 2.1 s checkout trace shows 40 sequential 45 ms calls to the pricing service. Diagnose the cause and the fix, then show how trace context must travel inside a Kafka message to keep the consumer's spans in the same trace.",
+              "misconception": "Tracing works automatically once the agent is installed. Context is lost at every thread pool, queue and hand-written HTTP client that does not propagate it, leaving disconnected fragments instead of one trace.",
+              "realWorldExample": "Google's Dapper paper (2010) introduced low-overhead sampled tracing and inspired Zipkin and Jaeger; W3C Trace Context standardised the traceparent header that OpenTelemetry propagates by default.",
+              "estimatedMinutes": 30,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.4.1.horizontal-scaling-bottlenecks"
+                "topic.4.1.structured-logging"
               ]
             },
             {
-              "topicId": "topic.4.1.multi-region-active-passive",
-              "title": "Multi-Region Active-Passive",
-              "understandSpec": "how multi-Region Active-Passive works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 65,
-              "epistemicType": "mechanistic-systems",
+              "topicId": "topic.4.1.slos-and-error-budgets",
+              "title": "SLIs, SLOs and Error Budgets",
+              "understandSpec": "Choosing SLIs that measure user experience (fraction of good requests, latency under a threshold) instead of host health, setting an SLO below 100%, turning it into an error budget (99.9% over 30 days is about 43 minutes), and using the budget to trade release speed against reliability.",
+              "signOffGate": "Define SLIs and SLOs for a checkout API and a nightly export job, compute the 30-day error budget at 99.9% and 99.95% in minutes and in failed requests at 2M requests/day, and state the policy when the budget is spent.",
+              "misconception": "The SLO should be as close to 100% as possible. Each extra nine costs far more engineering and slows change, and users cannot perceive reliability beyond their own network's; the target should be what users need.",
+              "realWorldExample": "Google's SRE book and workbook define SLIs, SLOs and error budget policies; a 99.9% availability target over 30 days allows 43.2 minutes of full downtime, which a single bad deploy can consume.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.1.metrics-golden-signals"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.alerting-on-slo-burn-rate",
+              "title": "Alerting on Error Budget Burn Rate",
+              "understandSpec": "Why threshold alerts on CPU or single error spikes cause pager fatigue, how burn rate (budget consumption speed relative to the SLO) captures user impact, and the multiwindow, multi-burn-rate scheme that pages quickly for severe burns and opens tickets for slow leaks.",
+              "signOffGate": "For a 99.9% 30-day SLO, compute the error rate a 14.4x burn rate represents and the share of budget it consumes in 1 hour; then write the paired 1 h and 5 min alert condition and explain why the short window is needed.",
+              "misconception": "Alert on every error spike so nothing is missed. Pages that need no immediate action train responders to ignore the pager; alerts should fire on budget burn that threatens the SLO, not on every symptom.",
+              "realWorldExample": "The Google SRE Workbook chapter 'Alerting on SLOs' recommends paging at a 14.4x burn over 1 hour (2% of a 30-day budget) confirmed by a 5-minute window; Sloth and Pyrra generate these Prometheus rules.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.4.1.database-sharding"
+                "topic.4.1.slos-and-error-budgets"
               ]
             }
           ]
@@ -589,117 +691,217 @@
         {
           "clusterNumber": 2,
           "code": "4.2",
-          "title": "Evolution & Releases",
-          "description": "Evolution & Releases within Scale & Evolution: core mechanisms, failure modes, and trade-offs.",
+          "title": "Containing Failure",
+          "description": "Stop one slow or failing dependency from taking the whole service down: deadlines, circuit breakers and bulkheads, shedding excess load, probes that report the right thing, and shutting down without dropping requests.",
           "topics": [
             {
-              "topicId": "topic.4.2.strangler-fig-migrations",
-              "title": "Strangler-Fig Migrations",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for strangler-Fig Migrations",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 50,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "topicId": "topic.4.2.timeouts-and-deadlines",
+              "title": "Timeouts and Deadline Propagation",
+              "understandSpec": "Why every network call needs a timeout (many clients default to none), setting it from the dependency's latency percentiles, propagating one end-to-end deadline so downstream services stop work the caller has abandoned, and fitting retries inside that deadline.",
+              "signOffGate": "A request has a 2 s budget and calls auth (p99 80 ms), pricing (p99 400 ms) and inventory (p99 1.5 s) in sequence. Assign timeouts, decide where a retry fits within the budget, and show the remaining deadline passed to each hop.",
+              "misconception": "A long timeout is the safe choice because it avoids failing requests that would have succeeded. Long timeouts tie up threads and connections while a dependency is slow, turning its latency spike into your outage.",
+              "realWorldExample": "Python's requests library has no default timeout, so a hung server can block a caller indefinitely; gRPC carries deadlines across hops in the grpc-timeout header, and Go's context.Context threads them through call chains.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.4.1.multi-region-active-passive"
+                "topic.3.1.retries-backoff-jitter"
               ]
             },
             {
-              "topicId": "topic.4.2.backward-compatible-releases",
-              "title": "Backward-Compatible Releases",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for backward-Compatible Releases",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 55,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.4.2.circuit-breakers-bulkheads",
+              "title": "Circuit Breakers and Bulkheads",
+              "understandSpec": "The circuit breaker state machine (closed, open, half-open) that fails fast once a dependency's error rate crosses a threshold, bulkheads that give each dependency its own bounded pool so one slow call cannot exhaust every thread, and designing the fallback used while the breaker is open.",
+              "signOffGate": "Inject a 30 s hang into the recommendations dependency of a product page that shares one 200-thread pool; show the page failing entirely, then add a bulkhead and breaker and show what the page renders while the breaker is open.",
+              "misconception": "A circuit breaker makes a failing call succeed. It only replaces a slow failure with a fast one; the value comes from freeing resources and from a designed fallback, such as cached or empty recommendations.",
+              "realWorldExample": "Michael Nygard's Release It! named both patterns; Netflix's Hystrix popularised them and is now in maintenance mode, with resilience4j and Envoy's outlier detection used in its place.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.2.strangler-fig-migrations"
+                "topic.4.2.timeouts-and-deadlines"
               ]
             },
             {
-              "topicId": "topic.4.2.feature-flags-kill-switches",
-              "title": "Feature Flags & Kill Switches",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for feature Flags & Kill Switches",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 65,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "topicId": "topic.4.2.load-shedding-backpressure",
+              "title": "Load Shedding and Backpressure",
+              "understandSpec": "Why an overloaded server that queues everything serves nobody within the deadline, using Little's law to see queues grow, rejecting excess early (concurrency limits, queue-age caps, priority-based shedding), and pushing backpressure to callers instead of buffering without bound.",
+              "signOffGate": "A service handles 800 requests/s at 50 ms but slows to 400 ms under GC pressure while traffic stays at 800/s. Compute in-flight requests before and after, show how the queue grows, and design a shedding rule that keeps p99 under 1 s.",
+              "misconception": "Big queues absorb overload safely. Requests that wait past the client's timeout are wasted work; an unbounded queue raises latency for everyone and keeps the server busy on requests nobody is waiting for.",
+              "realWorldExample": "The Amazon Builders' Library article 'Using load shedding to avoid overload' and Facebook's 'Fail at Scale' (ACM Queue, 2015), which describes controlled-delay queues and adaptive LIFO, are the standard references.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.4.2.backward-compatible-releases"
+                "topic.4.2.circuit-breakers-bulkheads"
+              ],
+              "calculator": "littles_law"
+            },
+            {
+              "topicId": "topic.4.2.health-readiness-probes",
+              "title": "Liveness, Readiness and Startup Probes",
+              "understandSpec": "What each Kubernetes probe triggers (liveness restarts the container, readiness removes it from Service endpoints, startup holds the others off during boot), why liveness must not check downstream dependencies, and how readiness can shed load during warm-up or draining.",
+              "signOffGate": "Diagnose a cluster where a 20 s database failover caused every API pod to restart repeatedly; identify the probe misconfiguration and rewrite the liveness and readiness checks.",
+              "misconception": "A health check should verify every dependency so traffic only reaches fully working pods. If liveness checks the database, one database blip restarts every pod at once, turning a brief dependency failure into a full outage.",
+              "realWorldExample": "Kubernetes documents liveness, readiness and startup probes separately; restart storms caused by liveness probes that call a database or shared cache are a recurring theme in public postmortems.",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.timeouts-and-deadlines"
               ]
             },
             {
-              "topicId": "topic.4.2.postmortems-that-change-systems",
-              "title": "Postmortems That Change Systems",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for postmortems That Change Systems",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 65,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.4.2.graceful-shutdown",
+              "title": "Graceful Shutdown and Connection Draining",
+              "understandSpec": "The shutdown sequence on SIGTERM: fail readiness, wait for load balancers to stop routing, finish in-flight requests, stop consuming from queues and release leases, flush telemetry, then exit within the grace period; and the endpoint-removal race that drops requests without a preStop delay.",
+              "signOffGate": "Trace a rolling deploy in which pods exit immediately on SIGTERM and clients see a burst of 502s; write the shutdown handler and preStop hook, and pick terminationGracePeriodSeconds for requests lasting up to 20 s.",
+              "misconception": "The orchestrator stops sending traffic before it sends SIGTERM. In Kubernetes, endpoint removal and SIGTERM happen concurrently, so a pod that exits at once still receives requests for a few seconds.",
+              "realWorldExample": "Kubernetes sends SIGTERM and waits terminationGracePeriodSeconds (default 30) before SIGKILL; a short preStop sleep is the common workaround for the endpoint propagation race in kube-proxy and ingress controllers.",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.4.2.feature-flags-kill-switches"
+                "topic.4.2.health-readiness-probes"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 5,
+      "title": "Testing, Delivery and Operations",
+      "description": "Ship changes safely and often: tests that catch integration bugs before production, load tests that measure honestly, configuration and resources set correctly, and release strategies that limit the blast radius.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "5.1",
+          "title": "Testing Services",
+          "description": "Build confidence in a service from the outside in: integration tests against real databases, consumer-driven contract tests between services, and load tests that do not hide latency behind coordinated omission.",
+          "topics": [
+            {
+              "topicId": "topic.5.1.integration-tests-real-dependencies",
+              "title": "Unit and Integration Tests with Real Dependencies",
+              "understandSpec": "Where to draw the unit-test boundary in a service, why mocking the database or ORM hides the bugs that matter (constraints, transactions, SQL dialect), running integration tests against disposable real instances, and keeping those suites fast and isolated.",
+              "signOffGate": "A suite that mocks the repository passes, yet production fails on a unique-constraint violation. Rewrite the test with Testcontainers Postgres, isolate it with a per-test transaction, and decide which tests should stay as unit tests.",
+              "misconception": "In-memory SQLite is a good stand-in for Postgres in tests. Dialects, type coercion, locking and constraint behaviour differ, so bugs that only appear on the production engine pass a SQLite suite unnoticed.",
+              "realWorldExample": "Testcontainers (Java, Go, Python, Node) starts real Postgres, Kafka or Redis in Docker per test run; Ham Vocke's 'The Practical Test Pyramid' on martinfowler.com discusses the unit versus integration split for services.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.2.1.transactions-isolation-levels"
+              ]
+            },
+            {
+              "topicId": "topic.5.1.consumer-driven-contract-tests",
+              "title": "Consumer-Driven Contract Testing",
+              "understandSpec": "Catching breaking API changes before deploy: each consumer publishes the requests and response fields it depends on, the provider is verified against every consumer's contract in CI, and deploys are gated on compatibility instead of on slow end-to-end suites.",
+              "signOffGate": "The mobile app relies on order.total and order.items[].sku. Write the consumer contract, then show which provider changes (removing sku, adding currency, renaming total) fail verification and how can-i-deploy blocks the release.",
+              "misconception": "End-to-end tests across all services are the safest way to catch contract breaks. They are slow, flaky and need every service deployed together; contract tests check each consumer-provider pair independently in seconds.",
+              "realWorldExample": "Pact, which originated at REA Group in Australia, is the common consumer-driven contract tool, with the Pact Broker's can-i-deploy check gating releases; Spring Cloud Contract is a JVM alternative.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.3.versioning-deprecation"
+              ]
+            },
+            {
+              "topicId": "topic.5.1.load-testing-coordinated-omission",
+              "title": "Load Testing and Coordinated Omission",
+              "understandSpec": "Designing load tests with open (fixed arrival rate) versus closed (fixed number of users) models, why closed-loop tools that wait for each response under-report latency when the server stalls (coordinated omission), and finding the knee where latency climbs before throughput plateaus.",
+              "signOffGate": "A closed-loop test with 10 users reports p99 of 40 ms, but the server froze once for 2 s during the run. Explain why the stall barely shows, rerun it as a constant-arrival-rate test, and predict how p99 changes.",
+              "misconception": "A load test with N virtual users models N real users. Closed-loop users stop sending while they wait, so when the server stalls the tool sends less load and never issues the requests that would have been slow.",
+              "realWorldExample": "Gil Tene named coordinated omission in his 'How NOT to Measure Latency' talk and wrote wrk2 to correct for it; k6's constant-arrival-rate executor and Gatling's open workload models exist for the same reason.",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.4.1.metrics-golden-signals"
               ]
             }
           ]
         },
         {
-          "clusterNumber": 3,
-          "code": "4.3",
-          "title": "Production Case Studies",
-          "description": "Production Case Studies within Scale & Evolution: core mechanisms, failure modes, and trade-offs.",
+          "clusterNumber": 2,
+          "code": "5.2",
+          "title": "Configuration, Deployment and Releases",
+          "description": "Get code and configuration into production without surprises: config and secrets outside the image, container resource limits, rollout strategies, feature flags, and releases that keep adjacent versions compatible.",
           "topics": [
             {
-              "topicId": "topic.4.3.payment-api-idempotency",
-              "title": "Payment API Idempotency",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for payment API Idempotency",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 65,
+              "topicId": "topic.5.2.config-and-secrets",
+              "title": "Configuration and Secrets Management",
+              "understandSpec": "Separating config from code (twelve-factor), validating config at startup so bad values fail the deploy rather than the first request, keeping secrets in a manager such as Vault or AWS Secrets Manager with short-lived credentials and rotation, and out of images, repos and logs.",
+              "signOffGate": "Audit a service that reads DB_PASSWORD from a committed .env file, logs its full config at startup, and silently accepts an unparseable TIMEOUT; list each risk and redesign config loading with startup validation and rotated secrets.",
+              "misconception": "Private repositories are a safe place for credentials. Repos are cloned to laptops, shared with contractors and sometimes breached, and a committed secret stays in history after deletion; secrets belong in a secrets manager.",
+              "realWorldExample": "In Uber's 2016 breach, attackers found AWS credentials in a private GitHub repository and used them to download rider and driver data; GitHub secret scanning now detects many credential formats on push.",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": []
+            },
+            {
+              "topicId": "topic.5.2.container-resource-limits",
+              "title": "Container CPU and Memory Limits",
+              "understandSpec": "How CPU limits are enforced as CFS quota per 100 ms period, so a multithreaded process can exhaust its quota early and stall for the rest of the period; memory limits ending in OOMKill; and making runtimes (JVM heap, Go GOMAXPROCS, worker counts) aware of container limits.",
+              "signOffGate": "A Java service with a 2-CPU limit on a 32-core node runs dozens of GC and request threads and shows p99 spikes near 80 ms despite low average CPU. Diagnose the throttling from cgroup metrics and fix thread counts and limits.",
+              "misconception": "Low average CPU usage means the container is not CPU-constrained. Quota is enforced per 100 ms period; bursts of parallel threads can be throttled for most of each period while the per-minute average looks idle.",
+              "realWorldExample": "Throttling shows up in container_cpu_cfs_throttled_periods_total; JDK 10 (backported to 8u191) added container awareness, and Uber's automaxprocs library sets GOMAXPROCS from the cgroup CPU quota.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.1.metrics-golden-signals"
+              ]
+            },
+            {
+              "topicId": "topic.5.2.rolling-blue-green-canary",
+              "title": "Rolling, Blue-Green and Canary Deployments",
+              "understandSpec": "Trade-offs between rolling updates (cheap, mixed versions during rollout), blue-green (instant switch and rollback, double capacity, shared data still mixed) and canaries (a small traffic slice judged on SLIs before promotion), plus automated rollback on metric regression.",
+              "signOffGate": "Choose a rollout strategy for three changes (a payment-service code change, a database-heavy migration, a config change to a shared cache) and specify for each the canary metric, the promotion threshold and the rollback trigger.",
+              "misconception": "Blue-green deployment makes rollback free and instant. The traffic switch is instant, but both colours share the database, queues and caches, and data written by the new version can break the old one after rollback.",
+              "realWorldExample": "Knight Capital lost about $440M in 45 minutes in 2012 after new code reached only seven of eight servers and a repurposed flag activated old code on the eighth; Argo Rollouts and Flagger automate canary analysis.",
+              "estimatedMinutes": 30,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.2.postmortems-that-change-systems"
+                "topic.4.2.graceful-shutdown"
               ]
             },
             {
-              "topicId": "topic.4.3.chat-fan-out-at-scale",
-              "title": "Chat Fan-Out at Scale",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for chat Fan-Out at Scale",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 60,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.4.3.payment-api-idempotency"
-              ]
-            },
-            {
-              "topicId": "topic.4.3.file-upload-pipelines",
-              "title": "File Upload Pipelines",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for file Upload Pipelines",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 65,
+              "topicId": "topic.5.2.feature-flags-kill-switches",
+              "title": "Feature Flags and Kill Switches",
+              "understandSpec": "Decoupling deploy from release with flags: release toggles for gradual rollout, kill switches that disable a feature under load, experiment flags, and the flag debt, combinatorial test space and evaluation latency that unmanaged flags create.",
+              "signOffGate": "Design the rollout of a new recommendation engine from 1% to 100% with a kill switch that falls back to cached results; specify flag ownership, expiry date, behaviour when the flag service is unreachable, and the removal step.",
+              "misconception": "Feature flags are a temporary convenience with no operational risk. Each flag doubles the reachable code paths, and stale or reused flags have caused real outages; flags need owners, expiry dates and removal.",
+              "realWorldExample": "Knight Capital's loss involved reusing an old flag that reactivated retired code; Pete Hodgson's 'Feature Toggles' article on martinfowler.com classifies release, ops, experiment and permission toggles.",
+              "estimatedMinutes": 25,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.3.chat-fan-out-at-scale"
+                "topic.5.2.rolling-blue-green-canary"
               ]
             },
             {
-              "topicId": "topic.4.3.multi-tenant-saas-isolation",
-              "title": "Multi-Tenant SaaS Isolation",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for multi-Tenant SaaS Isolation",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 65,
+              "topicId": "topic.5.2.backward-compatible-releases",
+              "title": "N/N-1 Compatibility Across a Release",
+              "understandSpec": "Why every boundary a release touches (API responses, queue messages, cache entries, database rows) must be readable by both the old and new versions while they run side by side and during rollback, and sequencing reader changes before writer changes.",
+              "signOffGate": "A release changes the cached Session object's serialisation and adds a field to an OrderCreated message. Sequence the deploys so rollback at any step is safe, and show the failure if the writer change ships first.",
+              "misconception": "If all tests pass on the new version, the release is safe. During rollout and rollback the old version reads data written by the new one, so compatibility must be tested across versions, not within one.",
+              "realWorldExample": "Protobuf and Avro compatibility rules exist so readers and writers of different versions can coexist; a new serialised format written into a shared Redis or memcached is a common reason a rollback fails after a release.",
+              "estimatedMinutes": 25,
               "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.4.3.file-upload-pipelines"
+                "topic.2.3.expand-contract-migrations",
+                "topic.5.2.rolling-blue-green-canary"
               ]
             }
           ]
         }
       ]
     }
-  ],
-  "totalEstimatedMinutes": 2175
+  ]
 }

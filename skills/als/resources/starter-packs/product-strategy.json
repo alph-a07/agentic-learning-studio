@@ -1,62 +1,69 @@
 {
-  "courseTitle": "Product Strategy Starter",
+  "courseTitle": "Product Management & Strategy",
   "domainPack": "product-strategy",
+  "summary": "Deciding what to build and proving it worked: discovery, prioritisation, metrics, A/B tests, pricing, growth.",
+  "category": "product",
+  "level": "beginner",
+  "audience": "Aspiring and new product managers, engineers moving into product, and founders acting as their own PM",
+  "outcomes": [
+    "Run unbiased customer interviews and turn them into jobs, opportunities and testable assumptions",
+    "Size an opportunity bottom-up and prioritise a backlog with RICE, Kano and cost of delay, knowing where each fails",
+    "Choose a north star, input and guardrail metrics, and design, size and read an A/B test correctly",
+    "Make positioning, pricing, go-to-market and growth-loop decisions grounded in competitive strategy",
+    "Write PRDs and outcome roadmaps, say no with evidence, and answer the four standard PM case question types"
+  ],
+  "prerequisites": [],
+  "totalEstimatedMinutes": 1710,
   "tiers": [
     {
       "tierNumber": 1,
-      "title": "Discovery Foundations",
-      "description": "Tier 1 of Product Strategy Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "The Product Role and Customer Discovery",
+      "description": "Defines what a product manager is accountable for, then builds the discovery habits everything else rests on: understanding customers' jobs, interviewing without bias and testing the riskiest assumption cheaply.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "1.1",
-          "title": "Problem Framing",
-          "description": "Problem Framing within Discovery Foundations: core mechanisms, failure modes, and trade-offs.",
+          "title": "The PM Role and Product Sense",
+          "description": "What the job is and is not: outcome ownership without authority, the four risks discovery must retire, and product sense as a structured way to critique any product.",
           "topics": [
             {
-              "topicId": "topic.1.1.jobs-to-be-done-interviews",
-              "title": "Jobs-to-Be-Done Interviews",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for jobs-to-Be-Done Interviews",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 30,
+              "topicId": "topic.1.1.what-a-pm-owns",
+              "title": "What a Product Manager Owns",
+              "understandSpec": "What a product manager is accountable for: the outcome a product change produces for customers and the business, not the volume of features shipped; how that differs from project management and from engineering's ownership of the 'how', and why a PM leads through context and evidence rather than authority.",
+              "signOffGate": "Given a week of a PM's calendar (standups, a sales escalation, three customer interviews, a roadmap review, two hours of ticket grooming), classify each item as outcome work, delivery support or noise, and rewrite the week to protect discovery time.",
+              "misconception": "The PM is the 'CEO of the product' and decides what gets built. Most PMs have no direct reports and earn decisions through evidence and alignment; the CEO analogy breeds dictating solutions to engineers and designers.",
+              "realWorldExample": "Ben Horowitz and David Weiden's 'Good Product Manager/Bad Product Manager' memo, written at Netscape, and Marty Cagan's contrast between empowered product teams and feature teams both define the role by outcomes, not by a backlog.",
+              "estimatedMinutes": 25,
               "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "recommendedWidget": "none-calm-reader",
               "prerequisiteTopicIds": []
             },
             {
-              "topicId": "topic.1.1.opportunity-solution-trees",
-              "title": "Opportunity Solution Trees",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for opportunity Solution Trees",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 35,
+              "topicId": "topic.1.1.four-product-risks",
+              "title": "Value, Usability, Feasibility and Viability Risk",
+              "understandSpec": "Cagan's four risks every product idea carries: value (will customers choose it), usability (can they work out how to use it), feasibility (can engineering build it with the time, skills and technology available) and business viability (does it work for legal, sales, finance and the brand), and why discovery exists to retire them before delivery spends money.",
+              "signOffGate": "For a proposed feature 'AI-drafted replies in a customer-support inbox', name the biggest risk in each of the four categories and propose the cheapest test that would reduce each one before any production code is written.",
+              "misconception": "If engineering can build it and users can use it, the product will succeed. Feasibility and usability are necessary, but many failed products were usable and buildable; they died on value or on business viability.",
+              "realWorldExample": "Google Glass (2013) was buildable and broadly usable but failed on value and social acceptability; Juicero's connected press failed on value once Bloomberg showed its juice packs could be squeezed by hand.",
+              "estimatedMinutes": 25,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.1.1.jobs-to-be-done-interviews"
+                "topic.1.1.what-a-pm-owns"
               ]
             },
             {
-              "topicId": "topic.1.1.problem-statements-outcomes",
-              "title": "Problem Statements & Outcomes",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for problem Statements & Outcomes",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 35,
+              "topicId": "topic.1.1.product-sense-critique",
+              "title": "Product Sense: Critiquing a Product You Use",
+              "understandSpec": "Product sense as a learnable skill rather than taste: identifying who a product is for and which job it serves, locating the moments of friction or delight in its main flow, and proposing an improvement whose winners, losers and success metric you can name.",
+              "signOffGate": "Pick an app you used today. In ten minutes, state its target user and core job, identify the two highest-friction moments in its main flow with evidence, and propose one change together with the metric it should move and the user segment it might hurt.",
+              "misconception": "Good product sense means strong opinions and good taste. It is structured empathy: reasoning from a specific user's goal and context, and judging every change by who gains and who loses from it.",
+              "realWorldExample": "Meta's PM interview loop has a dedicated product sense round; Instagram's 2016 switch from a chronological to a ranked feed is a common critique prompt because it helped some users and angered others, exposing who it was optimised for.",
+              "estimatedMinutes": 30,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.1.1.opportunity-solution-trees"
-              ]
-            },
-            {
-              "topicId": "topic.1.1.stakeholder-mapping",
-              "title": "Stakeholder Mapping",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for stakeholder Mapping",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 35,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.1.1.problem-statements-outcomes"
+                "topic.1.1.four-product-risks"
               ]
             }
           ]
@@ -64,55 +71,49 @@
         {
           "clusterNumber": 2,
           "code": "1.2",
-          "title": "Evidence & Research",
-          "description": "Evidence & Research within Discovery Foundations: core mechanisms, failure modes, and trade-offs.",
+          "title": "Customer Interviews and Jobs-to-be-Done",
+          "description": "How to learn what customers need: the job they hire a product for, interviews anchored in past behaviour, and the wording and sampling biases that quietly corrupt the evidence.",
           "topics": [
             {
-              "topicId": "topic.1.2.continuous-discovery-habits",
-              "title": "Continuous Discovery Habits",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind continuous Discovery Habits",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
+              "topicId": "topic.1.2.jobs-to-be-done",
+              "title": "Jobs-to-be-Done and the Forces of Progress",
+              "understandSpec": "Customers 'hire' a product to make progress in a specific circumstance, so competition is defined by the job, not the product category; Bob Moesta's four forces (push of the current situation, pull of the new solution, anxiety about change, habit of the present) explain why people switch or stay put.",
+              "signOffGate": "Write the job statement for a team lead buying a project-management tool the week after a missed launch, map the four forces of progress acting on them, and list three non-software competitors the job reveals.",
+              "misconception": "A job is a persona or a feature request. A job is the progress someone seeks in a circumstance; very different personas can hire the same product for the same job, and one person hires different products for different jobs.",
+              "realWorldExample": "Christensen's milkshake study found that many morning milkshakes were bought by commuters hiring them to fill a long, boring drive, so their real competitors were bananas, bagels and boredom rather than other milkshakes.",
               "estimatedMinutes": 35,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.1.1.stakeholder-mapping"
+                "topic.1.1.what-a-pm-owns"
               ]
             },
             {
-              "topicId": "topic.1.2.usability-studies-that-convince",
-              "title": "Usability Studies That Convince",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind usability Studies That Convince",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 40,
+              "topicId": "topic.1.2.interviewing-about-past-behaviour",
+              "title": "Interviewing About Past Behaviour, Not Opinions",
+              "understandSpec": "Why customer interviews should ask for specific past episodes ('tell me about the last time you...') rather than opinions or predictions, how to dig with follow-ups about what happened next, what it cost and what they tried, and why compliments and 'would you use this?' answers carry almost no evidence.",
+              "signOffGate": "Rewrite five questions ('Would you use an app that...?', 'How much would you pay?', 'Do you find budgeting hard?', 'What features do you want?', 'Is this a problem for you?') as past-behaviour questions, and plan the follow-up chain for one of them.",
+              "misconception": "If interviewees say they love the idea and would pay for it, the idea is validated. Stated intent is cheap and polite; only past behaviour, money already spent, workarounds built or a commitment made counts as evidence.",
+              "realWorldExample": "Rob Fitzpatrick's The Mom Test is built on this rule: even your mother will lie to be kind about your idea, but asked about what she actually did last week, she will give you facts.",
+              "estimatedMinutes": 30,
               "epistemicType": "empirical-causal",
-              "recommendedWidget": "step-through-execution-tracer",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.1.2.continuous-discovery-habits"
+                "topic.1.2.jobs-to-be-done"
               ]
             },
             {
-              "topicId": "topic.1.2.quantitative-signal-triangulation",
-              "title": "Quantitative Signal Triangulation",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind quantitative Signal Triangulation",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 35,
+              "topicId": "topic.1.2.leading-questions-and-interview-bias",
+              "title": "Leading Questions and Interview Bias",
+              "understandSpec": "How leading questions, pitching mid-interview, confirmation bias in note-taking and recruiting only friendly users contaminate discovery, and the counter-techniques: open prompts, deliberate silence, asking for counter-examples, recording verbatim quotes and a second note-taker who challenges the synthesis.",
+              "signOffGate": "Spot the bias in each line of a supplied 12-line interview transcript (e.g. 'Don't you hate how slow invoicing is?'), rewrite each offending question neutrally, and state which conclusions from the original interview you would now discard.",
+              "misconception": "As long as I never mention my solution, my questions are neutral. Word choice ('frustrating', 'hate'), question order and which quotes get written down all steer the evidence toward what the interviewer already believes.",
+              "realWorldExample": "Loftus and Palmer's 1974 memory study showed that changing one verb ('smashed' versus 'hit') shifted witnesses' estimates of a car's speed; customer interviews are just as sensitive to how a question is worded.",
+              "estimatedMinutes": 25,
               "epistemicType": "empirical-causal",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.1.2.usability-studies-that-convince"
-              ]
-            },
-            {
-              "topicId": "topic.1.2.research-repository-hygiene",
-              "title": "Research Repository Hygiene",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind research Repository Hygiene",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 35,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "step-through-execution-tracer",
-              "prerequisiteTopicIds": [
-                "topic.1.2.quantitative-signal-triangulation"
+                "topic.1.2.interviewing-about-past-behaviour"
               ]
             }
           ]
@@ -121,54 +122,64 @@
           "clusterNumber": 3,
           "code": "1.3",
           "title": "Assumption Testing",
-          "description": "Assumption Testing within Discovery Foundations: core mechanisms, failure modes, and trade-offs.",
+          "description": "Cheap ways to find out an idea is wrong before building it: ranking assumptions, fake doors, concierge and Wizard-of-Oz MVPs, and kill criteria set before the result is known.",
           "topics": [
             {
               "topicId": "topic.1.3.riskiest-assumption-identification",
-              "title": "Riskiest Assumption Identification",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for riskiest Assumption Identification",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 30,
+              "title": "Finding the Riskiest Assumption",
+              "understandSpec": "Listing the assumptions a product idea depends on across desirability, viability and feasibility, then ranking them by importance and by how little evidence supports them, so the first test targets the assumption that would kill the idea if false rather than the one easiest to check.",
+              "signOffGate": "For a meal-kit subscription aimed at new parents, write at least eight assumptions, plot them on an importance-versus-evidence grid, and justify which single assumption you would test first and which result would change your plan.",
+              "misconception": "An MVP should test the whole product at once. A full MVP built before isolating the riskiest assumption tends to give ambiguous results, because too many different things could explain a failure.",
+              "realWorldExample": "Quibi launched in April 2020 with large funding and studio content, but its core assumption that people wanted premium short-form video only on phones, on the go, proved wrong and it shut down before the year ended.",
+              "estimatedMinutes": 25,
               "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.1.2.research-repository-hygiene"
+                "topic.1.1.four-product-risks",
+                "topic.1.2.leading-questions-and-interview-bias"
               ]
             },
             {
-              "topicId": "topic.1.3.concierge-wizard-of-oz-tests",
-              "title": "Concierge & Wizard-of-Oz Tests",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for concierge & Wizard-of-Oz Tests",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 35,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.1.3.fake-door-and-smoke-tests",
+              "title": "Fake Doors, Smoke Tests and Landing Pages",
+              "understandSpec": "Measuring demand before building: a fake-door button or a landing page with a sign-up or pre-order step yields a conversion rate you compare against a threshold set in advance; the trade-offs are bias from the traffic source, the ethics of disappointing users, and the gap between a click and real use.",
+              "signOffGate": "Design a fake-door test for a 'team plan' in a solo note-taking app: choose the placement, set the success threshold before launch, estimate the traffic needed to tell a 2% from a 4% click-through rate, and specify what users see after clicking.",
+              "misconception": "A high click-through rate on a fake door proves people will pay. Clicks measure curiosity among the traffic you sent; asking for an email, a card or a pre-order at a stated price is a far stronger signal.",
+              "realWorldExample": "Buffer's founder tested a landing page, then inserted a pricing page between the click and the sign-up form before writing the product; Dropbox's demo video produced a sharp overnight jump in beta waiting-list sign-ups.",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
                 "topic.1.3.riskiest-assumption-identification"
               ]
             },
             {
-              "topicId": "topic.1.3.landing-page-pricing-tests",
-              "title": "Landing Page & Pricing Tests",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for landing Page & Pricing Tests",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 30,
-              "epistemicType": "conceptual-framework",
+              "topicId": "topic.1.3.concierge-wizard-of-oz-tests",
+              "title": "Concierge and Wizard-of-Oz MVPs",
+              "understandSpec": "Delivering a product's value by hand before automating it: a concierge MVP serves customers openly and manually, a Wizard-of-Oz MVP shows an automated-looking front end with people behind it; both test value and reveal the real workflow, but neither proves the automated version is feasible or economical.",
+              "signOffGate": "Choose concierge or Wizard of Oz for an 'AI travel itinerary planner', justify the choice, define what you would measure across 20 customers, and state the condition under which the manual results would mislead you about the automated product.",
+              "misconception": "Wizard-of-Oz tests are a hack you throw away once real engineering starts. They are a deliberate learning step, but humans quietly handle edge cases an algorithm will not, so results overstate what automation will deliver.",
+              "realWorldExample": "Zappos began with its founder photographing shoes in local stores and buying them at retail whenever an order came in; Food on the Table, described in The Lean Startup, planned meals for its first customer entirely by hand.",
+              "estimatedMinutes": 25,
+              "epistemicType": "empirical-causal",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.1.3.concierge-wizard-of-oz-tests"
+                "topic.1.3.riskiest-assumption-identification"
               ]
             },
             {
               "topicId": "topic.1.3.kill-criteria-pivot-signals",
-              "title": "Kill Criteria & Pivot Signals",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for kill Criteria & Pivot Signals",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 25,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
+              "title": "Kill Criteria, Pivots and Product-Market Fit Signals",
+              "understandSpec": "Setting kill criteria (a measurable state plus a date, agreed before starting) so a struggling bet is stopped or pivoted rather than extended indefinitely; the common pivot types (segment, problem, solution, channel); and product-market-fit signals such as flattening retention and the Sean Ellis 'very disappointed' survey.",
+              "signOffGate": "Write kill criteria for a six-week B2B pilot of a scheduling feature, then decide, given week-6 data of 3 of 10 pilot accounts active weekly and two accounts asking for a different feature, whether to persevere, pivot or kill, and defend it.",
+              "misconception": "Pivoting is admitting failure, so teams should push harder before changing course. Without criteria agreed in advance, sunk cost and optimism keep bets alive long after the evidence said stop.",
+              "realWorldExample": "Slack began as the internal chat tool for Tiny Speck's game Glitch and became the product when Glitch shut down in 2012; Superhuman steered its roadmap by the 40% 'very disappointed' survey threshold.",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.1.3.landing-page-pricing-tests"
+                "topic.1.3.fake-door-and-smoke-tests",
+                "topic.1.3.concierge-wizard-of-oz-tests"
               ]
             }
           ]
@@ -177,61 +188,70 @@
     },
     {
       "tierNumber": 2,
-      "title": "Strategy & Roadmapping",
-      "description": "Tier 2 of Product Strategy Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Framing, Sizing, Prioritising and Specifying",
+      "description": "Turns discovery into decisions: write solution-free problem statements, size opportunities with defensible arithmetic, rank work with RICE, Kano and cost of delay while knowing their limits, and write specs teams can build from.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "2.1",
-          "title": "Strategy & Positioning",
-          "description": "Strategy & Positioning within Strategy & Roadmapping: core mechanisms, failure modes, and trade-offs.",
+          "title": "Problem Framing and Opportunity Sizing",
+          "description": "Stating the problem without a built-in solution, sizing it with TAM/SAM/SOM and Fermi estimates, and mapping outcome to opportunities to solutions on an opportunity solution tree.",
           "topics": [
             {
-              "topicId": "topic.2.1.where-to-play-choices",
-              "title": "Where-to-Play Choices",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for where-to-Play Choices",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 35,
+              "topicId": "topic.2.1.problem-statements",
+              "title": "Writing a Problem Statement Before a Solution",
+              "understandSpec": "Writing a problem statement that names the user, their situation, the obstacle, the supporting evidence and the outcome that would show it is solved, without embedding a solution, so the team can generate and compare several solutions instead of debating one.",
+              "signOffGate": "Rewrite 'We need to add a dashboard for managers' as a solution-free problem statement with a named user, evidence and a measurable outcome, then list three distinct solutions it permits, at least one of which is not a dashboard.",
+              "misconception": "A feature request from a large customer is the problem. It is one customer's proposed solution; the underlying need may be shared more widely and solvable more cheaply in a different way.",
+              "realWorldExample": "The 'faster horse' quote attributed to Henry Ford is probably apocryphal, but the point behind it underpins the 'How might we...' framing taught by IDEO and the Stanford d.school to separate a need from a requested solution.",
+              "estimatedMinutes": 25,
               "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "recommendedWidget": "none-calm-reader",
               "prerequisiteTopicIds": [
-                "topic.1.3.kill-criteria-pivot-signals"
+                "topic.1.2.jobs-to-be-done"
               ]
             },
             {
-              "topicId": "topic.2.1.positioning-against-alternatives",
-              "title": "Positioning Against Alternatives",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for positioning Against Alternatives",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
+              "topicId": "topic.2.1.tam-sam-som",
+              "title": "TAM, SAM and SOM: Top-Down vs Bottom-Up",
+              "understandSpec": "Total, serviceable and obtainable market: TAM is everyone with the problem, SAM the part your product and channels can reach, SOM what you can realistically win within a few years; bottom-up sizing (countable customers times price) is more defensible than a top-down percentage of an industry report.",
+              "signOffGate": "Size the market for a scheduling tool for independent dental clinics in one country both top-down and bottom-up, showing every step and assumption, and explain why the two estimates differ by the amount they do.",
+              "misconception": "A big TAM means a big opportunity, so '1% of a $50B market' is a plan. SOM depends on reachable customers and win rate; the 1% argument hides the go-to-market work that actually limits revenue.",
+              "realWorldExample": "In 2014 Aswath Damodaran valued Uber using the existing taxi market as its TAM; Bill Gurley replied in 'How to Miss by a Mile' that cheaper, better service would expand the market far beyond taxis, a dispute Uber's later growth largely settled.",
               "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.1.problem-statements"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.fermi-estimates",
+              "title": "Fermi Estimates and Sanity Checks",
+              "understandSpec": "Decomposing an unknown quantity into factors you can estimate (population, share, frequency, capacity), multiplying through with rounded numbers, and checking the result against an independent anchor; errors in independent factors partly cancel, so an order-of-magnitude answer is usually reachable.",
+              "signOffGate": "Estimate the number of piano tuners in Chicago, then the annual number of rides on a city bike-share with 5,000 bikes, stating each factor and its range and giving one independent check for each answer.",
+              "misconception": "Fermi questions test whether you know the right number. They test whether your decomposition is sensible and stated aloud; a well-structured answer off by a factor of two beats a memorised figure with no reasoning.",
+              "realWorldExample": "Enrico Fermi estimated the Trinity test's yield from how far dropped scraps of paper drifted in the blast wave; 'How many gas stations are there in the US?' remains a standard PM interview question.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.1.tam-sam-som"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.opportunity-solution-trees",
+              "title": "Opportunity Solution Trees",
+              "understandSpec": "Teresa Torres's opportunity solution tree links one desired outcome to customer opportunities (needs, pain points, desires) found in interviews, then to candidate solutions and an assumption test for each, making it visible when a team jumps from an outcome straight to a favourite solution.",
+              "signOffGate": "Build an opportunity solution tree for the outcome 'increase week-4 retention of new budgeting-app users', with at least three opportunities phrased in the customer's words, two solutions under the chosen opportunity, and one assumption test per solution.",
+              "misconception": "Opportunities are features rewritten as needs ('users need dark mode'). An opportunity is a customer problem several solutions could address; if only one solution fits it, it is a solution in disguise.",
+              "realWorldExample": "Torres popularised the tree in Continuous Discovery Habits (2021), pairing it with weekly customer interviews so each new conversation can add, split or re-rank opportunities instead of feeding a feature-request list.",
+              "estimatedMinutes": 30,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.2.1.where-to-play-choices"
-              ]
-            },
-            {
-              "topicId": "topic.2.1.moats-defensibility",
-              "title": "Moats & Defensibility",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for moats & Defensibility",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 45,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
-              "prerequisiteTopicIds": [
-                "topic.2.1.positioning-against-alternatives"
-              ]
-            },
-            {
-              "topicId": "topic.2.1.build-buy-partner-decisions",
-              "title": "Build Buy Partner Decisions",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for build Buy Partner Decisions",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 45,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.2.1.moats-defensibility"
+                "topic.2.1.problem-statements",
+                "topic.1.3.riskiest-assumption-identification"
               ]
             }
           ]
@@ -239,55 +259,64 @@
         {
           "clusterNumber": 2,
           "code": "2.2",
-          "title": "Roadmapping",
-          "description": "Roadmapping within Strategy & Roadmapping: core mechanisms, failure modes, and trade-offs.",
+          "title": "Prioritisation Frameworks",
+          "description": "RICE, the Kano model and cost of delay worked by hand on concrete numbers, followed by the ways these scoring frameworks mislead teams that treat them as a strategy.",
           "topics": [
             {
-              "topicId": "topic.2.2.now-next-later-roadmaps",
-              "title": "Now/Next/Later Roadmaps",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for now/Next/Later Roadmaps",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 45,
+              "topicId": "topic.2.2.rice-scoring",
+              "title": "RICE Scoring",
+              "understandSpec": "RICE = Reach x Impact x Confidence / Effort, as published by Intercom: reach per time period, impact on a fixed scale (3, 2, 1, 0.5, 0.25), confidence as a percentage and effort in person-months; it forces explicit estimates, but small changes in subjective inputs can reorder the list.",
+              "signOffGate": "Compute RICE for A (reach 2,000, impact 1, confidence 80%, effort 2), B (500, 3, 60%, 1) and C (3,000, 0.5, 100%, 2), rank them, then find the smallest change to a single input that swaps the top two.",
+              "misconception": "A RICE score is an objective measure of value. It is a structured guess whose main benefit is exposing disagreement about reach or confidence; teams that inflate impact to win the ranking destroy its usefulness.",
+              "realWorldExample": "Sean McBride published RICE on Intercom's blog after the team struggled to compare very different project ideas consistently; it has since become a default scoring formula in many roadmapping tools.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.1.opportunity-solution-trees"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.kano-model",
+              "title": "The Kano Model",
+              "understandSpec": "Kano classifies features by how satisfaction responds to their presence: must-be (absence angers, presence is expected), performance (more is better, roughly linear), attractive (delights, absence unnoticed), indifferent and reverse; categories are measured with paired functional and dysfunctional questions and drift as delighters become expected.",
+              "signOffGate": "Classify five hotel features (Wi-Fi, clean sheets, free late checkout, room size, a handwritten welcome note) into Kano categories, say which have changed category in the last 15 years, and decide where a budget hotel should invest first.",
+              "misconception": "Delighters win markets, so roadmaps should be full of them. Missing must-be features cause dissatisfaction that no delighter offsets, and today's delighter becomes tomorrow's baseline expectation.",
+              "realWorldExample": "Noriaki Kano published the model in 1984; smartphone fingerprint sensors went from an attractive feature to an expected one within a few product generations, a textbook case of category drift.",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.2.2.rice-scoring"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.cost-of-delay-wsjf",
+              "title": "Cost of Delay and WSJF",
+              "understandSpec": "Cost of delay is the value lost for each unit of time a feature is not in customers' hands; dividing it by duration (CD3, called WSJF in SAFe) orders work to minimise total delay cost, which favours short urgent items and exposes deadlines whose value falls off a cliff.",
+              "signOffGate": "Given X ($30k/week cost of delay, 6 weeks), Y ($10k/week, 1 week) and Z ($20k/week, 3 weeks), compute CD3, sequence the work, and calculate the total cost of delay for your order versus doing the highest-value item first.",
+              "misconception": "Doing the most valuable feature first always maximises value. When durations differ, a smaller, less valuable item done first can cut total delay cost because it starts earning while the big item is still in progress.",
+              "realWorldExample": "Don Reinertsen's The Principles of Product Development Flow argues that if you quantify only one thing, quantify cost of delay; SAFe adopted WSJF from this work for ranking its backlogs.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.2.rice-scoring"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.prioritisation-failure-modes",
+              "title": "Where Prioritisation Frameworks Fail",
+              "understandSpec": "Where scoring frameworks mislead: false precision from multiplying guesses, inputs tuned to favour pet projects, ignoring dependencies and strategic bets that score badly in isolation, comparing items of very different sizes, and treating a ranked list as a substitute for a strategy.",
+              "signOffGate": "Critique a supplied RICE-ranked backlog in which a platform migration ranks last and five small UI tweaks rank first; identify three framework failure modes it shows and propose how you would present a different order to leadership.",
+              "misconception": "Choosing the right framework solves prioritisation. Every framework encodes a definition of value; if the team has not agreed on strategy and the target outcome, any formula will precisely rank noise.",
+              "realWorldExample": "Netflix's move into streaming while its DVD rental business was still growing would have scored poorly on short-term reach and confidence; bets like this are why many companies reserve capacity outside the scored backlog.",
+              "estimatedMinutes": 30,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.2.1.build-buy-partner-decisions"
-              ]
-            },
-            {
-              "topicId": "topic.2.2.bet-scoring-opportunity-cost",
-              "title": "Bet Scoring & Opportunity Cost",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for bet Scoring & Opportunity Cost",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 45,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.2.2.now-next-later-roadmaps"
-              ]
-            },
-            {
-              "topicId": "topic.2.2.sequencing-by-dependency",
-              "title": "Sequencing by Dependency",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for sequencing by Dependency",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 40,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
-              "prerequisiteTopicIds": [
-                "topic.2.2.bet-scoring-opportunity-cost"
-              ]
-            },
-            {
-              "topicId": "topic.2.2.saying-no-with-a-rubric",
-              "title": "Saying No with a Rubric",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for saying No with a Rubric",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 45,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.2.2.sequencing-by-dependency"
+                "topic.2.2.kano-model",
+                "topic.2.2.cost-of-delay-wsjf"
               ]
             }
           ]
@@ -295,55 +324,51 @@
         {
           "clusterNumber": 3,
           "code": "2.3",
-          "title": "Prioritization Frameworks",
-          "description": "Prioritization Frameworks within Strategy & Roadmapping: core mechanisms, failure modes, and trade-offs.",
+          "title": "PRDs, PR/FAQs and Scoping",
+          "description": "Writing the documents that align a team (a lean PRD with goals and non-goals, Amazon's PR/FAQ) and cutting a first release down to an appetite-sized MVP.",
           "topics": [
             {
-              "topicId": "topic.2.3.rice-wsjf-scoring",
-              "title": "RICE & WSJF Scoring",
-              "understandSpec": "the intuition, formal core, and boundary cases of RICE & WSJF Scoring",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 45,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.2.2.saying-no-with-a-rubric"
-              ]
-            },
-            {
-              "topicId": "topic.2.3.cost-of-delay-estimation",
-              "title": "Cost of Delay Estimation",
-              "understandSpec": "the intuition, formal core, and boundary cases of cost of Delay Estimation",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "topicId": "topic.2.3.writing-a-prd",
+              "title": "Writing a PRD: Goals, Non-Goals and Requirements",
+              "understandSpec": "What a PRD or one-pager is for: aligning a team on the problem, target user, goals and success metrics, explicit non-goals, prioritised requirements, open questions and launch criteria, while leaving the 'how' to engineering and design; its length should match the risk, and it is a living document, not a contract.",
+              "signOffGate": "Write a one-page PRD for 'saved searches' in a property-listing app with two measurable goals, three non-goals, requirements tagged must, should or could, and two open questions, then mark which sections an engineer would challenge first.",
+              "misconception": "A good PRD specifies every screen and edge case up front. Over-specified PRDs remove design and engineering judgment and go stale fast; the most valuable sections are usually the problem, goals and non-goals.",
+              "realWorldExample": "Amazon replaced slide decks in senior meetings with narrative six-page memos after Jeff Bezos's 2004 email banning PowerPoint, on the grounds that full sentences force clearer thinking than bullet points.",
               "estimatedMinutes": 35,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "none-calm-reader",
               "prerequisiteTopicIds": [
-                "topic.2.3.rice-wsjf-scoring"
+                "topic.2.1.problem-statements",
+                "topic.2.2.prioritisation-failure-modes"
               ]
             },
             {
-              "topicId": "topic.2.3.kano-value-effort-mapping",
-              "title": "Kano & Value-Effort Mapping",
-              "understandSpec": "the intuition, formal core, and boundary cases of kano & Value-Effort Mapping",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 55,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "topicId": "topic.2.3.working-backwards-pr-faq",
+              "title": "Working Backwards: Amazon's PR/FAQ",
+              "understandSpec": "Amazon's Working Backwards process starts with a mock press release (customer, problem, solution, a customer quote) and an FAQ answering hard external and internal questions before anything is built, forcing the team to state customer value and confront cost, risk and scope while changes are still cheap.",
+              "signOffGate": "Write a one-page press release and a five-question internal FAQ for 'reorder your usual groceries in one tap', making sure at least two FAQ answers address why the feature might fail and what it will cost.",
+              "misconception": "A PR/FAQ is marketing copy written at launch. It is written before any code as a thinking tool; most are revised many times and many never get approved, which is the point.",
+              "realWorldExample": "Bryar and Carr's Working Backwards (2021) describes Kindle and AWS starting as PR/FAQs; the Fire Phone was built inside the same process and still failed, a reminder that the method reduces product risk rather than removing it.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "none-calm-reader",
               "prerequisiteTopicIds": [
-                "topic.2.3.cost-of-delay-estimation"
+                "topic.2.3.writing-a-prd"
               ]
             },
             {
-              "topicId": "topic.2.3.portfolio-balance",
-              "title": "Portfolio Balance",
-              "understandSpec": "the intuition, formal core, and boundary cases of portfolio Balance",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 35,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.2.3.scoping-an-mvp",
+              "title": "Scoping an MVP: Appetite and Cutting Scope",
+              "understandSpec": "Scoping a first release by fixing time and varying scope: set an appetite (how much time the problem is worth), cut to the smallest end-to-end slice that tests the riskiest assumption, and tell a minimum viable product apart from one that is merely broken or too thin to judge.",
+              "signOffGate": "Given a 14-item feature list for a group expense-splitting app and a 6-week appetite, cut it to an MVP, defend each cut, and name the one item whose removal would stop the MVP testing its core assumption.",
+              "misconception": "An MVP is a low-quality version of the full product. It is the smallest experience that tests the key assumption, so what it does must work well; it should be narrow, not shoddy.",
+              "realWorldExample": "Basecamp's Shape Up (Ryan Singer, 2019) fixes six-week cycles and has teams cut scope to fit the appetite; the original 2007 iPhone shipped without copy-and-paste or third-party apps.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.2.3.kano-value-effort-mapping"
+                "topic.2.3.writing-a-prd",
+                "topic.1.3.riskiest-assumption-identification"
               ]
             }
           ]
@@ -352,59 +377,81 @@
     },
     {
       "tierNumber": 3,
-      "title": "Metrics & Measurement",
-      "description": "Tier 3 of Product Strategy Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Metrics and Experimentation",
+      "description": "Gives the quantitative toolkit for knowing whether a product works: north star and input metrics, guardrails, funnels and retention cohorts, then A/B tests designed, sized and read without fooling yourself.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "3.1",
-          "title": "Metric Systems",
-          "description": "Metric Systems within Metrics & Measurement: core mechanisms, failure modes, and trade-offs.",
+          "title": "Product Metrics",
+          "description": "Choosing a north star and its input metrics, protecting it with guardrails, reading funnels and retention cohorts correctly, and designing metrics that resist Goodhart's law.",
           "topics": [
             {
               "topicId": "topic.3.1.north-star-input-metrics",
-              "title": "North Star & Input Metrics",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind north Star & Input Metrics",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 50,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "title": "North Star and Input Metrics",
+              "understandSpec": "A north star metric captures the value customers receive in a way that predicts long-term business results, and a metric tree decomposes it into input metrics teams can move directly; output metrics such as revenue lag and cannot be acted on week to week.",
+              "signOffGate": "Choose a north star for a language-learning app, justify it against two alternatives (daily active users and revenue), and decompose it into a three-level metric tree whose leaves are input metrics individual teams could own.",
+              "misconception": "The north star should be revenue, because that is what the business needs. Revenue is a lagging output teams cannot steer directly; a good north star measures delivered customer value that leads revenue.",
+              "realWorldExample": "Airbnb's 'nights booked' and Spotify's 'time spent listening' are widely cited north stars; Amplitude's North Star Playbook popularised splitting them into input metrics for breadth, depth, frequency and efficiency.",
+              "estimatedMinutes": 35,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.2.3.portfolio-balance"
+                "topic.2.1.opportunity-solution-trees"
               ]
             },
             {
-              "topicId": "topic.3.1.metric-trees-drivers",
-              "title": "Metric Trees & Drivers",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind metric Trees & Drivers",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 55,
+              "topicId": "topic.3.1.guardrail-metrics",
+              "title": "Guardrail Metrics and Counter-Metrics",
+              "understandSpec": "Guardrail metrics are watched to make sure that improving a target metric does not damage something else that matters, such as latency, unsubscribes, refund rate or support contacts; they need thresholds agreed in advance and are distinct from the primary success metric.",
+              "signOffGate": "For an experiment adding a daily push notification to lift day-7 retention, pick three guardrail metrics with numeric thresholds, then decide what to ship if retention rises 2% while notification opt-outs double.",
+              "misconception": "If the primary metric goes up and nothing visibly breaks, the change is good. Without explicit guardrails, harm to unwatched metrics like opt-outs or page speed accumulates silently across many 'winning' experiments.",
+              "realWorldExample": "Kohavi, Tang and Xu's Trustworthy Online Controlled Experiments describes Bing using guardrails such as page-load time after finding that even small slowdowns measurably reduced revenue.",
+              "estimatedMinutes": 25,
               "epistemicType": "empirical-causal",
-              "recommendedWidget": "step-through-execution-tracer",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
                 "topic.3.1.north-star-input-metrics"
               ]
             },
             {
-              "topicId": "topic.3.1.guardrail-metrics",
-              "title": "Guardrail Metrics",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind guardrail Metrics",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 55,
+              "topicId": "topic.3.1.funnel-analysis",
+              "title": "Funnel Analysis and Conversion",
+              "understandSpec": "A funnel measures the fraction of users completing each step of a flow (visit, sign-up, activation, purchase); the largest drop is not always the best target, step definitions and time windows change the numbers, and a funnel shows where users leave, not why.",
+              "signOffGate": "Given 10,000 visits, 2,400 sign-ups, 900 completed profiles and 300 first purchases, compute each step's conversion and the overall rate, choose which step to work on first, and name the qualitative research you would run before changing it.",
+              "misconception": "Fixing the step with the largest percentage drop gives the biggest win. The payoff depends on how many users reach the step, how improvable it is, and whether that step is filtering out users who would never convert anyway.",
+              "realWorldExample": "Dave McClure's 2007 'Startup Metrics for Pirates' talk introduced AARRR (acquisition, activation, retention, referral, revenue), still the most common funnel template in early-stage product analytics.",
+              "estimatedMinutes": 30,
               "epistemicType": "empirical-causal",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.3.1.metric-trees-drivers"
+                "topic.3.1.north-star-input-metrics"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.retention-cohorts",
+              "title": "Retention Cohorts and Curve Shape",
+              "understandSpec": "Grouping users by sign-up period and tracking the share still active over time: a curve that flattens shows a retained core (a product-market-fit signal), one that decays toward zero means growth is leaking; blended retention hides cohort changes, and the definition of 'active' drives the result.",
+              "signOffGate": "Plot three monthly cohorts from a supplied table, decide which curve flattens and at what level, and explain how the blended monthly-active-user line kept rising even though the newest cohorts retained worse.",
+              "misconception": "Growing monthly active users proves good retention. Heavy acquisition can raise MAU while every new cohort retains worse; only cohort curves separate the inflow of new users from retained use.",
+              "realWorldExample": "Pokémon Go set download records in mid-2016 and then lost a large share of its daily active users within months, a public example of a cohort curve dropping steeply before flattening at a much lower level.",
+              "estimatedMinutes": 35,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.1.funnel-analysis"
               ]
             },
             {
               "topicId": "topic.3.1.anti-gaming-metric-design",
-              "title": "Anti-Gaming Metric Design",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind anti-Gaming Metric Design",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 45,
+              "title": "Goodhart's Law and Gaming-Resistant Metrics",
+              "understandSpec": "Goodhart's law in product teams: once a metric becomes a target, people and ranking systems optimise the measurement rather than the value behind it; resistance comes from pairing quantity with quality metrics, auditing for proxy drift and retiring targets that no longer track value.",
+              "signOffGate": "Predict how a support team targeted only on 'tickets closed per agent' will behave, list three ways the metric can be gamed, and design a paired metric set that rewards actually solving customers' problems.",
+              "misconception": "Gaming only happens when people are dishonest. Well-meaning teams and recommendation algorithms optimise whatever is measured; clickbait thumbnails were the natural result of rewarding views, not of bad intent.",
+              "realWorldExample": "Wells Fargo staff opened millions of unauthorised accounts to hit cross-selling targets, revealed in 2016; YouTube shifted its recommendation objective from views toward watch time in 2012 partly to curb clickbait.",
+              "estimatedMinutes": 25,
               "epistemicType": "empirical-causal",
-              "recommendedWidget": "step-through-execution-tracer",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
                 "topic.3.1.guardrail-metrics"
               ]
@@ -414,111 +461,64 @@
         {
           "clusterNumber": 2,
           "code": "3.2",
-          "title": "Experimentation",
-          "description": "Experimentation within Metrics & Measurement: core mechanisms, failure modes, and trade-offs.",
+          "title": "Experimentation and A/B Tests",
+          "description": "Controlled experiments end to end: design and randomisation unit, sample size and power, p-values, peeking and sample ratio mismatch, and long-term effects that short tests miss.",
           "topics": [
             {
               "topicId": "topic.3.2.a-b-testing-for-product",
-              "title": "A/B Testing for Product",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind A/B Testing for Product",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 55,
+              "title": "Designing an A/B Test",
+              "understandSpec": "Designing a controlled experiment: a falsifiable hypothesis, the randomisation unit (user, session, account), one primary metric plus guardrails, a duration and decision rule fixed in advance, and checks for interference when users in different arms interact with each other.",
+              "signOffGate": "Design an A/B test for a new checkout button on a marketplace: state the hypothesis, randomisation unit, primary and guardrail metrics, duration and decision rule, then explain why randomising per session would bias the result.",
+              "misconception": "An A/B test just compares two versions and keeps the higher number. Without a metric, unit and stopping rule fixed beforehand, the comparison is biased by repeat visitors, peeking, or picking whichever metric happened to win.",
+              "realWorldExample": "A Bing employee's small change to how ad headlines were displayed sat in the backlog for months; once tested it raised revenue by about 12%, the example Kohavi and Thomke opened with in Harvard Business Review in 2017.",
+              "estimatedMinutes": 35,
               "epistemicType": "empirical-causal",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.3.1.anti-gaming-metric-design"
+                "topic.3.1.guardrail-metrics",
+                "topic.3.1.funnel-analysis"
               ]
             },
             {
-              "topicId": "topic.3.2.holdouts-long-term-effects",
-              "title": "Holdouts & Long-Term Effects",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind holdouts & Long-Term Effects",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 45,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "step-through-execution-tracer",
+              "topicId": "topic.3.2.sample-size-power-mde",
+              "title": "Sample Size, Power and Minimum Detectable Effect",
+              "understandSpec": "Why an experiment needs enough users to detect the effect you care about: required sample size grows with metric variance and falls with the square of the minimum detectable effect; Lehr's rule n = 16 sigma^2 / delta^2 per arm gives about 80% power at alpha = 0.05, so halving the MDE quadruples the traffic.",
+              "signOffGate": "With a 5% baseline conversion, compute the users per arm needed to detect a 10% relative lift using n = 16p(1-p)/delta^2, then how many days the test runs at 4,000 eligible users a day, and what you would do if it needed more than eight weeks.",
+              "misconception": "We can stop as soon as the result is significant, so planning sample size is optional. Underpowered tests mostly detect noise, and the winners they do declare tend to have exaggerated effect sizes.",
+              "realWorldExample": "Low-traffic B2B products often cannot detect a 5% conversion lift within a quarter, which is why teams turn to more sensitive metrics or variance-reduction methods such as CUPED, published by Microsoft's experimentation group in 2013.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
                 "topic.3.2.a-b-testing-for-product"
               ]
             },
             {
-              "topicId": "topic.3.2.feature-flag-hygiene",
-              "title": "Feature Flag Hygiene",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind feature Flag Hygiene",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 50,
+              "topicId": "topic.3.2.reading-experiment-results",
+              "title": "Reading Results: p-Values, Peeking and SRM",
+              "understandSpec": "Interpreting results correctly: a p-value is the probability of data at least this extreme if there were no effect, not the probability the change works; confidence intervals show plausible effect sizes; peeking and checking many metrics inflate false positives; a sample ratio mismatch means the experiment itself is broken.",
+              "signOffGate": "A test designed 50/50 ends with 50,600 users in control and 49,100 in treatment, a +3% conversion lift at p = 0.04, and 20 secondary metrics checked. Decide whether to ship and justify each step of your reasoning.",
+              "misconception": "p = 0.04 means there is a 96% chance the change is better. The p-value assumes there is no effect and measures how surprising the data would be; it does not give the probability that the hypothesis is true.",
+              "realWorldExample": "Optimizely introduced its sequential Stats Engine in 2015 because customers routinely watched fixed-horizon results and stopped at the first significant reading, producing many false winners.",
+              "estimatedMinutes": 35,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.2.sample-size-power-mde"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.holdouts-long-term-effects",
+              "title": "Novelty Effects, Holdouts and Long-Term Impact",
+              "understandSpec": "Why short experiments mislead: novelty and change-aversion effects fade, learning effects build over weeks, and many small wins may not add up; a long-running holdout group that never receives a set of changes measures their combined long-term impact.",
+              "signOffGate": "Given daily treatment-minus-control lift for a redesigned feed that starts at +8% and decays to +1% by week 4, predict the long-run effect, say when the test could safely have been called, and design a quarterly holdout to check the cumulative impact.",
+              "misconception": "If a feature wins a two-week test, its lift is permanent. Novelty inflates early results, and users can learn over months to ignore changes such as ads, so the steady-state effect may be smaller or even reversed.",
+              "realWorldExample": "Google's 2015 paper 'Focusing on the Long-term: It's Good for Users and Business' measured how users learned to ignore ads over months of exposure, and the findings led Google to show fewer ads on mobile search.",
+              "estimatedMinutes": 30,
               "epistemicType": "empirical-causal",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.3.2.holdouts-long-term-effects"
-              ]
-            },
-            {
-              "topicId": "topic.3.2.reading-experiment-results",
-              "title": "Reading Experiment Results",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind reading Experiment Results",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 50,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "step-through-execution-tracer",
-              "prerequisiteTopicIds": [
-                "topic.3.2.feature-flag-hygiene"
-              ]
-            }
-          ]
-        },
-        {
-          "clusterNumber": 3,
-          "code": "3.3",
-          "title": "Pricing & Packaging",
-          "description": "Pricing & Packaging within Metrics & Measurement: core mechanisms, failure modes, and trade-offs.",
-          "topics": [
-            {
-              "topicId": "topic.3.3.value-based-pricing",
-              "title": "Value-Based Pricing",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for value-Based Pricing",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 55,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
-              "prerequisiteTopicIds": [
                 "topic.3.2.reading-experiment-results"
-              ]
-            },
-            {
-              "topicId": "topic.3.3.tier-packaging-design",
-              "title": "Tier & Packaging Design",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for tier & Packaging Design",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 60,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.3.3.value-based-pricing"
-              ]
-            },
-            {
-              "topicId": "topic.3.3.freemium-conversion-mechanics",
-              "title": "Freemium Conversion Mechanics",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for freemium Conversion Mechanics",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 55,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
-              "prerequisiteTopicIds": [
-                "topic.3.3.tier-packaging-design"
-              ]
-            },
-            {
-              "topicId": "topic.3.3.price-testing-ethically",
-              "title": "Price Testing Ethically",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for price Testing Ethically",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 55,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.3.3.freemium-conversion-mechanics"
               ]
             }
           ]
@@ -527,61 +527,55 @@
     },
     {
       "tierNumber": 4,
-      "title": "Execution & Cases",
-      "description": "Tier 4 of Product Strategy Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Positioning, Pricing and Growth",
+      "description": "Covers how a product reaches and earns from its market: positioning against real alternatives, choosing a go-to-market motion, value-based pricing and packaging, and the loops, activation and retention economics behind growth.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "4.1",
-          "title": "Go-to-Market",
-          "description": "Go-to-Market within Execution & Cases: core mechanisms, failure modes, and trade-offs.",
+          "title": "Positioning and Go-to-Market",
+          "description": "Deciding what the product is compared against, whether it is sold product-led or sales-led, and which beachhead segment and launch phases come first.",
           "topics": [
             {
+              "topicId": "topic.4.1.positioning-against-alternatives",
+              "title": "Positioning Against Competitive Alternatives",
+              "understandSpec": "Positioning defines who the product is for, what it is compared against and why it wins; April Dunford's method starts from customers' real alternatives (including spreadsheets and doing nothing), derives the unique attributes and the value they enable, then picks the market category that makes that value obvious.",
+              "signOffGate": "Using Dunford's five components, write positioning for a lightweight CRM for freelance designers, naming the alternatives customers use today, and argue which market-category frame makes its strengths most obvious.",
+              "misconception": "Positioning is a tagline chosen by marketing at launch. It is a strategic choice of comparison set and target customer that shapes pricing, sales and roadmap; a slogan cannot rescue the wrong comparison.",
+              "realWorldExample": "Dunford's Obviously Awesome (2019) sets out the five-component method; 7 Up's 'Uncola' campaign of the late 1960s repositioned it as the alternative to colas rather than as one more lemon-lime drink.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.2.jobs-to-be-done"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.gtm-motions",
+              "title": "Product-Led vs Sales-Led Go-to-Market",
+              "understandSpec": "The main go-to-market motions: product-led (users discover, try and buy self-serve, so the product must deliver value without a salesperson), sales-led (account executives sell to buyers who are not the users, justified by large contracts) and hybrid; the choice follows from price point, buyer versus user, and time to value.",
+              "signOffGate": "Recommend product-led, sales-led or hybrid for a $15/month screenshot tool, a $250k/year compliance platform and a team wiki spreading into large companies, and identify the metric that would tell you to change motion for each.",
+              "misconception": "Product-led growth means no sales team. Most successful product-led companies add sales once teams inside large accounts need security, billing and admin features; the motion shifts as deal size grows.",
+              "realWorldExample": "Atlassian sold Jira and Confluence for years without a traditional enterprise sales force; Slack spread bottom-up through teams, then built an enterprise sales organisation to win company-wide contracts.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.1.positioning-against-alternatives"
+              ]
+            },
+            {
               "topicId": "topic.4.1.launch-sequencing",
-              "title": "Launch Sequencing",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for launch Sequencing",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 55,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
-              "prerequisiteTopicIds": [
-                "topic.3.3.price-testing-ethically"
-              ]
-            },
-            {
-              "topicId": "topic.4.1.adoption-activation-loops",
-              "title": "Adoption & Activation Loops",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for adoption & Activation Loops",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 70,
+              "title": "Beachhead Segments and Launch Sequencing",
+              "understandSpec": "Choosing a beachhead, a narrow segment whose members talk to each other and share an urgent need, to win before expanding (Moore's Crossing the Chasm), and sequencing a launch through alpha, private beta and general availability so that feedback, support and infrastructure scale together.",
+              "signOffGate": "Plan the launch of a collaborative spreadsheet tool: pick the beachhead segment and justify it, sketch alpha, beta and GA phases with exit criteria for each, and state what you would do if beta retention came in at half your target.",
+              "misconception": "Launching to everyone at once maximises adoption. Without a beachhead, word of mouth spreads thinly, feedback is contradictory, and a weak first impression is broadcast to the whole market at once.",
+              "realWorldExample": "Facebook launched only at Harvard in 2004 and expanded school by school; Gmail launched the same year as invite-only, using scarcity to pace growth while its infrastructure scaled.",
+              "estimatedMinutes": 30,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.4.1.launch-sequencing"
-              ]
-            },
-            {
-              "topicId": "topic.4.1.churn-drivers-retention-curves",
-              "title": "Churn Drivers & Retention Curves",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for churn Drivers & Retention Curves",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 60,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
-              "prerequisiteTopicIds": [
-                "topic.4.1.adoption-activation-loops"
-              ]
-            },
-            {
-              "topicId": "topic.4.1.expansion-revenue-mechanics",
-              "title": "Expansion Revenue Mechanics",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for expansion Revenue Mechanics",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 65,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.4.1.churn-drivers-retention-curves"
+                "topic.4.1.positioning-against-alternatives"
               ]
             }
           ]
@@ -589,55 +583,50 @@
         {
           "clusterNumber": 2,
           "code": "4.2",
-          "title": "Product Org",
-          "description": "Product Org within Execution & Cases: core mechanisms, failure modes, and trade-offs.",
+          "title": "Pricing and Packaging",
+          "description": "Pricing from customer value with the right value metric, building tiers, anchors and freemium plans, and researching willingness to pay without alienating existing customers.",
           "topics": [
             {
-              "topicId": "topic.4.2.cross-functional-team-topology",
-              "title": "Cross-Functional Team Topology",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for cross-Functional Team Topology",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 60,
+              "topicId": "topic.4.2.value-based-pricing",
+              "title": "Value-Based Pricing and the Value Metric",
+              "understandSpec": "Setting price from the value customers receive and their next-best alternative rather than from cost or competitors, and choosing a value metric (per seat, per unit of usage, per transaction) that grows with the value delivered; the trade-off is revenue predictability against fairness and expansion.",
+              "signOffGate": "For an invoicing tool that saves a 5-person agency about 10 hours a month, estimate the economic value, pick a value metric (seats, invoices sent or revenue processed), justify it, and set a launch price with your reasoning.",
+              "misconception": "Price should be cost plus a margin, or just under the competitor. Customers never see your costs; cost-plus pricing leaves money on the table when value is high, and a mismatched value metric loses deals however low the price.",
+              "realWorldExample": "Slack's Fair Billing Policy charges only for active members, tying price to value delivered; Snowflake charges for compute consumed, so its revenue grows as customers run more workloads.",
+              "estimatedMinutes": 35,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.1.expansion-revenue-mechanics"
+                "topic.4.1.positioning-against-alternatives"
               ]
             },
             {
-              "topicId": "topic.4.2.decision-rights-rfcs",
-              "title": "Decision Rights & RFCs",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for decision Rights & RFCs",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 65,
-              "epistemicType": "conceptual-framework",
+              "topicId": "topic.4.2.packaging-and-tiers",
+              "title": "Packaging: Tiers, Anchors and Freemium",
+              "understandSpec": "Packaging decides which features go into which plan: good-better-best tiers, anchoring with a high-priced option, the decoy effect, and freemium versus free trial, where freemium trades a low conversion rate for reach and a time-limited trial trades reach for urgency.",
+              "signOffGate": "Design three tiers for a podcast-hosting product, assigning eight features and a price to each; identify which tier is the anchor and which the target, and choose between freemium and a 14-day trial for it.",
+              "misconception": "Freemium is always the best way to grow. It works when free users cost little and bring in others; when serving free users is expensive or value needs setup to appear, a trial usually converts better.",
+              "realWorldExample": "Dan Ariely's Economist example (web-only $59, print-only $125, print and web $125) showed a decoy option steering buyers to the bundle; Dropbox's free tier spread through shared folders and its storage-for-referrals programme.",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.4.2.cross-functional-team-topology"
+                "topic.4.2.value-based-pricing"
               ]
             },
             {
-              "topicId": "topic.4.2.release-trains-vs-continuous-delivery",
-              "title": "Release Trains vs Continuous Delivery",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for release Trains vs Continuous Delivery",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 65,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "topicId": "topic.4.2.price-research",
+              "title": "Researching Willingness to Pay",
+              "understandSpec": "Methods for estimating willingness to pay before changing prices: Van Westendorp's four price-sensitivity questions, Gabor-Granger purchase-intent ladders, conjoint analysis of feature-price trade-offs, and real-money tests; stated answers are biased, and existing customers react to changes differently from new ones.",
+              "signOffGate": "Read a supplied Van Westendorp chart to identify the acceptable price range and the optimal price point, then design a follow-up test with real purchases that never shows two existing customers different prices for the same plan.",
+              "misconception": "A/B testing prices on live users is always the most accurate way to price. It can be accurate but invites backlash when users compare notes; many teams test on new segments, regions or packaging instead.",
+              "realWorldExample": "Netflix's 2011 price rise and Qwikster split cost it about 800,000 US subscribers in one quarter; Amazon faced public backlash in 2000 when customers discovered they had been shown different prices for the same DVDs.",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.4.2.decision-rights-rfcs"
-              ]
-            },
-            {
-              "topicId": "topic.4.2.stakeholder-communication",
-              "title": "Stakeholder Communication",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for stakeholder Communication",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 55,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.4.2.release-trains-vs-continuous-delivery"
+                "topic.4.2.value-based-pricing",
+                "topic.1.2.interviewing-about-past-behaviour"
               ]
             }
           ]
@@ -645,61 +634,348 @@
         {
           "clusterNumber": 3,
           "code": "4.3",
-          "title": "Case Studies",
-          "description": "Case Studies within Execution & Cases: core mechanisms, failure modes, and trade-offs.",
+          "title": "Growth Loops and Retention Economics",
+          "description": "Why loops compound where funnels do not, how to find and test an activation threshold, the arithmetic of viral coefficients, and net revenue retention as the engine of B2B growth.",
           "topics": [
             {
-              "topicId": "topic.4.3.pivot-case-analysis",
-              "title": "Pivot Case Analysis",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for pivot Case Analysis",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 65,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
-              "prerequisiteTopicIds": [
-                "topic.4.2.stakeholder-communication"
-              ]
-            },
-            {
-              "topicId": "topic.4.3.platform-envelopment-case",
-              "title": "Platform Envelopment Case",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for platform Envelopment Case",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 60,
+              "topicId": "topic.4.3.loops-vs-funnels",
+              "title": "Growth Loops vs Funnels",
+              "understandSpec": "A funnel treats acquisition as a one-way pipe fed by spend, while a growth loop is a closed cycle in which the output of one user's activity (content, invites, revenue reinvested in ads or sales) brings in the next users; loops compound, so cycle time and the conversion at each step determine growth.",
+              "signOffGate": "Draw the growth loop for a user-generated-content product like Pinterest, label each step with a plausible conversion rate, identify the weakest step, and contrast it with a paid-acquisition funnel for the same product.",
+              "misconception": "Growth loops are just viral referral programmes. Loops can run through content and search, through revenue funding paid acquisition, or through sales, and many products' strongest loop involves no invitations at all.",
+              "realWorldExample": "Reforge's 2018 essay 'Growth loops are the new funnels' popularised the idea; Pinterest's loop of saved pins becoming search-indexed pages that bring in new visitors is the canonical content loop.",
+              "estimatedMinutes": 30,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.4.3.pivot-case-analysis"
+                "topic.3.1.funnel-analysis",
+                "topic.3.1.retention-cohorts"
               ]
             },
             {
-              "topicId": "topic.4.3.pricing-change-case",
-              "title": "Pricing Change Case",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for pricing Change Case",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 75,
-              "epistemicType": "conceptual-framework",
+              "topicId": "topic.4.3.activation-aha-moment",
+              "title": "Activation and the Aha Moment",
+              "understandSpec": "Activation is the first moment a new user experiences the core value; teams look for a behavioural threshold that predicts retention (friends added, messages sent, projects created within a window), then redesign onboarding to get more users there sooner, remembering that the correlation may not be causal.",
+              "signOffGate": "From a supplied table of 30-day retention by number of projects created in week 1, pick an activation threshold, explain why forcing users past it might not raise retention, and design an experiment that tests causality.",
+              "misconception": "If retained users all did X early, making everyone do X will raise retention. Engaged users may do X because they were already motivated; only an experiment shows whether X causes retention.",
+              "realWorldExample": "Facebook's growth team found that users who reached 7 friends within 10 days were far more likely to stay; Slack observed that teams which had exchanged about 2,000 messages tended to keep using the product.",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.3.platform-envelopment-case"
+                "topic.3.1.retention-cohorts"
               ]
             },
             {
-              "topicId": "topic.4.3.failed-launch-postmortem",
-              "title": "Failed Launch Postmortem",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for failed Launch Postmortem",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 50,
+              "topicId": "topic.4.3.viral-coefficient-referrals",
+              "title": "Viral Coefficient, Cycle Time and Referrals",
+              "understandSpec": "The viral coefficient K = invites sent per user x conversion per invite; K above 1 means each generation recruits a larger one, cycle time sets the speed, and with K below 1 a seed of N users converges to about N/(1-K), so virality usually amplifies other acquisition rather than replacing it.",
+              "signOffGate": "With 1,000 seed users, 3 invites per user and 20% conversion, compute K and the total users after four cycles; then compare halving the cycle time with raising conversion to 25%, and say which you would pursue and why.",
+              "misconception": "Any positive viral coefficient means exponential growth. With K below 1 each generation is smaller than the last, so total users level off at a finite multiple of the seed; only K above 1 compounds.",
+              "realWorldExample": "Hotmail appended 'Get your free email at Hotmail' to every outgoing message in 1996; PayPal paid both new and referring users cash bonuses, at one point $20 each, to drive early referral growth.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.4.3.loops-vs-funnels"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.churn-expansion-nrr",
+              "title": "Churn, Expansion and Net Revenue Retention",
+              "understandSpec": "Net revenue retention = (starting recurring revenue + expansion - contraction - churn) / starting revenue for a cohort; above 100% means existing customers grow revenue on their own, which changes how much acquisition the business needs, and logo churn and revenue churn can tell very different stories.",
+              "signOffGate": "Compute net and gross revenue retention for a cohort starting at $1.0M ARR with $250k expansion, $50k contraction and $120k churned, then explain how 8% logo churn can coexist with that net figure.",
+              "misconception": "Low customer churn means healthy retention. Losing a few large accounts can sink revenue retention while logo churn looks fine, and strong expansion from a handful of customers can hide many small ones leaving.",
+              "realWorldExample": "Snowflake reported net revenue retention above 150% in its 2020 IPO filing, which investors read as evidence that its usage-based pricing grows with customers' workloads.",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.1.retention-cohorts",
+                "topic.4.2.packaging-and-tiers"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 5,
+      "title": "Competitive Strategy and Roadmapping",
+      "description": "Connects long-term advantage to near-term plans: what makes a position defensible (moats, network effects, platforms, disruption) and how to turn strategy into an outcome roadmap, sequence it, and say no to the rest.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "5.1",
+          "title": "Competitive Strategy",
+          "description": "Sources of durable advantage from Helmer's 7 Powers, how network effects and cold start really behave, platform envelopment, and applying Christensen's disruption theory correctly.",
+          "topics": [
+            {
+              "topicId": "topic.5.1.moats-seven-powers",
+              "title": "Moats: Helmer's 7 Powers",
+              "understandSpec": "Hamilton Helmer's 7 Powers names the sources of durable advantage (scale economies, network economies, counter-positioning, switching costs, branding, cornered resource, process power), each needing both a benefit and a barrier that stops competitors copying it; features and speed alone are not moats.",
+              "signOffGate": "Classify the main power behind Netflix, Visa, TSMC and a typical note-taking app, state the barrier that stops competitors in each case, and identify which of the four has no durable power at all.",
+              "misconception": "Being first to market or having better features is a moat. Features can be copied within a release cycle; a moat needs a barrier, such as a cost advantage from scale or a network a newcomer cannot replicate.",
+              "realWorldExample": "Helmer's 7 Powers (2016) treats Netflix's investment in original content as scale economies and Vanguard's low-cost index funds as counter-positioning, since incumbents' fee-based models deterred them from copying.",
+              "estimatedMinutes": 35,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.4.3.pricing-change-case"
+                "topic.4.1.positioning-against-alternatives"
+              ]
+            },
+            {
+              "topicId": "topic.5.1.network-effects",
+              "title": "Network Effects and the Cold-Start Problem",
+              "understandSpec": "Direct network effects (each user makes the product more valuable to others), indirect or two-sided ones (more buyers attract more sellers) and data network effects; why value usually depends on the local network rather than total users, why cold start dominates early, and how multi-homing weakens the effect.",
+              "signOffGate": "For a ride-hailing launch in a new city, decide which side to subsidise first, estimate the minimum driver density that makes pickups acceptably fast, and explain why a large network in one city gives little advantage in the next.",
+              "misconception": "Network value grows with the square of total users, so the biggest network always wins. Value depends on relevant connections, and drivers and riders multi-home across apps, so local density matters more than global size.",
+              "realWorldExample": "Metcalfe's law (value proportional to n squared) is often applied loosely; Andrew Chen's The Cold Start Problem (2021) describes Uber launching city by city and Tinder seeding single college campuses to reach density.",
+              "estimatedMinutes": 35,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.5.1.moats-seven-powers"
+              ]
+            },
+            {
+              "topicId": "topic.5.1.platforms-and-envelopment",
+              "title": "Platforms, Aggregators and Envelopment",
+              "understandSpec": "Platforms create value by enabling interactions between groups (developers and users, buyers and sellers), aggregators gain power by owning the user relationship, and envelopment is a platform bundling a rival's product into its own offering, using shared users to win a market it could not win on features.",
+              "signOffGate": "Analyse Microsoft bundling Teams into Office 365 against Slack: identify the shared user base it exploited, list the counter-moves available to Slack, and argue whether a standalone collaboration product can defend itself against bundling.",
+              "misconception": "The better standalone product always beats the bundled one. Bundling makes the marginal price zero for existing customers, so a good-enough enveloping product can win even when users prefer the specialist.",
+              "realWorldExample": "Eisenmann, Parker and Van Alstyne's 2011 paper 'Platform Envelopment' explains these attacks; Slack filed an EU competition complaint over Teams bundling in 2020, and Microsoft began selling Teams separately in Europe in 2023.",
+              "estimatedMinutes": 35,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.5.1.network-effects"
+              ]
+            },
+            {
+              "topicId": "topic.5.1.disruption-theory",
+              "title": "Disruptive Innovation, Used Correctly",
+              "understandSpec": "Christensen's disruption describes entrants that start with products incumbents' best customers dismiss (low-end or new-market footholds) and improve until they serve the mainstream; incumbents ignore them rationally because their best customers are more profitable, and many popular 'disruptor' stories do not fit the theory.",
+              "signOffGate": "Classify Netflix versus Blockbuster, Uber versus taxis and Tesla versus established carmakers as low-end disruption, new-market disruption or sustaining innovation, and justify each against Christensen's criteria.",
+              "misconception": "Any successful newcomer that hurts incumbents is disruptive. Christensen argued that Uber, which started by serving existing taxi customers with a better service, was a sustaining innovation in the original sense.",
+              "realWorldExample": "In 'What Is Disruptive Innovation?' (Harvard Business Review, 2015), Christensen, Raynor and McDonald classify Netflix's early mail-order DVDs as disruptive to Blockbuster and Uber as not disruptive.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "none-calm-reader",
+              "prerequisiteTopicIds": [
+                "topic.5.1.moats-seven-powers"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "5.2",
+          "title": "Roadmaps and Saying No",
+          "description": "Outcome-based now/next/later roadmaps, sequencing by dependency and opportunity cost, declining requests without losing trust, and giving honest dates under uncertainty.",
+          "topics": [
+            {
+              "topicId": "topic.5.2.now-next-later-roadmaps",
+              "title": "Outcome Roadmaps and Now/Next/Later",
+              "understandSpec": "A roadmap communicates strategy as sequenced problems or outcomes rather than a dated list of features; the now/next/later format matches detail to certainty (committed work now, broad themes later) and avoids the false commitments that date-bound feature roadmaps create.",
+              "signOffGate": "Convert a supplied 12-month Gantt-style feature roadmap into a now/next/later roadmap organised by outcomes, state the metric each theme targets, and identify the two original features that no longer fit any outcome.",
+              "misconception": "A roadmap is a promise of features by dates. Treated that way, every new learning becomes a broken promise; a roadmap states intent and priorities that should change as evidence arrives.",
+              "realWorldExample": "Janna Bastow of ProdPad popularised the now/next/later format, partly to stop sales teams quoting dated future features to close deals, a recurring source of tension between product and sales.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.1.north-star-input-metrics",
+                "topic.2.2.prioritisation-failure-modes"
+              ]
+            },
+            {
+              "topicId": "topic.5.2.sequencing-and-opportunity-cost",
+              "title": "Sequencing, Dependencies and Opportunity Cost",
+              "understandSpec": "Ordering a roadmap by dependencies (platform work that several later bets depend on), learning value (running the riskiest bet early) and opportunity cost (what the team is not doing meanwhile), and balancing the portfolio across core improvements, new bets and technical health.",
+              "signOffGate": "Sequence five initiatives (a payments API, two features that depend on it, a churn fix and an exploratory AI pilot) for two teams over two quarters, justify the order, and name the opportunity cost of your first-quarter choice.",
+              "misconception": "Sequencing is just sorting by priority score. Dependencies and learning value can make a lower-scored item the right first move, because doing it first makes later items cheaper or retires a major risk.",
+              "realWorldExample": "Google's 70-20-10 split of effort across core, adjacent and transformational projects, described by Eric Schmidt in How Google Works, is one way of deliberately balancing a portfolio instead of ranking everything on one list.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.5.2.now-next-later-roadmaps",
+                "topic.2.2.cost-of-delay-wsjf"
+              ]
+            },
+            {
+              "topicId": "topic.5.2.saying-no",
+              "title": "Saying No Without Losing Trust",
+              "understandSpec": "Declining requests while keeping trust: tying the no to the current strategy and outcome, making the trade-off explicit ('yes to this means no to X'), offering an alternative or a condition for revisiting, and keeping a visible log so requests are not silently lost.",
+              "signOffGate": "Role-play a reply to a VP of Sales demanding a custom feature for a prospect worth 5% of ARR: state your decision, the trade-off you show, the evidence you would ask for, and the condition under which you would change your answer.",
+              "misconception": "A good PM keeps stakeholders happy by finding a way to say yes. Yes to everything spreads the team thinly and delays every commitment; a clear, reasoned no usually earns more trust than a late yes.",
+              "realWorldExample": "Steve Jobs told Apple's 1997 developer conference that focus means saying no; after his return Apple cut a sprawling product line down to a four-quadrant grid of consumer and professional desktops and laptops.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.5.2.sequencing-and-opportunity-cost"
+              ]
+            },
+            {
+              "topicId": "topic.5.2.dates-under-uncertainty",
+              "title": "Committing to Dates Under Uncertainty",
+              "understandSpec": "Why software estimates are uncertain (unknown scope, discovery during the build, dependencies), how the cone of uncertainty narrows as work progresses, giving ranges with confidence levels instead of single dates, and holding real deadlines by fixing the date and flexing scope.",
+              "signOffGate": "A sales leader asks for a launch date for a feature still in discovery. Write your reply with a date range and confidence level, list what would narrow the range, and describe what you would cut to hold a fixed conference date.",
+              "misconception": "Asking engineers for a firm date early creates accountability. A single date given before discovery is a guess that hardens into a commitment, and it pushes teams to cut quality quietly rather than cut scope openly.",
+              "realWorldExample": "Steve McConnell's Software Estimation popularised the cone of uncertainty, in which early estimates can be off by a factor of four in either direction; Hofstadter's law says work takes longer than expected even when you allow for that.",
+              "estimatedMinutes": 25,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "none-calm-reader",
+              "prerequisiteTopicIds": [
+                "topic.5.2.now-next-later-roadmaps"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 6,
+      "title": "Stakeholders, Teams and Product Case Interviews",
+      "description": "Covers the people side of the job and the interview that gets you hired: aligning stakeholders, partnering with engineering and design, clear decision rights, and the four standard PM case question types.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "6.1",
+          "title": "Working with Stakeholders, Engineering and Design",
+          "description": "Mapping and pre-wiring stakeholders, treating estimates and technical debt as shared product trade-offs, critiquing design against goals, and making decision rights explicit.",
+          "topics": [
+            {
+              "topicId": "topic.6.1.stakeholder-mapping",
+              "title": "Stakeholder Mapping and Pre-Wiring Decisions",
+              "understandSpec": "Placing stakeholders on a power-versus-interest grid to decide how to engage each (manage closely, keep satisfied, keep informed, monitor), learning what each one is measured on, and pre-wiring important decisions in one-to-one conversations before the group meeting.",
+              "signOffGate": "Map eight stakeholders for a pricing-page change (CFO, head of sales, support lead, legal counsel, design lead, two engineers, a key customer) on a power-interest grid, and plan whom to meet one-to-one before the decision review and why.",
+              "misconception": "Stakeholder management means sending regular status updates to everyone. It means understanding each person's incentives early, so objections surface privately before they become vetoes in a meeting.",
+              "realWorldExample": "Mendelow's power-interest grid is the standard tool; the 'no surprises' rule many product leaders follow says a stakeholder should never first hear about a decision that affects them in a large meeting.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.5.2.saying-no"
+              ]
+            },
+            {
+              "topicId": "topic.6.1.working-with-engineering",
+              "title": "Working with Engineering: Estimates and Tech Debt",
+              "understandSpec": "Building a partnership with engineering: involving engineers in discovery so feasibility shapes solutions, treating estimates as a joint risk assessment, making technical debt visible as a product trade-off with business consequences, and separating the 'what and why' from the 'how'.",
+              "signOffGate": "An engineering lead says a feature needs a 6-week refactor first. Decide which questions to ask, how you would compare the refactor against shipping a workaround, and what trade-off you would present to leadership.",
+              "misconception": "Technical debt is engineering's problem, and the PM's job is to protect feature time. Debt slows every future feature and raises incident risk, so it is a product decision the PM should weigh openly.",
+              "realWorldExample": "Knight Capital lost about $440 million in 45 minutes in 2012 after a deployment reactivated an old, unused code path, an extreme case of technical debt becoming a business-ending event.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.5.2.dates-under-uncertainty",
+                "topic.1.1.four-product-risks"
+              ]
+            },
+            {
+              "topicId": "topic.6.1.working-with-design",
+              "title": "Working with Design: Critique and Problem Ownership",
+              "understandSpec": "Partnering with designers: bringing them in at problem definition rather than for visual polish, running critiques against goals and user evidence instead of taste, and exploring several options before converging so alternatives are compared before one is refined.",
+              "signOffGate": "Given three mock-ups for an onboarding flow, write critique feedback that refers to the user goal and evidence rather than preference, and list the questions you would ask the designer before choosing one.",
+              "misconception": "The PM decides what screens look like and the designer executes. That wastes design skill; good PMs hand designers the problem and constraints and judge solutions against the goal, not their own taste.",
+              "realWorldExample": "The UK Design Council's Double Diamond (2005) diverges then converges first on the problem, then on the solution; Airbnb's designer co-founders lifted early New York bookings by visiting hosts and photographing listings themselves.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "none-calm-reader",
+              "prerequisiteTopicIds": [
+                "topic.1.1.product-sense-critique",
+                "topic.2.1.problem-statements"
+              ]
+            },
+            {
+              "topicId": "topic.6.1.decision-rights",
+              "title": "Decision Rights: DACI, Two-Way Doors and Disagree and Commit",
+              "understandSpec": "Making decision rights explicit: DACI (driver, approver, contributors, informed) names who decides; Bezos's one-way versus two-way doors match the weight of the process to how reversible the decision is; disagree and commit lets a team move after a decision while recording dissent.",
+              "signOffGate": "For three decisions (changing a default sort order, migrating the primary database, dropping support for an old public API), classify each as a one-way or two-way door, assign DACI roles, and justify how heavy a process each deserves.",
+              "misconception": "Consensus is the best way to make product decisions. Waiting for everyone to agree slows reversible decisions and blurs accountability; one named approver with documented input is faster and clearer.",
+              "realWorldExample": "Jeff Bezos's 2015 shareholder letter described one-way and two-way door decisions and his 2016 letter described 'disagree and commit'; Atlassian publishes DACI as a play in its team playbook.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.6.1.stakeholder-mapping"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "6.2",
+          "title": "Product Case Interviews",
+          "description": "The four standard PM interview question types (product design, metric diagnosis, strategy and execution trade-offs), each practised against a real prompt under time pressure.",
+          "topics": [
+            {
+              "topicId": "topic.6.2.product-design-case",
+              "title": "Product Design Interview Questions",
+              "understandSpec": "Answering product design questions with a structure such as CIRCLES (comprehend, identify the customer, report needs, cut through prioritisation, list solutions, evaluate trade-offs, summarise): narrow to one user, justify the pain point, generate options, choose one and define its success metric.",
+              "signOffGate": "Answer 'Design a product to help people find a gym partner' in 25 minutes: choose a user segment, prioritise their pain points, propose three solutions, select one with its trade-offs, and name its north star and one guardrail.",
+              "misconception": "Interviewers want the most creative idea. They score the reasoning: a clear choice of user and problem, justified prioritisation and an honest trade-off beat a flashy idea aimed at everyone.",
+              "realWorldExample": "Lewis Lin's Decode and Conquer introduced the CIRCLES method; 'Design an alarm clock for deaf users' is a long-standing example of the product design prompts used in PM interview loops.",
+              "estimatedMinutes": 40,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.1.product-sense-critique",
+                "topic.2.3.scoping-an-mvp"
+              ]
+            },
+            {
+              "topicId": "topic.6.2.metrics-diagnosis-case",
+              "title": "Metric Drop Diagnosis Questions",
+              "understandSpec": "Diagnosing a metric drop, in interviews and on the job: confirm the data (tracking bugs, definition changes), scope it by time, platform, region and segment, separate internal causes (releases, experiments) from external ones (seasonality, competitors, outages), then form and test hypotheses.",
+              "signOffGate": "Walk through 'Weekly active users of a photo app fell 8% last week' step by step: list the data checks, the segment cuts you would make in order, two internal and two external hypotheses, and the result that would confirm each.",
+              "misconception": "A metric drop means users dislike a recent change, so roll it back. Many drops turn out to be logging bugs, seasonality or a single segment; naming a cause before slicing the data leads to the wrong fix.",
+              "realWorldExample": "'Facebook event attendance dropped 10%; why?' is a classic analytical PM interview prompt, and in real teams changes to an analytics SDK or event definition are a frequent cause of apparent drops.",
+              "estimatedMinutes": 40,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.1.funnel-analysis",
+                "topic.3.1.anti-gaming-metric-design"
+              ]
+            },
+            {
+              "topicId": "topic.6.2.strategy-case",
+              "title": "Product Strategy Interview Questions",
+              "understandSpec": "Answering strategy questions (should we enter a market, build a feature, respond to a competitor) by stating the company's goals, sizing the opportunity, mapping competitors and the company's right to win, weighing risks and opportunity cost, and landing on a clear recommendation.",
+              "signOffGate": "Recommend whether a music-streaming service should launch audiobooks, supporting the answer with a sized opportunity, the company's right to win, the main risk, and the first experiment that would test the recommendation.",
+              "misconception": "Strategy questions reward listing every consideration. A committed recommendation with clear reasoning and named risks scores higher than an exhaustive list that never reaches a decision.",
+              "realWorldExample": "Spotify's push into podcasts from 2019, including the acquisitions of Gimlet and Anchor, is a commonly discussed adjacent-market move whose returns were debated for years afterwards.",
+              "estimatedMinutes": 40,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.5.1.platforms-and-envelopment",
+                "topic.2.1.tam-sam-som"
+              ]
+            },
+            {
+              "topicId": "topic.6.2.trade-off-execution-case",
+              "title": "Execution and Trade-Off Interview Questions",
+              "understandSpec": "Execution questions ask what you would do when metrics conflict or resources are short; strong answers restate the goal, quantify the trade-off, check segments and long-term effects, and make a decision with a plan to monitor it and roll it back.",
+              "signOffGate": "An experiment shows +4% session length but -2% revenue per user. Decide whether to ship, specifying the extra analyses you would run, the segments you would check, and the monitoring threshold that would trigger a rollback.",
+              "misconception": "There is one right answer the interviewer is waiting for. They are testing whether you weigh goals and evidence explicitly and commit; a well-argued 'do not ship' and a well-argued 'ship to one segment' can both score well.",
+              "realWorldExample": "Instagram's tests of hiding public like counts, begun in 2019, weighed user well-being against engagement; in 2021 it settled on letting users choose whether to hide likes, a much-discussed trade-off case.",
+              "estimatedMinutes": 35,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.2.reading-experiment-results",
+                "topic.3.1.guardrail-metrics"
               ]
             }
           ]
         }
       ]
     }
-  ],
-  "totalEstimatedMinutes": 2280
+  ]
 }

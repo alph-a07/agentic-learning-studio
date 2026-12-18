@@ -27,12 +27,14 @@ if (-not [string]::IsNullOrEmpty($ScriptRootPath) -and (Test-Path (Join-Path $Sc
 } else {
     $TempDir = Join-Path ([System.IO.Path]::GetTempPath()) ("als-update-" + [System.Guid]::NewGuid().ToString("N"))
     New-Item -ItemType Directory -Path $TempDir -Force | Out-Null
-    $ZipUrl = "https://github.com/alph-a07/system-design-studio/archive/refs/heads/main.zip"
+    $ZipUrl = "https://github.com/alph-a07/agentic-learning-studio/archive/refs/heads/main.zip"
     $ZipFile = Join-Path $TempDir "als.zip"
     [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.SecurityProtocolType]::Tls12
     Invoke-WebRequest -Uri $ZipUrl -OutFile $ZipFile -UseBasicParsing
     Expand-Archive -Path $ZipFile -DestinationPath $TempDir -Force
-    $SourceRoot = Join-Path $TempDir "system-design-studio-main"
+    $ArchiveRoot = Get-ChildItem -Path $TempDir -Directory | Where-Object { Test-Path (Join-Path $_.FullName "skills\als\SKILL.md") } | Select-Object -First 1
+    if (-not $ArchiveRoot) { throw "Downloaded archive does not contain skills\als\SKILL.md" }
+    $SourceRoot = $ArchiveRoot.FullName
 }
 
 $SourceSkillsDir = Join-Path $SourceRoot "skills"

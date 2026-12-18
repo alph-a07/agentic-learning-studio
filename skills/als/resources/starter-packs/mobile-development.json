@@ -1,62 +1,74 @@
 {
-  "courseTitle": "Mobile Development Starter",
+  "courseTitle": "Mobile App Development",
   "domainPack": "mobile-development",
+  "summary": "How apps behave on real devices: lifecycle, frame budgets, flaky networks, offline sync, battery, releases.",
+  "category": "software-engineering",
+  "level": "intermediate",
+  "audience": "Developers building native iOS or Android apps, or cross-platform apps with React Native or Flutter",
+  "outcomes": [
+    "Design screens that survive configuration changes and process death without losing user state",
+    "Keep scrolling and animation inside the frame budget by moving work off the main thread",
+    "Build offline-first features with a local source of truth, an outbox and an explicit conflict policy",
+    "Work within background execution, push, battery, memory and startup constraints on both platforms",
+    "Ship safely with staged rollouts, crash symbolication, feature flags and hardware-backed key storage",
+    "Choose between native, React Native, Flutter and Kotlin Multiplatform for a given product and team"
+  ],
+  "prerequisites": [
+    "Programming experience in Swift, Kotlin, Dart or JavaScript",
+    "Has built or contributed to at least one mobile app",
+    "Basic HTTP and JSON APIs"
+  ],
+  "totalEstimatedMinutes": 1535,
   "tiers": [
     {
       "tierNumber": 1,
-      "title": "Platform Foundations",
-      "description": "Tier 1 of Mobile Development Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "App Lifecycle and the Main Thread",
+      "description": "Starts with the two facts that shape every mobile app: the OS controls when your process lives and dies, and one main thread must produce every frame on time.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "1.1",
-          "title": "Lifecycle & Navigation",
-          "description": "Lifecycle & Navigation within Platform Foundations: core mechanisms, failure modes, and trade-offs.",
+          "title": "Lifecycle and Process Death",
+          "description": "Follows apps and screens through their lifecycle states, shows how and why the OS kills backgrounded processes, and decides which state must survive each kind of restart.",
           "topics": [
             {
-              "topicId": "topic.1.1.app-lifecycle-process-death",
-              "title": "App Lifecycle & Process Death",
-              "understandSpec": "how app Lifecycle & Process Death works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 25,
+              "topicId": "topic.1.1.app-and-screen-lifecycle",
+              "title": "Activity, Scene and App Lifecycle States",
+              "understandSpec": "The states an app and its screens move through on each platform (Android Activity created, started, resumed, paused, stopped, destroyed; iOS scene phases active, inactive and background, then suspended), which callbacks fire on each transition, and why work must pause or persist at the right one.",
+              "signOffGate": "Trace the Android callback sequence when a user opens your app, takes a phone call, returns and then rotates the device; then list the equivalent iOS scene-phase transitions for backgrounding and returning.",
+              "misconception": "onDestroy or applicationWillTerminate is the place to save data. When the OS kills a backgrounded process neither runs, so persistence belongs in onStop or the transition to background.",
+              "realWorldExample": "A camera app that releases the camera in onPause and reacquires it in onResume is the textbook case; Android's lifecycle-aware components and SwiftUI's scenePhase value exist to tie work to these states.",
+              "estimatedMinutes": 30,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": []
             },
             {
-              "topicId": "topic.1.1.mobile-ui-toolkits-compared",
-              "title": "Mobile UI Toolkits Compared",
-              "understandSpec": "how mobile UI Toolkits Compared works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 40,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.1.1.app-lifecycle-process-death"
-              ]
-            },
-            {
-              "topicId": "topic.1.1.navigation-architecture",
-              "title": "Navigation Architecture",
-              "understandSpec": "how navigation Architecture works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 45,
+              "topicId": "topic.1.1.app-lifecycle-process-death",
+              "title": "Process Death and the Low-Memory Killer",
+              "understandSpec": "Why mobile OSes kill backgrounded processes without warning to reclaim memory (Android's lmkd ranking processes by importance, iOS jetsam enforcing memory limits), why users still expect to return exactly where they left off, and how to trigger process death on demand to test restoration.",
+              "signOffGate": "Background a running Android app and kill it with 'adb shell am kill' (or enable Don't keep activities), reopen it from recents, and list every piece of screen state the user lost and where each should have been saved.",
+              "misconception": "If the app still shows in the recents list, its process is still alive. The task and its saved state survive in the system, but the process may be gone and will be recreated cold when the user returns.",
+              "realWorldExample": "Android 11's ApplicationExitInfo API tells an app on its next launch that it was killed for low memory, and iOS records jetsam events for memory-limit terminations that appear in device analytics.",
+              "estimatedMinutes": 30,
               "epistemicType": "mechanistic-systems",
               "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.1.1.mobile-ui-toolkits-compared"
+                "topic.1.1.app-and-screen-lifecycle"
               ]
             },
             {
               "topicId": "topic.1.1.state-survival-across-recreation",
-              "title": "State Survival Across Recreation",
-              "understandSpec": "how state Survival Across Recreation works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 20,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "title": "Saving State Across Configuration Changes and Process Death",
+              "understandSpec": "The difference between state that survives a configuration change (ViewModel, kept in memory) and state that survives process death (SavedStateHandle, rememberSaveable, @SceneStorage, UIKit state restoration), the size limits of saved-state bundles, and what belongs on disk instead.",
+              "signOffGate": "For a checkout screen holding a scroll position, a half-typed address, a selected shipping option and a 2 MB cart response, choose the mechanism that preserves each across rotation and across process death, and justify the choice for the large item.",
+              "misconception": "A ViewModel keeps my state safe. It survives rotation but dies with the process, so anything the user expects back after the app is killed needs saved state or persistence.",
+              "realWorldExample": "Putting large lists into a saved-state Bundle triggers TransactionTooLargeException because it exceeds the roughly 1 MB Binder transaction buffer, a crash Android teams commonly hit in production.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.1.1.navigation-architecture"
+                "topic.1.1.app-lifecycle-process-death"
               ]
             }
           ]
@@ -64,111 +76,63 @@
         {
           "clusterNumber": 2,
           "code": "1.2",
-          "title": "Local Data",
-          "description": "Local Data within Platform Foundations: core mechanisms, failure modes, and trade-offs.",
+          "title": "The Main Thread and the Frame Budget",
+          "description": "Explains why the UI thread must never block, how much work fits in a frame at 60 and 120 Hz, how to move work to background threads safely, and how lists stay smooth.",
           "topics": [
             {
-              "topicId": "topic.1.2.on-device-databases",
-              "title": "On-Device Databases",
-              "understandSpec": "how on-Device Databases works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 35,
-              "epistemicType": "mechanistic-systems",
+              "topicId": "topic.1.2.main-thread-anrs-and-watchdog",
+              "title": "The Main Thread Rule, ANRs and Watchdog Kills",
+              "understandSpec": "Why all UI work runs on one main thread and what happens when it blocks: Android shows Application Not Responding after about 5 seconds without handling input, iOS's watchdog terminates apps that hang at launch or during lifecycle transitions, and StrictMode and the Main Thread Checker catch slow calls in development.",
+              "signOffGate": "Read an ANR trace that shows the main thread blocked in SharedPreferences.commit() inside a click handler, identify the cause and fix it; then explain what the exception code 0x8badf00d in an iOS crash report means.",
+              "misconception": "Only network calls are slow enough to matter on the main thread. Disk reads, database queries, parsing large JSON and lock contention regularly block for hundreds of milliseconds on low-end devices.",
+              "realWorldExample": "Google Play's Android vitals treats a user-perceived ANR rate above 0.47% or crash rate above 1.09% as bad behaviour that can reduce an app's visibility on the Play Store.",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
               "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.1.1.state-survival-across-recreation"
+                "topic.1.1.app-and-screen-lifecycle"
               ]
             },
             {
-              "topicId": "topic.1.2.preferences-secure-storage",
-              "title": "Preferences & Secure Storage",
-              "understandSpec": "how preferences & Secure Storage works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 25,
-              "epistemicType": "mechanistic-systems",
+              "topicId": "topic.1.2.frame-rendering-jank",
+              "title": "Frame Budgets: 16 ms, 120 Hz and Jank",
+              "understandSpec": "How the display refresh rate sets the frame deadline (16.7 ms at 60 Hz, 8.3 ms at 120 Hz), how the UI thread and render thread split each frame's work (input, measure, layout, draw, then GPU), and why a single missed deadline is a dropped frame the user perceives as stutter.",
+              "signOffGate": "Given list frames that spend 9 ms in layout, 5 ms binding and 6 ms drawing, decide whether they meet the deadline at 60 Hz and at 120 Hz, then use Perfetto or Instruments' hitch analysis to choose which phase to cut first.",
+              "misconception": "An average frame time under 16 ms means the app is smooth. Jank comes from the slowest frames; a 10 ms average with a 50 ms spike every second still stutters visibly.",
+              "realWorldExample": "Apple's Instruments reports scrolling hitches as a hitch-time ratio in milliseconds per second, and Android's JankStats library and Play Console slow-frame metrics measure missed deadlines on real devices.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.1.2.on-device-databases"
+                "topic.1.2.main-thread-anrs-and-watchdog"
               ]
             },
             {
-              "topicId": "topic.1.2.file-storage-media-caching",
-              "title": "File Storage & Media Caching",
-              "understandSpec": "how file Storage & Media Caching works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "topicId": "topic.1.2.structured-concurrency-on-mobile",
+              "title": "Coroutines, Swift Concurrency and Leaving the Main Thread",
+              "understandSpec": "How Kotlin coroutines (dispatchers, viewModelScope) and Swift concurrency (async/await, actors, @MainActor) move blocking work to background threads and hop back to update UI, and how structured concurrency cancels work when the screen that started it goes away.",
+              "signOffGate": "Rewrite a callback-based image download that updates a view after its screen has closed as a coroutine in viewModelScope or a Swift Task tied to the view; mark where cancellation happens and which lines run on the main thread.",
+              "misconception": "Launching a coroutine or Task always moves work to a background thread. A coroutine on Dispatchers.Main or a Task started from @MainActor code runs on the main thread unless you switch explicitly.",
+              "realWorldExample": "Swift 6's strict concurrency checking turns data races on UI state into compile-time errors, and Android's viewModelScope cancels in-flight coroutines automatically when its ViewModel is cleared.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.2.main-thread-anrs-and-watchdog"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.lists-recycling-and-lazy-layouts",
+              "title": "Lists, View Recycling and Lazy Layouts",
+              "understandSpec": "Why long lists create views only for visible rows and reuse them (RecyclerView view holders, UICollectionView cell reuse, LazyColumn, SwiftUI List), why stable item identities matter for diffing and animation, and the classic bugs: stale images in reused cells and heavy work during bind.",
+              "signOffGate": "Fix a feed where fast scrolling shows the wrong avatar in a reused cell: find the image load that completes after reuse, cancel or verify it on bind, and supply stable keys so DiffUtil or LazyColumn animates insertions correctly.",
+              "misconception": "Lazy lists create one view per item, just later. They create only enough views to fill the screen plus a margin and rebind them as items scroll, so per-item state must live in the data, not the view.",
+              "realWorldExample": "Android's DiffUtil computes list updates with Eugene Myers' difference algorithm, and image libraries such as Glide, Coil and Kingfisher cancel requests on reuse precisely to prevent the wrong-image bug.",
               "estimatedMinutes": 30,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.1.2.preferences-secure-storage"
-              ]
-            },
-            {
-              "topicId": "topic.1.2.background-work-constraints",
-              "title": "Background Work Constraints",
-              "understandSpec": "how background Work Constraints works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 35,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.1.2.file-storage-media-caching"
-              ]
-            }
-          ]
-        },
-        {
-          "clusterNumber": 3,
-          "code": "1.3",
-          "title": "Mobile Networking",
-          "description": "Mobile Networking within Platform Foundations: core mechanisms, failure modes, and trade-offs.",
-          "topics": [
-            {
-              "topicId": "topic.1.3.intermittent-connectivity-handling",
-              "title": "Intermittent Connectivity Handling",
-              "understandSpec": "how intermittent Connectivity Handling works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 30,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.1.2.background-work-constraints"
-              ]
-            },
-            {
-              "topicId": "topic.1.3.retry-backoff-on-mobile-networks",
-              "title": "Retry & Backoff on Mobile Networks",
-              "understandSpec": "how retry & Backoff on Mobile Networks works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 35,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.1.3.intermittent-connectivity-handling"
-              ]
-            },
-            {
-              "topicId": "topic.1.3.push-notification-pipelines",
-              "title": "Push Notification Pipelines",
-              "understandSpec": "how push Notification Pipelines works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 45,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.1.3.retry-backoff-on-mobile-networks"
-              ]
-            },
-            {
-              "topicId": "topic.1.3.deep-links-app-links",
-              "title": "Deep Links & App Links",
-              "understandSpec": "how deep Links & App Links works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 30,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.1.3.push-notification-pipelines"
+                "topic.1.2.frame-rendering-jank"
               ]
             }
           ]
@@ -177,61 +141,70 @@
     },
     {
       "tierNumber": 2,
-      "title": "Offline & Performance",
-      "description": "Tier 2 of Mobile Development Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Declarative UI, Navigation and Accessibility",
+      "description": "Covers how SwiftUI and Jetpack Compose turn state into UI, how navigation and deep links are modelled, and how to make screens work for screen readers, large text and every window size.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "2.1",
-          "title": "Offline-First Systems",
-          "description": "Offline-First Systems within Offline & Performance: core mechanisms, failure modes, and trade-offs.",
+          "title": "Declarative UI and State",
+          "description": "Explains the declarative model, when UI functions re-run and why identity matters, who owns each piece of state, and how a screen-level state holder keeps data flowing one way.",
           "topics": [
             {
-              "topicId": "topic.2.1.offline-first-sync-engines",
-              "title": "Offline-First Sync Engines",
-              "understandSpec": "how offline-First Sync Engines works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 40,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "topicId": "topic.2.1.declarative-ui-model",
+              "title": "From UIKit and Views to SwiftUI and Jetpack Compose",
+              "understandSpec": "Why declarative toolkits describe the UI as a function of state and let the framework diff and apply changes, unlike UIKit and Android Views where code mutates widgets directly, and what that changes: no manual view syncing, but a new need to know when UI functions re-run.",
+              "signOffGate": "Port a small UIKit or Android View screen (a counter whose minus button is disabled at zero) to SwiftUI or Compose, then list the manual view updates the declarative version no longer needs and one pitfall it introduces.",
+              "misconception": "SwiftUI views and composables are the views on screen. They are lightweight descriptions recreated constantly, while the framework keeps the real rendering tree and state elsewhere.",
+              "realWorldExample": "Apple introduced SwiftUI in 2019 and Google released Jetpack Compose 1.0 in 2021; both interoperate with the older toolkits through UIHostingController and ComposeView, which is how large apps migrate screen by screen.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.1.3.deep-links-app-links"
+                "topic.1.1.app-and-screen-lifecycle"
               ]
             },
             {
-              "topicId": "topic.2.1.conflict-resolution-strategies",
-              "title": "Conflict Resolution Strategies",
-              "understandSpec": "how conflict Resolution Strategies works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 45,
+              "topicId": "topic.2.1.recomposition-and-view-identity",
+              "title": "Recomposition, Skipping and View Identity",
+              "understandSpec": "How Compose decides which composables to re-run when state changes and when it may skip them (stable parameters, equality), how SwiftUI tracks view identity structurally by position and explicitly with id(), and why changing identity resets state while unstable parameters cause excess recomposition.",
+              "signOffGate": "Use Layout Inspector's recomposition counts in Compose (or Self._printChanges() in SwiftUI) on a list screen that re-renders every row when one item changes; identify the unstable parameter or identity change and fix it.",
+              "misconception": "Wrapping views in if-else branches or AnyView is harmless. Branches give each side a different structural identity, so state is destroyed on switching, and AnyView hides the type information SwiftUI uses to diff.",
+              "realWorldExample": "Compose compiler reports classify classes as stable or unstable, and strong skipping mode was introduced and later enabled by default because unstable List and lambda parameters made many composables unskippable.",
+              "estimatedMinutes": 35,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.2.1.offline-first-sync-engines"
+                "topic.2.1.declarative-ui-model"
               ]
             },
             {
-              "topicId": "topic.2.1.delta-sync-compression",
-              "title": "Delta Sync & Compression",
-              "understandSpec": "how delta Sync & Compression works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 40,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "topicId": "topic.2.1.state-ownership-and-hoisting",
+              "title": "State Ownership: @State, Bindings, remember and Hoisting",
+              "understandSpec": "Who owns each piece of state in declarative UI: local view state (@State, remember), state passed down with write access (@Binding, or a value plus a callback), observable models (@Observable, StateFlow), and why hoisting state to the caller makes components reusable and testable.",
+              "signOffGate": "Refactor a Compose or SwiftUI search bar that keeps its query in internal remember or @State so the parent screen cannot clear it; hoist the state, show the new signature, and say which state should still stay local.",
+              "misconception": "remember keeps state across process death. It survives recomposition only; rememberSaveable or @SceneStorage is needed to survive configuration changes and process death.",
+              "realWorldExample": "Google's Compose guidance on state hoisting ('state flows down, events flow up') and Apple's move from ObservableObject to the @Observable macro in iOS 17 both aim to make state ownership explicit.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.2.1.conflict-resolution-strategies"
+                "topic.2.1.recomposition-and-view-identity",
+                "topic.1.1.state-survival-across-recreation"
               ]
             },
             {
-              "topicId": "topic.2.1.local-schema-migrations",
-              "title": "Local Schema Migrations",
-              "understandSpec": "how local Schema Migrations works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 45,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "topicId": "topic.2.1.unidirectional-data-flow-viewmodels",
+              "title": "Unidirectional Data Flow and ViewModels",
+              "understandSpec": "How a screen-level state holder exposes immutable UI state and accepts events, why a single state type rules out impossible combinations of loading, error and data flags, and the trade-off between MVVM and stricter reducer architectures such as MVI or The Composable Architecture.",
+              "signOffGate": "Model a login screen's UI state as a sealed class or enum with associated values so that 'loading while showing an error' cannot be represented, write the event handlers, and trace two user actions through the states.",
+              "misconception": "MVVM means putting all logic in the ViewModel. The ViewModel holds UI state and orchestrates; business rules belong in domain or data layers where they can be tested and reused.",
+              "realWorldExample": "Android's official app architecture guide recommends a UI layer of state holders exposing StateFlow, and Point-Free's The Composable Architecture brings a reducer-based model to SwiftUI.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.2.1.delta-sync-compression"
+                "topic.2.1.state-ownership-and-hoisting"
               ]
             }
           ]
@@ -239,55 +212,50 @@
         {
           "clusterNumber": 2,
           "code": "2.2",
-          "title": "Performance Engineering",
-          "description": "Performance Engineering within Offline & Performance: core mechanisms, failure modes, and trade-offs.",
+          "title": "Navigation and Deep Links",
+          "description": "Models navigation as a back stack of typed destinations that can be restored and driven by verified links, including what system back should do on each platform.",
           "topics": [
             {
-              "topicId": "topic.2.2.cold-start-optimization",
-              "title": "Cold Start Optimization",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind cold Start Optimization",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 45,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.2.1.local-schema-migrations"
-              ]
-            },
-            {
-              "topicId": "topic.2.2.frame-rendering-jank",
-              "title": "Frame Rendering & Jank",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind frame Rendering & Jank",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 45,
-              "epistemicType": "empirical-causal",
+              "topicId": "topic.2.2.navigation-stacks-and-back",
+              "title": "Navigation Stacks, Tabs and System Back",
+              "understandSpec": "How mobile navigation is modelled as a back stack of destinations (NavigationStack with a path, Navigation Compose's NavHost, UINavigationController), how tabs keep separate stacks, and why Android's predictive back gesture requires the app to declare back handling up front rather than intercept it.",
+              "signOffGate": "Design the back stacks for an app with three tabs where a notification opens a detail screen deep inside tab one; trace what system back, the edge swipe and re-selecting the tab do at each step on Android and iOS.",
+              "misconception": "Back always means 'return to the previous screen'. From a deep-linked screen, Android back should go to its logical parent, and iOS has no system back button at all, only the navigation bar and edge swipe.",
+              "realWorldExample": "Android 13 introduced the predictive back gesture and deprecated onBackPressed() in favour of OnBackPressedCallback, so apps must register back handling ahead of the gesture to keep the preview animation.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.2.2.cold-start-optimization"
+                "topic.2.1.unidirectional-data-flow-viewmodels"
               ]
             },
             {
-              "topicId": "topic.2.2.memory-pressure-leak-hunting",
-              "title": "Memory Pressure & Leak Hunting",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind memory Pressure & Leak Hunting",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 50,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "topicId": "topic.2.2.type-safe-routes-and-navigation-state",
+              "title": "Navigation as State: Type-Safe Routes and Restoration",
+              "understandSpec": "Representing the navigation stack as serialisable data (a path of typed route values) rather than imperative push calls, so it can be restored after process death, driven by deep links and tested, and why passing large objects between screens instead of ids breaks restoration.",
+              "signOffGate": "Convert a flow that passes a whole Product object to the detail screen into one that passes a productId route, show how the detail screen loads its data, and verify the stack restores after a simulated process death.",
+              "misconception": "Passing whole objects between screens is efficient and harmless. Routes must survive serialisation and restoration, so pass ids and reload from the single source of truth.",
+              "realWorldExample": "Navigation Compose added type-safe routes built on Kotlin Serialization, and SwiftUI's NavigationPath can be encoded through its Codable representation for state restoration.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.2.2.frame-rendering-jank"
+                "topic.2.2.navigation-stacks-and-back",
+                "topic.1.1.state-survival-across-recreation"
               ]
             },
             {
-              "topicId": "topic.2.2.battery-aware-background-work",
-              "title": "Battery-Aware Background Work",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind battery-Aware Background Work",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 35,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "step-through-execution-tracer",
+              "topicId": "topic.2.2.deep-links-universal-and-app-links",
+              "title": "Deep Links, Universal Links and App Links",
+              "understandSpec": "How custom URL schemes differ from verified HTTPS links (iOS Universal Links via apple-app-site-association, Android App Links via assetlinks.json with autoVerify), why domain verification stops another app claiming your links, and how a cold-start deep link must build a sensible back stack.",
+              "signOffGate": "Debug why https://shop.example.com/p/123 opens in the browser instead of the app: check the assetlinks.json certificate fingerprint and the apple-app-site-association paths, then define the back stack a cold-start link should create.",
+              "misconception": "A custom scheme like myapp:// is as safe as an https link. Any app can register the same scheme; only domain-verified links guarantee that the link opens your app.",
+              "realWorldExample": "RFC 8252, OAuth 2.0 for Native Apps, requires PKCE precisely because another app can register the same custom URL scheme and intercept the authorization code returned through it.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.2.2.memory-pressure-leak-hunting"
+                "topic.2.2.type-safe-routes-and-navigation-state"
               ]
             }
           ]
@@ -295,55 +263,49 @@
         {
           "clusterNumber": 3,
           "code": "2.3",
-          "title": "Quality Engineering",
-          "description": "Quality Engineering within Offline & Performance: core mechanisms, failure modes, and trade-offs.",
+          "title": "Accessibility and Adaptive Layout",
+          "description": "Makes screens usable with VoiceOver and TalkBack, at large text sizes and with adequate touch targets, and across phones, tablets, foldables and resizable windows.",
           "topics": [
             {
-              "topicId": "topic.2.3.ui-testing-on-devices",
-              "title": "UI Testing on Devices",
-              "understandSpec": "the idiomatic pattern for UI Testing on Devices, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 35,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
-              "prerequisiteTopicIds": [
-                "topic.2.2.battery-aware-background-work"
-              ]
-            },
-            {
-              "topicId": "topic.2.3.device-farms-ci",
-              "title": "Device Farms & CI",
-              "understandSpec": "the idiomatic pattern for device Farms & CI, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 40,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
-              "prerequisiteTopicIds": [
-                "topic.2.3.ui-testing-on-devices"
-              ]
-            },
-            {
-              "topicId": "topic.2.3.crash-reporting-symbolication",
-              "title": "Crash Reporting & Symbolication",
-              "understandSpec": "the idiomatic pattern for crash Reporting & Symbolication, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 55,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
-              "prerequisiteTopicIds": [
-                "topic.2.3.device-farms-ci"
-              ]
-            },
-            {
-              "topicId": "topic.2.3.beta-testing-funnels",
-              "title": "Beta Testing Funnels",
-              "understandSpec": "the idiomatic pattern for beta Testing Funnels, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "topicId": "topic.2.3.screen-reader-semantics",
+              "title": "Screen Readers: VoiceOver and TalkBack Semantics",
+              "understandSpec": "How VoiceOver and TalkBack build their model of the UI from accessibility labels, traits or roles, values and hints, how grouping and ordering elements shapes what a screen-reader user hears and swipes through, and why custom gestures need accessible alternatives.",
+              "signOffGate": "Run VoiceOver or TalkBack over a product card made of an image, title, price and heart icon button; record what is announced, then add labels, merge the card into one element with a custom 'favourite' action, and re-test.",
+              "misconception": "If it looks right, the screen reader will work it out. Icon-only buttons are announced as just 'button' or an asset name, and unmerged cards force users through every fragment one swipe at a time.",
+              "realWorldExample": "Apple's Accessibility Inspector and Google's Accessibility Scanner flag missing labels and small targets; Compose exposes semantics through Modifier.semantics and SwiftUI through accessibilityLabel and accessibilityElement(children:).",
               "estimatedMinutes": 30,
               "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.2.3.crash-reporting-symbolication"
+                "topic.2.1.declarative-ui-model"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.dynamic-type-and-touch-targets",
+              "title": "Dynamic Type, Font Scaling and Touch Targets",
+              "understandSpec": "How users' text-size settings (iOS Dynamic Type, Android font scale up to 200%) apply only to text using scalable units and styles (sp, text styles), why fixed-height containers truncate scaled text, and the minimum touch targets of 44 by 44 points on iOS and 48 by 48 dp on Android.",
+              "signOffGate": "Render a settings row at the largest accessibility text size, identify the truncation and overlap, and make the layout reflow vertically; then measure two icon buttons and enlarge their hit areas without changing their visual size.",
+              "misconception": "Using sp units or Dynamic Type styles is enough. Layouts with fixed heights, single-line limits or side-by-side rows still clip text at large sizes unless they can reflow.",
+              "realWorldExample": "Android 14 introduced nonlinear font scaling up to 200%, and Apple's Human Interface Guidelines and Google's Material guidelines publish the minimum hit-target sizes that accessibility audits check.",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.3.screen-reader-semantics"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.adaptive-layouts-and-foldables",
+              "title": "Adaptive Layouts for Tablets, Foldables and Multi-Window",
+              "understandSpec": "Why layouts should respond to window size rather than device type (window size classes compact, medium and expanded), how list-detail and navigation-rail patterns adapt, how fold postures and multi-window resizing change the window at runtime, and why locking orientation is no longer a safe shortcut.",
+              "signOffGate": "Design how an email app's inbox and message screens adapt across compact, medium and expanded window size classes, including what happens to the open message and the back stack when a foldable is unfolded mid-read.",
+              "misconception": "Supporting tablets means checking whether the device is a tablet. Split-screen, freeform windows and foldables change window size at runtime, so one device moves between size classes.",
+              "realWorldExample": "Jetpack WindowManager exposes window size classes and fold posture, and Google has announced that on large screens Android 16 ignores orientation and resizability restrictions for apps targeting it.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.2.2.navigation-stacks-and-back"
               ]
             }
           ]
@@ -352,61 +314,68 @@
     },
     {
       "tierNumber": 3,
-      "title": "Trust & Release",
-      "description": "Tier 3 of Mobile Development Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Networking, Storage and Offline Sync",
+      "description": "Treats the network as slow, expensive and intermittent, then builds the on-device storage and sync machinery that lets an app keep working without it.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "3.1",
-          "title": "Mobile Security",
-          "description": "Mobile Security within Trust & Release: core mechanisms, failure modes, and trade-offs.",
+          "title": "Networking on Unreliable Links",
+          "description": "Covers cellular latency and radio energy, connectivity changes and captive portals, safe retries with idempotency keys, and large transfers that must resume.",
           "topics": [
             {
-              "topicId": "topic.3.1.secure-storage-keychains",
-              "title": "Secure Storage & Keychains",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for secure Storage & Keychains",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 50,
+              "topicId": "topic.3.1.cellular-latency-and-radio-states",
+              "title": "Cellular Networks: Latency, Radio States and Tail Energy",
+              "understandSpec": "Why mobile networks have high, variable latency, how the cellular radio's power states (idle, connected, then a tail of several seconds before dropping back) make many small spread-out requests cost far more battery than one batched request, and how the bandwidth-delay product limits throughput on high-RTT links.",
+              "signOffGate": "Compare radio-on time for an app that sends a 2 KB analytics ping every 20 seconds against one that batches every 5 minutes, assuming a tail of several seconds; then compute the bandwidth-delay product for a 20 Mbps, 120 ms RTT link.",
+              "misconception": "A small request costs a small amount of battery. Waking the radio and holding it through its tail period costs far more than the bytes sent, so request frequency matters more than size.",
+              "realWorldExample": "Measurement studies of LTE such as Huang et al. at MobiSys 2012 quantified the energy cost of the radio tail, and Android's guidance to batch and defer network work through WorkManager follows from it.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [],
+              "calculator": "bdp"
+            },
+            {
+              "topicId": "topic.3.1.connectivity-changes-and-reachability",
+              "title": "Connectivity Changes, Captive Portals and Reachability",
+              "understandSpec": "Why 'connected' does not mean 'reachable': devices switch between Wi-Fi and cellular mid-request, captive portals answer every URL with a login page, and VPNs or metered links change policy, and how NWPathMonitor and Android's NetworkCallback inform, but never replace, handling each request's failure.",
+              "signOffGate": "Specify how a messaging app behaves when the user walks from Wi-Fi to cellular mid-upload and then joins a hotel captive portal: what the path monitor reports, which requests fail and how, and what the UI shows at each step.",
+              "misconception": "Check reachability before sending a request. The network can change between the check and the request, so the only reliable signal is the outcome of the request itself.",
+              "realWorldExample": "Apple's networking guidance advises against preflight reachability checks and offers waitsForConnectivity on URLSession, while Android marks a network NET_CAPABILITY_VALIDATED only after a connectivity probe succeeds.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.1.cellular-latency-and-radio-states"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.timeouts-retries-and-idempotency",
+              "title": "Timeouts, Retries with Backoff and Idempotency Keys",
+              "understandSpec": "Choosing connect and read timeouts for mobile links, retrying only safe failures with exponential backoff and jitter so millions of devices do not stampede a recovering server, and using idempotency keys so a retried POST cannot create a duplicate order.",
+              "signOffGate": "A POST /orders times out after the server has committed the order; show what a naive retry does, then design the retry policy (which errors, backoff with full jitter, maximum attempts) and the idempotency-key scheme that prevents a double charge.",
+              "misconception": "A timeout means the request failed. The server may have processed it; the client only knows it stopped waiting, so retrying a non-idempotent call needs a key the server can deduplicate.",
+              "realWorldExample": "Stripe's API accepts an Idempotency-Key header for exactly this case, and the AWS Architecture Blog's 'Exponential Backoff and Jitter' showed that full jitter sharply reduces synchronised retry load.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.1.connectivity-changes-and-reachability"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.resumable-and-background-transfers",
+              "title": "Large Uploads: Resumable and Background Transfers",
+              "understandSpec": "Why a 200 MB video upload over cellular must be chunked and resumable from the last acknowledged offset, how background URLSession and WorkManager keep transfers going while the app is suspended, and the edge cases: force-quit, expiring upload URLs and duplicate chunks.",
+              "signOffGate": "Design the upload pipeline for a 200 MB video on a flaky link: chunk size, resume protocol, what is persisted locally, and what happens when the user force-quits on iOS versus force-stops the app on Android.",
+              "misconception": "Background uploads keep running whatever the user does. Force-quitting from the iOS app switcher cancels background URLSession transfers, and aggressive OEM battery savers on Android can stop scheduled work.",
+              "realWorldExample": "The open tus protocol, adopted by Vimeo for uploads, standardises resumable HTTP uploads, and Google Cloud Storage and the YouTube Data API provide their own resumable upload protocols.",
+              "estimatedMinutes": 35,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.2.3.beta-testing-funnels"
-              ]
-            },
-            {
-              "topicId": "topic.3.1.certificate-pinning",
-              "title": "Certificate Pinning",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for certificate Pinning",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 60,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.3.1.secure-storage-keychains"
-              ]
-            },
-            {
-              "topicId": "topic.3.1.privacy-permission-ux",
-              "title": "Privacy Permission UX",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for privacy Permission UX",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 55,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
-              "prerequisiteTopicIds": [
-                "topic.3.1.certificate-pinning"
-              ]
-            },
-            {
-              "topicId": "topic.3.1.app-attestation",
-              "title": "App Attestation",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for app Attestation",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 55,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.3.1.privacy-permission-ux"
+                "topic.3.1.timeouts-retries-and-idempotency"
               ]
             }
           ]
@@ -414,55 +383,49 @@
         {
           "clusterNumber": 2,
           "code": "3.2",
-          "title": "Release Engineering",
-          "description": "Release Engineering within Trust & Release: core mechanisms, failure modes, and trade-offs.",
+          "title": "On-Device Storage",
+          "description": "Chooses and uses on-device databases, migrates their schemas safely across skipped versions, and places files where the OS will not delete them unexpectedly.",
           "topics": [
             {
-              "topicId": "topic.3.2.signing-store-requirements",
-              "title": "Signing & Store Requirements",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for signing & Store Requirements",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 40,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "topicId": "topic.3.2.on-device-databases",
+              "title": "SQLite, Room and SwiftData on the Device",
+              "understandSpec": "Why SQLite underlies most mobile persistence (Room, Core Data, SwiftData, SQLDelight), how write-ahead logging lets reads proceed during writes, why queries belong off the main thread, and how observable queries (Flow, @Query) push changes to the UI when rows change.",
+              "signOffGate": "Design tables and indexes for a notes app with folders, full-text search and 50,000 notes, write the Room DAO or SwiftData query for 'notes in a folder, newest first', and show how the list observes changes.",
+              "misconception": "Core Data is a database. It is an object-graph and persistence framework that usually stores to SQLite, and treating it as a database leads to fetching whole objects when a count or one column would do.",
+              "realWorldExample": "Room refuses main-thread queries by default and throws an IllegalStateException, and WhatsApp keeps message history in a local SQLite database, which is why chats open instantly with no network.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.3.1.app-attestation"
+                "topic.1.2.structured-concurrency-on-mobile"
               ]
             },
             {
-              "topicId": "topic.3.2.staged-rollouts",
-              "title": "Staged Rollouts",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for staged Rollouts",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 60,
-              "epistemicType": "conceptual-framework",
+              "topicId": "topic.3.2.local-schema-migrations",
+              "title": "Schema Migrations on Devices You Do Not Control",
+              "understandSpec": "Why mobile database migrations must handle users jumping across many versions (v3 straight to v9), run before the first query and never lose data, how Room and Core Data migrations are written and tested, and why destructive fallbacks quietly wipe offline-only data.",
+              "signOffGate": "Write a migration that splits a 'name' column into first and last name in a Room or SQLite table, test it upgrading from versions 3, 5 and 7, and explain what fallbackToDestructiveMigration would have done to unsynced notes.",
+              "misconception": "Users install every version in order, so each migration only needs to handle the previous schema. Many skip releases for months, so every path from any shipped schema must work.",
+              "realWorldExample": "Room's MigrationTestHelper and exported schema JSON files exist to test upgrade paths, and SwiftData's VersionedSchema and SchemaMigrationPlan describe staged migrations on iOS.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.2.on-device-databases"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.file-storage-media-caching",
+              "title": "Files, Caches and What the OS May Delete",
+              "understandSpec": "Which directories the OS backs up, keeps or purges (iOS Documents backed up, Caches purgeable under storage pressure, tmp; Android filesDir versus cacheDir and scoped storage), how to size and evict an image cache, and why user-created data must never live in a cache directory.",
+              "signOffGate": "Decide where to store downloaded podcast episodes, thumbnails, a draft video and an auth token on both platforms; then design an LRU disk cache for thumbnails capped at 250 MB and state what happens when the OS clears it.",
+              "misconception": "Anything written to the device stays until the app deletes it. Both platforms may clear cache directories when storage runs low, and iOS can offload unused apps, keeping only documents and data.",
+              "realWorldExample": "App Store review has rejected apps for storing re-downloadable data in Documents, which is backed up to iCloud, and Android's scoped storage ended broad access to shared external storage.",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.3.2.signing-store-requirements"
-              ]
-            },
-            {
-              "topicId": "topic.3.2.feature-flags-on-mobile",
-              "title": "Feature Flags on Mobile",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for feature Flags on Mobile",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 65,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
-              "prerequisiteTopicIds": [
-                "topic.3.2.staged-rollouts"
-              ]
-            },
-            {
-              "topicId": "topic.3.2.hotfix-emergency-release-paths",
-              "title": "Hotfix & Emergency Release Paths",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for hotfix & Emergency Release Paths",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 40,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.3.2.feature-flags-on-mobile"
+                "topic.3.2.on-device-databases"
               ]
             }
           ]
@@ -470,55 +433,65 @@
         {
           "clusterNumber": 3,
           "code": "3.3",
-          "title": "Engagement Systems",
-          "description": "Engagement Systems within Trust & Release: core mechanisms, failure modes, and trade-offs.",
+          "title": "Offline-First and Sync",
+          "description": "Builds an offline-first architecture around a local source of truth, a persistent outbox, explicit conflict resolution and incremental sync with tombstones.",
           "topics": [
             {
-              "topicId": "topic.3.3.push-permission-priming",
-              "title": "Push Permission Priming",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind push Permission Priming",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 55,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "topicId": "topic.3.3.offline-first-architecture",
+              "title": "Offline-First: The Local Database as Source of Truth",
+              "understandSpec": "The offline-first pattern where the UI reads only from the local database and a sync layer reconciles with the server in the background, how it gives instant UI and offline operation, and what it costs: sync code, conflict handling and data the user may see change later.",
+              "signOffGate": "Redesign a to-do app whose screens call the API directly so that screens read from a local database and sync runs in the background; draw the data flow for creating a task offline and then coming back online.",
+              "misconception": "Offline support means caching the last API response. A cache gives read-only, possibly stale data; offline-first lets users create and edit data that syncs later.",
+              "realWorldExample": "Google's Now in Android sample and its 'Build an offline-first app' guide make the local database the single source of truth, and Linear's client-side sync engine applies the same idea on desktop and web.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.3.2.hotfix-emergency-release-paths"
+                "topic.3.2.on-device-databases",
+                "topic.3.1.connectivity-changes-and-reachability"
               ]
             },
             {
-              "topicId": "topic.3.3.in-app-purchases",
-              "title": "In-App Purchases",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind in-App Purchases",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 45,
-              "epistemicType": "empirical-causal",
+              "topicId": "topic.3.3.outbox-and-mutation-queues",
+              "title": "The Outbox Pattern and Queued Mutations",
+              "understandSpec": "How an outbox table records each user mutation locally in the same transaction as the optimistic change, a worker drains it in order with retries when connectivity returns, and client-generated ids plus idempotency keys make replays safe.",
+              "signOffGate": "Implement the outbox for 'send message' in a chat app: write the table schema, the transaction that inserts the message and its outbox row, and the drain loop; then show why a crash mid-drain does not send the message twice.",
+              "misconception": "Queue requests in memory until the network returns. Memory is lost on process death, so pending mutations must be persisted together with the change they represent.",
+              "realWorldExample": "WhatsApp's clock icon on an unsent message is a visible outbox entry, and the same transactional outbox pattern is used on servers to publish events reliably alongside database writes.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.3.offline-first-architecture",
+                "topic.3.1.timeouts-retries-and-idempotency"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.conflict-resolution-strategies",
+              "title": "Sync Conflicts: Last-Writer-Wins, Merges and CRDTs",
+              "understandSpec": "What happens when two devices edit the same record offline, why last-writer-wins by wall clock silently drops edits and suffers from clock skew, how field-level merges, version vectors and server rules reduce loss, and when CRDTs justify their complexity.",
+              "signOffGate": "Two phones edit one note offline: the first changes the title, the second appends to the body and also changes the title. Show the result under record-level LWW, field-level LWW and a text CRDT, and choose one for a notes app.",
+              "misconception": "Conflicts are rare enough to ignore. Any app that allows offline edits on several devices will produce them, and LWW resolves them silently by discarding someone's work.",
+              "realWorldExample": "Figma's multiplayer system resolves concurrent edits per property with a server-authoritative last-writer-wins rule inspired by CRDTs, while Automerge and Yjs implement full CRDTs for local-first apps.",
+              "estimatedMinutes": 40,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.3.outbox-and-mutation-queues"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.delta-sync-and-change-tokens",
+              "title": "Delta Sync with Change Tokens and Tombstones",
+              "understandSpec": "How clients pull only what changed since their last sync using a server-issued cursor or change token, why deletions need tombstones so other devices learn about them, and how to recover with a full resync when a token expires.",
+              "signOffGate": "Design the sync endpoint for a contacts app: request and response shape with a change token, pagination, tombstones for deletes, and client handling of a 410 Gone 'token expired' reply; then trace two devices syncing one delete.",
+              "misconception": "Syncing deletes works like syncing updates. A deleted row no longer exists to be sent, so without tombstones other devices never learn it is gone and may resurrect it.",
+              "realWorldExample": "CloudKit's CKServerChangeToken and Microsoft Graph's delta queries both implement token-based change feeds, including signalling when a client must start again with a full sync.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.3.3.push-permission-priming"
-              ]
-            },
-            {
-              "topicId": "topic.3.3.subscriptions-entitlements",
-              "title": "Subscriptions & Entitlements",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind subscriptions & Entitlements",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 50,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.3.3.in-app-purchases"
-              ]
-            },
-            {
-              "topicId": "topic.3.3.attribution-analytics-privacy",
-              "title": "Attribution & Analytics Privacy",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind attribution & Analytics Privacy",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 55,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "step-through-execution-tracer",
-              "prerequisiteTopicIds": [
-                "topic.3.3.subscriptions-entitlements"
+                "topic.3.3.offline-first-architecture"
               ]
             }
           ]
@@ -527,61 +500,55 @@
     },
     {
       "tierNumber": 4,
-      "title": "Advanced Mobile",
-      "description": "Tier 4 of Mobile Development Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Platform Constraints: Background, Battery, Memory and Startup",
+      "description": "Works inside the limits the OS imposes to protect battery and memory: restricted background execution, best-effort push, per-process memory caps, and the cost of every second at launch.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "4.1",
-          "title": "Platform Strategy",
-          "description": "Platform Strategy within Advanced Mobile: core mechanisms, failure modes, and trade-offs.",
+          "title": "Background Execution and Push",
+          "description": "Explains what each platform lets an app do once it leaves the foreground, how to schedule deferrable work the OS will honour, and how push delivery really works.",
           "topics": [
             {
-              "topicId": "topic.4.1.cross-platform-trade-offs",
-              "title": "Cross-Platform Trade-offs",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for cross-Platform Trade-offs",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 55,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "topicId": "topic.4.1.background-execution-limits",
+              "title": "Background Execution Limits: Doze, Standby Buckets and Suspension",
+              "understandSpec": "Why both platforms restrict background work to save battery: iOS suspends apps shortly after backgrounding except for declared modes, Android's Doze, App Standby Buckets and background service limits defer or block work, and why exact background timing is never guaranteed.",
+              "signOffGate": "For an app that wants to refresh a news feed every 15 minutes, predict what actually happens overnight on an idle Android phone in Doze and on an iPhone, then redesign the feature around what each platform allows.",
+              "misconception": "A background service or timer keeps running as long as it needs. Android stops background services soon after the app leaves the foreground and iOS suspends the process, so long-running timers simply stop.",
+              "realWorldExample": "Android 6.0 introduced Doze, Android 8.0 background execution limits and Android 9 App Standby Buckets, and dontkillmyapp.com documents OEM battery savers that go further and kill apps outright.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.3.3.attribution-analytics-privacy"
+                "topic.1.1.app-lifecycle-process-death"
               ]
             },
             {
-              "topicId": "topic.4.1.native-interop-performance-bridges",
-              "title": "Native Interop & Performance Bridges",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for native Interop & Performance Bridges",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 55,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.4.1.scheduling-deferrable-work",
+              "title": "Scheduling Deferrable Work: WorkManager and BGTaskScheduler",
+              "understandSpec": "How WorkManager on Android (constraints, backoff, unique and periodic work with a 15-minute minimum interval) and BGTaskScheduler on iOS (app refresh tasks with about 30 seconds of runtime, processing tasks when idle) schedule work the OS runs when it chooses, and how to make tasks resumable when cut short.",
+              "signOffGate": "Schedule a nightly photo backup that needs Wi-Fi and charging on both platforms: write the WorkManager request and the BGProcessingTaskRequest, implement the expiration handler, and explain how to test it without waiting overnight.",
+              "misconception": "A scheduled background task runs at the time requested. The OS treats your earliest start date as a hint and may run the task hours later, or not at all if the user rarely opens the app.",
+              "realWorldExample": "iOS uses on-device usage patterns to decide when to grant background refresh, and Xcode's debugger can simulate a BGTask launch for testing; WorkManager schedules through JobScheduler on modern Android.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.4.1.cross-platform-trade-offs"
+                "topic.4.1.background-execution-limits"
               ]
             },
             {
-              "topicId": "topic.4.1.on-device-machine-learning",
-              "title": "On-Device Machine Learning",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for on-Device Machine Learning",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 70,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "topicId": "topic.4.1.push-notification-pipelines",
+              "title": "Push Notifications: APNs, FCM and the Token Lifecycle",
+              "understandSpec": "The path a push takes from your server through APNs or FCM to the device, how device tokens are issued, rotated and invalidated, the difference between alert pushes and silent or data pushes, and why delivery is best-effort with no ordering guarantee.",
+              "signOffGate": "Design the server side of push for 5 million devices: token registration and refresh, handling APNs 410 Unregistered and FCM UNREGISTERED errors, collapse keys for score updates, and what the app does on receipt in each app state.",
+              "misconception": "Silent pushes are a reliable way to wake the app and sync. iOS throttles them and delivers none after the user force-quits the app, and Android deprioritises high-priority data messages that never show anything.",
+              "realWorldExample": "APNs keeps only the most recent notification per app for an offline device, so chat apps must sync on open rather than rely on every push arriving; Android 13 made posting notifications a runtime permission.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.1.native-interop-performance-bridges"
-              ]
-            },
-            {
-              "topicId": "topic.4.1.foldables-large-screen-layouts",
-              "title": "Foldables & Large-Screen Layouts",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for foldables & Large-Screen Layouts",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 50,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.4.1.on-device-machine-learning"
+                "topic.4.1.background-execution-limits"
               ]
             }
           ]
@@ -589,55 +556,51 @@
         {
           "clusterNumber": 2,
           "code": "4.2",
-          "title": "Extended Surfaces",
-          "description": "Extended Surfaces within Advanced Mobile: core mechanisms, failure modes, and trade-offs.",
+          "title": "Battery and Memory",
+          "description": "Attributes battery drain to radio, GPS, wake locks and CPU, finds leaks and retain cycles, and sizes image memory before it gets the process killed.",
           "topics": [
             {
-              "topicId": "topic.4.2.wearables-companion-devices",
-              "title": "Wearables & Companion Devices",
-              "understandSpec": "how wearables & Companion Devices works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 55,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.4.1.foldables-large-screen-layouts"
-              ]
-            },
-            {
-              "topicId": "topic.4.2.automotive-tv-surfaces",
-              "title": "Automotive & TV Surfaces",
-              "understandSpec": "how automotive & TV Surfaces works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 55,
-              "epistemicType": "mechanistic-systems",
+              "topicId": "topic.4.2.energy-radio-gps-and-wake-locks",
+              "title": "Where the Battery Goes: Radio, GPS, Wake Locks and CPU",
+              "understandSpec": "The main energy consumers on a phone (cellular radio, GPS, screen, a CPU kept awake by wake locks) and how app behaviour maps onto them, why continuous high-accuracy location is among the most expensive features apps ship, and how lower accuracy, batching and geofences reduce it.",
+              "signOffGate": "Profile a running-tracker prototype with Xcode's energy gauge or Android's Battery Historian, attribute the drain to GPS, radio and wake locks, and propose changes that keep route accuracy while halving its energy impact.",
+              "misconception": "Battery drain is mainly about CPU use. Radio wake-ups and GPS fixes often dominate, so an app with little CPU work but frequent location updates and network pings can still drain the battery fast.",
+              "realWorldExample": "Android vitals reports excessive partial wake locks held in the background, and iOS lists per-app battery use and background activity in Settings, which users consult when deciding which app to delete.",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.4.2.wearables-companion-devices"
+                "topic.3.1.cellular-latency-and-radio-states",
+                "topic.4.1.background-execution-limits"
               ]
             },
             {
-              "topicId": "topic.4.2.background-audio-media-sessions",
-              "title": "Background Audio & Media Sessions",
-              "understandSpec": "how background Audio & Media Sessions works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 65,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "topicId": "topic.4.2.memory-limits-leaks-and-retain-cycles",
+              "title": "Memory Limits, Leaks and Retain Cycles",
+              "understandSpec": "Why mobile apps run under per-process memory limits that the OS enforces by killing them, how leaks arise (Swift retain cycles between closures and self, Android Activities held by static references or long-lived listeners), and how Xcode's Memory Graph Debugger and LeakCanary find them.",
+              "signOffGate": "Fix the leak in a Swift view controller whose closure-based timer captures self strongly, and in an Android screen registered with a singleton listener that is never removed; prove each fix with a memory graph or a LeakCanary trace.",
+              "misconception": "ARC and garbage collection make leaks impossible. ARC cannot free reference cycles, and a garbage collector cannot free objects that a live singleton still references.",
+              "realWorldExample": "Square's open-source LeakCanary detects leaked Activities and Fragments automatically and prints the reference chain, and Xcode's Memory Graph Debugger flags leaked objects in its navigator.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.4.2.automotive-tv-surfaces"
+                "topic.1.1.app-lifecycle-process-death",
+                "topic.1.2.structured-concurrency-on-mobile"
               ]
             },
             {
-              "topicId": "topic.4.2.location-aware-features",
-              "title": "Location-Aware Features",
-              "understandSpec": "how location-Aware Features works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 65,
-              "epistemicType": "mechanistic-systems",
+              "topicId": "topic.4.2.image-memory-and-downsampling",
+              "title": "Image Memory: Decoded Size, Downsampling and Caches",
+              "understandSpec": "Why an image's memory cost is its decoded size (width times height times bytes per pixel), not its file size, how to downsample to the display size during decode, and how image libraries' memory and disk caches trade hit rate against memory pressure.",
+              "signOffGate": "Compute the decoded memory of a 4000 x 3000 photo at 4 bytes per pixel and of the same photo downsampled to a 400 x 300 thumbnail, then work out how many full-size decodes fit before a 512 MB memory limit.",
+              "misconception": "A 2 MB JPEG uses 2 MB of memory. Once decoded, a 12-megapixel photo occupies about 48 MB however well it compressed on disk.",
+              "realWorldExample": "Glide and Coil on Android and ImageIO's thumbnail APIs on iOS downsample during decode, and photo grids that decode full-resolution images are a common cause of out-of-memory crashes and jetsam kills.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.4.2.background-audio-media-sessions"
+                "topic.4.2.memory-limits-leaks-and-retain-cycles"
               ]
             }
           ]
@@ -645,61 +608,269 @@
         {
           "clusterNumber": 3,
           "code": "4.3",
-          "title": "Production Case Studies",
-          "description": "Production Case Studies within Advanced Mobile: core mechanisms, failure modes, and trade-offs.",
+          "title": "Startup Time and App Size",
+          "description": "Measures and shortens the path from tap to first frame, shrinks what users must download, and watches both in field data segmented by device and version.",
           "topics": [
             {
-              "topicId": "topic.4.3.banking-app-offline-mode",
-              "title": "Banking App Offline Mode",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for banking App Offline Mode",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 50,
+              "topicId": "topic.4.3.cold-warm-and-hot-start",
+              "title": "Cold, Warm and Hot Start",
+              "understandSpec": "What happens between tap and first frame on a cold start (process creation, runtime and dynamic library loading, Application or AppDelegate setup, first screen layout), how it differs from warm and hot starts, and the usual fixes: lazy SDK initialisation, Baseline Profiles and fewer dynamic frameworks.",
+              "signOffGate": "Read a startup trace where Application.onCreate initialises six SDKs synchronously and the first screen waits on a network call; reorder the work, defer what the first frame does not need, and estimate the new time to initial display.",
+              "misconception": "Startup time is dominated by the app's own code. Dynamic library loading, class loading and third-party SDK initialisation can take as long as the app's own setup.",
+              "realWorldExample": "Android vitals flags cold starts of 5 seconds or more as excessive, and Google reports that Baseline Profiles improve code execution speed by around 30% from the first launch.",
+              "estimatedMinutes": 35,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.2.main-thread-anrs-and-watchdog"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.app-size-bundles-and-shrinking",
+              "title": "App Size: App Bundles, Thinning and Shrinking",
+              "understandSpec": "Why download size affects install conversion, how Android App Bundles and iOS app thinning deliver only the code and resources a device needs, how R8 shrinks and obfuscates code, and the usual size culprits: bundled SDKs, uncompressed media and native libraries for every ABI.",
+              "signOffGate": "Analyse an APK or IPA size report dominated by native libraries for four ABIs and a 40 MB video asset; propose a plan using App Bundles, asset packs or on-demand resources and R8, and estimate the new download size.",
+              "misconception": "App size only matters for device storage. Larger downloads reduce install conversion, especially on metered data, and cellular download limits can block an install outright.",
+              "realWorldExample": "Google Play has required Android App Bundles for new apps since August 2021, and Google has published analyses showing install conversion falling as APK size grows.",
+              "estimatedMinutes": 25,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.3.cold-warm-and-hot-start"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.field-performance-monitoring",
+              "title": "Measuring Performance in the Field: Android Vitals and MetricKit",
+              "understandSpec": "Why lab profiling on a flagship phone misses what users experience, how Android vitals, MetricKit and APM SDKs collect startup, hang, crash and energy data from real devices, and how segmenting by device class, OS version and app version exposes regressions.",
+              "signOffGate": "Given field data where cold-start p90 rose from 2.1 s to 3.4 s only on Android 12 devices with under 4 GB of RAM after release 5.8, form a hypothesis, list the traces you would collect, and decide whether to halt the rollout.",
+              "misconception": "If the app is fast on my test phone, it is fast for users. Real populations skew toward older, low-memory devices on poor networks, and p90 and p99 tails reveal what averages hide.",
+              "realWorldExample": "Apple's MetricKit delivers daily aggregated launch, hang and energy diagnostics to the app, and Firebase Performance Monitoring and Sentry provide cross-platform field traces.",
+              "estimatedMinutes": 25,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.3.cold-warm-and-hot-start",
+                "topic.1.2.frame-rendering-jank"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 5,
+      "title": "Security, Release Engineering and Cross-Platform Choices",
+      "description": "Ends with shipping and owning an app for years: protecting secrets on hostile devices, releasing without the ability to roll back, and choosing a cross-platform strategy deliberately.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "5.1",
+          "title": "Mobile Security",
+          "description": "Protects secrets with hardware-backed storage, pins server identity carefully, assumes the binary will be reverse-engineered, and requests permissions in a way users accept.",
+          "topics": [
+            {
+              "topicId": "topic.5.1.keychain-and-keystore",
+              "title": "Keychain and Keystore: Protecting Secrets on the Device",
+              "understandSpec": "How the iOS Keychain and Android Keystore protect secrets and keys with hardware (Secure Enclave, TEE or StrongBox), how access-control settings such as 'when unlocked' and biometric binding work, why keys can be non-exportable, and why plain preferences or UserDefaults must never hold tokens.",
+              "signOffGate": "Store a refresh token so it is unreadable on a stolen, locked device and gate a payment confirmation behind biometrics; choose the Keychain accessibility class and Keystore key parameters, and say what happens after biometric re-enrolment.",
+              "misconception": "Encrypting data with a key stored inside the app is secure. A key in the binary or preferences can be extracted; hardware-backed, non-exportable keys are what prevent copying.",
+              "realWorldExample": "Android Keystore keys that require biometric authentication are by default invalidated when a new fingerprint is enrolled, a behaviour banking apps rely on to stop a newly added finger approving payments.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.2.file-storage-media-caching"
+              ]
+            },
+            {
+              "topicId": "topic.5.1.certificate-pinning",
+              "title": "Certificate Pinning and Its Failure Modes",
+              "understandSpec": "How pinning restricts which certificates or public keys an app trusts for its API beyond the system CA store, why pinning SPKI hashes with backup pins is safer than pinning a leaf certificate, and how a botched rotation can lock every installed version out of the server.",
+              "signOffGate": "Write an Android Network Security Config or OkHttp CertificatePinner setup with a primary and a backup SPKI pin and an expiration date, then plan a certificate rotation that never breaks users on a two-year-old app version.",
+              "misconception": "Pinning stops anyone inspecting the app's traffic. On a rooted or jailbroken device the owner can patch pinning out with tools like Frida; pinning defends against rogue CAs and network attackers, not the device owner.",
+              "realWorldExample": "Android's Network Security Config supports pin-set expiration to limit rotation outages, and Android's security guidance now recommends against certificate pinning for most apps because of that risk.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.1.timeouts-retries-and-idempotency"
+              ]
+            },
+            {
+              "topicId": "topic.5.1.reverse-engineering-and-app-attestation",
+              "title": "Reverse Engineering, Secrets in the Binary and App Attestation",
+              "understandSpec": "Why anything shipped in an app binary (API keys, endpoints, feature logic) can be extracted with tools such as jadx or class-dump, what obfuscation does and does not buy, and how Play Integrity and App Attest let a server check that requests come from a genuine, unmodified app.",
+              "signOffGate": "Decompile a sample APK with jadx and recover a hard-coded API key; then redesign the flow so the secret stays on the server and the server verifies a Play Integrity or App Attest token before honouring the request.",
+              "misconception": "Obfuscation or hiding keys in native code keeps secrets safe. It only raises effort; a determined attacker extracts them with a disassembler or by reading memory at runtime.",
+              "realWorldExample": "Security researchers repeatedly find cloud and payment API keys hard-coded in popular apps; Google replaced the SafetyNet Attestation API with the Play Integrity API, and Apple offers DeviceCheck and App Attest.",
+              "estimatedMinutes": 30,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.2.location-aware-features"
+                "topic.5.1.keychain-and-keystore"
               ]
             },
             {
-              "topicId": "topic.4.3.photo-upload-at-scale",
-              "title": "Photo Upload at Scale",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for photo Upload at Scale",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 60,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.4.3.banking-app-offline-mode"
-              ]
-            },
-            {
-              "topicId": "topic.4.3.real-time-chat-on-mobile",
-              "title": "Real-Time Chat on Mobile",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for real-Time Chat on Mobile",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 60,
+              "topicId": "topic.5.1.privacy-permission-ux",
+              "title": "Runtime Permissions, Privacy Manifests and Tracking Consent",
+              "understandSpec": "How runtime permissions work on each platform (ask in context; on iOS a denial means the prompt cannot be shown again; Android's repeated-denial rule and one-time permissions), App Tracking Transparency, privacy manifests and nutrition labels, and how features should degrade when access is denied.",
+              "signOffGate": "Design the permission flow for a photo-sharing app that needs the camera, the photo library with limited access, and notifications; specify when each prompt appears, what the app does after denial, and how it guides users to Settings.",
+              "misconception": "Ask for every permission at first launch to get it over with. Out-of-context prompts get denied, and once a user denies an iOS prompt the system dialog cannot be shown again.",
+              "realWorldExample": "App Tracking Transparency in iOS 14.5 required opt-in for cross-app tracking and was widely reported to have cut Meta's ad revenue; Apple began requiring privacy manifests for apps using certain APIs in 2024.",
+              "estimatedMinutes": 30,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.3.photo-upload-at-scale"
+                "topic.2.3.screen-reader-semantics"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "5.2",
+          "title": "Release Engineering",
+          "description": "Signs and submits builds, rolls them out in stages, symbolicates crashes, controls features remotely, and keeps APIs working for the long tail of old app versions.",
+          "topics": [
+            {
+              "topicId": "topic.5.2.code-signing-and-store-review",
+              "title": "Code Signing, Provisioning and Store Review",
+              "understandSpec": "How iOS certificates, provisioning profiles and entitlements and Android signing keys prove an update comes from the same developer, why Play App Signing separates the upload key from the app signing key, and how review rules against downloading executable code limit what can change without a release.",
+              "signOffGate": "Lay out a CI signing setup for both platforms (where keys live, who can sign, how profiles are renewed), then decide which of four changes can ship without store review: copy text, a Swift bug fix, a React Native JS fix, a new payment flow.",
+              "misconception": "Losing the Android signing key just means re-signing with a new one. Before Play App Signing a lost key meant the app could never be updated under the same listing; Play App Signing makes the upload key replaceable.",
+              "realWorldExample": "fastlane's match popularised storing iOS signing identities in an encrypted shared repository, and App Store guideline 2.5.2 forbids downloading code that changes app behaviour, while interpreted JavaScript updates are allowed within limits.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": []
+            },
+            {
+              "topicId": "topic.5.2.staged-rollouts",
+              "title": "Staged Rollouts and Phased Releases",
+              "understandSpec": "Why a mobile release cannot be rolled back once installed, how Google Play staged rollouts and App Store phased release limit the blast radius, which health metrics gate each step, and how halting a rollout differs from fixing forward with a new build.",
+              "signOffGate": "Write the rollout plan for a release that touches payments: percentages, days, the crash-free and ANR thresholds that halt it, and the steps when a crash appears at 5% on Android and on iOS, given neither store can revert installed apps.",
+              "misconception": "If a release is bad, roll back to the previous version. Stores cannot uninstall an update; you halt the rollout and ship a new build with a higher version number.",
+              "realWorldExample": "Apple's phased release spreads automatic updates over seven days at 1%, 2%, 5%, 10%, 20%, 50% and 100% while users can still update manually, and Play Console lets teams halt and resume staged rollouts.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.5.2.code-signing-and-store-review"
               ]
             },
             {
-              "topicId": "topic.4.3.super-app-modularity",
-              "title": "Super-App Modularity",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for super-App Modularity",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 50,
+              "topicId": "topic.5.2.crash-reporting-symbolication",
+              "title": "Crash Reporting and Symbolication",
+              "understandSpec": "How crash reporters capture a stack trace at the moment of failure, why release builds produce raw addresses or obfuscated names, how dSYM files and R8 mapping files map them back to source, and how to group, rank and triage crashes by affected users.",
+              "signOffGate": "Symbolicate an iOS crash report with unsymbolicated frames and an Android stack trace with names like a.b.c() using the right dSYM and mapping.txt, identify the faulting line, and explain how a missing upload left them unreadable.",
+              "misconception": "The crash with the most events matters most. One device in a crash loop can dominate event counts; rank by affected users and by sessions on critical flows.",
+              "realWorldExample": "Firebase Crashlytics and Sentry both need each build's dSYMs and R8 mapping files uploaded, and Apple's deprecation of bitcode in Xcode 14 removed the step of downloading recompiled dSYMs from App Store Connect.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.5.2.code-signing-and-store-review"
+              ]
+            },
+            {
+              "topicId": "topic.5.2.feature-flags-on-mobile",
+              "title": "Feature Flags, Remote Config and Kill Switches",
+              "understandSpec": "How remote flags separate shipping code from enabling features, why mobile flags need safe defaults for first launch and offline use, how kill switches disable a broken feature without a release, and the cleanup debt flags create when old app versions live for years.",
+              "signOffGate": "Design the flag for a new checkout flow: default value, fetch timing, caching, targeting by app version and the kill-switch path; then state what a user on an 18-month-old version sees when the flag is deleted.",
+              "misconception": "A flag can be deleted as soon as its feature reaches 100%. Old app versions still read it, so removing or renaming it changes behaviour for everyone who has not updated.",
+              "realWorldExample": "Firebase Remote Config, LaunchDarkly and Statsig are common mobile flag services, and Uber open-sourced Piranha to delete stale feature-flag code automatically.",
+              "estimatedMinutes": 25,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.4.3.real-time-chat-on-mobile"
+                "topic.5.2.staged-rollouts"
+              ]
+            },
+            {
+              "topicId": "topic.5.2.version-skew-and-forced-upgrades",
+              "title": "Old App Versions, API Compatibility and Forced Upgrades",
+              "understandSpec": "Why a mobile backend serves many app versions at once for years, how to evolve APIs without breaking clients that cannot be updated (additive changes, tolerant parsing, versioned endpoints), and when a minimum-version check and forced upgrade are justified.",
+              "signOffGate": "A backend team wants to rename a JSON field used by app versions from the last three years; design a migration that keeps old clients working, and specify the minimum-version endpoint, soft and hard upgrade prompts, and the metrics that gate the cut-off.",
+              "misconception": "Apps update automatically, so old versions disappear within weeks. Auto-update is often off or delayed, and a long tail of devices stays on old versions for months or years.",
+              "realWorldExample": "Google Play's In-App Updates API provides flexible and immediate update flows, and apps such as banking clients commonly enforce a server-driven minimum version after security fixes.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.5.2.feature-flags-on-mobile"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "5.3",
+          "title": "Cross-Platform Trade-offs",
+          "description": "Opens up how React Native and Flutter render, compares sharing logic with Kotlin Multiplatform, and turns the comparison into a decision for a specific product and team.",
+          "topics": [
+            {
+              "topicId": "topic.5.3.react-native-architecture",
+              "title": "React Native: JavaScript, Native Views and the New Architecture",
+              "understandSpec": "How React Native runs JavaScript on its own thread and renders real native views, why the old asynchronous JSON bridge added latency and serialisation cost, and how the New Architecture (JSI, the Fabric renderer, TurboModules) enables synchronous native calls and concurrent React features.",
+              "signOffGate": "Trace what happens between a tap on a React Native button and the native view update under the old bridge and under Fabric, find where a 60-item list with heavy JavaScript render logic drops frames, and propose a fix.",
+              "misconception": "React Native apps run inside a WebView. They render platform-native views driven by JavaScript; WebView-based apps are what Cordova and Capacitor produce.",
+              "realWorldExample": "Airbnb's 2018 'Sunsetting React Native' series explained its return to native, while Microsoft, Shopify and Discord use React Native widely; the New Architecture became the default in React Native 0.76.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.1.declarative-ui-model",
+                "topic.1.2.frame-rendering-jank"
+              ]
+            },
+            {
+              "topicId": "topic.5.3.flutter-rendering-model",
+              "title": "Flutter: Owning the Rendering Pipeline",
+              "understandSpec": "How Flutter draws every pixel with its own engine (Impeller, previously Skia) instead of platform widgets and compiles Dart ahead of time for release, and what that buys (consistent rendering, smooth animation) and costs (re-implementing platform look, text input and accessibility bridging, larger binaries).",
+              "signOffGate": "Compare how a Flutter app and a native app render a scrolling list and a text field, then decide which platform conventions (iOS edge-swipe back, Material You dynamic colour, system text selection) Flutter must re-implement and which come for free.",
+              "misconception": "Flutter apps use native widgets under the hood. They paint their own widget set onto a surface, so new platform UI styles do not appear in Flutter apps until the framework reproduces them.",
+              "realWorldExample": "Flutter made Impeller the default renderer on iOS to remove the shader-compilation jank seen with Skia, and Google Pay and Alibaba's Xianyu marketplace app are prominent Flutter apps.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.5.3.react-native-architecture"
+              ]
+            },
+            {
+              "topicId": "topic.5.3.kotlin-multiplatform-shared-logic",
+              "title": "Sharing Logic Without Sharing UI: Kotlin Multiplatform",
+              "understandSpec": "The middle path of sharing business logic, networking and storage in Kotlin Multiplatform while keeping native SwiftUI and Compose UIs, how expect and actual declarations reach platform APIs, and the costs: Swift interop quirks, build tooling and iOS developers needing Kotlin.",
+              "signOffGate": "Decide which layers of a banking app (validation rules, API client, database, view models, UI) belong in a KMP shared module, sketch the module structure, and name one Swift interop issue the iOS team will meet.",
+              "misconception": "Sharing code always halves the work. Shared modules add interop layers, build complexity and coordination, so the saving depends on how much logic is genuinely identical across platforms.",
+              "realWorldExample": "Netflix used Kotlin Multiplatform in its studio production apps, Cash App shares business logic with it, and JetBrains declared Kotlin Multiplatform stable in November 2023.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.5.3.flutter-rendering-model"
+              ]
+            },
+            {
+              "topicId": "topic.5.3.choosing-a-cross-platform-strategy",
+              "title": "Choosing Native, React Native, Flutter or KMP",
+              "understandSpec": "A decision framework for platform strategy weighing team skills, UI fidelity, performance-critical features, day-one access to new platform APIs, hiring, existing web code and long-term maintenance, and why the answer is often a hybrid rather than all-or-nothing.",
+              "signOffGate": "Recommend a platform strategy for a camera-heavy social app, an internal field-service app for 2,000 employees and a fintech with an existing React web team, and defend each recommendation against its strongest counter-argument.",
+              "misconception": "Cross-platform is always cheaper. Shared code saves on features, but platform-specific bugs, native modules and framework upgrades add costs that can erase the saving for UI-heavy apps.",
+              "realWorldExample": "Shopify announced in 2020 that its new mobile apps would be built with React Native, Airbnb moved back to native, and many large apps mix native shells with cross-platform screens.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.5.3.react-native-architecture",
+                "topic.5.3.flutter-rendering-model",
+                "topic.5.3.kotlin-multiplatform-shared-logic"
               ]
             }
           ]
         }
       ]
     }
-  ],
-  "totalEstimatedMinutes": 2220
+  ]
 }

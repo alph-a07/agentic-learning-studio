@@ -1,62 +1,75 @@
 {
-  "courseTitle": "Machine Learning Foundations Starter",
+  "courseTitle": "Machine Learning Foundations",
   "domainPack": "machine-learning-foundations",
+  "summary": "Linear models to neural networks, with honest evaluation and the habits that make models work on real data.",
+  "category": "data-and-ai",
+  "level": "intermediate",
+  "audience": "Students and engineers taking a first serious machine learning course who can code in Python and know basic calculus",
+  "outcomes": [
+    "Derive and implement linear and logistic regression trained by gradient descent from scratch",
+    "Diagnose underfitting and overfitting with learning curves, and choose a regulariser to fix it",
+    "Design an evaluation protocol with the right split, cross-validation scheme and metric, free of leakage",
+    "Choose between linear models, gradient-boosted trees, kernel methods and neural networks for a given dataset",
+    "Compute gradients through a small network by backpropagation and debug a training run that will not converge",
+    "Handle class imbalance, calibrate predicted probabilities and set decision thresholds from costs"
+  ],
+  "prerequisites": [
+    "Python and NumPy at the level of writing loops and array operations",
+    "Single-variable calculus (derivatives, chain rule) and basic linear algebra (vectors, matrix products)",
+    "Introductory probability: expectation, variance, conditional probability"
+  ],
+  "syllabusAlignment": "Maps to a first graduate or upper-level undergraduate ML course such as Stanford CS229 or Andrew Ng's Machine Learning Specialization; readings from Bishop, Pattern Recognition and Machine Learning (ch. 1-5, 7, 9, 12), Hastie, Tibshirani & Friedman, The Elements of Statistical Learning (ch. 2-4, 7, 9-10, 15), and Goodfellow, Bengio & Courville, Deep Learning (ch. 5-9).",
+  "totalEstimatedMinutes": 1515,
   "tiers": [
     {
       "tierNumber": 1,
-      "title": "Learning Basics",
-      "description": "Tier 1 of Machine Learning Foundations Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "The Learning Problem and Linear Models",
+      "description": "Frames learning as minimising expected loss from finite data, then builds the two models every later method generalises (linear and logistic regression) and the optimiser that trains almost all of them, gradient descent.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "1.1",
-          "title": "Supervised Learning",
-          "description": "Supervised Learning within Learning Basics: core mechanisms, failure modes, and trade-offs.",
+          "title": "What It Means to Learn from Data",
+          "description": "States the supervised learning setup (inputs, labels, hypothesis class, loss), separates training error from the error that matters, and insists on a baseline before any model is trusted.",
           "topics": [
             {
-              "topicId": "topic.1.1.linear-models-loss-functions",
-              "title": "Linear Models & Loss Functions",
-              "understandSpec": "the intuition, formal core, and boundary cases of linear Models & Loss Functions",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 30,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "topicId": "topic.1.1.the-learning-problem",
+              "title": "The Learning Problem: Data, Hypotheses and Loss",
+              "understandSpec": "Supervised learning as choosing a function from a hypothesis class that maps inputs to labels with low expected loss on new data drawn from the same distribution; regression versus classification; and how unsupervised and reinforcement learning differ in what signal is available.",
+              "signOffGate": "For a spam filter, specify the input representation, label space, hypothesis class, loss function and the data distribution the model will face, and identify which of these choices a product change could silently invalidate.",
+              "misconception": "Machine learning discovers the true rule behind the data. It picks the best function within a chosen class under a chosen loss; a different class or loss gives a different 'rule' from the same data.",
+              "realWorldExample": "Tom Mitchell's definition (experience E, task T, performance P) frames early spam filtering: E is labelled mail, T is spam/ham classification, P is the error rate on future mail.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": []
             },
             {
-              "topicId": "topic.1.1.regularization-bias-variance",
-              "title": "Regularization & Bias-Variance",
-              "understandSpec": "the intuition, formal core, and boundary cases of regularization & Bias-Variance",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 35,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.1.1.linear-models-loss-functions"
-              ]
-            },
-            {
-              "topicId": "topic.1.1.logistic-regression-calibration",
-              "title": "Logistic Regression & Calibration",
-              "understandSpec": "the intuition, formal core, and boundary cases of logistic Regression & Calibration",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 35,
+              "topicId": "topic.1.1.empirical-risk-and-generalisation",
+              "title": "Empirical Risk, True Risk and Generalisation",
+              "understandSpec": "Empirical risk minimisation: training minimises average loss on the sample as a proxy for expected loss under the data distribution. The gap between them grows with model flexibility and shrinks with more data, and the i.i.d. assumption is what links the two.",
+              "signOffGate": "Fit polynomials of degree 1, 3 and 15 to 20 noisy points from a sine curve, compute training and held-out error for each, and explain with the ERM framing why the degree-15 fit has the lowest training error but not the lowest held-out error.",
+              "misconception": "A model with zero training error has learned the task. It may have memorised noise; only error on data it has not seen estimates the risk you care about.",
+              "realWorldExample": "Kaggle shows public leaderboard scores on part of the test set and ranks on a private part; teams that tuned heavily to the public leaderboard regularly fall many places on the private one.",
+              "estimatedMinutes": 30,
               "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.1.1.regularization-bias-variance"
+                "topic.1.1.the-learning-problem"
               ]
             },
             {
-              "topicId": "topic.1.1.decision-trees-ensembles",
-              "title": "Decision Trees & Ensembles",
-              "understandSpec": "the intuition, formal core, and boundary cases of decision Trees & Ensembles",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 30,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.1.1.baselines-and-inductive-bias",
+              "title": "Baselines and Inductive Bias",
+              "understandSpec": "Why every model encodes assumptions (smoothness, linearity, locality, translation invariance) that decide what it can learn from limited data, the no free lunch theorem as the formal version, and why a trivial baseline must be beaten before a model is worth discussing.",
+              "signOffGate": "For a churn dataset with 3% churners, compute the accuracy of always predicting 'no churn' and of a rule based on last-login date, then decide what a logistic regression must achieve to be worth deploying.",
+              "misconception": "A sufficiently powerful model needs no assumptions. With finite data some inductive bias is unavoidable, and no learner beats all others averaged over every possible problem (no free lunch).",
+              "realWorldExample": "Makridakis' M-competitions repeatedly found that simple forecasting baselines such as exponential smoothing were hard to beat; in M4 (2018) most pure ML entries did worse than a statistical benchmark combination.",
+              "estimatedMinutes": 20,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.1.1.logistic-regression-calibration"
+                "topic.1.1.empirical-risk-and-generalisation"
               ]
             }
           ]
@@ -64,55 +77,63 @@
         {
           "clusterNumber": 2,
           "code": "1.2",
-          "title": "Evaluation Discipline",
-          "description": "Evaluation Discipline within Learning Basics: core mechanisms, failure modes, and trade-offs.",
+          "title": "Linear and Logistic Regression",
+          "description": "Linear regression with squared loss and its closed-form solution, how the choice of loss encodes an assumption about noise, and logistic and softmax regression for classification trained with cross-entropy.",
           "topics": [
             {
-              "topicId": "topic.1.2.train-validation-test-splits",
-              "title": "Train/Validation/Test Splits",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind train/Validation/Test Splits",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 20,
-              "epistemicType": "empirical-causal",
+              "topicId": "topic.1.2.linear-regression-least-squares",
+              "title": "Linear Regression and the Normal Equations",
+              "understandSpec": "Modelling y = w^T x + b, minimising mean squared error, the closed-form solution w = (X^T X)^-1 X^T y as a projection onto the column space of X, and what happens when features are collinear and X^T X is singular or ill-conditioned.",
+              "signOffGate": "Implement least squares in NumPy with np.linalg.solve and with np.linalg.lstsq on a housing dataset, add a duplicated feature, and explain why solve fails or becomes unstable while lstsq still returns an answer.",
+              "misconception": "Linear regression can only fit straight lines. It is linear in the parameters; polynomial, interaction and spline features let it fit curves while keeping the same closed-form solution.",
+              "realWorldExample": "Linear models remain the default for interpretable pricing and forecasting, such as hedonic house-price models in real estate and demand elasticity models in retail.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.1.empirical-risk-and-generalisation"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.loss-functions-and-noise-models",
+              "title": "Loss Functions as Noise Assumptions: Squared, Absolute and Huber",
+              "understandSpec": "Minimising squared loss is maximum likelihood under Gaussian noise and estimates the conditional mean; absolute loss corresponds to Laplace noise and estimates the conditional median; Huber loss is quadratic near zero and linear in the tails, so outliers pull less.",
+              "signOffGate": "Fit a line to data containing three gross outliers using squared, absolute and Huber loss; plot the three fits, and explain which you would use to predict delivery times where a few orders are lost for days.",
+              "misconception": "The loss function is just a scoring detail you can swap freely. It decides which statistic of y|x you estimate (mean, median, quantile) and how much outliers dominate the fit.",
+              "realWorldExample": "Amazon Forecast returns P10, P50 and P90 forecasts trained with quantile (pinball) loss, because inventory and staffing decisions need a quantile of demand, not its mean.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.1.1.decision-trees-ensembles"
+                "topic.1.2.linear-regression-least-squares"
               ]
             },
             {
-              "topicId": "topic.1.2.leakage-detection",
-              "title": "Leakage Detection",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind leakage Detection",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 30,
-              "epistemicType": "empirical-causal",
+              "topicId": "topic.1.2.logistic-regression-cross-entropy",
+              "title": "Logistic Regression and Cross-Entropy Loss",
+              "understandSpec": "Modelling P(y=1|x) = sigmoid(w^T x + b), why the Bernoulli negative log-likelihood (binary cross-entropy) is convex in w while squared loss on a sigmoid is not, the gradient (p - y)x, and why weights diverge on linearly separable data without regularisation.",
+              "signOffGate": "Trace one gradient step by hand for w=[0.5, -1], b=0, x=[2, 1], y=1, learning rate 0.1; then explain what happens to ||w|| if the training set is perfectly separable and no penalty is used.",
+              "misconception": "Logistic regression is a regression method because of its name. It is a linear classifier whose output is a probability; the decision boundary w^T x + b = 0 is a hyperplane.",
+              "realWorldExample": "Credit scorecards in banking are mostly logistic regressions, partly because regulators expect each feature's contribution to a decision to be explainable; scikit-learn's LogisticRegression applies L2 regularisation by default.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.1.2.train-validation-test-splits"
+                "topic.1.2.loss-functions-and-noise-models"
               ]
             },
             {
-              "topicId": "topic.1.2.metric-selection-under-class-imbalance",
-              "title": "Metric Selection Under Class Imbalance",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind metric Selection Under Class Imbalance",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 40,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "topicId": "topic.1.2.softmax-multiclass",
+              "title": "Softmax Regression for Multiple Classes",
+              "understandSpec": "Extending logistic regression to K classes with softmax over K linear scores, categorical cross-entropy, the log-sum-exp trick for numerical stability, and why framework losses take raw logits rather than probabilities.",
+              "signOffGate": "Implement a numerically stable softmax and cross-entropy in NumPy, show that the naive version overflows for logits [1000, 1001, 1002], and find the bug in PyTorch code that applies softmax before nn.CrossEntropyLoss.",
+              "misconception": "You should apply softmax in the model and then pass probabilities to the loss. PyTorch's CrossEntropyLoss already applies log-softmax; feeding it probabilities computes a different, poorly scaled loss.",
+              "realWorldExample": "The final layer of virtually every image classifier, from LeNet to ResNet, and the next-token prediction of language models, is a softmax over class or vocabulary logits trained with cross-entropy.",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.1.2.leakage-detection"
-              ]
-            },
-            {
-              "topicId": "topic.1.2.cross-validation-schemes",
-              "title": "Cross-Validation Schemes",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind cross-Validation Schemes",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 20,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "step-through-execution-tracer",
-              "prerequisiteTopicIds": [
-                "topic.1.2.metric-selection-under-class-imbalance"
+                "topic.1.2.logistic-regression-cross-entropy"
               ]
             }
           ]
@@ -120,39 +141,45 @@
         {
           "clusterNumber": 3,
           "code": "1.3",
-          "title": "Optimization Basics",
-          "description": "Optimization Basics within Learning Basics: core mechanisms, failure modes, and trade-offs.",
+          "title": "Gradient Descent and Its Variants",
+          "description": "Optimises a differentiable loss by stepping against the gradient, analyses how the learning rate and curvature decide convergence, and introduces the stochastic and mini-batch versions used at scale.",
           "topics": [
             {
               "topicId": "topic.1.3.gradient-descent-mechanics",
               "title": "Gradient Descent Mechanics",
-              "understandSpec": "the intuition, formal core, and boundary cases of gradient Descent Mechanics",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "understandSpec": "The update w <- w - eta * grad L(w), why the negative gradient is the direction of steepest local decrease, full-batch gradient descent on a convex loss, and stopping criteria based on gradient norm or validation loss.",
+              "signOffGate": "For L(w) = (w - 3)^2 starting at w=0 with eta=0.1, trace five iterations by hand, compute the error after each step, and derive the per-step contraction factor |1 - 2 eta|.",
+              "misconception": "Gradient descent always finds the global minimum. It is guaranteed to approach a global minimum only for convex losses with a suitable step size; otherwise it finds a stationary point that depends on the start.",
+              "realWorldExample": "Every deep learning framework (PyTorch, JAX, TensorFlow) trains models by variants of this update; optimizer.step() in PyTorch applies exactly w <- w - eta * grad for plain SGD.",
               "estimatedMinutes": 30,
               "epistemicType": "formal-math",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.1.2.cross-validation-schemes"
+                "topic.1.2.linear-regression-least-squares"
               ]
             },
             {
               "topicId": "topic.1.3.learning-rates-convergence",
-              "title": "Learning Rates & Convergence",
-              "understandSpec": "the intuition, formal core, and boundary cases of learning Rates & Convergence",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 25,
+              "title": "Learning Rates and Convergence",
+              "understandSpec": "How the step size interacts with curvature: on a quadratic with largest Hessian eigenvalue L, gradient descent converges only if eta < 2/L, oscillates near that bound and diverges above it; too small a step wastes compute. Includes learning rate range tests.",
+              "signOffGate": "On f(x, y) = x^2 + 10 y^2, find the largest stable learning rate, run gradient descent with eta = 0.05, 0.09 and 0.11, and explain the zig-zag and divergence you observe in terms of the two eigenvalues.",
+              "misconception": "If training diverges, the model or data is broken. A learning rate too large for the sharpest direction of the loss is the most common cause, and lowering it is the first thing to try.",
+              "realWorldExample": "Leslie Smith's learning rate range test, popularised by fast.ai's lr_find, sweeps eta upwards during a short run and picks a value just below where the loss starts to blow up.",
+              "estimatedMinutes": 30,
               "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
                 "topic.1.3.gradient-descent-mechanics"
               ]
             },
             {
               "topicId": "topic.1.3.stochastic-gradients-batching",
-              "title": "Stochastic Gradients & Batching",
-              "understandSpec": "the intuition, formal core, and boundary cases of stochastic Gradients & Batching",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 45,
+              "title": "Stochastic and Mini-Batch Gradient Descent",
+              "understandSpec": "Replacing the full gradient with an unbiased estimate from a mini-batch, the variance of that estimate falling as 1/B, why SGD needs a decaying learning rate to converge, the noise as a mild regulariser, and the linear scaling rule for large batches.",
+              "signOffGate": "Train logistic regression with batch sizes 1, 32 and full-batch for the same number of epochs; plot loss against epochs and against wall-clock time, and explain why the winner differs between the two plots.",
+              "misconception": "Larger batches are always better because the gradient is more accurate. Past a critical batch size, extra samples barely reduce gradient noise per step, so compute is wasted, and generalisation can suffer without retuning.",
+              "realWorldExample": "Goyal et al. (2017) trained ResNet-50 on ImageNet in one hour with a batch of 8,192 by scaling the learning rate linearly with batch size and adding a warmup period.",
+              "estimatedMinutes": 30,
               "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
@@ -160,15 +187,17 @@
               ]
             },
             {
-              "topicId": "topic.1.3.loss-landscapes-saddle-points",
-              "title": "Loss Landscapes & Saddle Points",
-              "understandSpec": "the intuition, formal core, and boundary cases of loss Landscapes & Saddle Points",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 35,
+              "topicId": "topic.1.3.feature-scaling-and-conditioning",
+              "title": "Feature Scaling and Ill-Conditioned Losses",
+              "understandSpec": "Why features on very different scales stretch the loss surface into a narrow valley (high condition number), forcing a tiny learning rate and slow zig-zag progress, and how standardisation or normalisation fixes it. Also why scaling leaves tree models unaffected.",
+              "signOffGate": "Train gradient descent on house price using raw square footage (hundreds to thousands) and bedrooms (1-6), count iterations to converge, then standardise both features and compare; fit the scaler on the training split only.",
+              "misconception": "Feature scaling changes what the model can learn. For linear models it only reparametrises the problem; it changes optimisation speed and the effect of regularisation, not the set of representable functions.",
+              "realWorldExample": "scikit-learn's documentation warns that SVMs, k-NN and penalised linear models are sensitive to feature scale, and its examples wrap StandardScaler and the estimator in one Pipeline for this reason.",
+              "estimatedMinutes": 25,
               "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.1.3.stochastic-gradients-batching"
+                "topic.1.3.learning-rates-convergence"
               ]
             }
           ]
@@ -177,61 +206,70 @@
     },
     {
       "tierNumber": 2,
-      "title": "Neural Models",
-      "description": "Tier 2 of Machine Learning Foundations Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Generalisation and Honest Evaluation",
+      "description": "Explains why models fail on new data and how to control it with regularisation, then builds the evaluation discipline (splits, cross-validation, leakage checks, metrics) that decides whether any reported number can be believed.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "2.1",
-          "title": "Neural Networks",
-          "description": "Neural Networks within Neural Models: core mechanisms, failure modes, and trade-offs.",
+          "title": "Bias, Variance and Regularisation",
+          "description": "Decomposes error into bias, variance and noise, relates both to model capacity, and introduces the main regularisers (ridge, lasso, early stopping) as ways to trade a little bias for a lot less variance.",
           "topics": [
             {
-              "topicId": "topic.2.1.perceptrons-to-mlps",
-              "title": "Perceptrons to MLPs",
-              "understandSpec": "the intuition, formal core, and boundary cases of perceptrons to MLPs",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 45,
+              "topicId": "topic.2.1.overfitting-and-model-capacity",
+              "title": "Overfitting, Underfitting and Model Capacity",
+              "understandSpec": "How training and validation error move as model capacity grows: both high when underfitting, a widening gap when overfitting, and the role of dataset size. Notes the double descent phenomenon in heavily over-parameterised models as a caveat to the classic U-curve.",
+              "signOffGate": "Given training/validation errors of 0.30/0.31, 0.05/0.28 and 0.18/0.19 for three models, classify each as underfitting, overfitting or reasonable, and name one action for each that would most likely help.",
+              "misconception": "More parameters always means more overfitting. Regularisation, data size and training procedure matter as much as parameter count, and very large networks can generalise well past the interpolation point (double descent).",
+              "realWorldExample": "Belkin et al. (2019) documented double descent in neural networks and random features, prompting textbooks to qualify the classic bias-variance U-curve.",
+              "estimatedMinutes": 25,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.1.empirical-risk-and-generalisation"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.bias-variance-decomposition",
+              "title": "The Bias-Variance Decomposition",
+              "understandSpec": "For squared loss, expected test error = bias^2 + variance + irreducible noise, where expectation is over training sets. High-bias models are wrong in the same way on every training set; high-variance models are wrong differently each time.",
+              "signOffGate": "Train 200 degree-1 and 200 degree-12 polynomials on fresh samples of 30 points from the same curve, estimate bias^2 and variance at x = 0.5 for each, and confirm they add up with the noise to the measured test error.",
+              "misconception": "Bias and variance are properties of a single fitted model. They are properties of the learning procedure across hypothetical training sets; one fitted model has neither, only an error.",
+              "realWorldExample": "Random forests reduce variance by averaging many high-variance trees, while boosting reduces bias by adding weak learners; the decomposition explains why both work from opposite directions.",
+              "estimatedMinutes": 30,
               "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.1.3.loss-landscapes-saddle-points"
+                "topic.2.1.overfitting-and-model-capacity"
               ]
             },
             {
-              "topicId": "topic.2.1.backpropagation-by-hand",
-              "title": "Backpropagation by Hand",
-              "understandSpec": "the intuition, formal core, and boundary cases of backpropagation by Hand",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 50,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.2.1.perceptrons-to-mlps"
-              ]
-            },
-            {
-              "topicId": "topic.2.1.activation-functions-initialization",
-              "title": "Activation Functions & Initialization",
-              "understandSpec": "the intuition, formal core, and boundary cases of activation Functions & Initialization",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 45,
+              "topicId": "topic.2.1.ridge-and-lasso",
+              "title": "Ridge (L2) and Lasso (L1) Regularisation",
+              "understandSpec": "Adding lambda ||w||^2 shrinks all weights smoothly and gives the closed form (X^T X + lambda I)^-1 X^T y; adding lambda ||w||_1 drives some weights exactly to zero because the L1 ball has corners. Elastic net combines both for correlated features.",
+              "signOffGate": "Fit ridge and lasso on a dataset with 50 features of which 5 matter, sweep lambda across six orders of magnitude, plot coefficient paths, and explain from the constraint geometry why only lasso produces exact zeros.",
+              "misconception": "Regularisation just makes weights small, so its strength does not matter much. Lambda sets the bias-variance trade-off and must be tuned on validation data; and penalties are unfair across features unless inputs are standardised.",
+              "realWorldExample": "Tibshirani introduced the lasso in 1996; L1-penalised logistic regression is widely used in genomics, where there are many more candidate genes than patients and a sparse model is needed.",
+              "estimatedMinutes": 35,
               "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.2.1.backpropagation-by-hand"
+                "topic.2.1.bias-variance-decomposition",
+                "topic.1.3.feature-scaling-and-conditioning"
               ]
             },
             {
-              "topicId": "topic.2.1.vanishing-exploding-gradients",
-              "title": "Vanishing & Exploding Gradients",
-              "understandSpec": "the intuition, formal core, and boundary cases of vanishing & Exploding Gradients",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 45,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.2.1.early-stopping-and-validation-curves",
+              "title": "Early Stopping and Validation Curves",
+              "understandSpec": "Monitoring validation loss during training and keeping the best checkpoint, why early stopping acts like L2 regularisation for gradient descent on linear models, and how validation curves over a hyperparameter locate the sweet spot.",
+              "signOffGate": "Train a small network with a patience-10 early-stopping callback, plot training and validation loss, report the epoch chosen, and explain why reporting that validation score as the final result is optimistic.",
+              "misconception": "Early stopping is a hack for when you run out of time. It is a regulariser with a tunable strength (the stopping epoch), and for linear least squares it approximates ridge regression.",
+              "realWorldExample": "Keras' EarlyStopping callback with restore_best_weights and XGBoost's early_stopping_rounds are standard defaults in production training scripts.",
+              "estimatedMinutes": 20,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.2.1.activation-functions-initialization"
+                "topic.2.1.ridge-and-lasso"
               ]
             }
           ]
@@ -239,55 +277,63 @@
         {
           "clusterNumber": 2,
           "code": "2.2",
-          "title": "Training Deep Networks",
-          "description": "Training Deep Networks within Neural Models: core mechanisms, failure modes, and trade-offs.",
+          "title": "Splits, Cross-Validation and Leakage",
+          "description": "How to carve data so the test score estimates real-world performance: train/validation/test roles, cross-validation schemes that respect groups and time, hyperparameter search, and the many ways information leaks from test into training.",
           "topics": [
             {
-              "topicId": "topic.2.2.adam-learning-rate-schedules",
-              "title": "Adam & Learning Rate Schedules",
-              "understandSpec": "the idiomatic pattern for adam & Learning Rate Schedules, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 40,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
+              "topicId": "topic.2.2.train-validation-test-splits",
+              "title": "Train, Validation and Test Splits",
+              "understandSpec": "The training set fits parameters, the validation set chooses hyperparameters and models, and the test set is touched once for a final estimate. Reusing the test set for decisions turns it into a validation set and biases the estimate upwards.",
+              "signOffGate": "A team tried 40 model variants and picked the best by test accuracy, reporting 91%. Explain why 91% is optimistic, estimate what went wrong, and redesign the protocol with a fresh held-out set.",
+              "misconception": "Randomly splitting the data is always correct. If rows share users, patients or time, a random split puts near-duplicates on both sides and overstates performance.",
+              "realWorldExample": "Recht et al. (2019) built a new ImageNet test set following the original process and found accuracy drops of roughly 11-14 points across models, though model rankings were largely preserved.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.2.1.vanishing-exploding-gradients"
+                "topic.2.1.overfitting-and-model-capacity"
               ]
             },
             {
-              "topicId": "topic.2.2.batch-normalization-residual-connections",
-              "title": "Batch Normalization & Residual Connections",
-              "understandSpec": "the idiomatic pattern for batch Normalization & Residual Connections, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 45,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
-              "prerequisiteTopicIds": [
-                "topic.2.2.adam-learning-rate-schedules"
-              ]
-            },
-            {
-              "topicId": "topic.2.2.dropout-weight-decay",
-              "title": "Dropout & Weight Decay",
-              "understandSpec": "the idiomatic pattern for dropout & Weight Decay, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 50,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
-              "prerequisiteTopicIds": [
-                "topic.2.2.batch-normalization-residual-connections"
-              ]
-            },
-            {
-              "topicId": "topic.2.2.mixed-precision-training",
-              "title": "Mixed Precision Training",
-              "understandSpec": "the idiomatic pattern for mixed Precision Training, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "topicId": "topic.2.2.cross-validation-schemes",
+              "title": "Cross-Validation: k-Fold, Stratified, Grouped and Time-Series",
+              "understandSpec": "k-fold cross-validation as a lower-variance estimate than a single split, stratification for imbalanced labels, GroupKFold when rows share an entity, forward-chaining splits for time series, and nested CV when tuning and evaluating together.",
+              "signOffGate": "On a dataset with several rows per patient, compare scores from KFold and GroupKFold in scikit-learn, explain the gap, then set up TimeSeriesSplit for a sales forecast and state why shuffled k-fold is invalid there.",
+              "misconception": "Cross-validation removes the need for a held-out test set. The CV score used to choose hyperparameters is itself optimistic; nested CV or a final untouched test set is needed for an unbiased estimate.",
+              "realWorldExample": "Medical imaging studies have reported inflated accuracy when scans from the same patient appeared in both training and test folds; patient-level grouping is now a standard reviewer check.",
               "estimatedMinutes": 30,
               "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.2.2.dropout-weight-decay"
+                "topic.2.2.train-validation-test-splits"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.leakage-detection",
+              "title": "Data Leakage and How to Detect It",
+              "understandSpec": "Target leakage (features that encode the label or are only known after it), train-test contamination (fitting scalers, imputers or feature selection on all data), and temporal leakage; and the warning signs: suspiciously high scores and a single dominant feature.",
+              "signOffGate": "Given a hospital readmission model with 0.97 AUC whose top feature is 'discharge_billing_code', diagnose the leakage, list two other plausible leaks in the pipeline, and rewrite the feature set using only information available at prediction time.",
+              "misconception": "Leakage only happens when test labels end up in training. Preprocessing fitted on the full dataset, features computed after the prediction time and duplicated rows all leak without any label crossing over.",
+              "realWorldExample": "Kapoor and Narayanan (2023) surveyed leakage in ML-based science and found it affected hundreds of published papers across more than a dozen fields, often inflating claimed performance substantially.",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.2.cross-validation-schemes"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.hyperparameter-search",
+              "title": "Hyperparameter Search: Grid, Random and Beyond",
+              "understandSpec": "Distinguishing parameters (learned) from hyperparameters (set before training), why random search beats grid search when only a few hyperparameters matter, log-scale sampling for learning rates and penalties, and early-termination methods such as successive halving.",
+              "signOffGate": "Tune a gradient-boosted model's learning rate, depth and number of trees with a 27-point grid and with 27 random samples on log scales; compare best validation scores and explain why random search covered the important axis better.",
+              "misconception": "A finer grid always finds better hyperparameters. Grids spend most trials repeating values of unimportant hyperparameters; random search tries a new value of every hyperparameter on each trial.",
+              "realWorldExample": "Bergstra and Bengio (2012) showed random search matched or beat grid search with far fewer trials; Optuna, Ray Tune and scikit-learn's HalvingRandomSearchCV build on the same ideas.",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.2.2.cross-validation-schemes"
               ]
             }
           ]
@@ -295,55 +341,49 @@
         {
           "clusterNumber": 3,
           "code": "2.3",
-          "title": "Representation Learning",
-          "description": "Representation Learning within Neural Models: core mechanisms, failure modes, and trade-offs.",
+          "title": "Choosing and Reading Metrics",
+          "description": "Translates predictions into numbers that match the decision: confusion-matrix metrics for classifiers, ranking metrics that survive class imbalance, and regression metrics with their hidden assumptions.",
           "topics": [
             {
-              "topicId": "topic.2.3.embeddings-geometry",
-              "title": "Embeddings Geometry",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind embeddings Geometry",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 45,
-              "epistemicType": "empirical-causal",
+              "topicId": "topic.2.3.confusion-matrix-precision-recall",
+              "title": "Confusion Matrix, Precision, Recall and F1",
+              "understandSpec": "The four cells of the confusion matrix, precision = TP/(TP+FP), recall = TP/(TP+FN), F1 as their harmonic mean, and why accuracy misleads under imbalance. Moving the threshold trades precision against recall.",
+              "signOffGate": "A fraud model flags 500 transactions, 120 of them fraud, out of 100,000 containing 200 frauds. Compute accuracy, precision, recall and F1, and state which number a fraud operations lead should watch.",
+              "misconception": "High accuracy means a good classifier. When 99.8% of cases are negative, predicting 'negative' always scores 99.8% accuracy and catches nothing.",
+              "realWorldExample": "Content moderation and fraud teams publish precision/recall targets per policy rather than accuracy, because the cost of a missed harmful post and a wrongly removed one differ sharply.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.2.2.mixed-precision-training"
+                "topic.1.1.baselines-and-inductive-bias"
               ]
             },
             {
-              "topicId": "topic.2.3.contrastive-learning-intuition",
-              "title": "Contrastive Learning Intuition",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind contrastive Learning Intuition",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 45,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "step-through-execution-tracer",
-              "prerequisiteTopicIds": [
-                "topic.2.3.embeddings-geometry"
-              ]
-            },
-            {
-              "topicId": "topic.2.3.self-supervised-pretext-tasks",
-              "title": "Self-Supervised Pretext Tasks",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind self-Supervised Pretext Tasks",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 45,
-              "epistemicType": "empirical-causal",
+              "topicId": "topic.2.3.roc-auc-vs-pr-auc",
+              "title": "ROC AUC versus Precision-Recall AUC",
+              "understandSpec": "The ROC curve plots TPR against FPR over all thresholds and its AUC equals the probability a random positive scores above a random negative; the PR curve plots precision against recall and is far more sensitive to performance on rare positives.",
+              "signOffGate": "For two models on a dataset with 0.5% positives, one with ROC AUC 0.95 and PR AUC 0.20 and another with 0.93 and 0.35, decide which to deploy for a manual review queue and justify it using the curves.",
+              "misconception": "ROC AUC of 0.95 means the model is excellent for a rare-event problem. With very few positives, a small FPR still produces many false positives per true one, which the PR curve exposes and ROC hides.",
+              "realWorldExample": "Davis and Goadrich (2006) and Saito and Rehmsmeier (2015) showed that PR curves are more informative than ROC on imbalanced data; fraud and medical screening benchmarks increasingly report PR AUC.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.2.3.contrastive-learning-intuition"
+                "topic.2.3.confusion-matrix-precision-recall"
               ]
             },
             {
-              "topicId": "topic.2.3.probing-representations",
-              "title": "Probing Representations",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind probing Representations",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 45,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "step-through-execution-tracer",
+              "topicId": "topic.2.3.regression-metrics",
+              "title": "Regression Metrics: MSE, MAE, R^2 and MAPE",
+              "understandSpec": "What each regression metric rewards: RMSE punishes large errors, MAE is robust and in original units, R^2 compares to predicting the mean, and MAPE blows up near zero and penalises over- and under-forecasts asymmetrically.",
+              "signOffGate": "For a demand forecast with some zero-sales days, compute RMSE, MAE and MAPE on a supplied set of predictions, explain why MAPE is undefined or huge, and pick the metric that matches an over-stock cost twice the stock-out cost.",
+              "misconception": "Negative R^2 is impossible. On held-out data R^2 is negative whenever the model predicts worse than the mean of the targets, which happens for badly overfit or misspecified models.",
+              "realWorldExample": "The M4 forecasting competition scored entries with sMAPE and MASE rather than plain MAPE, partly because MAPE is undefined for zero actuals and favours under-forecasting.",
+              "estimatedMinutes": 20,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.2.3.self-supervised-pretext-tasks"
+                "topic.1.2.loss-functions-and-noise-models"
               ]
             }
           ]
@@ -352,61 +392,71 @@
     },
     {
       "tierNumber": 3,
-      "title": "Generative & Modern ML",
-      "description": "Tier 3 of Machine Learning Foundations Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Classical Models: Trees, Kernels and Unsupervised Learning",
+      "description": "The non-neural workhorses: tree ensembles that dominate tabular data, margin-based and kernel methods, nearest neighbours, and the unsupervised tools (k-means, PCA) used for exploration and preprocessing.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "3.1",
-          "title": "Generative Models",
-          "description": "Generative Models within Generative & Modern ML: core mechanisms, failure modes, and trade-offs.",
+          "title": "Decision Trees and Ensembles",
+          "description": "Builds trees by greedy impurity reduction, then shows how averaging (bagging, random forests) and sequential error correction (gradient boosting) turn unstable trees into the strongest tabular models, and how to read their feature importances.",
           "topics": [
             {
-              "topicId": "topic.3.1.vaes-latent-spaces",
-              "title": "VAEs & Latent Spaces",
-              "understandSpec": "the intuition, formal core, and boundary cases of VAEs & Latent Spaces",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 40,
-              "epistemicType": "formal-math",
+              "topicId": "topic.3.1.decision-trees-and-impurity",
+              "title": "Decision Trees and Impurity-Based Splitting",
+              "understandSpec": "Growing a tree by choosing, at each node, the feature and threshold that most reduce Gini impurity or entropy; why greedy splitting is tractable but not optimal; how depth, minimum leaf size and pruning control variance; and axis-aligned boundaries as the key limitation.",
+              "signOffGate": "For a 10-row table of (outlook, humidity, wind) -> play, compute the Gini impurity reduction for each candidate root split, choose the root, and draw the depth-2 tree.",
+              "misconception": "Decision trees are stable and interpretable, so they are safe to deploy as-is. Small changes in data can change the root split and the whole tree; deep single trees have high variance.",
+              "realWorldExample": "CART (Breiman et al., 1984) and ID3/C4.5 (Quinlan) are the ancestors of every tree library; clinical decision rules such as triage flowcharts are often derived from shallow trees.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.1.overfitting-and-model-capacity"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.bagging-and-random-forests",
+              "title": "Bagging and Random Forests",
+              "understandSpec": "Bagging trains trees on bootstrap samples and averages them, cutting variance; random forests also sample a random subset of features at each split to decorrelate the trees. Out-of-bag error gives a free validation estimate.",
+              "signOffGate": "Train random forests with max_features = 1, sqrt(p) and p on the same data, compare out-of-bag error and average pairwise prediction correlation between trees, and explain why max_features = p is just bagging.",
+              "misconception": "Adding more trees to a random forest eventually causes overfitting. More trees only reduce variance of the average; the error plateaus but does not rise with tree count.",
+              "realWorldExample": "Microsoft's Kinect body-part recognition (Shotton et al., 2011) used randomised decision forests on depth-image features to run in real time on the Xbox 360.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.2.3.probing-representations"
+                "topic.3.1.decision-trees-and-impurity",
+                "topic.2.1.bias-variance-decomposition"
               ]
             },
             {
-              "topicId": "topic.3.1.gan-training-dynamics",
-              "title": "GAN Training Dynamics",
-              "understandSpec": "the intuition, formal core, and boundary cases of GAN Training Dynamics",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 50,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.3.1.gradient-boosting",
+              "title": "Gradient Boosting and XGBoost",
+              "understandSpec": "Boosting fits each new shallow tree to the negative gradient of the loss (residuals for squared loss), adding it with a small learning rate; how learning rate, number of trees, depth and subsampling interact, and why boosting can overfit while forests rarely do.",
+              "signOffGate": "Using LightGBM or XGBoost on a tabular dataset, tune learning rate and number of trees with early stopping, then show that halving the learning rate roughly doubles the trees needed for the same validation loss.",
+              "misconception": "Boosting and random forests are interchangeable tree ensembles. Forests average independent deep trees to reduce variance; boosting adds dependent shallow trees to reduce bias and needs early stopping.",
+              "realWorldExample": "The XGBoost paper (Chen and Guestrin, 2016) reports that 17 of the 29 winning Kaggle solutions published in 2015 used XGBoost; gradient-boosted trees remain the default baseline for tabular data.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.3.1.vaes-latent-spaces"
+                "topic.3.1.bagging-and-random-forests",
+                "topic.1.3.gradient-descent-mechanics"
               ]
             },
             {
-              "topicId": "topic.3.1.diffusion-models-intuition",
-              "title": "Diffusion Models Intuition",
-              "understandSpec": "the intuition, formal core, and boundary cases of diffusion Models Intuition",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 60,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "topicId": "topic.3.1.feature-importance-pitfalls",
+              "title": "Feature Importance: Impurity, Permutation and SHAP",
+              "understandSpec": "Impurity-based importance is biased towards high-cardinality and continuous features; permutation importance measures the drop in held-out score when a feature is shuffled but splits credit between correlated features; SHAP attributes individual predictions. None of them is causal.",
+              "signOffGate": "Add a random ID column to a dataset, train a random forest, and show it ranks highly by impurity importance but near zero by permutation importance on the validation set; then explain what happens to two perfectly correlated features.",
+              "misconception": "The most important feature is the one that causes the outcome. Importance measures how much the model relies on a feature; correlated proxies and leaked features can top the list without causing anything.",
+              "realWorldExample": "Strobl et al. (2007) showed the bias in random forest impurity importance, and scikit-learn's documentation now warns against it and recommends permutation importance on held-out data.",
+              "estimatedMinutes": 25,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.3.1.gan-training-dynamics"
-              ]
-            },
-            {
-              "topicId": "topic.3.1.autoregressive-language-models",
-              "title": "Autoregressive Language Models",
-              "understandSpec": "the intuition, formal core, and boundary cases of autoregressive Language Models",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 50,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.3.1.diffusion-models-intuition"
+                "topic.3.1.gradient-boosting"
               ]
             }
           ]
@@ -414,55 +464,51 @@
         {
           "clusterNumber": 2,
           "code": "3.2",
-          "title": "Transformers",
-          "description": "Transformers within Generative & Modern ML: core mechanisms, failure modes, and trade-offs.",
+          "title": "Neighbours, Margins and Kernels",
+          "description": "Instance-based learning with k-NN and why it breaks in high dimensions, the maximum-margin idea behind support vector machines, and the kernel trick that lets linear methods learn non-linear boundaries.",
           "topics": [
             {
-              "topicId": "topic.3.2.attention-mechanics",
-              "title": "Attention Mechanics",
-              "understandSpec": "how attention Mechanics works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 55,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.3.1.autoregressive-language-models"
-              ]
-            },
-            {
-              "topicId": "topic.3.2.positional-encoding",
-              "title": "Positional Encoding",
-              "understandSpec": "how positional Encoding works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 60,
-              "epistemicType": "mechanistic-systems",
+              "topicId": "topic.3.2.k-nearest-neighbours-curse-of-dimensionality",
+              "title": "k-Nearest Neighbours and the Curse of Dimensionality",
+              "understandSpec": "Predicting from the k closest training points, k as a bias-variance knob, the need for scaled features, and why in high dimensions distances concentrate so the nearest and farthest neighbours are almost equally far away.",
+              "signOffGate": "Sample 1,000 uniform points in d = 2, 10, 100 and 1,000 dimensions, compute the ratio of farthest to nearest distance from a query point, and explain what the trend means for k-NN accuracy.",
+              "misconception": "k-NN has no training, so it is cheap. Training is trivial but prediction must search all stored points, which is why production systems use approximate nearest-neighbour indexes.",
+              "realWorldExample": "Vector search in FAISS, HNSW-based databases and recommender retrieval is nearest-neighbour search over learned embeddings, made feasible by approximate indexes.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.3.2.attention-mechanics"
+                "topic.1.3.feature-scaling-and-conditioning",
+                "topic.2.1.bias-variance-decomposition"
               ]
             },
             {
-              "topicId": "topic.3.2.tokenization-vocabularies",
-              "title": "Tokenization & Vocabularies",
-              "understandSpec": "how tokenization & Vocabularies works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 65,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.3.2.positional-encoding"
-              ]
-            },
-            {
-              "topicId": "topic.3.2.scaling-laws-compute-budgets",
-              "title": "Scaling Laws & Compute Budgets",
-              "understandSpec": "how scaling Laws & Compute Budgets works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 50,
-              "epistemicType": "mechanistic-systems",
+              "topicId": "topic.3.2.svm-maximum-margin-hinge-loss",
+              "title": "Support Vector Machines: Maximum Margin and Hinge Loss",
+              "understandSpec": "Choosing the separating hyperplane that maximises the margin, the soft-margin formulation as hinge loss plus L2 penalty with C controlling the trade-off, and why only support vectors determine the solution. Compare with logistic regression's loss.",
+              "signOffGate": "On a 2-D dataset with one mislabelled point, fit linear SVMs with C = 0.01, 1 and 100, plot the margins and support vectors, and explain how C changes which points matter.",
+              "misconception": "SVMs output probabilities like logistic regression. They output a signed distance to the boundary; probabilities require an extra calibration step such as Platt scaling.",
+              "realWorldExample": "Dalal and Triggs (2005) used a linear SVM on histogram-of-oriented-gradients features for pedestrian detection, a standard approach in computer vision before deep CNNs.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.3.2.tokenization-vocabularies"
+                "topic.1.2.logistic-regression-cross-entropy",
+                "topic.2.1.ridge-and-lasso"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.kernel-trick",
+              "title": "The Kernel Trick",
+              "understandSpec": "Algorithms that only use inner products can replace x^T z with a kernel k(x, z) equal to an inner product in a feature space that is never built explicitly. The RBF kernel's gamma controls smoothness, and the n x n kernel matrix limits scaling to large datasets.",
+              "signOffGate": "Show that k(x, z) = (x^T z)^2 in 2-D equals an inner product of an explicit 3-D feature map, then fit RBF SVMs with gamma = 0.1, 1 and 100 on concentric circles and describe each boundary.",
+              "misconception": "Kernels make any problem linearly separable at no cost. The mapping is implicit but the kernel matrix costs O(n^2) memory and roughly O(n^2) to O(n^3) time, so kernel SVMs struggle beyond tens of thousands of samples.",
+              "realWorldExample": "scikit-learn's SVC documentation notes that fit time scales at least quadratically with the number of samples and recommends LinearSVC or kernel approximations for large datasets.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.2.svm-maximum-margin-hinge-loss"
               ]
             }
           ]
@@ -470,55 +516,49 @@
         {
           "clusterNumber": 3,
           "code": "3.3",
-          "title": "Fine-Tuning & Adaptation",
-          "description": "Fine-Tuning & Adaptation within Generative & Modern ML: core mechanisms, failure modes, and trade-offs.",
+          "title": "Unsupervised Learning: Clustering and PCA",
+          "description": "Learning structure without labels: k-means clustering with its initialisation and failure modes, and principal component analysis for compression, visualisation and decorrelation.",
           "topics": [
             {
-              "topicId": "topic.3.3.transfer-learning",
-              "title": "Transfer Learning",
-              "understandSpec": "the idiomatic pattern for transfer Learning, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 45,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
-              "prerequisiteTopicIds": [
-                "topic.3.2.scaling-laws-compute-budgets"
-              ]
-            },
-            {
-              "topicId": "topic.3.3.lora-parameter-efficient-tuning",
-              "title": "LoRA & Parameter-Efficient Tuning",
-              "understandSpec": "the idiomatic pattern for loRA & Parameter-Efficient Tuning, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 50,
-              "epistemicType": "procedural-code",
+              "topicId": "topic.3.3.k-means-lloyds-algorithm",
+              "title": "k-Means and Lloyd's Algorithm",
+              "understandSpec": "Alternating assignment of points to the nearest centroid and recomputing centroids as means, why each step cannot increase within-cluster sum of squares so the algorithm converges, and why it converges to a local rather than global optimum.",
+              "signOffGate": "Trace Lloyd's algorithm by hand on 8 points in 2-D with k = 2 from a given bad initialisation, show each assignment and centroid update until convergence, and compute the final within-cluster sum of squares.",
+              "misconception": "k-means finds the natural groups in the data. It finds k roughly spherical, similarly sized clusters that minimise squared distances, whether or not such groups exist.",
+              "realWorldExample": "FAISS IVF indexes train a k-means coarse quantiser to partition embedding vectors so a query searches only a few clusters; k-means is also the classic algorithm for colour quantisation of images.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.3.3.transfer-learning"
+                "topic.3.2.k-nearest-neighbours-curse-of-dimensionality"
               ]
             },
             {
-              "topicId": "topic.3.3.rlhf-preference-optimization",
-              "title": "RLHF & Preference Optimization",
-              "understandSpec": "the idiomatic pattern for RLHF & Preference Optimization, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 60,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
+              "topicId": "topic.3.3.k-means-initialisation-and-failure-modes",
+              "title": "k-Means++, Choosing k and Where k-Means Fails",
+              "understandSpec": "k-means++ seeding, which picks centroids with probability proportional to squared distance, choosing k with the elbow method and silhouette scores, and the cases k-means handles badly: elongated or nested clusters, very different densities and unscaled features.",
+              "signOffGate": "Run k-means with random and k-means++ initialisation on a dataset with two concentric rings and three blobs of different density; report the within-cluster sum of squares and silhouette for k = 2 to 6, and name a better algorithm for the rings.",
+              "misconception": "The elbow plot tells you the true number of clusters. Inertia always decreases with k and the elbow is often ambiguous; k should also reflect what the clusters will be used for.",
+              "realWorldExample": "Arthur and Vassilvitskii (2007) proved k-means++ is O(log k)-competitive; it is the default initialisation in scikit-learn's KMeans.",
+              "estimatedMinutes": 25,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.3.3.lora-parameter-efficient-tuning"
+                "topic.3.3.k-means-lloyds-algorithm"
               ]
             },
             {
-              "topicId": "topic.3.3.catastrophic-forgetting",
-              "title": "Catastrophic Forgetting",
-              "understandSpec": "the idiomatic pattern for catastrophic Forgetting, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 55,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
+              "topicId": "topic.3.3.pca",
+              "title": "Principal Component Analysis",
+              "understandSpec": "Finding orthogonal directions of maximum variance via the eigenvectors of the covariance matrix or the SVD of the centred data, reading the explained variance ratio, and why standardising first matters when features have different units. PCA is linear and unsupervised.",
+              "signOffGate": "Apply PCA to a 64-pixel digits dataset, plot cumulative explained variance, reconstruct an image from 5, 20 and 40 components, and explain why the top components need not separate the classes.",
+              "misconception": "The first principal components are the most useful features for prediction. PCA keeps directions of high variance, which can be unrelated to the label; a low-variance direction can carry the signal.",
+              "realWorldExample": "Turk and Pentland's 'eigenfaces' (1991) used PCA for face recognition; PCA is still a standard step for compressing embeddings and for population-structure plots in genomics.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.3.3.rlhf-preference-optimization"
+                "topic.3.2.k-nearest-neighbours-curse-of-dimensionality"
               ]
             }
           ]
@@ -527,61 +567,70 @@
     },
     {
       "tierNumber": 4,
-      "title": "ML in Practice",
-      "description": "Tier 4 of Machine Learning Foundations Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Neural Networks and Deep Learning",
+      "description": "Builds networks from neurons and computes their gradients with backpropagation, then covers the initialisation, optimiser and normalisation choices that make deep networks trainable, and the architectures (CNN, RNN, attention) specialised for images and sequences.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "4.1",
-          "title": "Classical Baselines",
-          "description": "Classical Baselines within ML in Practice: core mechanisms, failure modes, and trade-offs.",
+          "title": "From Perceptrons to Backpropagation",
+          "description": "Stacks linear units with non-linearities into multilayer perceptrons, shows why the non-linearity is essential, and derives backpropagation as the chain rule applied efficiently over a computational graph.",
           "topics": [
             {
-              "topicId": "topic.4.1.k-nn-kernel-methods",
-              "title": "k-NN & Kernel Methods",
-              "understandSpec": "the idiomatic pattern for k-NN & Kernel Methods, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 55,
+              "topicId": "topic.4.1.perceptrons-to-mlps",
+              "title": "From Perceptrons to Multilayer Perceptrons",
+              "understandSpec": "The perceptron as a thresholded linear unit and its convergence on separable data, the XOR problem that no single-layer perceptron can solve, and how a hidden layer with a non-linear activation solves it. The universal approximation theorem says what width can do, not how to train it.",
+              "signOffGate": "Construct by hand a two-layer network with ReLU or step activations and explicit weights that computes XOR, then show that removing the activation collapses the network to a single linear function.",
+              "misconception": "Stacking more linear layers makes a model more expressive. Without non-linear activations, any number of layers composes to one linear map.",
+              "realWorldExample": "Minsky and Papert's 1969 analysis of perceptron limits, including XOR, contributed to reduced funding for neural network research until multilayer training via backpropagation became practical in the 1980s.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.2.logistic-regression-cross-entropy"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.activation-functions",
+              "title": "Activation Functions: Sigmoid, tanh, ReLU and GELU",
+              "understandSpec": "How activation shape affects training: sigmoid and tanh saturate so their gradients vanish for large inputs, ReLU passes gradients unchanged for positive inputs but can leave units permanently dead, and smooth variants such as GELU are used in Transformers.",
+              "signOffGate": "Plot each activation and its derivative over [-6, 6], compute the maximum derivative of the sigmoid (0.25), and estimate how much a gradient shrinks after passing through 10 sigmoid layers at best.",
+              "misconception": "ReLU is always better than sigmoid. ReLU suits hidden layers of deep networks, but sigmoid is still the correct output for a binary probability, and dead ReLUs can silently disable part of a network.",
+              "realWorldExample": "AlexNet (2012) reported that ReLU networks trained several times faster than tanh ones; BERT and GPT-2 use GELU in their feed-forward layers.",
+              "estimatedMinutes": 20,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.4.1.perceptrons-to-mlps"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.backpropagation-by-hand",
+              "title": "Backpropagation by Hand",
+              "understandSpec": "Representing a network as a computational graph, doing a forward pass that caches intermediate values, then a backward pass that applies the chain rule from loss to inputs, reusing each node's upstream gradient so all gradients cost about as much as one forward pass.",
+              "signOffGate": "For a 2-2-1 network with sigmoid hidden units, squared loss and given weights and input, compute the forward pass, then every weight gradient by hand, and verify one gradient with a finite-difference check.",
+              "misconception": "Backpropagation is a separate learning algorithm from gradient descent. Backprop only computes gradients; the optimiser (SGD, Adam) decides how to use them.",
+              "realWorldExample": "Rumelhart, Hinton and Williams popularised backpropagation for multilayer networks in their 1986 Nature paper; Karpathy's micrograd implements it in about 100 lines of Python.",
+              "estimatedMinutes": 40,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.1.activation-functions",
+                "topic.1.3.gradient-descent-mechanics"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.automatic-differentiation",
+              "title": "Automatic Differentiation in Practice",
+              "understandSpec": "How frameworks record operations on tensors and run reverse-mode autodiff, why gradients accumulate across backward calls until zeroed, detaching tensors and no_grad for inference, and using gradient checks to catch custom-layer bugs.",
+              "signOffGate": "Write a PyTorch training loop that forgets optimizer.zero_grad(), observe the loss curve, fix it, then use torch.autograd.gradcheck to verify a hand-written custom autograd function.",
+              "misconception": "Autodiff is numerical differentiation done quickly. It computes exact derivatives of the executed program via the chain rule, without finite-difference approximation error.",
+              "realWorldExample": "PyTorch autograd, JAX's grad and TensorFlow's GradientTape are all reverse-mode autodiff systems; forgetting zero_grad, which silently sums gradients across steps, is a classic PyTorch beginner bug.",
+              "estimatedMinutes": 25,
               "epistemicType": "procedural-code",
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.3.3.catastrophic-forgetting"
-              ]
-            },
-            {
-              "topicId": "topic.4.1.naive-bayes-assumptions",
-              "title": "Naive Bayes Assumptions",
-              "understandSpec": "the idiomatic pattern for naive Bayes Assumptions, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 70,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
-              "prerequisiteTopicIds": [
-                "topic.4.1.k-nn-kernel-methods"
-              ]
-            },
-            {
-              "topicId": "topic.4.1.svm-margins-kernels",
-              "title": "SVM Margins & Kernels",
-              "understandSpec": "the idiomatic pattern for SVM Margins & Kernels, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 65,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
-              "prerequisiteTopicIds": [
-                "topic.4.1.naive-bayes-assumptions"
-              ]
-            },
-            {
-              "topicId": "topic.4.1.clustering-dimensionality-reduction",
-              "title": "Clustering & Dimensionality Reduction",
-              "understandSpec": "the idiomatic pattern for clustering & Dimensionality Reduction, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 55,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
-              "prerequisiteTopicIds": [
-                "topic.4.1.svm-margins-kernels"
+                "topic.4.1.backpropagation-by-hand"
               ]
             }
           ]
@@ -589,55 +638,80 @@
         {
           "clusterNumber": 2,
           "code": "4.2",
-          "title": "Responsible ML",
-          "description": "Responsible ML within ML in Practice: core mechanisms, failure modes, and trade-offs.",
+          "title": "Making Deep Networks Train",
+          "description": "The engineering that turned deep networks from unstable to routine: variance-preserving initialisation, controlling vanishing and exploding gradients, adaptive optimisers with schedules, normalisation and residual connections, and dropout and weight decay.",
           "topics": [
             {
-              "topicId": "topic.4.2.fairness-metrics-trade-offs",
-              "title": "Fairness Metrics & Trade-offs",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for fairness Metrics & Trade-offs",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 55,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "topicId": "topic.4.2.weight-initialisation",
+              "title": "Weight Initialisation: Xavier and He",
+              "understandSpec": "Why all-zero weights leave every hidden unit identical (symmetry), and how Xavier/Glorot (variance 2/(fan_in + fan_out)) and He (variance 2/fan_in for ReLU) keep activation and gradient variance roughly constant across layers.",
+              "signOffGate": "Pass random inputs through a 20-layer ReLU MLP initialised with N(0, 1), N(0, 0.01) and He initialisation; plot the standard deviation of activations at each layer and explain what happens in each case.",
+              "misconception": "Initialisation does not matter because training will fix the weights. Bad initialisation can make activations explode or vanish before the first update, so training never starts.",
+              "realWorldExample": "Glorot and Bengio (2010) and He et al. (2015) derived these schemes; PyTorch's nn.Linear uses a Kaiming-uniform-based default and torch.nn.init exposes both variants.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.4.1.clustering-dimensionality-reduction"
+                "topic.4.1.backpropagation-by-hand"
               ]
             },
             {
-              "topicId": "topic.4.2.privacy-differential-privacy-basics",
-              "title": "Privacy: Differential Privacy Basics",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for privacy: Differential Privacy Basics",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 55,
-              "epistemicType": "conceptual-framework",
+              "topicId": "topic.4.2.vanishing-exploding-gradients",
+              "title": "Vanishing and Exploding Gradients",
+              "understandSpec": "Backpropagated gradients are products of per-layer Jacobians, so they shrink or grow exponentially with depth; symptoms include early layers not learning or NaN losses. Fixes include ReLU, careful initialisation, normalisation, residual connections and gradient clipping.",
+              "signOffGate": "Inject the fault: train a 30-layer sigmoid MLP, log per-layer gradient norms, and show the first layers receive almost no gradient; then add gradient clipping to an RNN whose loss spikes to NaN and compare runs.",
+              "misconception": "A NaN loss means a bug in the data pipeline. It is often exploding gradients from a high learning rate or long unrolled sequence; gradient norm logging and clipping diagnose it quickly.",
+              "realWorldExample": "Hochreiter's 1991 thesis analysed vanishing gradients in recurrent networks, motivating the LSTM (1997); Pascanu et al. (2013) popularised gradient-norm clipping for RNN training.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.weight-initialisation",
+                "topic.4.1.activation-functions"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.momentum-rmsprop-adam",
+              "title": "Momentum, RMSProp, Adam and Learning Rate Schedules",
+              "understandSpec": "Momentum accumulates a velocity that damps oscillation across a valley; RMSProp scales each parameter's step by a running RMS of its gradients; Adam combines both with bias correction. Warmup and cosine or step decay schedules, and AdamW's decoupled weight decay, complete the standard recipe.",
+              "signOffGate": "On the Rosenbrock function, compare trajectories of SGD, SGD with momentum 0.9 and Adam from the same start and learning rate; then train a small Transformer with and without warmup and report which run diverges.",
+              "misconception": "Adam adapts its learning rate, so no tuning or schedule is needed. Adam's base rate still needs tuning, and Transformers commonly diverge early without warmup.",
+              "realWorldExample": "Kingma and Ba introduced Adam in 2014; the original Transformer paper used Adam with 4,000 warmup steps, and Loshchilov and Hutter's AdamW is now the default optimiser for most large models.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.3.stochastic-gradients-batching",
+                "topic.4.2.vanishing-exploding-gradients"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.batch-normalisation-and-residual-connections",
+              "title": "Batch Normalisation and Residual Connections",
+              "understandSpec": "BatchNorm standardises each feature over the mini-batch and learns a scale and shift, using running statistics at inference; residual connections add a layer's input to its output so gradients have an identity path. Together they made networks with 100+ layers trainable.",
+              "signOffGate": "Evaluate a BatchNorm model in train mode and in eval mode on the same single image, explain why predictions differ, and sketch a residual block showing how the identity path carries gradient past the convolutions.",
+              "misconception": "Deeper plain networks are always at least as accurate as shallower ones. Without residual connections, He et al. observed that deeper plain networks had higher training error, an optimisation problem rather than overfitting.",
+              "realWorldExample": "ResNet (He et al., 2015) won the ILSVRC 2015 classification task with a 152-layer network; forgetting model.eval() so BatchNorm uses batch statistics at inference is a common production bug.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.4.2.fairness-metrics-trade-offs"
+                "topic.4.2.momentum-rmsprop-adam"
               ]
             },
             {
-              "topicId": "topic.4.2.robustness-adversarial-examples",
-              "title": "Robustness & Adversarial Examples",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for robustness & Adversarial Examples",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 65,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "topicId": "topic.4.2.dropout-and-weight-decay",
+              "title": "Dropout and Weight Decay",
+              "understandSpec": "Dropout randomly zeros activations during training (scaled by 1/(1-p) in the inverted form) so units cannot co-adapt, and is disabled at inference; weight decay shrinks weights each step like an L2 penalty, though the two differ under Adam.",
+              "signOffGate": "Train an MLP on a small dataset with dropout 0, 0.3 and 0.6 and weight decay 0 and 1e-4; tabulate train and validation accuracy, and explain why training accuracy falls as dropout rises while validation may improve.",
+              "misconception": "Dropout should stay on at test time to keep the network consistent. Inverted dropout already rescales during training, so at inference all units are used without scaling; leaving it on adds noise.",
+              "realWorldExample": "Srivastava, Hinton et al. (2014) introduced dropout, and AlexNet used it in its fully connected layers to curb overfitting on ImageNet.",
+              "estimatedMinutes": 20,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.4.2.privacy-differential-privacy-basics"
-              ]
-            },
-            {
-              "topicId": "topic.4.2.model-cards-documentation",
-              "title": "Model Cards & Documentation",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for model Cards & Documentation",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 65,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.4.2.robustness-adversarial-examples"
+                "topic.4.2.batch-normalisation-and-residual-connections",
+                "topic.2.1.ridge-and-lasso"
               ]
             }
           ]
@@ -645,61 +719,246 @@
         {
           "clusterNumber": 3,
           "code": "4.3",
-          "title": "Capstone Projects",
-          "description": "Capstone Projects within ML in Practice: core mechanisms, failure modes, and trade-offs.",
+          "title": "Architectures for Images and Sequences",
+          "description": "Specialised architectures whose inductive biases match the data: convolution for spatial locality, recurrence for sequences, and attention for learning which parts of an input relate; plus reusing pretrained networks.",
           "topics": [
             {
-              "topicId": "topic.4.3.tabular-prediction-project",
-              "title": "Tabular Prediction Project",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for tabular Prediction Project",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 60,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "topicId": "topic.4.3.convolutional-networks",
+              "title": "Convolutional Neural Networks",
+              "understandSpec": "Convolution as a small filter slid across the input with shared weights, giving translation equivariance and far fewer parameters than a dense layer; stride, padding and pooling; the output-size formula (W - K + 2P)/S + 1; and growing receptive fields with depth.",
+              "signOffGate": "For a 32x32x3 input, trace the output shapes and parameter counts through conv(5x5, 6 filters, stride 1, no padding), max-pool 2x2, and conv(5x5, 16 filters); compare parameters with a dense layer of the same output size.",
+              "misconception": "CNNs are invariant to where an object appears. Convolution is equivariant (features move with the object); invariance comes only partly from pooling and data augmentation.",
+              "realWorldExample": "LeCun's LeNet-5 read handwritten digits on bank cheques in the 1990s; AlexNet's 2012 ImageNet result, with a top-5 error around 15% against about 26% for the runner-up, started the deep learning era.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.4.2.model-cards-documentation"
+                "topic.4.1.backpropagation-by-hand"
               ]
             },
             {
-              "topicId": "topic.4.3.image-classification-project",
-              "title": "Image Classification Project",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for image Classification Project",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 55,
-              "epistemicType": "conceptual-framework",
+              "topicId": "topic.4.3.recurrent-networks-and-lstms",
+              "title": "Recurrent Networks and LSTMs",
+              "understandSpec": "An RNN applies the same cell at each time step, carrying a hidden state; backpropagation through time unrolls it, which is where gradients vanish or explode. LSTM and GRU gates create an additive memory path that preserves gradients over longer spans.",
+              "signOffGate": "Unroll a vanilla RNN for 4 steps on a given input sequence and compute hidden states; then explain which LSTM gate lets information from step 1 reach step 50 with little decay.",
+              "misconception": "RNNs remember the whole history in their hidden state. A fixed-size state must compress the past, and vanilla RNNs effectively forget beyond a few dozen steps.",
+              "realWorldExample": "Google's neural machine translation system (GNMT, 2016) used stacked LSTMs with attention before Transformers replaced them; LSTMs also powered on-device keyboard prediction.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.2.vanishing-exploding-gradients"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.attention-and-transformers",
+              "title": "Attention and the Transformer",
+              "understandSpec": "Scaled dot-product attention softmax(QK^T / sqrt(d_k))V lets every position weigh every other directly; multi-head attention, positional encodings, and residual plus layer-norm blocks form the Transformer. Cost grows quadratically with sequence length.",
+              "signOffGate": "For three tokens with given 2-D query, key and value vectors, compute the attention weights and outputs by hand, then explain why dividing by sqrt(d_k) matters as d_k grows.",
+              "misconception": "Attention weights explain why the model made a decision. They show where information was mixed in one layer and head, but studies show they are often unfaithful as explanations of model output.",
+              "realWorldExample": "Vaswani et al.'s 'Attention Is All You Need' (2017) introduced the Transformer for translation; BERT, GPT and ViT all reuse its block.",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.4.3.tabular-prediction-project"
+                "topic.4.3.recurrent-networks-and-lstms",
+                "topic.1.2.softmax-multiclass"
               ]
             },
             {
-              "topicId": "topic.4.3.text-classification-project",
-              "title": "Text Classification Project",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for text Classification Project",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 75,
-              "epistemicType": "conceptual-framework",
+              "topicId": "topic.4.3.transfer-learning-and-fine-tuning",
+              "title": "Transfer Learning and Fine-Tuning",
+              "understandSpec": "Reusing a network pretrained on a large dataset as a feature extractor or initialisation, choosing between freezing layers and full fine-tuning based on dataset size and similarity, and using a lower learning rate for pretrained weights.",
+              "signOffGate": "With 2,000 labelled X-ray images, decide between training a CNN from scratch, linear probing a frozen ImageNet ResNet and full fine-tuning; run the two transfer options and justify the choice from the results.",
+              "misconception": "Pretrained models transfer equally well to any task. Transfer works best when source and target data share low-level structure; far-off domains may need more fine-tuning or in-domain pretraining.",
+              "realWorldExample": "BERT (Devlin et al., 2018) set new results on the GLUE benchmark by fine-tuning one pretrained model per task; ImageNet-pretrained backbones are the standard starting point in medical imaging.",
+              "estimatedMinutes": 25,
+              "epistemicType": "empirical-causal",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.3.image-classification-project"
+                "topic.4.3.convolutional-networks",
+                "topic.4.3.attention-and-transformers"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 5,
+      "title": "Practical Machine Learning",
+      "description": "Turns the theory into models that work on messy real data: feature preparation and pipelines, imbalanced labels, calibrated probabilities and cost-based thresholds, dataset shift, and a systematic way to debug a model that underperforms.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "5.1",
+          "title": "Features and Data Preparation",
+          "description": "Encodes raw columns into model inputs, handles missing values without leaking information, and packages every preprocessing step into a pipeline so training and serving apply identical transforms.",
+          "topics": [
+            {
+              "topicId": "topic.5.1.feature-engineering-and-encoding",
+              "title": "Feature Engineering and Categorical Encoding",
+              "understandSpec": "One-hot encoding for low-cardinality categories, target encoding and the hashing trick for high-cardinality ones, cyclical encodings for time, ratios and interactions for linear models, and why target encoding leaks unless computed out of fold.",
+              "signOffGate": "For a dataset with 'city' (5,000 values), 'hour_of_day' and 'device', choose an encoding for each, implement out-of-fold target encoding, and show the validation score gap when it is computed on the full training set instead.",
+              "misconception": "Deep learning and boosted trees make feature engineering obsolete. Good features still matter most on small tabular data, and encoding choices can leak or destroy information regardless of model.",
+              "realWorldExample": "CatBoost's ordered target statistics were designed to stop target-encoding leakage; the hashing trick lets linear ad-click models such as those in Vowpal Wabbit handle huge sparse vocabularies.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.2.2.leakage-detection",
+                "topic.1.3.feature-scaling-and-conditioning"
               ]
             },
             {
-              "topicId": "topic.4.3.recommendation-mini-system",
-              "title": "Recommendation Mini-System",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for recommendation Mini-System",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 60,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.5.1.missing-values-and-imputation",
+              "title": "Missing Values and Imputation",
+              "understandSpec": "Missing completely at random, at random, and not at random, and why the mechanism decides whether deletion or imputation is safe; mean, median, model-based imputation, and missingness indicators that let the model learn from the fact a value is absent.",
+              "signOffGate": "In a loan dataset where income is missing mostly for self-employed applicants, decide whether to drop rows, impute the median or add an indicator, and predict how each choice biases the default model.",
+              "misconception": "Filling missing values with the mean is harmless. It shrinks variance, distorts correlations and hides the signal when missingness itself is predictive (not at random).",
+              "realWorldExample": "XGBoost and LightGBM learn a default branch direction for missing values at each split, and scikit-learn's SimpleImputer supports add_indicator=True for the same reason.",
+              "estimatedMinutes": 20,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.3.text-classification-project"
+                "topic.5.1.feature-engineering-and-encoding"
+              ]
+            },
+            {
+              "topicId": "topic.5.1.preprocessing-pipelines",
+              "title": "Reproducible Preprocessing with Pipelines",
+              "understandSpec": "Chaining imputation, encoding, scaling and the estimator into one object that is fit only on training folds, so cross-validation is leak-free and the exact same transforms are applied at serving time; training-serving skew when they diverge.",
+              "signOffGate": "Refactor a notebook that scales and imputes the full dataset before cross_val_score into a scikit-learn Pipeline with a ColumnTransformer, and report the difference in the cross-validated score.",
+              "misconception": "Preprocessing before splitting is fine because it uses no labels. Statistics such as the mean and scale still carry test-set information, and reimplementing them separately for serving causes skew.",
+              "realWorldExample": "Google's 'Rules of Machine Learning' lists training-serving skew as a major source of production failures; TensorFlow Transform and scikit-learn Pipelines exist to share one transform definition.",
+              "estimatedMinutes": 20,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.5.1.missing-values-and-imputation",
+                "topic.2.2.cross-validation-schemes"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "5.2",
+          "title": "Imbalance, Calibration and Decisions",
+          "description": "Handles rare positive classes, makes predicted probabilities mean what they say, converts probabilities into actions using error costs, and detects when the data distribution moves away from training.",
+          "topics": [
+            {
+              "topicId": "topic.5.2.class-imbalance",
+              "title": "Class Imbalance: Resampling, Weights and SMOTE",
+              "understandSpec": "Options for rare positives: class weights in the loss, undersampling the majority, oversampling or SMOTE for the minority, and simply moving the threshold. Resampling changes predicted probabilities, so they must be corrected or recalibrated afterwards.",
+              "signOffGate": "On the credit-card fraud dataset (about 0.17% fraud), compare class weights, random undersampling and SMOTE with a logistic regression; report PR AUC and calibration for each, and recommend one.",
+              "misconception": "Balancing the classes to 50/50 is always necessary for imbalanced data. Many models handle imbalance well with the right metric and threshold; resampling distorts probabilities and can overfit the minority.",
+              "realWorldExample": "The ULB credit-card fraud dataset on Kaggle has 492 frauds in 284,807 transactions; Chawla et al.'s SMOTE (2002) is the most cited oversampling method, and its benefits over simple weighting are debated.",
+              "estimatedMinutes": 25,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.3.roc-auc-vs-pr-auc"
+              ]
+            },
+            {
+              "topicId": "topic.5.2.probability-calibration",
+              "title": "Probability Calibration",
+              "understandSpec": "A model is calibrated if, among cases scored 0.8, about 80% are positive. Reliability diagrams, Brier score and expected calibration error measure it; Platt scaling, isotonic regression and temperature scaling fix it on a held-out set without changing ranking.",
+              "signOffGate": "Plot reliability diagrams for a naive Bayes, a random forest and a logistic regression on the same data, describe the distortion each shows, and apply isotonic calibration to the worst one.",
+              "misconception": "A high-AUC model gives trustworthy probabilities. AUC measures ranking only; a model can rank perfectly while its probabilities are badly overconfident.",
+              "realWorldExample": "Guo et al. (2017) showed modern deep networks are overconfident and that temperature scaling largely fixes it; Niculescu-Mizil and Caruana (2005) characterised the distortions of boosting, forests and naive Bayes.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.5.2.class-imbalance"
+              ]
+            },
+            {
+              "topicId": "topic.5.2.threshold-selection-and-costs",
+              "title": "Choosing Decision Thresholds from Costs",
+              "understandSpec": "Turning calibrated probabilities into actions: with false-positive cost C_FP and false-negative cost C_FN, predicting positive when p > C_FP / (C_FP + C_FN) minimises expected cost. The default 0.5 threshold is only right for equal costs.",
+              "signOffGate": "A missed fraud costs 200 dollars and a manual review costs 5 dollars. Compute the cost-optimal threshold, apply it to a model's validation scores, and compare total cost with the 0.5 threshold.",
+              "misconception": "0.5 is the correct threshold for any classifier. It is optimal only for calibrated probabilities with symmetric costs; most real decisions have very asymmetric costs.",
+              "realWorldExample": "Medical screening tests set cut-offs to favour sensitivity, and card issuers tune fraud thresholds to review-team capacity and chargeback costs rather than to 0.5.",
+              "estimatedMinutes": 20,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.5.2.probability-calibration"
+              ]
+            },
+            {
+              "topicId": "topic.5.2.dataset-shift-and-drift",
+              "title": "Dataset Shift: Covariate, Label and Concept Drift",
+              "understandSpec": "Covariate shift (P(x) changes), label shift (P(y) changes) and concept drift (P(y|x) changes) break the i.i.d. assumption in different ways; monitoring input distributions and delayed labels, and retraining or reweighting in response.",
+              "signOffGate": "Inject a shift into a deployed demand model (a new region with different feature distributions, then a price change that alters behaviour); classify each as covariate or concept drift and specify a monitoring signal that would catch it.",
+              "misconception": "A model that passed offline evaluation will keep its accuracy in production. The world changes after training; without monitoring, degradation is usually noticed only through business metrics.",
+              "realWorldExample": "Google Flu Trends substantially overestimated US flu prevalence in the 2012-13 season, analysed by Lazer et al. (2014); many demand forecasting models broke when buying patterns changed abruptly in early 2020.",
+              "estimatedMinutes": 25,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.2.train-validation-test-splits",
+                "topic.5.2.probability-calibration"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "5.3",
+          "title": "Debugging Models Systematically",
+          "description": "A repeatable process for a model that underperforms: read learning curves to separate bias from variance, run sanity checks that catch pipeline bugs, and use error analysis to decide what to fix next.",
+          "topics": [
+            {
+              "topicId": "topic.5.3.learning-curves-diagnosis",
+              "title": "Diagnosing with Learning Curves",
+              "understandSpec": "Plotting training and validation error against training set size: converging high errors indicate bias (more data will not help), a persistent gap indicates variance (more data or regularisation will). This tells you whether to collect data or change the model.",
+              "signOffGate": "Given learning curves for two models on a churn task, decide for each whether buying 10x more labelled data is worth it, and propose the alternative action for the model where it is not.",
+              "misconception": "More data always improves a model. A high-bias model plateaus no matter how much data is added; only more capacity or better features help it.",
+              "realWorldExample": "Andrew Ng's 'Machine Learning Yearning' uses learning curves as the main tool for deciding between collecting data and changing the model, a practice common in applied ML teams.",
+              "estimatedMinutes": 25,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.1.bias-variance-decomposition",
+                "topic.2.1.early-stopping-and-validation-curves"
+              ]
+            },
+            {
+              "topicId": "topic.5.3.overfit-one-batch-sanity-checks",
+              "title": "Sanity Checks: Overfit One Batch First",
+              "understandSpec": "Checks that catch silent bugs before expensive runs: the initial loss matches the expected value (log K for K classes), the model can drive loss to near zero on one small batch, labels line up with inputs after augmentation, and gradients are non-zero in every layer.",
+              "signOffGate": "Take a provided training script with a hidden bug (labels shuffled independently of images), run the one-batch overfit test and the initial-loss check, locate the bug, and show the loss curve after the fix.",
+              "misconception": "If the loss goes down, the pipeline is correct. Loss can fall while labels are misaligned or augmentation is corrupting inputs; a model that cannot memorise one batch has a bug, not a capacity problem.",
+              "realWorldExample": "Karpathy's 'A Recipe for Training Neural Networks' (2019) recommends verifying the initial loss and overfitting a single batch before any tuning.",
+              "estimatedMinutes": 20,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.4.1.automatic-differentiation",
+                "topic.5.3.learning-curves-diagnosis"
+              ]
+            },
+            {
+              "topicId": "topic.5.3.error-analysis",
+              "title": "Error Analysis and Deciding What to Fix",
+              "understandSpec": "Manually inspecting a sample of misclassified validation examples, tagging them by cause (label noise, ambiguous input, missing feature, rare subgroup), and estimating the ceiling each fix could deliver before spending effort on it.",
+              "signOffGate": "Tag 100 misclassified examples from an image classifier by cause, compute the share for each, and rank three candidate projects by the maximum accuracy gain each could produce.",
+              "misconception": "The next step after a disappointing score is a bigger model or more tuning. Often the largest category of errors is label noise or a data issue that no architecture change fixes.",
+              "realWorldExample": "Northcutt et al. (2021) found label errors in the test sets of widely used benchmarks including ImageNet and CIFAR, enough to change model rankings in some cases.",
+              "estimatedMinutes": 20,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "none-calm-reader",
+              "prerequisiteTopicIds": [
+                "topic.5.3.learning-curves-diagnosis"
               ]
             }
           ]
         }
       ]
     }
-  ],
-  "totalEstimatedMinutes": 2280
+  ]
 }

@@ -1,62 +1,88 @@
 {
-  "courseTitle": "Database Internals Starter",
+  "courseTitle": "Database Internals",
   "domainPack": "databases-internals",
+  "summary": "What happens below SQL: B+ trees and LSM trees, WAL, MVCC, query planning and replicated storage.",
+  "category": "software-engineering",
+  "level": "advanced",
+  "audience": "Engineers who operate or build databases and want to know what the engine does below SQL",
+  "outcomes": [
+    "Size B+ tree and LSM indexes and predict their read, write and space amplification for a given workload",
+    "Trace WAL, checkpoints and ARIES recovery to state exactly which commits survive a crash",
+    "Explain how PostgreSQL and InnoDB implement MVCC and diagnose bloat, lock waits and deadlocks",
+    "Read query plans, locate cardinality errors and explain why an optimiser chose a bad plan",
+    "Choose replication, partitioning and distributed-commit designs and name their failure modes"
+  ],
+  "prerequisites": [
+    "Comfortable writing SQL, including joins, indexes and transactions",
+    "Operating-system basics: processes, virtual memory, files and fsync",
+    "Data structures: balanced trees, hash tables and sorting"
+  ],
+  "totalEstimatedMinutes": 1860,
   "tiers": [
     {
       "tierNumber": 1,
-      "title": "Storage Engines",
-      "description": "Tier 1 of Database Internals Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Storage Layout and the Buffer Pool",
+      "description": "Starts at the bottom of the engine: how bytes are arranged in pages and files and how a buffer pool decides which pages live in memory. Every later structure, from B+ trees to the WAL, is built on these two layers.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "1.1",
-          "title": "B-Trees & LSM-Trees",
-          "description": "B-Trees & LSM-Trees within Storage Engines: core mechanisms, failure modes, and trade-offs.",
+          "title": "Pages and Record Layout",
+          "description": "Why engines read and write fixed-size pages, how a slotted page stores variable-length tuples and stable record ids, what happens to values too large for a page, and why analytic engines store data by column instead.",
           "topics": [
             {
-              "topicId": "topic.1.1.b-tree-page-layout-splits",
-              "title": "B-Tree Page Layout & Splits",
-              "understandSpec": "how B-Tree Page Layout & Splits works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 35,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": []
+              "topicId": "topic.1.1.disk-pages-and-io-costs",
+              "title": "Pages, Blocks and the I/O Cost Model",
+              "understandSpec": "Why storage engines move fixed-size pages (8 KB in PostgreSQL, 16 KB in InnoDB) rather than rows, how random and sequential access costs differ on HDD and SSD, and why counting page I/Os remains the first-order cost model for a query even on flash.",
+              "signOffGate": "Given an HDD with 9 ms average seek and 4 ms rotational latency, compute random IOPS and the time to fetch 10,000 rows on distinct pages; repeat for an SSD at 0.1 ms and state at what fraction of the table a sequential scan wins.",
+              "misconception": "SSDs made random I/O free, so page layout no longer matters. Random reads still cost far more per byte than sequential ones, and flash writes happen in erase blocks, so layout still decides throughput.",
+              "realWorldExample": "PostgreSQL's random_page_cost defaults to 4.0 against seq_page_cost 1.0, a ratio tuned for spinning disks; teams on NVMe commonly lower it to about 1.1 so the planner stops avoiding index scans.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [],
+              "calculator": "disk"
             },
             {
-              "topicId": "topic.1.1.lsm-compaction-strategies",
-              "title": "LSM Compaction Strategies",
-              "understandSpec": "how LSM Compaction Strategies works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "topicId": "topic.1.1.slotted-pages-and-record-layout",
+              "title": "Slotted Pages and Variable-Length Records",
+              "understandSpec": "How a slotted page keeps a header, a slot array growing from the front and tuple data growing from the back, why (page, slot) gives a record id that survives tuples moving inside the page during compaction, and how null bitmaps and alignment padding shape row size.",
+              "signOffGate": "Lay out an 8 KB slotted page after inserting tuples of 120, 300 and 80 bytes, deleting the second and inserting a 250-byte tuple; show the slot array, the free-space pointers and whether in-page compaction is needed.",
+              "misconception": "A record id is a byte offset into the file, so moving a tuple invalidates every index entry pointing at it. Indexes store (page, slot), and only the slot entry changes when the tuple moves within its page.",
+              "realWorldExample": "PostgreSQL's ctid is exactly a (block, line pointer) pair; reordering columns so 8-byte types precede 2-byte ones removes alignment padding and can shrink wide tables noticeably.",
               "estimatedMinutes": 30,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.1.1.b-tree-page-layout-splits"
+                "topic.1.1.disk-pages-and-io-costs"
               ]
             },
             {
-              "topicId": "topic.1.1.read-write-amplification-accounting",
-              "title": "Read/Write Amplification Accounting",
-              "understandSpec": "how read/Write Amplification Accounting works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 45,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.1.1.lsm-compaction-strategies"
-              ]
-            },
-            {
-              "topicId": "topic.1.1.bloom-filters-point-lookups",
-              "title": "Bloom Filters & Point Lookups",
-              "understandSpec": "how bloom Filters & Point Lookups works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "topicId": "topic.1.1.overflow-pages-and-toast",
+              "title": "Large Values: Overflow Pages and TOAST",
+              "understandSpec": "What happens when a row outgrows its page: PostgreSQL's TOAST compresses large attributes and moves them out of line into a side table above roughly 2 KB, InnoDB puts long BLOB and TEXT columns on overflow pages, and why this makes narrow queries cheap but reading the value expensive.",
+              "signOffGate": "For a PostgreSQL table with a 50 KB JSONB column, predict which pages SELECT id and SELECT doc touch, then estimate the extra work for WHERE doc->>'status' = 'open' and propose a schema change that removes it.",
+              "misconception": "Large values are always stored inline, so wide rows make every scan slow. Beyond about 2 KB they are compressed and moved out of line, so narrow queries stay cheap while queries that read the value pay detoasting I/O and CPU.",
+              "realWorldExample": "Filtering on a field inside large JSONB documents in PostgreSQL is often far slower than expected because each row must be fetched from TOAST and decompressed; promoting hot fields to real or generated columns is the standard fix.",
               "estimatedMinutes": 25,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.1.1.read-write-amplification-accounting"
+                "topic.1.1.slotted-pages-and-record-layout"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.row-vs-column-storage",
+              "title": "Row Stores, Column Stores and PAX",
+              "understandSpec": "Why N-ary row layout suits OLTP point reads and updates while column layout suits analytic scans touching few columns, how dictionary, run-length and bit-packing compression multiply the column-store win, and how PAX groups columns inside a page or row group as Parquet does.",
+              "signOffGate": "For a 100-column, one-billion-row fact table and a query summing one column filtered on another, estimate bytes read under row and column layouts; then name the operation that becomes expensive in the column store and how a delta store fixes it.",
+              "misconception": "A column store is just a row store with a different index. Data is physically split per column, so rebuilding one full row touches every column file, which is why single-row lookups and updates are slow without a write-optimised delta.",
+              "realWorldExample": "ClickHouse, Snowflake, BigQuery and Parquet files are columnar; SQL Server columnstore indexes keep recent inserts in a row-format delta store until the tuple mover compresses them into column segments.",
+              "estimatedMinutes": 35,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.1.slotted-pages-and-record-layout"
               ]
             }
           ]
@@ -64,111 +90,64 @@
         {
           "clusterNumber": 2,
           "code": "1.2",
-          "title": "WAL & Recovery",
-          "description": "WAL & Recovery within Storage Engines: core mechanisms, failure modes, and trade-offs.",
+          "title": "Buffer Pool Management",
+          "description": "How the engine caches pages in its own memory: the page table, pin counts and dirty bits, the eviction policies that approximate LRU cheaply, the defences against scans flushing the hot set, and why most engines refuse to let the OS page cache or mmap do this job.",
           "topics": [
             {
-              "topicId": "topic.1.2.write-ahead-logging",
-              "title": "Write-Ahead Logging",
-              "understandSpec": "how write-Ahead Logging works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "topicId": "topic.1.2.buffer-pool-frames-pinning-dirty",
+              "title": "Buffer Pool Frames, Pinning and Dirty Pages",
+              "understandSpec": "How the buffer pool maps page ids to in-memory frames through a page table, why a pin count stops a page being evicted while a thread uses it, how the dirty flag decides whether eviction needs a write, and why the engine rather than the OS owns these decisions.",
+              "signOffGate": "Trace a 4-frame buffer pool through: read P1, P2, P3 (pin all), unpin P2 as dirty, read P4, read P5. Show the page table, pin counts and which page is written back, then diagnose what happens when a thread forgets to unpin.",
+              "misconception": "Evicting a page means writing it to disk. Clean pages are simply dropped; only dirty pages need a write, and under WAL that write can lag the commit by minutes.",
+              "realWorldExample": "PostgreSQL's shared_buffers and InnoDB's innodb_buffer_pool_size are this structure; the usual advice to give InnoDB most of a dedicated server's RAM but PostgreSQL about a quarter reflects whether the OS page cache is also relied on.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.1.disk-pages-and-io-costs"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.eviction-clock-lru-k-2q",
+              "title": "Eviction Policies: LRU, Clock, LRU-K and 2Q",
+              "understandSpec": "Why exact LRU needs a list update under a lock on every page access, how Clock approximates it with one reference bit and a sweeping hand, and how LRU-K and 2Q keep access history to separate pages touched once from pages that are genuinely hot.",
+              "signOffGate": "Run Clock with 3 frames on the reference string 1, 2, 3, 2, 4, 1, 5, 2, showing reference bits and the hand position at each step; count faults and compare with exact LRU on the same string.",
+              "misconception": "LRU is the best practical policy for a database. One large scan touches every page once and pushes the whole hot set out, which is why engines use frequency-aware or scan-aware variants.",
+              "realWorldExample": "PostgreSQL uses a clock sweep with a per-buffer usage count capped at 5; LRU-K was proposed by O'Neil, O'Neil and Weikum at SIGMOD 1993 specifically for database buffering.",
               "estimatedMinutes": 35,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.1.1.bloom-filters-point-lookups"
-              ]
+                "topic.1.2.buffer-pool-frames-pinning-dirty"
+              ],
+              "calculator": "page_replacement"
             },
             {
-              "topicId": "topic.1.2.fsync-ordering-group-commit",
-              "title": "fsync Ordering & Group Commit",
-              "understandSpec": "how fsync Ordering & Group Commit works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 30,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.1.2.write-ahead-logging"
-              ]
-            },
-            {
-              "topicId": "topic.1.2.checkpointing-strategies",
-              "title": "Checkpointing Strategies",
-              "understandSpec": "how checkpointing Strategies works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 30,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.1.2.fsync-ordering-group-commit"
-              ]
-            },
-            {
-              "topicId": "topic.1.2.crash-recovery-redo-undo",
-              "title": "Crash Recovery Redo & Undo",
-              "understandSpec": "how crash Recovery Redo & Undo works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 30,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.1.2.checkpointing-strategies"
-              ]
-            }
-          ]
-        },
-        {
-          "clusterNumber": 3,
-          "code": "1.3",
-          "title": "Buffer Management",
-          "description": "Buffer Management within Storage Engines: core mechanisms, failure modes, and trade-offs.",
-          "topics": [
-            {
-              "topicId": "topic.1.3.buffer-pool-replacement",
-              "title": "Buffer Pool Replacement",
-              "understandSpec": "the intuition, formal core, and boundary cases of buffer Pool Replacement",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 35,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.1.2.crash-recovery-redo-undo"
-              ]
-            },
-            {
-              "topicId": "topic.1.3.working-set-cache-locality",
-              "title": "Working Set & Cache Locality",
-              "understandSpec": "the intuition, formal core, and boundary cases of working Set & Cache Locality",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "topicId": "topic.1.2.sequential-flooding-scan-resistance",
+              "title": "Sequential Flooding and Scan Resistance",
+              "understandSpec": "How one full-table scan or logical backup evicts the working set under naive LRU, and the defences: InnoDB's midpoint insertion with old and young sublists, PostgreSQL's small ring buffers for large sequential scans, VACUUM and COPY, and synchronised scans.",
+              "signOffGate": "A nightly report scan makes OLTP p99 latency jump for an hour after it finishes. Diagnose the cause from buffer hit ratio graphs and propose two configuration or query-level fixes for either InnoDB or PostgreSQL.",
+              "misconception": "Scan pollution only hurts while the scan runs. Hot pages it evicted must be re-read afterwards, so latency stays high until the working set is warm again.",
+              "realWorldExample": "InnoDB inserts newly read pages about 3/8 from the tail of its LRU list and promotes them only if touched again after innodb_old_blocks_time (1000 ms by default), so mysqldump-style scans do not flush the pool.",
               "estimatedMinutes": 25,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.1.3.buffer-pool-replacement"
+                "topic.1.2.eviction-clock-lru-k-2q"
               ]
             },
             {
-              "topicId": "topic.1.3.huge-pages-for-buffers",
-              "title": "Huge Pages for Buffers",
-              "understandSpec": "the intuition, formal core, and boundary cases of huge Pages for Buffers",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 40,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "topicId": "topic.1.2.direct-io-and-avoiding-mmap",
+              "title": "Direct I/O, Double Buffering and Why Engines Avoid mmap",
+              "understandSpec": "Why engines with their own buffer pool open files with O_DIRECT to avoid caching each page twice, why PostgreSQL still uses buffered I/O and leans on the OS page cache, and why an mmap-based buffer pool loses control over eviction order, write-back timing and I/O error handling.",
+              "signOffGate": "Argue for or against an mmap-based buffer pool in a new transactional engine, citing three concrete problems among write ordering against the WAL, page-fault stalls, TLB shootdowns and error signalling, plus one workload where mmap is acceptable.",
+              "misconception": "mmap gives a database a free buffer pool because the kernel caches pages anyway. The kernel may write a dirty page before its log record is durable and stalls threads on page faults the engine cannot schedule around.",
+              "realWorldExample": "MongoDB replaced its mmap-based MMAPv1 engine with WiredTiger; Crotty, Leis and Pavlo's CIDR 2022 paper 'Are You Sure You Want to Use MMAP in Your DBMS?' catalogues the problems, while LMDB is a deliberate mmap design for read-heavy loads.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.1.3.working-set-cache-locality"
-              ]
-            },
-            {
-              "topicId": "topic.1.3.io-scheduling-for-databases",
-              "title": "IO Scheduling for Databases",
-              "understandSpec": "the intuition, formal core, and boundary cases of IO Scheduling for Databases",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 35,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.1.3.huge-pages-for-buffers"
+                "topic.1.2.buffer-pool-frames-pinning-dirty"
               ]
             }
           ]
@@ -177,61 +156,73 @@
     },
     {
       "tierNumber": 2,
-      "title": "Transactions & Concurrency",
-      "description": "Tier 2 of Database Internals Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Index Structures: B+ Trees and LSM Trees",
+      "description": "Compares the two families of on-disk index that dominate real engines: update-in-place B+ trees and log-structured merge trees. The goal is to size each, explain its concurrency and maintenance costs, and pick one for a workload by its amplification profile.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "2.1",
-          "title": "Isolation & MVCC",
-          "description": "Isolation & MVCC within Transactions & Concurrency: core mechanisms, failure modes, and trade-offs.",
+          "title": "B+ Trees in Practice",
+          "description": "Implementation-level B+ trees: fanout and height arithmetic, split and fill-factor policy, latch coupling and B-link trees for concurrency, and the clustered-versus-heap choice that separates InnoDB from PostgreSQL.",
           "topics": [
             {
-              "topicId": "topic.2.1.dirty-reads-phantom-phenomena",
-              "title": "Dirty Reads & Phantom Phenomena",
-              "understandSpec": "the intuition, formal core, and boundary cases of dirty Reads & Phantom Phenomena",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 45,
+              "topicId": "topic.2.1.bplus-tree-fanout-and-height",
+              "title": "B+ Tree Fanout, Height and Page Arithmetic",
+              "understandSpec": "Why a B+ tree keeps records or record pointers only in linked leaves and separator keys in internal nodes, how key and pointer size set fanout, and why that fanout keeps a billion-row index three or four levels deep with the upper levels permanently cached.",
+              "signOffGate": "Size a B+ tree for 500 million rows with 8-byte keys, 6-byte child pointers and 16 KB pages at 69% fill: compute internal fanout, leaf count and height, then state how many disk reads a point lookup costs when the top two levels are cached.",
+              "misconception": "An index lookup costs about log2(n) disk reads, like a binary search tree. Fanout is in the hundreds, so height grows with log base several hundred of n and usually only the leaf read misses the cache.",
+              "realWorldExample": "Choosing a 16-byte UUID over an 8-byte bigint primary key lowers fanout in InnoDB and also widens every secondary index, because each secondary entry stores the primary key.",
+              "estimatedMinutes": 30,
               "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.1.3.io-scheduling-for-databases"
-              ]
+                "topic.1.1.disk-pages-and-io-costs"
+              ],
+              "calculator": "bplus_tree"
             },
             {
-              "topicId": "topic.2.1.mvcc-version-chains",
-              "title": "MVCC Version Chains",
-              "understandSpec": "the intuition, formal core, and boundary cases of MVCC Version Chains",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 50,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.2.1.splits-merges-fill-factor",
+              "title": "Splits, Merges and Fill Factor",
+              "understandSpec": "How an insert into a full leaf splits it and pushes a separator up, possibly cascading to the root, why ever-increasing keys allow a rightmost split that leaves pages full instead of half full, why merges are usually deferred, and how fill factor reserves space for later in-place updates.",
+              "signOffGate": "Insert keys 10, 20, ..., 100 into a B+ tree whose nodes hold at most 3 keys and draw the tree after each split; then predict average leaf utilisation for random UUIDv4 inserts versus sequential bigint inserts.",
+              "misconception": "Random primary keys only cost a little extra CPU. They scatter inserts across all leaves, causing 50/50 splits, roughly 69% average utilisation and many more dirty pages per insert than an append-only key.",
+              "realWorldExample": "InnoDB tables keyed by UUIDv4 suffer constant page splits and buffer pool churn, one reason time-ordered UUIDv7 and ULID keys became popular; PostgreSQL exposes fillfactor per table and per index for update-heavy data.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.2.1.dirty-reads-phantom-phenomena"
-              ]
+                "topic.2.1.bplus-tree-fanout-and-height"
+              ],
+              "calculator": "bplus_tree"
             },
             {
-              "topicId": "topic.2.1.snapshot-isolation-anomalies",
-              "title": "Snapshot Isolation Anomalies",
-              "understandSpec": "the intuition, formal core, and boundary cases of snapshot Isolation Anomalies",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "topicId": "topic.2.1.latch-crabbing-and-blink-trees",
+              "title": "Latch Crabbing and B-link Trees",
+              "understandSpec": "How threads traverse a B+ tree concurrently by latch crabbing (hold the parent until the child is known safe), why optimistic descent with read latches and restart-on-split scales better, and how Lehman-Yao B-link trees add right-sibling links and high keys so readers survive concurrent splits.",
+              "signOffGate": "T1 inserts into a full leaf L while T2 searches for a key that moves to L's new right sibling. Trace the latches held at each step under pessimistic crabbing and under a B-link tree, and show why T2 still finds the key.",
+              "misconception": "Latches on index pages are the same thing as transaction locks. Latches are in-memory mutexes held for microseconds to protect the structure, released long before commit and invisible to deadlock detection.",
+              "realWorldExample": "PostgreSQL's nbtree implements the Lehman and Yao B-link algorithm; InnoDB historically took an index-wide latch for structure modifications such as splits, a well-known hot spot on insert-heavy tables.",
               "estimatedMinutes": 40,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.2.1.mvcc-version-chains"
+                "topic.2.1.splits-merges-fill-factor",
+                "topic.1.2.buffer-pool-frames-pinning-dirty"
               ]
             },
             {
-              "topicId": "topic.2.1.serializable-validation",
-              "title": "Serializable Validation",
-              "understandSpec": "the intuition, formal core, and boundary cases of serializable Validation",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 45,
-              "epistemicType": "formal-math",
+              "topicId": "topic.2.1.clustered-vs-heap-and-secondary-indexes",
+              "title": "Clustered Indexes, Heap Tables and Secondary Indexes",
+              "understandSpec": "How InnoDB stores rows inside the primary-key B+ tree so secondary indexes carry the primary key and need a second lookup, while PostgreSQL keeps rows in an unordered heap with every index pointing at a ctid, and how covering indexes and index-only scans skip the base-table visit.",
+              "signOffGate": "For users(id PK, email, name) with an index on email, trace page reads for SELECT name FROM users WHERE email = ? in InnoDB and PostgreSQL, then design an index that makes it index-only in each and explain the visibility map's role.",
+              "misconception": "An index-only scan never touches the table. PostgreSQL checks the visibility map and still visits the heap for any page not marked all-visible, so a freshly updated table gains little until VACUUM runs.",
+              "realWorldExample": "MySQL's documentation advises short primary keys because every InnoDB secondary index entry repeats the primary key; PostgreSQL 9.2 added index-only scans that depend on the visibility map.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.2.1.snapshot-isolation-anomalies"
+                "topic.2.1.bplus-tree-fanout-and-height",
+                "topic.1.1.slotted-pages-and-record-layout"
               ]
             }
           ]
@@ -239,112 +230,94 @@
         {
           "clusterNumber": 2,
           "code": "2.2",
-          "title": "Locking & Deadlocks",
-          "description": "Locking & Deadlocks within Transactions & Concurrency: core mechanisms, failure modes, and trade-offs.",
+          "title": "LSM Trees and Bloom Filters",
+          "description": "The log-structured alternative: memtables and immutable SSTables, compaction strategies and their read, write and space amplification, the operational failure modes of tombstones and write stalls, and the Bloom filters that keep point reads affordable.",
           "topics": [
             {
-              "topicId": "topic.2.2.row-vs-table-locks",
-              "title": "Row vs Table Locks",
-              "understandSpec": "how row vs Table Locks works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 40,
+              "topicId": "topic.2.2.memtables-and-sstables",
+              "title": "Memtables, SSTables and the LSM Write Path",
+              "understandSpec": "How an LSM tree turns random writes into sequential ones: append to a WAL, insert into a sorted in-memory memtable (often a skip list), freeze and flush it as an immutable sorted SSTable with an index block, and answer reads by checking memtable and SSTables newest first.",
+              "signOffGate": "Trace put(k1), put(k2), delete(k1), flush, put(k1) through the WAL, memtable and SSTables, then show the order in which get(k1) consults each structure and which version it returns.",
+              "misconception": "SSTables are updated in place when a key changes. They are immutable; a newer version or tombstone lands in a newer file and the old one survives until compaction rewrites it.",
+              "realWorldExample": "LevelDB, RocksDB, Cassandra, ScyllaDB and HBase follow the 1996 LSM design of O'Neil et al.; RocksDB is the engine under MyRocks and TiKV, and CockroachDB used it before moving to its own Pebble.",
+              "estimatedMinutes": 35,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.2.1.serializable-validation"
+                "topic.1.1.disk-pages-and-io-costs"
               ]
             },
             {
-              "topicId": "topic.2.2.lock-lock-ordering-prevention",
-              "title": "Lock Lock Ordering & Prevention",
-              "understandSpec": "how lock Lock Ordering & Prevention works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 50,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.2.2.row-vs-table-locks"
-              ]
-            },
-            {
-              "topicId": "topic.2.2.deadlock-detection-victim-choice",
-              "title": "Deadlock Detection & Victim Choice",
-              "understandSpec": "how deadlock Detection & Victim Choice works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 50,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.2.2.lock-lock-ordering-prevention"
-              ]
-            },
-            {
-              "topicId": "topic.2.2.optimistic-concurrency-control",
-              "title": "Optimistic Concurrency Control",
-              "understandSpec": "how optimistic Concurrency Control works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "topicId": "topic.2.2.leveled-vs-tiered-compaction",
+              "title": "Leveled, Tiered and Time-Window Compaction",
+              "understandSpec": "How size-tiered compaction merges similar-sized SSTables (cheap writes, many overlapping runs per read), how leveled compaction keeps each level one sorted run about 10x the previous (cheaper reads and space, costlier writes), and where time-window and FIFO strategies suit TTL data.",
+              "signOffGate": "For 1 TB of data with a 10x level multiplier and a 256 MB first level, estimate the level count and worst-case write amplification under leveled compaction, then choose a strategy for write-heavy time-series data with a 30-day TTL and justify it.",
+              "misconception": "Compaction is background housekeeping that can be ignored when sizing hardware. It often uses most of the disk's write bandwidth, and when it falls behind reads slow down and writes stall.",
+              "realWorldExample": "Cassandra offers STCS, LCS and TWCS per table; RocksDB defaults to leveled compaction with universal compaction as its tiered option, and ScyllaDB added incremental compaction to cut STCS's temporary disk-space needs.",
               "estimatedMinutes": 40,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.2.2.deadlock-detection-victim-choice"
-              ]
-            }
-          ]
-        },
-        {
-          "clusterNumber": 3,
-          "code": "2.3",
-          "title": "Distributed Transactions",
-          "description": "Distributed Transactions within Transactions & Concurrency: core mechanisms, failure modes, and trade-offs.",
-          "topics": [
-            {
-              "topicId": "topic.2.3.two-phase-commit-costs",
-              "title": "Two-Phase Commit Costs",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for two-Phase Commit Costs",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 40,
-              "epistemicType": "conceptual-framework",
+              "epistemicType": "empirical-causal",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.2.2.optimistic-concurrency-control"
+                "topic.2.2.memtables-and-sstables"
               ]
             },
             {
-              "topicId": "topic.2.3.saga-compensation-patterns",
-              "title": "Saga Compensation Patterns",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for saga Compensation Patterns",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 45,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.2.2.read-write-space-amplification",
+              "title": "Read, Write and Space Amplification",
+              "understandSpec": "How to account for bytes physically written per byte the user writes, disk reads per lookup and disk bytes per live byte, why the RUM conjecture says an access method can optimise at most two of read, update and memory overhead, and where B+ trees and LSM trees sit.",
+              "signOffGate": "Compute write amplification for a B+ tree that rewrites a 16 KB page for each random 100-byte update versus a 5-level leveled LSM with fanout 10; then predict which wears an SSD faster and which needs more disk space.",
+              "misconception": "LSM trees always beat B+ trees on writes. Leveled write amplification of 10-30x can approach a B+ tree's when updates cluster on hot pages, and B+ trees usually win on read latency.",
+              "realWorldExample": "Facebook's migration of its main MySQL user database from InnoDB to MyRocks roughly halved storage and cut bytes written to flash, the two numbers that justified the change.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.2.3.two-phase-commit-costs"
+                "topic.2.2.leveled-vs-tiered-compaction",
+                "topic.2.1.splits-merges-fill-factor"
               ]
             },
             {
-              "topicId": "topic.2.3.outbox-pattern",
-              "title": "Outbox Pattern",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for outbox Pattern",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 50,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "topicId": "topic.2.2.tombstones-and-write-stalls",
+              "title": "Tombstones, Write Stalls and Compaction Debt",
+              "understandSpec": "Why deletes in an LSM are writes (tombstones) that slow range scans until compaction drops them past the oldest snapshot, and how level-0 file counts and pending compaction bytes trigger slowdowns and then hard write stops when ingest outpaces compaction.",
+              "signOffGate": "A RocksDB-backed service shows p99 write latency spikes every few minutes, and its LOG reports level-0 write stalls. Diagnose the chain of causes and propose three tuning changes along with the cost of each.",
+              "misconception": "Deleting data frees space and speeds up reads immediately. Tombstones take space and must be skipped on every read until compaction purges them, so a mass delete can make queries slower first.",
+              "realWorldExample": "Cassandra aborts queries that scan more than tombstone_failure_threshold tombstones (100,000 by default), a common incident on queue-like tables; gc_grace_seconds controls how long tombstones must survive.",
+              "estimatedMinutes": 35,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.2.3.saga-compensation-patterns"
+                "topic.2.2.leveled-vs-tiered-compaction"
               ]
             },
             {
-              "topicId": "topic.2.3.exactly-once-delivery-illusions",
-              "title": "Exactly-Once Delivery Illusions",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for exactly-Once Delivery Illusions",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 45,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.2.2.bloom-filter-sizing",
+              "title": "Bloom Filter Sizing and False-Positive Rate",
+              "understandSpec": "How a Bloom filter answers 'definitely absent' or 'maybe present' with k hash functions over m bits, the false-positive formula (1 - e^(-kn/m))^k, why k = (m/n) ln 2 is optimal, and why about 10 bits per key gives roughly 1% false positives.",
+              "signOffGate": "Size a Bloom filter for 200 million keys at 1% and at 0.1% false-positive rate: compute bits, megabytes and optimal k for each, and state the memory price of each extra order of magnitude of accuracy.",
+              "misconception": "A Bloom filter starts giving false negatives once it gets too full. It never does; overfilling only raises the false-positive rate, and deletion is impossible without a counting variant.",
+              "realWorldExample": "RocksDB's classic 10-bits-per-key filter gives about 1% false positives; Cassandra's bloom_filter_fp_chance defaults to 0.01 for size-tiered tables and 0.1 for leveled ones.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [],
+              "calculator": "bloom"
+            },
+            {
+              "topicId": "topic.2.2.bloom-filters-on-the-read-path",
+              "title": "Bloom Filters on the LSM Read Path",
+              "understandSpec": "How per-SSTable filters let a point lookup skip files that cannot hold the key, why whole-key filters do nothing for range scans unless a prefix filter matches the key design, and how partitioned filters and pinning filter blocks in memory keep their cost bounded at scale.",
+              "signOffGate": "A lookup for an absent key must consider one SSTable on each of 6 levels: compute expected disk reads with no filters and with 10-bit-per-key filters, then explain why the same table's range scans did not speed up after filters were enabled.",
+              "misconception": "Bloom filters speed up every read. They help only point lookups for keys absent from most files; a present key still costs a real read and range scans ignore whole-key filters.",
+              "realWorldExample": "Cassandra checks each SSTable's Bloom filter before its partition index on partition-key reads; RocksDB's prefix_extractor enables prefix Bloom filters for scans within one key prefix.",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.2.3.outbox-pattern"
-              ]
+                "topic.2.2.bloom-filter-sizing",
+                "topic.2.2.memtables-and-sstables"
+              ],
+              "calculator": "bloom"
             }
           ]
         }
@@ -352,61 +325,56 @@
     },
     {
       "tierNumber": 3,
-      "title": "Query Processing",
-      "description": "Tier 3 of Database Internals Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Logging, Durability and Crash Recovery",
+      "description": "Explains what a commit actually promises and how the engine keeps that promise across power loss: the write-ahead rule, fsync and group commit, torn-page protection, and the ARIES recovery algorithm that most transactional engines follow.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "3.1",
-          "title": "Planning & Optimization",
-          "description": "Planning & Optimization within Query Processing: core mechanisms, failure modes, and trade-offs.",
+          "title": "Write-Ahead Logging",
+          "description": "The rules that make commits durable without flushing data pages: the WAL protocol and steal/no-force buffering, the fsync and group-commit mechanics that set commit throughput, and the torn-page problem that full-page images and doublewrite solve.",
           "topics": [
             {
-              "topicId": "topic.3.1.cost-based-optimization",
-              "title": "Cost-Based Optimization",
-              "understandSpec": "the intuition, formal core, and boundary cases of cost-Based Optimization",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 55,
+              "topicId": "topic.3.1.wal-rule-steal-no-force",
+              "title": "The WAL Rule and Steal/No-Force Buffering",
+              "understandSpec": "Why the write-ahead rule (a log record is durable before the page it describes, and the commit record is durable before commit is acknowledged) lets the buffer pool steal (flush uncommitted pages) and not force (skip flushing at commit), and why that pairing requires both undo and redo.",
+              "signOffGate": "Fill in the 2x2 grid of steal/no-steal and force/no-force, stating for each cell whether recovery needs undo, redo, both or neither, and identify which cell an engine that keeps no undo information must occupy.",
+              "misconception": "The log is a backup that only matters after a crash. It is the primary record of durability; data files are a lazily updated cache of it, which is why commit needs only a sequential log write.",
+              "realWorldExample": "PostgreSQL's pg_wal, InnoDB's redo log and SQLite's WAL mode implement this rule; SQLite's default rollback-journal mode is the contrasting design that saves old pages and forces the database file at commit.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.2.buffer-pool-frames-pinning-dirty"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.fsync-and-group-commit",
+              "title": "fsync, Group Commit and Commit Latency",
+              "understandSpec": "Why each durable commit costs at least one fsync of the log, how group commit flushes many transactions' commit records together to multiply throughput, and how synchronous_commit = off or innodb_flush_log_at_trx_commit = 2 trade a bounded window of lost commits for latency.",
+              "signOffGate": "A log device completes an fsync in 2 ms. Compute maximum commits per second without group commit and with 50 transactions per flush, then state exactly what is lost on power failure with innodb_flush_log_at_trx_commit = 2.",
+              "misconception": "fsync returning means the data is safe. Drives with volatile write caches can acknowledge early, and in 2018 PostgreSQL found that Linux could clear a failed fsync's error, so a retry silently lost writes.",
+              "realWorldExample": "The 2018 'fsyncgate' discussion led PostgreSQL's early-2019 releases to PANIC on fsync failure rather than retry; MySQL's binlog_group_commit_sync_delay trades a little latency for larger commit groups.",
+              "estimatedMinutes": 35,
               "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.2.3.exactly-once-delivery-illusions"
-              ]
+                "topic.3.1.wal-rule-steal-no-force"
+              ],
+              "calculator": "disk"
             },
             {
-              "topicId": "topic.3.1.join-order-dynamic-programming",
-              "title": "Join Order & Dynamic Programming",
-              "understandSpec": "the intuition, formal core, and boundary cases of join Order & Dynamic Programming",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 45,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.3.1.torn-pages-and-full-page-writes",
+              "title": "Torn Pages, Full-Page Writes and the Doublewrite Buffer",
+              "understandSpec": "Why an 8 KB or 16 KB page written as several 4 KB device sectors can be half-written on power loss, why replaying a page-level log record cannot repair a torn page, and the two standard fixes: PostgreSQL's full-page images after each checkpoint and InnoDB's doublewrite buffer.",
+              "signOffGate": "A crash tears an 8 KB page so its second half is stale. Explain why replaying 'insert tuple at slot 7' cannot fix it, then compare WAL volume after a checkpoint with full_page_writes on versus storage that guarantees atomic page writes.",
+              "misconception": "Page checksums prevent torn pages. They only detect them after the fact; repairing the page needs a separate intact copy from a full-page image or the doublewrite area.",
+              "realWorldExample": "PostgreSQL WAL volume spikes right after each checkpoint because of full-page writes, one reason to lengthen checkpoint_timeout; on ZFS, InnoDB's doublewrite buffer is often disabled because copy-on-write makes page writes atomic.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.3.1.cost-based-optimization"
-              ]
-            },
-            {
-              "topicId": "topic.3.1.statistics-cardinality-estimation",
-              "title": "Statistics & Cardinality Estimation",
-              "understandSpec": "the intuition, formal core, and boundary cases of statistics & Cardinality Estimation",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 65,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.3.1.join-order-dynamic-programming"
-              ]
-            },
-            {
-              "topicId": "topic.3.1.plan-flapping-causes",
-              "title": "Plan Flapping Causes",
-              "understandSpec": "the intuition, formal core, and boundary cases of plan Flapping Causes",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 40,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.3.1.statistics-cardinality-estimation"
+                "topic.3.1.wal-rule-steal-no-force"
               ]
             }
           ]
@@ -414,111 +382,63 @@
         {
           "clusterNumber": 2,
           "code": "3.2",
-          "title": "Index Design",
-          "description": "Index Design within Query Processing: core mechanisms, failure modes, and trade-offs.",
+          "title": "ARIES-Style Recovery",
+          "description": "The recovery algorithm behind DB2, SQL Server and much of InnoDB: log sequence numbers and pageLSN for idempotent redo, fuzzy checkpoints, the analysis, redo and undo passes, and compensation records that keep recovery correct across repeated crashes.",
           "topics": [
             {
-              "topicId": "topic.3.2.composite-covering-indexes",
-              "title": "Composite & Covering Indexes",
-              "understandSpec": "the idiomatic pattern for composite & Covering Indexes, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 40,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
-              "prerequisiteTopicIds": [
-                "topic.3.1.plan-flapping-causes"
-              ]
-            },
-            {
-              "topicId": "topic.3.2.partial-expression-indexes",
-              "title": "Partial & Expression Indexes",
-              "understandSpec": "the idiomatic pattern for partial & Expression Indexes, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 45,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
-              "prerequisiteTopicIds": [
-                "topic.3.2.composite-covering-indexes"
-              ]
-            },
-            {
-              "topicId": "topic.3.2.index-only-scans",
-              "title": "Index-Only Scans",
-              "understandSpec": "the idiomatic pattern for index-Only Scans, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 50,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
-              "prerequisiteTopicIds": [
-                "topic.3.2.partial-expression-indexes"
-              ]
-            },
-            {
-              "topicId": "topic.3.2.unused-index-hunts",
-              "title": "Unused Index Hunts",
-              "understandSpec": "the idiomatic pattern for unused Index Hunts, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 50,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
-              "prerequisiteTopicIds": [
-                "topic.3.2.index-only-scans"
-              ]
-            }
-          ]
-        },
-        {
-          "clusterNumber": 3,
-          "code": "3.3",
-          "title": "Execution Engines",
-          "description": "Execution Engines within Query Processing: core mechanisms, failure modes, and trade-offs.",
-          "topics": [
-            {
-              "topicId": "topic.3.3.vectorized-execution",
-              "title": "Vectorized Execution",
-              "understandSpec": "how vectorized Execution works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 40,
+              "topicId": "topic.3.2.lsns-and-page-lsn",
+              "title": "LSNs, pageLSN and Log Record Types",
+              "understandSpec": "How every log record gets a monotonically increasing log sequence number, why each page stores the LSN of the last change applied to it so redo can skip work already on disk, and the difference between physical, logical and physiological (page-addressed, logical within the page) records.",
+              "signOffGate": "Log records 10, 20 and 30 all modify page P, whose on-disk pageLSN is 20. Decide which records redo must reapply and show why applying record 10 a second time would corrupt the page for a physiological insert.",
+              "misconception": "Redo blindly replays every log record since the last checkpoint. Records with an LSN not above the page's pageLSN are skipped, which is what makes running recovery again after a second crash safe.",
+              "realWorldExample": "PostgreSQL's pageinspect extension shows each page's LSN, pg_current_wal_lsn() gives the current WAL position, and replicas report replay_lsn so replication lag is measured in bytes of WAL.",
+              "estimatedMinutes": 30,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.3.2.unused-index-hunts"
+                "topic.3.1.wal-rule-steal-no-force"
               ]
             },
             {
-              "topicId": "topic.3.3.parallel-query-execution",
-              "title": "Parallel Query Execution",
-              "understandSpec": "how parallel Query Execution works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 45,
+              "topicId": "topic.3.2.fuzzy-checkpoints",
+              "title": "Fuzzy Checkpoints",
+              "understandSpec": "Why halting writes to flush every dirty page (a sharp checkpoint) is unacceptable, how a fuzzy checkpoint records the dirty page table with each page's recLSN and the active transaction table while work continues, and how the minimum recLSN bounds both recovery time and log recycling.",
+              "signOffGate": "A checkpoint record lists dirty pages {P3: recLSN 140, P7: recLSN 95} and active transactions {T4: lastLSN 160}. Determine where redo starts and which log can be recycled, then predict the effect of doubling the checkpoint interval on recovery time and write volume.",
+              "misconception": "A checkpoint means all data was on disk at that instant. A fuzzy checkpoint only records what was dirty; pages are flushed gradually and redo starts at the oldest recLSN, which can precede the checkpoint record.",
+              "realWorldExample": "PostgreSQL spreads checkpoint writes over checkpoint_completion_target of the interval (0.9 by default since version 14); InnoDB checkpoints continuously, driven by how full its redo log is.",
+              "estimatedMinutes": 30,
               "epistemicType": "mechanistic-systems",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.3.3.vectorized-execution"
+                "topic.3.2.lsns-and-page-lsn"
               ]
             },
             {
-              "topicId": "topic.3.3.hash-vs-sort-merge-joins",
-              "title": "Hash vs Sort-Merge Joins",
-              "understandSpec": "how hash vs Sort-Merge Joins works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 50,
+              "topicId": "topic.3.2.aries-analysis-redo-undo",
+              "title": "ARIES Analysis, Redo and Undo Passes",
+              "understandSpec": "How ARIES recovers in three passes: analysis rebuilds the dirty page and transaction tables from the last checkpoint, redo repeats history for every transaction including losers from the minimum recLSN, and undo rolls back losers in reverse LSN order along prevLSN chains.",
+              "signOffGate": "Given a 12-record log with a checkpoint, two committed transactions, one uncommitted transaction and a crash, run all three ARIES passes: list the tables after analysis, the records redone and skipped, and the undo order for the loser.",
+              "misconception": "Redo needs to replay only committed transactions. ARIES repeats history for losers as well, so pages reach their exact pre-crash state before undo; skipping losers breaks page consistency and logical undo.",
+              "realWorldExample": "ARIES (Mohan et al., IBM, 1992) underlies DB2 and SQL Server and shapes InnoDB's recovery; SQL Server's Accelerated Database Recovery later reworked undo with a persistent version store so recovery time no longer grows with long transactions.",
+              "estimatedMinutes": 45,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.2.fuzzy-checkpoints"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.compensation-log-records",
+              "title": "Compensation Log Records and Crashes During Recovery",
+              "understandSpec": "Why every undo step is logged as a compensation log record carrying an undoNextLSN, so a crash in the middle of undo never reverses the same change twice and recovery always makes forward progress, and how the same mechanism serves ordinary transaction rollback.",
+              "signOffGate": "The system crashes again halfway through undoing T3, after CLRs were written for two of T3's four updates. Trace the second recovery, showing which records redo reapplies and where undo resumes using undoNextLSN.",
+              "misconception": "Undo just reverses log records and needs no logging of its own. Without CLRs a second crash could redo an update without its reversal or undo the same update twice.",
+              "realWorldExample": "Killing a long bulk UPDATE in SQL Server or InnoDB starts a rollback that can take as long as the update itself, because every undo step is real work that writes a CLR; operators are routinely surprised by this.",
+              "estimatedMinutes": 30,
               "epistemicType": "mechanistic-systems",
               "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.3.3.parallel-query-execution"
-              ]
-            },
-            {
-              "topicId": "topic.3.3.spilling-external-sorts",
-              "title": "Spilling & External Sorts",
-              "understandSpec": "how spilling & External Sorts works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 45,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.3.3.hash-vs-sort-merge-joins"
+                "topic.3.2.aries-analysis-redo-undo"
               ]
             }
           ]
@@ -527,61 +447,53 @@
     },
     {
       "tierNumber": 4,
-      "title": "Distributed Databases",
-      "description": "Tier 4 of Database Internals Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Transactions, MVCC and Locking",
+      "description": "Turns isolation levels from definitions into behaviour: which anomalies each engine actually allows, how PostgreSQL and InnoDB implement multiversioning, and how lock managers, gap locks and deadlock detectors serialise conflicting writers.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "4.1",
-          "title": "Replication & Consistency",
-          "description": "Replication & Consistency within Distributed Databases: core mechanisms, failure modes, and trade-offs.",
+          "title": "Isolation Anomalies in Practice",
+          "description": "The concrete anomalies that isolation levels permit or forbid, the gap between ANSI names and what PostgreSQL, MySQL and Oracle really do, snapshot isolation's write skew, and how serializable snapshot isolation closes it.",
           "topics": [
             {
-              "topicId": "topic.4.1.leader-follower-replication-lag",
-              "title": "Leader-Follower Replication Lag",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for leader-Follower Replication Lag",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 65,
+              "topicId": "topic.4.1.isolation-anomalies-in-practice",
+              "title": "Isolation Anomalies and What Vendors Mean by Each Level",
+              "understandSpec": "The anomalies that matter (dirty write, dirty read, lost update, non-repeatable read, read skew, phantom, write skew), which levels forbid each in the Berenson et al. critique of ANSI SQL, and why the ANSI definitions are loose enough that one level name means different things per vendor.",
+              "signOffGate": "Two transactions each read a balance, compute balance - 100 in the application and write it back. Show the interleaving that loses an update and state whether it happens under PostgreSQL READ COMMITTED, PostgreSQL REPEATABLE READ and InnoDB REPEATABLE READ.",
+              "misconception": "The same isolation level name gives the same guarantees everywhere. Oracle's SERIALIZABLE is snapshot isolation, and InnoDB's REPEATABLE READ allows lost updates that PostgreSQL's REPEATABLE READ aborts.",
+              "realWorldExample": "Martin Kleppmann's Hermitage project tests each anomaly against PostgreSQL, MySQL, Oracle and SQL Server, and Jepsen analyses have repeatedly found databases providing weaker isolation than documented.",
+              "estimatedMinutes": 40,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": []
+            },
+            {
+              "topicId": "topic.4.1.snapshot-isolation-and-write-skew",
+              "title": "Snapshot Isolation and Write Skew",
+              "understandSpec": "How snapshot isolation gives each transaction a consistent snapshot and aborts on write-write conflicts (first committer or first updater wins), and why two transactions that read overlapping data but write different rows can still break an invariant: write skew.",
+              "signOffGate": "Two doctors are on call; each transaction checks that at least two are on call, then takes its own doctor off. Trace both under snapshot isolation to show the invariant breaking, then fix it with SELECT ... FOR UPDATE and with a materialised conflict row.",
+              "misconception": "Snapshot isolation is serializable because every transaction reads a consistent snapshot. Consistent reads do not stop write skew, because no write-write conflict is detected when the rows written differ.",
+              "realWorldExample": "The on-call doctors example was popularised by Kleppmann's Designing Data-Intensive Applications; meeting-room double booking is the same pattern, and both PostgreSQL REPEATABLE READ and Oracle SERIALIZABLE permit it.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.3.3.spilling-external-sorts"
+                "topic.4.1.isolation-anomalies-in-practice"
               ]
             },
             {
-              "topicId": "topic.4.1.quorum-reads-writes",
-              "title": "Quorum Reads & Writes",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for quorum Reads & Writes",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 60,
+              "topicId": "topic.4.1.serializable-snapshot-isolation",
+              "title": "Serializable Snapshot Isolation",
+              "understandSpec": "How SSI tracks read-write antidependencies with non-blocking SIREAD locks and aborts when it sees a dangerous structure (two consecutive rw-edges through a pivot transaction), why it aborts some transactions that were actually safe, and how lock granularity drives that false-positive rate.",
+              "signOffGate": "Given T1 -rw-> T2 -rw-> T3 with T3 committing first, identify the pivot and explain why the order of commits makes this structure dangerous, then write the client retry loop that must handle SQLSTATE 40001.",
+              "misconception": "PostgreSQL's SERIALIZABLE locks everything and runs transactions one at a time. They run concurrently on snapshots and are aborted only when a possible cycle is detected, so applications must be ready to retry.",
+              "realWorldExample": "PostgreSQL 9.1 shipped SSI (Ports and Grittner, VLDB 2012) as its SERIALIZABLE level; CockroachDB runs SERIALIZABLE by default and documents client-side retry of serialization failures as mandatory.",
+              "estimatedMinutes": 40,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.4.1.leader-follower-replication-lag"
-              ]
-            },
-            {
-              "topicId": "topic.4.1.conflict-resolution-strategies",
-              "title": "Conflict Resolution Strategies",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for conflict Resolution Strategies",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 70,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
-              "prerequisiteTopicIds": [
-                "topic.4.1.quorum-reads-writes"
-              ]
-            },
-            {
-              "topicId": "topic.4.1.multi-leader-failure-modes",
-              "title": "Multi-Leader Failure Modes",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for multi-Leader Failure Modes",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 60,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.4.1.conflict-resolution-strategies"
+                "topic.4.1.snapshot-isolation-and-write-skew"
               ]
             }
           ]
@@ -589,55 +501,66 @@
         {
           "clusterNumber": 2,
           "code": "4.2",
-          "title": "Partitioning",
-          "description": "Partitioning within Distributed Databases: core mechanisms, failure modes, and trade-offs.",
+          "title": "MVCC Implementations",
+          "description": "How multiversioning is built in the two most widely deployed open-source engines: visibility rules over transaction ids, PostgreSQL's append-only heap with HOT and VACUUM, InnoDB's in-place updates with undo chains and purge, and what long transactions do to both.",
           "topics": [
             {
-              "topicId": "topic.4.2.range-vs-hash-partitioning",
-              "title": "Range vs Hash Partitioning",
-              "understandSpec": "how range vs Hash Partitioning works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 60,
+              "topicId": "topic.4.2.mvcc-snapshots-and-visibility",
+              "title": "MVCC Snapshots and Visibility Rules",
+              "understandSpec": "How an MVCC engine tags row versions with creating and deleting transaction ids, how a snapshot (xmin, xmax and an in-progress list) decides which version a reader sees, and why readers never block writers while concurrent writers to one row still conflict.",
+              "signOffGate": "Snapshot: xmin=100, xmax=105, in progress {102}. Versions: A (created 99, deleted 103), B (created 103, deleted 106), C (created 106); 103 committed. Decide which version the reader sees and justify each decision.",
+              "misconception": "MVCC means there are no locks at all. Readers take none, but two transactions updating the same row still serialise on a row lock or one aborts under first-updater-wins.",
+              "realWorldExample": "PostgreSQL stores xmin and xmax in every heap tuple header and exposes them as system columns (SELECT xmin, xmax, * FROM t); InnoDB builds a read view of active transaction ids when a consistent read begins.",
+              "estimatedMinutes": 35,
               "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.1.isolation-anomalies-in-practice"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.postgres-heap-mvcc-hot-vacuum",
+              "title": "PostgreSQL MVCC: Heap Versions, HOT and VACUUM",
+              "understandSpec": "Why PostgreSQL writes a new heap tuple for every UPDATE and leaves the old one dead in place, how HOT updates chain versions within one page to skip index updates when no indexed column changes, and how VACUUM and autovacuum reclaim dead tuples and maintain the visibility map.",
+              "signOffGate": "A 10 GB table taking 5,000 updates per second has grown to 60 GB with no growth in live rows. Diagnose likely causes from pg_stat_user_tables (n_dead_tup, n_tup_hot_upd, last_autovacuum) and propose fixes using fillfactor, autovacuum settings and index choices.",
+              "misconception": "VACUUM shrinks the table file. Plain VACUUM only makes space reusable inside existing pages; giving it back to the OS needs VACUUM FULL or pg_repack, which rewrite the table.",
+              "realWorldExample": "Uber's 2016 post on moving from PostgreSQL to MySQL centred on this design's write amplification across many indexes; HOT updates and lower fillfactor are the standard mitigations.",
+              "estimatedMinutes": 40,
+              "epistemicType": "empirical-causal",
               "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.1.multi-leader-failure-modes"
+                "topic.4.2.mvcc-snapshots-and-visibility",
+                "topic.2.1.clustered-vs-heap-and-secondary-indexes"
               ]
             },
             {
-              "topicId": "topic.4.2.hot-partition-detection",
-              "title": "Hot Partition Detection",
-              "understandSpec": "how hot Partition Detection works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 70,
+              "topicId": "topic.4.2.innodb-undo-logs-and-purge",
+              "title": "InnoDB MVCC: In-Place Updates, Undo Logs and Purge",
+              "understandSpec": "How InnoDB updates the clustered record in place and keeps the prior version in an undo log reached by a roll pointer, how a consistent read walks that chain back to the version its read view permits, and how purge discards undo once no read view needs it.",
+              "signOffGate": "Trace a REPEATABLE READ consistent read of a row updated three times since the reader's read view was created, showing the roll-pointer chain walked; then explain why SHOW ENGINE INNODB STATUS reports a rising history list length.",
+              "misconception": "InnoDB's undo log exists only for rollback. It is also the version store for every consistent read, so one idle open transaction makes undo pile up and slows reads of hot rows.",
+              "realWorldExample": "A forgotten open transaction, often an idle session in a GUI client, can push InnoDB's history list length into the millions so simple queries walk long undo chains; alerting on it is standard MySQL practice.",
+              "estimatedMinutes": 35,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.4.2.range-vs-hash-partitioning"
+                "topic.4.2.mvcc-snapshots-and-visibility",
+                "topic.2.1.clustered-vs-heap-and-secondary-indexes"
               ]
             },
             {
-              "topicId": "topic.4.2.rebalancing-without-downtime",
-              "title": "Rebalancing Without Downtime",
-              "understandSpec": "how rebalancing Without Downtime works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 60,
-              "epistemicType": "mechanistic-systems",
+              "topicId": "topic.4.2.long-transactions-and-xid-wraparound",
+              "title": "Long Transactions, Bloat and XID Wraparound",
+              "understandSpec": "Why the oldest open snapshot pins every newer version in both engines, why PostgreSQL's 32-bit transaction ids force anti-wraparound VACUUM to freeze old tuples before about 2 billion transactions pass, and what the server does if freezing cannot keep up.",
+              "signOffGate": "age(datfrozenxid) has reached 1.9 billion and autovacuum is blocked by a two-day-old idle-in-transaction session. Predict what PostgreSQL does next and write the steps to recover safely.",
+              "misconception": "Wraparound is a theoretical limit nobody hits. Busy clusters consume 2 billion transaction ids in weeks or months, and if freezing falls behind PostgreSQL stops assigning new ids to protect data.",
+              "realWorldExample": "Sentry (2015) and Mailchimp's Mandrill (2019) both had outages from PostgreSQL transaction id wraparound, each needing long emergency VACUUMs before writes resumed.",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
               "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.2.hot-partition-detection"
-              ]
-            },
-            {
-              "topicId": "topic.4.2.cross-shard-join-costs",
-              "title": "Cross-Shard Join Costs",
-              "understandSpec": "how cross-Shard Join Costs works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 60,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.4.2.rebalancing-without-downtime"
+                "topic.4.2.postgres-heap-mvcc-hot-vacuum",
+                "topic.4.2.innodb-undo-logs-and-purge"
               ]
             }
           ]
@@ -645,61 +568,398 @@
         {
           "clusterNumber": 3,
           "code": "4.3",
-          "title": "Production Case Studies",
-          "description": "Production Case Studies within Distributed Databases: core mechanisms, failure modes, and trade-offs.",
+          "title": "Lock Managers and Deadlocks",
+          "description": "Pessimistic concurrency control as engines implement it: latches versus locks and two-phase locking, the lock manager's data structures and intention modes, InnoDB's next-key locks against phantoms, and how deadlocks are detected and broken.",
           "topics": [
             {
-              "topicId": "topic.4.3.write-stall-postmortem",
-              "title": "Write Stall Postmortem",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for write Stall Postmortem",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 60,
+              "topicId": "topic.4.3.locks-vs-latches-and-2pl",
+              "title": "Locks vs Latches and Two-Phase Locking",
+              "understandSpec": "The difference between latches (short physical mutexes guarding in-memory structures) and locks (logical, held per transaction, visible to the deadlock detector), how two-phase locking guarantees conflict serializability, and why strict 2PL holds exclusive locks until commit to avoid cascading aborts.",
+              "signOffGate": "For the schedule r1(A) w2(A) r2(B) w1(B), draw the precedence graph and decide whether it is conflict-serializable, then show where each transaction blocks under 2PL and under strict 2PL.",
+              "misconception": "Two-phase locking means taking a read lock and then upgrading to a write lock. It means a growing phase then a shrinking phase per transaction: after the first release, no new lock may be acquired.",
+              "realWorldExample": "SQL Server and DB2 run strict 2PL under SERIALIZABLE; InnoDB's SERIALIZABLE turns plain SELECTs into SELECT ... FOR SHARE when autocommit is off.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.1.isolation-anomalies-in-practice",
+                "topic.2.1.latch-crabbing-and-blink-trees"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.lock-manager-and-intention-locks",
+              "title": "Lock Managers and Intention Locks",
+              "understandSpec": "How a lock manager keeps a hash table of lock heads with granted and waiting queues, the compatibility matrix for IS, IX, S, SIX and X, why intention locks let a table-level request avoid scanning row locks, and when lock escalation trades concurrency for memory.",
+              "signOffGate": "Fill in the compatibility matrix for IS, IX, S, SIX and X; then decide whether T2's request for an S lock on table orders is granted while T1 holds IX on orders and X on one row, and justify the answer.",
+              "misconception": "Locking a table and locking all its rows are equivalent. A table lock is one entry checked against intention locks, whereas row locks scale with rows touched, which is why engines escalate thousands of row locks into one table lock.",
+              "realWorldExample": "SQL Server attempts escalation to a table lock after about 5,000 locks on one object, a classic cause of unexpected blocking; PostgreSQL's pg_locks view shows each granted and waiting lock with its mode.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.3.locks-vs-latches-and-2pl"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.gap-and-next-key-locks",
+              "title": "Gap Locks, Next-Key Locks and Phantoms",
+              "understandSpec": "Why locking existing rows cannot stop phantom inserts, how predicate locks solve it in theory, and how InnoDB approximates them with next-key locks (a record plus the gap before it) on index ranges under REPEATABLE READ, including why a missing index widens the lock to the whole table.",
+              "signOffGate": "With a non-unique index on age holding 20, 30 and 40, list the locks taken by SELECT * FROM t WHERE age BETWEEN 25 AND 35 FOR UPDATE under InnoDB REPEATABLE READ, then predict whether concurrent inserts of age 22, 36 and 45 block.",
+              "misconception": "Gap locks only appear at SERIALIZABLE. InnoDB takes them at its default REPEATABLE READ for locking reads and updates, which is why inserts into an empty range can deadlock.",
+              "realWorldExample": "Select-then-insert-if-missing and INSERT ... ON DUPLICATE KEY UPDATE patterns in MySQL frequently deadlock on gap locks; many teams move to READ COMMITTED, which disables most gap locking.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.3.lock-manager-and-intention-locks",
+                "topic.2.1.clustered-vs-heap-and-secondary-indexes"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.deadlock-detection-and-victims",
+              "title": "Deadlock Detection and Victim Selection",
+              "understandSpec": "How a lock manager builds a waits-for graph and searches it for cycles on each wait or periodically, why timeouts are a cheaper but blunter alternative, how victims are chosen (least work done, youngest), and how wait-die and wound-wait prevent deadlock with timestamps.",
+              "signOffGate": "T1 holds A and waits for B, T2 holds B and waits for C, T3 holds C and waits for A, and T4 waits for A. Draw the waits-for graph, find the cycle and pick a victim; then show what wound-wait does when T3 requests A.",
+              "misconception": "A deadlock means the database has a bug. Deadlocks are an expected result of concurrent lock ordering; the engine aborts a victim and the application is expected to retry.",
+              "realWorldExample": "PostgreSQL waits deadlock_timeout (1 s by default) before running its detector; InnoDB checks immediately and lets very high-concurrency systems turn detection off with innodb_deadlock_detect, relying on innodb_lock_wait_timeout instead.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.3.lock-manager-and-intention-locks"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 5,
+      "title": "Query Execution and Optimisation",
+      "description": "Follows a query from plan to result: how executors process tuples, batches or compiled pipelines, how joins spend memory and I/O, and how a cost-based optimiser uses statistics to choose a plan, along with the predictable ways it gets that choice wrong.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "5.1",
+          "title": "Execution Models and Operators",
+          "description": "The three execution models used in practice (volcano iterators, vectorised batches and compiled push pipelines) and the join algorithms whose memory needs and spilling behaviour decide most query run times.",
+          "topics": [
+            {
+              "topicId": "topic.5.1.volcano-iterator-model",
+              "title": "The Volcano Iterator Model",
+              "understandSpec": "How each operator exposes open(), next() and close() and pulls one tuple at a time from its children, why that makes operators composable and pipelined, and why per-tuple virtual calls and poor cache locality cap throughput on in-memory data.",
+              "signOffGate": "Write next() for a filter and a nested-loop join in pseudocode, then trace the calls that produce the first two rows of SELECT * FROM a JOIN b ON a.id = b.aid WHERE a.x > 5 and mark the pipeline breakers in a plan that adds ORDER BY.",
+              "misconception": "Volcano evaluates each operator completely before passing results up. Tuples flow through pipelined operators one at a time; only blocking operators such as sort and hash build materialise their input.",
+              "realWorldExample": "Goetz Graefe's Volcano (1994) is the model used by PostgreSQL, whose ExecProcNode is the next() dispatch, and by MySQL's iterator executor introduced in 8.0.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": []
+            },
+            {
+              "topicId": "topic.5.1.vectorised-execution",
+              "title": "Vectorised Execution",
+              "understandSpec": "How operators that pass batches of around a thousand values per column amortise interpretation overhead, enable SIMD and keep working data in cache, why selection vectors avoid copying filtered rows, and why vectorisation pairs naturally with columnar storage.",
+              "signOffGate": "Rewrite a tuple-at-a-time filter-and-sum over one column as a batch loop with a selection vector, then estimate how the number of operator calls changes for 100 million rows with a batch size of 1,024.",
+              "misconception": "Vectorised execution means using SIMD instructions. SIMD helps, but most of the gain comes from amortising per-tuple interpretation and branch costs across a batch.",
+              "realWorldExample": "MonetDB/X100 (Boncz, Zukowski and Nes, CIDR 2005) introduced the approach, which became Vectorwise; DuckDB, ClickHouse and Databricks Photon are vectorised engines.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.5.1.volcano-iterator-model",
+                "topic.1.1.row-vs-column-storage"
+              ]
+            },
+            {
+              "topicId": "topic.5.1.compiled-push-based-execution",
+              "title": "Push-Based Pipelines and Query Compilation",
+              "understandSpec": "How push-based engines drive tuples from a scan up through a pipeline until a breaker, how compiling each pipeline into one tight loop keeps values in registers, and the trade-off against vectorisation in compile latency, debuggability and adaptivity.",
+              "signOffGate": "Hand-compile scan(orders) -> filter(total > 100) -> hash-join probe(customers) -> aggregate into a single loop, mark pipeline boundaries, and argue whether compilation or vectorisation better suits a 5 ms query run thousands of times per second.",
+              "misconception": "Compiled queries are always faster. Compilation can take milliseconds, longer than a short query runs, which is why systems cache plans or interpret first and compile only long-running pipelines.",
+              "realWorldExample": "HyPer (Neumann, VLDB 2011) generated LLVM IR per query; PostgreSQL 11 added LLVM JIT for expressions and tuple deforming, gated by jit_above_cost, and Umbra switches adaptively between interpreting and compiling.",
+              "estimatedMinutes": 35,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.2.cross-shard-join-costs"
+                "topic.5.1.vectorised-execution"
               ]
             },
             {
-              "topicId": "topic.4.3.slow-query-war-room",
-              "title": "Slow Query War Room",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for slow Query War Room",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 70,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.5.1.join-algorithms-and-spilling",
+              "title": "Join Algorithms, Memory Limits and Spilling",
+              "understandSpec": "How nested-loop, index nested-loop, hash and sort-merge joins differ in I/O cost and memory need, how Grace hash join partitions both inputs to disk when the build side exceeds memory, and how work_mem-style limits cause external sorts and hash batches.",
+              "signOffGate": "For R of 1,000 pages, S of 500 pages and 52 buffer pages, compute I/O for block nested-loop, Grace hash and sort-merge join, then choose one for an equi-join and one for the condition R.ts BETWEEN S.start AND S.end.",
+              "misconception": "Hash join is always the fastest join. It needs an equality predicate and memory for the build side; with few outer rows and an index on the inner side, index nested-loop does far less work.",
+              "realWorldExample": "PostgreSQL's EXPLAIN ANALYZE shows 'Batches: 8' on a Hash node or 'Sort Method: external merge Disk: ...' when work_mem is too small; SQL Server flags tempdb spills as warnings on plan operators.",
+              "estimatedMinutes": 40,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.4.3.write-stall-postmortem"
+                "topic.5.1.volcano-iterator-model",
+                "topic.1.1.disk-pages-and-io-costs"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "5.2",
+          "title": "Cost-Based Optimisation",
+          "description": "What a cost-based optimiser knows and assumes: cost constants and sampled statistics, the independence assumptions behind cardinality estimates, System R join enumeration, and the practical skill of reading plans to explain a regression.",
+          "topics": [
+            {
+              "topicId": "topic.5.2.cost-models-and-statistics",
+              "title": "Cost Models and Table Statistics",
+              "understandSpec": "How an optimiser estimates plan cost from page I/O and per-tuple CPU constants, and the statistics it uses: row and page counts, null fraction, distinct-value counts, most-common-value lists and equi-depth histograms built by sampling during ANALYZE.",
+              "signOffGate": "A 1-million-row column has n_distinct 50,000, a single MCV entry 'IN' at frequency 0.30 and a 100-bucket histogram over the rest. Estimate rows for country = 'IN', country = 'FR' and a range spanning 7 buckets.",
+              "misconception": "The optimiser sees the real data. It sees a sampled summary that goes stale after bulk changes, so a plan can be wrong simply because ANALYZE has not run since the table changed.",
+              "realWorldExample": "PostgreSQL stores these in pg_statistic, readable through pg_stats, with default_statistics_target 100; a classic incident is a nightly bulk load followed by disastrous nested-loop plans until ANALYZE catches up.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.5.1.join-algorithms-and-spilling"
               ]
             },
             {
-              "topicId": "topic.4.3.replication-lag-incident",
-              "title": "Replication Lag Incident",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for replication Lag Incident",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 60,
+              "topicId": "topic.5.2.cardinality-estimation-errors",
+              "title": "Cardinality Estimation and Correlated Predicates",
+              "understandSpec": "Why optimisers multiply selectivities as if predicates were independent and assume join keys overlap uniformly, how errors compound through multi-way joins, and the fixes: multi-column statistics, sampling and adaptive or runtime re-optimisation.",
+              "signOffGate": "For WHERE city = 'Paris' AND country = 'France' with selectivities 0.01 and 0.05 on 10 million rows, compute the independence estimate and the true count if every Paris row is in France, then write the CREATE STATISTICS statement that fixes it in PostgreSQL.",
+              "misconception": "Bad plans mostly come from an inaccurate cost model. Leis et al. showed cardinality errors dominate; given true cardinalities, even a simple cost model picks near-optimal plans.",
+              "realWorldExample": "Leis et al.'s 'How Good Are Query Optimizers, Really?' (VLDB 2015) built the Join Order Benchmark on IMDB data and found estimates off by orders of magnitude in every system tested.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.5.2.cost-models-and-statistics"
+              ]
+            },
+            {
+              "topicId": "topic.5.2.join-ordering-dynamic-programming",
+              "title": "Join Ordering with Dynamic Programming",
+              "understandSpec": "Why the number of join orders grows factorially, how System R's bottom-up dynamic programming keeps the cheapest plan per subset of relations plus plans with useful sort orders, why left-deep trees were the classic restriction, and when optimisers fall back to greedy or genetic search.",
+              "signOffGate": "For relations A, B, C and D with given base and pairwise join cardinalities, run System R dynamic programming over subsets of size 1, 2 and 3 and report the chosen left-deep order; then count the subsets enumerated for 12 relations.",
+              "misconception": "The optimiser tries every possible plan. Exhaustive search stops being feasible around a dozen relations, after which heuristics take over and plan quality can drop sharply.",
+              "realWorldExample": "Selinger et al.'s 1979 System R paper defined the method; PostgreSQL switches to its genetic optimiser at geqo_threshold (12 FROM items by default) and join_collapse_limit caps explicit-join reordering at 8.",
+              "estimatedMinutes": 40,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.5.2.cardinality-estimation-errors"
+              ]
+            },
+            {
+              "topicId": "topic.5.2.diagnosing-plan-regressions",
+              "title": "Reading Plans and Diagnosing Plan Regressions",
+              "understandSpec": "How to read EXPLAIN ANALYZE by comparing estimated and actual rows per node to find where estimates diverge, and the common causes of sudden regressions: stale statistics, parameter-sensitive plans, generic prepared-statement plans and data skew crossing a cost threshold.",
+              "signOffGate": "In an EXPLAIN ANALYZE, a Nested Loop's inner Index Scan shows rows=1 estimated, 48,000 actual and loops=48,000. Locate the estimate error, name the plan the optimiser should have chosen and give two ways to make it choose that plan.",
+              "misconception": "A query fast yesterday and slow today must be hitting a resource problem. Often the plan flipped because statistics or parameter values crossed a cost boundary while the SQL stayed the same.",
+              "realWorldExample": "SQL Server's parameter sniffing problem is why Query Store supports plan forcing; PostgreSQL may switch a prepared statement to a generic plan after five executions unless plan_cache_mode says otherwise.",
+              "estimatedMinutes": 40,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.5.2.join-ordering-dynamic-programming"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 6,
+      "title": "Replication and Distributed Databases",
+      "description": "Extends the single-node engine across machines: shipping the log to replicas, choosing when a commit is acknowledged, partitioning data and indexes, committing atomically across partitions, and building storage on consensus as distributed SQL systems do.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "6.1",
+          "title": "Replication",
+          "description": "Physical versus logical replication, the commit acknowledgement modes that set data-loss exposure, the lag and read-consistency problems replicas introduce, and failover without split brain.",
+          "topics": [
+            {
+              "topicId": "topic.6.1.physical-vs-logical-replication",
+              "title": "Physical vs Logical Replication",
+              "understandSpec": "How physical replication ships WAL or redo bytes so replicas are block-identical copies tied to one major version, how logical replication decodes the log into row changes that can be filtered, cross versions and feed other systems, and what each costs.",
+              "signOffGate": "Choose physical or logical replication for an HA hot standby, a near-zero-downtime major-version upgrade and streaming changes into Kafka, justifying each; then list what PostgreSQL logical replication does not carry over.",
+              "misconception": "MySQL's binlog replication is physical. Row-based binlog events are logical row changes, independent of InnoDB's redo log, which is why replicas can run different storage engines or layouts.",
+              "realWorldExample": "PostgreSQL streaming replication ships WAL, while its logical decoding powers Debezium change data capture; Amazon Aurora sends redo records to a shared storage layer instead of to replicas' own disks.",
+              "estimatedMinutes": 35,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.3.slow-query-war-room"
+                "topic.3.1.wal-rule-steal-no-force"
               ]
             },
             {
-              "topicId": "topic.4.3.storage-engine-migration",
-              "title": "Storage Engine Migration",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for storage Engine Migration",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 50,
+              "topicId": "topic.6.1.sync-vs-async-commit",
+              "title": "Synchronous, Semi-Synchronous and Asynchronous Commit",
+              "understandSpec": "When a primary acknowledges a commit relative to a replica receiving, flushing or applying it, how that sets the recovery point after failover, and why synchronous replication turns any replica slowdown or partition into commit latency or unavailability.",
+              "signOffGate": "Compare which acknowledged commits can be lost on primary failure under PostgreSQL synchronous_commit = local, remote_write, on and remote_apply with one synchronous standby, then choose a setting for a payments ledger with a 2 ms cross-zone round trip.",
+              "misconception": "Synchronous replication means replicas always return the latest data. With synchronous_commit = on the WAL is only flushed on the standby; reads there can still be stale until remote_apply.",
+              "realWorldExample": "MySQL semi-synchronous replication waits for a replica to receive and log the event, not apply it; classic Amazon RDS Multi-AZ replicates synchronously to a standby that serves no reads.",
+              "estimatedMinutes": 30,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.6.1.physical-vs-logical-replication",
+                "topic.3.1.fsync-and-group-commit"
+              ]
+            },
+            {
+              "topicId": "topic.6.1.replication-lag-and-read-consistency",
+              "title": "Replication Lag, Read-Your-Writes and Standby Conflicts",
+              "understandSpec": "What makes replicas fall behind (serial apply, large transactions, I/O), the anomalies clients see when reads go to a lagging replica, LSN- or GTID-based waits for read-your-writes, and why hot-standby queries get cancelled when replay must remove rows they can still see.",
+              "signOffGate": "A user updates their profile and the next page, served by a replica, shows the old value. Design a fix using the commit LSN or GTID, then weigh enabling hot_standby_feedback to stop 'canceling statement due to conflict with recovery' errors.",
+              "misconception": "Replication lag is a network problem. It usually comes from replay: a single apply thread or one large transaction or DDL on the primary must be replayed serially on the replica.",
+              "realWorldExample": "MySQL's WAIT_FOR_EXECUTED_GTID_SET and ProxySQL's GTID-aware routing implement read-your-writes; PostgreSQL's max_standby_streaming_delay bounds how long replay waits for conflicting queries.",
+              "estimatedMinutes": 35,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.6.1.sync-vs-async-commit",
+                "topic.4.2.postgres-heap-mvcc-hot-vacuum"
+              ]
+            },
+            {
+              "topicId": "topic.6.1.failover-and-split-brain",
+              "title": "Failover, Timelines and Split Brain",
+              "understandSpec": "How automated failover detects a dead primary, promotes the most up-to-date replica and fences the old one, why without fencing two primaries accept writes, and how PostgreSQL timelines or MySQL GTID sets show which writes diverged and need reconciling.",
+              "signOffGate": "During a 30-second partition an orchestrator promotes a replica in another region while the old primary keeps taking writes. List the divergent data, the missing fencing step and how you would rejoin the old primary.",
+              "misconception": "Failover is safe as long as a replica is promoted quickly. Without fencing and a quorum view of the failure, fast failover creates two primaries whose conflicting writes no tool can merge automatically.",
+              "realWorldExample": "GitHub's October 2018 incident: a 43-second network partition triggered a cross-region Orchestrator failover, leaving writes on both coasts and about 24 hours of degraded service; Patroni uses a leader lease in etcd or Consul to prevent this.",
+              "estimatedMinutes": 35,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.6.1.sync-vs-async-commit"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "6.2",
+          "title": "Partitioning and Distributed Transactions",
+          "description": "Splitting data across nodes: range versus hash partitioning and hot spots, the local-or-global choice for secondary indexes, and two-phase commit with its blocking failure mode.",
+          "topics": [
+            {
+              "topicId": "topic.6.2.range-vs-hash-partitioning",
+              "title": "Range vs Hash Partitioning",
+              "understandSpec": "How range partitioning keeps keys ordered for scans but sends monotonically increasing keys to one hot partition, how hash partitioning spreads load but scatters range queries, and how load-based splitting, pre-splitting and compound keys handle skew.",
+              "signOffGate": "Design a partition key for an events table taking 50,000 inserts per second with frequent per-user time-range queries; compare range on timestamp, hash on user_id and (hash(user_id), timestamp), and predict the hot spot in each.",
+              "misconception": "Hash partitioning eliminates hot spots. It spreads distinct keys, but one celebrity key still lands on a single partition, and every range query must visit all partitions.",
+              "realWorldExample": "Bigtable and HBase regions and CockroachDB ranges are split by key range, so sequential row keys create a hot tail region; Cassandra and DynamoDB hash the partition key.",
+              "estimatedMinutes": 35,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.2.1.bplus-tree-fanout-and-height"
+              ]
+            },
+            {
+              "topicId": "topic.6.2.local-vs-global-secondary-indexes",
+              "title": "Local vs Global Secondary Indexes",
+              "understandSpec": "Why a secondary index on a partitioned table is either local (each partition indexes its own rows, so lookups fan out to every partition) or global (partitioned by the indexed value, so each write touches another partition and the index lags or needs a distributed transaction).",
+              "signOffGate": "For orders partitioned by customer_id across 100 partitions with 20,000 lookups per second by order_status, choose a local or global index and state the consistency a read gets immediately after a write under each.",
+              "misconception": "A secondary index on a distributed table behaves like one on a single node. Either every query scatters to all partitions or every write updates a remote index, and someone pays in latency or consistency.",
+              "realWorldExample": "DynamoDB global secondary indexes are updated asynchronously and support only eventually consistent reads, while local secondary indexes share the base partition; Cassandra's native secondary indexes are local and scatter-gather.",
+              "estimatedMinutes": 25,
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.4.3.replication-lag-incident"
+                "topic.6.2.range-vs-hash-partitioning",
+                "topic.2.1.clustered-vs-heap-and-secondary-indexes"
+              ]
+            },
+            {
+              "topicId": "topic.6.2.two-phase-commit",
+              "title": "Two-Phase Commit and Its Failure Modes",
+              "understandSpec": "How 2PC makes a transaction atomic across partitions with a prepare phase in which participants force-log a promise and a commit phase, why a participant that voted yes is stuck if the coordinator fails, and how presumed abort and a replicated coordinator reduce the cost.",
+              "signOffGate": "Trace 2PC with a coordinator and three participants where the coordinator crashes after two participants receive COMMIT; state what the third can and cannot do, and count the forced log writes per transaction.",
+              "misconception": "2PC keeps making progress as long as most nodes are up. It is a blocking protocol: one failed coordinator can leave prepared participants holding locks indefinitely.",
+              "realWorldExample": "MySQL XA and PostgreSQL's PREPARE TRANSACTION expose 2PC directly; orphaned entries in pg_prepared_xacts hold locks and block VACUUM until someone resolves them by hand.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.6.2.range-vs-hash-partitioning",
+                "topic.3.1.wal-rule-steal-no-force"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "6.3",
+          "title": "Consensus-Based Databases",
+          "description": "How distributed SQL systems put a consensus log under every shard: Raft replication and quorum arithmetic, multi-Raft range management, Spanner's clock-based external consistency, and Percolator-style transactions layered on top.",
+          "topics": [
+            {
+              "topicId": "topic.6.3.raft-replicated-log",
+              "title": "Raft as a Replicated Log for a Database",
+              "understandSpec": "How a consensus log makes a single-node engine fault-tolerant: an entry commits once a majority persists it, the leader applies committed entries to its state machine, and the quorum size sets how many failures are tolerated and makes commit latency track the median replica.",
+              "signOffGate": "For 3, 4 and 5 replicas compute majority size and failures tolerated, explain why 4 is no better than 3, then estimate commit latency for a 5-replica group whose followers sit 1, 10, 30 and 80 ms round trip from the leader.",
+              "misconception": "Consensus makes every replica serve up-to-date reads for free. Followers can lag; linearisable reads need the leader to confirm it still leads via a quorum round or a time-based lease.",
+              "realWorldExample": "etcd, CockroachDB, TiKV and YugabyteDB replicate with Raft; Amazon Aurora instead uses a 4-of-6 write quorum across three availability zones over its storage nodes.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.6.1.failover-and-split-brain"
+              ],
+              "calculator": "quorum"
+            },
+            {
+              "topicId": "topic.6.3.multi-raft-ranges-and-leases",
+              "title": "Multi-Raft: Ranges, Leases and Rebalancing",
+              "understandSpec": "Why distributed SQL systems split the key space into many small ranges, each its own Raft group, how leaseholders serve reads without a quorum round, how ranges split and move under size or load, and the overhead of running thousands of groups per node.",
+              "signOffGate": "In a 9-node cluster one range takes 40% of writes. Describe how load-based splitting and lease transfers respond, then explain what happens to reads on that range while its leaseholder is unreachable for a few seconds.",
+              "misconception": "Adding nodes spreads load whatever the key design. A single hot key cannot be split, so an ever-increasing primary key still funnels every insert into the last range.",
+              "realWorldExample": "CockroachDB ranges default to 512 MiB and split on size or load; TiKV calls them Regions, scheduled by its Placement Driver, and lets idle Regions hibernate to cut per-group heartbeat overhead.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.6.3.raft-replicated-log",
+                "topic.6.2.range-vs-hash-partitioning"
+              ]
+            },
+            {
+              "topicId": "topic.6.3.spanner-truetime-commit-wait",
+              "title": "Spanner: TrueTime and Commit Wait",
+              "understandSpec": "How Spanner picks commit timestamps from TrueTime intervals backed by GPS and atomic clocks, waits out the uncertainty before a commit becomes visible so timestamp order matches real-time order, and how that enables lock-free snapshot reads at any past timestamp.",
+              "signOffGate": "With TrueTime uncertainty of 4 ms, compute the commit wait for a transaction; then explain how CockroachDB, without atomic clocks, handles the same problem with hybrid logical clocks, an uncertainty interval and read restarts.",
+              "misconception": "Spanner beats the CAP theorem. It chooses consistency during partitions and gets its availability from Google's private network and operations, not by escaping the trade-off.",
+              "realWorldExample": "Corbett et al. describe Spanner in OSDI 2012; Brewer's 2017 note 'Spanner, TrueTime and the CAP Theorem' calls it effectively CA because partitions are so rare, while being CP when one happens.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.6.3.multi-raft-ranges-and-leases",
+                "topic.4.1.snapshot-isolation-and-write-skew"
+              ]
+            },
+            {
+              "topicId": "topic.6.3.percolator-style-transactions",
+              "title": "Percolator-Style Distributed Transactions",
+              "understandSpec": "How Percolator builds snapshot-isolation transactions over a sharded key-value store using a timestamp oracle, a primary lock that serves as the commit point and secondary locks resolved lazily, and how TiDB and CockroachDB's parallel commits reduce 2PC latency.",
+              "signOffGate": "Trace a two-key Percolator transaction through prewrite and commit, crash the client after the primary commits but before the secondaries, and show how a later reader that meets a secondary lock decides to roll it forward or back.",
+              "misconception": "Distributed transactions need a separate coordinator that can block everyone when it dies. Percolator makes the primary key's lock record the commit point, so any reader can resolve an abandoned transaction by checking it.",
+              "realWorldExample": "Google's Percolator (Peng and Dabek, OSDI 2010) drove incremental web indexing; TiKV implements its model with the Placement Driver as timestamp oracle, and CockroachDB 19.2 introduced parallel commits to commit in one consensus round.",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.6.2.two-phase-commit",
+                "topic.4.1.snapshot-isolation-and-write-skew"
               ]
             }
           ]
         }
       ]
     }
-  ],
-  "totalEstimatedMinutes": 2250
+  ]
 }

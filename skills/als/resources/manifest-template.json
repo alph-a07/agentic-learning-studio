@@ -7,7 +7,7 @@
     "id": "curriculum.system-design-mastery",
     "title": "System Design Mastery Roadmap \u2014 LLD, HLD & Mobile",
     "source": "local-project",
-    "sourceRef": ".system-design/CURRICULUM.md",
+    "sourceRef": ".learning-studio/CURRICULUM.md",
     "activeClusterId": "cluster.0.1",
     "activeTopicId": "topic.0.1.tcp-vs-udp",
     "clusters": [

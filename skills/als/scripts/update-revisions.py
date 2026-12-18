@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 update-revisions.py
-Revision Mode Engine for System Design Studio.
+Revision Mode Engine for Agentic Learning Studio.
 Compiles and manages high-value conceptual understanding distilled from:
 1. Accepted sign-off ADRs in DECISIONS.md (claims, defenses, guarantees, and taxes)
 2. Verified active-learning study notes in notes/ (hypotheses, friction, derived invariants, sizing tables)
@@ -627,24 +627,29 @@ def sync_revisions(inst_dir=None):
                 "tierId": c.get("tierId", "tier.0"),
                 "tierName": c.get("tierName", "Tier 0 — Network & Transport Mechanics")
             }
+    topic_briefs = {}
     if not clusters:
         for tier in manifest.get("tiers", []) or []:
             for c in tier.get("clusters", []) or []:
                 for t in c.get("topics", []) or []:
                     tid = t.get("topicId") or t.get("id")
                     if tid:
+                        topic_briefs[tid] = t
                         cluster_lookup[tid] = {
-                            "clusterId": c.get("clusterId") or c.get("id"),
+                            "clusterId": c.get("clusterId") or c.get("id") or c.get("code"),
                             "clusterTitle": c.get("title"),
-                            "tierId": tier.get("tierId") or tier.get("id"),
+                            "tierId": tier.get("tierId") or tier.get("id") or (f"tier.{tier['tierNumber']}" if tier.get("tierNumber") is not None else None),
                             "tierName": tier.get("name") or tier.get("title")
                         }
 
     today_str = datetime.date.today().strftime("%Y-%m-%d")
 
+    generic_fallbacks = domain_pack == "system-design"
+
     for adr in adrs:
         t_id = adr["topic_id"]
         meta = cluster_lookup.get(t_id, {})
+        brief = topic_briefs.get(t_id, {})
         cluster_title = meta.get("clusterTitle") or adr.get("cluster", "General Systems")
         topic_title = adr["topic_title"]
 
@@ -662,6 +667,8 @@ def sync_revisions(inst_dir=None):
             rc_prompt = domain_match["realityCheckPrompt"]
         elif reality_checks.get(adr.get("cluster")):
             rc_prompt = reality_checks[adr.get("cluster")]
+        elif brief.get("signOffGate"):
+            rc_prompt = brief["signOffGate"]
         elif topic_title.lower() in curriculum_atomic_topics:
             desc = curriculum_atomic_topics[topic_title.lower()]
             rc_prompt = f"For {topic_title}: {desc}. Under what physical failure mode or scale ceiling does a naive design break down, and what invariant guarantees recovery?"
@@ -678,7 +685,7 @@ def sync_revisions(inst_dir=None):
         fail_b = domain_match.get("failureBoundary")
         if not fail_b and note_entry.get("friction"):
             fail_b = note_entry["friction"].split("\n")[0].replace("- **", "").replace("**:", ":")
-        if not fail_b:
+        if not fail_b and generic_fallbacks:
             fail_b = "Evaluated failure modes, boundary constraints, and partition states under high load."
 
         # 6. Determine formula / sizing invariant
@@ -688,7 +695,7 @@ def sync_revisions(inst_dir=None):
                 if r.get("bound"):
                     formula = r["bound"]
                     break
-        if not formula:
+        if not formula and generic_fallbacks:
             formula = "Quantitative trade-off defended during sign-off."
 
         # 7. Determine rule of thumb
@@ -698,11 +705,12 @@ def sync_revisions(inst_dir=None):
                 if r.get("rule"):
                     rule = r["rule"]
                     break
-        if not rule:
+        if not rule and generic_fallbacks:
             rule = f"Apply deterministic invariants to isolate blast radius in {topic_title}."
 
         # 8. Determine naive trap
-        naive_trap = note_entry.get("hypothesis") or domain_match.get("naiveTrap") or adr.get("hypothesis") or f"Assuming naive synchronous approach suffices for {topic_title}."
+        naive_trap = (note_entry.get("hypothesis") or domain_match.get("naiveTrap") or brief.get("misconception")
+                      or adr.get("hypothesis") or f"Assuming naive synchronous approach suffices for {topic_title}.")
 
         item = rev_map.get(t_id) or {}
         item["id"] = f"rev.{t_id.replace('topic.', '')}"
@@ -722,23 +730,27 @@ def sync_revisions(inst_dir=None):
         if not item.get("invariant") or "Verified cold in chat defense" in item.get("invariant", ""):
             item["invariant"] = claim
 
-        if not item.get("failureBoundary") or "Evaluated failure modes and partition bounds" in item.get("failureBoundary", ""):
-            item["failureBoundary"] = fail_b
+        def _is_placeholder(value, *markers):
+            return not value or any(m in value for m in markers)
 
-        if not item.get("formula") or "Quantitative trade-off defended" in item.get("formula", ""):
-            item["formula"] = formula
+        if _is_placeholder(item.get("failureBoundary"), "Evaluated failure modes and partition bounds", "Evaluated failure modes, boundary constraints"):
+            item["failureBoundary"] = fail_b or ""
 
-        if not item.get("ruleOfThumb") or "Apply deterministic invariants" in item.get("ruleOfThumb", ""):
-            item["ruleOfThumb"] = rule
+        if _is_placeholder(item.get("formula"), "Quantitative trade-off defended"):
+            item["formula"] = formula or ""
 
-        if not item.get("naiveTrap") or "Assuming naive synchronous approach" in item.get("naiveTrap", ""):
+        if _is_placeholder(item.get("ruleOfThumb"), "Apply deterministic invariants"):
+            item["ruleOfThumb"] = rule or ""
+
+        if _is_placeholder(item.get("naiveTrap"), "Assuming naive synchronous approach", "Assumed naive architectural approach"):
             item["naiveTrap"] = naive_trap
+
+        if brief.get("realWorldExample"):
+            item["realWorldExample"] = brief["realWorldExample"]
         item["defenseAnswer"] = adr["discussion"] or note_entry.get("friction") or item.get("defenseAnswer", "Verified cold in chat defense without notes.")
-        
-        if adr.get("guarantees"):
-            item["guarantees"] = adr["guarantees"]
-        if adr.get("taxes"):
-            item["taxes"] = adr["taxes"]
+
+        item["guarantees"] = adr.get("guarantees") or ([] if not generic_fallbacks else item.get("guarantees", []))
+        item["taxes"] = adr.get("taxes") or ([] if not generic_fallbacks else item.get("taxes", []))
 
         item["masteryStatus"] = item.get("masteryStatus") or "mastered"
         item["lastReviewed"] = item.get("lastReviewed") or adr.get("date") or today_str

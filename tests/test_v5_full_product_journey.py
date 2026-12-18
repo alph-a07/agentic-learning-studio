@@ -344,9 +344,10 @@ try:
         s2, b2 = dget("/api/pedagogy-profile")
         check("H5 pedagogy POST roundtrip", json.loads(b2)["defaults"]["wordCountBand"] == [900, 1600], b2[:200])
         s, b = dget("/api/curriculum/dag"); d = json.loads(b)
-        check("H6 dag endpoint", s == 200 and len(d.get("nodes", [])) == 48 and len(d.get("edges", [])) >= 40 and d.get("remainingMinutes", 0) > 0, str(d)[:200])
+        check("H6 dag endpoint", s == 200 and len(d.get("nodes", [])) >= 44 and len(d.get("edges", [])) >= 40 and d.get("remainingMinutes", 0) > 0, str(d)[:200])
         s, b = dget("/api/onboard/starters"); d = json.loads(b)
-        check("H7 starters endpoint lists 16 packs x48", s == 200 and len(d) == 16 and all(p["topics"] == 48 for p in d), str(d)[:200])
+        _pack_count = len(glob.glob(str(REPO / "skills/als/resources/starter-packs/*.json")))
+        check(f"H7 starters endpoint lists all {_pack_count} packs with catalogue metadata", s == 200 and len(d) == _pack_count and all(p["topics"] >= 44 and p.get("summary") and p.get("category") for p in d), str(d)[:200])
         s, b = dpost("/api/onboard/ingest", {"text": "- Fractions\n- Decimals\n- Percentages\n- Ratios\n"})
         d = json.loads(b)
         check("H8 onboard ingest endpoint", s == 200 and d.get("input_mode") == "flat_list" and len(d.get("topic_candidates") or []) == 4, b[:200])
@@ -396,7 +397,7 @@ check("I8 maintainer QA scripts excluded from install", not (install_home / ".le
 # ---------- L. inventory ----------
 print("\n== L. inventory ==")
 packs = sorted(glob.glob(str(REPO / "skills/als/resources/starter-packs/*.json")))
-check(f"L1 starter packs >=15 (found {len(packs)})", len(packs) >= 15)
+check(f"L1 starter packs >=17 incl. student courses (found {len(packs)})", len(packs) >= 17 and all((REPO / f"skills/als/resources/starter-packs/{p}.json").exists() for p in ("dsa", "dbms", "operating-systems", "computer-networking")))
 deep = all(sum(len(c["topics"]) for t in json.load(open(p))["tiers"] for c in t["clusters"]) >= 40 for p in packs)
 check("L2 every pack >=40 topics", deep)
 chat_skills = sorted(glob.glob(str(REPO / "skills/als-*/SKILL.md")))
@@ -414,7 +415,7 @@ for p in ["docs/index.html", "docs/styles.css", "README.md", "PRODUCT.md"]:
     docs_text += (REPO / p).read_text(errors="ignore")
 check("L7 docs clean break (no v4.4.1 / /als-update / launch-test-dashboard)", "v4.4.1" not in docs_text and "/als-update" not in docs_text and "launch-test-dashboard" not in docs_text)
 gitattr_txt = (REPO / ".gitattributes").read_text(errors="ignore")
-check("L8 maintainer QA scripts marked export-ignore", "launch-test-dashboard.sh export-ignore" in gitattr_txt and "scripts/launch-test-dashboard.py export-ignore" in gitattr_txt)
+check("L8 maintainer QA scripts marked export-ignore", "/launch-test-dashboard.sh export-ignore" in gitattr_txt and "/scripts/ export-ignore" in gitattr_txt and "\nscripts/ export-ignore" not in gitattr_txt)
 
 print("\n== SUMMARY ==")
 fails = [(n, d) for n, ok, d in RESULTS if not ok]

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Courses · Agentic Learning Studio</title>
+<meta name="description" content="Ready-made courses for Agentic Learning Studio: DSA, DBMS, Operating Systems, Computer Networks, System Design, backend, frontend, ML, data engineering, security, product and more. Or bring your own topic or syllabus."/>
+<link rel="canonical" href="https://alph-a07.github.io/agentic-learning-studio/courses.html"/>
+<meta name="robots" content="index, follow"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Courses · Agentic Learning Studio"/>
+<meta property="og:description" content="Pick a course and start it with one command, or bring your own topic or syllabus."/>
+<meta property="og:url" content="https://alph-a07.github.io/agentic-learning-studio/courses.html"/>
+<meta property="og:image" content="https://alph-a07.github.io/agentic-learning-studio/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="theme-color" content="#f6f2ea"/>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"/>
+<link rel="alternate icon" href="favicon.ico" type="image/x-icon"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css"/>
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search).get('theme');
+    var stored = localStorage.getItem('theme');
+    var dark = p ? p === 'dark' : stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', dark);
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#catalog">Skip to courses</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Agentic Learning Studio home">
+      <img src="assets/logo.svg" alt="" width="32" height="32"/>
+      <span>Agentic Learning Studio</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html#how-it-works">How it works</a>
+      <a href="index.html#features">Features</a>
+      <a href="courses.html" aria-current="page">Courses</a>
+      <a href="index.html#install">Install</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <button class="icon-btn" type="button" onclick="toggleDarkMode()" aria-label="Switch light or dark theme" title="Theme (contrast)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" onclick="toggleMenu(this)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" data-open="false" onclick="closeMenu()">
+    <a href="index.html#how-it-works">How it works</a>
+    <a href="index.html#features">Features</a>
+    <a href="courses.html" aria-current="page">Courses</a>
+    <a href="index.html#install">Install</a>
+    <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">Courses</span>
+      <h1>Pick a course. Start it with one command.</h1>
+      <p class="lead"><!-- stat:courses -->18<!-- /stat --> courses, <!-- stat:topics -->1,325<!-- /stat --> topics. System Design is the most complete; the others are focused starting points you can extend as you go. Don't see yours? <a href="#bring-your-own">Bring your own</a>.</p>
+    </div>
+  </section>
+
+  <div class="catalog-tools">
+    <div class="wrap">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg>
+        <span class="sr-only">Search courses</span>
+        <input id="course-search" type="search" placeholder="Search: SQL, scheduling, React, Kafka…" autocomplete="off"/>
+      </label>
+      <div class="filters" role="group" aria-label="Filter by category">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="cs-fundamentals" aria-pressed="false">CS fundamentals</button>
+        <button type="button" data-filter="software-engineering" aria-pressed="false">Software engineering</button>
+        <button type="button" data-filter="data-and-ai" aria-pressed="false">Data &amp; AI</button>
+        <button type="button" data-filter="product" aria-pressed="false">Product</button>
+      </div>
+      <span class="result-count" id="result-count" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <section class="catalog" id="catalog">
+    <div class="wrap">
+      <!-- catalog:start -->
+      <section class="catalog-group" aria-labelledby="group-cs-fundamentals">
+        <h2 id="group-cs-fundamentals">CS fundamentals <small>4 courses</small></h2>
+        <p>Algorithms, databases, operating systems and networks.</p>
+        <div class="course-grid">
+      <article class="course" id="computer-networking" data-category="cs-fundamentals" data-search="computer-networking computer networks from frames to tcp, dns and tls, with the calculations exams ask: delays, windows, subnetting, congestion. cs undergraduates in a computer networks course or preparing for gate and placements, and developers debugging latency, dns or tls taught bottom-up in tanenbaum &amp; wetherall order (5th ed.: ch 1 introduction, ch 2 physical layer, ch 3 data link layer, ch 4 mac sublayer, ch 5 network layer, ch 6 transport, ch 7 application, ch 8 security), with every topic also mapped to kurose &amp; ross, computer networking: a top-down approach (8th ed.: ch 1 networks and the internet, ch 6 link layer and lans, ch 7 wireless, ch 4-5 network data and control planes, ch 3 transport, ch 2 application, ch 8 security). covers the full gate cs computer networks syllabus: osi and tcp/ip layering; packet, circuit and virtual-circuit switching; framing, error detection, mac and ethernet bridging; shortest-path, flooding, distance-vector and link-state routing; fragmentation, ipv4, cidr, arp, dhcp, icmp and nat; udp, tcp, sockets, flow and congestion control; dns, smtp, http, ftp and email. compute transmission, propagation and queuing delay, sliding-window link utilisation, and tcp throughput limits from the bandwidth-delay product subnet, allocate and aggregate ipv4 address blocks with cidr and vlsm, and resolve forwarding decisions by longest prefix match trace protocol exchanges packet by packet: arp, dhcp, dns resolution, the tcp handshake and teardown, congestion-window evolution and the tls 1.3 handshake run link-state and distance-vector routing by hand and explain how ospf and bgp turn them into internet routing, including how bgp fails diagnose real latency, dns, mtu and certificate failures using traceroute, dig, openssl and packet captures foundations: how the internet is built and measured physical and data link layers network layer: ip and the data plane network layer: routing transport layer application layer and security edge, core, switching and layering delay, loss and throughput physical layer essentials framing and error control flow control and sliding-window arq medium access control: aloha, ethernet and wi-fi switched lans, arp and wi-fi infrastructure the ipv4 datagram and the router addressing, subnetting and prefix matching dhcp, nat, icmp and ipv6 routing algorithms intra-as and inter-as routing protocols udp, tcp segments and connection management reliable delivery, timers and flow control congestion control and the bandwidth-delay product sockets, dns and email the web and content delivery securing the channel">
+        <div class="course-body">
+          <h3>Computer Networks</h3>
+          <p class="meta"><span><b>66</b> topics</span><span>~33 h</span><span>Intermediate</span></p>
+          <p class="summary">From frames to TCP, DNS and TLS, with the calculations exams ask: delays, windows, subnetting, congestion.</p>
+          <details>
+            <summary>6 stages</summary>
+            <ol class="outline">
+            <li>Foundations: How the Internet Is Built and Measured</li>
+            <li>Physical and Data Link Layers</li>
+            <li>Network Layer: IP and the Data Plane</li>
+            <li>Network Layer: Routing</li>
+            <li>Transport Layer</li>
+            <li>Application Layer and Security</li>
+            </ol>
+          </details>
+        </div>
+        <div class="course-foot"><div class="cmd"><code>als init --starter computer-networking</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start Computer Networks">Copy</button></div></div>
+      </article>
+      <article class="course" id="dsa" data-category="cs-fundamentals" data-search="dsa data structures &amp; algorithms complexity, core data structures, graphs, greedy and dynamic programming, at exam and interview level. cs undergraduates preparing for dsa exams, placements and coding interviews, and self-taught engineers filling the gap maps to a university data structures course followed by design and analysis of algorithms: clrs 3rd ed. chapters 2-4, 6-8, 10-13, 15-17, 21-25, 32 and 34, and sedgewick &amp; wayne&#x27;s algorithms 4th ed. chapters 1-5. covers the gate cs &#x27;programming and data structures&#x27; and &#x27;algorithms&#x27; syllabus (p/np goes beyond current gate scope) plus the standard coding-interview pattern canon (leetcode-style problems cited per topic). derive the time and space complexity of iterative and recursive code, including recurrences and amortized bounds choose a data structure or algorithm from the problem constraints and justify it against the alternatives implement and hand-trace the standard sorting, searching, hashing, tree, heap and graph algorithms formulate greedy and dynamic-programming solutions and prove or refute them with exchange arguments and counterexamples recognise the common interview patterns: two pointers, sliding window, monotonic stack, binary search on the answer and backtracking explain p, np and np-completeness and use a reduction to argue that a problem is unlikely to have a fast exact algorithm analysing algorithms arrays, hashing and linear structures recursion, sorting and searching trees and heaps graph algorithms greedy, dynamic programming and intractability asymptotic analysis and constraint budgets recurrences and amortized cost array and string patterns hashing linked lists, stacks and queues recursion and backtracking sorting algorithms binary search binary trees and search trees heaps, segment trees and fenwick trees tries and string matching representation and traversal connectivity and minimum spanning trees shortest paths greedy algorithms dynamic programming foundations dp on sequences and intervals exponential algorithms and np-completeness">
+        <div class="course-body">
+          <h3>Data Structures &amp; Algorithms</h3>
+          <p class="meta"><span><b>66</b> topics</span><span>~37 h</span><span>Intermediate</span></p>
+          <p class="summary">Complexity, core data structures, graphs, greedy and dynamic programming, at exam and interview level.</p>
+          <details>
+            <summary>6 stages</summary>
+            <ol class="outline">
+            <li>Analysing Algorithms</li>
+            <li>Arrays, Hashing and Linear Structures</li>
+            <li>Recursion, Sorting and Searching</li>
+            <li>Trees and Heaps</li>
+            <li>Graph Algorithms</li>
+            <li>Greedy, Dynamic Programming and Intractability</li>
+            </ol>
+          </details>
+        </div>
+        <div class="course-foot"><div class="cmd"><code>als init --starter dsa</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start Data Structures &amp; Algorithms">Copy</button></div></div>
+      </article>
+      <article class="course" id="dbms" data-category="cs-fundamentals" data-search="dbms database management systems er modelling, sql, normalisation, indexing, transactions and recovery, worked the way exam questions are set. cs undergraduates taking a dbms course or preparing for gate cs and placements, and developers who write sql but never learned the theory core undergraduate dbms course. silberschatz-korth-sudarshan, database system concepts (6th ed.): ch. 1-8 (introduction, relational model, sql, formal query languages, e-r model, relational design) and ch. 10-16 (storage, indexing and hashing, query processing and optimisation, transactions, concurrency control, recovery). elmasri-navathe, fundamentals of database systems (7th ed.): ch. 1-9 (concepts, er/eer, relational model, sql, algebra and calculus, er-to-relational mapping), ch. 14-15 (normalisation), ch. 16-22 (files, hashing, indexing, query processing, transactions, concurrency, recovery) and ch. 24 (nosql). covers the whole gate cs databases syllabus: er model; relational algebra, tuple calculus and sql; integrity constraints and normal forms; file organisation and indexing (b and b+ trees); transactions and concurrency control. query optimisation, recovery and nosql follow the university syllabus beyond gate. design an er model from requirements and map it to a minimal set of relations with correct primary and foreign keys write and predict by hand sql with outer joins, nulls, correlated subqueries, group by/having and window functions find candidate keys and canonical covers, determine the highest normal form and decompose losslessly into 3nf or bcnf compute b+ tree order and height, index block accesses, and sort and join costs in block transfers test schedules for conflict and view serializability and recoverability, and trace 2pl, timestamp ordering and log-based recovery choose isolation levels, indexes and nosql or sharded designs by naming the anomaly or cost each choice accepts database systems and conceptual design the relational model and formal query languages sql in depth relational database design and normalisation storage, indexing and query processing transactions, concurrency, recovery and beyond why a dbms: architecture and data independence the entity-relationship model from er diagrams to relations relations, keys and integrity relational algebra and calculus core sql: definition, retrieval and aggregation advanced sql: subqueries, views, windows and triggers functional dependencies normal forms decomposition and design trade-offs file organisation, indexes and hashing query processing and optimisation transactions and schedules concurrency control recovery beyond relational databases">
+        <div class="course-body">
+          <h3>Database Management Systems</h3>
+          <p class="meta"><span><b>64</b> topics</span><span>~33 h</span><span>Intermediate</span></p>
+          <p class="summary">ER modelling, SQL, normalisation, indexing, transactions and recovery, worked the way exam questions are set.</p>
+          <details>
+            <summary>6 stages</summary>
+            <ol class="outline">
+            <li>Database Systems and Conceptual Design</li>
+            <li>The Relational Model and Formal Query Languages</li>
+            <li>SQL in Depth</li>
+            <li>Relational Database Design and Normalisation</li>
+            <li>Storage, Indexing and Query Processing</li>
+            <li>Transactions, Concurrency, Recovery and Beyond</li>
+            </ol>
+          </details>
+        </div>
+        <div class="course-foot"><div class="cmd"><code>als init --starter dbms</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start Database Management Systems">Copy</button></div></div>
+      </article>
+      <article class="course" id="operating-systems" data-category="cs-fundamentals" data-search="operating-systems operating systems processes, scheduling, synchronization, virtual memory and file systems, with the numericals exams ask. cs undergraduates in an os course or preparing for gate cs and placements, and engineers who want to know what the kernel does silberschatz, galvin and gagne, operating system concepts (10th ed.), chapters 1-18: overview and structures, processes, threads, cpu scheduling, synchronization tools and examples, deadlocks, main and virtual memory, mass storage, i/o, file-system interface and implementation, security, protection and virtual machines; and ostep&#x27;s three parts (virtualization, concurrency, persistence). covers the full gate cs operating system syllabus: system calls, processes, threads, inter-process communication, concurrency and synchronization, deadlock, cpu and i/o scheduling, memory management and virtual memory, and file systems. trace process creation, context switches, signals and ipc through the system calls and kernel data structures involved compute gantt charts and waiting, turnaround and response times for fcfs, sjf, srtf, priority and round-robin scheduling write correct synchronization with mutexes, semaphores and condition variables, and prevent, avoid or detect deadlock translate addresses through page tables and tlbs, and count page faults under fifo, opt, lru and clock replacement explain how disks, ssds, file systems and journaling keep data durable, and how vms and containers isolate workloads the kernel, processes and threads cpu scheduling synchronization and deadlock memory management and virtual memory storage, file systems and i/o protection, security and virtualization operating system structure and the kernel boundary processes and context switching inter-process communication threads scheduling criteria and classic algorithms scheduling on real machines the critical-section problem and lock primitives classic synchronization problems deadlocks main memory: binding, allocation and paging virtual memory i/o systems disks and solid-state storage file-system interface and implementation protection and security virtual machines and containers">
+        <div class="course-body">
+          <h3>Operating Systems</h3>
+          <p class="meta"><span><b>65</b> topics</span><span>~33 h</span><span>Intermediate</span></p>
+          <p class="summary">Processes, scheduling, synchronization, virtual memory and file systems, with the numericals exams ask.</p>
+          <details>
+            <summary>6 stages</summary>
+            <ol class="outline">
+            <li>The Kernel, Processes and Threads</li>
+            <li>CPU Scheduling</li>
+            <li>Synchronization and Deadlock</li>
+            <li>Memory Management and Virtual Memory</li>
+            <li>Storage, File Systems and I/O</li>
+            <li>Protection, Security and Virtualization</li>
+            </ol>
+          </details>
+        </div>
+        <div class="course-foot"><div class="cmd"><code>als init --starter operating-systems</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start Operating Systems">Copy</button></div></div>
+      </article>
+        </div>
+      </section>
+      <section class="catalog-group" aria-labelledby="group-software-engineering">
+        <h2 id="group-software-engineering">Software engineering <small>9 courses</small></h2>
+        <p>How production software is designed, built, shipped and secured.</p>
+        <div class="course-grid">
+      <article class="course" id="backend-engineering" data-category="software-engineering" data-search="backend-engineering backend engineering owning production services: api design, auth, caching, queues, rate limits, observability and safe releases. developers who can build endpoints and now need to own, operate and debug production backend services  design http apis whose methods, errors, pagination and versions let clients retry and upgrade safely use a relational database and cache from application code without n+1 queries, lost updates or stale reads build background processing that survives crashes, duplicates and retries using idempotency and the outbox instrument a service with structured logs, histogram metrics, traces and slo burn-rate alerts contain dependency failures with timeouts, circuit breakers, load shedding and graceful shutdown ship changes with integration and contract tests, safe migrations and canary or flag-based releases http and api design data access and caching asynchronous work and concurrency observability and reliability testing, delivery and operations resources and http semantics authentication, authorization and trust boundaries evolving and scaling the api contract talking to the database caching and invalidation schema changes on live systems queues, retries and reliable messaging concurrency, locks and rate limits logs, metrics, traces and slos containing failure testing services configuration, deployment and releases">
+        <div class="course-body">
+          <h3>Backend Engineering</h3>
+          <p class="meta"><span><b>54</b> topics</span><span>~27 h</span><span>Intermediate</span></p>
+          <p class="summary">Owning production services: API design, auth, caching, queues, rate limits, observability and safe releases.</p>
+          <details>
+            <summary>5 stages</summary>
+            <ol class="outline">
+            <li>HTTP and API Design</li>
+            <li>Data Access and Caching</li>
+            <li>Asynchronous Work and Concurrency</li>
+            <li>Observability and Reliability</li>
+            <li>Testing, Delivery and Operations</li>
+            </ol>
+          </details>
+        </div>
+        <div class="course-foot"><div class="cmd"><code>als init --starter backend-engineering</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start Backend Engineering">Copy</button></div></div>
+      </article>
+      <article class="course" id="cloud-infrastructure" data-category="software-engineering" data-search="cloud-infrastructure cloud infrastructure &amp; devops networking, kubernetes, terraform, ci/cd, slos and incident response, through the decisions real teams make. engineers who deploy and operate services on aws, gcp or azure and kubernetes  plan a vpc with subnets, routing, security groups and load balancers, and diagnose why traffic is not arriving run services on kubernetes with correct requests, limits, probes, scheduling constraints and autoscaling manage infrastructure with terraform state and modules and ship changes with blue-green, canary and safe rollbacks define slos and burn-rate alerts, lead an incident, and design for zone and region failure apply least-privilege iam, workload identity, tested backups and cost controls to a cloud account linux and network foundations for cloud compute, containers and kubernetes infrastructure as code and delivery observability, reliability and incident response identity, data protection and cost linux on cloud hosts vpc design and routing dns and load balancing choosing a compute model containers from first principles kubernetes objects and the control loop scheduling, health and scaling in kubernetes terraform and infrastructure as code ci/cd pipelines deployment strategies and rollback observability signals slos and error budgets incident response designing for failure identity and secrets storage, backups and disaster recovery cloud cost management">
+        <div class="course-body">
+          <h3>Cloud Infrastructure &amp; DevOps</h3>
+          <p class="meta"><span><b>56</b> topics</span><span>~29 h</span><span>Intermediate</span></p>
+          <p class="summary">Networking, Kubernetes, Terraform, CI/CD, SLOs and incident response, through the decisions real teams make.</p>
+          <details>
+            <summary>5 stages</summary>
+            <ol class="outline">
+            <li>Linux and Network Foundations for Cloud</li>
+            <li>Compute, Containers and Kubernetes</li>
+            <li>Infrastructure as Code and Delivery</li>
+            <li>Observability, Reliability and Incident Response</li>
+            <li>Identity, Data Protection and Cost</li>
+            </ol>
+          </details>
+        </div>
+        <div class="course-foot"><div class="cmd"><code>als init --starter cloud-infrastructure</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start Cloud Infrastructure &amp; DevOps">Copy</button></div></div>
+      </article>
+      <article class="course" id="cybersecurity" data-category="software-engineering" data-search="cybersecurity cybersecurity fundamentals threat modelling, crypto and tls, auth, web and memory-safety bugs, each tied to the breach it explains. developers and students who want to build and assess secure systems  threat-model a system with trust boundaries and stride and prioritise findings by realistic risk choose and use cryptographic primitives, tls and certificates correctly and spot common misuse find and fix injection, xss, csrf, ssrf, access-control and deserialisation flaws in web code explain how memory corruption becomes code execution and which mitigations stop each step harden networks, pipelines and cloud accounts, and detect and respond to an intrusion security foundations and threat modelling cryptography, tls and pki authentication and authorization application and memory safety vulnerabilities networks, infrastructure and the supply chain detection, response and the human factor security goals and design principles threat modelling and risk cryptographic primitives and their misuse tls and public key infrastructure authentication and sessions tokens, delegation and access control injection and browser-side attacks server-side request and parsing attacks memory safety and exploit mitigations network security secure sdlc and the software supply chain cloud security logging and detection incident response social engineering">
+        <div class="course-body">
+          <h3>Cybersecurity Fundamentals</h3>
+          <p class="meta"><span><b>54</b> topics</span><span>~27 h</span><span>Intermediate</span></p>
+          <p class="summary">Threat modelling, crypto and TLS, auth, web and memory-safety bugs, each tied to the breach it explains.</p>
+          <details>
+            <summary>6 stages</summary>
+            <ol class="outline">
+            <li>Security Foundations and Threat Modelling</li>
+            <li>Cryptography, TLS and PKI</li>
+            <li>Authentication and Authorization</li>
+            <li>Application and Memory Safety Vulnerabilities</li>
+            <li>Networks, Infrastructure and the Supply Chain</li>
+            <li>Detection, Response and the Human Factor</li>
+            </ol>
+          </details>
+        </div>
+        <div class="course-foot"><div class="cmd"><code>als init --starter cybersecurity</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start Cybersecurity Fundamentals">Copy</button></div></div>
+      </article>
+      <article class="course" id="databases-internals" data-category="software-engineering" data-search="databases-internals database internals what happens below sql: b+ trees and lsm trees, wal, mvcc, query planning and replicated storage. engineers who operate or build databases and want to know what the engine does below sql  size b+ tree and lsm indexes and predict their read, write and space amplification for a given workload trace wal, checkpoints and aries recovery to state exactly which commits survive a crash explain how postgresql and innodb implement mvcc and diagnose bloat, lock waits and deadlocks read query plans, locate cardinality errors and explain why an optimiser chose a bad plan choose replication, partitioning and distributed-commit designs and name their failure modes storage layout and the buffer pool index structures: b+ trees and lsm trees logging, durability and crash recovery transactions, mvcc and locking query execution and optimisation replication and distributed databases pages and record layout buffer pool management b+ trees in practice lsm trees and bloom filters write-ahead logging aries-style recovery isolation anomalies in practice mvcc implementations lock managers and deadlocks execution models and operators cost-based optimisation replication partitioning and distributed transactions consensus-based databases">
+        <div class="course-body">
+          <h3>Database Internals</h3>
+          <p class="meta"><span><b>55</b> topics</span><span>~31 h</span><span>Advanced</span></p>
+          <p class="summary">What happens below SQL: B+ trees and LSM trees, WAL, MVCC, query planning and replicated storage.</p>
+          <details>
+            <summary>6 stages</summary>
+            <ol class="outline">
+            <li>Storage Layout and the Buffer Pool</li>
+            <li>Index Structures: B+ Trees and LSM Trees</li>
+            <li>Logging, Durability and Crash Recovery</li>
+            <li>Transactions, MVCC and Locking</li>
+            <li>Query Execution and Optimisation</li>
+            <li>Replication and Distributed Databases</li>
+            </ol>
+          </details>
+        </div>
+        <div class="course-foot"><div class="cmd"><code>als init --starter databases-internals</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start Database Internals">Copy</button></div></div>
+      </article>
+      <article class="course" id="frontend-engineering" data-category="software-engineering" data-search="frontend-engineering frontend engineering how browsers and frameworks work under your components: rendering, the event loop, hydration, web vitals. web developers who build uis with a framework and want to understand the browser and framework internals beneath them  trace how a dom or style change flows through style, layout, paint and composite, and predict its cost predict execution order across tasks, microtasks and rendering, and keep the main thread responsive explain how virtual-dom and signal-based frameworks decide what to re-render, and remove wasted work choose between csr, ssr, ssg and streaming, and diagnose hydration and caching bugs diagnose lcp, cls and inp regressions from field data and enforce performance budgets in ci build accessible, xss- and csrf-resistant interfaces and test them the way users use them from bytes to pixels the platform underneath every framework framework internals: rendering and state rendering strategies and web performance accessibility, security and testing parsing, the cascade and the critical path layout, paint and the frame the event loop and the main thread the dom and events css layout models javascript semantics frameworks depend on reactivity and reconciliation state management data fetching and caching server rendering, hydration and streaming core web vitals and performance budgets bundling and shipping less code accessibility frontend security testing frontend code">
+        <div class="course-body">
+          <h3>Frontend Engineering</h3>
+          <p class="meta"><span><b>56</b> topics</span><span>~29 h</span><span>Intermediate</span></p>
+          <p class="summary">How browsers and frameworks work under your components: rendering, the event loop, hydration, Web Vitals.</p>
+          <details>
+            <summary>5 stages</summary>
+            <ol class="outline">
+            <li>From Bytes to Pixels</li>
+            <li>The Platform Underneath Every Framework</li>
+            <li>Framework Internals: Rendering and State</li>
+            <li>Rendering Strategies and Web Performance</li>
+            <li>Accessibility, Security and Testing</li>
+            </ol>
+          </details>
+        </div>
+        <div class="course-foot"><div class="cmd"><code>als init --starter frontend-engineering</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start Frontend Engineering">Copy</button></div></div>
+      </article>
+      <article class="course" id="mobile-development" data-category="software-engineering" data-search="mobile-development mobile app development how apps behave on real devices: lifecycle, frame budgets, flaky networks, offline sync, battery, releases. developers building native ios or android apps, or cross-platform apps with react native or flutter  design screens that survive configuration changes and process death without losing user state keep scrolling and animation inside the frame budget by moving work off the main thread build offline-first features with a local source of truth, an outbox and an explicit conflict policy work within background execution, push, battery, memory and startup constraints on both platforms ship safely with staged rollouts, crash symbolication, feature flags and hardware-backed key storage choose between native, react native, flutter and kotlin multiplatform for a given product and team app lifecycle and the main thread declarative ui, navigation and accessibility networking, storage and offline sync platform constraints: background, battery, memory and startup security, release engineering and cross-platform choices lifecycle and process death the main thread and the frame budget declarative ui and state navigation and deep links accessibility and adaptive layout networking on unreliable links on-device storage offline-first and sync background execution and push battery and memory startup time and app size mobile security release engineering cross-platform trade-offs">
+        <div class="course-body">
+          <h3>Mobile App Development</h3>
+          <p class="meta"><span><b>50</b> topics</span><span>~26 h</span><span>Intermediate</span></p>
+          <p class="summary">How apps behave on real devices: lifecycle, frame budgets, flaky networks, offline sync, battery, releases.</p>
+          <details>
+            <summary>5 stages</summary>
+            <ol class="outline">
+            <li>App Lifecycle and the Main Thread</li>
+            <li>Declarative UI, Navigation and Accessibility</li>
+            <li>Networking, Storage and Offline Sync</li>
+            <li>Platform Constraints: Background, Battery, Memory and Startup</li>
+            <li>Security, Release Engineering and Cross-Platform Choices</li>
+            </ol>
+          </details>
+        </div>
+        <div class="course-foot"><div class="cmd"><code>als init --starter mobile-development</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start Mobile App Development">Copy</button></div></div>
+      </article>
+      <article class="course" id="language-internals" data-category="software-engineering" data-search="language-internals programming language internals how languages are built: parsing, type inference, optimisation, interpreters, jits and garbage collection. engineers who want to understand how compilers, interpreters and language runtimes work inside  build a lexer, recursive-descent and pratt parsers, and a tree-walking or bytecode interpreter implement type checking and hindley-milner inference and explain how generics and dispatch are compiled convert code to ssa and apply classic optimisation passes, instruction selection and register allocation by hand explain how jits speculate, deoptimise and use inline caches, and diagnose slow paths in v8 or hotspot compare reference counting, tracing and generational collectors and reason about barriers and pause times describe how closures, async/await and ffi calls are lowered into machine-level structures front end: from characters to syntax trees semantic analysis and type systems intermediate representations, optimisation and code generation interpreters and jit compilers memory management, closures and environments concurrency runtimes and interoperability grammars and lexical analysis parsing techniques syntax trees and name resolution type checking and inference generics and dispatch ir, dataflow and ssa optimisation passes code generation interpreters and bytecode jit compilation allocation, reference counting and ownership tracing garbage collection closures and environments concurrency runtimes abis, linking and ffi">
+        <div class="course-body">
+          <h3>Programming Language Internals</h3>
+          <p class="meta"><span><b>55</b> topics</span><span>~32 h</span><span>Advanced</span></p>
+          <p class="summary">How languages are built: parsing, type inference, optimisation, interpreters, JITs and garbage collection.</p>
+          <details>
+            <summary>6 stages</summary>
+            <ol class="outline">
+            <li>Front End: From Characters to Syntax Trees</li>
+            <li>Semantic Analysis and Type Systems</li>
+            <li>Intermediate Representations, Optimisation and Code Generation</li>
+            <li>Interpreters and JIT Compilers</li>
+            <li>Memory Management, Closures and Environments</li>
+            <li>Concurrency Runtimes and Interoperability</li>
+            </ol>
+          </details>
+        </div>
+        <div class="course-foot"><div class="cmd"><code>als init --starter language-internals</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start Programming Language Internals">Copy</button></div></div>
+      </article>
+      <article class="course" id="software-architecture" data-category="software-engineering" data-search="software-architecture software architecture structural decisions for senior engineers: modularity, ddd, microservices or not, events, adrs, migrations. senior engineers and tech leads who make or review structural decisions across services and teams  analyse a codebase&#x27;s coupling and dependency direction and restructure it around stable, deep modules find bounded contexts and aggregate boundaries with ddd and map the relationships between teams&#x27; models choose between a monolith, a modular monolith and microservices, and design event-driven workflows with sagas specify quality attributes as measurable scenarios and argue trade-offs with atam-style analysis and adrs evolve apis and event schemas without lockstep releases using compatibility rules and consumer-driven contracts plan incremental migrations with fitness functions and strangler fig, and align team topology with the target design modularity and design principles domain-driven design distribution: monoliths, services and events quality attributes, contracts and decisions evolving systems and organisations coupling, cohesion and information hiding solid in context layered, hexagonal and clean architecture strategic design tactical design and discovery monolith, modular monolith or microservices integration and event-driven architecture sagas, cqrs and event sourcing quality attributes and trade-offs api and contract evolution recording and communicating decisions evolutionary architecture and migration conway&#x27;s law and team topologies">
+        <div class="course-body">
+          <h3>Software Architecture</h3>
+          <p class="meta"><span><b>55</b> topics</span><span>~26 h</span><span>Advanced</span></p>
+          <p class="summary">Structural decisions for senior engineers: modularity, DDD, microservices or not, events, ADRs, migrations.</p>
+          <details>
+            <summary>5 stages</summary>
+            <ol class="outline">
+            <li>Modularity and Design Principles</li>
+            <li>Domain-Driven Design</li>
+            <li>Distribution: Monoliths, Services and Events</li>
+            <li>Quality Attributes, Contracts and Decisions</li>
+            <li>Evolving Systems and Organisations</li>
+            </ol>
+          </details>
+        </div>
+        <div class="course-foot"><div class="cmd"><code>als init --starter software-architecture</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start Software Architecture">Copy</button></div></div>
+      </article>
+      <article class="course" id="system-design" data-category="software-engineering" data-search="system-design system design the most complete course here: distributed systems, low- and high-level design, case studies and mobile. engineers preparing for system design interviews or designing real services  size a system from requirements using latency numbers, little&#x27;s law and capacity estimates choose between consistency, replication and partitioning strategies and defend the trade-off design classic systems (feeds, chat, payments, storage) end to end with failure modes write the architecture decision record a staff engineer would accept hld building blocks low-level design high-level design mobile system design applying it: reviews, decisions &amp; the practice loop apis &amp; network transport for design databases: indexes, transactions &amp; isolation caching fundamentals queues, async messaging &amp; delivery semantics estimation, latency numbers &amp; availability math from requirements to model: entities, invariants &amp; ownership designing for change: cohesion, coupling &amp; variation points patterns in context i: choosing by problem shape patterns in context ii: structure, pipelines &amp; their misuse state machines &amp; workflows as first-class design api &amp; contract design for classes and modules concurrency in class design data structure selection for design problems testability, time &amp; randomness as design inputs classic lld i: caches, limiters, stores &amp; loggers classic lld ii: state-heavy machines (parking lot, elevator, vending, atm) classic lld iii: booking, splitting &amp; money classic lld iv: editors, games, file systems &amp; schedulers lld interview execution &amp; review loop scalability fundamentals &amp; load balancing data partitioning &amp; consistent hashing replication, consistency models &amp; cap/pacelc distributed coordination &amp; transactions storage engines &amp; choosing the right database caching at scale &amp; cdns messaging, streaming &amp; event-driven design reliability patterns &amp; failure handling observability, deployment &amp; operations security &amp; identity in system design architecture styles &amp; service boundaries specialized building blocks: search, geo, media &amp; probabilistic structures real-time systems: fan-out, presence &amp; delivery hld case studies i: foundations (url shortener, pastebin, id generator, distributed rate limiter, kv store) hld case studies ii: feeds, notifications, chat &amp; typeahead hld case studies iii: media &amp; sync (video, file sync, crawler, search) hld case studies iv: marketplace &amp; money (ride matching, payments, flash sales, schedulers, metrics) hld interview execution &amp; tradeoff narration mobile framing: constraints &amp; client/server responsibility offline-first &amp; local data design sync protocols &amp; conflict resolution mobile networking layer design pagination, feeds &amp; list performance media loading, caching &amp; upload real-time &amp; push on mobile mobile case studies i: chat, social feed, offline notes mobile case studies ii: uploads, video, maps, payments, tracking client observability, release engineering &amp; scale mobile design execution &amp; framing tradeoff articulation, adrs &amp; design reviews at work practice loop, spaced review &amp; gap tracking">
+        <div class="course-body">
+          <h3>System Design</h3>
+          <p class="meta"><span><b>354</b> topics</span><span>Advanced</span></p>
+          <p class="summary">The most complete course here: distributed systems, low- and high-level design, case studies and mobile.</p>
+          <details>
+            <summary>5 stages</summary>
+            <ol class="outline">
+            <li>HLD Building Blocks</li>
+            <li>Low-Level Design</li>
+            <li>High-Level Design</li>
+            <li>Mobile System Design</li>
+            <li>Applying It: Reviews, Decisions &amp; the Practice Loop</li>
+            </ol>
+          </details>
+        </div>
+        <div class="course-foot"><div class="cmd"><code>als init --starter system-design</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start System Design">Copy</button></div></div>
+      </article>
+        </div>
+      </section>
+      <section class="catalog-group" aria-labelledby="group-data-and-ai">
+        <h2 id="group-data-and-ai">Data &amp; AI <small>4 courses</small></h2>
+        <p>Statistics, machine learning, data platforms and LLM systems.</p>
+        <div class="course-grid">
+      <article class="course" id="ai-ml-systems" data-category="data-and-ai" data-search="ai-ml-systems ai &amp; llm systems engineering how llm inference runs on gpus, and how to serve, ground, evaluate, monitor and secure llm products. engineers building and operating ml- and llm-powered products who need to reason about latency, cost, quality and safety  estimate kv cache memory, decode throughput and cost per million tokens for a given model, gpu and traffic profile design a retrieval-augmented generation pipeline with justified choices for chunking, embeddings, index, hybrid search and reranking choose between prompting, rag and fine-tuning for a product requirement and defend the decision with evidence build an evaluation and regression suite for an llm feature, including calibrated llm-as-judge grading diagnose training-serving skew, drift and feedback loops in a production ml system threat-model an agent with tool access against prompt injection and data exfiltration, and specify its guardrails how llm inference runs serving, cost and gpu capacity retrieval-augmented generation and model adaptation training data, features and skew evaluating and monitoring llm systems agents, tool use and safety tokens, attention and autoregressive generation gpu memory: kv cache, paging and quantisation batching and throughput latency and cost trade-offs serving architecture gpu capacity planning embeddings and vector search building the rag pipeline choosing how to adapt a model training pipelines and data quality feature stores and online/offline skew offline evaluation llm-as-judge and regression suites production monitoring and drift agents and tool use prompt injection and llm security">
+        <div class="course-body">
+          <h3>AI &amp; LLM Systems Engineering</h3>
+          <p class="meta"><span><b>56</b> topics</span><span>~28 h</span><span>Advanced</span></p>
+          <p class="summary">How LLM inference runs on GPUs, and how to serve, ground, evaluate, monitor and secure LLM products.</p>
+          <details>
+            <summary>6 stages</summary>
+            <ol class="outline">
+            <li>How LLM Inference Runs</li>
+            <li>Serving, Cost and GPU Capacity</li>
+            <li>Retrieval-Augmented Generation and Model Adaptation</li>
+            <li>Training Data, Features and Skew</li>
+            <li>Evaluating and Monitoring LLM Systems</li>
+            <li>Agents, Tool Use and Safety</li>
+            </ol>
+          </details>
+        </div>
+        <div class="course-foot"><div class="cmd"><code>als init --starter ai-ml-systems</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start AI &amp; LLM Systems Engineering">Copy</button></div></div>
+      </article>
+      <article class="course" id="data-engineering" data-category="data-and-ai" data-search="data-engineering data engineering batch and streaming pipelines that stay correct under retries, late data and schema change. software and analytics engineers building data pipelines, warehouses and lakehouse or streaming platforms  design idempotent, backfillable batch pipelines and orchestrate them as dags with correct data intervals model analytical data as star schemas with a declared grain and the right slowly changing dimension type lay out lakehouse tables with sensible formats, partitioning, file sizes and compaction, and explain how iceberg or delta commits work diagnose slow spark jobs caused by shuffles, skew and poor partition sizing, and fix them build kafka and flink pipelines with stated delivery guarantees, event-time windows and watermarks enforce data contracts, quality checks, access controls and cost limits on a shared data platform pipeline foundations modelling data for analytics storage: files, partitions and table formats distributed processing and query engines streaming with kafka, flink and cdc data quality, contracts and governance batch pipeline design orchestration, scheduling and backfills dimensional modelling transformation in the warehouse columnar files and compression partitioning and file layout lakehouse table formats spark execution warehouse engines and cost kafka fundamentals stream processing: time, windows and state change data capture data quality and contracts governance, privacy and lineage">
+        <div class="course-body">
+          <h3>Data Engineering</h3>
+          <p class="meta"><span><b>52</b> topics</span><span>~23 h</span><span>Intermediate</span></p>
+          <p class="summary">Batch and streaming pipelines that stay correct under retries, late data and schema change.</p>
+          <details>
+            <summary>6 stages</summary>
+            <ol class="outline">
+            <li>Pipeline Foundations</li>
+            <li>Modelling Data for Analytics</li>
+            <li>Storage: Files, Partitions and Table Formats</li>
+            <li>Distributed Processing and Query Engines</li>
+            <li>Streaming with Kafka, Flink and CDC</li>
+            <li>Data Quality, Contracts and Governance</li>
+            </ol>
+          </details>
+        </div>
+        <div class="course-foot"><div class="cmd"><code>als init --starter data-engineering</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start Data Engineering">Copy</button></div></div>
+      </article>
+      <article class="course" id="machine-learning-foundations" data-category="data-and-ai" data-search="machine-learning-foundations machine learning foundations linear models to neural networks, with honest evaluation and the habits that make models work on real data. students and engineers taking a first serious machine learning course who can code in python and know basic calculus maps to a first graduate or upper-level undergraduate ml course such as stanford cs229 or andrew ng&#x27;s machine learning specialization; readings from bishop, pattern recognition and machine learning (ch. 1-5, 7, 9, 12), hastie, tibshirani &amp; friedman, the elements of statistical learning (ch. 2-4, 7, 9-10, 15), and goodfellow, bengio &amp; courville, deep learning (ch. 5-9). derive and implement linear and logistic regression trained by gradient descent from scratch diagnose underfitting and overfitting with learning curves, and choose a regulariser to fix it design an evaluation protocol with the right split, cross-validation scheme and metric, free of leakage choose between linear models, gradient-boosted trees, kernel methods and neural networks for a given dataset compute gradients through a small network by backpropagation and debug a training run that will not converge handle class imbalance, calibrate predicted probabilities and set decision thresholds from costs the learning problem and linear models generalisation and honest evaluation classical models: trees, kernels and unsupervised learning neural networks and deep learning practical machine learning what it means to learn from data linear and logistic regression gradient descent and its variants bias, variance and regularisation splits, cross-validation and leakage choosing and reading metrics decision trees and ensembles neighbours, margins and kernels unsupervised learning: clustering and pca from perceptrons to backpropagation making deep networks train architectures for images and sequences features and data preparation imbalance, calibration and decisions debugging models systematically">
+        <div class="course-body">
+          <h3>Machine Learning Foundations</h3>
+          <p class="meta"><span><b>55</b> topics</span><span>~25 h</span><span>Intermediate</span></p>
+          <p class="summary">Linear models to neural networks, with honest evaluation and the habits that make models work on real data.</p>
+          <details>
+            <summary>5 stages</summary>
+            <ol class="outline">
+            <li>The Learning Problem and Linear Models</li>
+            <li>Generalisation and Honest Evaluation</li>
+            <li>Classical Models: Trees, Kernels and Unsupervised Learning</li>
+            <li>Neural Networks and Deep Learning</li>
+            <li>Practical Machine Learning</li>
+            </ol>
+          </details>
+        </div>
+        <div class="course-foot"><div class="cmd"><code>als init --starter machine-learning-foundations</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start Machine Learning Foundations">Copy</button></div></div>
+      </article>
+      <article class="course" id="statistics-and-probability" data-category="data-and-ai" data-search="statistics-and-probability statistics &amp; probability probability through bayes and the limit theorems, then inference, regression and reading a/b tests correctly. students in a first probability and statistics course, and engineers who need to read a/b tests and dashboards correctly a first undergraduate course in probability and statistics: blitzstein &amp; hwang, introduction to probability (ch. 1-7, 10) and wasserman, all of statistics (ch. 1-11) or openintro statistics; the final tier follows kohavi, tang &amp; xu, trustworthy online controlled experiments. compute conditional probabilities with bayes&#x27; theorem and spot base-rate neglect in a real argument choose a distribution for a quantity, and use expectation, variance and the clt to reason about averages build and interpret confidence intervals and p-values without the common misreadings size an experiment with a power analysis and correct for peeking and multiple comparisons separate correlation from causation using regression, confounding and randomisation design, sanity-check and read out an a/b test, including sample ratio mismatch and novelty effects probability from first principles random variables, distributions and limit theorems from samples to estimates testing claims and modelling relationships bayesian inference and online experiments sample spaces, axioms and counting conditioning, independence and bayes random variables and their moments a field guide to common distributions averages in the long run samples and sampling distributions point estimation and maximum likelihood confidence intervals the logic of hypothesis testing errors, power and multiplicity regression, correlation and causation bayesian inference basics designing randomised experiments pitfalls in reading experiments">
+        <div class="course-body">
+          <h3>Statistics &amp; Probability</h3>
+          <p class="meta"><span><b>56</b> topics</span><span>~26 h</span><span>Beginner</span></p>
+          <p class="summary">Probability through Bayes and the limit theorems, then inference, regression and reading A/B tests correctly.</p>
+          <details>
+            <summary>5 stages</summary>
+            <ol class="outline">
+            <li>Probability from First Principles</li>
+            <li>Random Variables, Distributions and Limit Theorems</li>
+            <li>From Samples to Estimates</li>
+            <li>Testing Claims and Modelling Relationships</li>
+            <li>Bayesian Inference and Online Experiments</li>
+            </ol>
+          </details>
+        </div>
+        <div class="course-foot"><div class="cmd"><code>als init --starter statistics-and-probability</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start Statistics &amp; Probability">Copy</button></div></div>
+      </article>
+        </div>
+      </section>
+      <section class="catalog-group" aria-labelledby="group-product">
+        <h2 id="group-product">Product <small>1 courses</small></h2>
+        <p>Deciding what to build and proving that it worked.</p>
+        <div class="course-grid">
+      <article class="course" id="product-strategy" data-category="product" data-search="product-strategy product management &amp; strategy deciding what to build and proving it worked: discovery, prioritisation, metrics, a/b tests, pricing, growth. aspiring and new product managers, engineers moving into product, and founders acting as their own pm  run unbiased customer interviews and turn them into jobs, opportunities and testable assumptions size an opportunity bottom-up and prioritise a backlog with rice, kano and cost of delay, knowing where each fails choose a north star, input and guardrail metrics, and design, size and read an a/b test correctly make positioning, pricing, go-to-market and growth-loop decisions grounded in competitive strategy write prds and outcome roadmaps, say no with evidence, and answer the four standard pm case question types the product role and customer discovery framing, sizing, prioritising and specifying metrics and experimentation positioning, pricing and growth competitive strategy and roadmapping stakeholders, teams and product case interviews the pm role and product sense customer interviews and jobs-to-be-done assumption testing problem framing and opportunity sizing prioritisation frameworks prds, pr/faqs and scoping product metrics experimentation and a/b tests positioning and go-to-market pricing and packaging growth loops and retention economics competitive strategy roadmaps and saying no working with stakeholders, engineering and design product case interviews">
+        <div class="course-body">
+          <h3>Product Management &amp; Strategy</h3>
+          <p class="meta"><span><b>56</b> topics</span><span>~28 h</span><span>Beginner</span></p>
+          <p class="summary">Deciding what to build and proving it worked: discovery, prioritisation, metrics, A/B tests, pricing, growth.</p>
+          <details>
+            <summary>6 stages</summary>
+            <ol class="outline">
+            <li>The Product Role and Customer Discovery</li>
+            <li>Framing, Sizing, Prioritising and Specifying</li>
+            <li>Metrics and Experimentation</li>
+            <li>Positioning, Pricing and Growth</li>
+            <li>Competitive Strategy and Roadmapping</li>
+            <li>Stakeholders, Teams and Product Case Interviews</li>
+            </ol>
+          </details>
+        </div>
+        <div class="course-foot"><div class="cmd"><code>als init --starter product-strategy</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start Product Management &amp; Strategy">Copy</button></div></div>
+      </article>
+        </div>
+      </section>
+      <!-- catalog:end -->
+      <p class="empty-state" id="empty-state">No course matches that yet. You can still learn it: <a href="#bring-your-own">bring your own topic</a>.</p>
+
+      <div class="byo" id="bring-your-own">
+        <div class="byo-intro">
+          <span class="eyebrow">Not listed?</span>
+          <h2>Bring your own topic, or your own curriculum.</h2>
+          <p>Name any subject, or hand als a syllabus, and it builds a prerequisite-ordered course you can edit before you start. Same lessons, checks and reviews as the ready-made courses.</p>
+        </div>
+        <div class="byo-options">
+          <div class="byo-option">
+            <span class="tag">BYOT</span>
+            <h4>Bring your own topic</h4>
+            <p>Describe what you want to learn and why. als asks about your level and goal, then proposes the course for you to approve.</p>
+            <div class="cmd"><code>/als-onboard Compilers for a final-year project</code><button class="copy" type="button" onclick="copyText(this)">Copy</button></div>
+          </div>
+          <div class="byo-option">
+            <span class="tag">BYOC</span>
+            <h4>Bring your own curriculum</h4>
+            <p>A university syllabus, a course outline, a job description, or a list of topics. Structured Markdown imports directly with <code>als init --byo</code>.</p>
+            <div class="cmd"><code>/als-onboard ./semester-5-syllabus.md</code><button class="copy" type="button" onclick="copyText(this)">Copy</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" style="border-top:2px solid var(--line)">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand"><img src="assets/logo.svg" alt="" width="28" height="28"/>Agentic Learning Studio</div>
+      <p style="margin-top:10px">MIT licensed. Local-first. No telemetry.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="index.html#install">Install</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/issues" target="_blank" rel="noopener">Report an issue</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

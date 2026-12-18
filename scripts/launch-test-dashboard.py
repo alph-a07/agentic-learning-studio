@@ -588,7 +588,7 @@ def _seed_language_internals_project(env, root_dir):
         os.path.join(ALS_SCRIPTS, "compile_curriculum.py"),
         "--workspace", ws_root,
         "--splice-bridge",
-        "--before-topic-id", "topic.1.1.parsing-ast-construction",
+        "--before-topic-id", "topic.1.2.recursive-descent-parsing",
         "--bridge-title", "UTF-8 Byte Offsets vs Code Points",
         "--bridge-spec", "Understand why multi-byte UTF-8 graphemes decouple byte indices from character indices during lexer span tracking.",
         "--bridge-gate", "Explain why byte spans let parsers slice source buffers in O(1) without decoding every character up front.",
@@ -743,7 +743,7 @@ def _seed_ml_foundations_project(env, root_dir):
     })
 
     b = LessonBuilder(
-        topic_id="topic.1.1.linear-models-loss-functions",
+        topic_id="topic.1.2.loss-functions-and-noise-models",
         lesson_title="Linear Models & Loss Functions: MSE vs. Regularization",
         lesson_subtitle="Why squared error explodes on a single outlier and how L2 shrinkage stabilizes small-sample weights",
         tier_badge="Tier 1 — Learning Basics",
@@ -824,7 +824,7 @@ if (rd) rd.textContent = 'Fitted Slope w = ' + w.toFixed(2) + ' (λ=' + lam.toFi
         .add_defense_challenge("Sign-Off Gate", "Work the n=2 closed-form Ridge update by hand and explain why MSE exaggerates outliers compared to Huber or MAE loss.", ["Why does OLS give w = 4.40 on (1,2) and (2,10)?", "How does λ change the gradient step?"])
 
     note = {
-        "topic_id": "topic.1.1.linear-models-loss-functions",
+        "topic_id": "topic.1.2.loss-functions-and-noise-models",
         "title": "Linear Models & Loss Functions",
         "tier": {"code": "1", "name": "Learning Basics"},
         "cluster": {"code": "1.1", "title": "Supervised Learning"},
@@ -839,8 +839,8 @@ if (rd) rd.textContent = 'Fitted Slope w = ' + w.toFixed(2) + ' (λ=' + lam.toFi
 
     _compile_real_lesson(
         env, ws_root, ws_dir,
-        topic_id="topic.1.1.linear-models-loss-functions",
-        slug="1-1-linear-models-loss-functions",
+        topic_id="topic.1.2.loss-functions-and-noise-models",
+        slug="1-2-loss-functions-and-noise-models",
         builder=b,
         theme_style="editorial-paper",
         note_payload=note,
@@ -896,7 +896,7 @@ def _seed_product_strategy_project(env, root_dir):
     })
 
     b = LessonBuilder(
-        topic_id="topic.1.1.jobs-to-be-done-interviews",
+        topic_id="topic.1.2.jobs-to-be-done",
         lesson_title="Jobs-to-Be-Done Interviews: Behavioral Evidence Over Opinions",
         lesson_subtitle="Separating real switching triggers from polite future-intent hypotheticals during buyer discovery",
         tier_badge="Tier 1 — Discovery Foundations",
@@ -959,7 +959,7 @@ def _seed_product_strategy_project(env, root_dir):
         .add_defense_challenge("Case Defense", "Defend Option B against an executive asking for quick survey percentages, citing situational push vs. hypothetical compliments.", ["Why do hypothetical feature surveys inflate purchase intent?", "What exact evidence confirms a situational push trigger?"])
 
     note = {
-        "topic_id": "topic.1.1.jobs-to-be-done-interviews",
+        "topic_id": "topic.1.2.jobs-to-be-done",
         "title": "Jobs-to-Be-Done Interviews",
         "tier": {"code": "1", "name": "Discovery Foundations"},
         "cluster": {"code": "1.1", "title": "Problem Framing"},
@@ -973,8 +973,8 @@ def _seed_product_strategy_project(env, root_dir):
 
     _compile_real_lesson(
         env, ws_root, ws_dir,
-        topic_id="topic.1.1.jobs-to-be-done-interviews",
-        slug="1-1-jobs-to-be-done-interviews",
+        topic_id="topic.1.2.jobs-to-be-done",
+        slug="1-2-jobs-to-be-done",
         builder=b,
         theme_style="solarized-ink",
         note_payload=note,

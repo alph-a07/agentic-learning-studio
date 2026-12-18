@@ -1,62 +1,74 @@
 {
-  "courseTitle": "Language & Runtime Internals Starter",
+  "courseTitle": "Programming Language Internals",
   "domainPack": "language-internals",
+  "summary": "How languages are built: parsing, type inference, optimisation, interpreters, JITs and garbage collection.",
+  "category": "software-engineering",
+  "level": "advanced",
+  "audience": "Engineers who want to understand how compilers, interpreters and language runtimes work inside",
+  "outcomes": [
+    "Build a lexer, recursive-descent and Pratt parsers, and a tree-walking or bytecode interpreter",
+    "Implement type checking and Hindley-Milner inference and explain how generics and dispatch are compiled",
+    "Convert code to SSA and apply classic optimisation passes, instruction selection and register allocation by hand",
+    "Explain how JITs speculate, deoptimise and use inline caches, and diagnose slow paths in V8 or HotSpot",
+    "Compare reference counting, tracing and generational collectors and reason about barriers and pause times",
+    "Describe how closures, async/await and FFI calls are lowered into machine-level structures"
+  ],
+  "prerequisites": [
+    "Fluent in at least one compiled and one dynamically typed language",
+    "Data structures: trees, hash tables and graphs",
+    "Basic computer architecture: registers, the stack and the memory hierarchy"
+  ],
+  "totalEstimatedMinutes": 1900,
   "tiers": [
     {
       "tierNumber": 1,
-      "title": "From Source to Machine",
-      "description": "Tier 1 of Language & Runtime Internals Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Front End: From Characters to Syntax Trees",
+      "description": "Covers everything up to a resolved syntax tree: grammars, lexers, the parsing techniques production compilers really use, and name resolution. Each later stage consumes this tree, so the parsing skills here are reused when building the interpreter and type checker.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "1.1",
-          "title": "Compilation Pipeline",
-          "description": "Compilation Pipeline within From Source to Machine: core mechanisms, failure modes, and trade-offs.",
+          "title": "Grammars and Lexical Analysis",
+          "description": "How a language's syntax is specified with context-free grammars and how a lexer turns characters into tokens, including the longest-match rule and the spots where mainstream languages make lexing depend on context.",
           "topics": [
             {
-              "topicId": "topic.1.1.lexing-tokenization",
-              "title": "Lexing & Tokenization",
-              "understandSpec": "the idiomatic pattern for lexing & Tokenization, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 25,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
+              "topicId": "topic.1.1.grammars-and-ambiguity",
+              "title": "Context-Free Grammars, BNF and Ambiguity",
+              "understandSpec": "How a context-free grammar in BNF defines a language through productions and derivations, why E -> E + E | E * E | num is ambiguous, and how precedence and associativity are encoded by layering non-terminals or declared to a parser generator.",
+              "signOffGate": "Draw two parse trees for 1 - 2 - 3 * 4 under the ambiguous expression grammar, rewrite the grammar so * binds tighter and - is left-associative, and derive the same string in the new grammar.",
+              "misconception": "A grammar that accepts the right strings is correct. One string can have several parse trees, and the tree, not the string, decides what the program means.",
+              "realWorldExample": "The dangling-else ambiguity in C, Java and Pascal is resolved by attaching else to the nearest if; C's typedef-name problem, where 'a * b;' is a declaration or a multiplication, forces its parsers to consult the symbol table.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": []
             },
             {
-              "topicId": "topic.1.1.parsing-ast-construction",
-              "title": "Parsing & AST Construction",
-              "understandSpec": "the idiomatic pattern for parsing & AST Construction, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "topicId": "topic.1.1.lexing-tokenization",
+              "title": "Tokens, Regular Expressions and Hand-Written Lexers",
+              "understandSpec": "Why the front end splits characters into tokens with a lexer based on regular languages, how regular expressions become NFAs and then DFAs via Thompson's and subset construction, and why most production compilers still hand-write lexers for speed and precise diagnostics.",
+              "signOffGate": "Write a lexer for integers, identifiers, the keywords if and else, and the operators =, ==, < and <= that records line and column for each token, then run it on 'if x<=10 else y==2'.",
+              "misconception": "A lexer is basically string.split on whitespace. Tokens often touch ('x<=10'), so the lexer must pick the longest valid token at each position and keep source positions for error messages.",
+              "realWorldExample": "Lex and Flex generate table-driven DFA lexers, while Clang, the Go compiler and V8 use hand-written scanners, partly for precise diagnostics and cheap handling of Unicode identifiers.",
               "estimatedMinutes": 35,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
-              "prerequisiteTopicIds": [
-                "topic.1.1.lexing-tokenization"
-              ]
-            },
-            {
-              "topicId": "topic.1.1.asts-intermediate-representations",
-              "title": "ASTs & Intermediate Representations",
-              "understandSpec": "the idiomatic pattern for ASTs & Intermediate Representations, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 45,
               "epistemicType": "procedural-code",
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.1.1.parsing-ast-construction"
+                "topic.1.1.grammars-and-ambiguity"
               ]
             },
             {
-              "topicId": "topic.1.1.code-generation-register-allocation",
-              "title": "Code Generation & Register Allocation",
-              "understandSpec": "the idiomatic pattern for code Generation & Register Allocation, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "topicId": "topic.1.1.maximal-munch-and-context-sensitive-lexing",
+              "title": "Maximal Munch and Context-Sensitive Lexing",
+              "understandSpec": "Why lexers apply the longest-match rule with keywords taking priority over identifiers, and the places where the lexer needs context: '>>' closing nested C++ templates, '/' as division or regex in JavaScript, Python's INDENT and DEDENT tokens and Go's automatic semicolons.",
+              "signOffGate": "Predict the tokens for 'x = a+++b' in C and the parse that follows; then design how a JavaScript lexer decides whether '/' after ')' starts a regex literal, giving one input where the simple rule fails.",
+              "misconception": "Lexing is always independent of parsing. Several mainstream languages feed parser state back into the lexer or track bracket and indentation depth inside it.",
+              "realWorldExample": "Before C++11, 'vector<vector<int>>' failed to compile because '>>' lexed as a shift operator; Python's tokenizer produces INDENT and DEDENT tokens from a stack of indentation levels.",
               "estimatedMinutes": 25,
-              "epistemicType": "procedural-code",
+              "epistemicType": "mechanistic-systems",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.1.1.asts-intermediate-representations"
+                "topic.1.1.lexing-tokenization"
               ]
             }
           ]
@@ -64,55 +76,64 @@
         {
           "clusterNumber": 2,
           "code": "1.2",
-          "title": "Bytecode & VMs",
-          "description": "Bytecode & VMs within From Source to Machine: core mechanisms, failure modes, and trade-offs.",
+          "title": "Parsing Techniques",
+          "description": "The parsing algorithms that matter in practice: hand-written recursive descent, Pratt parsing for expressions, LR parsing behind yacc and Bison, and the error recovery that editors and compilers depend on.",
           "topics": [
             {
-              "topicId": "topic.1.2.stack-vs-register-bytecode",
-              "title": "Stack vs Register Bytecode",
-              "understandSpec": "how stack vs Register Bytecode works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 30,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.1.1.code-generation-register-allocation"
-              ]
-            },
-            {
-              "topicId": "topic.1.2.dispatch-loop-costs",
-              "title": "Dispatch Loop Costs",
-              "understandSpec": "how dispatch Loop Costs works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "topicId": "topic.1.2.recursive-descent-parsing",
+              "title": "Recursive Descent and LL Parsing",
+              "understandSpec": "How a recursive-descent parser maps each grammar rule to a function that consumes tokens with one-token lookahead, why left recursion must be rewritten as iteration, how FIRST and FOLLOW sets decide which production to take, and why most hand-written production parsers use it.",
+              "signOffGate": "Implement a recursive-descent parser for 'let x = expr;' and 'print expr;' statements with expressions over +, * and parentheses, rewriting E -> E + T to remove left recursion, and parse 'let y = (1 + 2) * 3;'.",
+              "misconception": "Recursive descent is a toy, and serious compilers need a parser generator. GCC replaced its Bison-generated C++ parser with a hand-written recursive-descent one in GCC 3.4, and later did the same for C.",
+              "realWorldExample": "Clang, rustc, the Go compiler, V8 and the TypeScript compiler all parse with hand-written recursive descent, mainly for control over error messages and incremental reparsing.",
               "estimatedMinutes": 40,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.1.2.stack-vs-register-bytecode"
+                "topic.1.1.grammars-and-ambiguity",
+                "topic.1.1.lexing-tokenization"
               ]
             },
             {
-              "topicId": "topic.1.2.interpreters-tree-walking-overhead",
-              "title": "Interpreters & Tree-Walking Overhead",
-              "understandSpec": "how interpreters & Tree-Walking Overhead works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "topicId": "topic.1.2.pratt-parsing",
+              "title": "Pratt Parsing and Operator Precedence",
+              "understandSpec": "How a Pratt (top-down operator precedence) parser gives each token a prefix handler, an infix handler and a binding power, so one loop handles precedence, associativity, prefix, postfix and call syntax without a grammar rule per precedence level.",
+              "signOffGate": "Implement a Pratt parser with binding powers for +, -, *, /, unary minus, right-associative ^ and function calls; show the recursive calls and the resulting tree for '-a ^ b * c(d)'.",
+              "misconception": "Operator precedence requires one grammar non-terminal per precedence level. Pratt parsing stores it as numeric binding powers compared in a loop, so adding an operator is one table entry.",
+              "realWorldExample": "Vaughan Pratt described the technique in 1973 and Douglas Crockford revived it for JavaScript; rust-analyzer and the clox interpreter in Crafting Interpreters parse expressions this way.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.2.recursive-descent-parsing"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.lr-parsing-and-generators",
+              "title": "LR Parsing and Parser Generators",
+              "understandSpec": "How shift-reduce parsing uses a stack and an LR automaton to find handles bottom-up, why LALR(1) tables are compact enough for yacc and Bison, what shift-reduce and reduce-reduce conflicts mean, and when generated parsers, PEG or GLR are the better tool.",
+              "signOffGate": "Run a shift-reduce trace for 'id + id * id' with the standard expression grammar, showing the stack and action at each step; then explain the dangling-else conflict Bison reports and how default shift or %prec resolves it.",
+              "misconception": "LR parsers accept more grammars, so they should always be preferred to LL. Their conflict messages are hard to act on and error recovery is weaker, which is why many teams choose hand-written parsers.",
+              "realWorldExample": "PostgreSQL's SQL grammar (gram.y) is a Bison grammar; CPython replaced its LL(1) parser with a PEG parser in Python 3.9 (PEP 617), which made constructs such as parenthesised context managers possible.",
+              "estimatedMinutes": 40,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.2.recursive-descent-parsing"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.parse-error-recovery",
+              "title": "Syntax Error Recovery and Diagnostics",
+              "understandSpec": "Why a parser should report several errors per run rather than stop at the first, how panic-mode recovery skips to synchronising tokens such as ';' or '}', how error productions and inserted missing tokens give better messages, and why IDE parsers must always produce a tree.",
+              "signOffGate": "Add panic-mode recovery to a recursive-descent statement parser so 'let x = ; print 1 + ; let y = 2;' produces exactly two errors and still parses the third statement, and justify your choice of synchronising tokens.",
+              "misconception": "Error recovery is cosmetic polish. Editors parse incomplete code on every keystroke, so a parser that gives up at the first error breaks highlighting, completion and go-to-definition.",
+              "realWorldExample": "rustc and Elm are known for error messages that suggest fixes; tree-sitter and rust-analyzer build trees containing explicit error nodes so editor features keep working on broken code.",
               "estimatedMinutes": 30,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.1.2.dispatch-loop-costs"
-              ]
-            },
-            {
-              "topicId": "topic.1.2.tail-calls-frame-layout",
-              "title": "Tail Calls & Frame Layout",
-              "understandSpec": "how tail Calls & Frame Layout works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 25,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.1.2.interpreters-tree-walking-overhead"
+                "topic.1.2.recursive-descent-parsing"
               ]
             }
           ]
@@ -120,55 +141,49 @@
         {
           "clusterNumber": 3,
           "code": "1.3",
-          "title": "Type Systems Runtime",
-          "description": "Type Systems Runtime within From Source to Machine: core mechanisms, failure modes, and trade-offs.",
+          "title": "Syntax Trees and Name Resolution",
+          "description": "What the parser hands to the rest of the compiler: AST design versus lossless trees, resolving each identifier to its declaration through nested scopes, and lowering surface syntax into a smaller core language.",
           "topics": [
             {
-              "topicId": "topic.1.3.static-vs-dynamic-dispatch",
-              "title": "Static vs Dynamic Dispatch",
-              "understandSpec": "the intuition, formal core, and boundary cases of static vs Dynamic Dispatch",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "topicId": "topic.1.3.concrete-vs-abstract-syntax-trees",
+              "title": "Parse Trees, ASTs and Lossless Syntax Trees",
+              "understandSpec": "What an AST drops relative to the parse tree (parentheses, punctuation, chain productions), how to design node types that carry source spans, and why formatters and refactoring tools keep lossless syntax trees that preserve whitespace and comments.",
+              "signOffGate": "Design AST node types for a language with literals, binary operators, calls and lambdas, draw the AST for 'f((a + b), c)' beside its parse tree, and decide where comments would live if the tree must be printed back exactly.",
+              "misconception": "The AST is the parse tree under another name. It deliberately discards syntax that carries no meaning, so printing an AST cannot reproduce the original formatting.",
+              "realWorldExample": "Roslyn's red-green trees and rust-analyzer's rowan keep full fidelity for refactoring; Python's ast module discards comments, which is why tools such as LibCST exist.",
               "estimatedMinutes": 30,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.1.2.tail-calls-frame-layout"
-              ]
-            },
-            {
-              "topicId": "topic.1.3.monomorphization-generics",
-              "title": "Monomorphization & Generics",
-              "understandSpec": "the intuition, formal core, and boundary cases of monomorphization & Generics",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 40,
-              "epistemicType": "formal-math",
+              "epistemicType": "conceptual-framework",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.1.3.static-vs-dynamic-dispatch"
+                "topic.1.2.recursive-descent-parsing"
               ]
             },
             {
-              "topicId": "topic.1.3.type-erasure-consequences",
-              "title": "Type Erasure Consequences",
-              "understandSpec": "the intuition, formal core, and boundary cases of type Erasure Consequences",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 35,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "topicId": "topic.1.3.scopes-and-name-resolution",
+              "title": "Scopes, Symbol Tables and Name Resolution",
+              "understandSpec": "How a resolver walks the AST with a stack of scopes to bind each use of an identifier to its declaration, the difference between lexical and dynamic scope, and edge cases such as shadowing, hoisting, mutual recursion and use before definition.",
+              "signOffGate": "In a short JavaScript program mixing var and let inside nested functions with one shadowed variable, annotate each identifier use with the scope depth and slot it resolves to, and mark where a temporal dead zone error must be raised.",
+              "misconception": "Names can be looked up by string in the runtime environment at every use. Resolving each to a (depth, slot) pair once is faster, reports errors earlier and is what makes closures capture the right variable.",
+              "realWorldExample": "JavaScript's var hoisting versus let's temporal dead zone is a common interview question; Python raises UnboundLocalError because an assignment anywhere in a function makes the name local throughout it.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.1.3.monomorphization-generics"
+                "topic.1.3.concrete-vs-abstract-syntax-trees"
               ]
             },
             {
-              "topicId": "topic.1.3.method-resolution-vtables",
-              "title": "Method Resolution & vtables",
-              "understandSpec": "the intuition, formal core, and boundary cases of method Resolution & vtables",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 35,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.1.3.desugaring-and-lowering",
+              "title": "Desugaring and Lowering",
+              "understandSpec": "How compilers translate surface constructs (for-each loops, comprehensions, string interpolation, pattern matching, Rust's ? operator) into a smaller core language before later phases, and the trade-off between a simpler back end and losing source detail for diagnostics.",
+              "signOffGate": "Rewrite a Python for loop as a while loop using iter(), next() and StopIteration, and Rust's 'let v = f()?;' as an explicit match; then name one error message that gets worse if desugaring runs before type checking.",
+              "misconception": "Syntactic sugar has no runtime cost or semantic subtlety. A desugaring fixes evaluation order, scoping and protocol calls; Java's for-each calls iterator() and can throw ConcurrentModificationException.",
+              "realWorldExample": "rustc lowers its AST to HIR, turning for loops into loops over IntoIterator::into_iter and '?' into a match on the Try trait; C# and Kotlin lower async and suspend functions into state machines before code generation.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.1.3.type-erasure-consequences"
+                "topic.1.3.concrete-vs-abstract-syntax-trees"
               ]
             }
           ]
@@ -177,61 +192,68 @@
     },
     {
       "tierNumber": 2,
-      "title": "Runtime Behavior",
-      "description": "Tier 2 of Language & Runtime Internals Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Semantic Analysis and Type Systems",
+      "description": "Moves from syntax to meaning: how type checkers are specified and implemented, how inference works, how subtyping and variance interact with mutation, and how generics and dispatch are compiled into concrete runtime structures.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "2.1",
-          "title": "Memory Management",
-          "description": "Memory Management within Runtime Behavior: core mechanisms, failure modes, and trade-offs.",
+          "title": "Type Checking and Inference",
+          "description": "The design space of type systems and the algorithms behind them: soundness and gradual typing, typing rules and bidirectional checking, Hindley-Milner inference, and the variance rules that keep subtyping safe.",
           "topics": [
             {
-              "topicId": "topic.2.1.reference-counting-pitfalls-cycles",
-              "title": "Reference Counting Pitfalls & Cycles",
-              "understandSpec": "how reference Counting Pitfalls & Cycles works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 30,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "topicId": "topic.2.1.static-dynamic-and-gradual-typing",
+              "title": "Static, Dynamic and Gradual Typing",
+              "understandSpec": "The difference between checking types before execution and tagging values at run time, what soundness means (well-typed programs cannot go wrong in specified ways), and how gradual systems like TypeScript and mypy add an 'any' escape hatch that makes them deliberately unsound.",
+              "signOffGate": "Write a TypeScript snippet that type-checks yet throws a TypeError at run time, using array covariance or any; then classify Python, Java, TypeScript and Rust by when type errors are detected and whether the checker is sound.",
+              "misconception": "Strong versus weak typing is the same distinction as static versus dynamic. Python is dynamic yet strongly typed (1 + '1' raises), while C is static yet lets you cast between unrelated pointer types.",
+              "realWorldExample": "TypeScript's design goals explicitly exclude a sound type system; Dropbox adopted mypy incrementally across millions of lines of Python, adding annotations module by module.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "none-calm-reader",
+              "prerequisiteTopicIds": []
+            },
+            {
+              "topicId": "topic.2.1.typing-rules-and-bidirectional-checking",
+              "title": "Typing Rules and Bidirectional Type Checking",
+              "understandSpec": "How typing judgments (Γ ⊢ e : T) and inference rules specify a checker, how it becomes a recursive walk over the AST with a type environment, and why bidirectional checking (synthesise types upward, check against expected types downward) handles lambdas and literals without full inference.",
+              "signOffGate": "Implement check and synth for a language with ints, bools, if, let, annotated lambdas and application, and show the derivation for 'let f = (x: int) => x + 1 in f(true)', naming the rule that fails.",
+              "misconception": "Type checking is just looking up each variable's declared type. Conditionals, calls and lambdas need rules that combine sub-results, and the direction types flow decides which annotations can be omitted.",
+              "realWorldExample": "TypeScript infers the parameter type in 'arr.map(x => x.length)' from the expected callback type, a form of contextual typing; Pierce's Types and Programming Languages is the standard reference for these rules.",
+              "estimatedMinutes": 40,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.1.3.method-resolution-vtables"
+                "topic.2.1.static-dynamic-and-gradual-typing",
+                "topic.1.3.scopes-and-name-resolution"
               ]
             },
             {
-              "topicId": "topic.2.1.generational-garbage-collection",
-              "title": "Generational Garbage Collection",
-              "understandSpec": "how generational Garbage Collection works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 50,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "topicId": "topic.2.1.hindley-milner-inference",
+              "title": "Hindley-Milner Type Inference",
+              "understandSpec": "How Algorithm W infers the most general type by introducing type variables, unifying them with an occurs check and generalising at let bindings (let-polymorphism), and why adding subtyping or higher-rank types breaks complete inference.",
+              "signOffGate": "Infer the principal type of 'let compose = fun f -> fun g -> fun x -> f (g x)' by hand, showing every unification step, then show why 'fun x -> x x' fails the occurs check.",
+              "misconception": "Type inference means the compiler guesses types from usage and may guess wrong. Hindley-Milner computes a unique most general type or reports an error; there is no heuristic in the core algorithm.",
+              "realWorldExample": "OCaml, Standard ML, Haskell and F# are built on Hindley-Milner; Rust and Swift use local constraint-based inference instead, which is why Rust requires annotations on function signatures.",
+              "estimatedMinutes": 45,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.2.1.reference-counting-pitfalls-cycles"
+                "topic.2.1.typing-rules-and-bidirectional-checking"
               ]
             },
             {
-              "topicId": "topic.2.1.mark-sweep-compaction",
-              "title": "Mark-Sweep & Compaction",
-              "understandSpec": "how mark-Sweep & Compaction works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 55,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "topicId": "topic.2.1.subtyping-and-variance",
+              "title": "Subtyping and Variance",
+              "understandSpec": "How subtyping lets an S be used where a T is expected, why function types are contravariant in parameters and covariant in results, why mutable containers must be invariant, and how declaration-site and use-site variance annotations express this.",
+              "signOffGate": "Decide whether a List<Cat> may be passed where a List<Animal> is expected in Java, Kotlin (List versus MutableList) and TypeScript, show the bug covariant mutable arrays allow, and fix a Java signature with '? extends' or '? super'.",
+              "misconception": "If Cat is a subtype of Animal, a collection of Cats is a collection of Animals. That holds only for read-only collections; once insertion is allowed, a Dog could be added to the list of Cats.",
+              "realWorldExample": "Java arrays are covariant and throw ArrayStoreException at run time, a decision that predates generics; C# 4 added in and out annotations for declaration-site variance on interfaces and delegates.",
+              "estimatedMinutes": 35,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.2.1.generational-garbage-collection"
-              ]
-            },
-            {
-              "topicId": "topic.2.1.allocation-hot-paths",
-              "title": "Allocation Hot Paths",
-              "understandSpec": "how allocation Hot Paths works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 30,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.2.1.mark-sweep-compaction"
+                "topic.2.1.typing-rules-and-bidirectional-checking"
               ]
             }
           ]
@@ -239,111 +261,63 @@
         {
           "clusterNumber": 2,
           "code": "2.2",
-          "title": "JIT Compilation",
-          "description": "JIT Compilation within Runtime Behavior: core mechanisms, failure modes, and trade-offs.",
+          "title": "Generics and Dispatch",
+          "description": "How polymorphism becomes machine-level structure: monomorphisation versus erasure, vtables and fat pointers, type classes compiled by dictionary passing, and structural conformance checked at compile time and cached at run time.",
           "topics": [
             {
-              "topicId": "topic.2.2.tiered-jit-profiling-counters",
-              "title": "Tiered JIT & Profiling Counters",
-              "understandSpec": "how tiered JIT & Profiling Counters works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 45,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
+              "topicId": "topic.2.2.monomorphisation-vs-type-erasure",
+              "title": "Monomorphisation vs Type Erasure",
+              "understandSpec": "How generics are compiled either by generating a specialised copy per instantiation (C++ templates, Rust) or one copy over boxed values with type arguments erased (Java, TypeScript), and the trade-offs in run-time speed, code size, compile time and reflection.",
+              "signOffGate": "Predict the code generated for a generic max<T> used with i32, f64 and String in Rust versus Java, explain why Java cannot write 'new T[]' or overload on List<String> versus List<Integer>, and estimate the binary-size effect of 50 instantiations.",
+              "misconception": "Generics are free at run time in every language. Erasure adds boxing and casts for primitive values, while monomorphisation removes them but multiplies code size and compile time.",
+              "realWorldExample": "Rust compile times and binary size are often traced to heavy monomorphisation, mitigated with dyn Trait or non-generic inner functions; Go 1.18 generics use GC-shape stenciling with dictionaries, a hybrid of both approaches.",
+              "estimatedMinutes": 35,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.2.1.allocation-hot-paths"
+                "topic.2.1.typing-rules-and-bidirectional-checking"
               ]
             },
             {
-              "topicId": "topic.2.2.inlining-budgets",
-              "title": "Inlining Budgets",
-              "understandSpec": "how inlining Budgets works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
+              "topicId": "topic.2.2.vtables-and-dynamic-dispatch",
+              "title": "Vtables, Fat Pointers and Dynamic Dispatch",
+              "understandSpec": "How C++ and Java dispatch virtual calls through a per-class table of function pointers reached from each object, how Rust's dyn Trait and Go interfaces use fat pointers (data plus vtable or itab) instead, and why devirtualisation matters more than the indirect call itself.",
+              "signOffGate": "Draw the object layout and vtable for a C++ hierarchy Shape -> Circle with two virtual methods, list the loads executed for s->area(), and contrast it with the two-word representation of a Rust &dyn Shape.",
+              "misconception": "Virtual calls are slow because of the extra pointer load. The load is cheap; the real cost is that the compiler cannot inline through an unknown target, which blocks further optimisation.",
+              "realWorldExample": "The Itanium C++ ABI fixes the vtable layout GCC and Clang use on Linux; HotSpot devirtualises calls using class hierarchy analysis and deoptimises when a newly loaded subclass invalidates that assumption.",
               "estimatedMinutes": 35,
               "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.2.2.tiered-jit-profiling-counters"
+                "topic.2.2.monomorphisation-vs-type-erasure"
               ]
             },
             {
-              "topicId": "topic.2.2.on-stack-replacement",
-              "title": "On-Stack Replacement",
-              "understandSpec": "how on-Stack Replacement works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 40,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "fault-injection-simulator",
-              "prerequisiteTopicIds": [
-                "topic.2.2.inlining-budgets"
-              ]
-            },
-            {
-              "topicId": "topic.2.2.deoptimization-recovery",
-              "title": "Deoptimization Recovery",
-              "understandSpec": "how deoptimization Recovery works, where it breaks under failure or scale, and the production trade-off it embodies",
-              "signOffGate": "explain out loud unprompted: why it exists, how it works step by step, one failure mode, and what it costs",
-              "estimatedMinutes": 45,
-              "epistemicType": "mechanistic-systems",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.2.2.on-stack-replacement"
-              ]
-            }
-          ]
-        },
-        {
-          "clusterNumber": 3,
-          "code": "2.3",
-          "title": "Concurrency Runtimes",
-          "description": "Concurrency Runtimes within Runtime Behavior: core mechanisms, failure modes, and trade-offs.",
-          "topics": [
-            {
-              "topicId": "topic.2.3.green-threads-fibers",
-              "title": "Green Threads & Fibers",
-              "understandSpec": "the idiomatic pattern for green Threads & Fibers, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 40,
+              "topicId": "topic.2.2.traits-typeclasses-and-dictionary-passing",
+              "title": "Type Classes, Traits and Dictionary Passing",
+              "understandSpec": "How Haskell type classes and Rust traits attach behaviour to types after the fact, how compilers implement bounded polymorphism by passing a dictionary of methods at run time or resolving the instance statically, and how coherence (orphan) rules keep instance resolution unambiguous.",
+              "signOffGate": "Translate the Haskell function 'sumAll :: Num a => [a] -> a' into explicit dictionary-passing code, then explain why Rust rejects 'impl Display for Vec<i32>' written in your own crate.",
+              "misconception": "Traits are interfaces under a different name. They can be implemented for types you did not define, carry associated types and static methods, and are usually resolved at compile time rather than through a vtable.",
+              "realWorldExample": "GHC compiles type classes by dictionary passing and can specialise hot instances with SPECIALIZE pragmas; Rust's orphan rule is why newtype wrappers are common when implementing a foreign trait for a foreign type.",
+              "estimatedMinutes": 35,
               "epistemicType": "procedural-code",
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.2.2.deoptimization-recovery"
+                "topic.2.2.vtables-and-dynamic-dispatch"
               ]
             },
             {
-              "topicId": "topic.2.3.async-runtime-scheduling",
-              "title": "Async Runtime Scheduling",
-              "understandSpec": "the idiomatic pattern for async Runtime Scheduling, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 35,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
+              "topicId": "topic.2.2.structural-vs-nominal-typing",
+              "title": "Structural vs Nominal Typing",
+              "understandSpec": "Why nominal systems (Java, C#, Rust) relate types by declared names while structural systems (TypeScript, OCaml objects, Go interfaces) relate them by shape, and how a runtime supports structural conformance, for example Go building and caching itabs.",
+              "signOffGate": "Show a TypeScript program where two unrelated classes are interchangeable, then add a branded type that stops it; finally explain when the itab is computed when a *os.File is assigned to an io.Reader variable in Go.",
+              "misconception": "Structural typing is the same as duck typing. Structural conformance is checked statically against declared shapes, whereas duck typing fails only at run time when a missing method is called.",
+              "realWorldExample": "Go's io.Reader is satisfied implicitly by any type with a matching Read method, so packages can declare interfaces for types they do not own; TypeScript code uses branded types to simulate nominal ids.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.2.3.green-threads-fibers"
-              ]
-            },
-            {
-              "topicId": "topic.2.3.data-race-detection",
-              "title": "Data Race Detection",
-              "understandSpec": "the idiomatic pattern for data Race Detection, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 55,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
-              "prerequisiteTopicIds": [
-                "topic.2.3.async-runtime-scheduling"
-              ]
-            },
-            {
-              "topicId": "topic.2.3.structured-concurrency",
-              "title": "Structured Concurrency",
-              "understandSpec": "the idiomatic pattern for structured Concurrency, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 40,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
-              "prerequisiteTopicIds": [
-                "topic.2.3.data-race-detection"
+                "topic.2.2.vtables-and-dynamic-dispatch"
               ]
             }
           ]
@@ -352,61 +326,55 @@
     },
     {
       "tierNumber": 3,
-      "title": "Advanced Internals",
-      "description": "Tier 3 of Language & Runtime Internals Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Intermediate Representations, Optimisation and Code Generation",
+      "description": "The middle and back end of an optimising compiler: lowering to a control-flow graph, analysing it with dataflow and SSA, applying the classic optimisation passes, and turning the result into machine instructions, registers and stack frames.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "3.1",
-          "title": "Compiler Optimizations",
-          "description": "Compiler Optimizations within Advanced Internals: core mechanisms, failure modes, and trade-offs.",
+          "title": "IR, Dataflow and SSA",
+          "description": "The representations optimisers work on: three-address code and control-flow graphs, fixed-point dataflow analysis, and static single assignment form with dominance-based phi placement.",
           "topics": [
             {
-              "topicId": "topic.3.1.constant-folding-dead-code-elimination",
-              "title": "Constant Folding & Dead Code Elimination",
-              "understandSpec": "the intuition, formal core, and boundary cases of constant Folding & Dead Code Elimination",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
+              "topicId": "topic.3.1.three-address-code-and-cfgs",
+              "title": "Three-Address Code and Control-Flow Graphs",
+              "understandSpec": "Why compilers lower ASTs into a linear IR of simple instructions with explicit temporaries, how basic blocks are found from leaders and joined into a control-flow graph, and why most analyses run on the CFG rather than the tree.",
+              "signOffGate": "Lower 'while (i < n) { if (a[i] > 0) s = s + a[i]; i = i + 1; }' into three-address code, identify the leaders and basic blocks, and draw the CFG including its back edge.",
+              "misconception": "An IR is just assembly for an imaginary machine. It is designed for analysis, with explicit control flow and unlimited temporaries, and real compilers use several IRs at different levels.",
+              "realWorldExample": "GCC lowers to GIMPLE and then RTL, and rustc goes through HIR, MIR and LLVM IR; the borrow checker runs on MIR precisely because the CFG makes moves and lifetimes explicit.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.3.desugaring-and-lowering"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.dataflow-analysis",
+              "title": "Dataflow Analysis: Liveness and Reaching Definitions",
+              "understandSpec": "How forward and backward dataflow analyses compute per-block facts with transfer functions and a meet operator over a lattice, iterating to a fixed point, with liveness (backward, union) and reaching definitions (forward, union) as the canonical cases.",
+              "signOffGate": "Compute live-in and live-out sets for each block of a 4-block CFG containing a loop, iterating until nothing changes, and use the result to find a dead store and the variables live across the back edge.",
+              "misconception": "Dataflow analysis runs the program on sample inputs. It reasons statically and conservatively over all paths, and terminates because the lattice has finite height and transfer functions are monotone.",
+              "realWorldExample": "JVM bytecode verification is a dataflow analysis over types; warnings such as 'variable may be used uninitialized' in GCC and Clang come from analyses of this kind.",
               "estimatedMinutes": 40,
               "epistemicType": "formal-math",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.2.3.structured-concurrency"
+                "topic.3.1.three-address-code-and-cfgs"
               ]
             },
             {
-              "topicId": "topic.3.1.loop-invariant-motion",
-              "title": "Loop Invariant Motion",
-              "understandSpec": "the intuition, formal core, and boundary cases of loop Invariant Motion",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 50,
+              "topicId": "topic.3.1.ssa-form-and-phi-nodes",
+              "title": "SSA Form, Dominance and Phi Nodes",
+              "understandSpec": "How static single assignment gives every variable exactly one definition, why phi nodes are needed where control flow merges, how dominators and dominance frontiers tell the Cytron et al. algorithm where to place them, and why SSA makes many optimisations simpler.",
+              "signOffGate": "Convert a CFG with an if-else assigning x in both branches and a loop incrementing i into SSA: compute dominators and dominance frontiers, place phi nodes and rename every variable.",
+              "misconception": "Phi nodes are real instructions executed at run time. They are notation selecting a value by incoming edge and are removed before code generation by inserting copies on predecessor edges.",
+              "realWorldExample": "LLVM IR, GCC's GIMPLE SSA, V8 TurboFan, HotSpot C2 and Go's backend (since Go 1.7) are SSA-based; LLVM front ends emit stack allocas and let the mem2reg pass construct SSA.",
+              "estimatedMinutes": 45,
               "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.3.1.constant-folding-dead-code-elimination"
-              ]
-            },
-            {
-              "topicId": "topic.3.1.escape-analysis-scalar-replacement",
-              "title": "Escape Analysis & Scalar Replacement",
-              "understandSpec": "the intuition, formal core, and boundary cases of escape Analysis & Scalar Replacement",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 50,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": [
-                "topic.3.1.loop-invariant-motion"
-              ]
-            },
-            {
-              "topicId": "topic.3.1.profile-guided-optimization",
-              "title": "Profile-Guided Optimization",
-              "understandSpec": "the intuition, formal core, and boundary cases of profile-Guided Optimization",
-              "signOffGate": "work a small-N example by hand and state exactly where the claim breaks",
-              "estimatedMinutes": 55,
-              "epistemicType": "formal-math",
-              "recommendedWidget": "diagram-only",
-              "prerequisiteTopicIds": [
-                "topic.3.1.escape-analysis-scalar-replacement"
+                "topic.3.1.dataflow-analysis"
               ]
             }
           ]
@@ -414,55 +382,77 @@
         {
           "clusterNumber": 2,
           "code": "3.2",
-          "title": "Runtime Performance",
-          "description": "Runtime Performance within Advanced Internals: core mechanisms, failure modes, and trade-offs.",
+          "title": "Optimisation Passes",
+          "description": "The passes that earn most of an optimiser's speed-up, how they enable each other, and the undefined-behaviour assumptions that let C and C++ compilers transform code in surprising ways.",
           "topics": [
             {
-              "topicId": "topic.3.2.branch-prediction-cache-effects",
-              "title": "Branch Prediction & Cache Effects",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind branch Prediction & Cache Effects",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 45,
+              "topicId": "topic.3.2.constant-propagation-and-dead-code",
+              "title": "Constant Propagation and Dead Code Elimination",
+              "understandSpec": "How sparse conditional constant propagation on SSA finds constants and unreachable branches together, how dead code elimination removes instructions whose results are unused and have no side effects, and why pass pipelines repeat because each pass exposes work for others.",
+              "signOffGate": "Apply SCCP and then DCE by hand to an SSA function where a constant flag makes one branch unreachable, showing each variable's lattice value (top, constant or bottom) and the final code.",
+              "misconception": "Constant folding only evaluates literal expressions like 2 * 3. Propagating through variables, branches and inlined calls finds far more constants than literal arithmetic ever does.",
+              "realWorldExample": "Wegman and Zadeck's SCCP (1991) is LLVM's sccp and ipsccp passes; dead code elimination is why 'if (DEBUG)' blocks with a compile-time false constant cost nothing in C and Java builds.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.1.ssa-form-and-phi-nodes"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.inlining-and-its-budget",
+              "title": "Inlining and Its Budget",
+              "understandSpec": "Why inlining is the enabling optimisation (it removes call overhead and exposes the callee to constant propagation and escape analysis), how compilers decide using size thresholds, call frequency and profiles, and how excessive inlining bloats code and instruction caches.",
+              "signOffGate": "Given a call graph with callee sizes and call counts, choose which calls to inline under a 300-instruction growth budget, show one constant propagation the inlining enables, and predict the instruction-cache effect of inlining everything.",
+              "misconception": "Inlining matters because calls are expensive. A call costs only a few cycles; the payoff is the optimisation that becomes possible once the callee's body is visible at the call site.",
+              "realWorldExample": "HotSpot's MaxInlineSize (35 bytecodes) and FreqInlineSize thresholds and LLVM's inline cost model are tuned versions of this decision; Go's compiler would not inline functions containing for loops until Go 1.16.",
+              "estimatedMinutes": 30,
               "epistemicType": "empirical-causal",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.3.1.profile-guided-optimization"
+                "topic.3.2.constant-propagation-and-dead-code"
               ]
             },
             {
-              "topicId": "topic.3.2.function-call-overhead",
-              "title": "Function Call Overhead",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind function Call Overhead",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 55,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "step-through-execution-tracer",
+              "topicId": "topic.3.2.loop-optimisations",
+              "title": "Loop Optimisations: LICM, Strength Reduction and Vectorisation",
+              "understandSpec": "How compilers find natural loops via back edges, hoist loop-invariant code, replace multiplications with induction-variable additions, unroll to cut branch overhead and auto-vectorise when dependence analysis proves iterations independent, and how possible aliasing blocks all of it.",
+              "signOffGate": "Optimise 'for (i = 0; i < n; i++) a[i] = b[i] * k + x * y;' by hand with LICM, strength reduction and 4-wide vectorisation, then explain why the compiler may refuse when a and b are plain pointers and what restrict changes.",
+              "misconception": "Compilers vectorise any simple loop. Possible pointer overlap, an opaque call or a data-dependent exit is enough to block it, and the compiler stays silent unless asked for a report.",
+              "realWorldExample": "Clang's -Rpass-missed=loop-vectorize and GCC's -fopt-info-vec-missed explain why loops were not vectorised; Fortran's no-aliasing rules for arguments are a long-cited reason its numeric code vectorises readily.",
+              "estimatedMinutes": 40,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.3.2.branch-prediction-cache-effects"
+                "topic.3.1.dataflow-analysis"
               ]
             },
             {
-              "topicId": "topic.3.2.simd-vectorization",
-              "title": "SIMD & Vectorization",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind SIMD & Vectorization",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 50,
-              "epistemicType": "empirical-causal",
-              "recommendedWidget": "parameter-intuition-sandbox",
+              "topicId": "topic.3.2.escape-analysis-and-scalar-replacement",
+              "title": "Escape Analysis and Scalar Replacement",
+              "understandSpec": "How a compiler proves an object never escapes its allocating function or thread and then allocates it on the stack, splits it into scalars in registers or removes its locks, and why a single leak (a store to a field, an unknown call) defeats the analysis.",
+              "signOffGate": "For Go functions that return a struct by value, return a pointer to a local, and append a pointer to a global slice, predict which allocations escape, confirm with 'go build -gcflags=-m', and rewrite one to avoid the heap.",
+              "misconception": "In Go, taking a local's address always moves it to the heap, and in Java every new allocates on the heap. Both compilers keep provably non-escaping objects on the stack or in registers.",
+              "realWorldExample": "HotSpot C2 performs scalar replacement and lock elision on non-escaping objects; Go's compiler prints '&x escapes to heap' under -gcflags=-m, a routine step when reducing GC pressure.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.3.2.function-call-overhead"
+                "topic.3.2.inlining-and-its-budget"
               ]
             },
             {
-              "topicId": "topic.3.2.benchmarking-without-lying-to-yourself",
-              "title": "Benchmarking Without Lying to Yourself",
-              "understandSpec": "the causal pathway, feedback loops, and perturbation response behind benchmarking Without Lying to Yourself",
-              "signOffGate": "predict the effect of perturbing one variable before checking, then explain the full causal pathway",
-              "estimatedMinutes": 50,
+              "topicId": "topic.3.2.undefined-behaviour-and-optimisation",
+              "title": "Undefined Behaviour and Aggressive Optimisation",
+              "understandSpec": "Why C and C++ compilers may assume undefined behaviour never happens, how that licenses removing null checks after a dereference, assuming signed loop counters never overflow and deleting side-effect-free infinite loops, and how sanitizers and flags such as -fwrapv restore predictability.",
+              "signOffGate": "Predict what Clang at -O2 does with 'int f(int *p) { int x = *p; if (!p) return 0; return x; }' and with 'for (int i = 0; i >= 0; i++)', then name the flag or sanitizer that exposes each problem.",
+              "misconception": "Undefined behaviour just means the program does whatever the hardware does. The optimiser reasons from it, so code far from the UB can be deleted or reordered in ways no hardware execution would produce.",
+              "realWorldExample": "A 2009 Linux kernel exploit in the TUN driver worked because GCC removed a null check placed after a dereference; the kernel has built with -fno-delete-null-pointer-checks ever since.",
+              "estimatedMinutes": 35,
               "epistemicType": "empirical-causal",
-              "recommendedWidget": "step-through-execution-tracer",
+              "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.3.2.simd-vectorization"
+                "topic.3.2.constant-propagation-and-dead-code"
               ]
             }
           ]
@@ -470,55 +460,50 @@
         {
           "clusterNumber": 3,
           "code": "3.3",
-          "title": "Language Implementation",
-          "description": "Language Implementation within Advanced Internals: core mechanisms, failure modes, and trade-offs.",
+          "title": "Code Generation",
+          "description": "Turning optimised IR into machine code: selecting instructions by pattern matching, allocating registers with graph colouring or linear scan, and laying out stack frames to match the platform calling convention.",
           "topics": [
             {
-              "topicId": "topic.3.3.build-a-tree-walking-interpreter",
-              "title": "Build a Tree-Walking Interpreter",
-              "understandSpec": "the idiomatic pattern for build a Tree-Walking Interpreter, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
+              "topicId": "topic.3.3.instruction-selection",
+              "title": "Instruction Selection",
+              "understandSpec": "How a back end maps IR operations to target instructions by tiling expression trees or DAGs with patterns, using maximal munch or dynamic programming, why one x86 instruction can cover an address computation like base + index*8 + 16, and how targets are described declaratively.",
+              "signOffGate": "Tile the IR tree for 'a[i] = b + 4' on x86-64 using patterns that include scaled-index addressing, compare the instruction count with a naive one-instruction-per-node translation, and identify the tile maximal munch picks first.",
+              "misconception": "Code generation translates each IR operation into one instruction. Good selectors fold several IR nodes into one instruction such as lea or a memory operand, which changes size and speed substantially.",
+              "realWorldExample": "LLVM's SelectionDAG and GlobalISel match patterns written in TableGen target descriptions; Cranelift writes its lowering rules in ISLE, a dedicated pattern-matching language.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.1.three-address-code-and-cfgs"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.register-allocation",
+              "title": "Register Allocation: Graph Colouring and Linear Scan",
+              "understandSpec": "How liveness yields an interference graph whose k-colouring assigns k machine registers, why colouring is NP-complete so Chaitin-Briggs uses simplify-and-spill heuristics, how coalescing removes copies, and why JITs often prefer the cheaper linear-scan allocator.",
+              "signOffGate": "Build the interference graph for a 7-variable basic block with given live ranges, colour it with 3 registers using simplify and select, choose a spill candidate when stuck, and write the loads and stores the spill introduces.",
+              "misconception": "Spilling just means the program uses a little more memory. Each spill adds loads and stores, possibly inside hot loops, so choosing what to spill by use frequency often matters more than the colouring itself.",
+              "realWorldExample": "LLVM's greedy allocator refines graph-colouring ideas with live-range splitting; HotSpot C1 and V8 TurboFan use linear-scan allocation (Poletto and Sarkar, 1999) to keep compile time low.",
               "estimatedMinutes": 40,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.1.dataflow-analysis",
+                "topic.3.3.instruction-selection"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.stack-frames-and-calling-conventions",
+              "title": "Stack Frames and Calling Conventions",
+              "understandSpec": "How a calling convention fixes which registers carry arguments and results, which are caller-saved or callee-saved, stack alignment and the red zone, and how prologues and epilogues build frames holding the return address, saved registers, locals and spill slots.",
+              "signOffGate": "Hand-write x86-64 System V assembly for 'long add3(long a, long b, long c) { return helper(a) + b + c; }', preserving what must survive the call, and draw the stack frame at the moment helper is entered.",
+              "misconception": "Arguments are always passed on the stack. Under the x86-64 System V ABI the first six integer arguments travel in rdi, rsi, rdx, rcx, r8 and r9, and Windows x64 uses a different set of four.",
+              "realWorldExample": "The System V AMD64 and Microsoft x64 conventions differ in argument registers and shadow space, a frequent bug source in hand-written assembly and JIT trampolines; omitting frame pointers makes stack walking for profilers harder.",
+              "estimatedMinutes": 35,
               "epistemicType": "procedural-code",
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.3.2.benchmarking-without-lying-to-yourself"
-              ]
-            },
-            {
-              "topicId": "topic.3.3.add-bytecode-compilation",
-              "title": "Add Bytecode Compilation",
-              "understandSpec": "the idiomatic pattern for add Bytecode Compilation, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 45,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
-              "prerequisiteTopicIds": [
-                "topic.3.3.build-a-tree-walking-interpreter"
-              ]
-            },
-            {
-              "topicId": "topic.3.3.implement-closure-conversion",
-              "title": "Implement Closure Conversion",
-              "understandSpec": "the idiomatic pattern for implement Closure Conversion, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 50,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
-              "prerequisiteTopicIds": [
-                "topic.3.3.add-bytecode-compilation"
-              ]
-            },
-            {
-              "topicId": "topic.3.3.garbage-collector-mini-lab",
-              "title": "Garbage Collector Mini-Lab",
-              "understandSpec": "the idiomatic pattern for garbage Collector Mini-Lab, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 50,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
-              "prerequisiteTopicIds": [
-                "topic.3.3.implement-closure-conversion"
+                "topic.3.3.register-allocation"
               ]
             }
           ]
@@ -527,61 +512,69 @@
     },
     {
       "tierNumber": 4,
-      "title": "Ecosystems & Cases",
-      "description": "Tier 4 of Language & Runtime Internals Starter: prerequisite-ordered depth from first principles to production cases.",
+      "title": "Interpreters and JIT Compilers",
+      "description": "Shifts from ahead-of-time compilers to runtimes that execute code directly: tree-walking and bytecode interpreters, dispatch costs, inline caches, and the tiered JITs that speculate on observed types and deoptimise when they are wrong.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "4.1",
-          "title": "Runtime Case Studies",
-          "description": "Runtime Case Studies within Ecosystems & Cases: core mechanisms, failure modes, and trade-offs.",
+          "title": "Interpreters and Bytecode",
+          "description": "How interpreters execute programs and where their time goes: tree walking, bytecode design, dispatch loops and branch prediction, and the hidden classes and inline caches that make dynamic property access fast.",
           "topics": [
             {
-              "topicId": "topic.4.1.v8-hidden-classes-case",
-              "title": "V8 Hidden Classes Case",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for V8 Hidden Classes Case",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 60,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "topicId": "topic.4.1.tree-walking-interpreters",
+              "title": "Tree-Walking Interpreters",
+              "understandSpec": "How an interpreter evaluates an AST directly with a recursive eval over nodes and an environment, why it is the fastest route to a working language, and why pointer chasing, per-node dispatch and repeated work on hot loops make it slow.",
+              "signOffGate": "Implement eval for literals, variables, binary operators, if, while and function calls over an AST, run fib(25), and use a profiler to say where the time goes.",
+              "misconception": "Tree-walking interpreters are only for teaching. Ruby's MRI walked ASTs until 1.9, and GraalVM's Truffle builds fast runtimes from self-specialising AST interpreters.",
+              "realWorldExample": "Ruby 1.9 replaced MRI's AST interpreter with the YARV bytecode VM for a large speed-up; Truffle languages such as TruffleRuby and GraalPy partially evaluate AST interpreters into machine code.",
+              "estimatedMinutes": 40,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.3.3.garbage-collector-mini-lab"
+                "topic.1.3.scopes-and-name-resolution"
               ]
             },
             {
-              "topicId": "topic.4.1.jvm-generational-tuning-case",
-              "title": "JVM Generational Tuning Case",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for JVM Generational Tuning Case",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 55,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.4.1.bytecode-design-stack-vs-register",
+              "title": "Bytecode Design: Stack vs Register Machines",
+              "understandSpec": "How compiling to compact bytecode removes tree overhead, how stack VMs keep operands implicit on an operand stack while register VMs name virtual registers in each instruction, and the trade-off between instruction count, instruction size and ease of compilation.",
+              "signOffGate": "Compile 'a = b + c * d' to JVM-style stack bytecode and to Lua 5-style register bytecode, count instructions and operand bytes for each, and explain which one needs more dispatches.",
+              "misconception": "Register VMs map their registers onto CPU registers. Their registers are slots in a frame array in memory; the win is fewer instructions to dispatch, not use of hardware registers.",
+              "realWorldExample": "The JVM, CPython and WebAssembly use stack bytecode, while Lua 5.0 moved to a register VM and Android's Dalvik used register bytecode; Shi et al.'s 'Virtual Machine Showdown' (2005) measured the trade-off.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.4.1.v8-hidden-classes-case"
+                "topic.4.1.tree-walking-interpreters"
               ]
             },
             {
-              "topicId": "topic.4.1.go-gc-latency-case",
-              "title": "Go GC Latency Case",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for go GC Latency Case",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 70,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "branching-scenario-simulator",
+              "topicId": "topic.4.1.dispatch-techniques",
+              "title": "Dispatch Loops: Switch, Threaded Code and Branch Prediction",
+              "understandSpec": "Why a switch-based dispatch loop funnels every instruction through one indirect branch, how computed goto (threaded dispatch) gives each handler its own indirect jump that predictors learn better, and where superinstructions and caching the stack top in a register help further.",
+              "signOffGate": "Rewrite a switch-dispatch loop for a 6-opcode VM using GCC's labels-as-values, benchmark both on a loop-heavy program, and explain the difference in branch mispredictions with perf stat output.",
+              "misconception": "Interpreters are slow because decoding instructions is expensive. Much of the cost has historically been mispredicted indirect branches in dispatch, which is why threaded dispatch helps more than faster decoding.",
+              "realWorldExample": "CPython uses computed gotos when the C compiler supports them; Rohou, Swamy and Seznec (CGO 2015) found that newer Intel predictors largely closed the gap between switch and threaded dispatch.",
+              "estimatedMinutes": 35,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.4.1.jvm-generational-tuning-case"
+                "topic.4.1.bytecode-design-stack-vs-register"
               ]
             },
             {
-              "topicId": "topic.4.1.rust-ownership-runtime-costs-case",
-              "title": "Rust Ownership Runtime Costs Case",
-              "understandSpec": "the competing frames, evidence, and a defensible decision rule for rust Ownership Runtime Costs Case",
-              "signOffGate": "defend a decision on this topic against the strongest counter-argument, citing evidence",
-              "estimatedMinutes": 55,
-              "epistemicType": "conceptual-framework",
-              "recommendedWidget": "diagram-only",
+              "topicId": "topic.4.1.hidden-classes-and-inline-caches",
+              "title": "Hidden Classes and Inline Caches",
+              "understandSpec": "How dynamic-language VMs give objects with the same property layout a shared hidden class (map or shape), how a monomorphic inline cache at each property access remembers the last shape and slot offset, and how polymorphic and megamorphic sites lose that speed.",
+              "signOffGate": "Trace V8-style shape transitions for objects built as {x, y} and as {y, x}, predict whether p.x in a loop over a mixed array is monomorphic, polymorphic or megamorphic, and fix the constructor to keep it monomorphic.",
+              "misconception": "JavaScript objects are hash maps, so construction order does not matter. Engines lay objects out like structs keyed by hidden class, and inconsistent property order creates different shapes and slower lookups.",
+              "realWorldExample": "Self introduced maps and polymorphic inline caches (Hölzle, Chambers and Ungar, 1991); V8 hidden classes and SpiderMonkey shapes apply them, and deleting a property can push a V8 object into slow dictionary mode.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.4.1.go-gc-latency-case"
+                "topic.4.1.bytecode-design-stack-vs-register"
               ]
             }
           ]
@@ -589,117 +582,380 @@
         {
           "clusterNumber": 2,
           "code": "4.2",
-          "title": "Tooling Internals",
-          "description": "Tooling Internals within Ecosystems & Cases: core mechanisms, failure modes, and trade-offs.",
+          "title": "JIT Compilation",
+          "description": "How runtimes compile hot code while the program runs: tiering and profiling, speculation guarded by checks, deoptimisation back to the interpreter, on-stack replacement for long loops, and the tracing alternative to method JITs.",
           "topics": [
             {
-              "topicId": "topic.4.2.debugger-stack-unwinding",
-              "title": "Debugger & Stack Unwinding",
-              "understandSpec": "the idiomatic pattern for debugger & Stack Unwinding, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 60,
+              "topicId": "topic.4.2.tiered-compilation-and-profiling",
+              "title": "Tiered Compilation and Profiling",
+              "understandSpec": "Why JIT runtimes start in an interpreter or baseline compiler and promote hot code to optimising tiers using invocation and back-edge counters, what profiles they collect (types seen, branch frequencies), and the trade-off between warm-up, peak performance and memory.",
+              "signOffGate": "Given a method's invocation counts over its first 10 seconds and tier thresholds, predict when it reaches HotSpot tiers 0, 3 and 4, and explain why a short-lived CLI tool may run faster with -XX:TieredStopAtLevel=1.",
+              "misconception": "A JIT compiles everything before running it. Most code runs only a few times and is never optimised, because compiling it would cost more than interpreting it.",
+              "realWorldExample": "V8's pipeline runs Ignition, Sparkplug, Maglev and TurboFan; HotSpot's tiered compilation combines C1 and C2, and JVM warm-up is why benchmarks need a harness such as JMH.",
+              "estimatedMinutes": 35,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.4.1.hidden-classes-and-inline-caches"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.speculative-optimisation-and-guards",
+              "title": "Speculative Optimisation and Guards",
+              "understandSpec": "How optimising JITs compile for the types and paths profiling observed, insert cheap guards (type, shape, bounds and overflow checks) that exit optimised code when an assumption fails, and why speculation is what lets dynamic languages approach static-language speed.",
+              "signOffGate": "For a JavaScript add(a, b) profiled only with small integers, write the pseudo-machine code an optimising JIT emits, including each guard and its exit, then predict what happens on the first call with two strings.",
+              "misconception": "A JIT is fast because it produces machine code. Compiling dynamic code without speculation gains little; the speed comes from specialising on observed types and guarding that assumption.",
+              "realWorldExample": "TurboFan specialises arithmetic to Smi (small integer) operations with overflow checks; PyPy's tracing JIT similarly guards on types to run many Python loops several times faster than CPython.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.2.tiered-compilation-and-profiling"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.deoptimisation-and-frame-reconstruction",
+              "title": "Deoptimisation and Frame Reconstruction",
+              "understandSpec": "How a runtime leaves optimised code when a guard fails or an assumption is invalidated: deopt metadata maps registers and stack slots back to interpreter frames, execution resumes in the interpreter and the code may be recompiled, with lazy deoptimisation when class loading breaks an assumption.",
+              "signOffGate": "An optimised frame inlined two functions and hits a failing guard mid-loop. Reconstruct the interpreter frames, one per inlined function, from the deopt metadata, and explain how to spot a deopt loop with --trace-deopt.",
+              "misconception": "Deoptimisation is a rare error path that never affects real programs. Polymorphic data or late class loading can cause repeated deopt and reoptimise cycles that keep hot code slow indefinitely.",
+              "realWorldExample": "HotSpot deoptimises code compiled under class hierarchy assumptions when a new subclass loads; Node.js developers find unstable hot paths with the --trace-opt and --trace-deopt flags.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.speculative-optimisation-and-guards"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.on-stack-replacement",
+              "title": "On-Stack Replacement",
+              "understandSpec": "Why a long loop inside a function called once would never benefit from method-level compilation, how on-stack replacement compiles a version entered at the loop header and transfers live interpreter state into it mid-execution, and how it mirrors deoptimisation.",
+              "signOffGate": "For a main() containing one 10-billion-iteration loop, trace how the back-edge counter triggers OSR, list the live values transferred at the loop header, and explain why microbenchmarks that depend on OSR can mislead.",
+              "misconception": "Code only gets faster on the next call to the function. OSR switches a running activation into optimised code at a loop back edge without waiting for another call.",
+              "realWorldExample": "HotSpot marks OSR compilations with '%' in -XX:+PrintCompilation output; JMH documentation warns against benchmarks whose hot loop runs inside a single method invocation.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.2.deoptimisation-and-frame-reconstruction"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.tracing-vs-method-jits",
+              "title": "Tracing JITs vs Method JITs",
+              "understandSpec": "How a tracing JIT records the operations actually executed along one hot loop path and compiles that linear trace with guards and side exits, and why it excels on loop-heavy numeric code but struggles with branchy or polymorphic code compared with method-at-a-time compilation.",
+              "signOffGate": "Record the trace for a loop summing an array that holds one string element halfway through, mark its guards and side exits, and argue whether a tracing or a method JIT would handle this program better.",
+              "misconception": "Tracing JITs are an obsolete idea. LuaJIT remains among the fastest dynamic-language implementations, and PyPy traces its interpreter rather than the user program.",
+              "realWorldExample": "Firefox's TraceMonkey was replaced by method JITs partly because of trace explosion on branchy web code; LuaJIT and PyPy remain trace-based, and PyPy's RPython derives a JIT automatically from an interpreter.",
+              "estimatedMinutes": 35,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.2.speculative-optimisation-and-guards"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 5,
+      "title": "Memory Management, Closures and Environments",
+      "description": "Explains how runtimes allocate and reclaim memory and how first-class functions keep variables alive: allocators, reference counting and ownership, tracing and generational collectors with their barriers, and the environment structures behind closures.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "5.1",
+          "title": "Allocation, Reference Counting and Ownership",
+          "description": "Memory management without a tracing collector: how allocators are built, how reference counting works and leaks cycles, and how Rust's ownership rules let the compiler insert frees statically.",
+          "topics": [
+            {
+              "topicId": "topic.5.1.stack-heap-and-allocators",
+              "title": "Stack, Heap and Allocator Design",
+              "understandSpec": "Why stack allocation is a pointer bump released free on return, how heap allocators use size classes, free lists and thread-local caches to keep malloc fast and fragmentation low, and why garbage-collected runtimes bump-allocate in thread-local buffers.",
+              "signOffGate": "Simulate a segregated-fit allocator with 16, 32, 64 and 128-byte size classes through a given sequence of malloc and free calls, report internal and external fragmentation, and compare with bump allocation in a TLAB.",
+              "misconception": "Heap allocation is inherently slow. Bump allocation in a TLAB is a handful of instructions; a GC heap pays its cost later during collection, and malloc's cost lies mostly in contention and fragmentation.",
+              "realWorldExample": "jemalloc (used by FreeBSD and Rust's default allocator until 1.32), tcmalloc and mimalloc rely on per-thread caches and size classes; HotSpot allocates objects in thread-local allocation buffers.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.3.stack-frames-and-calling-conventions"
+              ]
+            },
+            {
+              "topicId": "topic.5.1.reference-counting-and-cycles",
+              "title": "Reference Counting and Cycles",
+              "understandSpec": "How reference counting frees an object the moment its count reaches zero, why cycles leak without a backup cycle collector or weak references, and its costs: count updates on every pointer copy, atomic increments across threads and cascading frees that pause the program.",
+              "signOffGate": "Trace reference counts for a doubly linked list of three nodes after the head variable is dropped, show the leak, fix it with weak back-pointers using Swift weak or Rust Rc/Weak, and explain how CPython's gc module would find it.",
+              "misconception": "Reference counting has no pauses, unlike tracing GC. Dropping the last reference to a large structure frees it recursively right then, which can stall as long as a collection.",
+              "realWorldExample": "CPython pairs reference counting with a generational cycle detector, and Swift's ARC needs weak or unowned references to break cycles; Instagram disabled CPython's cyclic GC to reduce copy-on-write page faults in forked workers.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.5.1.stack-heap-and-allocators"
+              ]
+            },
+            {
+              "topicId": "topic.5.1.ownership-and-borrowing",
+              "title": "Ownership, Borrowing and Compile-Time Memory Management",
+              "understandSpec": "How Rust's ownership rules (one owner, moves, drop at scope end) and borrowing rules (many shared or one mutable reference) let the compiler insert frees statically, how the borrow checker reasons about lifetimes on MIR, and which patterns push code towards Rc, arenas or indices.",
+              "signOffGate": "Fix three Rust snippets the borrow checker rejects (a use after move, a mutable borrow during iteration, a function returning a reference to a local), naming the rule each breaks; then implement a graph with an arena and indices.",
+              "misconception": "Rust's safety comes from a hidden garbage collector or runtime checks. Ownership is checked entirely at compile time; only explicit types such as Rc and RefCell add counting or dynamic checks.",
+              "realWorldExample": "Non-lexical lifetimes in the 2018 edition accepted many programs the earlier borrow checker rejected; Microsoft and the Chromium team have each reported that roughly 70% of their serious security bugs are memory-safety issues.",
+              "estimatedMinutes": 40,
               "epistemicType": "procedural-code",
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.4.1.rust-ownership-runtime-costs-case"
+                "topic.5.1.reference-counting-and-cycles",
+                "topic.3.1.three-address-code-and-cfgs"
               ]
-            },
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "5.2",
+          "title": "Tracing Garbage Collection",
+          "description": "How tracing collectors find and reclaim garbage: marking from roots, sweeping or compacting, copying nurseries and generations, the write barriers that keep partial and concurrent collection correct, and how modern low-pause collectors trade CPU and memory for latency.",
+          "topics": [
             {
-              "topicId": "topic.4.2.profilers-sampling-vs-instrumentation",
-              "title": "Profilers & Sampling vs Instrumentation",
-              "understandSpec": "the idiomatic pattern for profilers & Sampling vs Instrumentation, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 70,
-              "epistemicType": "procedural-code",
+              "topicId": "topic.5.2.mark-sweep-and-mark-compact",
+              "title": "Mark-Sweep, Mark-Compact and GC Roots",
+              "understandSpec": "How a tracing collector marks everything reachable from roots (stacks, registers, globals) using precise stack maps or conservative scanning, then sweeps dead objects onto free lists or slides live ones together to remove fragmentation, and what each phase costs.",
+              "signOffGate": "Given an 8-object heap with pointers and two roots, run mark-sweep and then sliding mark-compact, showing the free list after sweeping and the forwarding addresses after compaction; state the cost of each phase in terms of live data and heap size.",
+              "misconception": "Collection cost is proportional to the amount of garbage. Marking scales with live data and sweeping with heap size; dead objects cost nothing to mark and are never visited by a copying collector.",
+              "realWorldExample": "Go's collector is a non-moving concurrent mark-sweep; the Boehm-Demers-Weiser collector scans C stacks conservatively, which is exactly why it can never move objects.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.4.2.debugger-stack-unwinding"
+                "topic.5.1.stack-heap-and-allocators"
               ]
             },
             {
-              "topicId": "topic.4.2.coverage-instrumentation-costs",
-              "title": "Coverage Instrumentation Costs",
-              "understandSpec": "the idiomatic pattern for coverage Instrumentation Costs, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 70,
+              "topicId": "topic.5.2.copying-and-generational-gc",
+              "title": "Copying and Generational Collection",
+              "understandSpec": "How Cheney's semispace collector evacuates live objects with a breadth-first scan in time proportional to live data, and how the weak generational hypothesis justifies a small, frequently collected nursery whose survivors are promoted to a rarely collected old generation.",
+              "signOffGate": "Simulate three minor collections of a nursery with a tenuring threshold of 2, tracking which objects move to survivor space and which are promoted, then predict how a cache holding entries for 5 minutes affects old-generation growth.",
+              "misconception": "Generational GC means old objects are never scanned. They are collected in major collections, and old-to-young pointers must be tracked so minor collections remain correct.",
+              "realWorldExample": "HotSpot's young generation (Eden plus two survivor spaces), .NET's generations 0 to 2 and V8's Scavenger all rely on the generational hypothesis; medium-lived objects such as session caches are the classic cause of premature promotion.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.5.2.mark-sweep-and-mark-compact"
+              ]
+            },
+            {
+              "topicId": "topic.5.2.write-barriers-and-card-tables",
+              "title": "Write Barriers, Remembered Sets and Card Tables",
+              "understandSpec": "Why generational and incremental collectors must intercept pointer stores with a write barrier, how card marking records old-to-young pointers in a byte array so minor GCs scan only dirty cards, and how snapshot-at-the-beginning and incremental-update barriers keep concurrent marking correct.",
+              "signOffGate": "Write a card-marking barrier for 'obj.field = ptr' with 512-byte cards, show which cards a minor GC scans after three given stores, and describe the tricolour-invariant violation that occurs if a concurrent marker runs with no barrier.",
+              "misconception": "Write barriers are only needed in multi-threaded programs. A single-threaded program with a generational collector still needs them to find old-to-young pointers without scanning the whole old generation.",
+              "realWorldExample": "HotSpot uses 512-byte cards; G1 combines a snapshot-at-the-beginning barrier with per-region remembered sets, and since Go 1.8 a hybrid Yuasa-Dijkstra write barrier protects concurrent marking.",
+              "estimatedMinutes": 35,
               "epistemicType": "procedural-code",
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.4.2.profilers-sampling-vs-instrumentation"
+                "topic.5.2.copying-and-generational-gc"
               ]
             },
             {
-              "topicId": "topic.4.2.sanitizers-asan-tsan",
-              "title": "Sanitizers (ASan/TSan)",
-              "understandSpec": "the idiomatic pattern for sanitizers (ASan/TSan), its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 60,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
+              "topicId": "topic.5.2.concurrent-low-pause-collectors",
+              "title": "Concurrent and Low-Pause Collectors",
+              "understandSpec": "How modern collectors move marking and even compaction off the critical path using concurrent marking with barriers and load barriers or forwarding pointers for concurrent relocation, and how pause time, throughput and memory headroom trade against one another.",
+              "signOffGate": "A Java service with a 30 GB heap shows 800 ms G1 pauses at p99. Diagnose from GC logs, compare moving to ZGC with tuning G1's pause target, and state the memory and CPU cost of each choice.",
+              "misconception": "A low-pause collector is strictly better. It usually costs more CPU, barrier work on every access and extra heap headroom, so batch jobs often finish sooner on a throughput collector.",
+              "realWorldExample": "ZGC uses coloured pointers and load barriers to keep pauses around a millisecond; Discord rewrote a Go service in Rust partly over periodic GC latency spikes, and Go now exposes GOGC and GOMEMLIMIT.",
+              "estimatedMinutes": 40,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.4.2.coverage-instrumentation-costs"
+                "topic.5.2.write-barriers-and-card-tables"
               ]
             }
           ]
         },
         {
           "clusterNumber": 3,
-          "code": "4.3",
-          "title": "Capstone Projects",
-          "description": "Capstone Projects within Ecosystems & Cases: core mechanisms, failure modes, and trade-offs.",
+          "code": "5.3",
+          "title": "Closures and Environments",
+          "description": "How first-class functions are implemented: when variables must outlive their frame, Lua-style upvalues that share captured variables, and closure conversion that compiles closures into plain records and code pointers.",
           "topics": [
             {
-              "topicId": "topic.4.3.tiny-language-end-to-end",
-              "title": "Tiny Language End-to-End",
-              "understandSpec": "the idiomatic pattern for tiny Language End-to-End, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 50,
+              "topicId": "topic.5.3.environments-and-escaping-frames",
+              "title": "Environments, Activation Records and Escaping Frames",
+              "understandSpec": "How a language without first-class functions can keep every local in a stack frame, why nested functions that outlive their caller force some variables onto the heap, and the representations used: static links, displays and heap-allocated environment records.",
+              "signOffGate": "For makeCounter returning an inner function that increments a local count, draw the frames and environment objects after two calls to makeCounter and three calls to the first counter, and say which variables could stay on the stack.",
+              "misconception": "Every local of a function containing closures must live on the heap. Compilers move only captured variables, and only when the capturing closure can outlive the frame.",
+              "realWorldExample": "JavaScript engines analyse captures so only captured variables go into heap context objects; V8 calls these Contexts and keeps uncaptured locals in registers or stack slots.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.3.scopes-and-name-resolution",
+                "topic.3.3.stack-frames-and-calling-conventions"
+              ]
+            },
+            {
+              "topicId": "topic.5.3.closures-and-upvalues",
+              "title": "Closures and Upvalues",
+              "understandSpec": "How Lua-style closures reach captured variables through upvalues that point into the stack while the enclosing frame is live and are closed by copying the value to the heap when it returns, so several closures share one mutable captured variable correctly.",
+              "signOffGate": "Implement open and closed upvalues in a small VM and run the classic loop that creates three closures capturing i; predict the output in JavaScript with var versus let and in Python, and explain each difference.",
+              "misconception": "A closure copies the values of captured variables when it is created. It captures the variable itself, so closures from one scope see each other's updates and the variable's final value.",
+              "realWorldExample": "Lua 5.0 introduced this upvalue design (Ierusalimschy, de Figueiredo and Celes, 'The Implementation of Lua 5.0'); the JavaScript 'for (var i ...) setTimeout' bug printing one number three times is a perennial interview question.",
+              "estimatedMinutes": 35,
               "epistemicType": "procedural-code",
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.4.2.sanitizers-asan-tsan"
+                "topic.5.3.environments-and-escaping-frames",
+                "topic.4.1.bytecode-design-stack-vs-register"
               ]
             },
             {
-              "topicId": "topic.4.3.mark-sweep-gc-implementation",
-              "title": "Mark-Sweep GC Implementation",
-              "understandSpec": "the idiomatic pattern for mark-Sweep GC Implementation, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 55,
+              "topicId": "topic.5.3.closure-conversion-and-lambda-lifting",
+              "title": "Closure Conversion and Lambda Lifting",
+              "understandSpec": "How a compiler removes nested functions before code generation, either by closure conversion (each function takes an explicit environment, and closures become code-pointer and environment pairs) or by lambda lifting (free variables become extra parameters), and when each applies.",
+              "signOffGate": "Closure-convert 'let add = fun x -> fun y -> x + y in (add 1) 2' into top-level functions with explicit environment records, then lambda-lift the same program and explain why lifting alone fails when the inner function escapes.",
+              "misconception": "Closures need special hardware or runtime support. They compile to ordinary structs holding a function pointer and captured values, which is exactly what C++ and Rust lambdas are.",
+              "realWorldExample": "C++ lambdas compile to unnamed classes with captured members and an operator(); Rust closures are unnamed structs implementing Fn, FnMut or FnOnce depending on how they use their captures.",
+              "estimatedMinutes": 35,
               "epistemicType": "procedural-code",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.4.3.tiny-language-end-to-end"
+                "topic.5.3.closures-and-upvalues"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 6,
+      "title": "Concurrency Runtimes and Interoperability",
+      "description": "Finishes with how runtimes schedule concurrent work and talk to the outside world: green threads, async state machines and coroutines, the memory model that defines what concurrent code may observe, and the ABIs and FFIs that connect languages.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "6.1",
+          "title": "Concurrency Runtimes",
+          "description": "How languages provide cheap concurrency: M:N green-thread schedulers, async/await compiled to state machines, stackful versus stackless coroutines and function colouring, and the memory models that define data races.",
+          "topics": [
+            {
+              "topicId": "topic.6.1.green-threads-and-mn-scheduling",
+              "title": "Green Threads and M:N Scheduling",
+              "understandSpec": "How runtimes multiplex many lightweight threads with small growable stacks onto a few OS threads, how work-stealing schedulers and preemption (cooperative yield points or signals) work, and what happens when a green thread makes a blocking system call or pins its OS thread.",
+              "signOffGate": "Explain how Go's G, M and P structures handle a goroutine blocked in a read() syscall versus one blocked on a channel, then predict what happens to a JDK 21 virtual thread that blocks inside a synchronized block.",
+              "misconception": "Green threads are free, so blocking anywhere is fine. Blocking calls the runtime cannot intercept, or code that pins the carrier thread, stall every lightweight thread scheduled on that OS thread.",
+              "realWorldExample": "Goroutines start with a few kilobytes of stack and have been preempted asynchronously since Go 1.14; Erlang preempts processes by reduction count, and JDK 24 (JEP 491) stopped virtual threads pinning carriers in synchronized blocks.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.5.1.stack-heap-and-allocators"
               ]
             },
             {
-              "topicId": "topic.4.3.jit-simulator",
-              "title": "JIT Simulator",
-              "understandSpec": "the idiomatic pattern for JIT Simulator, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 65,
+              "topicId": "topic.6.1.async-await-state-machines",
+              "title": "Async/Await as Compiled State Machines",
+              "understandSpec": "How compilers turn an async function into a state machine whose fields hold locals live across await points, how polling or continuations resume it, how executors, wakers and event loops fit together, and why holding a lock across an await is dangerous.",
+              "signOffGate": "Hand-translate a Rust async fn containing two awaits into an enum state machine implementing poll, listing which locals become fields in each state, and explain why the future's size grows with what is held across awaits.",
+              "misconception": "async/await creates threads or runs code in parallel. It is a compiler transformation into resumable state machines; nothing runs without an executor, and a blocking call inside still blocks the thread.",
+              "realWorldExample": "C# compiles async methods into IAsyncStateMachine implementations; Rust futures are lazy and driven by executors such as Tokio, where a blocking call inside a task starves other tasks on that worker.",
+              "estimatedMinutes": 40,
               "epistemicType": "procedural-code",
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.4.3.mark-sweep-gc-implementation"
+                "topic.1.3.desugaring-and-lowering",
+                "topic.5.3.closure-conversion-and-lambda-lifting"
               ]
             },
             {
-              "topicId": "topic.4.3.language-design-rfc",
-              "title": "Language Design RFC",
-              "understandSpec": "the idiomatic pattern for language Design RFC, its common pitfalls, and its complexity",
-              "signOffGate": "implement or annotate a minimal example cold, predict its behavior, and name its pitfalls and complexity",
-              "estimatedMinutes": 65,
-              "epistemicType": "procedural-code",
+              "topicId": "topic.6.1.stackful-vs-stackless-coroutines",
+              "title": "Generators and Stackful vs Stackless Coroutines",
+              "understandSpec": "How generators suspend a single frame at yield, why stackless coroutines (C++20, Rust, Python, JavaScript) can suspend only in the coroutine body and so colour functions as async, while stackful coroutines (Lua, goroutines, Java virtual threads) suspend anywhere on their own stack.",
+              "signOffGate": "Choose stackless or stackful coroutines for a tokenizer yielding tokens, a deep recursive tree walk that must pause at any depth, and a server holding 100,000 idle connections, justifying each by memory per coroutine and function colouring.",
+              "misconception": "Async function colouring is an unavoidable cost of concurrency. It comes from stackless coroutines; runtimes with stackful coroutines or green threads let any function block without changing its signature.",
+              "realWorldExample": "Bob Nystrom's essay 'What Color Is Your Function?' popularised the colouring problem; Lua coroutines and goroutines avoid it, while C++20 coroutines are stackless and usually heap-allocate their frames.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.6.1.async-await-state-machines",
+                "topic.6.1.green-threads-and-mn-scheduling"
+              ]
+            },
+            {
+              "topicId": "topic.6.1.memory-models-and-data-races",
+              "title": "Memory Models and Data Races",
+              "understandSpec": "Why compilers and CPUs reorder memory operations, how a language memory model defines which writes a read may observe (happens-before, sequential consistency for data-race-free programs), and what atomics with acquire, release and seq_cst ordering guarantee.",
+              "signOffGate": "For message passing (the writer sets data then flag; the reader spins on flag then reads data), show an outcome allowed without synchronisation on ARM, then fix it with C++ acquire/release atomics and with Java volatile, and explain why both work.",
+              "misconception": "x86 is strongly ordered, so data races are harmless there. The compiler may still reorder, hoist or cache non-atomic accesses, and ARM and POWER hardware reorder far more.",
+              "realWorldExample": "The Java Memory Model was rewritten in JSR-133 for Java 5 after double-checked locking was shown to be broken; Go's race detector and ThreadSanitizer detect races at run time by tracking happens-before.",
+              "estimatedMinutes": 40,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.6.1.green-threads-and-mn-scheduling"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "6.2",
+          "title": "ABIs, Linking and FFI",
+          "description": "What lets separately compiled code and different languages work together: data layout and binary compatibility, name mangling and dynamic linking, and the costs and hazards of foreign function interfaces.",
+          "topics": [
+            {
+              "topicId": "topic.6.2.abis-and-data-layout",
+              "title": "ABIs, Data Layout and Binary Compatibility",
+              "understandSpec": "What an application binary interface fixes beyond the calling convention (type sizes and alignment, struct padding, symbol names, exception unwinding, vtable layout), and why changing a struct in a shared library breaks clients compiled against the old header.",
+              "signOffGate": "Compute size, alignment and field offsets of 'struct { char a; double b; short c; }' on x86-64, reorder the fields to minimise padding, and explain what breaks when version 2 of a shared library adds a field at the front.",
+              "misconception": "Rebuilding a library is safe as long as its source API is unchanged. Changing a struct's size, an inline function or enum values breaks binary compatibility even though every client still compiles.",
+              "realWorldExample": "GCC 5's libstdc++ dual ABI changed std::string and std::list to meet C++11 rules; Swift 5 reached ABI stability so Apple could ship its runtime in the OS, while Rust deliberately keeps no stable ABI.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.3.stack-frames-and-calling-conventions"
+              ]
+            },
+            {
+              "topicId": "topic.6.2.name-mangling-and-linking",
+              "title": "Name Mangling, Linking and Dynamic Loading",
+              "understandSpec": "Why C++ and Rust encode namespaces, overloads and generic parameters into mangled symbol names, how extern \"C\" turns mangling off for interop, and how static linking, dynamic linking through the PLT and GOT, and dlopen resolve symbols at build, load and run time.",
+              "signOffGate": "Demangle _ZN3foo3barEi and explain each part, trace the first call to printf through the PLT and GOT with lazy binding, and diagnose an 'undefined symbol' error caused by a missing extern \"C\".",
+              "misconception": "Linking just concatenates object files. The linker resolves symbols and applies relocations, and for shared libraries the dynamic loader finishes the job, where symbol interposition and load order change behaviour.",
+              "realWorldExample": "LD_PRELOAD interposes symbols such as malloc to swap allocators or inject tracing; GCC and Clang share the Itanium C++ mangling scheme, so their object files link together.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.4.3.jit-simulator"
+                "topic.6.2.abis-and-data-layout"
+              ]
+            },
+            {
+              "topicId": "topic.6.2.ffi-boundaries",
+              "title": "Foreign Function Interfaces and Their Costs",
+              "understandSpec": "How a language calls C through an FFI: marshalling arguments, matching the C ABI, keeping GC-managed objects alive and pinned while native code holds pointers, propagating errors and panics, and why each crossing has a cost that batching amortises.",
+              "signOffGate": "Write a Python ctypes or cffi binding to a C function that fills a caller-provided buffer, then find and fix three bugs in a JNI snippet that caches a local reference across calls and hands native code an unpinned array.",
+              "misconception": "Calling C from a managed language is as cheap as a normal call. Each crossing can involve a thread-state transition, argument conversion and GC coordination, so chatty FFI calls in a loop are slow.",
+              "realWorldExample": "Each cgo call costs tens of nanoseconds or more because the goroutine switches to a system stack; many CPython C extensions release the GIL around long calls, and Java's FFM API, final in JDK 22, replaces JNI boilerplate.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.6.2.name-mangling-and-linking",
+                "topic.5.2.mark-sweep-and-mark-compact"
               ]
             }
           ]
         }
       ]
     }
-  ],
-  "totalEstimatedMinutes": 2210
+  ]
 }

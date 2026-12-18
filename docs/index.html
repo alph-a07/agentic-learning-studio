@@ -2,993 +2,398 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Agentic Learning Studio (als) — First-Principles Learning With Your AI Coding Agent</title>
-<meta name="description" content="Local-first Agentic Learning Studio (als) for Claude Code, Cursor, Codex, and Antigravity. Guided BYOC onboarding, adaptive interactive lessons, spaced repetition, and a localhost workbench."/>
-<link rel="canonical" href="https://alph-a07.github.io/system-design-studio/"/>
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Agentic Learning Studio (als): turn your AI coding agent into a tutor</title>
+<meta name="description" content="Free, open-source tutor for Claude Code, Cursor, Codex and Antigravity. Pick a course or bring your own, learn one interactive lesson at a time, prove you understood it, and review before you forget. Runs locally."/>
+<link rel="canonical" href="https://alph-a07.github.io/agentic-learning-studio/"/>
+<meta name="robots" content="index, follow, max-image-preview:large"/>
 <meta property="og:type" content="website"/>
-<meta property="og:title" content="Agentic Learning Studio (als) — First-Principles Learning With Your AI Coding Agent"/>
-<meta property="og:description" content="Local-first Agentic Learning Studio (als) for Claude Code, Cursor, Codex, and Antigravity. Guided BYOC onboarding, adaptive interactive lessons, spaced repetition, and a localhost workbench."/>
-<meta property="og:url" content="https://alph-a07.github.io/system-design-studio/"/>
+<meta property="og:title" content="Agentic Learning Studio: your AI agent answers questions. als makes it teach."/>
+<meta property="og:description" content="Courses, interactive lessons, understanding checks and spaced review inside the coding agent you already use. Free, open source, local-first."/>
+<meta property="og:url" content="https://alph-a07.github.io/agentic-learning-studio/"/>
 <meta property="og:site_name" content="Agentic Learning Studio"/>
-<meta property="og:image" content="https://alph-a07.github.io/system-design-studio/og-image.png"/>
+<meta property="og:image" content="https://alph-a07.github.io/agentic-learning-studio/og-image.png"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="Agentic Learning Studio (als) — First-Principles Learning With Your AI Coding Agent"/>
-<meta name="twitter:description" content="Local-first Agentic Learning Studio (als) for Claude Code, Cursor, Codex, and Antigravity. Guided BYOC onboarding, adaptive interactive lessons, spaced repetition, and a localhost workbench."/>
-<meta name="twitter:image" content="https://alph-a07.github.io/system-design-studio/og-image.png"/>
+<meta name="twitter:title" content="Agentic Learning Studio: your AI agent answers questions. als makes it teach."/>
+<meta name="twitter:description" content="Courses, interactive lessons, understanding checks and spaced review inside the coding agent you already use."/>
+<meta name="twitter:image" content="https://alph-a07.github.io/agentic-learning-studio/og-image.png"/>
+<meta name="theme-color" content="#f6f2ea"/>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 <link rel="alternate icon" href="favicon.ico" type="image/x-icon"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700;800&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="styles.css"/>
 <script>
-  const params = new URLSearchParams(window.location.search);
-  const themeParam = params.get('theme');
-  if (themeParam === 'light') {
-    document.documentElement.classList.remove('dark');
-    localStorage.setItem('theme', 'light');
-  } else if (themeParam === 'dark') {
-    document.documentElement.classList.add('dark');
-    localStorage.setItem('theme', 'dark');
-  } else if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-    document.documentElement.classList.add('dark');
-  } else {
-    document.documentElement.classList.remove('dark');
-  }
+  (function () {
+    var p = new URLSearchParams(location.search).get('theme');
+    var stored = localStorage.getItem('theme');
+    var dark = p ? p === 'dark' : stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', dark);
+  })();
 </script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "SoftwareApplication",
-      "name": "Agentic Learning Studio",
-      "operatingSystem": "All",
-      "applicationCategory": "DeveloperApplication",
-      "description": "Visual, repo-native adaptive learning studio for Claude Code, Cursor, Codex, and Antigravity. Guided BYOC onboarding, offline HTML lessons, SM-2 revision flashcards, and localhost workbench.",
-      "url": "https://alph-a07.github.io/system-design-studio/",
-      "author": {
-        "@type": "Organization",
-        "name": "Agentic Learning Studio"
-      }
-    }
-  ]
+  "@type": "SoftwareApplication",
+  "name": "Agentic Learning Studio",
+  "alternateName": "als",
+  "operatingSystem": "macOS, Linux, Windows",
+  "applicationCategory": "EducationalApplication",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Open-source tutor that runs inside Claude Code, Cursor, Codex and Antigravity: courses, interactive lessons, understanding checks and spaced review, stored locally.",
+  "url": "https://alph-a07.github.io/agentic-learning-studio/"
 }
 </script>
-<script src="https://cdn.tailwindcss.com"></script>
-<script id="tailwind-config">
-tailwind.config = {
-  "darkMode": "class",
-  "theme": {
-    "extend": {
-      "colors": {
-        "surface": "#f5f0e8",
-        "surface-container": "#eee9e0",
-        "surface-container-high": "#e8e3da",
-        "surface-container-low": "#f2ede5",
-        "surface-container-lowest": "#ffffff",
-        "surface-dim": "#d6d1c9",
-        "on-surface": "#1a1a1a",
-        "on-surface-variant": "#4a4a4a",
-        "primary": "#1a1a1a",
-        "primary-container": "#ffcc00",
-        "on-primary-container": "#1a1a1a",
-        "secondary": "#dc2626",
-        "tertiary": "#0055ff",
-        "emerald-accent": "#059669",
-        "emerald-light": "#10b981"
-      },
-      "fontFamily": {
-        "headline": ["Space Grotesk", "sans-serif"],
-        "body": ["Inter", "sans-serif"],
-        "mono": ["JetBrains Mono", "ui-monospace", "monospace"]
-      }
-    }
-  }
-};
-</script>
-<style>
-  /* Zero intrusive scrollbars across browsers */
-  .no-scrollbar, .no-scrollbar * {
-    -ms-overflow-style: none !important;
-    scrollbar-width: none !important;
-  }
-  .no-scrollbar::-webkit-scrollbar,
-  .no-scrollbar *::-webkit-scrollbar {
-    display: none !important;
-    width: 0 !important;
-    height: 0 !important;
-    background: transparent !important;
-  }
-</style>
 </head>
-<body class="bg-surface font-body text-on-surface antialiased min-h-screen">
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<!-- TOP NAVBAR -->
-<header class="fixed top-0 left-0 right-0 h-16 bg-surface border-b-[3px] border-primary z-50 px-4 sm:px-6 lg:px-12 flex items-center justify-between">
-  <div class="flex items-center gap-3 min-w-0">
-    <a class="flex min-w-0 items-center gap-2.5 group" href="index.html">
-      <img src="assets/logo.svg" class="w-8 h-8 shrink-0" alt="" aria-hidden="true"/>
-      <span class="hidden sm:inline xl:hidden 2xl:inline font-headline font-bold text-base sm:text-lg tracking-tight uppercase text-on-surface group-hover:text-tertiary transition-colors truncate">Agentic Learning Studio</span>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Agentic Learning Studio home">
+      <img src="assets/logo.svg" alt="" width="32" height="32"/>
+      <span>Agentic Learning Studio</span>
     </a>
-  </div>
-
-  <nav class="hidden xl:flex items-center gap-2" aria-label="Primary navigation">
-    <a class="px-3 py-1.5 font-headline text-xs font-bold uppercase tracking-wider bg-primary-container text-neutral-900 border-2 border-primary shadow-[2px_2px_0px_#1a1a1a]" href="index.html">Product</a>
-    <a class="px-3 py-1.5 font-headline text-xs font-semibold uppercase tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" href="#dashboard">Dashboard</a>
-    <a class="px-3 py-1.5 font-headline text-xs font-semibold uppercase tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" href="#features">Features</a>
-    <a class="px-3 py-1.5 font-headline text-xs font-semibold uppercase tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" href="#how-it-works">How It Works</a>
-    <a class="px-3 py-1.5 font-headline text-xs font-semibold uppercase tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" href="#install">Quickstart</a>
-  </nav>
-
-  <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-    <button aria-label="Toggle dark/light mode" class="w-11 h-11 sm:w-9 sm:h-9 border-2 border-primary bg-surface-container-lowest flex items-center justify-center text-on-surface hover:bg-primary-container transition-colors shadow-[2px_2px_0px_#1a1a1a] active:translate-x-[1px] active:translate-y-[1px]" onclick="toggleDarkMode()" type="button">
-      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">contrast</span>
-    </button>
-    <a class="hidden sm:inline-flex min-h-11 items-center gap-1.5 px-3 py-1.5 border-2 border-primary bg-surface-container-lowest text-on-surface font-headline text-xs font-bold uppercase tracking-wider shadow-[2px_2px_0px_#1a1a1a] hover:bg-primary-container transition-all" href="https://github.com/alph-a07/system-design-studio" target="_blank" rel="noopener">
-      <span class="material-symbols-outlined text-amber-500 text-[16px] leading-none" aria-hidden="true">star</span>
-      <span>Star</span>
-    </a>
-    <a class="hidden sm:inline-flex min-h-11 items-center px-3.5 py-1.5 border-2 border-primary bg-secondary text-white font-headline text-xs font-bold uppercase tracking-wider shadow-[2px_2px_0px_#1a1a1a] hover:bg-primary hover:text-white transition-all active:translate-x-[1px] active:translate-y-[1px]" href="#install">
-      Get Started
-    </a>
-  </div>
-
-  <details class="site-mobile-nav xl:hidden">
-    <summary class="flex h-11 w-11 cursor-pointer items-center justify-center border-2 border-primary bg-surface-container-lowest text-on-surface shadow-[2px_2px_0px_#1a1a1a] hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tertiary" aria-label="Site navigation">
-      <span class="material-symbols-outlined text-xl" aria-hidden="true">menu</span>
-    </summary>
-    <nav class="site-mobile-nav-panel" aria-label="Mobile navigation" onclick="this.parentElement.open = false">
-      <a class="px-3 py-2 font-headline text-xs font-bold uppercase tracking-wider bg-primary-container text-neutral-900 border-2 border-primary shadow-[2px_2px_0px_#1a1a1a]" href="index.html">Product</a>
-      <a class="px-3 py-2 font-headline text-xs font-semibold uppercase tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" href="#dashboard">Dashboard</a>
-      <a class="px-3 py-2 font-headline text-xs font-semibold uppercase tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" href="#features">Features</a>
-      <a class="px-3 py-2 font-headline text-xs font-semibold uppercase tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" href="#how-it-works">How It Works</a>
-      <a class="px-3 py-2 font-headline text-xs font-semibold uppercase tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all" href="#install">Quickstart</a>
-      <a class="sm:hidden min-h-11 items-center border-2 border-primary bg-secondary px-3 py-2 font-headline text-xs font-bold uppercase tracking-wider text-white" href="#install">Get Started</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#how-it-works">How it works</a>
+      <a href="#features">Features</a>
+      <a href="courses.html">Courses</a>
+      <a href="#install">Install</a>
     </nav>
-  </details>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <button class="icon-btn" type="button" onclick="toggleDarkMode()" aria-label="Switch light or dark theme" title="Theme (contrast)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" onclick="toggleMenu(this)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" data-open="false" onclick="closeMenu()">
+    <a href="#how-it-works">How it works</a>
+    <a href="#features">Features</a>
+    <a href="courses.html">Courses</a>
+    <a href="#install">Install</a>
+    <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+  </nav>
 </header>
 
-<main class="w-full pt-16 bg-surface">
-<div class="flex flex-col w-full">
+<main id="main">
 
-<!-- HERO SECTION: CONFIDENT, HIGH-VALUE PRODUCT SHOWCASE -->
-<section class="w-full border-b-[3px] border-primary px-4 sm:px-6 lg:px-12 py-12 lg:py-20 bg-surface relative">
-  <div class="max-w-7xl mx-auto flex flex-col gap-10">
-
-    <!-- Top Badge Row -->
-    <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-primary pb-3 font-headline uppercase text-xs tracking-wider">
-      <div class="flex items-center gap-2">
-        <span class="w-3 h-3 bg-secondary inline-block"></span>
-        <span class="font-bold text-on-surface">OPEN-SOURCE INTERACTIVE STUDIO &bull; 100% REPO-NATIVE</span>
-      </div>
-      <div class="flex items-center gap-4 text-on-surface-variant font-mono text-[11px]">
-        <span>AGENTS: CLAUDE CODE &bull; CURSOR &bull; CODEX &bull; ANTIGRAVITY</span>
-        <span class="hidden sm:inline-block bg-primary-container text-neutral-900 px-2 py-0.5 border border-primary font-bold">v5.0 ALS &bull; ZERO CLOUD</span>
-      </div>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>Study with your coding agent, one topic at a time.</h1>
+      <p class="lead">als gives Claude Code, Cursor, Codex or Antigravity a course to follow, builds an interactive lesson for each topic, and won't tick a topic off until you can explain it back. Your progress is plain files in your project.</p>
+      <div class="cmd hero-cmd"><code>curl -fsSL https://raw.githubusercontent.com/alph-a07/agentic-learning-studio/main/install.sh | bash</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy install command">Copy</button></div>
+      <p class="hero-links">Free and open source. <a href="#install">Installing on Windows</a> · <a href="courses.html">Browse the <!-- stat:courses -->18<!-- /stat --> courses</a></p>
     </div>
-
-    <!-- Hero Typography & Quickstart -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      <div class="lg:col-span-8 flex flex-col gap-5">
-        <h1 class="font-headline font-bold text-4xl sm:text-6xl lg:text-7xl tracking-tighter uppercase leading-[0.96] text-on-surface">
-          Master any technical subject with the AI agent <span class="bg-primary-container text-neutral-900 px-2.5 inline-block -rotate-1 border-2 border-primary">you already use.</span>
-        </h1>
-        <p class="font-body text-base sm:text-lg lg:text-xl text-on-surface-variant max-w-2xl leading-relaxed">
-          Skip passive cheat sheets and context-amnesiac chats. <strong>Agentic Learning Studio (<code>als</code>) v5.0</strong> turns your coding agent into a stateful, first-principles tutor with guided BYOC learning, offline HTML lessons with interactive widgets, custom pedagogy rules, and SM-2 spaced review.
-        </p>
-
-        <!-- 1-Line Sleek Quickstart Command -->
-        <div class="pt-2 w-full min-w-0 max-w-2xl">
-          <div class="flex items-center gap-2 mb-2">
-            <button type="button" id="tab-os-unix" onclick="switchOsInstall('unix')" class="px-2.5 py-1 text-xs font-mono font-bold uppercase border border-primary bg-primary text-white shadow-[2px_2px_0px_#1a1a1a] transition-all">macOS / Linux</button>
-            <button type="button" id="tab-os-win" onclick="switchOsInstall('win')" class="px-2.5 py-1 text-xs font-mono font-bold uppercase border border-primary bg-surface-container-low text-on-surface hover:bg-surface-container-high transition-all">Windows (PowerShell)</button>
-          </div>
-          <div class="border-2 border-primary bg-primary p-2.5 sm:p-3 shadow-[4px_4px_0px_#ffcc00] flex items-center justify-between gap-3 overflow-hidden">
-            <div class="flex items-center gap-2 min-w-0 overflow-x-auto select-all no-scrollbar" style="scrollbar-width:none;-ms-overflow-style:none;">
-              <span class="text-secondary font-mono font-bold pl-1" id="hero-cmd-prompt">$</span>
-              <code class="text-primary-container font-mono text-xs sm:text-[13px] md:text-sm font-bold whitespace-nowrap" id="hero-quick-cmd">curl -fsSL https://raw.githubusercontent.com/alph-a07/system-design-studio/main/install.sh | bash</code>
-            </div>
-            <button type="button" id="hero-copy-btn" aria-label="Copy install command" class="shrink-0 px-3.5 py-1.5 bg-surface text-on-surface font-headline text-xs font-bold uppercase border-2 border-surface hover:bg-primary-container hover:text-neutral-900 transition-all flex items-center gap-1.5 active:translate-x-[1px]" onclick="copyHeroSnippet(this)">
-              <span class="material-symbols-outlined text-sm">content_copy</span>
-              <span>Copy</span>
-            </button>
-          </div>
-          <div class="flex items-center gap-4 pt-2.5 font-mono text-xs text-on-surface-variant">
-            <span class="flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              Single setup &bull; Guided BYOC + Interactive Lessons &bull; Auto-adds 'als' to PATH
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Hero Value Pill Card -->
-      <div class="lg:col-span-4 bg-primary text-white p-6 border-[3px] border-primary shadow-[6px_6px_0px_#ffcc00] flex flex-col justify-between self-stretch">
-        <div class="flex justify-between items-center border-b border-white/20 pb-3">
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-primary-container">WORKBENCH PARADIGM</span>
-          <span class="bg-secondary text-white font-headline text-xs font-bold px-2 py-0.5">LOCAL-FIRST</span>
-        </div>
-        <div class="my-5">
-          <div class="font-headline font-bold text-5xl tracking-tight text-white mb-1">100%</div>
-          <div class="font-headline text-sm font-bold uppercase text-white/80">Private &bull; In Your Repository</div>
-          <p class="font-body text-xs text-white/80 mt-2 leading-relaxed">
-            All progress, interactive simulator artifacts, high-yield flashcards, and verified architectural decisions live directly in your local Git repository. Zero remote telemetry.
-          </p>
-        </div>
-        <div class="pt-3 border-t border-white/20 flex items-center justify-between text-xs font-mono text-primary-container">
-          <span>SURVIVES CHAT CONTEXT RESETS</span>
-          <span>&bull;&bull;&bull;</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- INTERACTIVE DASHBOARD SHOWCASE MOCKUP (BROWSER FRAME) -->
-    <div class="browser-mockup-frame border-[3px] border-primary bg-[#0d0f12] text-white shadow-[10px_10px_0px_#ffcc00] overflow-hidden my-2" id="dashboard">
-      <!-- Browser Top Chrome Bar -->
-      <div class="bg-[#181a20] px-4 py-2.5 flex items-center justify-between border-b-2 border-neutral-800 flex-wrap gap-3 select-none">
-        <!-- Window Traffic Light Buttons + Nav -->
-        <div class="flex items-center gap-3">
-          <div class="flex items-center gap-1.5">
-            <span class="w-3 h-3 rounded-full bg-[#ff5f56] border border-[#e0443e] inline-block shadow-sm"></span>
-            <span class="w-3 h-3 rounded-full bg-[#ffbd2e] border border-[#dea123] inline-block shadow-sm"></span>
-            <span class="w-3 h-3 rounded-full bg-[#27c93f] border border-[#1aab29] inline-block shadow-sm"></span>
-          </div>
-          <div class="hidden sm:flex items-center gap-1 text-neutral-400 pl-2">
-            <span class="material-symbols-outlined text-[16px] cursor-default opacity-60">arrow_back</span>
-            <span class="material-symbols-outlined text-[16px] cursor-default opacity-60">arrow_forward</span>
-            <span class="material-symbols-outlined text-[16px] cursor-default opacity-60">refresh</span>
-          </div>
-        </div>
-
-        <!-- Centered URL Address Bar Pill -->
-        <div class="flex-1 max-w-md mx-auto flex items-center justify-center gap-2 bg-[#090b0e] border border-neutral-700/80 px-3.5 py-1 text-xs font-mono text-neutral-200 rounded shadow-inner">
-          <span class="material-symbols-outlined text-emerald-400 text-[14px]">lock</span>
-          <span class="text-neutral-400">http://</span><span class="text-emerald-400 font-bold">localhost:8420</span><span class="text-neutral-400">/workbench</span>
-          <span class="material-symbols-outlined text-neutral-500 text-[13px] ml-auto">star</span>
-        </div>
-
-        <!-- Workbench Tag Pill -->
-        <div class="flex items-center gap-2 font-mono text-xs">
-          <span class="flex items-center gap-1.5 px-2 py-0.5 bg-black/60 border border-emerald-500/40 text-emerald-400 font-bold text-[11px]">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            LIVE GIT SYNC
-          </span>
-          <span class="bg-primary-container text-neutral-900 px-2 py-0.5 font-bold uppercase text-[10px]">LOCAL COMMAND CENTER</span>
-        </div>
-      </div>
-
-      <!-- Preview Mockup Grid Inside Dark Bezel -->
-      <div class="grid grid-cols-1 md:grid-cols-12 divide-y-2 md:divide-y-0 md:divide-x-2 divide-neutral-800 bg-[#101216]">
-        <!-- Mockup Sidebar -->
-        <div class="md:col-span-4 bg-[#14161c] p-5 flex flex-col gap-5 font-mono text-xs text-neutral-200">
-          <div class="border-2 border-neutral-700 bg-[#1c1f26] p-3 shadow-[2px_2px_0px_#000000]">
-            <div class="text-[10px] uppercase font-bold text-amber-400 mb-1">Active Track</div>
-            <div class="font-headline font-bold text-sm text-white uppercase">Distributed Systems Core</div>
-            <div class="text-[11px] text-sky-400 font-bold mt-0.5 tracking-wide">Personalized Goal Track &bull; Full Depth Ready</div>
-          </div>
-
-          <div class="flex flex-col gap-1.5">
-            <div class="p-2 bg-primary-container text-neutral-900 font-bold border-2 border-primary-container flex justify-between items-center shadow-[1px_1px_0px_#000000]">
-              <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px] leading-none">push_pin</span><span>1. Active Focus</span></span>
-              <span class="text-[9px] bg-black text-white px-1.5 py-0.5 font-bold">NOW</span>
-            </div>
-            <div class="p-2 bg-[#1c1f26] text-neutral-200 font-semibold border border-neutral-700 flex justify-between items-center">
-              <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px] leading-none">map</span><span>2. Learning Workspace</span></span>
-              <span class="text-[10px] text-neutral-400">Overview</span>
-            </div>
-            <div class="p-2 bg-[#1c1f26] text-neutral-200 font-semibold border border-neutral-700 flex justify-between items-center">
-              <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px] leading-none">psychology</span><span>3. Revision Mode</span></span>
-              <span class="text-[10px] text-emerald-400 font-bold">Invariants</span>
-            </div>
-            <div class="p-2 bg-[#1c1f26] text-neutral-200 font-semibold border border-neutral-700 flex justify-between items-center">
-              <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px] leading-none">science</span><span>4. Rich HTML Lessons</span></span>
-              <span class="text-[10px] text-neutral-400">Simulators</span>
-            </div>
-            <div class="p-2 bg-[#1c1f26] text-neutral-200 font-semibold border border-neutral-700 flex justify-between items-center">
-              <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px] leading-none">edit_note</span><span>5. Study Notes Editor</span></span>
-              <span class="text-[10px] text-neutral-400">Disk Sync</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Mockup Main Area -->
-        <div class="md:col-span-8 p-6 bg-[#101216] flex flex-col gap-5 text-neutral-100">
-          <!-- Active Topic Card -->
-          <div class="border-2 border-neutral-700 bg-[#161920] p-5 shadow-[4px_4px_0px_#000000] flex flex-col gap-3">
-            <div class="flex items-center justify-between">
-              <span class="px-2 py-0.5 bg-primary-container text-neutral-900 border border-primary-container text-[10px] font-mono font-bold uppercase">Tier 0 &bull; Network Transport</span>
-              <span class="px-2 py-0.5 bg-emerald-500 text-neutral-950 font-mono text-[10px] font-bold uppercase">In-Progress Topic</span>
-            </div>
-            <h3 class="font-headline font-bold text-xl uppercase tracking-tight text-white">
-              TCP Monotonic Stream vs UDP Datagram Boundaries
-            </h3>
-            
-            <div class="bg-[#0e1014] border-l-4 border-amber-500 p-3 font-mono text-xs leading-relaxed text-neutral-200">
-              <strong class="text-amber-400 uppercase inline-flex items-center gap-1"><span class="material-symbols-outlined text-[15px] leading-none">help_outline</span><span>Self Evaluation Scenario (Conclude On Your Terms):</span></strong><br/>
-              "Reflect on why HTTP/2 multiplexing over TCP encounters Head-of-Line blocking under 1% packet loss, whereas HTTP/3 over independent QUIC streams completely isolates lost byte streams."
-            </div>
-
-            <!-- Mini Interactive Dial Preview -->
-            <div class="border border-neutral-700 bg-[#0e1014] p-3 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
-              <div class="flex items-center gap-3">
-                <span class="font-bold text-neutral-200">Packet Loss Dial: <span class="text-amber-400 font-bold">1.2%</span></span>
-                <span class="text-neutral-400">&bull; Socket Buffer: <span class="text-sky-400 font-bold">ORDER LOCK</span></span>
-              </div>
-              <div class="flex gap-2">
-                <button class="px-2.5 py-1 bg-neutral-800 hover:bg-neutral-700 text-white text-[11px] font-bold font-headline uppercase border border-neutral-600 transition-all inline-flex items-center gap-1">
-                  <span class="material-symbols-outlined text-[13px] leading-none">play_arrow</span>
-                  <span>Run Simulator</span>
-                </button>
-                <button class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold font-headline uppercase border border-emerald-500 transition-all inline-flex items-center gap-1">
-                  <span class="material-symbols-outlined text-[13px] leading-none">check_circle</span>
-                  <span>Conclude &amp; Sign Off</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Revision Flashcard Sample -->
-          <div class="border-2 border-neutral-700 bg-[#161920] p-4 flex items-center justify-between gap-4 font-mono text-xs">
-            <div class="flex items-center gap-3">
-              <div class="w-8 h-8 bg-primary-container border border-primary-container flex items-center justify-center font-bold text-sm text-neutral-900"><span class="material-symbols-outlined text-[18px]">psychology</span></div>
-              <div>
-                <div class="font-headline font-bold text-xs uppercase text-white">Revision Invariant &bull; Mathis Formula</div>
-                <div class="text-[11px] text-neutral-300">Throughput &le; (MSS / RTT) &times; (1 / &radic;p) &bull; Physical Pipelining Limit</div>
-              </div>
-            </div>
-            <span class="px-2 py-1 bg-emerald-950/80 border border-emerald-500/50 text-[10px] font-bold uppercase text-emerald-300 inline-flex items-center gap-1"><span>Retained</span><span class="material-symbols-outlined text-[12px]">check_circle</span></span>
-          </div>
-        </div>
-      </div>
-    </div>
-
+    <figure class="hero-walk" aria-labelledby="walk-cap">
+      <figcaption id="walk-cap">One topic, start to finish <span>Operating Systems · topic 5 of 65</span></figcaption>
+      <ol>
+        <li><code>/als-teach</code><p>Builds the lesson <b>The process, its address space and the PCB</b>: a labelled diagram of a running program's memory, about 30 minutes.</p></li>
+        <li><code>/als-complete</code><p>Asks you to place a global array, a malloc'd buffer and a recursive call in that memory map. The topic is ticked off only when you can.</p></li>
+        <li><code>/als-review</code><p>A week later, the card comes back with the usual mistake: thinking a program and a process are the same thing.</p></li>
+      </ol>
+    </figure>
   </div>
 </section>
 
-<!-- HIGH-VALUE FEATURES GRID: UNINTIMIDATING & SOPHISTICATED -->
-<section class="w-full border-b-[3px] border-primary bg-surface-container px-4 sm:px-6 lg:px-12 py-16" id="features">
-  <div class="max-w-7xl mx-auto flex flex-col gap-10">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b-2 border-primary pb-5">
+<section class="section" id="problem">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">The problem</span>
+      <h2>Chatting with AI feels like learning. Most of the time it isn't.</h2>
+      <p>A chatbot is great at answering the question you asked. Learning a subject needs more than that: an order, practice, honest feedback, and repetition. als adds those four things to the agent you already have open.</p>
+    </div>
+    <div class="contrast" role="table" aria-label="Plain AI chat compared with als">
+      <div class="contrast-row contrast-head" role="row"><div role="columnheader">Plain AI chat</div><div role="columnheader">With als</div></div>
+      <div class="contrast-row" role="row">
+        <div class="without" role="cell"><h3>Answers what you ask, not what you're missing.</h3><p>You don't know which question to ask next, so gaps stay hidden.</p></div>
+        <div class="with" role="cell"><h3>A course with prerequisites.</h3><p>Topics come in a sensible order. If a gap shows up, als adds a bridge topic before moving on.</p></div>
+      </div>
+      <div class="contrast-row" role="row">
+        <div class="without" role="cell"><h3>Walls of text.</h3><p>You read an explanation, nod along, and can't reproduce it the next day.</p></div>
+        <div class="with" role="cell"><h3>Lessons you can poke at.</h3><p>Each lesson is a page with simulators, step-through traces, sliders, and code you can run.</p></div>
+      </div>
+      <div class="contrast-row" role="row">
+        <div class="without" role="cell"><h3>It agrees with you.</h3><p>Feeling that you understood is not the same as understanding.</p></div>
+        <div class="with" role="cell"><h3>A sign-off check per topic.</h3><p>You explain it back or solve a small task. The topic is ticked off only when you can.</p></div>
+      </div>
+      <div class="contrast-row" role="row">
+        <div class="without" role="cell"><h3>Every chat starts from zero.</h3><p>Progress, notes, and weak spots vanish when the context window rolls over.</p></div>
+        <div class="with" role="cell"><h3>It remembers, and reminds you.</h3><p>Progress and notes live as files in your project, and spaced reviews come back before you forget.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="how-it-works">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">How it works</span>
+      <h2>Three steps, then one loop you repeat.</h2>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <span class="step-num">1</span>
+        <h3>Install once</h3>
+        <p>One command finds the AI agents on your machine and adds als to each of them, plus a small <code>als</code> command-line tool.</p>
+        <div class="chips"><span class="chip">curl … | bash</span></div>
+      </article>
+      <article class="step">
+        <span class="step-num">2</span>
+        <h3>Pick what to learn</h3>
+        <p>Start a ready-made course, or describe any subject and als designs the course with you. Your own syllabus or notes work too.</p>
+        <div class="chips"><span class="chip">als init --starter dsa</span><span class="chip">/als-onboard</span></div>
+      </article>
+      <article class="step">
+        <span class="step-num">3</span>
+        <h3>Learn in short loops</h3>
+        <p>Ask for the next lesson, explore it, explain it back to close the topic, and review when als says it's due.</p>
+        <div class="chips"><span class="chip">/als-teach</span><span class="chip">/als-complete</span><span class="chip">/als-review</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="lesson">
+  <div class="wrap">
+    <div class="anatomy">
+      <div class="frame">
+        <div class="frame-bar"><i></i><i></i><i></i><span>localhost:8420 · your local dashboard</span></div>
+        <img src="assets/screens/dashboard.jpg" width="1280" height="800" loading="lazy" alt="The als dashboard for an Operating Systems course: the topic to continue with its sign-off check, two review cards due, and the next three topics."/>
+      </div>
       <div>
-        <span class="font-headline text-xs font-bold uppercase tracking-widest text-secondary">Architectural Mastery Without Friction</span>
-        <h2 class="font-headline font-bold text-3xl sm:text-5xl uppercase tracking-tight text-on-surface mt-1">
-          Designed for How Engineers Actually Learn
-        </h2>
+        <span class="eyebrow">Inside a topic</span>
+        <h2 style="font-size:clamp(28px,3.6vw,40px);margin:14px 0 28px">What happens when you learn one topic</h2>
+        <ol>
+          <li><div><h3>You start from a real dilemma</h3><p>Every lesson opens with a concrete problem, often the exact misconception people bring to the topic.</p></div></li>
+          <li><div><h3>You see it and try it</h3><p>Diagrams, simulators and step-through traces, with numbers derived by built-in calculators instead of guessed.</p></div></li>
+          <li><div><h3>You prove it</h3><p>The sign-off check asks you to do something specific, like predict a page-fault count or trace a handshake.</p></div></li>
+          <li><div><h3>It sticks</h3><p>als writes notes from what you said, logs what you mastered, and schedules the review.</p></div></li>
+        </ol>
       </div>
-      <p class="font-body text-sm text-on-surface-variant max-w-sm">
-        First-principles clarity, hands-on failure simulators, and self evaluation concluded on your own terms.
-      </p>
-    </div>
-
-    <!-- 9 High-Value Feature Cards -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 font-body">
-      
-      <!-- Feature 1: Adaptive Learning Paths & --full-depth -->
-      <div class="border-[3px] border-primary bg-surface p-6 shadow-[5px_5px_0px_#1a1a1a] flex flex-col justify-between">
-        <div class="space-y-3">
-          <div class="flex items-center justify-between pb-2 border-b-2 border-primary">
-            <span class="font-mono text-xs font-bold text-secondary uppercase flex items-center gap-1.5">
-              <span class="material-symbols-outlined text-base">route</span>
-              Personalized Roadmaps
-            </span>
-            <span class="text-[10px] font-mono bg-primary-container text-neutral-900 font-bold px-1.5 py-0.5 border border-primary">--FULL-DEPTH READY</span>
-          </div>
-          <h3 class="font-headline font-bold text-xl uppercase tracking-tight text-on-surface">
-            Adaptive Learning Paths
-          </h3>
-          <p class="text-xs text-on-surface-variant leading-relaxed">
-            Set a learning goal, then choose a focused path or a deeper exploration. Need an exhaustive kernel-level breakdown? Pass <code class="font-bold text-primary">--full-depth</code> for any topic anytime.
-          </p>
-        </div>
-        <div class="mt-6 pt-3 border-t-2 border-primary font-mono text-[11px] text-tertiary font-bold">
-          Targeted sprint tracks &bull; Kernel-level depth on demand
-        </div>
-      </div>
-
-      <!-- Feature 2: Structured Learning -->
-      <div class="border-[3px] border-primary bg-surface p-6 shadow-[5px_5px_0px_#1a1a1a] flex flex-col justify-between">
-        <div class="space-y-3">
-          <div class="flex items-center justify-between pb-2 border-b-2 border-primary">
-            <span class="font-mono text-xs font-bold text-tertiary uppercase flex items-center gap-1.5">
-              <span class="material-symbols-outlined text-base">account_tree</span>
-              Causal Progression
-            </span>
-            <span class="text-[10px] font-mono bg-surface-container text-on-surface font-bold px-1.5 py-0.5 border border-primary">FOUNDATION FIRST</span>
-          </div>
-          <h3 class="font-headline font-bold text-xl uppercase tracking-tight text-on-surface">
-            Structured Learning Architecture
-          </h3>
-          <p class="text-xs text-on-surface-variant leading-relaxed">
-            Lessons build concepts from their foundations, connect mechanisms through cause and effect, and make the reasoning behind each design choice explicit.
-          </p>
-        </div>
-        <div class="mt-6 pt-3 border-t-2 border-primary font-mono text-[11px] text-tertiary font-bold">
-          Causal explanations &bull; Practical depth
-        </div>
-      </div>
-
-      <!-- Feature 3: Rich HTML Lessons & Tactile Simulators -->
-      <div class="border-[3px] border-primary bg-surface p-6 shadow-[5px_5px_0px_#1a1a1a] flex flex-col justify-between">
-        <div class="space-y-3">
-          <div class="flex items-center justify-between pb-2 border-b-2 border-primary">
-            <span class="font-mono text-xs font-bold text-emerald-600 uppercase flex items-center gap-1.5">
-              <span class="material-symbols-outlined text-base">science</span>
-              Tactile Mechanics
-            </span>
-            <span class="text-[10px] font-mono bg-emerald-100 text-emerald-900 font-bold px-1.5 py-0.5 border border-primary">RICH HTML ARTIFACTS</span>
-          </div>
-          <h3 class="font-headline font-bold text-xl uppercase tracking-tight text-on-surface">
-            Rich HTML Lessons &amp; Simulators
-          </h3>
-          <p class="text-xs text-on-surface-variant leading-relaxed">
-            Delivered exclusively as standalone, polished HTML artifacts with zero external dependencies. Manipulate direct parameter dials to inject packet loss, trigger compaction stalls, simulate network splits, and observe physical failure modes live in your browser.
-          </p>
-        </div>
-        <div class="mt-6 pt-3 border-t-2 border-primary font-mono text-[11px] text-emerald-600 font-bold">
-          Interactive failure dials &bull; Clean readable UI
-        </div>
-      </div>
-
-      <!-- Feature 4: All Questions Answered: WHY, WHEN, WHAT, WHERE, HOW -->
-      <div class="border-[3px] border-primary bg-surface p-6 shadow-[5px_5px_0px_#1a1a1a] flex flex-col justify-between">
-        <div class="space-y-3">
-          <div class="flex items-center justify-between pb-2 border-b-2 border-primary">
-            <span class="font-mono text-xs font-bold text-secondary uppercase flex items-center gap-1.5">
-              <span class="material-symbols-outlined text-base">psychology_alt</span>
-              5 Core Invariants
-            </span>
-            <span class="text-[10px] font-mono bg-secondary text-white font-bold px-1.5 py-0.5 border border-primary">ZERO GUESSWORK</span>
-          </div>
-          <h3 class="font-headline font-bold text-xl uppercase tracking-tight text-on-surface">
-            All Questions Answered Without Asking
-          </h3>
-          <p class="text-xs text-on-surface-variant leading-relaxed">
-            Every single lesson causally answers the 5 foundational questions without needing prompt guidance: <strong>WHY</strong> the tension exists, <strong>WHEN</strong> to choose it, <strong>WHAT</strong> the structures and protocols are, <strong>WHERE</strong> execution happens, and <strong>HOW</strong> the lifecycle unfolds step-by-step.
-          </p>
-        </div>
-        <div class="mt-6 pt-3 border-t-2 border-primary font-mono text-[11px] text-secondary font-bold">
-          WHY &bull; WHEN &bull; WHAT &bull; WHERE &bull; HOW
-        </div>
-      </div>
-
-      <!-- Feature 5: Frictionless Vocabulary & Zero Throwaway Jargon -->
-      <div class="border-[3px] border-primary bg-surface p-6 shadow-[5px_5px_0px_#1a1a1a] flex flex-col justify-between">
-        <div class="space-y-3">
-          <div class="flex items-center justify-between pb-2 border-b-2 border-primary">
-            <span class="font-mono text-xs font-bold text-emerald-600 uppercase flex items-center gap-1.5">
-              <span class="material-symbols-outlined text-base">format_paint</span>
-              Zero Pretentious Filler
-            </span>
-            <span class="text-[10px] font-mono bg-primary-container text-neutral-900 font-bold px-1.5 py-0.5 border border-primary">INLINE TOOLTIPS</span>
-          </div>
-          <h3 class="font-headline font-bold text-xl uppercase tracking-tight text-on-surface">
-            Clear Explanations &amp; Inline Tooltips
-          </h3>
-          <p class="text-xs text-on-surface-variant leading-relaxed">
-            Written in natural, accessible language. No pretentious filler words or brief, unexplained name-dropping. Every essential term is explained on the spot or unpacked via collision-aware inline popovers, so you read smoothly without opening a dozen search tabs.
-          </p>
-        </div>
-        <div class="mt-6 pt-3 border-t-2 border-primary font-mono text-[11px] text-emerald-600 font-bold">
-          Accessible vocabulary &bull; Zero unexplained jargon drops
-        </div>
-      </div>
-
-      <!-- Feature 6: Auto-Generated Contextual Notes & Rich Editor -->
-      <div class="border-[3px] border-primary bg-surface p-6 shadow-[5px_5px_0px_#1a1a1a] flex flex-col justify-between">
-        <div class="space-y-3">
-          <div class="flex items-center justify-between pb-2 border-b-2 border-primary">
-            <span class="font-mono text-xs font-bold text-tertiary uppercase flex items-center gap-1.5">
-              <span class="material-symbols-outlined text-base">edit_note</span>
-              Personal Second Brain
-            </span>
-            <span class="text-[10px] font-mono bg-surface-container text-on-surface font-bold px-1.5 py-0.5 border border-primary">MARKDOWN SYNC</span>
-          </div>
-          <h3 class="font-headline font-bold text-xl uppercase tracking-tight text-on-surface">
-            Auto-Generated Notes &amp; Rich Editor
-          </h3>
-          <p class="text-xs text-on-surface-variant leading-relaxed">
-            Signing off a topic synthesizes your personal mental model (Core Problem ➔ Physical Friction ➔ Derived Invariant ➔ Rules of Thumb) into structured Markdown notes in your Git repo. Read or edit them live in the dashboard with instant split preview and local disk sync.
-          </p>
-        </div>
-        <div class="mt-6 pt-3 border-t-2 border-primary font-mono text-[11px] text-tertiary font-bold">
-          4 note formats &bull; Live Markdown editor with split preview
-        </div>
-      </div>
-
-      <!-- Feature 7: Revision Mode Targeting Real Frictions -->
-      <div class="border-[3px] border-primary bg-surface p-6 shadow-[5px_5px_0px_#1a1a1a] flex flex-col justify-between">
-        <div class="space-y-3">
-          <div class="flex items-center justify-between pb-2 border-b-2 border-primary">
-            <span class="font-mono text-xs font-bold text-emerald-600 uppercase flex items-center gap-1.5">
-              <span class="material-symbols-outlined text-base">psychology</span>
-              Spaced Invariants
-            </span>
-            <span class="text-[10px] font-mono bg-emerald-100 text-emerald-900 font-bold px-1.5 py-0.5 border border-primary">HIGH-YIELD</span>
-          </div>
-          <h3 class="font-headline font-bold text-xl uppercase tracking-tight text-on-surface">
-            Revision Mode &amp; Friction Points
-          </h3>
-          <p class="text-xs text-on-surface-variant leading-relaxed">
-            High-yield flashcards targeting the exact friction points and mathematical formulas where real-world systems fail: Little's Law concurrency bounds, Bandwidth-Delay Product buffer calculations, Mathis loss limits, and quorum arithmetic.
-          </p>
-        </div>
-        <div class="mt-6 pt-3 border-t-2 border-primary font-mono text-[11px] text-emerald-600 font-bold">
-          Real friction targets &bull; Physical systems equations
-        </div>
-      </div>
-
-      <!-- Feature 8: Self Evaluation (Conclude On Your Terms) -->
-      <div class="border-[3px] border-primary bg-surface p-6 shadow-[5px_5px_0px_#1a1a1a] flex flex-col justify-between">
-        <div class="space-y-3">
-          <div class="flex items-center justify-between pb-2 border-b-2 border-primary">
-            <span class="font-mono text-xs font-bold text-secondary uppercase flex items-center gap-1.5">
-              <span class="material-symbols-outlined text-base">verified</span>
-              True Closure
-            </span>
-            <span class="text-[10px] font-mono bg-primary-container text-neutral-900 font-bold px-1.5 py-0.5 border border-primary">ON YOUR TERMS</span>
-          </div>
-          <h3 class="font-headline font-bold text-xl uppercase tracking-tight text-on-surface">
-            Self Evaluation on Your Terms
-          </h3>
-          <p class="text-xs text-on-surface-variant leading-relaxed">
-            No unannounced pop quizzes or aggressive interrogation. Conclude every topic on your own schedule when you have genuine closure. Realistic scenario prompts act as a senior sounding board to confirm your trade-off reasoning before you sign off into Git.
-          </p>
-        </div>
-        <div class="mt-6 pt-3 border-t-2 border-primary font-mono text-[11px] text-secondary font-bold">
-          Reflective trade-off closure &bull; Conclude when ready
-        </div>
-      </div>
-
-      <!-- Feature 9: Visual Customization & Local Command Center -->
-      <div class="border-[3px] border-primary bg-surface p-6 shadow-[5px_5px_0px_#1a1a1a] flex flex-col justify-between">
-        <div class="space-y-3">
-          <div class="flex items-center justify-between pb-2 border-b-2 border-primary">
-            <span class="font-mono text-xs font-bold text-tertiary uppercase flex items-center gap-1.5">
-              <span class="material-symbols-outlined text-base">palette</span>
-              Live Theme Preview
-            </span>
-            <span class="text-[10px] font-mono bg-surface-container text-on-surface font-bold px-1.5 py-0.5 border border-primary">LOCALHOST:8420</span>
-          </div>
-          <h3 class="font-headline font-bold text-xl uppercase tracking-tight text-on-surface">
-            Local Dashboard &amp; 7 Themes
-          </h3>
-          <p class="text-xs text-on-surface-variant leading-relaxed">
-            One-stop local workbench on <code class="font-bold">localhost:8420</code> for multi-project tracking, adaptive HTML lessons, inline highlights, Obsidian/Anki exports, and <code class="font-bold">MASTERY-LOG.md</code> review. Includes 7 theme presets and 3 typography modes with instant live preview.
-          </p>
-        </div>
-        <div class="mt-6 pt-3 border-t-2 border-primary font-mono text-[11px] text-tertiary font-bold">
-          7 themes &bull; 3 typography modes &bull; Export ready
-        </div>
-      </div>
-
     </div>
   </div>
 </section>
 
-<!-- HOW IT WORKS: UNINTIMIDATING 3-STEP JOURNEY -->
-<section class="w-full border-b-[3px] border-primary bg-surface px-4 sm:px-6 lg:px-12 py-16" id="how-it-works">
-  <div class="max-w-7xl mx-auto flex flex-col gap-10">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b-2 border-primary pb-5">
+<section class="section section-alt" id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Features</span>
+      <h2>Everything a good tutor does, nothing you have to set up.</h2>
+    </div>
+    <div class="features">
+      <article class="feature">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="var(--yellow)" stroke="var(--line)" stroke-width="2"/><path d="M14 11l11 7-11 7z" fill="var(--line)"/></svg>
+        <h3>Interactive lessons</h3>
+        <p>Simulators, code workbenches and parameter sliders, built for each topic and saved as offline HTML.</p>
+      </article>
+      <article class="feature">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="2" y="2" width="32" height="32" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><path d="M9 18.5l6 6 12-13" fill="none" stroke="var(--red)" stroke-width="3.5"/></svg>
+        <h3>Checks you understood</h3>
+        <p>Each topic has a sign-off task. You close it on your terms, when you can explain or solve it.</p>
+      </article>
+      <article class="feature">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--line)" stroke-width="2"/><path d="M18 3a15 15 0 0 1 15 15H18z" fill="var(--red)"/><circle cx="18" cy="18" r="3" fill="var(--line)"/></svg>
+        <h3>Spaced review</h3>
+        <p>Flashcards come back on a spaced-repetition schedule, so what you learn this week is still there next month.</p>
+      </article>
+      <article class="feature">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="8" y="2" width="24" height="28" fill="var(--yellow)" stroke="var(--line)" stroke-width="2"/><rect x="3" y="7" width="24" height="27" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><path d="M8 15h14M8 20h14M8 25h9" stroke="var(--line)" stroke-width="2"/></svg>
+        <h3>Notes written for you</h3>
+        <p>Study notes built from what you understood, in plain Markdown. Export to Obsidian, Anki or a static site.</p>
+      </article>
+      <article class="feature">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="2" y="2" width="14" height="14" fill="var(--line)"/><rect x="20" y="2" width="14" height="14" fill="var(--yellow)" stroke="var(--line)" stroke-width="2"/><rect x="2" y="20" width="14" height="14" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><rect x="20" y="20" width="14" height="14" fill="var(--red)"/></svg>
+        <h3>A local dashboard</h3>
+        <p>See what's next, what's due, and how far you've come. Read lessons, edit notes, switch between projects. 7 themes.</p>
+      </article>
+      <article class="feature">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2l14 5v10c0 8-6 14-14 17C10 31 4 25 4 17V7z" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><path d="M18 2v32" stroke="var(--line)" stroke-width="2"/><path d="M18 2l14 5v10c0 8-6 14-14 17z" fill="var(--line)"/></svg>
+        <h3>Private by default</h3>
+        <p>Plain files in your project, tracked with Git. No account, no telemetry, and it keeps working when you switch models.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="courses">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Courses</span>
+      <h2>Find your subject, or bring it.</h2>
+      <p>Each course is split into topics you finish one at a time, with a specific outcome, a sign-off check, the common misconception, and a real-world example for every topic.</p>
+    </div>
+    <!-- catalog-index:start -->
+    <div class="course-index">
       <div>
-        <span class="font-headline text-xs font-bold uppercase tracking-widest text-secondary">The Flow</span>
-        <h2 class="font-headline font-bold text-3xl sm:text-5xl uppercase tracking-tight text-on-surface mt-1">
-          How It Works in Practice
-        </h2>
+        <h3>CS fundamentals</h3>
+        <ul>
+          <li><a href="courses.html#computer-networking">Computer Networks<span>66</span></a></li>
+          <li><a href="courses.html#dsa">Data Structures &amp; Algorithms<span>66</span></a></li>
+          <li><a href="courses.html#dbms">Database Management Systems<span>64</span></a></li>
+          <li><a href="courses.html#operating-systems">Operating Systems<span>65</span></a></li>
+        </ul>
       </div>
-      <p class="font-body text-sm text-on-surface-variant max-w-sm">
-        Three simple steps turn your AI coding agent into a structured systems engineering tutor.
-      </p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      
-      <!-- Step 1 -->
-      <div class="border-[3px] border-primary bg-surface-container-lowest p-6 shadow-[5px_5px_0px_#1a1a1a] flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between border-b-2 border-primary pb-3 mb-4">
-            <span class="font-headline font-bold text-xs uppercase bg-primary-container text-neutral-900 px-2.5 py-0.5 border border-primary">Step 01</span>
-            <span class="font-mono text-xs text-on-surface-variant">10 SECONDS</span>
-          </div>
-          <h3 class="font-headline font-bold text-xl uppercase tracking-tight text-on-surface mb-2">
-            Install Into Your Agent
-          </h3>
-          <p class="font-body text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-            Run the 1-line shell installer. It auto-detects Claude Code, Cursor, Codex, and Antigravity, registering the studio skill with zero manual configuration.
-          </p>
-        </div>
-        <div class="mt-6 pt-4 border-t-2 border-primary font-mono text-xs text-on-surface-variant">
-          <code class="text-primary font-bold">curl -fsSL ... | bash</code>
-        </div>
-      </div>
-
-      <!-- Step 2 -->
-      <div class="border-[3px] border-primary bg-surface-container-lowest p-6 shadow-[5px_5px_0px_#1a1a1a] flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between border-b-2 border-primary pb-3 mb-4">
-            <span class="font-headline font-bold text-xs uppercase bg-secondary text-white px-2.5 py-0.5 border border-primary">Step 02</span>
-            <span class="font-mono text-xs text-on-surface-variant">CHAT OR CLI</span>
-          </div>
-          <h3 class="font-headline font-bold text-xl uppercase tracking-tight text-on-surface mb-2">
-            Onboard Any Subject &amp; Launch UI
-          </h3>
-          <p class="font-body text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-            Run <code class="font-bold">/als-onboard</code> in chat for any topic, goal, or source, or <code class="font-bold">als init --starter system-design</code> and <code class="font-bold">als dashboard</code> in terminal to open your multi-project workbench.
-          </p>
-        </div>
-        <div class="mt-6 pt-4 border-t-2 border-primary font-mono text-xs text-on-surface-variant">
-          <code class="text-secondary font-bold">als dashboard (localhost:8420)</code>
-        </div>
-      </div>
-
-      <!-- Step 3 -->
-      <div class="border-[3px] border-primary bg-surface-container-lowest p-6 shadow-[5px_5px_0px_#1a1a1a] flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between border-b-2 border-primary pb-3 mb-4">
-            <span class="font-headline font-bold text-xs uppercase bg-tertiary text-white px-2.5 py-0.5 border border-primary">Step 03</span>
-            <span class="font-mono text-xs text-on-surface-variant">4 CHAT COMMANDS</span>
-          </div>
-          <h3 class="font-headline font-bold text-xl uppercase tracking-tight text-on-surface mb-2">
-            Learn, Simulate, Complete &amp; Review
-          </h3>
-          <p class="font-body text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-            Deliver adaptive lessons with <code class="font-bold">/als-teach</code> (<code class="font-bold">--brief</code> / <code class="font-bold">--full-depth</code>), verify trade-offs and commit notes with <code class="font-bold">/als-complete</code>, and retain mastery via <code class="font-bold">/als-review</code>.
-          </p>
-        </div>
-        <div class="mt-6 pt-4 border-t-2 border-primary font-mono text-xs text-on-surface-variant">
-          <code class="text-tertiary font-bold">Saved in .learning-studio/</code>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- COMPARISON: AGENTIC LEARNING STUDIO VS PLAIN CHAT -->
-<section class="w-full border-b-[3px] border-primary bg-surface px-4 sm:px-6 lg:px-12 py-16">
-  <div class="max-w-7xl mx-auto flex flex-col gap-8">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b-2 border-primary pb-5">
       <div>
-        <span class="font-headline text-xs font-bold uppercase tracking-widest text-secondary">Why Agentic Learning Studio?</span>
-        <h2 class="font-headline font-bold text-3xl sm:text-5xl uppercase tracking-tight text-on-surface mt-1">
-          Tutor vs Plain Chatbot
-        </h2>
+        <h3>Software engineering</h3>
+        <ul>
+          <li><a href="courses.html#backend-engineering">Backend Engineering<span>54</span></a></li>
+          <li><a href="courses.html#cloud-infrastructure">Cloud Infrastructure &amp; DevOps<span>56</span></a></li>
+          <li><a href="courses.html#cybersecurity">Cybersecurity Fundamentals<span>54</span></a></li>
+          <li><a href="courses.html#databases-internals">Database Internals<span>55</span></a></li>
+          <li><a href="courses.html#frontend-engineering">Frontend Engineering<span>56</span></a></li>
+          <li><a href="courses.html#mobile-development">Mobile App Development<span>50</span></a></li>
+          <li><a href="courses.html#language-internals">Programming Language Internals<span>55</span></a></li>
+          <li><a href="courses.html#software-architecture">Software Architecture<span>55</span></a></li>
+          <li><a href="courses.html#system-design">System Design<span>354</span></a></li>
+        </ul>
       </div>
-      <p class="font-body text-sm text-on-surface-variant max-w-sm">
-        How a repo-native, stateful tutor differs fundamentally from conversational chat.
-      </p>
-    </div>
-
-    <div class="overflow-x-auto border-[3px] border-primary bg-surface shadow-[6px_6px_0px_#1a1a1a]">
-      <table class="w-full text-left border-collapse font-body text-xs">
-        <thead>
-          <tr class="border-b-[3px] border-primary bg-primary text-white font-headline uppercase tracking-wider text-[11px]">
-            <th class="p-4 border-r-2 border-white/20 w-1/4">Capability</th>
-            <th class="p-4 border-r-2 border-white/20 w-1/3">Standard AI Chat</th>
-            <th class="p-4 bg-primary-container text-neutral-900 font-bold w-5/12">Agentic Learning Studio</th>
-          </tr>
-        </thead>
-        <tbody class="divide-y-2 divide-primary">
-          <tr>
-            <td class="p-4 font-headline font-bold uppercase text-on-surface border-r-2 border-primary">Evaluation &amp; Sign-Off</td>
-            <td class="p-4 text-on-surface-variant border-r-2 border-primary">Nods along superficially; advances whenever you press enter.</td>
-            <td class="p-4 bg-surface-container-lowest font-medium text-on-surface">
-              <strong>Self Evaluation:</strong> Conclude on your own terms when you have genuine closure; confirms your mental model against realistic scenarios.
-            </td>
-          </tr>
-          <tr>
-            <td class="p-4 font-headline font-bold uppercase text-on-surface border-r-2 border-primary">Lesson Architecture</td>
-            <td class="p-4 text-on-surface-variant border-r-2 border-primary">Skims walls of markdown text and static code snippets.</td>
-            <td class="p-4 bg-surface-container-lowest font-medium text-on-surface">
-              <strong>Rich HTML Simulators:</strong> Standalone interactive lessons with hands-on failure injection dials (packet loss, compaction, election partitions).
-            </td>
-          </tr>
-          <tr>
-            <td class="p-4 font-headline font-bold uppercase text-on-surface border-r-2 border-primary">Causal Completeness</td>
-            <td class="p-4 text-on-surface-variant border-r-2 border-primary">Leaves crucial questions unanswered unless explicitly prompted.</td>
-            <td class="p-4 bg-surface-container-lowest font-medium text-on-surface">
-              <strong>All 5 Questions Answered:</strong> Systematically unpacks WHY, WHEN, WHAT, WHERE, and HOW in every single lesson without asking.
-            </td>
-          </tr>
-          <tr>
-            <td class="p-4 font-headline font-bold uppercase text-on-surface border-r-2 border-primary">Jargon &amp; Vocabulary</td>
-            <td class="p-4 text-on-surface-variant border-r-2 border-primary">Dumps unexplained acronyms and pretentious buzzwords without context.</td>
-            <td class="p-4 bg-surface-container-lowest font-medium text-on-surface">
-              <strong>Zero Unexplained Drops:</strong> Everyday accessible vocabulary with smart, collision-aware inline tooltips for instant clarity.
-            </td>
-          </tr>
-          <tr>
-            <td class="p-4 font-headline font-bold uppercase text-on-surface border-r-2 border-primary">Learning Path Control</td>
-            <td class="p-4 text-on-surface-variant border-r-2 border-primary">One-size-fits-all generic responses with unpredictable depth.</td>
-            <td class="p-4 bg-surface-container-lowest font-medium text-on-surface">
-              <strong>Goal-Based Learning:</strong> Focus each session on your goals and choose the depth that fits your experience.
-            </td>
-          </tr>
-          <tr>
-            <td class="p-4 font-headline font-bold uppercase text-on-surface border-r-2 border-primary">Study Notes</td>
-            <td class="p-4 text-on-surface-variant border-r-2 border-primary">Generic textbook summaries forgotten when the chat rolls over.</td>
-            <td class="p-4 bg-surface-container-lowest font-medium text-on-surface">
-              <strong>Active-Learning Second Brain:</strong> Auto-synthesizes what you personally understood into Git Markdown notes with a live dashboard editor.
-            </td>
-          </tr>
-          <tr>
-            <td class="p-4 font-headline font-bold uppercase text-on-surface border-r-2 border-primary">Systems Calculations</td>
-            <td class="p-4 text-on-surface-variant border-r-2 border-primary">Hallucinates equations or does rough hand-waving guesses.</td>
-            <td class="p-4 bg-surface-container-lowest font-medium text-on-surface">
-              <strong>Physical Math Invariants:</strong> Exact Mathis loss bounds, BDP buffer sizing, Little's Law, and quorum overlap calculations.
-            </td>
-          </tr>
-          <tr>
-            <td class="p-4 font-headline font-bold uppercase text-on-surface border-r-2 border-primary">Session Persistence</td>
-            <td class="p-4 text-on-surface-variant border-r-2 border-primary">Lost when conversational context window rolls over.</td>
-            <td class="p-4 bg-surface-container-lowest font-medium text-on-surface">
-              <strong>Git-Native State:</strong> Tracked on disk in Git; 100% resilient across chat resets and model switches.
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<!-- QUICKSTART INSTALL SECTION -->
-<section class="w-full border-b-[3px] border-primary bg-surface-container px-4 sm:px-6 lg:px-12 py-16" id="install">
-  <div class="max-w-7xl mx-auto flex flex-col gap-8">
-    <div class="border-[3px] border-primary bg-primary text-white p-8 sm:p-10 shadow-[8px_8px_0px_#ffcc00] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-      <div class="w-full min-w-0 max-w-2xl space-y-3">
-        <span class="font-mono text-xs font-bold uppercase tracking-wider text-primary-container">Universal Shell Installer</span>
-        <h2 class="font-headline font-bold text-3xl sm:text-4xl uppercase tracking-tight text-white">
-          Start Your Studio in Seconds
-        </h2>
-        <p class="font-body text-sm sm:text-base text-white/80 leading-relaxed">
-          One shell command auto-detects all installed AI coding agents on your machine and configures the studio ready to use. Zero cloud accounts required.
-        </p>
-
-        <!-- Command Pill -->
-        <div class="pt-2">
-          <div class="p-3 bg-black/70 border-2 border-white/30 flex items-center justify-between gap-3 overflow-hidden">
-            <code class="text-primary-container font-mono text-xs sm:text-sm font-bold whitespace-nowrap overflow-x-auto select-all no-scrollbar" style="scrollbar-width:none;-ms-overflow-style:none;" id="footer-install-cmd">curl -fsSL https://raw.githubusercontent.com/alph-a07/system-design-studio/main/install.sh | bash</code>
-            <button type="button" aria-label="Copy install command" class="shrink-0 px-3 py-1.5 bg-white text-neutral-900 font-headline text-xs font-bold uppercase hover:bg-primary-container transition-all" onclick="copySnippetText(this, 'curl -fsSL https://raw.githubusercontent.com/alph-a07/system-design-studio/main/install.sh | bash')">
-              Copy
-            </button>
-          </div>
-        </div>
+      <div>
+        <h3>Data &amp; AI</h3>
+        <ul>
+          <li><a href="courses.html#ai-ml-systems">AI &amp; LLM Systems Engineering<span>56</span></a></li>
+          <li><a href="courses.html#data-engineering">Data Engineering<span>52</span></a></li>
+          <li><a href="courses.html#machine-learning-foundations">Machine Learning Foundations<span>55</span></a></li>
+          <li><a href="courses.html#statistics-and-probability">Statistics &amp; Probability<span>56</span></a></li>
+        </ul>
       </div>
-
-      <div class="flex flex-col gap-3 w-full lg:w-auto shrink-0">
-        <a class="px-6 py-4 bg-primary-container text-neutral-900 font-headline text-xs font-bold uppercase tracking-wider border-2 border-primary shadow-[4px_4px_0px_#ffffff] hover:bg-white transition-all text-center" href="#features">
-          Explore Features
-        </a>
-        <a class="px-6 py-4 bg-transparent text-white font-headline text-xs font-bold uppercase tracking-wider border-2 border-white hover:bg-white/10 transition-all text-center" href="https://github.com/alph-a07/system-design-studio" target="_blank" rel="noopener">
-          View on GitHub
-        </a>
+      <div>
+        <h3>Product</h3>
+        <ul>
+          <li><a href="courses.html#product-strategy">Product Management &amp; Strategy<span>56</span></a></li>
+        </ul>
       </div>
     </div>
+    <!-- catalog-index:end -->
+    <div class="index-foot">
+      <a class="btn btn-primary" href="courses.html">See every course</a>
+      <span class="muted">Outlines, levels and the one-line command to start each course.</span>
+    </div>
 
-    <!-- On-Demand Updates Card -->
-    <div class="border-[3px] border-primary bg-surface p-6 sm:p-8 shadow-[6px_6px_0px_#1a1a1a] flex flex-col gap-6" id="updates">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b-2 border-primary pb-4 gap-2">
-        <div>
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-secondary">Maintenance & Updates</span>
-          <h3 class="font-headline font-bold text-2xl uppercase tracking-tight text-on-surface">
-            How to Update Agentic Learning Studio
-          </h3>
-        </div>
-        <span class="px-3 py-1 bg-emerald-500 text-neutral-950 font-mono text-xs font-bold uppercase border border-primary self-start sm:self-auto">
-          Strictly On-Demand &bull; Zero Background Telemetry
-        </span>
+    <div class="byo" id="bring-your-own">
+      <div class="byo-intro">
+        <span class="eyebrow">Not listed?</span>
+        <h3>Bring your own topic, or your own curriculum.</h3>
+        <p>als is not limited to the catalogue. Name any subject, or hand it a syllabus, and it builds a prerequisite-ordered course you can edit before you start.</p>
       </div>
-
-      <p class="font-body text-sm text-on-surface-variant leading-relaxed">
-        Updates never run silently during study sessions. When an update is released, run the safe updater. All your living progress in <code class="font-mono font-bold text-on-surface">manifest.json</code>, active <code class="font-mono font-bold text-on-surface">CURSOR.md</code>, custom pedagogy rules in <code class="font-mono font-bold text-on-surface">INSTRUCTIONS.md</code>, study notes in <code class="font-mono font-bold text-on-surface">notes/</code>, and mastery records in <code class="font-mono font-bold text-on-surface">MASTERY-LOG.md</code> remain 100% intact.
-      </p>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- CLI Option -->
-        <div class="border-2 border-primary bg-surface-container-lowest p-5 flex flex-col justify-between shadow-[3px_3px_0px_#1a1a1a]">
-          <div>
-            <div class="flex items-center gap-2 text-primary font-mono text-xs font-bold uppercase mb-2">
-              <span class="material-symbols-outlined text-base">system_update_alt</span>
-              <span>Option A: CLI or Workbench Check</span>
-            </div>
-            <h4 class="font-headline font-bold text-base uppercase text-on-surface mb-2">Check &amp; Apply via <code>als</code></h4>
-            <p class="text-xs text-on-surface-variant leading-relaxed">
-              Check for releases or apply them directly using the mechanical <code>als</code> CLI or the localhost workbench Settings modal.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t-2 border-primary flex items-center justify-between font-mono text-xs">
-            <code class="text-secondary font-bold select-all">als update</code>
-            <span class="text-[11px] text-on-surface-variant">Zero Data Loss</span>
-          </div>
+      <div class="byo-options">
+        <div class="byo-option">
+          <span class="tag">BYOT</span>
+          <h4>Bring your own topic</h4>
+          <p>Describe what you want to learn and why, in plain words. als asks a few questions about your level and goal, then proposes the course.</p>
+          <div class="cmd"><code>/als-onboard Kubernetes networking, I'm a backend dev</code><button class="copy" type="button" onclick="copyText(this)">Copy</button></div>
         </div>
-
-        <!-- Shell Option -->
-        <div class="border-2 border-primary bg-surface-container-lowest p-5 flex flex-col justify-between shadow-[3px_3px_0px_#1a1a1a]">
-          <div>
-            <div class="flex items-center gap-2 text-primary font-mono text-xs font-bold uppercase mb-2">
-              <span class="material-symbols-outlined text-base">terminal</span>
-              <span>Option B: 1-Line Universal Updater</span>
-            </div>
-            <h4 class="font-headline font-bold text-base uppercase text-on-surface mb-2">Safe Universal Updater</h4>
-            <p class="text-xs text-on-surface-variant leading-relaxed">
-              Refreshes skill binaries across Antigravity, Claude Code, Cursor, and Codex with zero data loss. Auto-configures shell PATH.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t-2 border-primary flex flex-col gap-2 font-mono text-xs">
-            <div class="flex items-center justify-between gap-2 overflow-hidden">
-              <div class="flex items-center gap-1.5 truncate">
-                <span class="text-[10px] uppercase font-bold text-on-surface-variant shrink-0">macOS/Linux:</span>
-                <code class="text-primary font-bold truncate select-all no-scrollbar" style="scrollbar-width:none;-ms-overflow-style:none;">curl -fsSL https://raw.githubusercontent.com/alph-a07/system-design-studio/main/update.sh | bash</code>
-              </div>
-              <button type="button" aria-label="Copy update command" class="shrink-0 px-2 py-0.5 bg-primary text-white font-headline text-[10px] font-bold uppercase hover:bg-secondary transition-all" onclick="copySnippetText(this, 'curl -fsSL https://raw.githubusercontent.com/alph-a07/system-design-studio/main/update.sh | bash')">
-                Copy
-              </button>
-            </div>
-            <div class="flex items-center justify-between gap-2 overflow-hidden pt-1 border-t border-border-color">
-              <div class="flex items-center gap-1.5 truncate">
-                <span class="text-[10px] uppercase font-bold text-on-surface-variant shrink-0">Windows:</span>
-                <code class="text-primary font-bold truncate select-all no-scrollbar" style="scrollbar-width:none;-ms-overflow-style:none;">irm https://raw.githubusercontent.com/alph-a07/system-design-studio/main/update.ps1 | iex</code>
-              </div>
-              <button type="button" aria-label="Copy windows update command" class="shrink-0 px-2 py-0.5 bg-surface text-on-surface font-headline text-[10px] font-bold uppercase border border-primary hover:bg-primary-container hover:text-neutral-900 transition-all" onclick="copySnippetText(this, 'irm https://raw.githubusercontent.com/alph-a07/system-design-studio/main/update.ps1 | iex')">
-                Copy
-              </button>
-            </div>
-          </div>
+        <div class="byo-option">
+          <span class="tag">BYOC</span>
+          <h4>Bring your own curriculum</h4>
+          <p>Your university syllabus, a course outline, a job description, or a list of topics, pasted into chat or as a text or Markdown file.</p>
+          <div class="cmd"><code>/als-onboard ./semester-5-syllabus.md</code><button class="copy" type="button" onclick="copyText(this)">Copy</button></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- COMMUNITY & OPEN SOURCE SUPPORT -->
-<section class="w-full border-b-[3px] border-primary bg-surface px-4 sm:px-6 lg:px-12 py-16" id="support">
-  <div class="max-w-7xl mx-auto flex flex-col gap-8">
-    <div class="border-[3px] border-primary bg-primary-container p-8 sm:p-10 shadow-[8px_8px_0px_#1a1a1a] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-      <div class="w-full min-w-0 max-w-2xl space-y-3">
-        <div class="flex items-center gap-2">
-          <span class="inline-block w-3 h-3 bg-secondary"></span>
-          <span class="font-headline font-bold text-xs uppercase tracking-widest text-neutral-900">Community Powered &bull; Open Source MIT</span>
+<section class="section section-alt" id="install">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Install</span>
+      <h2>One command. About ten seconds.</h2>
+      <p>Needs Python 3.10 or newer, which most machines already have. No other packages.</p>
+    </div>
+    <div class="install-grid">
+      <div class="install-box">
+        <div class="os-tabs" role="tablist" aria-label="Operating system">
+          <button type="button" role="tab" id="tab-unix" aria-selected="true" onclick="switchOs('unix')">macOS / Linux</button>
+          <button type="button" role="tab" id="tab-win" aria-selected="false" onclick="switchOs('win')">Windows</button>
         </div>
-        <h2 class="font-headline font-bold text-2xl sm:text-4xl uppercase tracking-tight text-neutral-900">
-          Support the Project
-        </h2>
-        <p class="font-body text-sm sm:text-base text-neutral-800 leading-relaxed">
-          Agentic Learning Studio is 100% free and open-source. If it helped you master a difficult concept or prepare for a technical interview, consider starring the repo or supporting development.
-        </p>
+        <div class="cmd" id="install-cmd"><code id="install-cmd-text">curl -fsSL https://raw.githubusercontent.com/alph-a07/agentic-learning-studio/main/install.sh | bash</code><button class="copy" type="button" onclick="copyText(this)">Copy</button></div>
+        <p class="note">The installer detects Claude Code, Cursor, Codex and Antigravity, adds als to each, and puts the <code>als</code> command on your PATH. Read it first if you like: <a href="https://github.com/alph-a07/agentic-learning-studio/blob/main/install.sh" target="_blank" rel="noopener">install.sh</a>.</p>
       </div>
+      <div class="next-steps">
+        <h3>Then start learning</h3>
+        <ol>
+          <li>Open a folder for your course and start a course: <code>als init --starter dsa</code>, or ask your agent <code>/als-onboard</code>.</li>
+          <li>In your agent, type <code>/als-teach</code> for the first lesson.</li>
+          <li>When it clicks, type <code>/als-complete</code> and explain it back.</li>
+          <li>Run <code>als dashboard</code> any time to see progress and reviews.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="updates"><strong>Updating</strong> is manual and never runs in the background: run <code>als update</code>. Your progress, notes and settings are kept.</p>
+  </div>
+</section>
 
-      <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 w-full lg:w-auto shrink-0">
-        <a class="px-5 py-3.5 bg-[#1a1a1a] text-white font-headline text-xs font-bold uppercase tracking-wider border-2 border-[#1a1a1a] shadow-[3px_3px_0px_#e63b2e] hover:bg-secondary hover:border-secondary transition-all flex items-center justify-center gap-2" href="https://github.com/alph-a07/system-design-studio" target="_blank" rel="noopener">
-          <span class="material-symbols-outlined text-amber-400 text-sm leading-none" aria-hidden="true">star</span>
-          <span>Star on GitHub</span>
-        </a>
-        <a class="px-5 py-3.5 bg-white text-neutral-900 font-headline text-xs font-bold uppercase tracking-wider border-2 border-primary shadow-[3px_3px_0px_#1a1a1a] hover:bg-secondary hover:text-white transition-all flex items-center justify-center gap-2" href="https://github.com/sponsors/alph-a07" target="_blank" rel="noopener">
-          <span class="material-symbols-outlined text-pink-600 text-sm leading-none" aria-hidden="true">favorite</span>
-          <span>GitHub Sponsors</span>
-        </a>
-        <a class="px-5 py-3.5 bg-[#ffdd00] text-neutral-900 font-headline text-xs font-bold uppercase tracking-wider border-2 border-primary shadow-[3px_3px_0px_#1a1a1a] hover:bg-primary hover:text-white transition-all flex items-center justify-center gap-2" href="https://buymeacoffee.com/itsjeel01" target="_blank" rel="noopener">
-          <span class="material-symbols-outlined text-neutral-900 text-sm leading-none" aria-hidden="true">coffee</span>
-          <span>Buy Me A Coffee</span>
-        </a>
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Questions</span>
+      <h2>Common questions</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Is it really free?</summary>
+        <p>Yes. als is MIT-licensed open source. It runs on the AI agent subscription you already have; als itself has no paid tier.</p>
+      </details>
+      <details>
+        <summary>Do I need to be a programmer?</summary>
+        <p>No. You need one of the supported agents installed, but the courses cover anything from statistics to product management. The agent writes all the code behind the lessons.</p>
+      </details>
+      <details>
+        <summary>What gets stored, and where?</summary>
+        <p>Plain files in a <code>.learning-studio/</code> folder inside your project: the course plan, your progress, lessons as HTML, notes as Markdown, and review cards. Nothing is uploaded by als, and there is no telemetry.</p>
+      </details>
+      <details>
+        <summary>Will a course match my syllabus?</summary>
+        <p>System Design is the most complete course. The others are focused starting points of 50 to 66 topics, and you can add, skip or reorder topics as you go. For an exact match, give als your syllabus file and it builds the course from that instead.</p>
+      </details>
+      <details>
+        <summary>Can I change the course after starting?</summary>
+        <p>Yes. Ask your agent to skip, reorder or add topics, or edit the course files directly. When als notices a missing prerequisite, it adds a bridge topic for it.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="border-bottom:0;padding-bottom:64px">
+  <div class="wrap">
+    <div class="support">
+      <div>
+        <h2>Built in the open</h2>
+        <p>If als helped something finally click, a star helps other people find it. Sponsorship keeps it maintained.</p>
+      </div>
+      <div class="support-actions">
+        <a class="btn" href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">Star on GitHub</a>
+        <a class="btn" href="https://github.com/sponsors/alph-a07" target="_blank" rel="noopener">Sponsor</a>
+        <a class="btn" href="https://buymeacoffee.com/itsjeel01" target="_blank" rel="noopener">Buy me a coffee</a>
       </div>
     </div>
   </div>
 </section>
 
-</div>
 </main>
 
-<!-- FOOTER -->
-<footer class="w-full bg-surface-container border-t-[3px] border-primary pt-12 pb-8">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b-2 border-primary/20">
-      
-      <div class="md:col-span-5 flex flex-col gap-4">
-        <div class="flex items-center gap-3">
-          <img src="assets/logo.svg" class="w-8 h-8 shrink-0" alt="" aria-hidden="true"/>
-          <span class="font-headline font-bold uppercase tracking-wider text-base text-on-surface">Agentic Learning Studio (als)</span>
-        </div>
-        <p class="font-body text-xs sm:text-sm text-on-surface-variant leading-relaxed max-w-sm">
-          Form follows function. The stateful, repo-native learning studio for AI coding agents—supporting BYOC learning, interactive lessons, and durable progress.
-        </p>
-        <div class="flex flex-wrap items-center gap-2 pt-1 font-mono text-[11px]">
-          <span class="px-2 py-0.5 bg-surface-container-lowest border border-primary font-bold text-on-surface">v5.0 ALS SPEC</span>
-          <span class="px-2 py-0.5 bg-secondary text-white font-bold">100% LOCAL-FIRST</span>
-          <span class="px-2 py-0.5 bg-primary-container text-neutral-900 font-bold border border-primary">ZERO-CLOUD</span>
-        </div>
-      </div>
-
-      <div class="md:col-span-4 flex flex-col gap-3">
-        <span class="font-headline font-bold text-xs uppercase tracking-widest text-secondary">Navigation &amp; Features</span>
-        <ul class="flex flex-col gap-2 font-headline text-xs font-semibold uppercase text-on-surface-variant">
-          <li><a class="hover:text-tertiary transition-colors" href="index.html">Product Home</a></li>
-          <li><a class="hover:text-tertiary transition-colors" href="#dashboard">Interactive Dashboard</a></li>
-          <li><a class="hover:text-tertiary transition-colors" href="#features">Features &amp; Simulators</a></li>
-          <li><a class="hover:text-tertiary transition-colors" href="#install">Quickstart Installer</a></li>
-        </ul>
-      </div>
-
-      <div class="md:col-span-3 flex flex-col gap-3">
-        <span class="font-headline font-bold text-xs uppercase tracking-widest text-primary-fixed-dim">Open Source</span>
-        <ul class="flex flex-col gap-2 font-headline text-xs font-semibold uppercase text-on-surface-variant">
-          <li><a class="hover:text-tertiary transition-colors flex items-center gap-1.5" href="https://github.com/alph-a07/system-design-studio" target="_blank" rel="noopener"><span class="material-symbols-outlined text-sm">code</span><span>GitHub Repo</span></a></li>
-          <li><a class="hover:text-amber-500 transition-colors flex items-center gap-1.5" href="https://github.com/alph-a07/system-design-studio" target="_blank" rel="noopener"><span class="material-symbols-outlined text-amber-500 text-sm leading-none">star</span><span>Star on GitHub</span></a></li>
-          <li><a class="hover:text-secondary transition-colors flex items-center gap-1.5" href="https://github.com/sponsors/alph-a07" target="_blank" rel="noopener"><span class="material-symbols-outlined text-pink-600 text-sm leading-none">favorite</span><span>Sponsor</span></a></li>
-          <li><a class="hover:text-tertiary transition-colors flex items-center gap-1.5" href="https://github.com/alph-a07/system-design-studio/blob/main/LICENSE" target="_blank" rel="noopener"><span class="material-symbols-outlined text-sm">balance</span><span>MIT License</span></a></li>
-        </ul>
-      </div>
-
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand"><img src="assets/logo.svg" alt="" width="28" height="28"/>Agentic Learning Studio</div>
+      <p style="margin-top:10px">MIT licensed. Local-first. No telemetry.</p>
     </div>
-
-    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-on-surface-variant">
-      <div>&copy; 2026 AGENTIC LEARNING STUDIO (ALS) &bull; LOCAL-FIRST ARCHITECTURE &bull; ZERO TELEMETRY.</div>
-      <div class="text-[11px] uppercase tracking-wider text-on-surface-variant">BAUHAUS NEO-BRUTALIST DESIGN PHILOSOPHY</div>
-    </div>
+    <nav aria-label="Footer">
+      <a href="courses.html">Courses</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/issues" target="_blank" rel="noopener">Report an issue</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+    </nav>
   </div>
 </footer>
 
-<script>
-  function switchOsInstall(os) {
-    const unixBtn = document.getElementById('tab-os-unix');
-    const winBtn = document.getElementById('tab-os-win');
-    const cmdPrompt = document.getElementById('hero-cmd-prompt');
-    const quickCmd = document.getElementById('hero-quick-cmd');
-    if (os === 'win') {
-      if (unixBtn) { unixBtn.className = 'px-2.5 py-1 text-xs font-mono font-bold uppercase border border-primary bg-surface-container-low text-on-surface hover:bg-surface-container-high transition-all'; }
-      if (winBtn) { winBtn.className = 'px-2.5 py-1 text-xs font-mono font-bold uppercase border border-primary bg-primary text-white shadow-[2px_2px_0px_#1a1a1a] transition-all'; }
-      if (cmdPrompt) cmdPrompt.textContent = '>';
-      if (quickCmd) quickCmd.textContent = 'irm https://raw.githubusercontent.com/alph-a07/system-design-studio/main/install.ps1 | iex';
-    } else {
-      if (unixBtn) { unixBtn.className = 'px-2.5 py-1 text-xs font-mono font-bold uppercase border border-primary bg-primary text-white shadow-[2px_2px_0px_#1a1a1a] transition-all'; }
-      if (winBtn) { winBtn.className = 'px-2.5 py-1 text-xs font-mono font-bold uppercase border border-primary bg-surface-container-low text-on-surface hover:bg-surface-container-high transition-all'; }
-      if (cmdPrompt) cmdPrompt.textContent = '$';
-      if (quickCmd) quickCmd.textContent = 'curl -fsSL https://raw.githubusercontent.com/alph-a07/system-design-studio/main/install.sh | bash';
-    }
-  }
-
-  function copyHeroSnippet(btn) {
-    const quickCmd = document.getElementById('hero-quick-cmd');
-    const text = quickCmd ? quickCmd.textContent : 'curl -fsSL https://raw.githubusercontent.com/alph-a07/system-design-studio/main/install.sh | bash';
-    copySnippetText(btn, text);
-  }
-
-  function toggleDarkMode() {
-    const isDark = document.documentElement.classList.toggle('dark');
-    localStorage.setItem('theme', isDark ? 'dark' : 'light');
-  }
-
-  function copySnippetText(btn, text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => {
-        showCopied(btn);
-      }).catch(() => fallbackCopy(text, btn));
-    } else {
-      fallbackCopy(text, btn);
-    }
-  }
-
-  function fallbackCopy(text, btn) {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.left = '-9999px';
-    document.body.appendChild(ta);
-    ta.select();
-    try {
-      document.execCommand('copy');
-      showCopied(btn);
-    } catch (e) {}
-    document.body.removeChild(ta);
-  }
-
-  function showCopied(btn) {
-    const original = btn.innerHTML;
-    btn.innerHTML = `<span class="material-symbols-outlined text-sm" style="color:#10b981;">check</span><span style="color:#10b981;">Copied!</span>`;
-    setTimeout(() => { btn.innerHTML = original; }, 2000);
-  }
-</script>
+<script src="site.js"></script>
 </body>
 </html>

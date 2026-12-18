@@ -2,12 +2,12 @@
 
 ## Overview
 
-In the System Design Studio, external drawing boards (such as tldraw or Excalidraw) and external documentation systems (such as Notion) are **not used**. 
+In Agentic Learning Studio, external drawing boards (such as tldraw or Excalidraw) and external documentation systems (such as Notion) are **not used**.
 
 Instead, **interactive, beautifully crafted HTML artifacts** serve as the exclusive visual and pedagogical delivery medium for new topics:
 - **Strictly Artifact-First on Topic Entry**: The entire lesson, foundation, and simulator live in the artifact. The in-chat response is merely a concise 5–10 line delivery bridge.
 - **Inline Follow-up Discussions**: Subsequent exploration, Q&A, and reality check evaluations happen directly in the chat.
-- **5 Selectable Visual Styles**: Customizable through `.system-design/settings.json`.
+- **5 Selectable Visual Styles**: Customizable through `.learning-studio/settings.json`.
 
 Every substantive topic is delivered as a self-contained, modern HTML artifact featuring:
 - Causal, narrative storytelling (no flat bullet points).
@@ -23,13 +23,13 @@ Every substantive topic is delivered as a self-contained, modern HTML artifact f
 
 Every topic artifact is saved in two locations:
 1. **Conversation Artifact Directory**: `<appDataDir>/brain/<conversation-id>/<topic-slug>.html` (renders in the host environment's side pane with `UserFacing: true`).
-2. **Project Learning Instance**: Saved to the path configured in `.system-design/settings.json` under `paths.lessonsDir` (defaults to `.system-design/lessons/<topic-slug>.html`, committed to git as part of the learner's personal repository).
+2. **Project Learning Instance**: Saved to the path configured in `.learning-studio/settings.json` under `paths.lessonsDir` (defaults to `.learning-studio/lessons/<topic-slug>.html`, committed to git as part of the learner's personal repository).
 
 ---
 
 ## 2. The 5 Visual Theme Variants
 
-Artifact styling is driven by `.system-design/settings.json`. The renderer injects corresponding `:root` CSS variables and classes:
+Artifact styling is driven by `.learning-studio/settings.json`. The renderer injects corresponding `:root` CSS variables and classes:
 
 ### 1. `slate-clean` (Modern Slate / Dark Tech) — *Default*
 - **Aesthetic**: Modern developer IDE & cloud console.
@@ -85,7 +85,7 @@ Artifact styling is driven by `.system-design/settings.json`. The renderer injec
 
 ## 3. Configuration via `settings.json`
 
-The active style is controlled by `.system-design/settings.json`:
+The active style is controlled by `.learning-studio/settings.json`:
 ```json
 {
   "$schemaVersion": "2.0",

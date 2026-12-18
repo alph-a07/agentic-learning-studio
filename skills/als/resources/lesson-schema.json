@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "SystemDesignLessonPayload",
-  "description": "Canonical schema for System Design Studio structured lesson payloads. Supports both Semantic Component Node ASTs and legacy section payloads.",
+  "description": "Canonical schema for Agentic Learning Studio structured lesson payloads. Supports both Semantic Component Node ASTs and legacy section payloads.",
   "anyOf": [
     {
       "title": "LessonASTDocument",

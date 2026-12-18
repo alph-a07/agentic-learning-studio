@@ -2,7 +2,7 @@
 
 ## Overview
 
-The **Context Manifest** is the canonical, portable, machine-readable data model representing the active state of a system-design learning instance. It is stored locally at `.system-design/manifest.json`.
+The **Context Manifest** is the canonical, portable, machine-readable data model representing the active state of a system-design learning instance. It is stored locally at `.learning-studio/manifest.json`.
 
 **The studio relies on zero external services.** There are no Notion databases or third-party drawing boards. The entire shared context consists exclusively of:
 1. **The Curriculum** (`CURRICULUM.md` / `manifest.json`): The 50-cluster roadmap and topic hierarchy.
@@ -24,7 +24,7 @@ The **Context Manifest** is the canonical, portable, machine-readable data model
   "curriculum": {
     "id": "curriculum.<id>",
     "title": "string",
-    "sourceRef": ".system-design/CURRICULUM.md",
+    "sourceRef": ".learning-studio/CURRICULUM.md",
     "activeClusterId": "cluster.<id>",
     "activeTopicId": "topic.<id>",
     "clusters": [

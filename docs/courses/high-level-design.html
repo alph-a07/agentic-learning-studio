@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>High-Level Design curriculum · Agentic Learning Studio</title>
+<meta name="description" content="High-Level Design: 147 topics in 2 stages. Scaling, partitioning, replication, consensus, storage, caching, messaging and 20+ classic case studies."/>
+<link rel="canonical" href="https://alph-a07.github.io/agentic-learning-studio/courses/high-level-design.html"/>
+<meta name="robots" content="index, follow"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="High-Level Design curriculum · Agentic Learning Studio"/>
+<meta property="og:description" content="High-Level Design: 147 topics in 2 stages. Scaling, partitioning, replication, consensus, storage, caching, messaging and 20+ classic case studies."/>
+<meta property="og:url" content="https://alph-a07.github.io/agentic-learning-studio/courses/high-level-design.html"/>
+<meta property="og:image" content="https://alph-a07.github.io/agentic-learning-studio/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="theme-color" content="#f6f2ea"/>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"/>
+<link rel="alternate icon" href="../favicon.ico" type="image/x-icon"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../styles.css"/>
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search).get('theme');
+    var stored = localStorage.getItem('theme');
+    var dark = p ? p === 'dark' : stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', dark);
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#syllabus">Skip to the curriculum</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Agentic Learning Studio home">
+      <img src="../assets/logo.svg" alt="" width="32" height="32"/>
+      <span>Agentic Learning Studio</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html#how-it-works">How it works</a>
+      <a href="../index.html#features">Features</a>
+      <a href="../courses.html">Courses</a>
+      <a href="../index.html#install">Install</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <button class="icon-btn" type="button" onclick="toggleDarkMode()" aria-label="Switch light or dark theme" title="Theme (contrast)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" onclick="toggleMenu(this)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" data-open="false" onclick="closeMenu()">
+    <a href="../index.html#how-it-works">How it works</a>
+    <a href="../index.html#features">Features</a>
+    <a href="../courses.html">Courses</a>
+    <a href="../index.html#install">Install</a>
+    <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="page-head course-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../courses.html">Courses</a><span aria-hidden="true">/</span><a href="../courses.html?category=software-engineering">Software engineering</a></nav>
+      <h1>High-Level Design</h1>
+      <p class="meta course-meta"><span><b>147</b> topics</span><span>Advanced</span><span>2 stages</span></p>
+      <p class="lead">Scaling, partitioning, replication, consensus, storage, caching, messaging and 20+ classic case studies.</p>
+      <div class="cmd course-cmd"><code>als init --starter high-level-design</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start High-Level Design">Copy</button></div>
+      <p class="course-note">Run it in an empty folder, then open your coding agent there and type <code>/als-teach</code>. You can reorder, drop or add topics before you start.</p>
+    </div>
+  </section>
+
+  <section class="course-overview">
+    <div class="wrap overview-grid">
+          <div class="overview-block"><h2>Who it is for</h2><p>Engineers preparing for HLD interviews or designing services that have to scale</p></div>
+          <div class="overview-block"><h2>By the end you can</h2><ul><li>Scale a service with load balancing, partitioning and replication, and say what each costs</li><li>Choose consistency, coordination and storage strategies and defend the trade-off</li><li>Design feeds, chat, video, payments and other classic systems end to end with failure modes</li><li>Narrate a design under interview time pressure and write the decision record afterwards</li></ul></div>
+          <div class="overview-block"><h2>Before you start</h2><ul><li>System Design Fundamentals, or working knowledge of APIs, databases, caching and queues</li></ul></div>
+          <div class="overview-block overview-wide related-courses"><h2>Part of</h2><ul><li><a href="system-design.html">the full System Design course</a> <span>354 topics</span></li></ul><p>Every stage here comes from the full course, so your progress carries the same topic names.</p></div>
+    </div>
+  </section>
+
+  <section class="syllabus" id="syllabus">
+    <div class="wrap syllabus-grid">
+      <aside class="stage-nav" aria-label="Stages">
+        <h2>Stages</h2>
+        <ol>
+            <li><a href="#stage-1">High-Level Design<span>134</span></a></li>
+            <li><a href="#stage-2">Applying It: Reviews, Decisions &amp; the Practice Loop<span>13</span></a></li>
+        </ol>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="toggleTopicDetails(this)" aria-pressed="false">Show what each topic covers</button>
+      </aside>
+      <div class="stages">
+        <section class="stage" id="stage-1" aria-labelledby="stage-1-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 1 · 134 topics</span>
+            <h2 id="stage-1-title">High-Level Design</h2>
+            <p>Scaling, data, consistency, messaging, reliability, then case studies. Each case study is only a test of the clusters before it — never learn a design by memorizing its diagram.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">2.1</span>Scalability Fundamentals &amp; Load Balancing<small>8 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Vertical vs horizontal scaling</span></summary><p>Limits, cost, failure domains</p></details></li>
+                <li><details><summary><span>Stateless services</span></summary><p>Why externalizing session/state enables horizontal scale</p></details></li>
+                <li><details><summary><span>Load balancer L4 vs L7</span></summary><p>What each can see and route on; TLS termination</p></details></li>
+                <li><details><summary><span>Algorithms</span></summary><p>Round robin, least connections, consistent hash, power of two choices</p></details></li>
+                <li><div class="topic-plain"><span>Health checks, connection draining, sticky sessions and why they hurt</span></div></li>
+                <li><div class="topic-plain"><span>Autoscaling signals, lag, thrash and warm-up</span></div></li>
+                <li><details><summary><span>Single points of failure</span></summary><p>Finding them in any diagram</p></details></li>
+                <li><details><summary><span>Bottleneck analysis</span></summary><p>CPU, memory, I/O, network, locks, downstream</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.2</span>Data Partitioning &amp; Consistent Hashing<small>8 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Why partition</span></summary><p>Data size and write throughput exceed one node</p></details></li>
+                <li><details><summary><span>Range vs hash vs directory-based partitioning</span></summary><p>Scans vs even spread</p></details></li>
+                <li><details><summary><span>Consistent hashing and virtual nodes</span></summary><p>Why mod N reshuffles everything and this doesn&#x27;t</p></details></li>
+                <li><details><summary><span>Hot keys and hot partitions</span></summary><p>Celebrity problem, key salting, splitting hot shards</p></details></li>
+                <li><details><summary><span>Rebalancing strategies</span></summary><p>Fixed partition counts, dynamic splitting, avoiding stampedes</p></details></li>
+                <li><details><summary><span>Secondary indexes in sharded stores</span></summary><p>Local (scatter-gather) vs global (write amplification)</p></details></li>
+                <li><details><summary><span>Cross-shard queries and transactions</span></summary><p>Cost, and avoidance through data modeling</p></details></li>
+                <li><details><summary><span>Choosing a shard key</span></summary><p>Cardinality, distribution, access pattern</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.3</span>Replication, Consistency Models &amp; CAP/PACELC<small>8 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Leader-follower, multi-leader, leaderless</span></summary><p>Failure and conflict behavior of each</p></details></li>
+                <li><details><summary><span>Sync vs async replication</span></summary><p>Durability vs latency; failover data loss</p></details></li>
+                <li><details><summary><span>Replication-lag anomalies</span></summary><p>Read-your-writes, monotonic reads, consistent prefix</p></details></li>
+                <li><details><summary><span>Quorums (W+R&gt;N)</span></summary><p>What they guarantee, and what they don&#x27;t (sloppy quorums, hinted handoff)</p></details></li>
+                <li><details><summary><span>Conflict resolution</span></summary><p>LWW pitfalls, version vectors, CRDTs at concept level</p></details></li>
+                <li><details><summary><span>Consistency spectrum</span></summary><p>Linearizable, sequential, causal, eventual</p></details></li>
+                <li><details><summary><span>CAP</span></summary><p>What it actually says (about partitions); PACELC for the normal-case tradeoff</p></details></li>
+                <li><div class="topic-plain"><span>Split brain, failover and fencing</span></div></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.4</span>Distributed Coordination &amp; Transactions<small>8 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Why distributed transactions are hard</span></summary><p>Partial failure and no global clock</p></details></li>
+                <li><details><summary><span>2PC</span></summary><p>Protocol, blocking on coordinator failure, why it&#x27;s rare at scale</p></details></li>
+                <li><details><summary><span>Saga</span></summary><p>Choreography vs orchestration, compensating actions, what isn&#x27;t compensable</p></details></li>
+                <li><details><summary><span>Outbox plus idempotent consumers</span></summary><p>Reliable event publishing without 2PC</p></details></li>
+                <li><div class="topic-plain"><span>Idempotency keys end to end; deduplication windows</span></div></li>
+                <li><details><summary><span>Distributed locks</span></summary><p>Leases and fencing tokens; why a Redis lock alone is unsafe without fencing</p></details></li>
+                <li><details><summary><span>Leader election and consensus at concept level</span></summary><p>Raft terms, log replication, majorities</p></details></li>
+                <li><details><summary><span>Time</span></summary><p>Clock drift, Lamport/vector clocks, why wall clocks can&#x27;t order events</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.5</span>Storage Engines &amp; Choosing the Right Database<small>8 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>B-tree vs LSM in practice</span></summary><p>Write amplification, read amplification, compaction pain</p></details></li>
+                <li><details><summary><span>Row vs columnar</span></summary><p>OLTP vs OLAP access patterns</p></details></li>
+                <li><details><summary><span>Key-value, document, wide-column, relational, graph, time-series, search</span></summary><p>What each is for</p></details></li>
+                <li><div class="topic-plain"><span>Query-first modeling (DynamoDB/Cassandra) vs entity-first modeling (relational)</span></div></li>
+                <li><details><summary><span>Polyglot persistence</span></summary><p>Its cost; source of truth vs derived stores</p></details></li>
+                <li><details><summary><span>Blob/object storage</span></summary><p>When files don&#x27;t belong in a database</p></details></li>
+                <li><div class="topic-plain"><span>Choosing by consistency need, query shapes, scale, ops cost, team skill</span></div></li>
+                <li><details><summary><span>Schema evolution at scale</span></summary><p>Expand/contract migrations</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.6</span>Caching at Scale &amp; CDNs<small>8 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Distributed cache topology</span></summary><p>Client-side sharding, proxy, cluster; consistent hashing again</p></details></li>
+                <li><details><summary><span>Hot keys, big keys and cache avalanche (mass expiry)</span></summary><p>Mitigations</p></details></li>
+                <li><details><summary><span>Multi-layer caching</span></summary><p>Client, CDN, gateway, app, DB — and invalidation across layers</p></details></li>
+                <li><details><summary><span>Write patterns at scale</span></summary><p>Write-behind batching and its durability window</p></details></li>
+                <li><details><summary><span>Redis structures as design tools</span></summary><p>Sorted sets, HyperLogLog, streams, bitmaps</p></details></li>
+                <li><details><summary><span>Cache/DB consistency</span></summary><p>Double-write races, delete-after-write, CDC-based invalidation</p></details></li>
+                <li><details><summary><span>CDN</span></summary><p>Push vs pull, cache-key design, signed URLs, edge compute</p></details></li>
+                <li><details><summary><span>Capacity planning</span></summary><p>Hit-ratio math and working-set size</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.7</span>Messaging, Streaming &amp; Event-Driven Design<small>8 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Kafka model</span></summary><p>Topic, partition, offset, consumer group, retention, log compaction</p></details></li>
+                <li><details><summary><span>Ordering</span></summary><p>Per partition only; key choice determines order and hot partitions</p></details></li>
+                <li><details><summary><span>Delivery semantics</span></summary><p>Acks, idempotent producer, transactions, consumer commit strategies</p></details></li>
+                <li><div class="topic-plain"><span>Consumer lag, rebalancing, poison messages, replay</span></div></li>
+                <li><details><summary><span>Event sourcing</span></summary><p>The log as truth, projections, snapshots; its costs and when it&#x27;s wrong</p></details></li>
+                <li><details><summary><span>CQRS</span></summary><p>Separate read/write models, consistency lag, when it&#x27;s overkill</p></details></li>
+                <li><details><summary><span>Change data capture</span></summary><p>Keeping derived stores in sync from a DB log</p></details></li>
+                <li><div class="topic-plain"><span>Stream vs batch processing; windowing and late data at concept level</span></div></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.8</span>Reliability Patterns &amp; Failure Handling<small>8 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Timeouts everywhere</span></summary><p>And budgets that shrink down the call chain (deadline propagation)</p></details></li>
+                <li><details><summary><span>Retries</span></summary><p>Exponential backoff with jitter, retry budgets, amplification across layers</p></details></li>
+                <li><details><summary><span>Circuit breaker</span></summary><p>Closed/open/half-open, and how it differs from just timing out</p></details></li>
+                <li><details><summary><span>Bulkheads</span></summary><p>Isolating resources per dependency</p></details></li>
+                <li><details><summary><span>Load shedding and rate limiting</span></summary><p>Refuse early, prioritize</p></details></li>
+                <li><div class="topic-plain"><span>Backpressure propagation vs unbounded queues</span></div></li>
+                <li><details><summary><span>Graceful degradation</span></summary><p>Fallbacks, stale reads, kill switches</p></details></li>
+                <li><div class="topic-plain"><span>Hedged requests and request coalescing; why retries require idempotency</span></div></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.9</span>Observability, Deployment &amp; Operations<small>8 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Metrics, logs, traces</span></summary><p>Which question each answers; RED and USE methods</p></details></li>
+                <li><details><summary><span>Distributed tracing</span></summary><p>Context propagation, sampling tradeoffs</p></details></li>
+                <li><div class="topic-plain"><span>SLOs and error budgets as the brake on release pace</span></div></li>
+                <li><div class="topic-plain"><span>Alerting on symptoms, not causes; avoiding alert fatigue</span></div></li>
+                <li><details><summary><span>Deployment</span></summary><p>Rolling, blue-green, canary, feature flags; rollback and DB-migration compatibility</p></details></li>
+                <li><details><summary><span>Zero-downtime schema migrations</span></summary><p>Expand/contract</p></details></li>
+                <li><div class="topic-plain"><span>Capacity planning, load testing, chaos testing (concept)</span></div></li>
+                <li><details><summary><span>Disaster recovery</span></summary><p>RPO/RTO, restore-tested backups, multi-AZ vs multi-region</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.10</span>Security &amp; Identity in System Design<small>8 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>AuthN vs AuthZ</span></summary><p>RBAC, ABAC, resource-level checks; where enforcement lives</p></details></li>
+                <li><details><summary><span>OAuth2 and OIDC</span></summary><p>Authorization code + PKCE, why implicit is dead, scopes, refresh-token rotation</p></details></li>
+                <li><details><summary><span>Sessions vs JWTs</span></summary><p>The revocation problem, short-lived access plus refresh, client storage</p></details></li>
+                <li><details><summary><span>Service-to-service auth</span></summary><p>MTLS, signed tokens, least privilege</p></details></li>
+                <li><div class="topic-plain"><span>Encryption in transit and at rest; key management; secrets handling</span></div></li>
+                <li><details><summary><span>Abuse defenses</span></summary><p>Rate limiting, bot detection, replay protection, input validation</p></details></li>
+                <li><details><summary><span>Multi-tenancy isolation</span></summary><p>Row-level, schema, database per tenant</p></details></li>
+                <li><details><summary><span>Privacy design inputs</span></summary><p>PII minimization, retention, audit logs</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.11</span>Architecture Styles &amp; Service Boundaries<small>8 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Monolith vs modular monolith vs microservices</span></summary><p>What actually gets better and worse</p></details></li>
+                <li><div class="topic-plain"><span>Service boundaries by data ownership and change cadence (Conway&#x27;s law)</span></div></li>
+                <li><details><summary><span>API gateway, BFF, service mesh</span></summary><p>Responsibilities and cost</p></details></li>
+                <li><details><summary><span>Sync (REST/gRPC) vs async (events) between services</span></summary><p>Coupling and failure behavior</p></details></li>
+                <li><div class="topic-plain"><span>Shared-database anti-pattern; contract and schema ownership</span></div></li>
+                <li><details><summary><span>Serverless</span></summary><p>Cold starts, limits, state, cost model</p></details></li>
+                <li><div class="topic-plain"><span>The distributed-monolith smell</span></div></li>
+                <li><details><summary><span>Evolution paths</span></summary><p>Strangler fig, extracting a service</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.12</span>Specialized Building Blocks: Search, Geo, Media &amp; Probabilistic Structures<small>8 topics</small></h3>
+              <ol class="topics">
+                <li><div class="topic-plain"><span>Inverted index, tokenization, ranking basics (TF-IDF/BM25), indexing-pipeline lag</span></div></li>
+                <li><details><summary><span>Geospatial</span></summary><p>Geohash, quadtree, S2/H3; nearby-search tradeoffs</p></details></li>
+                <li><div class="topic-plain"><span>Blob storage, chunked and resumable uploads, deduplication, content addressing</span></div></li>
+                <li><details><summary><span>Video</span></summary><p>Transcoding ladder, HLS/DASH adaptive bitrate, CDN delivery</p></details></li>
+                <li><details><summary><span>Bloom filter, HyperLogLog, Count-Min Sketch</span></summary><p>What each answers and how it errs</p></details></li>
+                <li><details><summary><span>Time-series storage</span></summary><p>Downsampling, retention, high-cardinality dangers</p></details></li>
+                <li><details><summary><span>Batch processing basics</span></summary><p>The MapReduce idea, when batch beats streaming</p></details></li>
+                <li><details><summary><span>Unique ID generation</span></summary><p>UUID, Snowflake, ticket servers; ordering and clock issues</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.13</span>Real-Time Systems: Fan-out, Presence &amp; Delivery<small>8 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>WebSocket gateway</span></summary><p>Connection state, scaling stateful connections, routing a message to the right gateway</p></details></li>
+                <li><details><summary><span>Pub/sub backbone between gateways (Redis pub/sub, Kafka, NATS)</span></summary><p>Tradeoffs</p></details></li>
+                <li><details><summary><span>Fan-out on write vs on read vs hybrid</span></summary><p>The celebrity problem</p></details></li>
+                <li><details><summary><span>Presence and typing indicators</span></summary><p>Heartbeat, TTL, accuracy vs cost</p></details></li>
+                <li><details><summary><span>Delivery guarantees</span></summary><p>Acks, per-conversation ordering, dedupe, offline queue</p></details></li>
+                <li><details><summary><span>Push notification path</span></summary><p>APNs/FCM, collapse keys, best-effort delivery</p></details></li>
+                <li><div class="topic-plain"><span>Reconnection storms and thundering herds after an outage</span></div></li>
+                <li><div class="topic-plain"><span>Per-connection rate limits and quotas</span></div></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.14</span>HLD Case Studies I: Foundations (URL Shortener, Pastebin, ID Generator, Distributed Rate Limiter, KV Store)<small>6 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>URL shortener</span></summary><p>Key generation (counter/base62 vs hash vs pre-generated), redirect latency, async analytics, expiry, abuse</p></details></li>
+                <li><details><summary><span>Pastebin</span></summary><p>Blob storage, metadata DB, TTL cleanup, CDN</p></details></li>
+                <li><details><summary><span>Distributed unique ID generator</span></summary><p>Snowflake layout, clock-skew handling</p></details></li>
+                <li><details><summary><span>Distributed rate limiter</span></summary><p>Central Redis counter vs local approximations; atomic Lua; fail-open vs fail-closed</p></details></li>
+                <li><details><summary><span>Distributed KV store</span></summary><p>Partitioning, replication, quorums, hinted handoff, anti-entropy (Dynamo-style)</p></details></li>
+                <li><div class="topic-plain"><span>The reusable pattern: requirements, API, data, scaling, failure modes</span></div></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.15</span>HLD Case Studies II: Feeds, Notifications, Chat &amp; Typeahead<small>6 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>News feed</span></summary><p>Fan-out on write vs read vs hybrid, ranking, pagination, cache design</p></details></li>
+                <li><details><summary><span>Notification service</span></summary><p>Multi-channel, templating, preferences, dedupe, throttling, retry</p></details></li>
+                <li><details><summary><span>Chat (1:1 and group)</span></summary><p>Message storage model, ordering, receipts, media, multi-device sync</p></details></li>
+                <li><details><summary><span>Typeahead</span></summary><p>Trie vs prefix index, top-K precomputation, freshness, caching</p></details></li>
+                <li><details><summary><span>Social graph storage</span></summary><p>Adjacency lists, follower counts, celebrity handling</p></details></li>
+                <li><details><summary><span>Metrics that matter</span></summary><p>Fan-out latency, feed staleness, delivery success</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.16</span>HLD Case Studies III: Media &amp; Sync (Video, File Sync, Crawler, Search)<small>5 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Video platform</span></summary><p>Upload, transcode pipeline, storage tiers, CDN, adaptive streaming, view counts at scale</p></details></li>
+                <li><details><summary><span>File sync</span></summary><p>Chunking, content-hash dedupe, delta sync, metadata service, conflicts, change notification</p></details></li>
+                <li><details><summary><span>Web crawler</span></summary><p>URL frontier, politeness, dedupe (URL and content hash), robots rules, crawler traps</p></details></li>
+                <li><details><summary><span>Search engine</span></summary><p>Crawl, index, rank, serve; index sharding; freshness</p></details></li>
+                <li><details><summary><span>Cost modeling</span></summary><p>Storage and egress dominate</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.17</span>HLD Case Studies IV: Marketplace &amp; Money (Ride Matching, Payments, Flash Sales, Schedulers, Metrics)<small>6 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Ride matching</span></summary><p>Location ingestion, geo index, matching, ETA, surge</p></details></li>
+                <li><details><summary><span>Payments/wallet</span></summary><p>Double-entry ledger, idempotency, reconciliation, PSP integration, state machine; never lose or duplicate money</p></details></li>
+                <li><details><summary><span>Ticketing / flash sale</span></summary><p>Inventory contention, queue-based admission, holds, fairness, bot control</p></details></li>
+                <li><details><summary><span>Distributed job scheduler</span></summary><p>Time wheel or DB polling, at-least-once, leases, retries, exactly-once effect</p></details></li>
+                <li><details><summary><span>Metrics/monitoring system</span></summary><p>Ingestion, TSDB, downsampling, alert evaluation, high cardinality</p></details></li>
+                <li><div class="topic-plain"><span>Reconciliation as a first-class design element</span></div></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.18</span>HLD Interview Execution &amp; Tradeoff Narration<small>7 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Framework</span></summary><p>Requirements (functional/non-functional), estimates, API, data model, high-level design, deep dives, bottlenecks and tradeoffs</p></details></li>
+                <li><details><summary><span>Driving the conversation</span></summary><p>Propose, check in, go deep where the interviewer pulls</p></details></li>
+                <li><div class="topic-plain"><span>Choosing two deep dives and justifying them</span></div></li>
+                <li><details><summary><span>Tradeoff language</span></summary><p>&#x27;X over Y because constraint Z; it costs W&#x27;</p></details></li>
+                <li><details><summary><span>Common pitfalls</span></summary><p>Buzzword dumping, skipping estimation, no failure modes, over-engineering v1</p></details></li>
+                <li><div class="topic-plain"><span>Evolving a design when requirements change mid-session</span></div></li>
+                <li><div class="topic-plain"><span>Time budgeting for 45- and 60-minute sessions</span></div></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-2" aria-labelledby="stage-2-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 2 · 13 topics</span>
+            <h2 id="stage-2-title">Applying It: Reviews, Decisions &amp; the Practice Loop</h2>
+            <p>What turns knowledge into the ability to hold your own in a design discussion. Start the practice loop (4.2) as soon as Tier 1 starts — it runs alongside everything.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">4.1</span>Tradeoff Articulation, ADRs &amp; Design Reviews at Work<small>7 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Decision records</span></summary><p>Context, options, decision, consequences, revisit triggers</p></details></li>
+                <li><div class="topic-plain"><span>Naming constraints and non-goals up front</span></div></li>
+                <li><details><summary><span>Quantifying tradeoffs</span></summary><p>Latency, cost, complexity, team skill, reversibility</p></details></li>
+                <li><div class="topic-plain"><span>Reversible vs irreversible decisions (two-way vs one-way doors)</span></div></li>
+                <li><details><summary><span>Reviewing other people&#x27;s designs</span></summary><p>Questions on failure modes, scale limits, migration path, ownership</p></details></li>
+                <li><details><summary><span>Presenting to different audiences</span></summary><p>Engineers, PMs, leadership</p></details></li>
+                <li><div class="topic-plain"><span>Avoiding resume-driven design; the simplest thing that works, plus the trigger to evolve</span></div></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.2</span>Practice Loop, Spaced Review &amp; Gap Tracking<small>6 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Weekly cadence</span></summary><p>One LLD, one HLD, one mobile design, timed</p></details></li>
+                <li><details><summary><span>Divergence log</span></summary><p>Compare to references and record where your reasoning differed and why</p></details></li>
+                <li><details><summary><span>Spaced re-design</span></summary><p>Redo a past problem cold after 2–4 weeks</p></details></li>
+                <li><details><summary><span>Teach-back</span></summary><p>Explain a cluster to someone, or write it as a short doc</p></details></li>
+                <li><div class="topic-plain"><span>Reading real postmortems and engineering blogs; extract the design lesson</span></div></li>
+                <li><details><summary><span>Gap triage</span></summary><p>Map recurring misses back to the cluster that owns them</p></details></li>
+              </ol>
+            </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" style="border-top:2px solid var(--line)">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand"><img src="../assets/logo.svg" alt="" width="28" height="28"/>Agentic Learning Studio</div>
+      <p style="margin-top:10px">MIT licensed. Local-first. No telemetry.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#install">Install</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/issues" target="_blank" rel="noopener">Report an issue</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

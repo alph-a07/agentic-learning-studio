@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Mobile System Design curriculum · Agentic Learning Studio</title>
+<meta name="description" content="Mobile System Design: 89 topics in 2 stages. Offline-first data, sync and conflict resolution, networking, feeds, media and push for apps at scale."/>
+<link rel="canonical" href="https://alph-a07.github.io/agentic-learning-studio/courses/mobile-system-design.html"/>
+<meta name="robots" content="index, follow"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Mobile System Design curriculum · Agentic Learning Studio"/>
+<meta property="og:description" content="Mobile System Design: 89 topics in 2 stages. Offline-first data, sync and conflict resolution, networking, feeds, media and push for apps at scale."/>
+<meta property="og:url" content="https://alph-a07.github.io/agentic-learning-studio/courses/mobile-system-design.html"/>
+<meta property="og:image" content="https://alph-a07.github.io/agentic-learning-studio/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="theme-color" content="#f6f2ea"/>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"/>
+<link rel="alternate icon" href="../favicon.ico" type="image/x-icon"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../styles.css"/>
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search).get('theme');
+    var stored = localStorage.getItem('theme');
+    var dark = p ? p === 'dark' : stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', dark);
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#syllabus">Skip to the curriculum</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Agentic Learning Studio home">
+      <img src="../assets/logo.svg" alt="" width="32" height="32"/>
+      <span>Agentic Learning Studio</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html#how-it-works">How it works</a>
+      <a href="../index.html#features">Features</a>
+      <a href="../courses.html">Courses</a>
+      <a href="../index.html#install">Install</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <button class="icon-btn" type="button" onclick="toggleDarkMode()" aria-label="Switch light or dark theme" title="Theme (contrast)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" onclick="toggleMenu(this)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" data-open="false" onclick="closeMenu()">
+    <a href="../index.html#how-it-works">How it works</a>
+    <a href="../index.html#features">Features</a>
+    <a href="../courses.html">Courses</a>
+    <a href="../index.html#install">Install</a>
+    <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="page-head course-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../courses.html">Courses</a><span aria-hidden="true">/</span><a href="../courses.html?category=software-engineering">Software engineering</a></nav>
+      <h1>Mobile System Design</h1>
+      <p class="meta course-meta"><span><b>89</b> topics</span><span>Advanced</span><span>2 stages</span></p>
+      <p class="lead">Offline-first data, sync and conflict resolution, networking, feeds, media and push for apps at scale.</p>
+      <div class="cmd course-cmd"><code>als init --starter mobile-system-design</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start Mobile System Design">Copy</button></div>
+      <p class="course-note">Run it in an empty folder, then open your coding agent there and type <code>/als-teach</code>. You can reorder, drop or add topics before you start.</p>
+    </div>
+  </section>
+
+  <section class="course-overview">
+    <div class="wrap overview-grid">
+          <div class="overview-block"><h2>Who it is for</h2><p>Mobile engineers preparing for mobile system design interviews or leading app architecture</p></div>
+          <div class="overview-block"><h2>By the end you can</h2><ul><li>Split responsibilities between client and server under battery, network and storage limits</li><li>Design offline-first storage and a sync protocol with a defensible conflict strategy</li><li>Build the networking, pagination and media layers of a large app and explain the trade-offs</li><li>Walk through mobile case studies (chat, feed, uploads, maps, payments) end to end</li></ul></div>
+          <div class="overview-block"><h2>Before you start</h2><ul><li>Built or studied a native or cross-platform mobile app</li><li>System Design Fundamentals helps but is optional</li></ul></div>
+          <div class="overview-block overview-wide related-courses"><h2>Part of</h2><ul><li><a href="system-design.html">the full System Design course</a> <span>354 topics</span></li></ul><p>Every stage here comes from the full course, so your progress carries the same topic names.</p></div>
+    </div>
+  </section>
+
+  <section class="syllabus" id="syllabus">
+    <div class="wrap syllabus-grid">
+      <aside class="stage-nav" aria-label="Stages">
+        <h2>Stages</h2>
+        <ol>
+            <li><a href="#stage-1">Mobile System Design<span>76</span></a></li>
+            <li><a href="#stage-2">Applying It: Reviews, Decisions &amp; the Practice Loop<span>13</span></a></li>
+        </ol>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="toggleTopicDetails(this)" aria-pressed="false">Show what each topic covers</button>
+      </aside>
+      <div class="stages">
+        <section class="stage" id="stage-1" aria-labelledby="stage-1-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 1 · 76 topics</span>
+            <h2 id="stage-1-title">Mobile System Design</h2>
+            <p>Where your Android scar tissue pays off. Depends on Tier 0 and Tier 2 fundamentals, plus the Android doc&#x27;s Architecture tier (offline, state, modularization).</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">3.1</span>Mobile Framing: Constraints &amp; Client/Server Responsibility<small>7 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Constraint set</span></summary><p>Flaky networks, battery, process death, memory, storage, OS background limits, app size</p></details></li>
+                <li><details><summary><span>What belongs on the client vs the server</span></summary><p>Validation, ranking, caching, business rules, source of truth</p></details></li>
+                <li><details><summary><span>Answer structure</span></summary><p>Requirements, API, data, client architecture, sync, failures, observability</p></details></li>
+                <li><details><summary><span>Lifecycle as a design input</span></summary><p>What survives rotation, backgrounding, process death, reboot</p></details></li>
+                <li><details><summary><span>Network unreliable by default</span></summary><p>Offline, slow, captive portal, metered</p></details></li>
+                <li><details><summary><span>Backward compatibility</span></summary><p>Old app versions live forever</p></details></li>
+                <li><div class="topic-plain"><span>Device/OS fragmentation and capability tiers</span></div></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.2</span>Offline-First &amp; Local Data Design<small>7 topics</small></h3>
+              <ol class="topics">
+                <li><div class="topic-plain"><span>Local DB as single source of truth; the network is a sync mechanism</span></div></li>
+                <li><details><summary><span>Schema for sync</span></summary><p>Client-generated stable IDs (UUID/ULID), updatedAt/version, soft deletes/tombstones, sync-state columns</p></details></li>
+                <li><details><summary><span>Read path</span></summary><p>Observe local data, refresh in the background</p></details></li>
+                <li><details><summary><span>Write path</span></summary><p>Write local first, enqueue in an outbox, reconcile</p></details></li>
+                <li><details><summary><span>WorkManager as the sync engine</span></summary><p>Constraints, backoff, unique work, chaining</p></details></li>
+                <li><details><summary><span>Local migrations and data lifecycle</span></summary><p>Schema evolution, cache eviction, wipe on logout</p></details></li>
+                <li><div class="topic-plain"><span>Web parallel: IndexedDB plus service worker as offline-first</span></div></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.3</span>Sync Protocols &amp; Conflict Resolution<small>8 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Sync strategies</span></summary><p>Full refresh, timestamp delta, cursor/changes feed, push-triggered pull</p></details></li>
+                <li><div class="topic-plain"><span>Tombstones and deletion propagation; garbage-collecting tombstones</span></div></li>
+                <li><details><summary><span>Conflict types</span></summary><p>Concurrent edit, delete vs edit, operation ordering</p></details></li>
+                <li><details><summary><span>Resolution</span></summary><p>Last-write-wins (and clock-skew danger), field-level merge, server-authoritative, manual</p></details></li>
+                <li><div class="topic-plain"><span>Version vectors, CRDTs and operational transform at concept level</span></div></li>
+                <li><div class="topic-plain"><span>Optimistic UI with rollback; reconciliation when the server responds</span></div></li>
+                <li><div class="topic-plain"><span>Idempotent client requests; retry-queue ordering and dependencies between queued ops</span></div></li>
+                <li><div class="topic-plain"><span>Partial failure of batched sync</span></div></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.4</span>Mobile Networking Layer Design<small>8 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>API shape for mobile</span></summary><p>Batching, field selection, pagination, avoiding chatty screens; GraphQL/BFF tradeoffs</p></details></li>
+                <li><details><summary><span>HTTP caching on device</span></summary><p>ETag, Cache-Control, OkHttp cache vs app-level cache</p></details></li>
+                <li><details><summary><span>Retry policy</span></summary><p>Which failures, backoff plus jitter, idempotency keys, Retry-After</p></details></li>
+                <li><details><summary><span>Auth</span></summary><p>Token refresh with single-flight, 401 handling, logout on refresh failure</p></details></li>
+                <li><details><summary><span>Connection behavior</span></summary><p>HTTP/2 multiplexing, pooling, DNS and TLS cost on cellular, per-operation timeouts</p></details></li>
+                <li><details><summary><span>Payload</span></summary><p>Compression, protobuf vs JSON, image sizing, delta responses</p></details></li>
+                <li><details><summary><span>Security</span></summary><p>Pinning tradeoffs and rotation, network security config</p></details></li>
+                <li><details><summary><span>Network-state handling</span></summary><p>Metered, offline, captive portals</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.5</span>Pagination, Feeds &amp; List Performance<small>7 topics</small></h3>
+              <ol class="topics">
+                <li><div class="topic-plain"><span>Cursor/keyset pagination as a contract; stable ordering; inserts and deletes while scrolling</span></div></li>
+                <li><details><summary><span>Paging 3</span></summary><p>PagingSource, RemoteMediator, LoadState, invalidation, placeholders</p></details></li>
+                <li><details><summary><span>Single-source-of-truth paging</span></summary><p>Network to DB to UI with remote keys</p></details></li>
+                <li><div class="topic-plain"><span>Prefetch distance and page-size tradeoffs; memory limits</span></div></li>
+                <li><details><summary><span>Feed freshness</span></summary><p>Pull-to-refresh vs new-items banner, gap handling, dedupe</p></details></li>
+                <li><div class="topic-plain"><span>Ranking on server vs client; impression logging</span></div></li>
+                <li><details><summary><span>List rendering</span></summary><p>LazyColumn keys, stable item models, avoiding recomposition storms</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.6</span>Media Loading, Caching &amp; Upload<small>7 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Image pipeline</span></summary><p>Request dedupe, memory cache (byte-sized LRU), disk cache, downsampling to target size, bitmap pooling</p></details></li>
+                <li><details><summary><span>Image URL design</span></summary><p>Server-side resizing/CDN variants, formats (WebP/AVIF), placeholders/blurhash</p></details></li>
+                <li><div class="topic-plain"><span>Prefetching and cancellation while scrolling fast</span></div></li>
+                <li><details><summary><span>Video playback</span></summary><p>Media3/ExoPlayer, adaptive streaming, caching, preloading the next item, buffering strategy</p></details></li>
+                <li><details><summary><span>Upload</span></summary><p>Chunked/resumable, background execution, compression, progress/cancel, resume across process death</p></details></li>
+                <li><div class="topic-plain"><span>Permissions and scoped-storage implications</span></div></li>
+                <li><div class="topic-plain"><span>Data and battery cost awareness</span></div></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.7</span>Real-Time &amp; Push on Mobile<small>8 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>FCM</span></summary><p>Data vs notification messages, priority, Doze and App Standby effects, best-effort delivery</p></details></li>
+                <li><div class="topic-plain"><span>Push as a hint to sync, not the payload of record</span></div></li>
+                <li><details><summary><span>WebSocket on mobile</span></summary><p>Lifecycle (connect in foreground), heartbeats, reconnect with backoff + jitter, network changes</p></details></li>
+                <li><div class="topic-plain"><span>Ordering, dedupe, acks, resume from last-seen cursor</span></div></li>
+                <li><details><summary><span>Battery</span></summary><p>Batching, avoiding wakeups, JobScheduler constraints</p></details></li>
+                <li><details><summary><span>Notification UX</span></summary><p>Channels, grouping, actions, deep links, runtime permission</p></details></li>
+                <li><details><summary><span>Token lifecycle</span></summary><p>FCM token rotation, server mapping, stale-token cleanup</p></details></li>
+                <li><div class="topic-plain"><span>Foreground-service limits and justified use</span></div></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.8</span>Mobile Case Studies I: Chat, Social Feed, Offline Notes<small>4 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Chat client</span></summary><p>Local message store, send-queue states (pending/sent/delivered/read/failed), ordering, media, groups, search</p></details></li>
+                <li><details><summary><span>Social feed</span></summary><p>Paging, image-heavy lists, optimistic likes, offline reads, ranking signals</p></details></li>
+                <li><details><summary><span>Notes app</span></summary><p>Offline editing, sync, conflict resolution, attachments</p></details></li>
+                <li><details><summary><span>Shared structure</span></summary><p>Requirements, data model, API, sync, UI state, failures, telemetry</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.9</span>Mobile Case Studies II: Uploads, Video, Maps, Payments, Tracking<small>6 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Photo/video upload</span></summary><p>Queue, compression, resume, background execution</p></details></li>
+                <li><details><summary><span>Video player/feed</span></summary><p>Preload, caching, adaptive bitrate, memory</p></details></li>
+                <li><details><summary><span>Maps and location tracking</span></summary><p>Sampling, battery, geofencing, foreground service, batched uploads, privacy</p></details></li>
+                <li><details><summary><span>Payments/wallet client</span></summary><p>Idempotent submission, pending states, secure storage, biometric gating, receipts, reconciliation with server truth</p></details></li>
+                <li><details><summary><span>Ride/delivery tracking</span></summary><p>Live updates, interpolation, reconnect</p></details></li>
+                <li><div class="topic-plain"><span>Security and privacy as design inputs</span></div></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.10</span>Client Observability, Release Engineering &amp; Scale<small>8 topics</small></h3>
+              <ol class="topics">
+                <li><div class="topic-plain"><span>Crash and ANR reporting, symbolication, release health</span></div></li>
+                <li><details><summary><span>Analytics</span></summary><p>Event schema design, batching, privacy, sampling, offline buffering</p></details></li>
+                <li><details><summary><span>Performance</span></summary><p>Startup, jank, memory budgets; baseline profiles; macrobenchmark; vitals</p></details></li>
+                <li><div class="topic-plain"><span>Feature flags, remote config, kill switches, A/B tests, staged rollout, forced upgrade</span></div></li>
+                <li><div class="topic-plain"><span>API/version compatibility strategy across app versions</span></div></li>
+                <li><details><summary><span>Modularization for build and team scale</span></summary><p>Module contracts and ownership</p></details></li>
+                <li><details><summary><span>Testing strategy at scale</span></summary><p>Pyramid, screenshot tests, CI gating</p></details></li>
+                <li><details><summary><span>Incident response from the client side</span></summary><p>Store-review constraints on hotfixes, server-side mitigation</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.11</span>Mobile Design Execution &amp; Framing<small>6 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Structure for 45–60 minutes</span></summary><p>Requirements, constraints, API, data, client architecture, sync/failure, scale/observability</p></details></li>
+                <li><div class="topic-plain"><span>Calling out client-vs-server decisions explicitly</span></div></li>
+                <li><div class="topic-plain"><span>Offline and lifecycle addressed in every answer</span></div></li>
+                <li><details><summary><span>Tradeoff narration with concrete mobile costs</span></summary><p>Battery, data, memory</p></details></li>
+                <li><details><summary><span>Common weak answers</span></summary><p>UI layering only, ignoring offline, no failure modes</p></details></li>
+                <li><details><summary><span>Whiteboard artifacts</span></summary><p>Sync sequence diagram, send-queue state diagram</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-2" aria-labelledby="stage-2-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 2 · 13 topics</span>
+            <h2 id="stage-2-title">Applying It: Reviews, Decisions &amp; the Practice Loop</h2>
+            <p>What turns knowledge into the ability to hold your own in a design discussion. Start the practice loop (4.2) as soon as Tier 1 starts — it runs alongside everything.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">4.1</span>Tradeoff Articulation, ADRs &amp; Design Reviews at Work<small>7 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Decision records</span></summary><p>Context, options, decision, consequences, revisit triggers</p></details></li>
+                <li><div class="topic-plain"><span>Naming constraints and non-goals up front</span></div></li>
+                <li><details><summary><span>Quantifying tradeoffs</span></summary><p>Latency, cost, complexity, team skill, reversibility</p></details></li>
+                <li><div class="topic-plain"><span>Reversible vs irreversible decisions (two-way vs one-way doors)</span></div></li>
+                <li><details><summary><span>Reviewing other people&#x27;s designs</span></summary><p>Questions on failure modes, scale limits, migration path, ownership</p></details></li>
+                <li><details><summary><span>Presenting to different audiences</span></summary><p>Engineers, PMs, leadership</p></details></li>
+                <li><div class="topic-plain"><span>Avoiding resume-driven design; the simplest thing that works, plus the trigger to evolve</span></div></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.2</span>Practice Loop, Spaced Review &amp; Gap Tracking<small>6 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Weekly cadence</span></summary><p>One LLD, one HLD, one mobile design, timed</p></details></li>
+                <li><details><summary><span>Divergence log</span></summary><p>Compare to references and record where your reasoning differed and why</p></details></li>
+                <li><details><summary><span>Spaced re-design</span></summary><p>Redo a past problem cold after 2–4 weeks</p></details></li>
+                <li><details><summary><span>Teach-back</span></summary><p>Explain a cluster to someone, or write it as a short doc</p></details></li>
+                <li><div class="topic-plain"><span>Reading real postmortems and engineering blogs; extract the design lesson</span></div></li>
+                <li><details><summary><span>Gap triage</span></summary><p>Map recurring misses back to the cluster that owns them</p></details></li>
+              </ol>
+            </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" style="border-top:2px solid var(--line)">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand"><img src="../assets/logo.svg" alt="" width="28" height="28"/>Agentic Learning Studio</div>
+      <p style="margin-top:10px">MIT licensed. Local-first. No telemetry.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#install">Install</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/issues" target="_blank" rel="noopener">Report an issue</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

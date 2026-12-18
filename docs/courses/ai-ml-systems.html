@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>AI &amp; LLM Systems Engineering curriculum · Agentic Learning Studio</title>
+<meta name="description" content="AI &amp; LLM Systems Engineering: 136 topics in 8 stages. LLM systems from GPU arithmetic to production: inference, serving cost, RAG, training at scale, evals, agents and security."/>
+<link rel="canonical" href="https://alph-a07.github.io/agentic-learning-studio/courses/ai-ml-systems.html"/>
+<meta name="robots" content="index, follow"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="AI &amp; LLM Systems Engineering curriculum · Agentic Learning Studio"/>
+<meta property="og:description" content="AI &amp; LLM Systems Engineering: 136 topics in 8 stages. LLM systems from GPU arithmetic to production: inference, serving cost, RAG, training at scale, evals, agents and security."/>
+<meta property="og:url" content="https://alph-a07.github.io/agentic-learning-studio/courses/ai-ml-systems.html"/>
+<meta property="og:image" content="https://alph-a07.github.io/agentic-learning-studio/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="theme-color" content="#f6f2ea"/>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"/>
+<link rel="alternate icon" href="../favicon.ico" type="image/x-icon"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../styles.css"/>
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search).get('theme');
+    var stored = localStorage.getItem('theme');
+    var dark = p ? p === 'dark' : stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', dark);
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#syllabus">Skip to the curriculum</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Agentic Learning Studio home">
+      <img src="../assets/logo.svg" alt="" width="32" height="32"/>
+      <span>Agentic Learning Studio</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html#how-it-works">How it works</a>
+      <a href="../index.html#features">Features</a>
+      <a href="../courses.html">Courses</a>
+      <a href="../index.html#install">Install</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <button class="icon-btn" type="button" onclick="toggleDarkMode()" aria-label="Switch light or dark theme" title="Theme (contrast)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" onclick="toggleMenu(this)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" data-open="false" onclick="closeMenu()">
+    <a href="../index.html#how-it-works">How it works</a>
+    <a href="../index.html#features">Features</a>
+    <a href="../courses.html">Courses</a>
+    <a href="../index.html#install">Install</a>
+    <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="page-head course-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../courses.html">Courses</a><span aria-hidden="true">/</span><a href="../courses.html?category=data-and-ai">Data &amp; AI</a></nav>
+      <h1>AI &amp; LLM Systems Engineering</h1>
+      <p class="meta course-meta"><span><b>136</b> topics</span><span>~66 h</span><span>Advanced</span><span>8 stages</span></p>
+      <p class="lead">LLM systems from GPU arithmetic to production: inference, serving cost, RAG, training at scale, evals, agents and security.</p>
+      <div class="cmd course-cmd"><code>als init --starter ai-ml-systems</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start AI &amp; LLM Systems Engineering">Copy</button></div>
+      <p class="course-note">Run it in an empty folder, then open your coding agent there and type <code>/als-teach</code>. You can reorder, drop or add topics before you start.</p>
+    </div>
+  </section>
+
+  <section class="course-overview">
+    <div class="wrap overview-grid">
+          <div class="overview-block"><h2>Who it is for</h2><p>Engineers building, training and operating ML- and LLM-powered products who must reason about latency, cost, quality and safety</p></div>
+          <div class="overview-block"><h2>By the end you can</h2><ul><li>Estimate FLOPs, KV cache memory, decode throughput and cost per million tokens for a given model, GPU and traffic profile</li><li>Design a RAG pipeline with justified choices for parsing, chunking, embeddings, index, hybrid search, reranking and query rewriting</li><li>Plan a training or fine-tuning run: memory budget, parallelism layout, data, and the choice between prompting, RAG, fine-tuning and distillation</li><li>Build an evaluation and regression suite for an LLM feature with paired significance tests and calibrated LLM-as-judge grading</li><li>Diagnose training-serving skew, drift, hallucination and feedback loops in a production ML system, and run the incident response</li><li>Threat-model an agent with tool access against prompt injection, exfiltration and supply-chain risks, and specify its guardrails</li></ul></div>
+          <div class="overview-block"><h2>Before you start</h2><ul><li>Comfortable writing Python and calling HTTP APIs</li><li>Basic linear algebra (matrix multiplication, vectors, dot products)</li><li>Working knowledge of how a neural network is trained with gradient descent</li><li>Familiarity with web service latency, queues and autoscaling</li><li>Basic probability and statistics (distributions, sampling, confidence intervals)</li></ul></div>
+    </div>
+  </section>
+
+  <section class="syllabus" id="syllabus">
+    <div class="wrap syllabus-grid">
+      <aside class="stage-nav" aria-label="Stages">
+        <h2>Stages</h2>
+        <ol>
+            <li><a href="#stage-1">Model and Hardware Foundations<span>10</span></a></li>
+            <li><a href="#stage-2">How LLM Inference Runs<span>18</span></a></li>
+            <li><a href="#stage-3">Serving, Cost and GPU Capacity<span>16</span></a></li>
+            <li><a href="#stage-4">Prompting and Retrieval-Augmented Generation<span>20</span></a></li>
+            <li><a href="#stage-5">ML Data, Features and Deployment<span>15</span></a></li>
+            <li><a href="#stage-6">Training and Adapting Models<span>20</span></a></li>
+            <li><a href="#stage-7">Evaluating and Monitoring AI Systems<span>16</span></a></li>
+            <li><a href="#stage-8">Agents, Security and Governance<span>21</span></a></li>
+        </ol>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="toggleTopicDetails(this)" aria-pressed="false">Show what each topic covers</button>
+      </aside>
+      <div class="stages">
+        <section class="stage" id="stage-1" aria-labelledby="stage-1-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 1 · 10 topics</span>
+            <h2 id="stage-1-title">Model and Hardware Foundations</h2>
+            <p>The arithmetic every later chapter leans on: what is inside a transformer, how many FLOPs and bytes a token costs, and the GPU memory hierarchy, number formats and interconnects that turn those costs into seconds.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">1.1</span>Inside the Transformer<small>5 topics</small></h3>
+              <p class="module-desc">From tokens to a stack of attention and MLP blocks: the parameter and FLOP counts that follow from the architecture, how position is encoded, and how mixture-of-experts decouples parameters from compute.</p>
+              <ol class="topics">
+                <li><details><summary><span>Tokenisation and Token Economics</span><small>25 min</small></summary><p>Byte-pair encoding splits text into subword tokens from a fixed vocabulary, so cost, context limits and latency are all measured in tokens rather than characters or words. The same sentence can cost several times more tokens in Hindi or Thai than in English, and numbers, code and rare strings tokenise unpredictably.</p></details></li>
+                <li><details><summary><span>Anatomy of a Decoder-Only Transformer Block</span><small>30 min</small></summary><p>A decoder-only LLM is an embedding table, a stack of identical blocks and an output projection. Each block applies RMSNorm, causal multi-head attention and a gated MLP (often SwiGLU), each wrapped in a residual connection, so every token&#x27;s hidden vector is refined layer by layer and only reads earlier positions.</p></details></li>
+                <li><details><summary><span>Parameter Counts and FLOPs per Token</span><small>30 min</small></summary><p>A dense model with N parameters spends about 2N FLOPs per token in a forward pass (one multiply and one add per weight) plus an attention term that grows with context; training costs about 6N per token because the backward pass is roughly twice the forward. These two rules size most compute budgets.</p></details></li>
+                <li><details><summary><span>Rotary Position Embeddings and Context Extension</span><small>30 min</small></summary><p>Attention is order-blind, so position must be injected. RoPE rotates query and key vectors by position-dependent angles so their dot product depends on relative distance. Extending context beyond the training length requires rescaling those frequencies (position interpolation, NTK-aware scaling, YaRN) plus some long-sequence fine-tuning.</p></details></li>
+                <li><details><summary><span>Mixture-of-Experts Models</span><small>35 min</small></summary><p>An MoE layer replaces the single MLP with many expert MLPs and a router that sends each token to the top-k of them, so total parameters grow while active parameters (and FLOPs per token) stay small. Serving still needs every expert resident in memory, and uneven routing creates load-balancing and all-to-all communication problems.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.2</span>GPU Hardware for Machine Learning<small>5 topics</small></h3>
+              <p class="module-desc">The accelerator underneath every model: streaming multiprocessors and tensor cores, the HBM-to-SRAM memory hierarchy, low-precision number formats, the links between GPUs, and how to see where kernel time goes.</p>
+              <ol class="topics">
+                <li><details><summary><span>GPU Architecture: SMs, Tensor Cores and HBM</span><small>30 min</small></summary><p>A data-centre GPU is about a hundred streaming multiprocessors, each with tensor cores for matrix multiply and a few hundred KB of fast on-chip SRAM, fed from tens of GB of HBM at a few TB/s. Peak FLOPs are reached only when work is tiled so data is reused from SRAM instead of refetched from HBM.</p></details></li>
+                <li><details><summary><span>Number Formats: FP32, FP16, BF16, FP8 and INT4</span><small>30 min</small></summary><p>Each format splits its bits between exponent (range) and mantissa (precision). FP16 has fine precision but overflows above 65,504, BF16 keeps FP32&#x27;s range with coarse precision, and FP8 comes in E4M3 and E5M2 variants that need per-tensor or per-block scaling. Halving the bits halves memory traffic and doubles tensor-core throughput.</p></details></li>
+                <li><details><summary><span>Interconnects: PCIe, NVLink and InfiniBand</span><small>25 min</small></summary><p>Multi-GPU work is limited by the links between devices: PCIe Gen5 gives about 64 GB/s per direction, NVLink inside a node gives several hundred GB/s per GPU, and InfiniBand or RoCE between nodes gives about 50 GB/s per 400 Gb/s NIC. That order-of-magnitude cliff decides which parallelism strategies run inside versus across nodes.</p></details></li>
+                <li><details><summary><span>Kernel Fusion, Triton and CUDA Graphs</span><small>35 min</small></summary><p>Each PyTorch op is typically a separate kernel that reads inputs from HBM and writes outputs back. Fusing chains of elementwise ops into one kernel removes that traffic; torch.compile and Triton generate fused kernels automatically, and CUDA graphs record a sequence of launches so small decode steps are not dominated by CPU launch overhead.</p></details></li>
+                <li><details><summary><span>Profiling GPU Workloads</span><small>30 min</small></summary><p>Before optimising, measure: the PyTorch profiler and Nsight Systems show a timeline of CPU ops, kernel launches, memory copies and idle gaps; Nsight Compute shows whether one kernel is limited by compute, memory bandwidth or occupancy. Typical findings are host-device syncs, data-loader stalls and tiny kernels starved by launch overhead.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-2" aria-labelledby="stage-2-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 2 · 18 topics</span>
+            <h2 id="stage-2-title">How LLM Inference Runs</h2>
+            <p>Opens the black box: what a forward pass costs, where GPU memory goes and why batching dominates throughput. Every later serving, cost and capacity decision is arithmetic on these mechanics.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">2.1</span>Autoregressive Generation<small>4 topics</small></h3>
+              <p class="module-desc">From a prompt to a stream of tokens: the prefill and decode phases, sampling controls, reading token log-probabilities, and the quadratic cost of attention over long contexts.</p>
+              <ol class="topics">
+                <li><details><summary><span>Prefill and Decode: The Two Phases of Generation</span><small>30 min</small></summary><p>Prefill processes the whole prompt in one parallel forward pass and is compute-bound; decode then emits one token per forward pass and is memory-bandwidth-bound because every step rereads all weights. This split explains time-to-first-token versus per-token latency and why long outputs cost more than long inputs.</p></details></li>
+                <li><details><summary><span>Sampling: Temperature, Top-k and Top-p</span><small>25 min</small></summary><p>The model outputs a probability distribution over the vocabulary; decoding strategy turns it into text. Temperature rescales logits, top-k and nucleus (top-p) sampling truncate the tail, and greedy decoding picks the argmax. Each trades diversity against coherence, and none guarantees determinism on a batched GPU server.</p></details></li>
+                <li><details><summary><span>Token Log-Probabilities and Confidence</span><small>25 min</small></summary><p>Many APIs return the log-probability of each generated token and its top alternatives. Summed logprobs score a whole sequence, per-token logprobs flag uncertain spans, and the probability mass on label tokens turns a generative model into a classifier with a tunable threshold. Instruction-tuned models are often poorly calibrated, so raw probabilities need checking.</p></details></li>
+                <li><details><summary><span>Attention Cost and Long Context</span><small>30 min</small></summary><p>Self-attention compares every token with every earlier token, so prefill compute grows quadratically with prompt length and the per-token decode cost grows linearly with context. FlashAttention computes exact attention in tiles that stay in on-chip SRAM, cutting memory traffic, but it does not remove the quadratic FLOPs.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.2</span>GPU Memory: KV Cache, Paging and Quantisation<small>5 topics</small></h3>
+              <p class="module-desc">Where accelerator memory actually goes during serving: the per-token key-value cache, the fragmentation that paging solves, quantised weights and caches, and splitting very long sequences across devices.</p>
+              <ol class="topics">
+                <li><details><summary><span>KV Cache Sizing and Grouped-Query Attention</span><small>35 min</small></summary><p>Decode reuses each earlier token&#x27;s attention keys and values, so the server stores 2 x layers x kv_heads x head_dim x bytes per token per sequence. That cache, not the weights, usually limits concurrency. Multi-query and grouped-query attention shrink it by sharing KV heads across query heads.</p></details></li>
+                <li><details><summary><span>PagedAttention and Prefix Caching</span><small>35 min</small></summary><p>Reserving a contiguous KV buffer for each request&#x27;s maximum length wastes most of it to fragmentation. PagedAttention stores KV in fixed-size blocks mapped by a per-sequence block table, like virtual memory pages, which also lets requests sharing a prompt prefix share blocks copy-on-write.</p></details></li>
+                <li><details><summary><span>Quantisation: INT8, INT4 and FP8</span><small>35 min</small></summary><p>Storing weights in 8 or 4 bits halves or quarters memory and, because decode is bandwidth-bound, speeds it roughly in proportion. Methods such as GPTQ and AWQ choose scales to protect salient weights; activation outliers make activation quantisation harder, and quality loss is task-dependent.</p></details></li>
+                <li><details><summary><span>KV Cache Quantisation, Eviction and Offloading</span><small>30 min</small></summary><p>When the KV cache, not the weights, caps concurrency, the cache itself can shrink: FP8 or INT4 KV storage halves or quarters it, eviction policies keep only attention sinks plus recent or heavily attended tokens, multi-head latent attention stores a compressed latent, and tiered stores offload cold prefixes to CPU memory or SSD for later reuse.</p></details></li>
+                <li><details><summary><span>Context Parallelism and Ring Attention</span><small>30 min</small></summary><p>A single million-token sequence can exceed one GPU&#x27;s memory and take minutes to prefill. Context (sequence) parallelism splits the sequence across GPUs; ring attention passes key-value blocks around a ring so each device attends to every block while overlapping communication with compute, turning long-context prefill into a multi-GPU job.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.3</span>Batching, Engines and Throughput<small>6 topics</small></h3>
+              <p class="module-desc">Why serving throughput is a scheduling problem: the roofline limits of decode, iteration-level batching, speculative and disaggregated serving, the engines that implement them, and benchmarking that reflects real traffic.</p>
+              <ol class="topics">
+                <li><details><summary><span>The Roofline Model for Decode</span><small>35 min</small></summary><p>Arithmetic intensity (FLOPs per byte moved) decides whether a kernel is limited by compute or by memory bandwidth. Batch-1 decode does about one FLOP per weight byte, far below a modern GPU&#x27;s ridge point, so single-stream speed is capped near bandwidth divided by model size and batching is nearly free until compute saturates.</p></details></li>
+                <li><details><summary><span>Static versus Continuous Batching</span><small>30 min</small></summary><p>Static batching waits for every sequence in a batch to finish, so short answers idle behind long ones. Continuous (iteration-level) batching admits and retires sequences at each decode step, keeping the GPU full, at the cost of a scheduler that must manage KV memory and preemption.</p></details></li>
+                <li><details><summary><span>Speculative Decoding</span><small>30 min</small></summary><p>A cheap draft model proposes several tokens and the target model verifies them in one parallel pass, accepting a prefix via a rejection-sampling rule that leaves the output distribution unchanged. Speedup depends on the acceptance rate and the draft cost, and it shrinks at high batch sizes where decode is no longer bandwidth-bound.</p></details></li>
+                <li><details><summary><span>Chunked Prefill and Prefill-Decode Disaggregation</span><small>30 min</small></summary><p>A long prompt&#x27;s prefill stalls every in-flight decode in the same batch, spiking inter-token latency. Chunked prefill splits prompts into pieces interleaved with decode steps; disaggregation runs prefill and decode on separate GPU pools and ships the KV cache between them, trading network transfer for isolation.</p></details></li>
+                <li><details><summary><span>Inference Engines: vLLM, SGLang, TensorRT-LLM and TGI</span><small>30 min</small></summary><p>Serving engines package the same core ideas (paged KV, continuous batching, quantised kernels, speculative decoding) with different strengths: vLLM for breadth of models and hardware, SGLang for prefix-heavy and structured workloads via RadixAttention, TensorRT-LLM for peak NVIDIA performance after an engine build, and llama.cpp for CPUs and laptops.</p></details></li>
+                <li><details><summary><span>Benchmarking LLM Serving Honestly</span><small>30 min</small></summary><p>A useful serving benchmark replays a realistic distribution of input and output lengths with Poisson or recorded arrivals, sweeps request rate, and reports TTFT, inter-token latency and throughput percentiles at each rate. Fixed-length synthetic prompts, closed-loop clients and ignoring output length all produce flattering numbers.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.4</span>Edge and On-Device Inference<small>3 topics</small></h3>
+              <p class="module-desc">Running models on laptops, phones and embedded boards where memory capacity and bandwidth are scarce: estimating local token rates, exporting models to portable runtimes, and pruning or sparsifying weights.</p>
+              <ol class="topics">
+                <li><details><summary><span>On-Device LLMs: llama.cpp, GGUF and Unified Memory</span><small>30 min</small></summary><p>On a laptop or phone, decode speed is roughly memory bandwidth divided by quantised model size, and capacity decides which models load at all. llama.cpp packages weights in GGUF with block-wise quantisation such as Q4_K_M, and Apple silicon&#x27;s unified memory lets the GPU read the same RAM as the CPU.</p></details></li>
+                <li><details><summary><span>Exporting Models: ONNX, Core ML and TensorRT</span><small>30 min</small></summary><p>Production runtimes rarely execute training code directly. Models are exported to a graph format (ONNX, Core ML, TFLite, a TensorRT engine) that a runtime optimises with operator fusion, constant folding and precision lowering. Export fails or silently changes numerics on dynamic shapes, custom ops and unsupported layers, so outputs must be compared against the original.</p></details></li>
+                <li><details><summary><span>Pruning and Structured Sparsity</span><small>30 min</small></summary><p>Pruning zeroes weights judged unimportant. Unstructured sparsity reaches high ratios but rarely speeds up dense hardware; 2:4 semi-structured sparsity is accelerated by NVIDIA tensor cores; structured pruning removes whole heads, channels or layers and shrinks the model outright, usually needing retraining or distillation to recover quality.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-3" aria-labelledby="stage-3-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 3 · 16 topics</span>
+            <h2 id="stage-3-title">Serving, Cost and GPU Capacity</h2>
+            <p>Turns inference mechanics into production decisions: latency SLOs, price per token, build-versus-buy, scaling a fleet of GPUs and sizing it for real traffic before the bill or the pager arrives.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">3.1</span>Latency and Cost Trade-offs<small>5 topics</small></h3>
+              <p class="module-desc">The numbers product and finance actually ask about: TTFT and inter-token latency SLOs, cost per million tokens, API versus self-hosting, provider discounts, and routing traffic to cheaper models.</p>
+              <ol class="topics">
+                <li><details><summary><span>TTFT, Inter-Token Latency and SLOs</span><small>25 min</small></summary><p>User-perceived latency for streamed generation splits into time to first token (queueing plus prefill) and time per output token (decode), with total latency = TTFT + TPOT x (n - 1). Each is tuned by different levers, and percentiles under load matter more than single-request benchmarks.</p></details></li>
+                <li><details><summary><span>Cost per Million Tokens</span><small>30 min</small></summary><p>Self-hosted cost per token is GPU price per hour divided by tokens served per hour, so it is set by batch size, utilisation and output length far more than by list price. Throughput measured at maximum batch is not throughput at your latency SLO, and idle hours count.</p></details></li>
+                <li><details><summary><span>Hosted APIs versus Self-Hosted Models</span><small>30 min</small></summary><p>Hosted APIs convert inference into a per-token variable cost with no capacity risk; self-hosting open-weight models buys control over data, latency and customisation but needs steady utilisation and an on-call team. The break-even depends on volume, traffic shape and required model quality.</p></details></li>
+                <li><details><summary><span>Prompt Caching Discounts and Batch APIs</span><small>25 min</small></summary><p>Hosted providers discount repeated prompt prefixes (cache reads at a fraction of the input price, sometimes with a write premium and a time-to-live) and asynchronous batch jobs (about half price for results within 24 hours). Structuring prompts with stable content first and routing non-interactive work to batch can cut a bill more than switching models.</p></details></li>
+                <li><details><summary><span>Model Routing, Cascades and Semantic Caching</span><small>30 min</small></summary><p>Most traffic does not need the largest model. Routers send easy queries to small models, cascades escalate only when a cheap answer fails a check, and semantic caches reuse answers for near-duplicate queries. Each saves money while adding a new way to be wrong.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.2</span>Serving Architecture<small>6 topics</small></h3>
+              <p class="module-desc">How a model larger than one GPU is split across devices, how a server decides which requests to admit, how GPU fleets autoscale, and the gateway, streaming and fallback layers in front of the models.</p>
+              <ol class="topics">
+                <li><details><summary><span>Tensor and Pipeline Parallelism for Serving</span><small>35 min</small></summary><p>When weights plus KV cache exceed one GPU, tensor parallelism splits each layer&#x27;s matrices across GPUs and all-reduces every layer, so it needs NVLink-class bandwidth inside a node; pipeline parallelism splits layers across devices with far less communication but adds bubbles and per-request latency.</p></details></li>
+                <li><details><summary><span>Admission Control, Queueing and Load Shedding</span><small>30 min</small></summary><p>A serving engine can only run as many sequences as fit in KV memory; beyond that it must queue, preempt (swap or recompute) or reject. Little&#x27;s law ties arrival rate and latency to in-flight requests, and shedding early with a 429 beats letting queues blow every request&#x27;s SLO.</p></details></li>
+                <li><details><summary><span>Autoscaling GPU Inference and Cold Starts</span><small>30 min</small></summary><p>New GPU replicas take minutes, not seconds: provisioning a node, pulling a multi-gigabyte image and loading tens of gigabytes of weights. Scaling must key off queue depth, KV utilisation or pending tokens and leave headroom, because GPU utilisation and CPU metrics lag or mislead.</p></details></li>
+                <li><details><summary><span>LLM Gateways and Token-Based Rate Limits</span><small>30 min</small></summary><p>An LLM gateway sits between applications and model providers, centralising keys, quotas, logging, caching and routing. Limits must count tokens as well as requests, because one request can cost a thousand times another; token buckets per tenant enforce tokens-per-minute budgets and absorb short bursts.</p></details></li>
+                <li><details><summary><span>Streaming Responses, Backpressure and Cancellation</span><small>25 min</small></summary><p>Streaming tokens over server-sent events or WebSockets hides decode latency, but it turns each request into a long-lived connection that proxies, load balancers and timeouts must tolerate. When a user navigates away, the server must detect the disconnect and abort generation, or it keeps spending GPU time on tokens nobody reads.</p></details></li>
+                <li><details><summary><span>Retries, Timeouts and Multi-Provider Fallbacks</span><small>25 min</small></summary><p>Model APIs fail with 429s, 5xx errors, overloaded responses and multi-hour regional outages. Resilient clients retry idempotent calls with exponential backoff and jitter, set timeouts on time to first token rather than total duration, and fail over to a second model or provider whose prompts and evals have been validated in advance.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.3</span>GPU Capacity and Cost Management<small>5 topics</small></h3>
+              <p class="module-desc">Sizing and paying for the fleet: per-replica memory budgets, GPUs implied by a traffic forecast, multi-tenant adapters, throughput-oriented offline jobs, and attributing spend to the teams and features that cause it.</p>
+              <ol class="topics">
+                <li><details><summary><span>The GPU Memory Budget per Replica</span><small>30 min</small></summary><p>Each replica&#x27;s memory splits into weights, KV cache, activation workspace and framework overhead such as CUDA graphs and allocator reserve. Whatever remains after weights sets maximum concurrency and context length, so the budget decides tensor-parallel degree and quantisation before any benchmark runs.</p></details></li>
+                <li><details><summary><span>Capacity Planning from a Traffic Forecast</span><small>35 min</small></summary><p>Fleet size comes from peak tokens per second divided by per-replica throughput measured at the latency SLO, plus headroom for failures, deploys and forecast error. Input and output tokens load the system differently, and the measured knee of the throughput-latency curve, not its maximum, is the usable capacity.</p></details></li>
+                <li><details><summary><span>Serving Many Fine-Tunes: Multi-LoRA</span><small>25 min</small></summary><p>LoRA adapters add a few megabytes of low-rank weights to a shared base model, so one replica can serve hundreds of customer-specific variants by batching requests across adapters with custom kernels. Throughput depends on adapter locality, rank and how many adapters stay resident in GPU memory.</p></details></li>
+                <li><details><summary><span>Offline Batch Inference at Scale</span><small>30 min</small></summary><p>Embedding a corpus, labelling a dataset or running nightly evals has no latency SLO, so it should be tuned for throughput: maximum batch sizes, sorted or bucketed lengths, preemptible GPUs with checkpointed progress, and pipelines that keep the GPU fed from storage. Cost per token can fall several-fold versus online serving.</p></details></li>
+                <li><details><summary><span>Cost Attribution and AI FinOps</span><small>25 min</small></summary><p>AI spend hides in shared GPU clusters and pooled API keys. Attributing it means tagging every request with team, feature and customer, metering tokens and GPU-seconds, allocating idle reserved capacity, and reporting unit economics such as cost per resolved ticket so product owners can see what a feature actually costs to run.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-4" aria-labelledby="stage-4-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 4 · 20 topics</span>
+            <h2 id="stage-4-title">Prompting and Retrieval-Augmented Generation</h2>
+            <p>Getting good answers from a fixed model: structuring prompts and reasoning, then grounding answers in your own data with embeddings, vector indexes, a tuned retrieval pipeline and multi-step retrieval for hard questions.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">4.1</span>Prompt and Context Engineering<small>3 topics</small></h3>
+              <p class="module-desc">Treating prompts as code: the parts of a production prompt and how few-shot examples steer it, chain-of-thought and reasoning models that spend tokens to think, and versioning prompts like any other deployable artefact.</p>
+              <ol class="topics">
+                <li><details><summary><span>Anatomy of a Production Prompt and Few-Shot Examples</span><small>30 min</small></summary><p>A production prompt has a system role and task definition, constraints, an output format, optional examples, retrieved context and the user input, each placed deliberately. Few-shot examples steer format and edge-case handling more reliably than adjectives, but models copy their surface features, so examples must be varied and representative.</p></details></li>
+                <li><details><summary><span>Chain-of-Thought and Reasoning Models</span><small>30 min</small></summary><p>Letting a model write intermediate reasoning before answering improves multi-step maths, logic and planning, because each generated token adds computation. Reasoning models are trained with RL to produce long hidden thinking traces, trading latency and output-token cost for accuracy, with budgets controlling how much they think.</p></details></li>
+                <li><details><summary><span>Prompt Versioning, Templates and Configuration</span><small>25 min</small></summary><p>Prompts change product behaviour as much as code, so they belong in version control with templates, typed variables, a pinned model and sampling settings, and an eval run attached to each change. Separating prompt configuration from application code lets teams roll back or A/B test prompts without a redeploy.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.2</span>Embeddings and Vector Search<small>7 topics</small></h3>
+              <p class="module-desc">The retrieval layer underneath RAG: what embedding similarity captures, choosing and adapting embedding models, approximate nearest-neighbour indexes and their memory footprint, lexical-dense hybrids, late interaction and index maintenance.</p>
+              <ol class="topics">
+                <li><details><summary><span>Embeddings and Similarity</span><small>25 min</small></summary><p>A bi-encoder maps queries and documents into one vector space where cosine or dot-product similarity approximates relatedness. Queries and documents must use the same model and any required prefixes, normalisation determines whether dot product equals cosine, and topical similarity is not the same as answering the question.</p></details></li>
+                <li><details><summary><span>Choosing and Fine-Tuning Embedding Models</span><small>30 min</small></summary><p>Embedding models differ in dimension, maximum input length, language coverage, domain and cost. Public leaderboards give a shortlist, but the choice should come from recall@k on your own queries; when domain vocabulary is unusual, contrastive fine-tuning on query-passage pairs with hard negatives can lift recall substantially.</p></details></li>
+                <li><details><summary><span>Approximate Nearest Neighbour Indexes: HNSW and IVF-PQ</span><small>35 min</small></summary><p>Exact search over millions of vectors is too slow, so ANN indexes trade recall for speed: HNSW walks a layered proximity graph (tuned by M and ef_search), IVF partitions vectors into clusters probed by nprobe, and product quantisation compresses vectors at the cost of distance accuracy.</p></details></li>
+                <li><details><summary><span>Vector Index Memory: Scalar, Binary and Matryoshka Compression</span><small>30 min</small></summary><p>Index memory is vectors x dimensions x bytes plus graph overhead, which reaches terabytes for billion-scale corpora. Scalar INT8 quantisation cuts memory 4x, binary quantisation 32x with a rescoring pass, and Matryoshka-trained embeddings can be truncated to fewer dimensions with modest recall loss; disk-based indexes keep only compressed vectors in RAM.</p></details></li>
+                <li><details><summary><span>Hybrid Search: BM25 plus Dense Retrieval</span><small>25 min</small></summary><p>Lexical BM25 excels at exact identifiers, error codes and rare names that embeddings blur; dense retrieval handles paraphrase. Hybrid search runs both and fuses the lists, commonly with reciprocal rank fusion, which needs no score calibration between the two systems.</p></details></li>
+                <li><details><summary><span>Late Interaction Retrieval: ColBERT and Multi-Vector Indexes</span><small>30 min</small></summary><p>A single vector per passage compresses away detail. Late-interaction models such as ColBERT keep one vector per token and score a query by summing each query token&#x27;s maximum similarity to the passage&#x27;s tokens (MaxSim), approaching cross-encoder quality at retrieval speed, at the cost of a much larger index.</p></details></li>
+                <li><details><summary><span>Filtering, Updates and Re-Embedding</span><small>30 min</small></summary><p>Production indexes need metadata filters, deletes and model upgrades. Post-filtering an ANN result can return fewer than k hits for selective filters, pre-filtering can break graph connectivity, HNSW deletes leave tombstones, and changing the embedding model means re-embedding the whole corpus.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.3</span>Building the RAG Pipeline<small>6 topics</small></h3>
+              <p class="module-desc">Assembling retrieval into a grounded answer: parsing messy source documents, chunking, reranking, laying out the context window, enforcing freshness and permissions, and deciding when a long context should replace retrieval.</p>
+              <ol class="topics">
+                <li><details><summary><span>Document Parsing and Ingestion</span><small>30 min</small></summary><p>RAG quality starts at ingestion: PDFs, slides, scanned pages, HTML and spreadsheets must become clean text with headings, tables and reading order preserved, plus metadata such as source, date and permissions. Layout-aware parsers and OCR fix multi-column text, headers and footers, and tables flattened into nonsense.</p></details></li>
+                <li><details><summary><span>Chunking Strategies</span><small>30 min</small></summary><p>Documents must be split into retrievable units: fixed-size token windows with overlap, structure-aware splits on headings and tables, or parent-child chunks that retrieve small and return large. Too small loses context, too large dilutes the embedding and wastes context window.</p></details></li>
+                <li><details><summary><span>Reranking with Cross-Encoders</span><small>25 min</small></summary><p>A bi-encoder scores query and document independently; a cross-encoder reads them together and judges relevance far more accurately but costs a model forward pass per candidate. The standard design retrieves 50-200 candidates cheaply and reranks down to the 5-10 passed to the LLM.</p></details></li>
+                <li><details><summary><span>Context Assembly, Grounding and Citations</span><small>30 min</small></summary><p>Retrieved passages must be deduplicated, ordered, fitted to a token budget and framed so the model answers from them and cites them. Models attend unevenly across long contexts, so placement matters, and the prompt must say what to do when the evidence does not contain the answer.</p></details></li>
+                <li><details><summary><span>Freshness and Permissions in RAG</span><small>30 min</small></summary><p>A RAG index is a copy of source data, so it can be stale and can leak. Incremental indexing pipelines must propagate updates and deletions, and document-level permissions must be enforced at query time against the caller&#x27;s identity, not baked into a shared index.</p></details></li>
+                <li><details><summary><span>Long Context or Retrieval?</span><small>25 min</small></summary><p>With million-token windows, a corpus can sometimes be placed in the prompt outright. That avoids retrieval misses but pays prefill cost and latency on every call, degrades on multi-fact reasoning at length, and does not scale past the window. Hybrid designs retrieve generously and let a long context absorb retrieval imprecision.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.4</span>Advanced Retrieval Patterns<small>4 topics</small></h3>
+              <p class="module-desc">When single-shot vector search is not enough: rewriting queries, multi-hop and agentic retrieval loops, graph-structured knowledge, and answering questions from SQL databases instead of documents.</p>
+              <ol class="topics">
+                <li><details><summary><span>Query Rewriting, Expansion and HyDE</span><small>25 min</small></summary><p>User queries are short, ambiguous and conversational, so retrieval improves when an LLM first rewrites them: resolving pronouns from chat history, splitting compound questions, generating several paraphrases to fuse, or writing a hypothetical answer (HyDE) whose embedding sits closer to real answer passages than the question does.</p></details></li>
+                <li><details><summary><span>Multi-Hop and Agentic Retrieval</span><small>30 min</small></summary><p>Questions such as &#x27;which supplier of our top product had a recall last year?&#x27; need several dependent lookups. Multi-hop RAG lets the model retrieve, read, then issue follow-up queries until it has enough evidence, trading extra latency and cost for coverage, and needing a stop rule so it does not search forever.</p></details></li>
+                <li><details><summary><span>GraphRAG and Knowledge Graphs</span><small>30 min</small></summary><p>Some questions concern relationships or whole-corpus themes rather than a passage. GraphRAG extracts entities and relations into a graph, clusters it into communities with generated summaries, and answers by traversing edges or reading summaries. It helps global and relational questions but costs heavy LLM extraction at indexing time.</p></details></li>
+                <li><details><summary><span>Text-to-SQL over Structured Data</span><small>30 min</small></summary><p>Numbers, aggregates and filters live in databases, not documents, so assistants generate SQL instead of retrieving passages. Accuracy depends on giving the model the right schema subset, column descriptions and example queries; safety depends on read-only credentials, row-level security and query limits, since generated SQL is untrusted code.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-5" aria-labelledby="stage-5-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 5 · 15 topics</span>
+            <h2 id="stage-5-title">ML Data, Features and Deployment</h2>
+            <p>The classical ML platform underneath many AI products: framing the problem, trustworthy labelled data, feature stores that keep training and serving consistent, and the experiment, registry and rollout machinery that ships models safely.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">5.1</span>Problem Framing and Training Data<small>6 topics</small></h3>
+              <p class="module-desc">Deciding what to predict and whether ML is warranted, then producing data worth training on: lineage and reproducible splits, labels from humans and heuristics, class imbalance, and automated data validation.</p>
+              <ol class="topics">
+                <li><details><summary><span>Framing ML Problems and Setting Baselines</span><small>25 min</small></summary><p>Before any model, decide the prediction target, the decision it drives, the business metric it should move and the cost of each error type. A simple baseline (a heuristic, the last value, logistic regression) sets the bar a model must beat and often reveals that the hard part is the data or the decision, not the model.</p></details></li>
+                <li><details><summary><span>Reproducible Training Pipelines and Lineage</span><small>30 min</small></summary><p>A model is a function of code, configuration, data snapshot, dependencies and random seed; reproducibility means pinning all five and recording lineage from each model artefact back to them. Splits must respect entities and time, or offline metrics leak from the future or from the same user.</p></details></li>
+                <li><details><summary><span>Labelling, Weak Supervision and Active Learning</span><small>30 min</small></summary><p>Labels are usually the scarcest input. Options include expert annotation with guidelines and audits, crowdsourcing with redundancy, weak supervision that combines noisy heuristic labelling functions into probabilistic labels, LLM-generated labels checked against a gold set, and active learning that sends the most informative examples to humans.</p></details></li>
+                <li><details><summary><span>Data Quality: Duplicates, Label Noise and Contamination</span><small>30 min</small></summary><p>Training data quality caps model quality. Near-duplicates inflate memorisation and leak between train and test, noisy labels teach the wrong boundary, and eval items leaking into training data invalidate benchmarks. MinHash deduplication, confident-learning label audits and contamination checks are routine hygiene.</p></details></li>
+                <li><details><summary><span>Class Imbalance, Sampling and Metric Choice</span><small>30 min</small></summary><p>When positives are rare (fraud, defects, churn), accuracy is meaningless and the model can ignore the minority class. Remedies include precision-recall metrics, class weights, resampling, threshold tuning on the business cost of each error, and recalibrating probabilities after any resampling changes the base rate.</p></details></li>
+                <li><details><summary><span>Data Validation and Data Contracts</span><small>25 min</small></summary><p>Upstream data breaks silently: renamed columns, unit changes, nulls after a schema migration, a category that disappears. Validation checks schema, ranges, null rates and distributions on every batch before training or serving, and data contracts make producers responsible for the shape and semantics their consumers rely on.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.2</span>Feature Stores and Online/Offline Skew<small>5 topics</small></h3>
+              <p class="module-desc">Serving the same feature values in training and production: batch versus online prediction, offline and online stores, streaming features, point-in-time correct joins that prevent label leakage, and the many routes to skew.</p>
+              <ol class="topics">
+                <li><details><summary><span>Batch versus Online Prediction</span><small>25 min</small></summary><p>Batch prediction precomputes scores on a schedule and serves them from a table, which is cheap and simple but stale and wasteful for entities never requested. Online prediction computes at request time with fresh features, adding latency budgets, feature serving and capacity for peaks. Many systems mix both.</p></details></li>
+                <li><details><summary><span>Feature Stores: Offline and Online Stores</span><small>25 min</small></summary><p>A feature store defines a feature once and materialises it into an offline store for building training sets and an online store for low-latency serving lookups. It centralises freshness, backfills and reuse; the hard parts are keeping both stores consistent and handling streaming features.</p></details></li>
+                <li><details><summary><span>Streaming Feature Pipelines and Freshness</span><small>30 min</small></summary><p>Features such as &#x27;transactions in the last 10 minutes&#x27; must be computed from event streams with windowed aggregations, handling late and out-of-order events with watermarks. Freshness becomes a measurable SLO, and the same windows must be reproducible offline for training or the two paths diverge.</p></details></li>
+                <li><details><summary><span>Point-in-Time Joins and Label Leakage</span><small>30 min</small></summary><p>Training examples must use feature values as they were known at prediction time. An as-of join picks, for each labelled event, the latest feature value with timestamp at or before the event; a naive latest-value join leaks future information and produces offline metrics that collapse in production.</p></details></li>
+                <li><details><summary><span>Training-Serving Skew</span><small>30 min</small></summary><p>Skew arises when serving features differ from training features: separate code paths (batch SQL versus service code), different freshness, different defaults for missing values, or changed upstream semantics. Logging served features and training on those logs removes a whole class of skew.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.3</span>Experiments, Registry and Model Rollout<small>4 topics</small></h3>
+              <p class="module-desc">From many training runs to one safe production model: tracking experiments, searching hyperparameters efficiently, staged rollouts with shadow and canary traffic, and deciding when and how to retrain.</p>
+              <ol class="topics">
+                <li><details><summary><span>Experiment Tracking and the Model Registry</span><small>25 min</small></summary><p>Each training run should log its code version, config, data snapshot, metrics and artefacts so results can be compared and reproduced. A model registry promotes chosen artefacts through stages (candidate, staging, production) with approvals, eval evidence and a recorded lineage, making rollback a pointer change.</p></details></li>
+                <li><details><summary><span>Hyperparameter Search: Random, Bayesian and Successive Halving</span><small>30 min</small></summary><p>Grid search wastes trials on unimportant dimensions; random search covers important ones better for the same budget. Bayesian optimisation models the response surface to pick promising trials, and successive halving or Hyperband stops weak trials early so the budget concentrates on good configurations.</p></details></li>
+                <li><details><summary><span>Shadow Deployments, Canaries and Rollback</span><small>30 min</small></summary><p>A new model first runs in shadow, scoring live traffic without acting on it so its outputs, latency and errors can be compared with production. It then takes a small canary share with guardrail metrics and automatic rollback before ramping. Each stage catches failures offline evaluation cannot, such as missing features or latency spikes.</p></details></li>
+                <li><details><summary><span>Continual Learning and Retraining Cadence</span><small>25 min</small></summary><p>Models decay as the world changes, so teams retrain on a schedule, on drift or performance triggers, or continuously with incremental updates. The right cadence comes from measuring how fast accuracy decays with model age, balanced against training cost and the risk that each automated retrain ships a regression.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-6" aria-labelledby="stage-6-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 6 · 20 topics</span>
+            <h2 id="stage-6-title">Training and Adapting Models</h2>
+            <p>How foundation models are trained and then specialised: compute-optimal scaling, pretraining data, training memory and precision, parallelism across thousands of GPUs, and the fine-tuning, preference and distillation methods that adapt a model to a product.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">6.1</span>Pretraining Data, Compute and Memory<small>5 topics</small></h3>
+              <p class="module-desc">Budgeting a training run: scaling laws that split compute between parameters and tokens, curating web-scale pretraining data, where training memory goes, mixed-precision arithmetic, and recomputing activations to fit.</p>
+              <ol class="topics">
+                <li><details><summary><span>Scaling Laws and Compute-Optimal Training</span><small>30 min</small></summary><p>Loss falls as a smooth power law in parameters, data and compute. Chinchilla found that for a fixed compute budget parameters and tokens should grow together, about 20 tokens per parameter; production models now train far beyond that ratio on purpose, because a smaller model trained longer is cheaper to serve for its lifetime.</p></details></li>
+                <li><details><summary><span>Curating Pretraining Data at Web Scale</span><small>30 min</small></summary><p>Pretraining corpora are built from web crawls through language identification, heuristic and model-based quality filtering, toxic and personal-data removal, exact and fuzzy deduplication, and a data mixture that weights web text, code, maths and books. Filtering and mixture choices move benchmark results as much as architecture changes.</p></details></li>
+                <li><details><summary><span>Where Training Memory Goes</span><small>30 min</small></summary><p>Mixed-precision training with Adam keeps about 16 bytes per parameter before activations: BF16 weights and gradients plus FP32 master weights and two FP32 optimiser moments. Activations saved for the backward pass add memory proportional to batch, sequence length, hidden size and layers, often exceeding the model states.</p></details></li>
+                <li><details><summary><span>Mixed-Precision Training and Loss Scaling</span><small>30 min</small></summary><p>Mixed precision runs matmuls in BF16 or FP16 on tensor cores while keeping master weights and sensitive reductions in FP32. FP16 needs dynamic loss scaling so small gradients do not underflow; BF16 has FP32&#x27;s range and usually does not. FP8 training adds per-tensor or per-block scale factors and careful choice of which layers stay higher precision.</p></details></li>
+                <li><details><summary><span>Activation Checkpointing and Gradient Accumulation</span><small>25 min</small></summary><p>Activation checkpointing stores only some layers&#x27; activations and recomputes the rest during the backward pass, trading about one extra forward pass for a large memory cut. Gradient accumulation sums gradients over several micro-batches before stepping, so a large effective batch fits in limited memory without changing the maths.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.2</span>Distributed Training at Scale<small>6 topics</small></h3>
+              <p class="module-desc">Spreading one training job across thousands of accelerators: collective communication costs, sharded data parallelism, combining tensor, pipeline and data parallelism, surviving hardware failures, measuring utilisation and recovering from loss spikes.</p>
+              <ol class="topics">
+                <li><details><summary><span>Collective Communication: All-Reduce, All-Gather and Reduce-Scatter</span><small>30 min</small></summary><p>Distributed training synchronises through collectives implemented by NCCL. Ring all-reduce sends about 2(n-1)/n times the data size per GPU regardless of GPU count, so its time is set by bandwidth; all-reduce equals a reduce-scatter followed by an all-gather, the decomposition sharded data parallelism exploits.</p></details></li>
+                <li><details><summary><span>Sharded Data Parallelism: ZeRO Stages and FSDP</span><small>35 min</small></summary><p>Plain data parallelism replicates all 16 bytes per parameter on every GPU. ZeRO stage 1 shards optimiser states, stage 2 also gradients, and stage 3 also the weights, gathering each layer&#x27;s parameters just before use. FSDP is PyTorch&#x27;s implementation of stage 3; it trades extra communication for memory that falls in proportion to GPU count.</p></details></li>
+                <li><details><summary><span>3D Parallelism and Pipeline Schedules</span><small>35 min</small></summary><p>Large runs combine tensor parallelism inside a node, pipeline parallelism across nodes and data parallelism across replicas. Pipelines split layers into stages and feed micro-batches; schedules such as 1F1B and interleaved stages shrink the idle bubble, whose fraction is roughly (stages - 1) / (micro-batches + stages - 1).</p></details></li>
+                <li><details><summary><span>Distributed Training and Checkpointing</span><small>30 min</small></summary><p>Large training runs shard data, parameters and optimiser state across hundreds of GPUs (data parallelism with FSDP or ZeRO, plus tensor and pipeline parallelism). At that scale hardware fails routinely, so checkpoint interval trades lost work against checkpoint overhead.</p></details></li>
+                <li><details><summary><span>Model FLOPs Utilisation and Training Throughput</span><small>25 min</small></summary><p>MFU is the share of the hardware&#x27;s peak FLOPs spent on the model&#x27;s useful maths: (6N x tokens per second) / peak FLOPs. Well-tuned dense LLM training reaches about 35-55%; the rest goes to communication, pipeline bubbles, recomputation, memory-bound kernels and stalls. MFU turns &#x27;is our run efficient?&#x27; into one comparable number.</p></details></li>
+                <li><details><summary><span>Training Instability and Loss Spikes</span><small>30 min</small></summary><p>Long runs suffer loss spikes and divergence from large learning rates, bad data batches, attention-logit growth and low-precision overflow. Mitigations include learning-rate warmup, gradient clipping, QK-normalisation, z-loss, skipping bad batches and rewinding to an earlier checkpoint, all supported by monitoring gradient norms and per-layer statistics.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.3</span>Fine-Tuning for a Product<small>5 topics</small></h3>
+              <p class="module-desc">Prompting, retrieval and fine-tuning solve different problems; this cluster covers the decision itself, building supervised datasets from real and synthetic examples, parameter-efficient fine-tuning, and catching what fine-tuning breaks.</p>
+              <ol class="topics">
+                <li><details><summary><span>Prompting, RAG or Fine-Tuning?</span><small>30 min</small></summary><p>Prompting changes instructions, RAG supplies knowledge at request time with citations and easy updates, and fine-tuning changes behaviour: format, style, tool-calling habits or a smaller model&#x27;s competence on a narrow task. Fine-tuning is a weak and risky way to add facts.</p></details></li>
+                <li><details><summary><span>Building a Supervised Fine-Tuning Dataset</span><small>30 min</small></summary><p>A fine-tuning set is a specification by example: inputs drawn from the real distribution, outputs that show exactly the desired format and behaviour, coverage of edge cases and refusals, and a held-out split. A few hundred to a few thousand carefully reviewed examples often beat tens of thousands of noisy ones.</p></details></li>
+                <li><details><summary><span>Synthetic Data Generation and Its Risks</span><small>30 min</small></summary><p>Strong models can generate training examples, paraphrases, harder variants and preference pairs at a fraction of human cost. Useful synthetic data is seeded from real inputs, filtered by verifiers or judges, deduplicated for diversity and mixed with human data; unchecked, it narrows the distribution and copies the generator&#x27;s errors.</p></details></li>
+                <li><details><summary><span>Parameter-Efficient Fine-Tuning: LoRA and QLoRA</span><small>35 min</small></summary><p>LoRA freezes the base weights and learns a low-rank update BA for selected matrices, cutting trainable parameters by orders of magnitude; QLoRA additionally stores the frozen base in 4-bit NF4 so large models fit on one GPU. Rank, target modules and learning rate govern capacity and forgetting.</p></details></li>
+                <li><details><summary><span>Catastrophic Forgetting and Fine-Tune Regressions</span><small>25 min</small></summary><p>Fine-tuning moves weights toward the new task and can erode general skills, instruction following and safety behaviour learned earlier. Lower learning rates, fewer epochs, LoRA, mixing in general data and evaluating a broad regression suite alongside the target task keep the gains without silent losses.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.4</span>Preference Optimisation and Distillation<small>4 topics</small></h3>
+              <p class="module-desc">Shaping behaviour beyond supervised examples: instruction tuning and preference optimisation, reward models trained on human comparisons, reinforcement learning on verifiable rewards, and distilling a large model into a cheaper one.</p>
+              <ol class="topics">
+                <li><details><summary><span>Instruction Tuning, RLHF and DPO</span><small>30 min</small></summary><p>Supervised fine-tuning on demonstrations teaches format and helpfulness; preference optimisation (RLHF with a reward model, or DPO directly on preference pairs) shifts which outputs the model favours. Both reshape behaviour rather than knowledge, and optimising a proxy reward invites sycophancy and reward hacking.</p></details></li>
+                <li><details><summary><span>Reward Models and Reward Overoptimisation</span><small>30 min</small></summary><p>A reward model is trained on human comparisons with the Bradley-Terry loss, -log sigmoid(r(chosen) - r(rejected)), so its scores rank responses. Policies optimised against it improve true quality at first, then exploit its blind spots; a KL penalty to the reference model and held-out human evaluation keep optimisation honest.</p></details></li>
+                <li><details><summary><span>Reinforcement Learning with Verifiable Rewards</span><small>30 min</small></summary><p>For maths, code and other checkable tasks, the reward can come from a verifier (unit tests, an exact answer) instead of a learned model. Algorithms such as GRPO sample several answers per prompt and push up those scoring above the group average, which is how recent reasoning models learned long chains of thought.</p></details></li>
+                <li><details><summary><span>Knowledge Distillation into Smaller Models</span><small>30 min</small></summary><p>Distillation trains a small student to imitate a large teacher, either on the teacher&#x27;s full output distributions (soft labels with a temperature) or on its generated text. The student inherits much of the teacher&#x27;s skill on the target distribution at a fraction of serving cost, but generalises less far outside it.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-7" aria-labelledby="stage-7-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 7 · 16 topics</span>
+            <h2 id="stage-7-title">Evaluating and Monitoring AI Systems</h2>
+            <p>Answers &#x27;is it good, and is it still good?&#x27;: building eval sets from error analysis, testing differences for significance, using human and LLM judges without fooling yourself, regression suites in CI, and production monitoring for drift, hallucination and incidents.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">7.1</span>Offline Evaluation<small>7 topics</small></h3>
+              <p class="module-desc">Measuring quality before shipping: representative eval sets, error analysis that finds what to measure, significance tests for comparisons, task and retrieval metrics, benchmark contamination, and agreement between human raters.</p>
+              <ol class="topics">
+                <li><details><summary><span>Building Eval Sets with Honest Error Bars</span><small>30 min</small></summary><p>A useful eval set samples real production inputs, stratifies by the slices that matter, adds adversarial cases, and is large enough that differences exceed noise. The binomial standard error sqrt(p(1-p)/n) says how big n must be before an accuracy change means anything.</p></details></li>
+                <li><details><summary><span>Error Analysis and Failure Taxonomies</span><small>30 min</small></summary><p>Before choosing metrics, read outputs. Error analysis samples real traces, writes a free-form note on each failure, groups the notes into a taxonomy of failure modes and counts them, so effort goes to the most frequent and severe failures and each mode gets a targeted eval or fix.</p></details></li>
+                <li><details><summary><span>Significance Testing for Model and Prompt Comparisons</span><small>30 min</small></summary><p>Two systems scored on the same eval items should be compared with paired methods: per-item score differences, a paired bootstrap or McNemar&#x27;s test for binary outcomes, and confidence intervals on the difference. Pairing removes item difficulty from the noise, so smaller differences become detectable than with two independent accuracy intervals.</p></details></li>
+                <li><details><summary><span>Task Metrics: Exact Match, Overlap and pass@k</span><small>30 min</small></summary><p>Closed-form tasks use exact match or F1; open-ended text resists overlap metrics such as BLEU and ROUGE, which correlate poorly with human judgement; code is best scored by executing tests, with pass@k estimated from n samples using the unbiased estimator 1 - C(n-c, k) / C(n, k).</p></details></li>
+                <li><details><summary><span>Evaluating RAG: Retrieval Metrics and Faithfulness</span><small>30 min</small></summary><p>RAG has two failure points, so evaluate them separately: retrieval with recall@k, MRR or nDCG against labelled relevant passages, and generation with faithfulness (is every claim supported by the context?) and answer relevance. A bad answer with perfect retrieval points to the prompt or model.</p></details></li>
+                <li><details><summary><span>Benchmarks, Contamination and Leaderboards</span><small>20 min</small></summary><p>Public benchmarks leak into web-scale training data, so high scores can reflect memorisation. Contamination checks, fresh held-out sets and dynamic benchmarks are the defence, and leaderboard rank rarely predicts performance on your own task.</p></details></li>
+                <li><details><summary><span>Human Evaluation and Inter-Annotator Agreement</span><small>30 min</small></summary><p>Human judgement remains the reference for open-ended quality, but raters disagree. Clear rubrics, calibration rounds and measuring agreement with Cohen&#x27;s or Fleiss&#x27; kappa or Krippendorff&#x27;s alpha reveal whether a criterion is well defined; low agreement means fix the rubric before trusting any score, human or automated.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.2</span>LLM-as-Judge, Arenas and Regression Suites<small>4 topics</small></h3>
+              <p class="module-desc">Automating quality checks for open-ended output: when model graders can be trusted, ranking systems from pairwise votes, wiring evals into CI so prompt and model changes cannot silently regress, and measuring quality online with real users.</p>
+              <ol class="topics">
+                <li><details><summary><span>LLM-as-Judge and Its Biases</span><small>35 min</small></summary><p>A strong model can grade open-ended outputs against a rubric or compare pairs, scaling evaluation cheaply, but judges show position bias, verbosity bias and self-preference. They must be calibrated against human labels, with agreement measured, positions swapped and rubrics made specific.</p></details></li>
+                <li><details><summary><span>Pairwise Comparisons, Elo and Arena Ratings</span><small>25 min</small></summary><p>Comparing two answers side by side is easier and more consistent than scoring one in isolation. A Bradley-Terry model turns many pairwise wins into a rating per system with confidence intervals; arenas apply this to crowdsourced votes, which brings scale but also style biases and gaming risk.</p></details></li>
+                <li><details><summary><span>Eval Regression Suites in CI</span><small>30 min</small></summary><p>Every prompt edit, model snapshot change, retriever tweak or tool change can regress quality, so evals run in CI with versioned prompts, pinned model versions, per-slice thresholds and repeated sampling to separate real regressions from sampling noise.</p></details></li>
+                <li><details><summary><span>Online Evaluation: A/B Tests and Implicit Feedback</span><small>30 min</small></summary><p>Offline evals approximate; production decides. LLM features are A/B tested on task outcomes and guardrail metrics, and implicit signals (copies, regenerations, edits, abandonment) are cheaper and more honest than thumbs ratings, though each is a biased proxy.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.3</span>Production Monitoring and Incidents<small>5 topics</small></h3>
+              <p class="module-desc">Keeping deployed models healthy: distinguishing kinds of drift, tracing multi-step requests, recognising feedback loops, detecting hallucinations in live traffic, and running incident response when an AI feature misbehaves.</p>
+              <ol class="topics">
+                <li><details><summary><span>Covariate Shift, Label Shift and Concept Drift</span><small>30 min</small></summary><p>Covariate shift changes the input distribution, label shift changes class priors, and concept drift changes the relationship between inputs and outcomes. Statistics such as PSI or Kolmogorov-Smirnov detect input change, but only delayed ground truth or proxies reveal whether accuracy actually fell.</p></details></li>
+                <li><details><summary><span>Observability for LLM Applications</span><small>25 min</small></summary><p>An LLM request fans out into retrieval, prompt assembly, model calls and tool calls, so monitoring needs traces with spans per step carrying inputs, outputs, token counts, latency and cost, plus sampling and redaction because prompts carry user data.</p></details></li>
+                <li><details><summary><span>Feedback Loops and Self-Reinforcing Models</span><small>25 min</small></summary><p>When a model&#x27;s outputs decide what data is collected next, it trains on its own consequences: recommenders learn from clicks on items they chose to show, and risk models never observe outcomes for people they rejected. Exploration, counterfactual logging and position-bias correction break the loop.</p></details></li>
+                <li><details><summary><span>Detecting and Reducing Hallucinations in Production</span><small>30 min</small></summary><p>Hallucinations can be caught after generation by checking each claim against retrieved sources with an entailment model or judge, by sampling several answers and flagging disagreement, or by token-level uncertainty. Each detector has false alarms and misses, so it is tuned on labelled traces and paired with abstention or citation requirements.</p></details></li>
+                <li><details><summary><span>AI Incident Response, Kill Switches and Postmortems</span><small>25 min</small></summary><p>AI features fail in public: offensive outputs, invented policies, runaway costs, a provider update that changes behaviour. Preparedness means feature flags that can disable or degrade the feature in minutes, a non-AI fallback path, saved traces to reproduce failures, an owner on call, and blameless postmortems that add the case to the eval suite.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-8" aria-labelledby="stage-8-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 8 · 21 topics</span>
+            <h2 id="stage-8-title">Agents, Security and Governance</h2>
+            <p>The highest-risk layer: models that plan, call tools and act for users. Covers agent design and reliability, prompt injection and exfiltration, the model supply chain and privacy attacks, and the fairness, documentation and legal duties that come with shipping AI.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">8.1</span>Agents and Tool Use<small>5 topics</small></h3>
+              <p class="module-desc">From a single model call to a loop that plans, acts and observes: structured tool calls, agent control loops, designing tools and exposing them over MCP, managing memory across long tasks, and choosing workflows over autonomous multi-agent systems.</p>
+              <ol class="topics">
+                <li><details><summary><span>Function Calling and Structured Output</span><small>30 min</small></summary><p>Tool use works by giving the model JSON schemas and parsing its structured call; constrained decoding can guarantee schema-valid output by masking invalid tokens at each step. Schema validity is not semantic correctness, so arguments still need validation, authorisation and safe error messages fed back to the model.</p></details></li>
+                <li><details><summary><span>Agent Loops: ReAct, Planning and Stop Conditions</span><small>30 min</small></summary><p>An agent repeatedly asks the model for the next action, executes it and appends the observation until a stop condition. ReAct interleaves reasoning with actions; plan-and-execute separates planning from doing. Step budgets, cost caps and context management decide whether the loop terminates usefully.</p></details></li>
+                <li><details><summary><span>Designing Tools and the Model Context Protocol</span><small>30 min</small></summary><p>Agents succeed or fail on their tools: clear names and descriptions, few well-typed parameters, outputs sized for a context window, and errors that tell the model how to recover. The Model Context Protocol standardises how hosts discover and call tools, resources and prompts from separate servers, which also widens the trust boundary.</p></details></li>
+                <li><details><summary><span>Agent Memory and Context Management</span><small>30 min</small></summary><p>Long tasks overflow the context window, and stale tool outputs dilute attention. Agents manage context by summarising or compacting history, clearing old tool results, writing notes to external files or stores, retrieving long-term memories on demand, and delegating subtasks to sub-agents with fresh contexts.</p></details></li>
+                <li><details><summary><span>Workflows, Orchestrators and Multi-Agent Systems</span><small>30 min</small></summary><p>Most production &#x27;agents&#x27; are workflows: fixed sequences, routers or parallel fan-outs where code controls the path. Orchestrator-worker and multi-agent designs let a model delegate subtasks, which helps broad, parallelisable research but multiplies token cost and creates coordination failures between agents.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.2</span>Agent Reliability and Control<small>5 topics</small></h3>
+              <p class="module-desc">Making agents dependable enough to act: why multi-step success collapses, how to evaluate agents over repeated trials, least-privilege permissions, sandboxed execution, and durable state so long-running tasks survive crashes without repeating side effects.</p>
+              <ol class="topics">
+                <li><details><summary><span>Why Agents Fail: Compounding Errors and Loops</span><small>30 min</small></summary><p>Per-step reliability compounds: at 95% per step a 20-step task succeeds about 36% of the time. Agents also loop, hallucinate tool results, lose instructions as context fills, and give inconsistent results across repeated runs, so reliability must be measured over repeated trials, not single demos.</p></details></li>
+                <li><details><summary><span>Evaluating Agents: Outcomes, Trajectories and Environments</span><small>30 min</small></summary><p>Agent evaluation needs a reproducible environment (sandboxed repos, mock APIs, seeded databases), checks on the final state rather than the transcript, optional trajectory checks for cost and policy violations, and repeated trials per task. Graders that read only the final message miss agents that claim success without achieving it.</p></details></li>
+                <li><details><summary><span>Guardrails and Permissions for Agents</span><small>30 min</small></summary><p>Agents should hold the least privilege needed: scoped credentials, allowlisted tools, sandboxed code execution, human confirmation for irreversible or costly actions, idempotency keys and spend limits. Instructions in a prompt are not a permission system.</p></details></li>
+                <li><details><summary><span>Sandboxing Agent Code Execution</span><small>30 min</small></summary><p>Agents that run generated code or shell commands need isolation sized to the threat: containers share the host kernel, gVisor intercepts system calls, and Firecracker microVMs give each run its own kernel. Sandboxes also need egress allowlists, CPU, memory and time limits, no ambient credentials and disposable filesystems.</p></details></li>
+                <li><details><summary><span>Durable Execution and Idempotent Agent Actions</span><small>30 min</small></summary><p>Long-running agents crash, time out and get redeployed mid-task. Durable execution persists each step&#x27;s inputs and results so a task resumes where it stopped, and side-effecting tool calls carry idempotency keys so a replayed step does not send a second email or charge a card twice. Human approvals become persisted wait states.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.3</span>Prompt Injection and LLM Security<small>7 topics</small></h3>
+              <p class="module-desc">Threats specific to systems that obey natural language and run downloaded weights: prompt injection, exfiltration channels, jailbreaks and moderation, adversarial testing, model supply-chain risk, prompt privacy, and attacks that extract training data.</p>
+              <ol class="topics">
+                <li><details><summary><span>Direct and Indirect Prompt Injection</span><small>30 min</small></summary><p>LLMs cannot reliably separate instructions from data in the same context, so text from a user (direct injection) or from a retrieved web page, email or file (indirect injection) can override the developer&#x27;s instructions. There is no complete fix; defences limit what an injected instruction can make the system do.</p></details></li>
+                <li><details><summary><span>Data Exfiltration and the Lethal Trifecta</span><small>30 min</small></summary><p>An agent that has access to private data, processes untrusted content and can communicate externally (a tool call, a fetched URL, a rendered Markdown image) can be steered into leaking that data. Removing any one of the three capabilities, or isolating untrusted content in a quarantined model, breaks the attack.</p></details></li>
+                <li><details><summary><span>Jailbreaks, Moderation and Output Filtering</span><small>25 min</small></summary><p>Jailbreaks coax a model past its safety training through role-play, many-shot examples or optimised adversarial suffixes; input and output classifiers, policy-tuned guard models and grounding checks add layers. Each layer is bypassable, so risk is managed by defence in depth and by limiting what an output can trigger.</p></details></li>
+                <li><details><summary><span>Red-Teaming LLM Applications</span><small>30 min</small></summary><p>Red-teaming systematically attacks an application before users do: a threat model naming assets and attackers, a taxonomy of attacks (injection, jailbreak, data leakage, harmful content, tool abuse), manual testing by people with domain knowledge, automated attack generation, and findings turned into regression tests and mitigations.</p></details></li>
+                <li><details><summary><span>Model Supply-Chain Security</span><small>25 min</small></summary><p>Downloaded models are code and data from strangers. Pickle-based checkpoints can execute arbitrary code on load, fine-tunes can hide backdoors triggered by specific phrases, and poisoned training or retrieval data can implant behaviour. Defences include safetensors, signed and scanned artefacts, provenance records and evaluating third-party models before use.</p></details></li>
+                <li><details><summary><span>Privacy, PII and Prompt Data Retention</span><small>25 min</small></summary><p>Prompts, retrieved documents and logs carry personal and confidential data, so LLM systems need data classification, redaction before logging, retention limits, provider agreements on training use, and awareness that models can memorise and regurgitate training data.</p></details></li>
+                <li><details><summary><span>Memorisation, Membership Inference and Differential Privacy</span><small>30 min</small></summary><p>Models memorise rare or repeated training sequences and can be prompted to emit them, and membership inference tests whether a record was in the training set. Deduplication reduces memorisation; differential privacy (DP-SGD clips per-example gradients and adds noise) bounds any one record&#x27;s influence, at a measurable cost in accuracy.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.4</span>Responsible AI and Governance<small>4 topics</small></h3>
+              <p class="module-desc">The obligations that come with deploying models to people: measuring bias across groups, documenting models and datasets, complying with AI regulation and risk frameworks, and labelling AI-generated content.</p>
+              <ol class="topics">
+                <li><details><summary><span>Fairness Metrics and Bias Audits</span><small>30 min</small></summary><p>Fairness is measured by comparing outcomes across groups: demographic parity, equal opportunity (equal true-positive rates) and calibration within groups. When base rates differ these criteria cannot all hold at once, so teams must choose which matters for the decision, audit by slice, and test LLMs with counterfactual prompts that swap only names or demographics.</p></details></li>
+                <li><details><summary><span>Model Cards, Datasheets and System Cards</span><small>25 min</small></summary><p>Documentation states what a model or dataset is for, how it was built and evaluated, its known limitations and the uses it should not serve. Model cards cover models, datasheets cover datasets, and system cards cover a deployed product including safeguards; together they let reviewers, customers and regulators check claims.</p></details></li>
+                <li><details><summary><span>AI Regulation and Risk Management Frameworks</span><small>30 min</small></summary><p>The EU AI Act sorts systems by risk: prohibited practices, high-risk uses (hiring, credit, education) with conformity assessment, logging and human oversight, transparency duties for chatbots and generated content, and obligations for general-purpose model providers. NIST&#x27;s AI RMF and ISO/IEC 42001 give a management-system structure for meeting such rules.</p></details></li>
+                <li><details><summary><span>Content Provenance and Watermarking</span><small>25 min</small></summary><p>Two approaches label AI-generated content: watermarks embed a statistical signal in the output (for text, biasing token choices using a secret key) that a detector can test for, and provenance metadata signs content with its origin and edit history. Watermarks weaken under paraphrase or translation, and metadata is easily stripped.</p></details></li>
+              </ol>
+            </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" style="border-top:2px solid var(--line)">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand"><img src="../assets/logo.svg" alt="" width="28" height="28"/>Agentic Learning Studio</div>
+      <p style="margin-top:10px">MIT licensed. Local-first. No telemetry.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#install">Install</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/issues" target="_blank" rel="noopener">Report an issue</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

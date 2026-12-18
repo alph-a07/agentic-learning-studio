@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Programming Language Internals curriculum · Agentic Learning Studio</title>
+<meta name="description" content="Programming Language Internals: 135 topics in 8 stages. How languages are built and run: parsing, types, optimisation, code generation, interpreters, JITs, GC and runtimes."/>
+<link rel="canonical" href="https://alph-a07.github.io/agentic-learning-studio/courses/language-internals.html"/>
+<meta name="robots" content="index, follow"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Programming Language Internals curriculum · Agentic Learning Studio"/>
+<meta property="og:description" content="Programming Language Internals: 135 topics in 8 stages. How languages are built and run: parsing, types, optimisation, code generation, interpreters, JITs, GC and runtimes."/>
+<meta property="og:url" content="https://alph-a07.github.io/agentic-learning-studio/courses/language-internals.html"/>
+<meta property="og:image" content="https://alph-a07.github.io/agentic-learning-studio/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="theme-color" content="#f6f2ea"/>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"/>
+<link rel="alternate icon" href="../favicon.ico" type="image/x-icon"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../styles.css"/>
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search).get('theme');
+    var stored = localStorage.getItem('theme');
+    var dark = p ? p === 'dark' : stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', dark);
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#syllabus">Skip to the curriculum</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Agentic Learning Studio home">
+      <img src="../assets/logo.svg" alt="" width="32" height="32"/>
+      <span>Agentic Learning Studio</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html#how-it-works">How it works</a>
+      <a href="../index.html#features">Features</a>
+      <a href="../courses.html">Courses</a>
+      <a href="../index.html#install">Install</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <button class="icon-btn" type="button" onclick="toggleDarkMode()" aria-label="Switch light or dark theme" title="Theme (contrast)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" onclick="toggleMenu(this)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" data-open="false" onclick="closeMenu()">
+    <a href="../index.html#how-it-works">How it works</a>
+    <a href="../index.html#features">Features</a>
+    <a href="../courses.html">Courses</a>
+    <a href="../index.html#install">Install</a>
+    <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="page-head course-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../courses.html">Courses</a><span aria-hidden="true">/</span><a href="../courses.html?category=software-engineering">Software engineering</a></nav>
+      <h1>Programming Language Internals</h1>
+      <p class="meta course-meta"><span><b>135</b> topics</span><span>~76 h</span><span>Advanced</span><span>8 stages</span></p>
+      <p class="lead">How languages are built and run: parsing, types, optimisation, code generation, interpreters, JITs, GC and runtimes.</p>
+      <div class="cmd course-cmd"><code>als init --starter language-internals</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start Programming Language Internals">Copy</button></div>
+      <p class="course-note">Run it in an empty folder, then open your coding agent there and type <code>/als-teach</code>. You can reorder, drop or add topics before you start.</p>
+    </div>
+  </section>
+
+  <section class="course-overview">
+    <div class="wrap overview-grid">
+          <div class="overview-block"><h2>Who it is for</h2><p>Engineers who want to understand how compilers, interpreters and language runtimes work inside</p></div>
+          <div class="overview-block"><h2>By the end you can</h2><ul><li>Build lexers, LL, LR, Pratt and PEG parsers, and compile ASTs to bytecode for a working interpreter</li><li>Specify languages with operational semantics and implement type checking, Hindley-Milner inference and exhaustive pattern matching</li><li>Build CFGs, dominator trees and SSA, and apply dataflow analysis, abstract interpretation and classic optimisation passes by hand</li><li>Generate code with instruction selection, scheduling and register allocation, and explain object files, linking and unwinding</li><li>Explain how JITs speculate, deoptimise and use inline caches, and benchmark and diagnose slow paths in V8, HotSpot or CPython</li><li>Compare GC designs, size heaps and find leaks, and explain how closures, async runtimes, memory models and FFIs are implemented</li></ul></div>
+          <div class="overview-block"><h2>Before you start</h2><ul><li>Fluent in at least one compiled and one dynamically typed language</li><li>Data structures: trees, hash tables and graphs</li><li>Basic computer architecture: registers, the stack and the memory hierarchy</li><li>Comfort reading set notation, inference rules and simple proofs by induction</li></ul></div>
+    </div>
+  </section>
+
+  <section class="syllabus" id="syllabus">
+    <div class="wrap syllabus-grid">
+      <aside class="stage-nav" aria-label="Stages">
+        <h2>Stages</h2>
+        <ol>
+            <li><a href="#stage-1">Lexing and Parsing<span>17</span></a></li>
+            <li><a href="#stage-2">Names, Macros and Semantics<span>12</span></a></li>
+            <li><a href="#stage-3">Type Systems<span>18</span></a></li>
+            <li><a href="#stage-4">Intermediate Representations and Optimisation<span>18</span></a></li>
+            <li><a href="#stage-5">Code Generation and Toolchains<span>16</span></a></li>
+            <li><a href="#stage-6">Interpreters and Virtual Machines<span>20</span></a></li>
+            <li><a href="#stage-7">Memory Management<span>15</span></a></li>
+            <li><a href="#stage-8">Closures, Control and Concurrency Runtimes<span>19</span></a></li>
+        </ol>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="toggleTopicDetails(this)" aria-pressed="false">Show what each topic covers</button>
+      </aside>
+      <div class="stages">
+        <section class="stage" id="stage-1" aria-labelledby="stage-1-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 1 · 17 topics</span>
+            <h2 id="stage-1-title">Lexing and Parsing</h2>
+            <p>Turns raw source text into syntax trees: regular languages and automata for tokens, top-down and bottom-up parsing algorithms, general and incremental parsers for editors, and the tree representations and diagnostics every later phase reuses.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">1.1</span>Source Text, Regular Languages and Lexing<small>5 topics</small></h3>
+              <p class="module-desc">How syntax is specified with context-free grammars, how source bytes become characters and tokens, the automata theory behind lexer generators, and the spots where mainstream languages make lexing depend on context.</p>
+              <ol class="topics">
+                <li><details><summary><span>Context-Free Grammars, BNF and Ambiguity</span><small>30 min</small></summary><p>How a context-free grammar in BNF defines a language through productions and derivations, why E -&gt; E + E | E * E | num is ambiguous, and how precedence and associativity are encoded by layering non-terminals or declared to a parser generator.</p></details></li>
+                <li><details><summary><span>Tokens, Regular Expressions and Hand-Written Lexers</span><small>35 min</small></summary><p>Why the front end splits characters into tokens with a lexer based on regular languages, how regular expressions become NFAs and then DFAs via Thompson&#x27;s and subset construction, and why most production compilers still hand-write lexers for speed and precise diagnostics.</p></details></li>
+                <li><details><summary><span>Regular Expressions to DFAs: Thompson, Subset Construction and Minimisation</span><small>40 min</small></summary><p>How Thompson&#x27;s construction turns each regex operator into a small epsilon-NFA fragment, how subset construction builds a DFA whose states are sets of NFA states using epsilon-closure, how Hopcroft&#x27;s algorithm merges equivalent states, and how a lexer generator unions every token&#x27;s automaton with priorities for ties.</p></details></li>
+                <li><details><summary><span>Maximal Munch and Context-Sensitive Lexing</span><small>25 min</small></summary><p>Why lexers apply the longest-match rule with keywords taking priority over identifiers, and the places where the lexer needs context: &#x27;&gt;&gt;&#x27; closing nested C++ templates, &#x27;/&#x27; as division or regex in JavaScript, Python&#x27;s INDENT and DEDENT tokens and Go&#x27;s automatic semicolons.</p></details></li>
+                <li><details><summary><span>Source Text: Encodings, Unicode Identifiers and Trojan Source</span><small>25 min</small></summary><p>Why a lexer must decide how bytes become characters (UTF-8 decoding, byte-order marks, line terminators), how Unicode Standard Annex #31 defines which code points may start or continue an identifier, why normalisation (NFC versus NFKC) decides identifier equality, and how bidirectional control characters make source display differently from how it compiles.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.2</span>Top-Down Parsing<small>5 topics</small></h3>
+              <p class="module-desc">Predictive parsing as production compilers practise it: hand-written recursive descent, FIRST/FOLLOW-driven LL(1) tables, Pratt parsing for expressions, parser combinators and PEGs, and recovery from syntax errors.</p>
+              <ol class="topics">
+                <li><details><summary><span>Recursive Descent and LL Parsing</span><small>40 min</small></summary><p>How a recursive-descent parser maps each grammar rule to a function that consumes tokens with one-token lookahead, why left recursion must be rewritten as iteration, how FIRST and FOLLOW sets decide which production to take, and why most hand-written production parsers use it.</p></details></li>
+                <li><details><summary><span>FIRST/FOLLOW Sets and LL(1) Parse Tables</span><small>35 min</small></summary><p>How to compute FIRST and FOLLOW sets as a fixed point over the grammar, fill an LL(1) table with one production per (non-terminal, lookahead) cell, recognise a conflict as two entries in one cell, and remove common prefixes by left factoring so a table-driven or recursive-descent parser can predict deterministically.</p></details></li>
+                <li><details><summary><span>Pratt Parsing and Operator Precedence</span><small>35 min</small></summary><p>How a Pratt (top-down operator precedence) parser gives each token a prefix handler, an infix handler and a binding power, so one loop handles precedence, associativity, prefix, postfix and call syntax without a grammar rule per precedence level.</p></details></li>
+                <li><details><summary><span>Parser Combinators, PEGs and Packrat Parsing</span><small>35 min</small></summary><p>How parser combinators build parsers as higher-order functions (sequence, choice, many, map), how parsing expression grammars replace ambiguous choice with ordered choice so every PEG has at most one parse, and how packrat memoisation gives linear time at the cost of memory proportional to input size.</p></details></li>
+                <li><details><summary><span>Syntax Error Recovery and Diagnostics</span><small>30 min</small></summary><p>Why a parser should report several errors per run rather than stop at the first, how panic-mode recovery skips to synchronising tokens such as &#x27;;&#x27; or &#x27;}&#x27;, how error productions and inserted missing tokens give better messages, and why IDE parsers must always produce a tree.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.3</span>Bottom-Up, General and Incremental Parsing<small>4 topics</small></h3>
+              <p class="module-desc">Shift-reduce parsing and the item-set automata behind yacc and Bison, general Earley and GLR parsers for ambiguous grammars, and incremental reparsing that keeps editor trees current on every keystroke.</p>
+              <ol class="topics">
+                <li><details><summary><span>LR Parsing and Parser Generators</span><small>40 min</small></summary><p>How shift-reduce parsing uses a stack and an LR automaton to find handles bottom-up, why LALR(1) tables are compact enough for yacc and Bison, what shift-reduce and reduce-reduce conflicts mean, and when generated parsers, PEG or GLR are the better tool.</p></details></li>
+                <li><details><summary><span>Building LR(0), SLR and LALR Automata from Item Sets</span><small>40 min</small></summary><p>How an LR item marks progress through a production with a dot, how closure and goto build the canonical collection of item sets that become parser states, how SLR uses FOLLOW sets to place reduce actions, and how LALR merges LR(1) states with equal cores, occasionally creating reduce-reduce conflicts.</p></details></li>
+                <li><details><summary><span>Earley and GLR Parsing for Ambiguous Grammars</span><small>35 min</small></summary><p>How general parsers handle any context-free grammar: Earley parsing keeps sets of dotted items per input position with predict, scan and complete steps in O(n^3) worst case, while GLR forks the LR stack on conflicts into a graph-structured stack and returns a shared packed parse forest for ambiguous input.</p></details></li>
+                <li><details><summary><span>Incremental Parsing and Editor Syntax Trees</span><small>30 min</small></summary><p>How editors reparse on every keystroke without starting over: an edit marks the affected nodes, the parser reuses unchanged subtrees whose surrounding parser state still matches, and the cost becomes proportional to the edit rather than the file, while highlighting queries rerun over the updated tree.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.4</span>Syntax Trees and Diagnostics<small>3 topics</small></h3>
+              <p class="module-desc">What the parser hands to the rest of the compiler: parse trees versus ASTs and lossless trees, how nodes are stored and traversed, and how source spans flow through to precise, actionable error messages.</p>
+              <ol class="topics">
+                <li><details><summary><span>Parse Trees, ASTs and Lossless Syntax Trees</span><small>30 min</small></summary><p>What an AST drops relative to the parse tree (parentheses, punctuation, chain productions), how to design node types that carry source spans, and why formatters and refactoring tools keep lossless syntax trees that preserve whitespace and comments.</p></details></li>
+                <li><details><summary><span>AST Representation: Visitors, Arenas and the Expression Problem</span><small>30 min</small></summary><p>How compilers store and traverse ASTs: class hierarchies with the visitor pattern versus sum types with pattern matching, the expression problem of adding node kinds versus adding passes, and why arena or index-based node storage beats individually boxed nodes for allocation speed, cache locality and parent links.</p></details></li>
+                <li><details><summary><span>Source Spans and Diagnostic Design</span><small>25 min</small></summary><p>How tokens carry byte-offset spans that later phases thread through AST and IR nodes, how offsets map to line and column (and to UTF-16 columns for editors), and what makes a good diagnostic: a primary span, labelled secondary spans, an error code and a machine-applicable suggestion.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-2" aria-labelledby="stage-2-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 2 · 12 topics</span>
+            <h2 id="stage-2-title">Names, Macros and Semantics</h2>
+            <p>Gives a parsed program meaning: binding names across scopes and modules, macro systems that extend the syntax, compile-time evaluation, and the lambda calculus, operational semantics and abstract machines used to specify and reason about evaluation.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">2.1</span>Scopes, Modules and Desugaring<small>3 topics</small></h3>
+              <p class="module-desc">Resolving each identifier to its declaration through nested scopes, organising names into modules compiled separately against interface summaries, and lowering surface syntax into a smaller core language.</p>
+              <ol class="topics">
+                <li><details><summary><span>Scopes, Symbol Tables and Name Resolution</span><small>30 min</small></summary><p>How a resolver walks the AST with a stack of scopes to bind each use of an identifier to its declaration, the difference between lexical and dynamic scope, and edge cases such as shadowing, hoisting, mutual recursion and use before definition.</p></details></li>
+                <li><details><summary><span>Modules, Imports and Separate Compilation</span><small>35 min</small></summary><p>How a module system gives each name a qualified home, how imports resolve to files or packages, why cyclic imports need special handling, and how separate compilation relies on interface summaries (C headers, OCaml .mli files, Rust crate metadata, Go export data) so dependents rebuild only when an interface changes.</p></details></li>
+                <li><details><summary><span>Desugaring and Lowering</span><small>30 min</small></summary><p>How compilers translate surface constructs (for-each loops, comprehensions, string interpolation, pattern matching, Rust&#x27;s ? operator) into a smaller core language before later phases, and the trade-off between a simpler back end and losing source detail for diagnostics.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.2</span>Macros and Compile-Time Evaluation<small>4 topics</small></h3>
+              <p class="module-desc">Ways languages let programs run code at compile time: token-level C macros, hygienic macro expanders, procedural macros and source generators, and constant evaluation by an interpreter embedded in the compiler.</p>
+              <ol class="topics">
+                <li><details><summary><span>Textual Macros and the C Preprocessor</span><small>25 min</small></summary><p>How the C preprocessor rewrites tokens before parsing with object-like and function-like macros, why unparenthesised arguments, double evaluation and the do { } while (0) idiom matter, and how include guards and conditional compilation shape every C and C++ build.</p></details></li>
+                <li><details><summary><span>Hygienic Macros and Syntax Objects</span><small>35 min</small></summary><p>Why naive macro expansion captures or shadows user variables, how hygienic expanders attach scope information to identifiers (renaming, marks or sets of scopes) so names introduced by a macro cannot collide with names at the use site, and when a macro must deliberately break hygiene.</p></details></li>
+                <li><details><summary><span>Procedural Macros and Compile-Time Code Generation</span><small>35 min</small></summary><p>How procedural macros run arbitrary code over token streams or ASTs at compile time to derive implementations and define attribute or DSL syntax, how they compare with source generators and annotation processors that emit new files, and what they cost in build time, error spans and IDE support.</p></details></li>
+                <li><details><summary><span>Compile-Time Evaluation: constexpr, comptime and Const Generics</span><small>30 min</small></summary><p>How compilers embed an interpreter to evaluate code during compilation, what restrictions keep it deterministic and terminating (no I/O, step limits, rejecting undefined behaviour), and how languages use it for constant tables, generics parameterised by values and Zig&#x27;s types-as-values.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.3</span>Formal Semantics and Evaluation<small>5 topics</small></h3>
+              <p class="module-desc">The mathematical tools for saying what programs mean: lambda calculus and substitution, big-step and small-step rules, evaluation strategies and laziness, continuation-passing style, and abstract machines that bridge to real VMs.</p>
+              <ol class="topics">
+                <li><details><summary><span>The Lambda Calculus, Substitution and Alpha-Equivalence</span><small>35 min</small></summary><p>How the untyped lambda calculus models computation with only variables, abstraction and application, how beta reduction works by capture-avoiding substitution, why alpha-renaming and de Bruijn indices make binding precise, and how Church encodings build booleans and numbers without primitives.</p></details></li>
+                <li><details><summary><span>Operational Semantics: Small-Step and Big-Step</span><small>35 min</small></summary><p>How a language&#x27;s meaning is specified with inference rules: big-step (natural) semantics relates an expression directly to its final value, small-step semantics performs one reduction at a time inside evaluation contexts, and why small-step can describe non-termination, errors and interleaving that big-step hides.</p></details></li>
+                <li><details><summary><span>Evaluation Strategies: Call-by-Value, Call-by-Name and Laziness</span><small>30 min</small></summary><p>How call-by-value evaluates arguments before the call, call-by-name substitutes unevaluated expressions, and call-by-need (laziness) evaluates each argument at most once by updating a thunk, and the practical effects on termination, space leaks and where side effects can happen.</p></details></li>
+                <li><details><summary><span>Continuations and Continuation-Passing Style</span><small>35 min</small></summary><p>How a continuation represents the rest of the computation, how the CPS transform makes every call a tail call that receives an explicit continuation, why that makes evaluation order and control flow explicit for a compiler, and how exceptions, generators and early return become continuation calls.</p></details></li>
+                <li><details><summary><span>Abstract Machines: SECD and CEK</span><small>35 min</small></summary><p>How abstract machines turn a semantics into a step function over explicit state: the CEK machine&#x27;s control expression, environment and continuation, Landin&#x27;s SECD machine, and why making the continuation a data structure is the bridge between a recursive interpreter and a stack-based VM.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-3" aria-labelledby="stage-3-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 3 · 18 topics</span>
+            <h2 id="stage-3-title">Type Systems</h2>
+            <p>Specifies and implements the static checks that rule out whole classes of errors: typing rules and soundness proofs, inference from Hindley-Milner to constraint solvers, subtyping and advanced types, and how generics and dispatch become runtime structures.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">3.1</span>Type Checking Foundations<small>5 topics</small></h3>
+              <p class="module-desc">The design space of type systems and the core checking algorithms: soundness and gradual typing, typing rules and bidirectional checking, progress and preservation proofs, algebraic data types with exhaustive matching, and flow-sensitive narrowing.</p>
+              <ol class="topics">
+                <li><details><summary><span>Static, Dynamic and Gradual Typing</span><small>25 min</small></summary><p>The difference between checking types before execution and tagging values at run time, what soundness means (well-typed programs cannot go wrong in specified ways), and how gradual systems like TypeScript and mypy add an &#x27;any&#x27; escape hatch that makes them deliberately unsound.</p></details></li>
+                <li><details><summary><span>Typing Rules and Bidirectional Type Checking</span><small>40 min</small></summary><p>How typing judgments (Γ ⊢ e : T) and inference rules specify a checker, how it becomes a recursive walk over the AST with a type environment, and why bidirectional checking (synthesise types upward, check against expected types downward) handles lambdas and literals without full inference.</p></details></li>
+                <li><details><summary><span>Type Soundness: Progress and Preservation</span><small>40 min</small></summary><p>What proving a type system sound involves: progress (a well-typed term is a value or can take a step) and preservation (a step keeps the type), how together they rule out stuck states, and how features such as mutable references, null or covariant arrays break the proof unless runtime checks are added.</p></details></li>
+                <li><details><summary><span>Algebraic Data Types and Exhaustiveness Checking</span><small>35 min</small></summary><p>How sum and product types model data precisely, how pattern matching destructures them, and how the compiler finds missing cases and unreachable arms using Maranget&#x27;s usefulness algorithm over a matrix of patterns, including nested, wildcard and guarded patterns.</p></details></li>
+                <li><details><summary><span>Flow-Sensitive Typing and Narrowing</span><small>30 min</small></summary><p>How checkers refine a variable&#x27;s type along control-flow paths after tests such as typeof, instanceof, null checks or discriminant comparisons, when assignments or possible mutation must invalidate a refinement, and how this differs from one declared type per variable.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.2</span>Inference and Polymorphism<small>4 topics</small></h3>
+              <p class="module-desc">How compilers recover types the programmer omitted and generalise code over types: Algorithm W, System F and parametricity, the constraint-based local inference of Rust, Swift and TypeScript, and overload resolution.</p>
+              <ol class="topics">
+                <li><details><summary><span>Hindley-Milner Type Inference</span><small>45 min</small></summary><p>How Algorithm W infers the most general type by introducing type variables, unifying them with an occurs check and generalising at let bindings (let-polymorphism), and why adding subtyping or higher-rank types breaks complete inference.</p></details></li>
+                <li><details><summary><span>System F, Higher-Rank Types and Parametricity</span><small>40 min</small></summary><p>How System F makes type abstraction and application explicit, why rank-N types such as (forall a. a -&gt; a) -&gt; Int cannot be inferred and need annotations, and how parametricity yields theorems for free: a function of type forall a. [a] -&gt; [a] can only rearrange, drop or duplicate elements.</p></details></li>
+                <li><details><summary><span>Local and Constraint-Based Type Inference in Practice</span><small>35 min</small></summary><p>How Rust, Swift, Kotlin and TypeScript infer types within a function by generating constraints and solving them with unification plus subtyping or overload choice, why their function signatures stay annotated, and how overloading combined with literals can make constraint solving exponential.</p></details></li>
+                <li><details><summary><span>Overload Resolution and Implicit Conversions</span><small>30 min</small></summary><p>How a compiler picks among overloaded functions by collecting viable candidates, ranking the conversion each argument needs (exact match, promotion, conversion, user-defined), and reporting ambiguity when no candidate is best on every argument, and why implicit conversions make the outcome hard to predict.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.3</span>Subtyping and Advanced Type Features<small>4 topics</small></h3>
+              <p class="module-desc">Type features beyond plain values and functions: variance rules that keep subtyping safe under mutation, effect types and checked exceptions, refinement and dependent types, and type-level computation that can make checking undecidable.</p>
+              <ol class="topics">
+                <li><details><summary><span>Subtyping and Variance</span><small>35 min</small></summary><p>How subtyping lets an S be used where a T is expected, why function types are contravariant in parameters and covariant in results, why mutable containers must be invariant, and how declaration-site and use-site variance annotations express this.</p></details></li>
+                <li><details><summary><span>Effect Systems and Checked Exceptions</span><small>35 min</small></summary><p>How a type system can track what a computation does, not only what it returns: Java&#x27;s checked exceptions, Haskell&#x27;s IO, Koka&#x27;s row-typed effects and async markers, how effect polymorphism lets higher-order functions pass effects through, and why lacking it made checked exceptions unpopular.</p></details></li>
+                <li><details><summary><span>Refinement and Dependent Types</span><small>40 min</small></summary><p>How refinement types attach logical predicates to base types (an int greater than 0, a list of length n) and discharge proof obligations with an SMT solver, and how full dependent types let types mention values so the checker can prove properties such as safe indexing by evaluation.</p></details></li>
+                <li><details><summary><span>Type-Level Computation and Turing-Complete Type Systems</span><small>30 min</small></summary><p>How type systems compute at compile time with conditional, mapped and recursive types, C++ template metaprogramming and trait resolution, why expressive enough systems become Turing complete so checking may not terminate, and how compilers impose recursion limits instead.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.4</span>Generics and Dispatch<small>5 topics</small></h3>
+              <p class="module-desc">How polymorphism becomes machine-level structure: monomorphisation versus erasure, vtables and fat pointers, type classes compiled by dictionary passing, structural conformance checked statically and cached at run time, and multiple dispatch.</p>
+              <ol class="topics">
+                <li><details><summary><span>Monomorphisation vs Type Erasure</span><small>35 min</small></summary><p>How generics are compiled either by generating a specialised copy per instantiation (C++ templates, Rust) or one copy over boxed values with type arguments erased (Java, TypeScript), and the trade-offs in run-time speed, code size, compile time and reflection.</p></details></li>
+                <li><details><summary><span>Vtables, Fat Pointers and Dynamic Dispatch</span><small>35 min</small></summary><p>How C++ and Java dispatch virtual calls through a per-class table of function pointers reached from each object, how Rust&#x27;s dyn Trait and Go interfaces use fat pointers (data plus vtable or itab) instead, and why devirtualisation matters more than the indirect call itself.</p></details></li>
+                <li><details><summary><span>Type Classes, Traits and Dictionary Passing</span><small>35 min</small></summary><p>How Haskell type classes and Rust traits attach behaviour to types after the fact, how compilers implement bounded polymorphism by passing a dictionary of methods at run time or resolving the instance statically, and how coherence (orphan) rules keep instance resolution unambiguous.</p></details></li>
+                <li><details><summary><span>Structural vs Nominal Typing</span><small>25 min</small></summary><p>Why nominal systems (Java, C#, Rust) relate types by declared names while structural systems (TypeScript, OCaml objects, Go interfaces) relate them by shape, and how a runtime supports structural conformance, for example Go building and caching itabs.</p></details></li>
+                <li><details><summary><span>Multiple Dispatch, Method Resolution Order and Multimethods</span><small>30 min</small></summary><p>How single dispatch selects a method by the receiver&#x27;s class alone, how multiple dispatch selects by the runtime types of all arguments and picks the most specific method, and how languages with multiple inheritance linearise superclasses with the C3 algorithm to get a consistent method resolution order.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-4" aria-labelledby="stage-4-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 4 · 18 topics</span>
+            <h2 id="stage-4-title">Intermediate Representations and Optimisation</h2>
+            <p>The middle end of an optimising compiler: choosing an IR, building control-flow graphs and dominator trees, dataflow, SSA and abstract interpretation, then the scalar, loop and interprocedural passes that earn most of the speed-up.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">4.1</span>IR Design and Control-Flow Graphs<small>3 topics</small></h3>
+              <p class="module-desc">The representations optimisers work on: three-address code in basic blocks, linear versus graph-based and multi-level IR designs, and the dominator trees and loop nesting forests computed from the CFG.</p>
+              <ol class="topics">
+                <li><details><summary><span>Three-Address Code and Control-Flow Graphs</span><small>35 min</small></summary><p>Why compilers lower ASTs into a linear IR of simple instructions with explicit temporaries, how basic blocks are found from leaders and joined into a control-flow graph, and why most analyses run on the CFG rather than the tree.</p></details></li>
+                <li><details><summary><span>IR Design: LLVM IR, MLIR and Sea of Nodes</span><small>35 min</small></summary><p>How IR designs differ in level and shape: linear instructions in basic blocks (LLVM IR, GIMPLE), sea-of-nodes graphs where instructions float free of blocks and are scheduled late, and multi-level IRs such as MLIR dialects that lower step by step, and what each makes easy or hard.</p></details></li>
+                <li><details><summary><span>Dominator Trees, Loop Nesting and Irreducible Control Flow</span><small>35 min</small></summary><p>How to compute dominators with the iterative Cooper-Harvey-Kennedy algorithm over reverse postorder, build the dominator tree, find natural loops from back edges whose head dominates the tail, nest them into a loop forest and recognise irreducible loops with more than one entry.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.2</span>Dataflow, SSA and Abstract Interpretation<small>4 topics</small></h3>
+              <p class="module-desc">Analysing all paths at once: fixed-point dataflow analysis over lattices, abstract interpretation with widening for infinite domains, and constructing and correctly leaving static single assignment form.</p>
+              <ol class="topics">
+                <li><details><summary><span>Dataflow Analysis: Liveness and Reaching Definitions</span><small>40 min</small></summary><p>How forward and backward dataflow analyses compute per-block facts with transfer functions and a meet operator over a lattice, iterating to a fixed point, with liveness (backward, union) and reaching definitions (forward, union) as the canonical cases.</p></details></li>
+                <li><details><summary><span>Abstract Interpretation: Lattices, Widening and Static Analysers</span><small>40 min</small></summary><p>How abstract interpretation runs a program over abstract values (signs, intervals, nullness) instead of concrete ones, why the domain must be a lattice with sound transfer functions, and how widening forces loops over infinite-height domains such as intervals to converge at some cost in precision.</p></details></li>
+                <li><details><summary><span>SSA Form, Dominance and Phi Nodes</span><small>45 min</small></summary><p>How static single assignment gives every variable exactly one definition, why phi nodes are needed where control flow merges, how dominators and dominance frontiers tell the Cytron et al. algorithm where to place them, and why SSA makes many optimisations simpler.</p></details></li>
+                <li><details><summary><span>Leaving SSA: Phi Elimination, Lost Copies and Swaps</span><small>35 min</small></summary><p>How compilers translate out of SSA by turning phis into copies on incoming edges, why critical edges must be split first, how naive copy insertion breaks after optimisation (the lost-copy and swap problems), and how parallel copies and coalescing produce correct code with few moves.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.3</span>Scalar and Loop Optimisation<small>6 topics</small></h3>
+              <p class="module-desc">The local and loop passes that remove redundant work: sparse constant propagation, value numbering, peephole rewrites, invariant code motion and vectorisation, dependence-driven loop transforms, and the undefined-behaviour assumptions that license aggressive rewrites.</p>
+              <ol class="topics">
+                <li><details><summary><span>Constant Propagation and Dead Code Elimination</span><small>30 min</small></summary><p>How sparse conditional constant propagation on SSA finds constants and unreachable branches together, how dead code elimination removes instructions whose results are unused and have no side effects, and why pass pipelines repeat because each pass exposes work for others.</p></details></li>
+                <li><details><summary><span>Value Numbering and Common Subexpression Elimination</span><small>30 min</small></summary><p>How local value numbering gives the same number to expressions guaranteed to compute the same value within a block, how global value numbering extends this over the dominator tree on SSA with hashing and commutativity, and why loads and calls need memory-dependence information before they can be merged.</p></details></li>
+                <li><details><summary><span>Peephole Optimisation and Algebraic Simplification</span><small>30 min</small></summary><p>How peephole optimisers rewrite small instruction windows or IR patterns with local rules (x * 2 to x &lt;&lt; 1, x - x to 0, redundant loads, jumps to jumps), why every rule must hold for all inputs including overflow and NaN, and how rewrite DSLs and SMT-based checking keep rule sets correct.</p></details></li>
+                <li><details><summary><span>Loop Optimisations: LICM, Strength Reduction and Vectorisation</span><small>40 min</small></summary><p>How compilers find natural loops via back edges, hoist loop-invariant code, replace multiplications with induction-variable additions, unroll to cut branch overhead and auto-vectorise when dependence analysis proves iterations independent, and how possible aliasing blocks all of it.</p></details></li>
+                <li><details><summary><span>Dependence Analysis, Loop Interchange and Tiling</span><small>40 min</small></summary><p>How compilers decide whether loop iterations touch the same memory using dependence tests on array subscripts (GCD and Banerjee tests, distance and direction vectors), and how that licenses loop interchange, fusion and tiling for cache locality, as polyhedral optimisers do automatically.</p></details></li>
+                <li><details><summary><span>Undefined Behaviour and Aggressive Optimisation</span><small>35 min</small></summary><p>Why C and C++ compilers may assume undefined behaviour never happens, how that licenses removing null checks after a dereference, assuming signed loop counters never overflow and deleting side-effect-free infinite loops, and how sanitizers and flags such as -fwrapv restore predictability.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.4</span>Interprocedural and Whole-Program Optimisation<small>5 topics</small></h3>
+              <p class="module-desc">Optimisations that see past one function: alias and points-to analysis, call graphs and devirtualisation, inlining budgets, escape analysis, and link-time and profile-guided optimisation across a whole program.</p>
+              <ol class="topics">
+                <li><details><summary><span>Alias and Points-To Analysis</span><small>40 min</small></summary><p>How compilers decide whether two pointers may refer to the same memory: type-based alias rules from the language standard, flow-insensitive points-to analysis with Andersen&#x27;s inclusion constraints or Steensgaard&#x27;s unification, and why imprecise answers block load elimination, reordering and vectorisation.</p></details></li>
+                <li><details><summary><span>Call Graphs, Class Hierarchy Analysis and Devirtualisation</span><small>35 min</small></summary><p>How compilers build a call graph when calls go through function pointers or virtual methods, using class hierarchy analysis and rapid type analysis to bound the possible targets, and how that enables devirtualisation, interprocedural constant propagation and dead-function removal, guarded when the hierarchy is open.</p></details></li>
+                <li><details><summary><span>Inlining and Its Budget</span><small>30 min</small></summary><p>Why inlining is the enabling optimisation (it removes call overhead and exposes the callee to constant propagation and escape analysis), how compilers decide using size thresholds, call frequency and profiles, and how excessive inlining bloats code and instruction caches.</p></details></li>
+                <li><details><summary><span>Escape Analysis and Scalar Replacement</span><small>35 min</small></summary><p>How a compiler proves an object never escapes its allocating function or thread and then allocates it on the stack, splits it into scalars in registers or removes its locks, and why a single leak (a store to a field, an unknown call) defeats the analysis.</p></details></li>
+                <li><details><summary><span>Link-Time and Profile-Guided Optimisation</span><small>35 min</small></summary><p>How link-time optimisation keeps IR in object files so the optimiser can inline and prune across translation units, how ThinLTO keeps that parallel using summaries, and how profile-guided optimisation feeds measured branch and call frequencies into inlining, block layout and hot/cold splitting.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-5" aria-labelledby="stage-5-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 5 · 16 topics</span>
+            <h2 id="stage-5-title">Code Generation and Toolchains</h2>
+            <p>The back end and the tools around it: selecting, scheduling and register-allocating machine instructions, lowering switches, exceptions and tail calls, producing object files and debug info, and the engineering practices that make compilers usable and trustworthy.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">5.1</span>Instruction Selection, Scheduling and Registers<small>4 topics</small></h3>
+              <p class="module-desc">Turning optimised IR into machine code: tiling IR with target instructions, ordering them to hide pipeline latency, assigning registers by graph colouring or linear scan, and laying out frames for the platform calling convention.</p>
+              <ol class="topics">
+                <li><details><summary><span>Instruction Selection</span><small>30 min</small></summary><p>How a back end maps IR operations to target instructions by tiling expression trees or DAGs with patterns, using maximal munch or dynamic programming, why one x86 instruction can cover an address computation like base + index*8 + 16, and how targets are described declaratively.</p></details></li>
+                <li><details><summary><span>Instruction Scheduling and Pipelines</span><small>30 min</small></summary><p>How a scheduler reorders instructions within a block or trace to hide latencies on a pipelined CPU using a dependence DAG and list scheduling with critical-path priorities, why it pulls against register allocation, and why out-of-order cores reduce but do not remove its value.</p></details></li>
+                <li><details><summary><span>Register Allocation: Graph Colouring and Linear Scan</span><small>40 min</small></summary><p>How liveness yields an interference graph whose k-colouring assigns k machine registers, why colouring is NP-complete so Chaitin-Briggs uses simplify-and-spill heuristics, how coalescing removes copies, and why JITs often prefer the cheaper linear-scan allocator.</p></details></li>
+                <li><details><summary><span>Stack Frames and Calling Conventions</span><small>35 min</small></summary><p>How a calling convention fixes which registers carry arguments and results, which are caller-saved or callee-saved, stack alignment and the red zone, and how prologues and epilogues build frames holding the return address, saved registers, locals and spill slots.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.2</span>Lowering Control Constructs<small>3 topics</small></h3>
+              <p class="module-desc">How high-level control flow reaches the machine: jump tables, search trees and decision trees for switch and match, table-driven exceptions with stack unwinding, and tail calls and trampolines that bound stack depth.</p>
+              <ol class="topics">
+                <li><details><summary><span>Compiling Switch Statements and Pattern Matches</span><small>30 min</small></summary><p>How compilers lower multi-way branches: jump tables for dense cases, binary search or bit tests for sparse ones, and how nested pattern matches compile to backtracking automata or decision trees that test each subterm at most once, trading code size against the number of tests.</p></details></li>
+                <li><details><summary><span>Exception Handling: Zero-Cost Tables and Stack Unwinding</span><small>35 min</small></summary><p>How compilers implement exceptions: setjmp/longjmp-style handler registration that costs on every try, versus table-driven zero-cost exceptions where the compiler emits unwind tables and landing pads and an unwinder walks frames using DWARF call-frame information, running destructors on the way to a handler.</p></details></li>
+                <li><details><summary><span>Tail Calls, Trampolines and Stack Depth</span><small>30 min</small></summary><p>How a call in tail position can reuse the caller&#x27;s frame so recursion runs in constant stack space, why guaranteeing it conflicts with stack traces, calling conventions and destructors, and how trampolines and CPS let languages without tail calls avoid stack overflow.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.3</span>Object Files, ABIs and Linking<small>4 topics</small></h3>
+              <p class="module-desc">What lets separately compiled code run together and be debugged: data layout and binary compatibility, sections, symbols and relocations, name mangling and dynamic linking, and DWARF and source-map debug information.</p>
+              <ol class="topics">
+                <li><details><summary><span>ABIs, Data Layout and Binary Compatibility</span><small>30 min</small></summary><p>What an application binary interface fixes beyond the calling convention (type sizes and alignment, struct padding, symbol names, exception unwinding, vtable layout), and why changing a struct in a shared library breaks clients compiled against the old header.</p></details></li>
+                <li><details><summary><span>Object Files, Sections and Relocations</span><small>30 min</small></summary><p>What a compiler&#x27;s object file contains (ELF or Mach-O sections for code, data, read-only data and BSS, a symbol table and relocation entries) and how the static linker merges sections, resolves symbols and patches relocations, including position-independent code and garbage collection of unused sections.</p></details></li>
+                <li><details><summary><span>Name Mangling, Linking and Dynamic Loading</span><small>30 min</small></summary><p>Why C++ and Rust encode namespaces, overloads and generic parameters into mangled symbol names, how extern &quot;C&quot; turns mangling off for interop, and how static linking, dynamic linking through the PLT and GOT, and dlopen resolve symbols at build, load and run time.</p></details></li>
+                <li><details><summary><span>Debug Information: DWARF, Source Maps and Optimised Code</span><small>30 min</small></summary><p>How compilers record the mapping from machine code back to source lines, variables and inlined frames in DWARF or PDB, how JavaScript source maps do the same for transpiled code, and why optimisation produces &#x27;optimized out&#x27; variables and breakpoints on unexpected lines.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.4</span>Compiler Engineering and Targets<small>5 topics</small></h3>
+              <p class="module-desc">Building compilers people can use and trust: demand-driven incremental compilation, language servers for IDEs, differential testing and verified compilation, bootstrapping a self-hosting compiler, and WebAssembly as a portable target.</p>
+              <ol class="topics">
+                <li><details><summary><span>Query-Based and Incremental Compilation</span><small>30 min</small></summary><p>How modern compilers replace a fixed pipeline of passes with demand-driven queries (the type of this item, the MIR of this function) whose results are memoised and recorded in a dependency graph, so after an edit only queries whose inputs changed are recomputed.</p></details></li>
+                <li><details><summary><span>Language Servers and IDE Semantics</span><small>30 min</small></summary><p>How a language server answers editor requests (completion, hover, go-to-definition, diagnostics) over LSP&#x27;s JSON-RPC protocol, why it needs error-tolerant parsing and lazy, incremental analysis instead of a batch compile, and how document versions keep edits and responses consistent.</p></details></li>
+                <li><details><summary><span>Testing and Verifying Compilers</span><small>35 min</small></summary><p>How compiler bugs are found and prevented: differential testing with random programs free of undefined behaviour, automatic test-case reduction, translation validation of individual optimisations with SMT solvers, and verified compilers whose correctness is proved in a proof assistant.</p></details></li>
+                <li><details><summary><span>Bootstrapping, Self-Hosting and Trusting Trust</span><small>30 min</small></summary><p>How a compiler written in its own language is built from an earlier compiler through bootstrap stages, why staged builds compare stage 2 and stage 3 outputs, how Thompson&#x27;s trusting-trust attack lives in the binary rather than the source, and how diverse double-compiling and reproducible builds counter it.</p></details></li>
+                <li><details><summary><span>WebAssembly as a Compilation Target</span><small>35 min</small></summary><p>How WebAssembly differs from native targets: a typed stack machine with structured control flow instead of arbitrary jumps, validated in one pass before running, with linear memory and no access to its own call stack, and how compilers turn arbitrary CFGs into nested blocks, loops and branches.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-6" aria-labelledby="stage-6-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 6 · 20 topics</span>
+            <h2 id="stage-6-title">Interpreters and Virtual Machines</h2>
+            <p>Runtimes that execute code directly or compile it while running: tree-walking and bytecode interpreters, loading and verifying code, how values, strings and objects are laid out, tiered JITs that speculate and deoptimise, and how such systems are measured and started quickly.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">6.1</span>Interpreters and Bytecode<small>6 topics</small></h3>
+              <p class="module-desc">How interpreters execute programs and where the time goes: tree walking, compiling ASTs to bytecode, stack versus register instruction sets, loading and verifying classes, dispatch loops and in-place quickening of hot instructions.</p>
+              <ol class="topics">
+                <li><details><summary><span>Tree-Walking Interpreters</span><small>40 min</small></summary><p>How an interpreter evaluates an AST directly with a recursive eval over nodes and an environment, why it is the fastest route to a working language, and why pointer chasing, per-node dispatch and repeated work on hot loops make it slow.</p></details></li>
+                <li><details><summary><span>Bytecode Design: Stack vs Register Machines</span><small>35 min</small></summary><p>How compiling to compact bytecode removes tree overhead, how stack VMs keep operands implicit on an operand stack while register VMs name virtual registers in each instruction, and the trade-off between instruction count, instruction size and ease of compilation.</p></details></li>
+                <li><details><summary><span>Compiling ASTs to Bytecode: Locals, Constants and Jump Patching</span><small>40 min</small></summary><p>How a single-pass bytecode compiler walks the AST emitting instructions into a chunk with a constant pool, resolves locals to stack slots at compile time, and compiles if and while by emitting forward jumps with placeholder offsets that are back-patched once the target is known.</p></details></li>
+                <li><details><summary><span>Class Loading, Bytecode Verification and Lazy Linking</span><small>30 min</small></summary><p>How a VM loads code on demand: JVM class loaders locate and define classes, the verifier proves bytecode type-safe using stack-map frames before it runs, and symbolic references are resolved lazily, so linking errors surface only when a path actually executes.</p></details></li>
+                <li><details><summary><span>Dispatch Loops: Switch, Threaded Code and Branch Prediction</span><small>35 min</small></summary><p>Why a switch-based dispatch loop funnels every instruction through one indirect branch, how computed goto (threaded dispatch) gives each handler its own indirect jump that predictors learn better, and where superinstructions and caching the stack top in a register help further.</p></details></li>
+                <li><details><summary><span>Quickening and Specialising Adaptive Interpreters</span><small>30 min</small></summary><p>How an interpreter rewrites generic instructions in place into type-specialised variants after observing their operands (quickening), keeps per-instruction inline cache entries, and falls back to the generic form when a specialisation stops matching, gaining JIT-like wins without emitting machine code.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.2</span>Values, Strings and Object Models<small>5 topics</small></h3>
+              <p class="module-desc">How a dynamic runtime represents data in memory: tagged words and NaN boxing, string encodings and ropes, prototype and metaclass lookup, hidden classes with inline caches, and the reflective metadata runtimes keep about types.</p>
+              <ol class="topics">
+                <li><details><summary><span>Value Representation: Tagged Pointers, Small Integers and NaN Boxing</span><small>35 min</small></summary><p>How dynamically typed runtimes pack a type tag and payload into one machine word: low-bit tags on aligned pointers for small integers, NaN boxing that hides pointers in the spare payload bits of a NaN double, and boxed objects with headers, and the costs each imposes on arithmetic and GC.</p></details></li>
+                <li><details><summary><span>String Representation: Encodings, Interning and Ropes</span><small>30 min</small></summary><p>How runtimes represent strings: UTF-16 code units (Java, JavaScript, C#), UTF-8 bytes (Rust, Go) or CPython&#x27;s adaptive 1, 2 or 4 bytes per code point, why interning makes identity comparison possible for identifiers, and how ropes and cons-strings make repeated concatenation cheap until flattened.</p></details></li>
+                <li><details><summary><span>Object Models: Prototypes, Metaclasses and Method Lookup</span><small>35 min</small></summary><p>How dynamic languages find a method at run time: walking JavaScript prototype chains, Python attribute lookup through the instance dict, the type&#x27;s MRO and descriptors, Ruby singleton classes and method_missing, and why global method caches with invalidation keep this fast.</p></details></li>
+                <li><details><summary><span>Hidden Classes and Inline Caches</span><small>35 min</small></summary><p>How dynamic-language VMs give objects with the same property layout a shared hidden class (map or shape), how a monomorphic inline cache at each property access remembers the last shape and slot offset, and how polymorphic and megamorphic sites lose that speed.</p></details></li>
+                <li><details><summary><span>Reflection, Runtime Type Information and Metadata</span><small>30 min</small></summary><p>What runtimes keep about types at run time (class objects, field and method tables, RTTI, generic signatures) so programs can inspect and invoke code reflectively, what that costs in binary size and optimisation, and why ahead-of-time compilers need explicit configuration to keep reflected code alive.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.3</span>JIT Compilation<small>5 topics</small></h3>
+              <p class="module-desc">How runtimes compile hot code while the program runs: tiering and profiling, speculation guarded by checks, deoptimisation back to the interpreter, on-stack replacement for long loops, and code caches that hold and patch generated machine code.</p>
+              <ol class="topics">
+                <li><details><summary><span>Tiered Compilation and Profiling</span><small>35 min</small></summary><p>Why JIT runtimes start in an interpreter or baseline compiler and promote hot code to optimising tiers using invocation and back-edge counters, what profiles they collect (types seen, branch frequencies), and the trade-off between warm-up, peak performance and memory.</p></details></li>
+                <li><details><summary><span>Speculative Optimisation and Guards</span><small>35 min</small></summary><p>How optimising JITs compile for the types and paths profiling observed, insert cheap guards (type, shape, bounds and overflow checks) that exit optimised code when an assumption fails, and why speculation is what lets dynamic languages approach static-language speed.</p></details></li>
+                <li><details><summary><span>Deoptimisation and Frame Reconstruction</span><small>35 min</small></summary><p>How a runtime leaves optimised code when a guard fails or an assumption is invalidated: deopt metadata maps registers and stack slots back to interpreter frames, execution resumes in the interpreter and the code may be recompiled, with lazy deoptimisation when class loading breaks an assumption.</p></details></li>
+                <li><details><summary><span>On-Stack Replacement</span><small>30 min</small></summary><p>Why a long loop inside a function called once would never benefit from method-level compilation, how on-stack replacement compiles a version entered at the loop header and transfers live interpreter state into it mid-execution, and how it mirrors deoptimisation.</p></details></li>
+                <li><details><summary><span>Code Caches, Code Patching and W^X</span><small>30 min</small></summary><p>How a JIT stores generated machine code in a code cache with metadata for GC and deoptimisation, patches call sites and inline caches while threads run, flushes instruction caches on ARM, and copes with W^X policies that forbid memory being writable and executable at the same time.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.4</span>JIT Design Alternatives and Measurement<small>4 topics</small></h3>
+              <p class="module-desc">Other routes to fast managed code and how to tell whether they work: tracing JITs, partial evaluation of interpreters, benchmark methodology for warm-up and steady state, and ahead-of-time compilation and heap snapshots for fast start-up.</p>
+              <ol class="topics">
+                <li><details><summary><span>Tracing JITs vs Method JITs</span><small>35 min</small></summary><p>How a tracing JIT records the operations actually executed along one hot loop path and compiles that linear trace with guards and side exits, and why it excels on loop-heavy numeric code but struggles with branchy or polymorphic code compared with method-at-a-time compilation.</p></details></li>
+                <li><details><summary><span>Partial Evaluation, Truffle and the Futamura Projections</span><small>40 min</small></summary><p>How partial evaluation specialises a program to the inputs known in advance, why specialising an interpreter to a fixed user program yields a compiled program (the first Futamura projection), and how Truffle and Graal apply this to self-specialising AST interpreters while RPython meta-traces an interpreter instead.</p></details></li>
+                <li><details><summary><span>Benchmarking Managed Runtimes: Warm-Up and Steady State</span><small>30 min</small></summary><p>Why measurements of JIT-compiled code are easy to get wrong (warm-up, OSR, dead-code elimination of unused results, GC noise, run-to-run variance), how harnesses use forks, warm-up iterations and blackholes, and why some benchmarks never reach a steady state.</p></details></li>
+                <li><details><summary><span>Ahead-of-Time Compilation and Start-Up Snapshots for Managed Runtimes</span><small>30 min</small></summary><p>How managed runtimes cut start-up and warm-up by compiling ahead of time under a closed-world assumption, sharing preprocessed class data, or snapshotting an initialised heap, and what each gives up in peak throughput, dynamism and build complexity.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-7" aria-labelledby="stage-7-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 7 · 15 topics</span>
+            <h2 id="stage-7-title">Memory Management</h2>
+            <p>How runtimes allocate and reclaim memory: allocators, arenas, reference counting and ownership, tracing collectors from mark-sweep to concurrent region-based designs, and the production work of sizing heaps, finding leaks and checking memory safety.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">7.1</span>Allocation, Reference Counting and Ownership<small>5 topics</small></h3>
+              <p class="module-desc">Memory management without a tracing collector: how allocators and arenas are built, how reference counting works, leaks cycles and can be optimised, and how Rust&#x27;s ownership rules let the compiler insert frees statically.</p>
+              <ol class="topics">
+                <li><details><summary><span>Stack, Heap and Allocator Design</span><small>35 min</small></summary><p>Why stack allocation is a pointer bump released free on return, how heap allocators use size classes, free lists and thread-local caches to keep malloc fast and fragmentation low, and why garbage-collected runtimes bump-allocate in thread-local buffers.</p></details></li>
+                <li><details><summary><span>Arenas and Region-Based Memory Management</span><small>30 min</small></summary><p>How arena (region) allocation bump-allocates many objects into one block and frees them all at once when a phase or request ends, why it suits compilers, parsers and request handlers, and how region type systems and lifetimes stop references from outliving their region.</p></details></li>
+                <li><details><summary><span>Reference Counting and Cycles</span><small>30 min</small></summary><p>How reference counting frees an object the moment its count reaches zero, why cycles leak without a backup cycle collector or weak references, and its costs: count updates on every pointer copy, atomic increments across threads and cascading frees that pause the program.</p></details></li>
+                <li><details><summary><span>Optimising Reference Counting: Deferral, Elision and Reuse</span><small>35 min</small></summary><p>How runtimes cut the cost of reference counting: deferred counting that ignores stack references, compile-time elision of balanced increment and decrement pairs, biased counting for thread-local objects, and Perceus-style precise counting that reuses a dying cell in place for functional updates.</p></details></li>
+                <li><details><summary><span>Ownership, Borrowing and Compile-Time Memory Management</span><small>40 min</small></summary><p>How Rust&#x27;s ownership rules (one owner, moves, drop at scope end) and borrowing rules (many shared or one mutable reference) let the compiler insert frees statically, how the borrow checker reasons about lifetimes on MIR, and which patterns push code towards Rc, arenas or indices.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.2</span>Tracing Garbage Collection<small>6 topics</small></h3>
+              <p class="module-desc">How tracing collectors find and reclaim garbage: marking from roots at safepoints, sweeping or compacting, copying nurseries and generations, region-based heaps, the write barriers that keep partial and concurrent collection correct, and low-pause designs.</p>
+              <ol class="topics">
+                <li><details><summary><span>Mark-Sweep, Mark-Compact and GC Roots</span><small>35 min</small></summary><p>How a tracing collector marks everything reachable from roots (stacks, registers, globals) using precise stack maps or conservative scanning, then sweeps dead objects onto free lists or slides live ones together to remove fragmentation, and what each phase costs.</p></details></li>
+                <li><details><summary><span>Safepoints, Stack Maps and Stopping the World</span><small>30 min</small></summary><p>How a runtime brings every mutator thread to a halt at points where each stack slot&#x27;s pointer-ness is known: compiled safepoint polls on loop back edges and returns, stack maps recorded per safepoint, and why counted loops without polls cause long time-to-safepoint delays.</p></details></li>
+                <li><details><summary><span>Copying and Generational Collection</span><small>35 min</small></summary><p>How Cheney&#x27;s semispace collector evacuates live objects with a breadth-first scan in time proportional to live data, and how the weak generational hypothesis justifies a small, frequently collected nursery whose survivors are promoted to a rarely collected old generation.</p></details></li>
+                <li><details><summary><span>Mark-Region Collectors and Region-Based Heaps</span><small>35 min</small></summary><p>How collectors divide the heap into fixed-size regions, or blocks and lines: Immix marks lines and allocates into the holes between live data while opportunistically evacuating sparse blocks, and G1 collects the regions with the most garbage first and treats very large objects as humongous regions.</p></details></li>
+                <li><details><summary><span>Write Barriers, Remembered Sets and Card Tables</span><small>35 min</small></summary><p>Why generational and incremental collectors must intercept pointer stores with a write barrier, how card marking records old-to-young pointers in a byte array so minor GCs scan only dirty cards, and how snapshot-at-the-beginning and incremental-update barriers keep concurrent marking correct.</p></details></li>
+                <li><details><summary><span>Concurrent and Low-Pause Collectors</span><small>40 min</small></summary><p>How modern collectors move marking and even compaction off the critical path using concurrent marking with barriers and load barriers or forwarding pointers for concurrent relocation, and how pause time, throughput and memory headroom trade against one another.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.3</span>Memory in Production<small>4 topics</small></h3>
+              <p class="module-desc">Running managed and unmanaged memory in real services: weak references, finalizers and ephemerons, sizing heaps from allocation rate, tracking leaks through heap snapshots, and catching memory errors with sanitizers.</p>
+              <ol class="topics">
+                <li><details><summary><span>Weak References, Finalizers and Ephemerons</span><small>30 min</small></summary><p>How weak references let a cache or registry point at objects without keeping them alive, why finalizers run late, in no guaranteed order and can resurrect objects, how ephemerons fix leaks in weak-keyed tables whose values refer back to their keys, and which cleanup mechanisms are safer.</p></details></li>
+                <li><details><summary><span>Heap Sizing, Allocation Rate and GC Overhead</span><small>35 min</small></summary><p>How GC frequency and cost follow from allocation rate, live data and heap size: a collection roughly every (heap - live) / allocation-rate seconds, total GC work falling as headroom grows, and how pacers such as Go&#x27;s GOGC and GOMEMLIMIT trade memory for CPU.</p></details></li>
+                <li><details><summary><span>Diagnosing Memory Leaks in Garbage-Collected Programs</span><small>30 min</small></summary><p>Why garbage-collected programs still leak when unwanted objects stay reachable (unbounded caches, listeners never removed, closures capturing large scopes), and how heap snapshots, retained sizes computed over the heap&#x27;s dominator tree and allocation profiling locate the path that keeps them alive.</p></details></li>
+                <li><details><summary><span>Sanitizers and Runtime Memory-Safety Checking</span><small>35 min</small></summary><p>How AddressSanitizer instruments loads and stores against shadow memory with poisoned redzones and a quarantine for freed blocks, how MemorySanitizer, UBSan and ThreadSanitizer cover other bug classes, and what each costs compared with hardware memory tagging such as ARM MTE.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-8" aria-labelledby="stage-8-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 8 · 19 topics</span>
+            <h2 id="stage-8-title">Closures, Control and Concurrency Runtimes</h2>
+            <p>Finishes with first-class functions and control, the threading and async machinery runtimes provide, and the interfaces that connect languages: closures and continuations, memory models and atomics, event loops and reactors, and FFIs, embedding and WebAssembly interop.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">8.1</span>Closures and First-Class Control<small>5 topics</small></h3>
+              <p class="module-desc">How first-class functions and control are implemented: when variables must outlive their frame, Lua-style upvalues, closure conversion into records and code pointers, call/cc and delimited continuations, and effect handlers built on fibers.</p>
+              <ol class="topics">
+                <li><details><summary><span>Environments, Activation Records and Escaping Frames</span><small>30 min</small></summary><p>How a language without first-class functions can keep every local in a stack frame, why nested functions that outlive their caller force some variables onto the heap, and the representations used: static links, displays and heap-allocated environment records.</p></details></li>
+                <li><details><summary><span>Closures and Upvalues</span><small>35 min</small></summary><p>How Lua-style closures reach captured variables through upvalues that point into the stack while the enclosing frame is live and are closed by copying the value to the heap when it returns, so several closures share one mutable captured variable correctly.</p></details></li>
+                <li><details><summary><span>Closure Conversion and Lambda Lifting</span><small>35 min</small></summary><p>How a compiler removes nested functions before code generation, either by closure conversion (each function takes an explicit environment, and closures become code-pointer and environment pairs) or by lambda lifting (free variables become extra parameters), and when each applies.</p></details></li>
+                <li><details><summary><span>First-Class Continuations: call/cc and Delimited Control</span><small>35 min</small></summary><p>How call/cc captures the current continuation as a value that can be invoked later, possibly more than once, why delimited continuations (shift/reset, prompts) are easier to reason about and implement, and how runtimes capture them by copying stack segments, using segmented stacks or compiling to CPS.</p></details></li>
+                <li><details><summary><span>Algebraic Effects and Effect Handlers</span><small>35 min</small></summary><p>How effect handlers generalise exceptions: performing an effect transfers control to the nearest handler together with a resumable continuation, so one mechanism expresses exceptions, generators, async I/O and state, and how runtimes implement one-shot handlers with fibers instead of copying stacks.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.2</span>Threads, Memory Models and Parallel Runtimes<small>5 topics</small></h3>
+              <p class="module-desc">How runtimes run code in parallel safely: M:N green-thread schedulers, the language memory model and its mapping onto hardware fences, global interpreter locks and their removal, and actor runtimes with isolated heaps.</p>
+              <ol class="topics">
+                <li><details><summary><span>Green Threads and M:N Scheduling</span><small>35 min</small></summary><p>How runtimes multiplex many lightweight threads with small growable stacks onto a few OS threads, how work-stealing schedulers and preemption (cooperative yield points or signals) work, and what happens when a green thread makes a blocking system call or pins its OS thread.</p></details></li>
+                <li><details><summary><span>Memory Models and Data Races</span><small>40 min</small></summary><p>Why compilers and CPUs reorder memory operations, how a language memory model defines which writes a read may observe (happens-before, sequential consistency for data-race-free programs), and what atomics with acquire, release and seq_cst ordering guarantee.</p></details></li>
+                <li><details><summary><span>Lowering Atomics and Fences to Hardware</span><small>30 min</small></summary><p>How compilers map language-level atomics to machine instructions: plain loads and stores plus a locked xchg or mfence for seq_cst stores on x86, ldar and stlr on ARMv8, compare-and-swap loops versus LSE atomics, and compiler-only barriers that block reordering without emitting any instruction.</p></details></li>
+                <li><details><summary><span>Global Interpreter Locks and Free-Threading</span><small>30 min</small></summary><p>Why interpreters such as CPython and Ruby&#x27;s MRI protect their internals with a global lock so only one thread runs bytecode at a time, how the lock is released around I/O and at switch intervals, and what removing it requires: thread-safe reference counts, per-object locks and a thread-safe allocator.</p></details></li>
+                <li><details><summary><span>Actor Runtimes: Per-Process Heaps and Preemptive Scheduling</span><small>35 min</small></summary><p>How the Erlang BEAM VM runs millions of lightweight processes, each with its own heap collected independently, communicates by copying messages into mailboxes, preempts processes by counting reductions, and isolates failures so supervisors can restart crashed processes.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.3</span>Async Runtimes<small>5 topics</small></h3>
+              <p class="module-desc">How async code is compiled and driven: state-machine lowering of async/await, stackful versus stackless coroutines, event loops with task and microtask queues, OS-level I/O reactors, and structured concurrency with cancellation.</p>
+              <ol class="topics">
+                <li><details><summary><span>Async/Await as Compiled State Machines</span><small>40 min</small></summary><p>How compilers turn an async function into a state machine whose fields hold locals live across await points, how polling or continuations resume it, how executors, wakers and event loops fit together, and why holding a lock across an await is dangerous.</p></details></li>
+                <li><details><summary><span>Generators and Stackful vs Stackless Coroutines</span><small>30 min</small></summary><p>How generators suspend a single frame at yield, why stackless coroutines (C++20, Rust, Python, JavaScript) can suspend only in the coroutine body and so colour functions as async, while stackful coroutines (Lua, goroutines, Java virtual threads) suspend anywhere on their own stack.</p></details></li>
+                <li><details><summary><span>Event Loops, Microtasks and Run-to-Completion</span><small>30 min</small></summary><p>How single-threaded event loops in browsers and Node.js run each task to completion, drain the microtask queue of promise reactions before the next task, and order timers, I/O callbacks and rendering, and why one long synchronous task blocks everything else.</p></details></li>
+                <li><details><summary><span>Async I/O Reactors: epoll, kqueue and io_uring</span><small>35 min</small></summary><p>How async runtimes turn OS notifications into resumed tasks: readiness-based reactors register sockets with epoll or kqueue and wake tasks when they become readable, completion-based io_uring and IOCP report finished operations, and how that choice shapes buffer ownership in the API.</p></details></li>
+                <li><details><summary><span>Structured Concurrency and Cancellation</span><small>30 min</small></summary><p>How structured concurrency ties child tasks to a lexical scope so none outlive their parent, how errors and cancellation propagate through task groups, and how cancellation is delivered: cooperative checks at await points, exceptions such as CancelledError, or dropping a future in Rust.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.4</span>Foreign Function Interfaces and Interop<small>4 topics</small></h3>
+              <p class="module-desc">What lets code in different languages call each other: the costs and hazards of FFI calls, embedding an interpreter through its C API, generated bindings with safe wrappers, and WebAssembly&#x27;s module boundary and component model.</p>
+              <ol class="topics">
+                <li><details><summary><span>Foreign Function Interfaces and Their Costs</span><small>35 min</small></summary><p>How a language calls C through an FFI: marshalling arguments, matching the C ABI, keeping GC-managed objects alive and pinned while native code holds pointers, propagating errors and panics, and why each crossing has a cost that batching amortises.</p></details></li>
+                <li><details><summary><span>Embedding a Language Runtime: Lua, CPython and V8 APIs</span><small>35 min</small></summary><p>How a host application embeds an interpreter through its C or C++ API: Lua&#x27;s virtual stack, CPython&#x27;s reference-counted PyObject pointers with borrowed and owned references, V8&#x27;s isolates and handle scopes, and how each API keeps the guest&#x27;s GC informed about references the host holds.</p></details></li>
+                <li><details><summary><span>Binding Generators and Safe Cross-Language Wrappers</span><small>30 min</small></summary><p>How tools generate FFI bindings from headers or interface definitions instead of hand-writing them, how safe wrapper layers encode the foreign API&#x27;s ownership, nullability and error conventions, and why shared bridge definitions catch mismatches between the two sides at compile time.</p></details></li>
+                <li><details><summary><span>WebAssembly Interop: Linear Memory, Imports and the Component Model</span><small>30 min</small></summary><p>How a WebAssembly module talks to its host only through imports, exports and its linear memory, why passing a string means copying bytes and agreeing on pointer and length, and how WASI and the component model&#x27;s interface types let modules written in different languages call each other safely.</p></details></li>
+              </ol>
+            </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" style="border-top:2px solid var(--line)">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand"><img src="../assets/logo.svg" alt="" width="28" height="28"/>Agentic Learning Studio</div>
+      <p style="margin-top:10px">MIT licensed. Local-first. No telemetry.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#install">Install</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/issues" target="_blank" rel="noopener">Report an issue</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

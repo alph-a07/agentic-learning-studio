@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Statistics &amp; Probability curriculum · Agentic Learning Studio</title>
+<meta name="description" content="Statistics &amp; Probability: 136 topics in 8 stages. Data summaries and probability through limit theorems, then estimation, testing, regression, Bayesian methods, causality and A/B tests."/>
+<link rel="canonical" href="https://alph-a07.github.io/agentic-learning-studio/courses/statistics-and-probability.html"/>
+<meta name="robots" content="index, follow"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Statistics &amp; Probability curriculum · Agentic Learning Studio"/>
+<meta property="og:description" content="Statistics &amp; Probability: 136 topics in 8 stages. Data summaries and probability through limit theorems, then estimation, testing, regression, Bayesian methods, causality and A/B tests."/>
+<meta property="og:url" content="https://alph-a07.github.io/agentic-learning-studio/courses/statistics-and-probability.html"/>
+<meta property="og:image" content="https://alph-a07.github.io/agentic-learning-studio/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="theme-color" content="#f6f2ea"/>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"/>
+<link rel="alternate icon" href="../favicon.ico" type="image/x-icon"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../styles.css"/>
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search).get('theme');
+    var stored = localStorage.getItem('theme');
+    var dark = p ? p === 'dark' : stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', dark);
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#syllabus">Skip to the curriculum</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Agentic Learning Studio home">
+      <img src="../assets/logo.svg" alt="" width="32" height="32"/>
+      <span>Agentic Learning Studio</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html#how-it-works">How it works</a>
+      <a href="../index.html#features">Features</a>
+      <a href="../courses.html">Courses</a>
+      <a href="../index.html#install">Install</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <button class="icon-btn" type="button" onclick="toggleDarkMode()" aria-label="Switch light or dark theme" title="Theme (contrast)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" onclick="toggleMenu(this)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" data-open="false" onclick="closeMenu()">
+    <a href="../index.html#how-it-works">How it works</a>
+    <a href="../index.html#features">Features</a>
+    <a href="../courses.html">Courses</a>
+    <a href="../index.html#install">Install</a>
+    <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="page-head course-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../courses.html">Courses</a><span aria-hidden="true">/</span><a href="../courses.html?category=data-and-ai">Data &amp; AI</a></nav>
+      <h1>Statistics &amp; Probability</h1>
+      <p class="meta course-meta"><span><b>136</b> topics</span><span>~64 h</span><span>Beginner</span><span>8 stages</span></p>
+      <p class="lead">Data summaries and probability through limit theorems, then estimation, testing, regression, Bayesian methods, causality and A/B tests.</p>
+      <div class="cmd course-cmd"><code>als init --starter statistics-and-probability</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start Statistics &amp; Probability">Copy</button></div>
+      <p class="course-note">Run it in an empty folder, then open your coding agent there and type <code>/als-teach</code>. You can reorder, drop or add topics before you start.</p>
+    </div>
+  </section>
+
+  <section class="course-overview">
+    <div class="wrap overview-grid">
+          <div class="overview-block"><h2>Who it is for</h2><p>Students taking a first probability and statistics sequence, and engineers who run or read A/B tests, models and dashboards</p></div>
+          <div class="overview-block"><h2>By the end you can</h2><ul><li>Summarise and plot data honestly, and compute conditional probabilities with Bayes&#x27; theorem while spotting base-rate neglect</li><li>Choose a distribution for a quantity and reason about sums, averages and tails with expectation, variance, the CLT and concentration bounds</li><li>Estimate parameters by maximum likelihood and build intervals, tests and power analyses without the common misreadings</li><li>Fit, diagnose and compare linear and generalised linear models while guarding against overfitting and dependent data</li><li>Separate correlation from causation with randomisation, causal diagrams and quasi-experiments, and express uncertainty with Bayesian models</li><li>Design, sanity-check and read out an A/B test, including sample ratio mismatch, peeking, ratio metrics and long-term effects</li></ul></div>
+          <div class="overview-block"><h2>Before you start</h2><ul><li>High-school algebra and comfort with summation notation</li><li>Single-variable calculus (derivatives and integrals) for continuous distributions and likelihoods</li><li>Basic Python or spreadsheet skills for simulations (helpful, not required)</li></ul></div>
+          <div class="overview-block overview-wide"><h2>Maps to</h2><p>A two-semester probability and statistics sequence plus applied modelling: Blitzstein &amp; Hwang, Introduction to Probability (ch. 1-13: counting through Markov chains, MCMC and Poisson processes); Wasserman, All of Statistics (ch. 1-11, 13, 16-17, 23-24); OpenIntro Statistics (ch. 1-2, 7-9) for data summaries, ANOVA and regression; Agresti, Foundations of Linear and Generalized Linear Models (ch. 1-5, 7, 9); Gelman et al., Bayesian Data Analysis (ch. 1-6, 11); Hernan &amp; Robins, Causal Inference: What If (ch. 1-8, 12, 15-16) and Angrist &amp; Pischke, Mastering &#x27;Metrics; Kohavi, Tang &amp; Xu, Trustworthy Online Controlled Experiments (ch. 1-3, 17-23).</p></div>
+    </div>
+  </section>
+
+  <section class="syllabus" id="syllabus">
+    <div class="wrap syllabus-grid">
+      <aside class="stage-nav" aria-label="Stages">
+        <h2>Stages</h2>
+        <ol>
+            <li><a href="#stage-1">Describing and Visualising Data<span>8</span></a></li>
+            <li><a href="#stage-2">Probability from First Principles<span>10</span></a></li>
+            <li><a href="#stage-3">Random Variables, Distributions and Limit Theorems<span>31</span></a></li>
+            <li><a href="#stage-4">From Samples to Estimates<span>15</span></a></li>
+            <li><a href="#stage-5">Testing Claims and Controlling Errors<span>19</span></a></li>
+            <li><a href="#stage-6">Regression and Statistical Modelling<span>24</span></a></li>
+            <li><a href="#stage-7">Bayesian Inference<span>9</span></a></li>
+            <li><a href="#stage-8">Causal Inference and Online Experiments<span>20</span></a></li>
+        </ol>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="toggleTopicDetails(this)" aria-pressed="false">Show what each topic covers</button>
+      </aside>
+      <div class="stages">
+        <section class="stage" id="stage-1" aria-labelledby="stage-1-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 1 · 8 topics</span>
+            <h2 id="stage-1-title">Describing and Visualising Data</h2>
+            <p>Starts from data rather than dice: what kind of variable you have, how to summarise its centre and spread robustly, and how to plot distributions and relationships without inventing or hiding structure.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">1.1</span>Variables and Summary Statistics<small>4 topics</small></h3>
+              <p class="module-desc">Measurement levels, then the mean, median, trimmed mean, SD, IQR and MAD, with breakdown points and quantile definitions so a single outlier or a software default cannot quietly change the story.</p>
+              <ol class="topics">
+                <li><details><summary><span>Variable Types and Levels of Measurement</span><small>20 min</small></summary><p>Categorical (nominal, ordinal) versus numerical (interval, ratio; discrete, continuous) variables, which summaries and operations each level supports, and why encoding a category as a number does not make arithmetic on it meaningful.</p></details></li>
+                <li><details><summary><span>Measures of Centre: Mean, Median, Mode and Robustness</span><small>25 min</small></summary><p>The mean as the balance point that minimises squared error, the median as the point that minimises absolute error, the mode for categories, trimmed means in between, and the breakdown point that measures how many bad values a summary can absorb.</p></details></li>
+                <li><details><summary><span>Measures of Spread: Range, IQR, Standard Deviation and MAD</span><small>25 min</small></summary><p>Range, interquartile range, sample standard deviation and median absolute deviation, how each responds to outliers, why the sample SD divides by n-1, and the 1.4826 factor that makes the MAD comparable to the SD for normal data.</p></details></li>
+                <li><details><summary><span>Percentiles, the Five-Number Summary and Box Plots</span><small>25 min</small></summary><p>How sample quantiles are computed and why software disagrees (interpolation rules), the five-number summary, box-plot whiskers at 1.5 IQR, and what a box plot hides, such as bimodality and the sample size behind it.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.2</span>Seeing Distributions and Relationships<small>4 topics</small></h3>
+              <p class="module-desc">Histograms and kernel density estimates, ECDFs and Q-Q plots, scatterplots and two-way tables, and the chart and denominator tricks that make honest numbers tell a false story.</p>
+              <ol class="topics">
+                <li><details><summary><span>Histograms, Bin Width and Kernel Density Estimates</span><small>25 min</small></summary><p>A histogram as a density estimate whose shape depends on bin width and origin, rules such as Freedman-Diaconis, and kernel density estimation as a smooth alternative whose bandwidth trades oversmoothing (bias) against spurious bumps (variance).</p></details></li>
+                <li><details><summary><span>Empirical CDFs and Quantile-Quantile Plots</span><small>25 min</small></summary><p>The empirical CDF as a step function that uses every data point with no tuning, comparing groups by overlaying ECDFs, and Q-Q plots that set sample quantiles against a reference distribution so curvature reveals skew and S-shapes reveal heavy tails.</p></details></li>
+                <li><details><summary><span>Scatterplots, Two-Way Tables and Conditional Proportions</span><small>20 min</small></summary><p>Showing two variables together: scatterplots with transparency or hexagonal binning to cope with overplotting, two-way contingency tables, and row versus column percentages, which answer different conditional questions.</p></details></li>
+                <li><details><summary><span>Misleading Charts, Rates and Denominators</span><small>25 min</small></summary><p>How truncated or dual axes, cumulative plots, area-scaled icons and missing denominators mislead, and why counts must usually become rates per exposed unit before groups of different sizes are compared.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-2" aria-labelledby="stage-2-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 2 · 10 topics</span>
+            <h2 id="stage-2-title">Probability from First Principles</h2>
+            <p>Sets up the language every later tier uses: sample spaces, the three axioms, counting, and conditioning. Bayes&#x27; theorem lands here because almost every statistical mistake in the wild is a conditioning mistake.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">2.1</span>Sample Spaces, Axioms and Counting<small>4 topics</small></h3>
+              <p class="module-desc">Defines outcomes, events and probability as a measure obeying three axioms, then gives the counting tools (permutations, combinations, complements, inclusion-exclusion) needed on finite, equally likely spaces.</p>
+              <ol class="topics">
+                <li><details><summary><span>Sample Spaces, Events and the Kolmogorov Axioms</span><small>25 min</small></summary><p>What a sample space and an event are, the three Kolmogorov axioms (non-negativity, P(S)=1, countable additivity for disjoint events), and the consequences derived from them: P(A^c)=1-P(A), monotonicity, and P(A or B)=P(A)+P(B)-P(A and B).</p></details></li>
+                <li><details><summary><span>Counting: Permutations, Combinations and the Multiplication Principle</span><small>30 min</small></summary><p>The multiplication principle, permutations n!/(n-k)! versus combinations C(n,k), when order matters, and how sampling with versus without replacement changes the count. Includes the trap of counting indistinguishable arrangements as if they were distinct.</p></details></li>
+                <li><details><summary><span>Complements, Inclusion-Exclusion and the Birthday Problem</span><small>25 min</small></summary><p>Why &#x27;at least one&#x27; questions are easiest through the complement, how inclusion-exclusion corrects for overlap between events, and why coincidences are far more likely than intuition suggests once you count pairs rather than people.</p></details></li>
+                <li><details><summary><span>Inclusion-Exclusion for Many Events and Derangements</span><small>25 min</small></summary><p>The general inclusion-exclusion formula for a union of n events as an alternating sum over intersections, how symmetry collapses it to a short sum, and its use on the matching problem, where the probability of no fixed point tends to 1/e.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.2</span>Conditioning, Independence and Bayes<small>6 topics</small></h3>
+              <p class="module-desc">Introduces conditional probability as restricting the sample space, separates independence from mutual exclusivity and conditional independence, and builds Bayes&#x27; theorem in probability and odds form through diagnostic-test and courtroom examples.</p>
+              <ol class="topics">
+                <li><details><summary><span>Conditional Probability and the Multiplication Rule</span><small>30 min</small></summary><p>P(A|B)=P(A and B)/P(B) as renormalising within B, the chain rule P(A and B)=P(A|B)P(B), and why what the observer knows (the information protocol) changes the conditional probability even when the physical outcome is the same.</p></details></li>
+                <li><details><summary><span>Independence versus Mutual Exclusivity</span><small>20 min</small></summary><p>Independence means P(A|B)=P(A), equivalently P(A and B)=P(A)P(B); mutually exclusive events with positive probability are maximally dependent. Also covers pairwise versus mutual independence and conditional independence given a third variable.</p></details></li>
+                <li><details><summary><span>Conditional Independence and Explaining Away</span><small>30 min</small></summary><p>A and B are independent given C when P(A,B|C) = P(A|C)P(B|C). Conditioning can create dependence between independent causes (explaining away) or remove it between effects of a common cause, which is the basis of naive Bayes and graphical models.</p></details></li>
+                <li><details><summary><span>Law of Total Probability and Bayes&#x27; Theorem</span><small>35 min</small></summary><p>Partitioning the sample space to compute P(B)=sum P(B|A_i)P(A_i), then inverting with Bayes: P(A|B)=P(B|A)P(A)/P(B). Prior, likelihood and posterior are named here, and sensitivity, specificity and prevalence are mapped onto them.</p></details></li>
+                <li><details><summary><span>The Odds Form of Bayes and Likelihood Ratios</span><small>25 min</small></summary><p>Rewriting Bayes as posterior odds = likelihood ratio x prior odds, so independent pieces of evidence multiply (or add on the log scale), and using positive and negative likelihood ratios to judge how far a test result should move belief.</p></details></li>
+                <li><details><summary><span>Base Rates and the Prosecutor&#x27;s Fallacy</span><small>25 min</small></summary><p>How ignoring the prior turns P(evidence | innocent) into a false statement about P(innocent | evidence), and how an unjustified independence assumption can manufacture a tiny probability from unremarkable facts.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-3" aria-labelledby="stage-3-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 3 · 31 topics</span>
+            <h2 id="stage-3-title">Random Variables, Distributions and Limit Theorems</h2>
+            <p>Moves from events to numeric random variables: the standard distribution families, joint behaviour of several variables, tail inequalities, the law of large numbers and CLT, and the random processes that simulation and MCMC later rely on.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">3.1</span>Random Variables and Their Moments<small>4 topics</small></h3>
+              <p class="module-desc">Random variables described by PMFs, PDFs and CDFs, summarised by expectation and variance, with linearity of expectation and change of variables as the main computational tools.</p>
+              <ol class="topics">
+                <li><details><summary><span>Random Variables: PMF, PDF and CDF</span><small>30 min</small></summary><p>A random variable maps outcomes to numbers; discrete variables have a PMF, continuous ones a PDF whose area (not height) is probability, and both have a CDF F(x)=P(X&lt;=x). Quantiles and percentiles are read off the inverse CDF.</p></details></li>
+                <li><details><summary><span>Expectation and Linearity of Expectation</span><small>30 min</small></summary><p>E[X] as the probability-weighted average, E[g(X)] via LOTUS, and linearity E[aX+bY]=aE[X]+bE[Y], which holds even when X and Y are dependent. Indicator variables turn counting problems into sums of probabilities.</p></details></li>
+                <li><details><summary><span>Variance, Standard Deviation and Sums of Random Variables</span><small>30 min</small></summary><p>Var(X)=E[(X-mu)^2]=E[X^2]-mu^2, why standard deviation is in the units of X, how Var(aX+b)=a^2 Var(X), and Var(X+Y)=Var(X)+Var(Y)+2Cov(X,Y), which reduces to the sum only for uncorrelated variables.</p></details></li>
+                <li><details><summary><span>Functions of Random Variables and Change of Variables</span><small>30 min</small></summary><p>Finding the distribution of Y = g(X) with the CDF method and, for monotone g, the density formula f_Y(y) = f_X(g^-1(y)) |d g^-1(y)/dy|, plus why E[g(X)] generally differs from g(E[X]).</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.2</span>Discrete Distribution Families<small>4 topics</small></h3>
+              <p class="module-desc">Bernoulli, binomial, geometric, hypergeometric, Poisson and negative binomial counts, each tied to the sampling story that generates it and the overdispersion that signals the story is wrong.</p>
+              <ol class="topics">
+                <li><details><summary><span>Bernoulli, Binomial and Geometric Distributions</span><small>30 min</small></summary><p>The Bernoulli trial as the building block; the binomial count of successes in n independent trials with mean np and variance np(1-p); the geometric wait until the first success with mean 1/p. The assumptions (fixed n, constant p, independence) decide whether they apply.</p></details></li>
+                <li><details><summary><span>The Hypergeometric Distribution and Sampling without Replacement</span><small>25 min</small></summary><p>Counting successes in n draws without replacement from N items of which K are successes, the mean nK/N, the finite-population correction (N-n)/(N-1) that shrinks the variance below the binomial&#x27;s, and when the binomial is a fair approximation.</p></details></li>
+                <li><details><summary><span>The Poisson Distribution and Rare Events</span><small>25 min</small></summary><p>The Poisson as the limit of a binomial with large n and small p, parametrised by rate lambda with mean and variance both lambda, and the assumptions of independent arrivals at a constant rate. Overdispersion (variance &gt; mean) signals those assumptions fail.</p></details></li>
+                <li><details><summary><span>The Negative Binomial and Overdispersed Counts</span><small>30 min</small></summary><p>The negative binomial as the number of failures before the r-th success and, equivalently, as a Poisson whose rate varies across units (a gamma-Poisson mixture), with variance mu + mu^2/k that captures counts more variable than the Poisson allows.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.3</span>Continuous Distribution Families<small>6 topics</small></h3>
+              <p class="module-desc">Uniform, exponential, normal, gamma, beta and log-normal models plus the chi-square, t and F distributions derived from normals, with inverse-transform sampling to draw from any of them.</p>
+              <ol class="topics">
+                <li><details><summary><span>The Uniform Distribution and Inverse-Transform Sampling</span><small>25 min</small></summary><p>The continuous uniform as the baseline distribution, the probability integral transform (F(X) is uniform for continuous X), and how applying F^-1 to uniform random numbers yields draws from any distribution with an invertible CDF.</p></details></li>
+                <li><details><summary><span>Exponential Waiting Times and Memorylessness</span><small>25 min</small></summary><p>The exponential distribution as the waiting time between Poisson arrivals, with mean 1/lambda and CDF 1-e^(-lambda t), and the memoryless property P(T &gt; s+t | T &gt; s)=P(T &gt; t), which is both its defining feature and its limitation.</p></details></li>
+                <li><details><summary><span>The Normal Distribution and z-Scores</span><small>30 min</small></summary><p>The normal family N(mu, sigma^2), standardisation z=(x-mu)/sigma, the 68-95-99.7 rule, and reading tail probabilities from Phi. Also when normality is a poor model: bounded, skewed or heavy-tailed data.</p></details></li>
+                <li><details><summary><span>Gamma and Beta Distributions</span><small>25 min</small></summary><p>The gamma as the waiting time until the k-th Poisson arrival (a sum of k exponentials) with shape and rate parameters, and the beta as a flexible family on [0,1] for proportions; both return later as conjugate priors.</p></details></li>
+                <li><details><summary><span>Skew, Heavy Tails and Log-Normal Data</span><small>25 min</small></summary><p>How right-skewed and heavy-tailed quantities (latency, revenue per user, file sizes) behave: the mean is pulled by rare large values, the median and quantiles are more stable, and a log transform often makes the data look normal.</p></details></li>
+                <li><details><summary><span>Chi-Square, t and F Distributions Built from Normals</span><small>30 min</small></summary><p>The sampling distributions behind classical tests: a sum of k squared standard normals is chi-square(k), a normal over sqrt(chi-square/k) is t(k), and a ratio of scaled chi-squares is F; hence (n-1)s^2/sigma^2 is chi-square(n-1) for normal data.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.4</span>Joint Distributions and Dependence<small>7 topics</small></h3>
+              <p class="module-desc">Two or more variables at once: joint, marginal and conditional densities, covariance, sums by convolution and MGFs, conditional expectation with Adam&#x27;s and Eve&#x27;s laws, the multivariate normal, and maxima and minima.</p>
+              <ol class="topics">
+                <li><details><summary><span>Joint Densities, Marginals and Conditional Distributions</span><small>30 min</small></summary><p>Describing two continuous variables with a joint density, integrating out one variable to get a marginal, dividing by the marginal to get a conditional density, and checking independence by whether the joint factorises on a rectangular support.</p></details></li>
+                <li><details><summary><span>Joint Distributions, Covariance and Correlation</span><small>30 min</small></summary><p>Joint and marginal distributions, covariance as E[(X-muX)(Y-muY)], Pearson correlation as covariance scaled to [-1,1], and why zero correlation rules out only a linear relationship, not dependence.</p></details></li>
+                <li><details><summary><span>Distributions of Sums: Convolution</span><small>30 min</small></summary><p>The distribution of X + Y for independent X and Y via the convolution sum or integral, the closure results (Poisson plus Poisson, normal plus normal, exponentials summing to a gamma), and why a sum of uniforms turns triangular and then bell-shaped.</p></details></li>
+                <li><details><summary><span>Moment Generating Functions</span><small>30 min</small></summary><p>The MGF M(t) = E[e^(tX)] encodes every moment as a derivative at 0, identifies a distribution uniquely when it exists near 0, and turns sums of independent variables into products of MGFs, giving quick proofs of closure results.</p></details></li>
+                <li><details><summary><span>Conditional Expectation and the Laws of Total Expectation and Variance</span><small>35 min</small></summary><p>E[Y|X] as a random variable and the best predictor of Y from X in mean squared error, Adam&#x27;s law E[Y] = E[E[Y|X]], and Eve&#x27;s law Var(Y) = E[Var(Y|X)] + Var(E[Y|X]), which splits variance into within-group and between-group parts.</p></details></li>
+                <li><details><summary><span>The Multivariate Normal Distribution</span><small>30 min</small></summary><p>Vectors of jointly normal variables described by a mean vector and covariance matrix, elliptical density contours, the facts that linear combinations and conditionals stay normal, and that for jointly normal variables zero correlation implies independence.</p></details></li>
+                <li><details><summary><span>Order Statistics, Maxima and Minima</span><small>25 min</small></summary><p>The distribution of the maximum and minimum of n independent variables, P(max &lt;= x) = F(x)^n and P(min &gt; x) = (1 - F(x))^n, the k-th order statistic, and why the slowest of many parallel calls dominates end-to-end latency.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.5</span>Inequalities and Concentration<small>3 topics</small></h3>
+              <p class="module-desc">Bounds that hold for whole classes of distributions: Markov and Chebyshev for tails, Jensen for convex functions, and Chernoff-Hoeffding for exponentially tight guarantees on averages of bounded variables.</p>
+              <ol class="topics">
+                <li><details><summary><span>Markov and Chebyshev Inequalities</span><small>25 min</small></summary><p>Distribution-free tail bounds: P(X &gt;= a) &lt;= E[X]/a for non-negative X and P(|X - mu| &gt;= k sigma) &lt;= 1/k^2 for any finite-variance X, how loose they are next to the normal, and how Chebyshev proves the weak law of large numbers.</p></details></li>
+                <li><details><summary><span>Jensen&#x27;s Inequality</span><small>20 min</small></summary><p>For convex g, E[g(X)] &gt;= g(E[X]), reversed for concave g, with equality only when X is constant; consequences include E[1/X] &gt;= 1/E[X], the geometric mean sitting below the arithmetic mean, and bias in back-transformed log-scale estimates.</p></details></li>
+                <li><details><summary><span>Chernoff and Hoeffding Concentration Bounds</span><small>30 min</small></summary><p>Exponentially small tail bounds for sums of independent bounded variables: Hoeffding&#x27;s P(|mean - mu| &gt;= t) &lt;= 2 exp(-2nt^2) for values in [0,1], Chernoff bounds via the MGF, and inverting them into a sample size that needs no normal approximation.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.6</span>Averages in the Long Run<small>3 topics</small></h3>
+              <p class="module-desc">States and simulates the two limit theorems that make statistics possible, sample averages converge (LLN) and fluctuate approximately normally (CLT), then extends the CLT to smooth functions of estimates with the delta method.</p>
+              <ol class="topics">
+                <li><details><summary><span>The Law of Large Numbers</span><small>25 min</small></summary><p>The sample mean of i.i.d. variables with finite mean converges to the true mean as n grows; the error shrinks like 1/sqrt(n), not 1/n. The law says nothing about short runs compensating for past deviations.</p></details></li>
+                <li><details><summary><span>The Central Limit Theorem</span><small>35 min</small></summary><p>For i.i.d. variables with finite variance sigma^2, the standardised sample mean converges in distribution to N(0,1), so the mean is approximately N(mu, sigma^2/n). How fast this kicks in depends on skew, and it fails without finite variance.</p></details></li>
+                <li><details><summary><span>The Delta Method</span><small>30 min</small></summary><p>Approximating the standard error of a smooth function of an estimator with a first-order Taylor expansion, SE(g(theta-hat)) ~ |g&#x27;(theta)| SE(theta-hat), and its multivariate form for ratios, which is how SEs for log odds, relative lifts and ratio metrics are computed.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.7</span>Simulation and Random Processes<small>4 topics</small></h3>
+              <p class="module-desc">Monte Carlo as the practical check on any probability calculation, then random processes over time: Poisson arrivals, random walks with absorbing boundaries, and Markov chains with their stationary distributions.</p>
+              <ol class="topics">
+                <li><details><summary><span>Monte Carlo Simulation</span><small>30 min</small></summary><p>Estimating a probability or expectation by simulating many random draws and averaging, why the error falls like 1/sqrt(N) regardless of dimension, and how to report the simulation&#x27;s own standard error and fix a random seed for reproducibility.</p></details></li>
+                <li><details><summary><span>The Poisson Process: Arrivals, Thinning and Superposition</span><small>30 min</small></summary><p>Arrivals over time with independent increments, Poisson counts in any interval and exponential gaps, plus two operations: thinning (keeping each arrival with probability p gives rate p lambda) and superposition (merging independent streams adds their rates).</p></details></li>
+                <li><details><summary><span>Random Walks and Gambler&#x27;s Ruin</span><small>30 min</small></summary><p>The simple random walk, first-step analysis for the probability of hitting one boundary before another, the gambler&#x27;s ruin formula for fair and unfair games, and why a small per-bet edge becomes near-certain ruin over a long run.</p></details></li>
+                <li><details><summary><span>Markov Chains and Stationary Distributions</span><small>35 min</small></summary><p>Processes whose next state depends only on the current one, transition matrices and n-step probabilities as matrix powers, and the stationary distribution pi = pi P that irreducible, aperiodic chains converge to from any start.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-4" aria-labelledby="stage-4-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 4 · 15 topics</span>
+            <h2 id="stage-4-title">From Samples to Estimates</h2>
+            <p>Turns probability around: given data, what can we say about the process that generated it? Covers how samples are drawn and go wrong, sampling distributions, point estimators and likelihood, and confidence intervals with their correct reading.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">4.1</span>Samples and Sampling Distributions<small>6 topics</small></h3>
+              <p class="module-desc">How data is collected and where bias enters, including survey weights and missing data, then the sampling distribution of a statistic, its standard error, the t distribution for unknown variance, and the bootstrap.</p>
+              <ol class="topics">
+                <li><details><summary><span>Populations, Samples and Sampling Bias</span><small>25 min</small></summary><p>The difference between a population, a sampling frame and a sample; simple random, stratified and cluster sampling; and how selection, non-response and survivorship bias produce errors that a larger sample cannot fix.</p></details></li>
+                <li><details><summary><span>Survey Weights, Post-Stratification and Design Effects</span><small>30 min</small></summary><p>Weighting respondents by inverse selection probability or to known population totals (post-stratification, raking), the design effect that clustering and weighting have on variance, and Kish&#x27;s effective sample size implied by unequal weights.</p></details></li>
+                <li><details><summary><span>Missing Data: MCAR, MAR and MNAR</span><small>30 min</small></summary><p>The three missingness mechanisms, why dropping incomplete rows is unbiased only under MCAR, how multiple imputation handles MAR given the right covariates, and why MNAR needs a sensitivity analysis because the data cannot reveal the mechanism.</p></details></li>
+                <li><details><summary><span>Sampling Distributions and the Standard Error</span><small>30 min</small></summary><p>A statistic such as the sample mean is itself a random variable with a sampling distribution; its standard deviation is the standard error, sigma/sqrt(n) for the mean. Distinguish SD (spread of data) from SE (uncertainty of an estimate).</p></details></li>
+                <li><details><summary><span>Unknown Variance and Student&#x27;s t Distribution</span><small>25 min</small></summary><p>Why plugging the sample SD into a z statistic understates uncertainty for small n, the t distribution with n-1 degrees of freedom and its heavier tails, and why t and z converge once n reaches a few dozen.</p></details></li>
+                <li><details><summary><span>The Bootstrap</span><small>30 min</small></summary><p>Approximating a statistic&#x27;s sampling distribution by resampling the observed data with replacement, computing percentile intervals, and knowing where it fails: tiny samples, dependent data and extreme statistics such as the maximum.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.2</span>Point Estimation and Maximum Likelihood<small>5 topics</small></h3>
+              <p class="module-desc">What makes an estimator good (bias, variance, MSE), maximum likelihood and the method of moments as recipes, Fisher information for standard errors, and numerical optimisation when no closed form exists.</p>
+              <ol class="topics">
+                <li><details><summary><span>Estimators: Bias, Variance and Mean Squared Error</span><small>30 min</small></summary><p>An estimator is a rule applied to data; its quality is measured by bias, variance and MSE = bias^2 + variance. Covers why the sample variance divides by n-1, and why a slightly biased estimator can still have lower MSE.</p></details></li>
+                <li><details><summary><span>Maximum Likelihood Estimation</span><small>40 min</small></summary><p>The likelihood L(theta)=product of f(x_i; theta) as a function of the parameter, maximising log-likelihood by setting the derivative to zero, and the large-sample properties of MLE (consistent, asymptotically normal) alongside its small-sample bias.</p></details></li>
+                <li><details><summary><span>The Method of Moments</span><small>20 min</small></summary><p>Estimating parameters by equating sample moments to theoretical ones and solving, why it is quick and often consistent, and why it can give estimates outside the parameter space or be less efficient than MLE.</p></details></li>
+                <li><details><summary><span>Fisher Information and Standard Errors of the MLE</span><small>35 min</small></summary><p>Fisher information as the expected curvature of the log-likelihood, the asymptotic result theta-hat ~ N(theta, 1/(n I(theta))), the Cramer-Rao lower bound for unbiased estimators, and observed information from the Hessian as a practical SE.</p></details></li>
+                <li><details><summary><span>Fitting Likelihoods Numerically</span><small>35 min</small></summary><p>When the score equations have no closed form: maximising the log-likelihood with Newton-Raphson or a quasi-Newton optimiser, reparametrising to keep parameters valid (log for rates, logit for probabilities), and checking for local optima and convergence failure.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.3</span>Confidence Intervals<small>4 topics</small></h3>
+              <p class="module-desc">Builds intervals from an estimate plus or minus a multiple of its standard error, fixes the frequentist interpretation, shows where the Wald interval breaks for proportions, and extends to simultaneous bands for a whole CDF.</p>
+              <ol class="topics">
+                <li><details><summary><span>Confidence Intervals and What 95% Means</span><small>35 min</small></summary><p>Constructing estimate +/- critical value x SE, the repeated-sampling meaning of 95% coverage, and the trade-off between confidence level, width and sample size. Contrast with a statement about a single realised interval.</p></details></li>
+                <li><details><summary><span>Intervals for Proportions: Wald versus Wilson</span><small>25 min</small></summary><p>The Wald interval p-hat +/- z sqrt(p-hat(1-p-hat)/n) and its poor coverage for small n or p near 0 or 1, versus the Wilson score interval, which stays inside [0,1] and covers close to its nominal rate.</p></details></li>
+                <li><details><summary><span>Sample Size and Margin of Error</span><small>25 min</small></summary><p>Solving the interval width formula for n: margin = z sqrt(p(1-p)/n), so n = z^2 p(1-p)/margin^2, with p=0.5 as the worst case. Also why margin of error covers sampling error only.</p></details></li>
+                <li><details><summary><span>Confidence Bands for a Whole Distribution</span><small>25 min</small></summary><p>The Dvoretzky-Kiefer-Wolfowitz inequality gives a band of half-width sqrt(ln(2/alpha)/(2n)) around the empirical CDF that contains the entire true CDF with probability 1 - alpha, so every percentile gets a simultaneous, assumption-free interval.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-5" aria-labelledby="stage-5-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 5 · 19 topics</span>
+            <h2 id="stage-5-title">Testing Claims and Controlling Errors</h2>
+            <p>Covers the logic of significance testing and the standard parametric, count-based and rank-based tests, then the error rates, power, multiplicity and publication effects that decide whether a significant result can be believed.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">5.1</span>The Logic of Hypothesis Testing<small>5 topics</small></h3>
+              <p class="module-desc">Frames a test as proof by contradiction under a null model, defines the p-value precisely, and works through one-sample, paired and two-sample tests plus the likelihood-ratio family that generalises them.</p>
+              <ol class="topics">
+                <li><details><summary><span>Null Hypotheses, Test Statistics and Rejection Regions</span><small>25 min</small></summary><p>Formulating H0 and H1, choosing a test statistic whose distribution under H0 is known, one- versus two-sided alternatives, and the duality between a level-alpha test and a (1-alpha) confidence interval.</p></details></li>
+                <li><details><summary><span>p-Values and Statistical Significance</span><small>35 min</small></summary><p>The p-value as P(data at least this extreme | H0), why it is uniformly distributed when H0 is true, what alpha=0.05 controls, and what a p-value does not tell you: the probability H0 is true or the size of the effect.</p></details></li>
+                <li><details><summary><span>One-Sample and Paired t-Tests</span><small>25 min</small></summary><p>Testing a mean against a fixed value with t = (x-bar - mu0)/(s/sqrt(n)), and analysing before/after or matched designs by testing the mean within-pair difference, which removes between-unit variation and can raise power sharply.</p></details></li>
+                <li><details><summary><span>Comparing Two Groups: t-Tests and z-Tests for Proportions</span><small>35 min</small></summary><p>The two-sample z test for proportions, Welch&#x27;s t test for means with unequal variances, paired versus unpaired designs, and why the SE of a difference is sqrt(SE1^2 + SE2^2).</p></details></li>
+                <li><details><summary><span>Likelihood Ratio, Wald and Score Tests</span><small>35 min</small></summary><p>The Neyman-Pearson lemma (the likelihood ratio gives the most powerful test between simple hypotheses), the generalised statistic 2(log L1 - log L0), approximately chi-square with df equal to the constraints imposed, and its Wald and score relatives.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.2</span>Tests for Counts, Ranks and Distributions<small>5 topics</small></h3>
+              <p class="module-desc">Chi-square and Fisher&#x27;s exact tests for tables, permutation and rank tests that drop the normality assumption, and Kolmogorov-Smirnov and Shapiro-Wilk tests of whether data follow a stated distribution.</p>
+              <ol class="topics">
+                <li><details><summary><span>Chi-Square Tests for Counts</span><small>25 min</small></summary><p>Goodness-of-fit and independence tests comparing observed to expected counts with sum (O-E)^2/E, degrees of freedom, and the rule that expected counts should not be too small (use Fisher&#x27;s exact test then).</p></details></li>
+                <li><details><summary><span>Fisher&#x27;s Exact Test for Small Tables</span><small>20 min</small></summary><p>Conditioning on the margins of a 2x2 table so one cell count follows a hypergeometric distribution under independence, computing an exact p-value from it, and why the test is conservative and when chi-square is good enough.</p></details></li>
+                <li><details><summary><span>Permutation Tests</span><small>25 min</small></summary><p>Building the null distribution by shuffling group labels, which is valid under exchangeability without assuming normality, and how exact permutation tests relate to Fisher&#x27;s randomisation inference.</p></details></li>
+                <li><details><summary><span>Rank Tests: Mann-Whitney and Wilcoxon Signed-Rank</span><small>30 min</small></summary><p>Replacing values with ranks to get tests robust to outliers and skew: Mann-Whitney U for two independent groups and Wilcoxon signed-rank for pairs, what hypothesis they test (P(X &gt; Y) = 1/2, not equal medians in general), and their efficiency relative to t.</p></details></li>
+                <li><details><summary><span>Goodness of Fit: Kolmogorov-Smirnov and Normality Tests</span><small>25 min</small></summary><p>Testing whether data follow a stated distribution with the KS statistic (largest gap between ECDF and model CDF), the two-sample KS test, Shapiro-Wilk for normality, and why large samples reject trivially small departures.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.3</span>Errors, Power and Multiplicity<small>6 topics</small></h3>
+              <p class="module-desc">Quantifies what can go wrong with a test: false positives, false negatives and power, sizing a study, the false discoveries from many tests, equivalence testing, and how publication filters distort a whole literature.</p>
+              <ol class="topics">
+                <li><details><summary><span>Type I and II Errors and Statistical Power</span><small>30 min</small></summary><p>alpha = P(reject H0 | H0 true), beta = P(fail to reject | H1 true) and power = 1 - beta, and how effect size, n, variance and alpha trade against each other. Underpowered studies that do find an effect tend to exaggerate it.</p></details></li>
+                <li><details><summary><span>Power Analysis and the Minimum Detectable Effect</span><small>30 min</small></summary><p>Solving for n given alpha, power and the smallest effect worth detecting; Lehr&#x27;s rule n per arm ~ 16 sigma^2/delta^2 for 80% power at alpha=0.05; and how to decide the MDE from business value rather than from what is detectable.</p></details></li>
+                <li><details><summary><span>Multiple Comparisons, Bonferroni and False Discovery Rate</span><small>30 min</small></summary><p>Why testing m hypotheses at alpha each yields about m x alpha false positives, the family-wise error rate and Bonferroni (alpha/m), and the false discovery rate with the Benjamini-Hochberg step-up procedure as a less conservative alternative.</p></details></li>
+                <li><details><summary><span>Effect Size, Practical Significance and p-Hacking</span><small>25 min</small></summary><p>Separating statistical significance from practical importance using effect sizes and intervals, and how flexible analysis choices (extra metrics, subgroups, stopping rules, outlier rules) produce significant results from noise.</p></details></li>
+                <li><details><summary><span>Equivalence and Non-Inferiority Tests</span><small>25 min</small></summary><p>Showing an effect is small rather than merely failing to find it: two one-sided tests (TOST) against a pre-set margin, the matching rule that the 90% CI lies inside the margin, and non-inferiority tests for changes meant to save cost without hurting a metric.</p></details></li>
+                <li><details><summary><span>Meta-Analysis and Publication Bias</span><small>35 min</small></summary><p>Pooling estimates from several studies with inverse-variance weights, fixed- versus random-effects models and between-study heterogeneity (tau^2, I^2), and how selective publication of significant results biases the pool, visible as funnel-plot asymmetry.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.4</span>Comparing Many Groups<small>3 topics</small></h3>
+              <p class="module-desc">One-way ANOVA and its F test for k means, the post-hoc and planned comparisons that locate the difference, and two-way factorial designs that estimate interactions between factors.</p>
+              <ol class="topics">
+                <li><details><summary><span>One-Way ANOVA and the F Test</span><small>30 min</small></summary><p>Comparing k group means at once by splitting total variation into between-group and within-group sums of squares, the F ratio of their mean squares, its assumptions (independence, similar variances, roughly normal residuals), and Welch&#x27;s ANOVA when variances differ.</p></details></li>
+                <li><details><summary><span>Post-Hoc Comparisons and Planned Contrasts</span><small>25 min</small></summary><p>After ANOVA, comparing groups with Tukey&#x27;s HSD (all pairs), Dunnett&#x27;s test (each treatment against one control) or pre-planned linear contrasts, and why planned comparisons need less correction than trawling through every pair.</p></details></li>
+                <li><details><summary><span>Two-Way ANOVA, Factorial Designs and Interaction</span><small>30 min</small></summary><p>Crossing two factors so each level of one meets each level of the other, estimating both main effects and their interaction from the same units, reading interaction plots, and why a main effect misleads when a strong interaction reverses it.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-6" aria-labelledby="stage-6-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 6 · 24 topics</span>
+            <h2 id="stage-6-title">Regression and Statistical Modelling</h2>
+            <p>Fits relationships between variables and judges them: linear models and their diagnostics, confounding and adjustment, generalised linear models for binary and count outcomes, model selection against overfitting, and data whose rows are not independent.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">6.1</span>Linear Regression Foundations<small>6 topics</small></h3>
+              <p class="module-desc">Least squares in scalar and matrix form, the Gauss-Markov assumptions, confidence versus prediction intervals, residual and influence diagnostics, and regression to the mean as a trap of selecting on extremes.</p>
+              <ol class="topics">
+                <li><details><summary><span>Simple Linear Regression and Least Squares</span><small>35 min</small></summary><p>Fitting y = b0 + b1 x by minimising squared residuals, with b1 = Cov(x,y)/Var(x), interpreting the slope and intercept in units, R^2 as the fraction of variance explained, and the standard error and CI of the slope.</p></details></li>
+                <li><details><summary><span>Least Squares in Matrix Form and the Gauss-Markov Assumptions</span><small>35 min</small></summary><p>Writing regression as y = X beta + e, the normal equations X^T X beta = X^T y with solution (X^T X)^-1 X^T y, least squares as projection onto the column space of X, and the Gauss-Markov conditions under which OLS is the best linear unbiased estimator.</p></details></li>
+                <li><details><summary><span>Confidence Intervals versus Prediction Intervals in Regression</span><small>25 min</small></summary><p>The interval for the mean response at x, which shrinks as n grows, versus the interval for a single new observation, which never shrinks below the residual SD; why both widen away from the mean of x; and how coefficient t tests match each slope&#x27;s CI.</p></details></li>
+                <li><details><summary><span>Residuals and Regression Diagnostics</span><small>25 min</small></summary><p>Checking linearity, constant variance, independence and influential points using residual-versus-fitted plots, Q-Q plots and leverage, and what each violation does to estimates and standard errors.</p></details></li>
+                <li><details><summary><span>Leverage, Influence and Cook&#x27;s Distance</span><small>25 min</small></summary><p>Leverage as the diagonal of the hat matrix (how unusual a point&#x27;s x values are), studentised residuals for unusual y, and Cook&#x27;s distance, which combines both into how far the fitted coefficients move when one point is deleted.</p></details></li>
+                <li><details><summary><span>Regression to the Mean</span><small>20 min</small></summary><p>When two measurements are imperfectly correlated, extreme first measurements tend to be followed by less extreme second ones, purely from noise. Selecting units because they were extreme guarantees apparent improvement or decline.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.2</span>Multiple Regression in Practice<small>7 topics</small></h3>
+              <p class="module-desc">What a coefficient means with several predictors, confounding and Simpson&#x27;s paradox, categorical predictors and interactions, log transforms, collinearity and heteroskedasticity-robust standard errors.</p>
+              <ol class="topics">
+                <li><details><summary><span>Correlation versus Causation</span><small>25 min</small></summary><p>The ways an observed correlation between X and Y arises without X causing Y: confounding, reverse causation, selection on a collider, and chance. Drawing a small causal diagram makes each explanation explicit.</p></details></li>
+                <li><details><summary><span>Multiple Regression and Adjusting for Confounders</span><small>35 min</small></summary><p>How a coefficient in multiple regression estimates the association holding other predictors fixed, when adjustment removes confounding, and how adjusting for a mediator or collider introduces bias instead.</p></details></li>
+                <li><details><summary><span>Simpson&#x27;s Paradox</span><small>25 min</small></summary><p>How an association can reverse when data is aggregated across groups with different sizes and base rates, and how the causal structure, not the arithmetic, tells you whether the pooled or stratified answer is right.</p></details></li>
+                <li><details><summary><span>Categorical Predictors, Dummy Coding and Interactions</span><small>30 min</small></summary><p>Encoding a k-level category as k-1 indicator columns against a reference level, reading each coefficient as a difference from that reference, and adding interaction terms so the slope of one predictor can depend on another.</p></details></li>
+                <li><details><summary><span>Transformations and Log-Scale Regression</span><small>25 min</small></summary><p>Using log, square-root and other transforms to straighten relationships and stabilise variance, reading coefficients in log-level, level-log and log-log models as percentage changes and elasticities, and the retransformation bias when converting back.</p></details></li>
+                <li><details><summary><span>Multicollinearity and Variance Inflation</span><small>25 min</small></summary><p>When predictors are highly correlated, coefficients become unstable and their SEs inflate by the variance inflation factor 1/(1 - R_j^2), while predictions inside the data range stay fine; remedies include dropping, combining or regularising predictors.</p></details></li>
+                <li><details><summary><span>Heteroskedasticity and Robust Standard Errors</span><small>25 min</small></summary><p>When residual variance changes with the predictors, OLS coefficients stay unbiased but the usual SEs are wrong; spotting it in fan-shaped residual plots and switching to heteroskedasticity-consistent (HC) or cluster-robust SEs for valid inference.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.3</span>Generalised Linear Models<small>4 topics</small></h3>
+              <p class="module-desc">Logistic regression with odds ratios, the family-plus-link GLM framework and deviance, Poisson regression with exposure offsets, and calibration checks for predicted probabilities.</p>
+              <ol class="topics">
+                <li><details><summary><span>Logistic Regression and Odds Ratios</span><small>35 min</small></summary><p>Modelling a binary outcome with log(p/(1-p)) = X beta, fitting by maximum likelihood, reading exponentiated coefficients as odds ratios, converting to probabilities at chosen covariate values, and why odds ratios overstate risk ratios when outcomes are common.</p></details></li>
+                <li><details><summary><span>Generalised Linear Models: Families, Links and Deviance</span><small>25 min</small></summary><p>The GLM recipe of an exponential-family outcome, a linear predictor and a link function; linear, logistic and Poisson regression as special cases; and deviance as the likelihood-based replacement for the residual sum of squares when comparing nested models.</p></details></li>
+                <li><details><summary><span>Poisson Regression, Exposure Offsets and Overdispersion</span><small>30 min</small></summary><p>Modelling counts with a log link so coefficients become rate ratios, adding log(exposure) as an offset when units are observed for different amounts of time or traffic, and moving to quasi-Poisson or negative binomial when deviance shows overdispersion.</p></details></li>
+                <li><details><summary><span>Evaluating Probability Forecasts: Calibration and Scoring Rules</span><small>30 min</small></summary><p>Judging predicted probabilities by calibration (events forecast at 70% happen about 70% of the time) and sharpness, reading reliability diagrams, and using proper scoring rules such as log loss and the Brier score; accuracy and AUC ignore calibration.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.4</span>Overfitting and Model Selection<small>4 topics</small></h3>
+              <p class="module-desc">Why flexible models memorise noise, cross-validation without leakage, AIC and BIC as penalised-likelihood comparisons, and ridge and lasso shrinkage as a controlled bias-for-variance trade.</p>
+              <ol class="topics">
+                <li><details><summary><span>Overfitting and the Bias-Variance Trade-Off</span><small>25 min</small></summary><p>Why training error keeps falling as a model gains flexibility while test error falls then rises, decomposing expected prediction error into bias^2, variance and irreducible noise, and how the number of parameters relative to n drives overfitting.</p></details></li>
+                <li><details><summary><span>Cross-Validation and Honest Error Estimates</span><small>30 min</small></summary><p>Estimating out-of-sample error with k-fold cross-validation, choosing k, keeping every preprocessing step inside the folds to avoid leakage, and using grouped or time-ordered splits when rows are not independent.</p></details></li>
+                <li><details><summary><span>Model Comparison with AIC and BIC</span><small>25 min</small></summary><p>Penalised-likelihood criteria: AIC = 2k - 2 log L estimates out-of-sample predictive loss, BIC = k log n - 2 log L approximates posterior model probability and penalises parameters more as n grows, and only differences between models are meaningful.</p></details></li>
+                <li><details><summary><span>Regularisation: Ridge and Lasso</span><small>30 min</small></summary><p>Adding a penalty of lambda times the sum of squared (ridge) or absolute (lasso) coefficients to least squares, how this shrinks coefficients to cut variance, why the lasso sets some exactly to zero, and choosing lambda by cross-validation.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.5</span>Time Series and Grouped Data<small>3 topics</small></h3>
+              <p class="module-desc">Observations correlated in time or within groups: autocorrelation and effective sample size, seasonal decomposition with honest forecast baselines, and mixed-effects models for repeated measures.</p>
+              <ol class="topics">
+                <li><details><summary><span>Autocorrelation and Effective Sample Size</span><small>30 min</small></summary><p>Measuring dependence between a series and its own past with the autocorrelation function, why positive autocorrelation makes the naive SE of a mean too small, and the effective sample size n(1 - rho)/(1 + rho) for an AR(1) series.</p></details></li>
+                <li><details><summary><span>Trend, Seasonality and Forecast Baselines</span><small>35 min</small></summary><p>Decomposing a time series into trend, seasonal and remainder components (for example with STL), and judging any forecast against naive and seasonal-naive baselines in a backtest that only uses past data for each prediction.</p></details></li>
+                <li><details><summary><span>Mixed-Effects Models for Grouped and Repeated Data</span><small>35 min</small></summary><p>Data with several observations per user, school or store violates independence; random intercepts and slopes model between-group variation, partially pool group estimates toward the overall mean, and the intraclass correlation measures how much grouping matters.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-7" aria-labelledby="stage-7-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 7 · 9 topics</span>
+            <h2 id="stage-7-title">Bayesian Inference</h2>
+            <p>Treats parameters as uncertain quantities with distributions: conjugate updating and credible intervals, choosing and checking priors and models, then MCMC and hierarchical models for problems without closed-form posteriors.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">7.1</span>Bayesian Updating and Decisions<small>6 topics</small></h3>
+              <p class="module-desc">Priors, likelihoods and posteriors with the beta-binomial model for conversion rates, credible versus confidence intervals, prior sensitivity, posterior predictive checks, and Bayesian A/B decision rules.</p>
+              <ol class="topics">
+                <li><details><summary><span>Priors, Likelihoods and Posteriors</span><small>30 min</small></summary><p>Posterior proportional to likelihood times prior, how the posterior concentrates as data accumulates, and how strong priors, weak priors and improper priors change results at small versus large n.</p></details></li>
+                <li><details><summary><span>Beta-Binomial Conjugate Updating</span><small>30 min</small></summary><p>A Beta(a, b) prior with k successes in n trials gives a Beta(a+k, b+n-k) posterior; a and b act as prior pseudo-counts, and sequential updating gives the same result as updating on all data at once.</p></details></li>
+                <li><details><summary><span>Credible Intervals versus Confidence Intervals</span><small>25 min</small></summary><p>A 95% credible interval contains the parameter with 95% posterior probability given the model and prior; a confidence interval is a procedure with 95% coverage. They often agree numerically but answer different questions.</p></details></li>
+                <li><details><summary><span>Choosing Priors and Checking Sensitivity</span><small>25 min</small></summary><p>Informative priors built from past data, weakly informative priors that rule out absurd values, the trap of &#x27;uninformative&#x27; priors that are informative on another scale, and reporting how conclusions change across reasonable priors.</p></details></li>
+                <li><details><summary><span>Posterior Predictive Checks</span><small>30 min</small></summary><p>Simulating replicated datasets from the fitted model&#x27;s posterior predictive distribution and comparing them with the observed data on chosen statistics, so misfit such as excess zeros or overdispersion shows up before the model is trusted.</p></details></li>
+                <li><details><summary><span>Bayesian A/B Decisions: Probability to Beat Control and Expected Loss</span><small>30 min</small></summary><p>Computing P(treatment &gt; control) and the expected loss of shipping the wrong variant by sampling from the two posteriors, and why stopping on these quantities is not automatically immune to peeking-style errors.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.2</span>Bayesian Computation and Hierarchical Models<small>3 topics</small></h3>
+              <p class="module-desc">Metropolis-Hastings sampling, the diagnostics that show whether a sampler can be trusted, and hierarchical models that partially pool many small groups toward a shared population.</p>
+              <ol class="topics">
+                <li><details><summary><span>Markov Chain Monte Carlo: Metropolis-Hastings</span><small>35 min</small></summary><p>Sampling from a posterior known only up to a constant by running a Markov chain whose stationary distribution is that posterior: propose a move, accept it with probability min(1, ratio), and use the correlated draws after burn-in.</p></details></li>
+                <li><details><summary><span>Diagnosing MCMC: Trace Plots, R-hat and Effective Sample Size</span><small>25 min</small></summary><p>Checking that chains have mixed and converged using several chains from dispersed starts, trace plots, the split R-hat statistic, bulk and tail effective sample size, and divergence warnings from Hamiltonian samplers.</p></details></li>
+                <li><details><summary><span>Hierarchical Models and Partial Pooling</span><small>35 min</small></summary><p>Modelling group-level parameters as draws from a shared population distribution, so small groups shrink toward the overall mean while large groups keep their own estimates; contrasted with no pooling, complete pooling and empirical Bayes.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-8" aria-labelledby="stage-8-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 8 · 20 topics</span>
+            <h2 id="stage-8-title">Causal Inference and Online Experiments</h2>
+            <p>Puts the course to work on cause and effect: how randomisation and causal diagrams identify effects, quasi-experimental designs for when you cannot randomise, and the design and reading of online A/B tests, including the failure modes that yield confident wrong answers.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">8.1</span>Identifying Causal Effects<small>4 topics</small></h3>
+              <p class="module-desc">Potential outcomes and randomisation as the gold standard, causal DAGs with the backdoor criterion, collider and selection bias, and propensity-score adjustment for observed confounders.</p>
+              <ol class="topics">
+                <li><details><summary><span>Randomisation as the Basis of Causal Inference</span><small>25 min</small></summary><p>Random assignment makes treatment independent of every confounder, observed or not, so the difference in group means estimates the average treatment effect. The potential outcomes framework states this precisely.</p></details></li>
+                <li><details><summary><span>Causal Diagrams and the Backdoor Criterion</span><small>30 min</small></summary><p>Directed acyclic graphs that encode causal assumptions, the three junctions (chain, fork, collider), d-separation, and the backdoor criterion for choosing an adjustment set that blocks every non-causal path from treatment to outcome.</p></details></li>
+                <li><details><summary><span>Collider Bias and Selection Effects</span><small>25 min</small></summary><p>How restricting analysis to a selected subgroup, or conditioning on a common effect, creates associations that do not exist in the population (Berkson&#x27;s paradox), and how survivorship and &#x27;only users who did X&#x27; filters introduce it into product data.</p></details></li>
+                <li><details><summary><span>Propensity Scores, Matching and Weighting</span><small>35 min</small></summary><p>Estimating each unit&#x27;s probability of treatment from observed covariates, then matching, stratifying or inverse-probability weighting on it to compare like with like; checking covariate balance and overlap; and why unmeasured confounders remain untouched.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.2</span>Quasi-Experimental Designs<small>4 topics</small></h3>
+              <p class="module-desc">Designs that recover causal effects from non-randomised rollouts: difference-in-differences, instrumental variables, regression discontinuity at a cutoff, and synthetic controls for a single treated region.</p>
+              <ol class="topics">
+                <li><details><summary><span>Difference-in-Differences</span><small>30 min</small></summary><p>Comparing the before-after change in a treated group with the change in an untreated group to remove fixed differences and shared time trends, the parallel-trends assumption, event-study plots that probe it, and pitfalls with staggered rollouts.</p></details></li>
+                <li><details><summary><span>Instrumental Variables and Encouragement Designs</span><small>30 min</small></summary><p>Using a variable that shifts treatment but affects the outcome only through it to estimate a causal effect despite unmeasured confounding, the Wald and two-stage least squares estimators, the local average effect among compliers, and weak-instrument problems.</p></details></li>
+                <li><details><summary><span>Regression Discontinuity Designs</span><small>30 min</small></summary><p>When treatment is assigned by a cutoff on a running variable, units just either side are comparable, so the jump in outcome at the threshold estimates a local effect; covers bandwidth choice, local linear fits and manipulation checks such as the McCrary density test.</p></details></li>
+                <li><details><summary><span>Synthetic Control and Geo-Level Comparisons</span><small>30 min</small></summary><p>Building a weighted combination of untreated units whose pre-period trajectory matches one treated unit, using its post-period path as the counterfactual, placebo tests for inference, and geo experiments that apply the idea to regional campaigns.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.3</span>Designing Randomised Experiments<small>5 topics</small></h3>
+              <p class="module-desc">The concrete design decisions in an online test: randomisation unit and metrics, stratified assignment, ratio metrics whose analysis unit differs from the randomisation unit, CUPED variance reduction, and bandits.</p>
+              <ol class="topics">
+                <li><details><summary><span>Designing an A/B Test: Units, Metrics and Duration</span><small>35 min</small></summary><p>Choosing the randomisation unit (user, session, device, cluster), an overall evaluation criterion, guardrail metrics, and a duration covering whole weekly cycles, and how the analysis unit must match the randomisation unit.</p></details></li>
+                <li><details><summary><span>Stratified and Blocked Randomisation</span><small>25 min</small></summary><p>Randomising separately within strata (country, platform, heavy versus light users) or matched blocks so arms are balanced on strong predictors by design, which lowers variance, and how the analysis should account for the strata.</p></details></li>
+                <li><details><summary><span>Ratio Metrics and Analysis-Unit Mismatch</span><small>30 min</small></summary><p>Metrics such as clicks per page view or revenue per session are ratios of two per-user sums when users are randomised; their variance must come from the delta method or a bootstrap over users, not from treating page views as independent.</p></details></li>
+                <li><details><summary><span>Variance Reduction with CUPED</span><small>25 min</small></summary><p>Using a pre-experiment covariate X to adjust the metric Y as Y - theta(X - mean X), with theta = Cov(X,Y)/Var(X), which leaves the treatment effect unbiased while reducing variance by a factor of 1 - rho^2.</p></details></li>
+                <li><details><summary><span>Multi-Armed Bandits and Thompson Sampling</span><small>30 min</small></summary><p>The explore-exploit trade-off, regret as the cost of serving worse arms, epsilon-greedy, UCB and Thompson sampling, and why bandits suit short-lived optimisation but give biased effect estimates compared with a fixed A/B test.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.4</span>Pitfalls in Reading Experiments<small>7 topics</small></h3>
+              <p class="module-desc">The failure modes that make an experiment report a confident wrong answer: peeking, broken randomisation, interference, novelty, over-read segments and missed long-term effects. Ends with a full readout that combines every check.</p>
+              <ol class="topics">
+                <li><details><summary><span>Peeking and Sequential Testing</span><small>30 min</small></summary><p>Why checking a fixed-horizon test repeatedly and stopping at the first p &lt; 0.05 inflates the false-positive rate, and how group-sequential boundaries (O&#x27;Brien-Fleming) and always-valid methods (mSPRT) allow safe early stopping.</p></details></li>
+                <li><details><summary><span>Sample Ratio Mismatch and Broken Randomisation</span><small>25 min</small></summary><p>How bugs in assignment, redirects, bot filtering or logging make the observed split differ from the designed split, why even small mismatches invalidate the comparison, and how to debug an SRM by segment and time.</p></details></li>
+                <li><details><summary><span>Interference and Network Effects</span><small>25 min</small></summary><p>When one unit&#x27;s treatment affects another&#x27;s outcome (shared marketplaces, social feeds, ad budgets), the stable unit treatment value assumption fails and user-level tests are biased; cluster, switchback and two-sided designs respond to this.</p></details></li>
+                <li><details><summary><span>Novelty Effects, Seasonality and Twyman&#x27;s Law</span><small>20 min</small></summary><p>How short tests capture novelty or primacy effects rather than steady-state behaviour, how weekly and seasonal cycles bias short or holiday-period tests, and why surprisingly large results deserve more scrutiny, not less.</p></details></li>
+                <li><details><summary><span>Heterogeneous Treatment Effects and Segment Analysis</span><small>25 min</small></summary><p>Effects that differ across users, testing heterogeneity with an interaction term instead of comparing separate segment p-values, the multiple-testing risk of slicing results, and when a segment finding should become a new pre-registered test.</p></details></li>
+                <li><details><summary><span>Long-Term Effects: Holdouts and Surrogate Metrics</span><small>30 min</small></summary><p>Why two-week tests miss effects that build or decay over months, long-running holdout groups that measure cumulative impact, and surrogate or leading metrics that predict the long-term outcome, with the conditions under which a surrogate can be trusted.</p></details></li>
+                <li><details><summary><span>Writing an A/B Test Readout</span><small>40 min</small></summary><p>Combining every check into a decision: SRM and data-quality checks first, then the pre-registered primary metric with an interval, guardrails, segments treated as exploratory, and a recommendation that weighs effect size against cost and risk.</p></details></li>
+              </ol>
+            </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" style="border-top:2px solid var(--line)">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand"><img src="../assets/logo.svg" alt="" width="28" height="28"/>Agentic Learning Studio</div>
+      <p style="margin-top:10px">MIT licensed. Local-first. No telemetry.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#install">Install</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/issues" target="_blank" rel="noopener">Report an issue</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

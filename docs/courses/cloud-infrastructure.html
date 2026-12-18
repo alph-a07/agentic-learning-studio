@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Cloud Infrastructure &amp; DevOps curriculum · Agentic Learning Studio</title>
+<meta name="description" content="Cloud Infrastructure &amp; DevOps: 140 topics in 8 stages. Cloud networking, Kubernetes, Terraform, CI/CD, SRE practice, security and cost, through the decisions real teams make."/>
+<link rel="canonical" href="https://alph-a07.github.io/agentic-learning-studio/courses/cloud-infrastructure.html"/>
+<meta name="robots" content="index, follow"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Cloud Infrastructure &amp; DevOps curriculum · Agentic Learning Studio"/>
+<meta property="og:description" content="Cloud Infrastructure &amp; DevOps: 140 topics in 8 stages. Cloud networking, Kubernetes, Terraform, CI/CD, SRE practice, security and cost, through the decisions real teams make."/>
+<meta property="og:url" content="https://alph-a07.github.io/agentic-learning-studio/courses/cloud-infrastructure.html"/>
+<meta property="og:image" content="https://alph-a07.github.io/agentic-learning-studio/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="theme-color" content="#f6f2ea"/>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"/>
+<link rel="alternate icon" href="../favicon.ico" type="image/x-icon"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../styles.css"/>
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search).get('theme');
+    var stored = localStorage.getItem('theme');
+    var dark = p ? p === 'dark' : stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', dark);
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#syllabus">Skip to the curriculum</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Agentic Learning Studio home">
+      <img src="../assets/logo.svg" alt="" width="32" height="32"/>
+      <span>Agentic Learning Studio</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html#how-it-works">How it works</a>
+      <a href="../index.html#features">Features</a>
+      <a href="../courses.html">Courses</a>
+      <a href="../index.html#install">Install</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <button class="icon-btn" type="button" onclick="toggleDarkMode()" aria-label="Switch light or dark theme" title="Theme (contrast)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" onclick="toggleMenu(this)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" data-open="false" onclick="closeMenu()">
+    <a href="../index.html#how-it-works">How it works</a>
+    <a href="../index.html#features">Features</a>
+    <a href="../courses.html">Courses</a>
+    <a href="../index.html#install">Install</a>
+    <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="page-head course-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../courses.html">Courses</a><span aria-hidden="true">/</span><a href="../courses.html?category=software-engineering">Software engineering</a></nav>
+      <h1>Cloud Infrastructure &amp; DevOps</h1>
+      <p class="meta course-meta"><span><b>140</b> topics</span><span>~69 h</span><span>Intermediate</span><span>8 stages</span></p>
+      <p class="lead">Cloud networking, Kubernetes, Terraform, CI/CD, SRE practice, security and cost, through the decisions real teams make.</p>
+      <div class="cmd course-cmd"><code>als init --starter cloud-infrastructure</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start Cloud Infrastructure &amp; DevOps">Copy</button></div>
+      <p class="course-note">Run it in an empty folder, then open your coding agent there and type <code>/als-teach</code>. You can reorder, drop or add topics before you start.</p>
+    </div>
+  </section>
+
+  <section class="course-overview">
+    <div class="wrap overview-grid">
+          <div class="overview-block"><h2>Who it is for</h2><p>Engineers who deploy and operate services on AWS, GCP or Azure and Kubernetes, or are moving into SRE and platform roles</p></div>
+          <div class="overview-block"><h2>By the end you can</h2><ul><li>Plan a VPC with subnets, routing, hybrid links, DNS, TLS and edge protection, and diagnose why traffic is not arriving</li><li>Run services on Kubernetes with correct requests, probes, network policies, RBAC, storage and autoscaling, and upgrade clusters safely</li><li>Build event-driven systems with idempotent consumers and choose compute, storage and managed data services that fit each workload</li><li>Manage infrastructure with tested, policy-checked Terraform and ship signed artifacts with blue-green, canary and safe rollbacks</li><li>Define SLOs and burn-rate alerts, apply resilience patterns such as load shedding and cells, and lead an incident</li><li>Apply least-privilege IAM, organization guardrails, audit logging, ransomware-resistant backups and cost controls across accounts</li></ul></div>
+          <div class="overview-block"><h2>Before you start</h2><ul><li>Comfortable on a Linux command line</li><li>Basic TCP/IP and HTTP concepts</li><li>Has deployed or written at least one web service</li><li>Can read code in at least one of Python, Go or TypeScript</li></ul></div>
+    </div>
+  </section>
+
+  <section class="syllabus" id="syllabus">
+    <div class="wrap syllabus-grid">
+      <aside class="stage-nav" aria-label="Stages">
+        <h2>Stages</h2>
+        <ol>
+            <li><a href="#stage-1">Cloud Platforms and Linux Foundations<span>10</span></a></li>
+            <li><a href="#stage-2">Cloud Networking<span>18</span></a></li>
+            <li><a href="#stage-3">Compute, Serverless and Containers<span>13</span></a></li>
+            <li><a href="#stage-4">Kubernetes Fundamentals<span>16</span></a></li>
+            <li><a href="#stage-5">Kubernetes in Production<span>14</span></a></li>
+            <li><a href="#stage-6">Infrastructure as Code and Delivery<span>20</span></a></li>
+            <li><a href="#stage-7">Observability and Reliability Engineering<span>24</span></a></li>
+            <li><a href="#stage-8">Security, Data and Cost Governance<span>25</span></a></li>
+        </ol>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="toggleTopicDetails(this)" aria-pressed="false">Show what each topic covers</button>
+      </aside>
+      <div class="stages">
+        <section class="stage" id="stage-1" aria-labelledby="stage-1-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 1 · 10 topics</span>
+            <h2 id="stage-1-title">Cloud Platforms and Linux Foundations</h2>
+            <p>Starts with how a cloud provider is organised and what its APIs promise, then the Linux skills needed on every cloud host: process lifecycle, service management, disk and network diagnosis, boot-time configuration and secure remote access.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">1.1</span>Cloud Platform Fundamentals<small>4 topics</small></h3>
+              <p class="module-desc">The structure every cloud shares: regions and zones as failure domains, the split between control and data planes, accounts as isolation boundaries, and the quotas and throttles that cap what you can create.</p>
+              <ol class="topics">
+                <li><details><summary><span>Regions, Availability Zones and Shared Responsibility</span><small>30 min</small></summary><p>A region is a set of physically separate availability zones with independent power and networking joined by low-latency links; each service is zonal, regional or global, which sets its failure domain. The shared responsibility model splits duties: the provider secures hardware and hypervisor, the customer owns OS patches, IAM, data and network rules.</p></details></li>
+                <li><details><summary><span>Control Planes, Data Planes and Cloud APIs</span><small>30 min</small></summary><p>Every cloud service has a control plane (create, modify and delete resources through rate-limited, eventually consistent APIs) and a data plane (serve traffic for resources that already exist). Data planes are built to keep running when the control plane is impaired, so recovery plans that depend on API calls are fragile.</p></details></li>
+                <li><details><summary><span>Accounts, Organizations and Landing Zones</span><small>30 min</small></summary><p>The account (GCP project, Azure subscription) is the strongest isolation boundary for IAM, quotas and billing. A landing zone sets up an organization with separate accounts per environment and workload, a central log-archive and security account, and automated account vending with baseline networking and guardrails.</p></details></li>
+                <li><details><summary><span>Service Quotas and API Throttling</span><small>25 min</small></summary><p>Clouds cap resources per account and region (vCPUs per instance family, Elastic IPs, VPCs) and throttle API calls with token-bucket rate limits. Hitting a quota during scale-out or failover silently stops capacity growth, and SDK clients must retry throttled calls with backoff and jitter.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.2</span>Linux on Cloud Hosts<small>6 topics</small></h3>
+              <p class="module-desc">The Linux skills an operator uses daily on cloud machines: how services start, stop and restart cleanly, how to tell a firewall drop or saturated disk from a dead process, how an instance learns who it is at boot, and how humans get a shell safely.</p>
+              <ol class="topics">
+                <li><details><summary><span>Processes, Signals and Graceful Shutdown</span><small>30 min</small></summary><p>How systemd and container runtimes start services and stop them with SIGTERM followed by SIGKILL after a grace period, why a process must trap SIGTERM to finish in-flight requests, and why a shell-form entrypoint as PID 1 swallows signals so the app never hears them.</p></details></li>
+                <li><details><summary><span>systemd Units, Restart Policies and journald</span><small>30 min</small></summary><p>systemd starts services from unit files that declare ordering and dependencies (After=, Wants=), restart policy (Restart=on-failure, StartLimitBurst) and resource limits (LimitNOFILE, MemoryMax). journald captures stdout and stderr with structured metadata, queryable by unit, boot and time range.</p></details></li>
+                <li><details><summary><span>Diagnosing Connectivity with ip, ss, dig, curl and tcpdump</span><small>35 min</small></summary><p>A repeatable order for debugging &#x27;cannot connect&#x27;: resolve the name (dig), check the route (ip route), check the listener (ss -ltnp), then the handshake (curl -v, tcpdump). The key distinction is connection refused (an RST: reachable host, nothing listening) versus a timeout (packets silently dropped by a firewall, security group or missing route).</p></details></li>
+                <li><details><summary><span>Disk I/O, Burst Credits and Host Resource Limits</span><small>35 min</small></summary><p>Cloud block volumes have IOPS and throughput caps, and burstable types (gp2 volumes, T-family CPUs) spend credits that can run out. On the host, iostat, vmstat and df -i reveal saturated queues, swapping and inode exhaustion, while ulimit and fs.file-max bound open sockets and files.</p></details></li>
+                <li><details><summary><span>cloud-init and the Instance Metadata Service</span><small>30 min</small></summary><p>How an instance configures itself at first boot from user data via cloud-init, and how it reads its identity, region and temporary role credentials from the link-local metadata endpoint 169.254.169.254. Covers why IMDSv2&#x27;s PUT-issued session token and hop limit defend against SSRF credential theft.</p></details></li>
+                <li><details><summary><span>Remote Access: Bastions, SSH Certificates and Session Manager</span><small>25 min</small></summary><p>Operators reach private instances through a bastion host, short-lived SSH certificates, or agent-based tools such as AWS Systems Manager Session Manager and GCP IAP that need no inbound port and log every session. Each option trades key sprawl, network exposure and auditability differently.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-2" aria-labelledby="stage-2-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 2 · 18 topics</span>
+            <h2 id="stage-2-title">Cloud Networking</h2>
+            <p>Builds the packet-level model later tiers assume: private address space and routing in a VPC, joining VPCs to each other and to data centres, naming and securing endpoints with DNS and TLS, and the edge services that sit between users and origins.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">2.1</span>VPC Design and Routing<small>5 topics</small></h3>
+              <p class="module-desc">Carving a private IPv4 and IPv6 address space into subnets, deciding which ones can reach the internet and how, filtering traffic with stateful and stateless rules, and reading flow logs to see where packets stop.</p>
+              <ol class="topics">
+                <li><details><summary><span>VPC CIDR and Subnet Planning</span><small>35 min</small></summary><p>Choosing a VPC CIDR from RFC 1918 space that will not overlap with peers or on-premises ranges, splitting it into per-AZ public, private and data subnets with room to grow, and accounting for the five addresses AWS reserves in every subnet and for Kubernetes pods that consume VPC IPs.</p></details></li>
+                <li><details><summary><span>Route Tables, Internet Gateways and NAT</span><small>30 min</small></summary><p>What makes a subnet &#x27;public&#x27;: a route table entry sending 0.0.0.0/0 to an internet gateway, plus instances with public IPs. Private subnets reach out through a NAT gateway that rewrites source addresses and allows no inbound connections; one NAT per AZ avoids a cross-AZ single point of failure.</p></details></li>
+                <li><details><summary><span>IPv6 in the VPC and Dual-Stack Design</span><small>30 min</small></summary><p>IPv6 gives each subnet a /64 of globally unique addresses, so there is no NAT; outbound-only access uses an egress-only internet gateway instead. Dual-stack subnets, AAAA records and DNS64/NAT64 for IPv6-only workloads relieve IPv4 exhaustion and the hourly charge on public IPv4 addresses.</p></details></li>
+                <li><details><summary><span>Security Groups versus Network ACLs</span><small>30 min</small></summary><p>Security groups are stateful allow-lists attached to network interfaces, so return traffic is automatic and rules can reference other groups; NACLs are stateless, ordered allow/deny rules on subnets, so return traffic on ephemeral ports must be allowed explicitly. Defaults and evaluation order differ.</p></details></li>
+                <li><details><summary><span>VPC Flow Logs and Reachability Analysis</span><small>25 min</small></summary><p>Flow logs record accepted and rejected 5-tuple flows at the ENI, subnet or VPC level with byte counts but no payload. Combined with reachability analyzers that reason over route tables and rules, they show whether a packet was dropped by a security group, a NACL or a missing route.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.2</span>Connecting Networks<small>4 topics</small></h3>
+              <p class="module-desc">Linking VPCs, accounts and on-premises sites through endpoints, peering, transit gateways, VPNs and dedicated circuits, and controlling which outbound destinations workloads may reach.</p>
+              <ol class="topics">
+                <li><details><summary><span>Peering, Transit Gateways and Private Endpoints</span><small>35 min</small></summary><p>The options for connecting networks without the public internet: VPC peering (simple, non-transitive), a hub-and-spoke transit gateway (transitive, centrally routed, per-GB charged), and private endpoints (gateway endpoints for S3/DynamoDB, PrivateLink interface endpoints) that expose a single service rather than a whole network.</p></details></li>
+                <li><details><summary><span>Transit Gateways and Hub-and-Spoke Networks</span><small>30 min</small></summary><p>VPC peering is non-transitive, so a full mesh of N VPCs needs N(N-1)/2 peerings. A transit gateway (GCP Network Connectivity Center, Azure Virtual WAN) acts as a regional router whose route tables decide which attachments reach each other, enabling shared services, inspection VPCs and separation of prod from non-prod.</p></details></li>
+                <li><details><summary><span>Hybrid Connectivity: VPN, Direct Connect and BGP</span><small>35 min</small></summary><p>Site-to-site IPsec VPNs run over the internet with per-tunnel throughput caps; dedicated circuits (Direct Connect, Cloud Interconnect, ExpressRoute) give predictable latency and bandwidth. BGP advertises prefixes over either, and AS-path prepending or local preference decides which path wins when both exist.</p></details></li>
+                <li><details><summary><span>Egress Control, DNS Firewalls and Forward Proxies</span><small>30 min</small></summary><p>Restricting what workloads can reach outbound limits data exfiltration and supply-chain attacks. Options include VPC endpoints for cloud APIs, DNS firewalls, FQDN-filtering network firewalls and explicit HTTP proxies; each sees different information (IP, SNI, full URL) and fails differently.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.3</span>DNS, TLS and Load Balancing<small>5 topics</small></h3>
+              <p class="module-desc">How clients find a service by name inside and outside the VPC, how certificates prove its identity, and how traffic is spread across healthy backends, including the difference between balancing connections and balancing requests.</p>
+              <ol class="topics">
+                <li><details><summary><span>DNS Resolution, Records and TTLs</span><small>30 min</small></summary><p>How a stub resolver, recursive resolver and authoritative servers cooperate; A, AAAA, CNAME, ALIAS and NS records; why a CNAME cannot sit at the zone apex; and how TTLs and negative caching decide how long a change or a mistake persists in caches you do not control.</p></details></li>
+                <li><details><summary><span>Private DNS Zones and Hybrid Resolution</span><small>30 min</small></summary><p>Private hosted zones answer only inside associated VPCs, so the same name can resolve to internal addresses there and public ones outside. Resolver endpoints forward queries between cloud and on-premises DNS, and endpoint private DNS overrides public service names with private IPs.</p></details></li>
+                <li><details><summary><span>TLS Certificates, Chains and Automated Renewal</span><small>30 min</small></summary><p>A TLS server presents a leaf certificate chained to a trusted root through intermediates; clients check the name, validity window and chain. ACME automates issuance by proving domain control with HTTP-01 or DNS-01 challenges, and managed services or cert-manager renew before expiry.</p></details></li>
+                <li><details><summary><span>Load Balancing at Layer 4 versus Layer 7</span><small>35 min</small></summary><p>An L4 balancer (AWS NLB, GCP passthrough LB) forwards TCP/UDP connections and can preserve client IPs; an L7 balancer (ALB, Envoy, NGINX) terminates HTTP and TLS, routes on host, path and headers, and balances individual requests. The trade-off is features and per-request fairness versus latency, cost and protocol neutrality.</p></details></li>
+                <li><details><summary><span>Health Checks and Connection Draining</span><small>30 min</small></summary><p>How a balancer decides a target is healthy (interval, timeout, healthy/unhealthy thresholds), how deregistration delay lets in-flight requests finish before removal, and why a health check that calls downstream dependencies can take an entire fleet out of rotation at once.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.4</span>Edge Services and Traffic Protection<small>4 topics</small></h3>
+              <p class="module-desc">Services at the network edge that cache content near users, absorb attacks, enforce per-client rate limits and steer each user to a nearby healthy region.</p>
+              <ol class="topics">
+                <li><details><summary><span>CDNs, Cache Keys and Origin Shielding</span><small>30 min</small></summary><p>A CDN serves content from edge locations near users; the cache key (host, path, selected headers, query strings, cookies) decides what counts as the same object, and Cache-Control, TTLs and invalidations decide freshness. An origin shield collapses misses from many edges into one request to the origin.</p></details></li>
+                <li><details><summary><span>WAFs, DDoS Protection and Bot Mitigation</span><small>30 min</small></summary><p>Volumetric DDoS is absorbed by the provider&#x27;s edge and anycast capacity; application-layer floods need WAF rules, rate-based rules and bot detection. Managed rule sets block common injection patterns, but each rule risks false positives, so new rules run in count mode first.</p></details></li>
+                <li><details><summary><span>API Gateways, Throttling and Usage Plans</span><small>30 min</small></summary><p>An API gateway centralizes authentication, request validation, routing and throttling in front of services. A token bucket allows a burst up to the bucket size and a sustained rate equal to the refill rate, applied per key, per client or globally, with 429 responses and Retry-After telling clients to back off.</p></details></li>
+                <li><details><summary><span>Anycast and Global Load Balancing</span><small>30 min</small></summary><p>Anycast announces the same IP prefix from many locations so BGP routes each user to a nearby healthy site. Global load balancers (Google Cloud&#x27;s global external LB, AWS Global Accelerator) terminate connections at the edge and carry traffic over the provider backbone, failing over faster than DNS TTLs allow.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-3" aria-labelledby="stage-3-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 3 · 13 topics</span>
+            <h2 id="stage-3-title">Compute, Serverless and Containers</h2>
+            <p>Moves up from hosts to the units teams deploy: choosing instance types, storage and images, building event-driven serverless systems that tolerate duplicates, and understanding containers from kernel features up to the runtimes that start them.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">3.1</span>Compute and Storage Building Blocks<small>5 topics</small></h3>
+              <p class="module-desc">Comparing VMs, containers and functions, choosing instance families, scaling fleets from baked images, and matching block, object and file storage to each workload.</p>
+              <ol class="topics">
+                <li><details><summary><span>VMs, Containers and Serverless: Choosing the Unit of Compute</span><small>30 min</small></summary><p>What each model abstracts away (hardware, OS, or the whole server), and how they differ on cold start, maximum run time, state, pricing (per hour, per node, per request and GB-second) and who patches the OS. The decision usually turns on traffic shape and team operating capacity, not raw performance.</p></details></li>
+                <li><details><summary><span>Instance Families, ARM Processors and the Nitro System</span><small>30 min</small></summary><p>Instance families trade vCPU-to-memory ratio (c, m, r), local NVMe (i, d), accelerators (p, g) and burst credits (t). A vCPU is usually one hyperthread, ARM instances such as Graviton often cost less per unit of work, and offload cards like Nitro move networking and storage off the host CPU.</p></details></li>
+                <li><details><summary><span>Autoscaling Groups and Launch Templates</span><small>30 min</small></summary><p>How an autoscaling group keeps a fleet at a desired size from a launch template, replaces unhealthy instances, and scales on target-tracking or step policies. Instance warm-up, cooldowns and boot time decide whether scaling keeps up with a spike or arrives after it.</p></details></li>
+                <li><details><summary><span>Golden Images and Immutable Infrastructure</span><small>30 min</small></summary><p>Immutable infrastructure replaces servers instead of patching them in place: Packer or EC2 Image Builder bakes an image with the OS, agents and dependencies, and deployments roll out new instances from it. This removes configuration drift and makes rollback a matter of launching the previous image.</p></details></li>
+                <li><details><summary><span>Block, Object and File Storage</span><small>30 min</small></summary><p>Block volumes (EBS, Persistent Disk) attach to one instance in one zone and give low-latency random I/O; object stores (S3, GCS) offer HTTP access, very high durability and regional scope; file systems (EFS, Filestore) provide shared POSIX access at higher latency. Consistency, scope and cost per GB differ.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.2</span>Serverless and Event-Driven Systems<small>4 topics</small></h3>
+              <p class="module-desc">Functions, queues and workflows: how concurrency and cold starts behave, how messages are retried and dead-lettered, why consumers must be idempotent, and how multi-step processes survive crashes.</p>
+              <ol class="topics">
+                <li><details><summary><span>Serverless Concurrency and Cold Starts</span><small>30 min</small></summary><p>Function platforms scale by running one request per execution environment, so required concurrency equals request rate times duration (Little&#x27;s Law). Cold starts add latency when new environments initialise, and account or per-function concurrency limits throttle traffic once reached.</p></details></li>
+                <li><details><summary><span>Queues, Event Sources and Dead-Letter Queues</span><small>30 min</small></summary><p>Managed queues (SQS, Pub/Sub) and event buses (EventBridge) decouple producers from consumers. Visibility timeouts hide in-flight messages, failed messages are retried and moved to a dead-letter queue after N receives, and queue depth or age of the oldest message is the backlog signal for scaling consumers.</p></details></li>
+                <li><details><summary><span>Idempotent Consumers and Exactly-Once Effects</span><small>30 min</small></summary><p>Because retries and at-least-once delivery produce duplicates, handlers must make repeated processing harmless: idempotency keys stored with a conditional write, natural upserts, or deduplication windows. Exactly-once delivery over a network is not achievable; exactly-once effects are.</p></details></li>
+                <li><details><summary><span>Workflow Orchestration and Sagas</span><small>30 min</small></summary><p>Long-running multi-step processes such as order fulfilment need durable state, per-step retries and compensation when a later step fails. Orchestrators like Step Functions and Temporal persist each step&#x27;s result so a crash resumes rather than restarts, and sagas undo completed steps instead of using distributed transactions.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.3</span>Containers from First Principles<small>4 topics</small></h3>
+              <p class="module-desc">Demystifies containers as ordinary Linux processes with isolation and limits, then covers the runtime stack that launches them and how images are built, layered, addressed and kept small.</p>
+              <ol class="topics">
+                <li><details><summary><span>Namespaces and cgroups: What a Container Really Is</span><small>35 min</small></summary><p>A container is a process tree that the kernel places in its own namespaces (pid, net, mnt, uts, ipc, user) so it sees a private view of the system, and in cgroups that cap and account for its CPU, memory and I/O. All containers on a host share one kernel, which is the main isolation difference from a VM.</p></details></li>
+                <li><details><summary><span>Container Runtimes: OCI, containerd and CRI</span><small>25 min</small></summary><p>The OCI image and runtime specs define what an image is and how to run it; runc creates the namespaces and cgroups, containerd manages images and container lifecycles, and the kubelet drives it through the Container Runtime Interface. Docker is one client on the same stack, and sandboxed runtimes such as gVisor and Firecracker add a stronger boundary.</p></details></li>
+                <li><details><summary><span>Images, Layers and Registries</span><small>30 min</small></summary><p>An OCI image is a stack of content-addressed filesystem layers plus a config, mounted with a union filesystem such as overlayfs. Instruction order decides build-cache reuse, deleting a file in a later layer does not remove it from earlier ones, and tags are mutable pointers while digests are immutable.</p></details></li>
+                <li><details><summary><span>Building Small, Non-Root Images</span><small>30 min</small></summary><p>Multi-stage builds keep compilers out of the runtime image; distroless or scratch bases shrink the attack surface and the number of CVEs a scanner reports; running as a non-root user with a read-only root filesystem limits what a compromised process can do.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-4" aria-labelledby="stage-4-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 4 · 16 topics</span>
+            <h2 id="stage-4-title">Kubernetes Fundamentals</h2>
+            <p>Runs containers on Kubernetes: the declarative object model and its controllers, the networking layers that connect pods and expose services, and the scheduling, health and scaling rules that decide where pods run and when they receive traffic.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">4.1</span>Kubernetes Objects and the Control Loop<small>4 topics</small></h3>
+              <p class="module-desc">Declarative objects stored in etcd and reconciled by controllers, the workload types for long-running, per-node and run-to-completion pods, and how configuration and secrets reach them.</p>
+              <ol class="topics">
+                <li><details><summary><span>The Control Plane and Reconciliation Loops</span><small>30 min</small></summary><p>The API server is the only component that talks to etcd; the scheduler assigns pods to nodes; controllers continuously compare desired state with observed state and act to close the gap; kubelets run what is assigned. Reconciliation is level-triggered, so the system self-heals after missed events.</p></details></li>
+                <li><details><summary><span>Pods, ReplicaSets and Rolling Deployments</span><small>30 min</small></summary><p>A pod is the scheduling unit: containers sharing a network namespace and volumes. A Deployment manages ReplicaSets and performs rolling updates bounded by maxSurge and maxUnavailable, keeping old ReplicaSets for rollback.</p></details></li>
+                <li><details><summary><span>ConfigMaps, Secrets and Configuration Injection</span><small>25 min</small></summary><p>ConfigMaps and Secrets hold configuration outside the image and reach pods as environment variables or mounted files. Mounted files update in place after a delay while environment variables are fixed at container start, and Secrets are only base64-encoded unless etcd encryption and RBAC protect them.</p></details></li>
+                <li><details><summary><span>DaemonSets, Jobs and CronJobs</span><small>25 min</small></summary><p>Deployments run long-lived replicas; DaemonSets run one pod per node for agents such as log shippers and CNI plugins; Jobs run pods to completion with backoffLimit and parallelism; CronJobs create Jobs on a schedule, with concurrencyPolicy deciding what happens when a run overlaps the previous one.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.2</span>Cluster Networking<small>5 topics</small></h3>
+              <p class="module-desc">How pods get routable IPs from a CNI plugin, how Services and CoreDNS give them stable names, how Ingress and Gateway route outside traffic in, and how NetworkPolicies restrict who can talk to whom.</p>
+              <ol class="topics">
+                <li><details><summary><span>CNI Plugins and Pod Networking</span><small>35 min</small></summary><p>Kubernetes requires every pod to reach every other pod without NAT; CNI plugins implement this with overlays (Flannel VXLAN, Calico IPIP), BGP-routed pod CIDRs, or VPC-native IPs (AWS VPC CNI, Azure CNI). The choice decides pod density per node, VPC address consumption and whether VPC tooling sees pod IPs.</p></details></li>
+                <li><details><summary><span>Services, kube-proxy and Cluster DNS</span><small>35 min</small></summary><p>Each pod gets its own IP, but pods are ephemeral, so a Service gives a stable virtual IP and DNS name (svc.namespace.svc.cluster.local) backed by EndpointSlices of ready pods. kube-proxy implements ClusterIP with iptables or IPVS rules; NodePort and LoadBalancer types expose it outside the cluster.</p></details></li>
+                <li><details><summary><span>CoreDNS, ndots and Service Discovery</span><small>30 min</small></summary><p>CoreDNS resolves Service names to ClusterIPs using the namespace search path in each pod&#x27;s resolv.conf. With the default ndots:5, a lookup of api.example.com is first tried with every search suffix, multiplying queries, while headless Services return pod IPs directly to clients that balance themselves.</p></details></li>
+                <li><details><summary><span>Ingress Controllers and the Gateway API</span><small>30 min</small></summary><p>An Ingress object is only routing configuration; an ingress controller (ingress-nginx, AWS Load Balancer Controller, Traefik) turns it into a real L7 proxy with host and path rules and TLS termination. The Gateway API splits infrastructure-owner and app-owner concerns and standardises features that Ingress left to annotations.</p></details></li>
+                <li><details><summary><span>NetworkPolicies and Pod-Level Segmentation</span><small>30 min</small></summary><p>By default every pod can reach every other pod. NetworkPolicies select pods by label and allow ingress or egress from pod selectors, namespaces or CIDRs; once any policy selects a pod in a direction, unlisted traffic in that direction is denied. Enforcement depends on the CNI supporting policies.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.3</span>Scheduling, Health and Scaling<small>7 topics</small></h3>
+              <p class="module-desc">How Kubernetes decides where pods run and how much CPU and memory they get, how namespaces share a cluster fairly, when pods receive traffic or are restarted, how they scale with load or backlog, and how to debug pods that misbehave.</p>
+              <ol class="topics">
+                <li><details><summary><span>Resource Requests, Limits and QoS Classes</span><small>35 min</small></summary><p>Requests reserve capacity for scheduling; limits are enforced at runtime. Exceeding a CPU limit causes CFS throttling (slower, not killed); exceeding a memory limit gets the container OOMKilled. Requests and limits together set the Guaranteed, Burstable or BestEffort QoS class that decides eviction order under node pressure.</p></details></li>
+                <li><details><summary><span>Namespaces, ResourceQuotas and LimitRanges</span><small>25 min</small></summary><p>Namespaces scope names, RBAC and policies; ResourceQuotas cap total requests, limits and object counts per namespace; LimitRanges set default and maximum requests for containers that omit them. Together they stop one team from consuming a shared cluster.</p></details></li>
+                <li><details><summary><span>Liveness, Readiness and Startup Probes</span><small>30 min</small></summary><p>Readiness failure removes a pod from Service endpoints without restarting it; liveness failure restarts the container; a startup probe delays the other two for slow starters. Liveness should test only the process itself, never shared dependencies.</p></details></li>
+                <li><details><summary><span>Scheduling: Affinity, Taints and Disruption Budgets</span><small>30 min</small></summary><p>How the scheduler filters and scores nodes using resource requests, node affinity, taints and tolerations, and topology spread constraints, and how PodDisruptionBudgets limit voluntary evictions during drains and upgrades.</p></details></li>
+                <li><details><summary><span>Horizontal Pod Autoscaling and Cluster Autoscaling</span><small>35 min</small></summary><p>The HPA computes desiredReplicas = ceil(currentReplicas x currentMetric / targetMetric), with CPU utilisation measured against requests. When new pods cannot be scheduled, Cluster Autoscaler or Karpenter adds nodes; scale-down is blocked by PDBs, local storage and unmovable pods.</p></details></li>
+                <li><details><summary><span>Event-Driven Autoscaling with KEDA and the VPA</span><small>30 min</small></summary><p>HPA on CPU suits request-serving pods but not queue workers, whose load is backlog. KEDA scales on external signals (queue depth, Kafka lag, cron) and can scale to zero; the Vertical Pod Autoscaler recommends or sets requests from observed usage but conflicts with an HPA on the same resource metric.</p></details></li>
+                <li><details><summary><span>Troubleshooting Pods with kubectl</span><small>30 min</small></summary><p>A pod stuck in Pending, ImagePullBackOff, CrashLoopBackOff or Running-but-not-Ready points to a different layer: scheduling, registry access, the process itself or probes. Events from kubectl describe, logs --previous, exit codes and ephemeral debug containers narrow it down without guessing.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-5" aria-labelledby="stage-5-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 5 · 14 topics</span>
+            <h2 id="stage-5-title">Kubernetes in Production</h2>
+            <p>The skills that separate a demo cluster from a production one: persistent state, API and pod security, packaging and extending the platform, and keeping clusters upgraded, recoverable and connected.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">5.1</span>Stateful Workloads and Storage<small>3 topics</small></h3>
+              <p class="module-desc">Running workloads that keep data: dynamically provisioned volumes and their zone constraints, StatefulSets with stable identity, and when to run a database in the cluster at all.</p>
+              <ol class="topics">
+                <li><details><summary><span>PersistentVolumes, StorageClasses and CSI</span><small>30 min</small></summary><p>A PersistentVolumeClaim requests storage; a StorageClass names the CSI driver and parameters that dynamically provision a PersistentVolume. Access modes (RWO, RWX), volumeBindingMode WaitForFirstConsumer and reclaimPolicy decide where the pod can run and whether data survives deleting the claim.</p></details></li>
+                <li><details><summary><span>StatefulSets and Headless Services</span><small>30 min</small></summary><p>StatefulSets give pods stable ordinal names (db-0, db-1), per-pod PVCs from volumeClaimTemplates and ordered one-at-a-time rollout and scaling. A headless Service gives each pod a stable DNS name so peers can find each other; the controller does not handle replication or failover itself.</p></details></li>
+                <li><details><summary><span>Databases on Kubernetes versus Managed Services</span><small>25 min</small></summary><p>Running a database in Kubernetes with an operator (CloudNativePG, Vitess, Strimzi) gives portability and density, but the team owns backups, upgrades, failover testing and storage performance. Managed services cost more per GB and limit tuning but hand those duties to the provider.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.2</span>Cluster Security<small>4 topics</small></h3>
+              <p class="module-desc">Controlling who can do what to the Kubernetes API, what a pod may do to its node, which objects are admitted at all, and how secrets reach pods without sitting in Git or plain etcd.</p>
+              <ol class="topics">
+                <li><details><summary><span>RBAC, ServiceAccounts and API Authorization</span><small>30 min</small></summary><p>Every Kubernetes API request is authenticated (client certificates, OIDC tokens, ServiceAccount tokens) and then authorized by RBAC: Roles and ClusterRoles list verbs on resources, and bindings grant them to subjects in one namespace or cluster-wide. Pods receive a ServiceAccount token, so what a pod may do to the API is an explicit grant.</p></details></li>
+                <li><details><summary><span>Pod Security Standards and securityContext</span><small>30 min</small></summary><p>A container running as root with host mounts or privileged mode can take over its node. securityContext sets runAsNonRoot, readOnlyRootFilesystem, dropped Linux capabilities and seccomp profiles, and Pod Security Admission enforces the privileged, baseline or restricted standard per namespace.</p></details></li>
+                <li><details><summary><span>Admission Controllers and Policy Engines</span><small>30 min</small></summary><p>Mutating and validating admission webhooks intercept API requests after authorization and before they are stored. Policy engines such as Kyverno and OPA Gatekeeper use them to require labels, block latest tags, enforce signed images or inject sidecars, and a failing webhook with failurePolicy Fail can block every deployment.</p></details></li>
+                <li><details><summary><span>External Secrets and Encryption at Rest in Kubernetes</span><small>30 min</small></summary><p>Keeping secrets in a cloud secret manager and syncing them into the cluster (External Secrets Operator, Secrets Store CSI Driver) keeps them out of Git. KMS envelope encryption of etcd protects Secrets in the datastore and its backups, and workload identity removes static credentials from the sync itself.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.3</span>Packaging and Extending Kubernetes<small>3 topics</small></h3>
+              <p class="module-desc">Shipping manifests as Helm charts or Kustomize overlays, and teaching the cluster new resource types with CRDs and operators that reconcile them.</p>
+              <ol class="topics">
+                <li><details><summary><span>Helm Charts, Values and Releases</span><small>30 min</small></summary><p>Helm packages Kubernetes manifests as templated charts with a values file, installs them as named releases whose history is stored in the cluster, and supports upgrade and rollback by revision. Templating flexibility costs readability, and helm upgrade handles CRD changes and immutable fields poorly.</p></details></li>
+                <li><details><summary><span>Kustomize Bases and Overlays</span><small>25 min</small></summary><p>Kustomize customizes plain YAML without templates: a base holds shared manifests and overlays patch them per environment (replicas, images, limits, labels) with strategic-merge or JSON patches. Generators hash ConfigMap contents into names so config changes roll pods automatically.</p></details></li>
+                <li><details><summary><span>Custom Resources and the Operator Pattern</span><small>35 min</small></summary><p>A CustomResourceDefinition adds a new API type; an operator is a controller that watches those objects and reconciles real systems toward them, encoding operational knowledge such as failover, backup and version upgrades. Operators inherit the control loop&#x27;s strengths and its failure modes, including hot loops and orphaned resources.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.4</span>Cluster Operations<small>4 topics</small></h3>
+              <p class="module-desc">Day-two work on the cluster itself: regular version upgrades, etcd quorum and backups, a service mesh for service-to-service identity and traffic control, and running fleets of clusters.</p>
+              <ol class="topics">
+                <li><details><summary><span>Cluster Upgrades and Version Skew</span><small>30 min</small></summary><p>Kubernetes ships a minor release roughly every four months with about 14 months of patch support, so clusters are upgraded several times a year: control plane first, then node pools, within the allowed kubelet version skew. Removed APIs, add-on compatibility and PodDisruptionBudgets decide whether the upgrade is uneventful.</p></details></li>
+                <li><details><summary><span>etcd Quorum, Backups and Control-Plane Recovery</span><small>30 min</small></summary><p>etcd is a Raft cluster that needs a majority to accept writes: three members tolerate one failure and five tolerate two. Its latency depends on disk fsync, its database has a size quota, and snapshots taken with etcdctl are the only way to restore cluster state after corruption or quorum loss.</p></details></li>
+                <li><details><summary><span>Service Meshes, Sidecars and mTLS</span><small>30 min</small></summary><p>A service mesh moves retries, timeouts, traffic splitting and mutual TLS out of application code into proxies (per-pod sidecars or per-node ambient proxies) managed by a control plane. It gives uniform identity and telemetry at the cost of added latency, memory per pod and another complex component to run.</p></details></li>
+                <li><details><summary><span>Multi-Cluster Strategy and Fleet Management</span><small>25 min</small></summary><p>Teams run several clusters to isolate environments, regions or tenants, to limit upgrade blast radius and to stay under scaling limits. Fleet tooling (Argo CD ApplicationSets, Cluster API, GKE Fleet) keeps them consistent, and cross-cluster traffic needs multi-cluster Services or a global load balancer.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-6" aria-labelledby="stage-6-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 6 · 20 topics</span>
+            <h2 id="stage-6-title">Infrastructure as Code and Delivery</h2>
+            <p>Makes infrastructure and releases reproducible: describing cloud resources in Terraform and testing that code, building, signing and promoting artifacts through a pipeline, and shipping changes with strategies that limit the blast radius.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">6.1</span>Terraform and Infrastructure as Code<small>5 topics</small></h3>
+              <p class="module-desc">Declarative provisioning with Terraform: the plan/apply cycle, the state file that ties code to real resources, module and environment layouts, importing and refactoring without recreating resources, and keeping secrets out of state.</p>
+              <ol class="topics">
+                <li><details><summary><span>Terraform Plan, Apply and the Dependency Graph</span><small>30 min</small></summary><p>Terraform builds a dependency graph from resource references, diffs desired configuration against state and provider reads to produce a plan, then applies changes in parallel graph order. Some attribute changes force replacement (destroy then create), which the plan marks and reviewers must catch.</p></details></li>
+                <li><details><summary><span>State, Locking and Drift</span><small>35 min</small></summary><p>The state file maps resource addresses to real cloud IDs and caches attributes, so it must live in a shared, locked, versioned backend (for example S3 with a lock, or GCS). Drift appears when someone changes resources outside Terraform; refresh-only plans detect it and import or code changes reconcile it.</p></details></li>
+                <li><details><summary><span>Modules and Environment Layout</span><small>30 min</small></summary><p>Modules package resources behind input variables and outputs, pinned by version so environments upgrade deliberately. Splitting state by environment and component (network, data, apps) limits blast radius and plan time; workspaces versus directories versus Terragrunt is the main layout choice.</p></details></li>
+                <li><details><summary><span>Importing and Refactoring Terraform</span><small>30 min</small></summary><p>Existing resources enter Terraform through import blocks or terraform import, and renamed or moved resources keep their identity through moved blocks or terraform state mv instead of being destroyed and recreated. Reading the plan for &#x27;must be replaced&#x27; is the safety check before any refactor.</p></details></li>
+                <li><details><summary><span>Secrets and Sensitive Values in Infrastructure Code</span><small>25 min</small></summary><p>Terraform state stores every attribute in plain text, including generated passwords and keys, and marking a variable sensitive only hides it from CLI output. Safer patterns let a secret manager generate the secret, have Terraform manage only the container, encrypt and restrict the state backend, and use ephemeral values where supported.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.2</span>Testing and Governing Infrastructure Code<small>4 topics</small></h3>
+              <p class="module-desc">Checking infrastructure changes before they reach the cloud with policy scanners and tests, and placing Terraform alongside configuration management and other IaC tools.</p>
+              <ol class="topics">
+                <li><details><summary><span>Policy as Code for Infrastructure</span><small>30 min</small></summary><p>Static scanners (Checkov, Trivy&#x27;s tfsec rules) and policy engines (OPA with Conftest, Sentinel) evaluate Terraform code or plan JSON against rules such as no public buckets, encryption required and approved regions only. Run in CI, they block risky changes before apply and give reviewers a consistent baseline.</p></details></li>
+                <li><details><summary><span>Testing Infrastructure Code</span><small>30 min</small></summary><p>Infrastructure tests range from fast checks (terraform validate, plan assertions in terraform test with mocked providers) to slow integration tests (Terratest) that apply real resources in a sandbox account, probe them and destroy them. The trade-off is confidence against minutes and cloud cost per run.</p></details></li>
+                <li><details><summary><span>Configuration Management versus Provisioning</span><small>25 min</small></summary><p>Provisioning tools such as Terraform create cloud resources; configuration management tools (Ansible, Chef, Puppet) converge packages and files on existing hosts idempotently. Mutable hosts accumulate drift, which is why containers and baked images replaced much CM, but long-lived VM fleets and network devices still depend on it.</p></details></li>
+                <li><details><summary><span>Choosing IaC Tools: CloudFormation, CDK, Pulumi and Crossplane</span><small>25 min</small></summary><p>IaC tools differ in language (HCL, YAML, general-purpose code), state handling (Terraform state files, CloudFormation-managed stacks, etcd for Crossplane) and scope (one cloud versus many providers). General-purpose languages add loops and abstractions but make the resulting infrastructure harder to review.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.3</span>CI/CD Pipelines<small>6 topics</small></h3>
+              <p class="module-desc">Integrating small changes to trunk continuously, keeping pipelines fast, building an artifact once and promoting it, keeping deployed state in Git, and securing the path from source to running image.</p>
+              <ol class="topics">
+                <li><details><summary><span>Trunk-Based Development and Continuous Integration</span><small>25 min</small></summary><p>Continuous integration means everyone merges small changes to the main branch at least daily, with an automated build and test run that must stay green. Short-lived branches and feature flags replace long-lived release branches, keeping merge conflicts and integration risk small.</p></details></li>
+                <li><details><summary><span>Pipeline Design: Stages, Caching and Speed</span><small>30 min</small></summary><p>A pipeline orders fast, cheap checks (lint, unit tests) before slow ones (integration, end-to-end), runs independent jobs in parallel and caches dependencies and image layers keyed on lockfile hashes. Pipeline duration directly limits how often a team can ship and how quickly a fix reaches production.</p></details></li>
+                <li><details><summary><span>Build Once, Promote the Same Artifact</span><small>25 min</small></summary><p>A pipeline should build one immutable artifact per commit, identify it by digest, test it, and promote that exact digest through staging and production, injecting environment config at deploy time. Rebuilding per environment lets untested differences reach production.</p></details></li>
+                <li><details><summary><span>GitOps and Pull-Based Delivery</span><small>30 min</small></summary><p>In GitOps, the desired state of each cluster lives in a Git repository and an in-cluster agent (Argo CD, Flux) continuously pulls and reconciles it. CI no longer needs cluster credentials, every change is a reviewed commit, and manual drift is reverted automatically.</p></details></li>
+                <li><details><summary><span>Securing the Pipeline: OIDC Federation and Pinned Dependencies</span><small>35 min</small></summary><p>CI systems can exchange a short-lived OIDC token for cloud credentials (GitHub Actions to AWS AssumeRoleWithWebIdentity, GCP Workload Identity Federation), removing stored keys. The role trust policy must constrain the token&#x27;s subject claim, and third-party actions should be pinned to commit SHAs.</p></details></li>
+                <li><details><summary><span>Software Supply Chain: SBOMs, Signing and SLSA</span><small>35 min</small></summary><p>Attackers target the path from source to production: dependencies, build systems and registries. Pinning dependencies, generating SBOMs, scanning images, signing artifacts with Sigstore cosign and recording build provenance (SLSA levels) let deploy-time policy admit only artifacts your pipeline built from reviewed source.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.4</span>Deployment Strategies and Rollback<small>5 topics</small></h3>
+              <p class="module-desc">Release techniques that limit how many users a bad change can hurt and how fast it can be undone, keeping database changes compatible with rollback, and measuring delivery speed and stability together.</p>
+              <ol class="topics">
+                <li><details><summary><span>Blue-Green Deployments</span><small>25 min</small></summary><p>Run the new version (green) alongside the old (blue) at full capacity, test it, then switch traffic at the load balancer and keep blue for instant rollback. Costs: double capacity during the switch, and a shared database that both versions must be compatible with.</p></details></li>
+                <li><details><summary><span>Canary Releases and Automated Analysis</span><small>35 min</small></summary><p>Route a small, increasing share of traffic (1%, 5%, 25%...) to the new version and compare its error rate and latency with the baseline before each step. Statistical noise at low traffic, sticky sessions and metrics that lag are what make canary judgments hard.</p></details></li>
+                <li><details><summary><span>Feature Flags: Separating Deploy from Release</span><small>25 min</small></summary><p>Feature flags let code ship dark and be enabled per user, percentage or region without a deploy, and turned off in seconds. They also add combinatorial states, so stale flags must be removed and flag changes themselves treated as production changes.</p></details></li>
+                <li><details><summary><span>Rollbacks, Roll-Forward and Expand-Contract Migrations</span><small>35 min</small></summary><p>Rollback only works if the previous version can run against current data. Expand-contract (add the new column, dual-write, backfill, switch reads, remove the old) keeps every step backward compatible. Staged rollout of config and content matters as much as code.</p></details></li>
+                <li><details><summary><span>Measuring Delivery with DORA Metrics</span><small>25 min</small></summary><p>Four metrics summarize delivery performance: deployment frequency, lead time for changes, change failure rate and time to restore service. Measured from pipeline and incident data, they show whether speed and stability improve together; used as individual targets, they get gamed.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-7" aria-labelledby="stage-7-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 7 · 24 topics</span>
+            <h2 id="stage-7-title">Observability and Reliability Engineering</h2>
+            <p>Turns running systems into measurable, resilient ones: the signals to collect and how to query them, reliability targets expressed as SLOs and error budgets, patterns that contain failures, and the people side of on-call and incidents.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">7.1</span>Observability Signals<small>7 topics</small></h3>
+              <p class="module-desc">Metrics, logs and traces as complementary tools: what each answers, what each costs, how to query and aggregate them correctly, and how to alert on what users experience instead of every internal fluctuation.</p>
+              <ol class="topics">
+                <li><details><summary><span>Metrics, Logs and the Cardinality Problem</span><small>30 min</small></summary><p>Metrics are cheap aggregated time series for dashboards and alerts; logs are detailed per-event records for investigation; traces show a request across services. Every unique label combination is a separate time series, so unbounded labels like user ID explode storage and query cost.</p></details></li>
+                <li><details><summary><span>Prometheus, Exporters and PromQL</span><small>30 min</small></summary><p>Prometheus scrapes /metrics endpoints on an interval and stores labelled time series; counters only go up, so queries apply rate() over a window, while gauges are read directly. Service discovery finds targets in Kubernetes, and recording rules precompute expensive queries for dashboards and alerts.</p></details></li>
+                <li><details><summary><span>Latency Histograms and Percentiles</span><small>30 min</small></summary><p>Averages hide tail latency, so services report latency distributions. Histograms count requests into buckets that can be summed across instances and queried for approximate quantiles; summaries compute exact quantiles per instance that cannot be combined. Bucket boundaries set the accuracy near your SLO threshold.</p></details></li>
+                <li><details><summary><span>Structured Logging and Log Pipelines</span><small>30 min</small></summary><p>Structured logs emit JSON fields (timestamp, level, trace_id, safe request context) instead of free text, so they can be filtered and joined with traces. A pipeline of node agents (Fluent Bit, Vector), buffering and a backend (Loki, Elasticsearch, CloudWatch) adds sampling, redaction and retention tiers that control cost.</p></details></li>
+                <li><details><summary><span>Distributed Tracing and OpenTelemetry</span><small>30 min</small></summary><p>A trace is a tree of spans sharing a trace ID that is propagated between services in headers such as W3C traceparent. OpenTelemetry standardises the APIs and the collector. Head sampling is cheap but misses rare errors; tail sampling keeps interesting traces at higher cost.</p></details></li>
+                <li><details><summary><span>USE and RED Methods for Dashboards</span><small>25 min</small></summary><p>The USE method checks every resource for Utilization, Saturation and Errors; the RED method checks every service for Rate, Errors and Duration. Together they give a small set of dashboards that locate a bottleneck quickly instead of scrolling through hundreds of unrelated graphs.</p></details></li>
+                <li><details><summary><span>Alerting on Symptoms, Not Causes</span><small>25 min</small></summary><p>Pages should fire on user-visible symptoms (error rate, latency, availability) that need human action now; causes such as high CPU or a full queue belong on dashboards or tickets. Every page must be actionable, otherwise alert fatigue makes responders ignore the one that matters.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.2</span>SLOs, Capacity and Queueing<small>5 topics</small></h3>
+              <p class="module-desc">Expressing reliability as a measurable target, spending and alerting on the error budget, probing from outside the system, and sizing capacity with the queueing behaviour that makes latency climb near saturation.</p>
+              <ol class="topics">
+                <li><details><summary><span>SLIs, SLOs and Error Budgets</span><small>30 min</small></summary><p>An SLI is a ratio of good events to valid events measured close to the user (for example successful requests at the load balancer); an SLO is a target for it over a window; the error budget is 1 - SLO. The budget policy decides when feature work pauses for reliability work.</p></details></li>
+                <li><details><summary><span>Multi-Window Burn-Rate Alerts</span><small>30 min</small></summary><p>Burn rate is how fast the error budget is being consumed relative to the SLO window: a burn rate of 1 spends exactly the budget over the window. Paging on a high burn rate over both a long and a short window catches fast outages quickly and resets soon after recovery, unlike fixed error-rate thresholds.</p></details></li>
+                <li><details><summary><span>Synthetic Monitoring and Black-Box Probes</span><small>25 min</small></summary><p>Synthetic checks send scripted requests from outside the system (several regions, real DNS, real TLS) on a schedule, catching failures server-side metrics cannot see, such as expired certificates, DNS errors or a CDN misroute. They measure availability even when traffic is low but cover only the paths you script.</p></details></li>
+                <li><details><summary><span>Capacity Planning and Load Testing</span><small>35 min</small></summary><p>Little&#x27;s Law (L = lambda x W) links request rate, latency and concurrency, which converts a traffic forecast into threads, connections and pods. Load tests find the knee where latency rises sharply, and capacity must keep headroom for the loss of one AZ.</p></details></li>
+                <li><details><summary><span>Utilization, Queueing and the Latency Knee</span><small>30 min</small></summary><p>Waiting time in a queueing system grows non-linearly as utilization approaches 100%: for an M/M/1 queue, mean time in system is service time divided by (1 - utilization). This is why fleets run at 50-70% CPU and why a small traffic increase near saturation produces a large latency jump.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.3</span>Resilience Patterns<small>7 topics</small></h3>
+              <p class="module-desc">Architectural patterns that keep services up when zones, regions or dependencies fail: static stability, retries with backoff, circuit breakers, load shedding, cells, multi-region failover and experiments that prove they work.</p>
+              <ol class="topics">
+                <li><details><summary><span>Multi-AZ Design and Static Stability</span><small>30 min</small></summary><p>Availability zones are independently powered and networked data centre groups within a region. A statically stable design pre-provisions enough capacity in the remaining AZs and does not need control-plane actions (launching instances, changing DNS) to survive losing one.</p></details></li>
+                <li><details><summary><span>Timeouts, Retries and Exponential Backoff</span><small>30 min</small></summary><p>Every network call needs a timeout shorter than its caller&#x27;s; retries should be few, use exponential backoff with jitter, and target idempotent operations only. Retrying at every layer multiplies load on a struggling dependency and turns a slowdown into an outage.</p></details></li>
+                <li><details><summary><span>Circuit Breakers and Bulkheads</span><small>30 min</small></summary><p>A circuit breaker stops calling a dependency after a failure threshold, fails fast for a cool-down period and probes with a few half-open requests before closing. Bulkheads give each dependency its own connection or thread pool so one slow downstream cannot exhaust the resources every request needs.</p></details></li>
+                <li><details><summary><span>Load Shedding and Graceful Degradation</span><small>30 min</small></summary><p>When demand exceeds capacity, serving everyone slowly serves no one. Load shedding rejects excess requests early (by concurrency limit, queue age or priority), and graceful degradation switches off expensive features to keep core paths working, so the service holds peak goodput instead of collapsing.</p></details></li>
+                <li><details><summary><span>Cell-Based Architecture and Shuffle Sharding</span><small>35 min</small></summary><p>A cell is a complete, independent copy of a service stack serving a subset of customers, with a thin router mapping customers to cells, so failures and bad deploys stay inside one cell. Shuffle sharding gives each customer a random combination of workers, so a poison customer rarely shares all of its capacity with another.</p></details></li>
+                <li><details><summary><span>Multi-Region Failover and DNS</span><small>35 min</small></summary><p>Active-passive regions fail over with DNS health checks or global load balancers; active-active needs data replicated across regions and conflict handling. Asynchronous replication means a non-zero RPO, and DNS failover speed is bounded by TTLs and clients that cache longer than told.</p></details></li>
+                <li><details><summary><span>Chaos Engineering and Game Days</span><small>30 min</small></summary><p>Chaos engineering tests resilience hypotheses by injecting real faults (instance termination, latency, zone loss, dependency errors) with a defined steady-state metric, a limited blast radius and an abort condition. Game days rehearse failure scenarios with people as well as systems, exposing broken runbooks and alerts.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.4</span>On-Call and Incident Response<small>5 topics</small></h3>
+              <p class="module-desc">Running operations as a sustainable practice: on-call rotations and runbooks, coordinated incident roles, restoring service before finding root cause, blameless learning afterwards and steadily reducing toil.</p>
+              <ol class="topics">
+                <li><details><summary><span>On-Call Rotations and Runbooks</span><small>25 min</small></summary><p>Sustainable on-call needs enough people per rotation, a paging budget (Google aims for at most two incidents per 12-hour shift), escalation policies and handoffs. Every page should link a runbook listing symptoms, dashboards, safe first actions and when to escalate.</p></details></li>
+                <li><details><summary><span>Incident Command, Roles and Severity</span><small>25 min</small></summary><p>An incident commander coordinates and decides, an operations lead changes production, a communications lead updates stakeholders, and a scribe keeps the timeline. Severity levels set by user impact decide who is paged and how often updates go out.</p></details></li>
+                <li><details><summary><span>Mitigate First, Diagnose Later</span><small>30 min</small></summary><p>During an incident the priority is restoring service: roll back the last change, shift traffic away from a bad zone, disable a flag, or shed load, before finding root cause. Correlating the start of impact with recent changes is the fastest diagnostic step.</p></details></li>
+                <li><details><summary><span>Blameless Postmortems</span><small>25 min</small></summary><p>A postmortem reconstructs the timeline, the contributing factors (technical and organisational) and the detection and response gaps, then assigns owned, dated action items. Blamelessness keeps people reporting the facts that reveal systemic causes.</p></details></li>
+                <li><details><summary><span>Toil, Automation and Operational Load</span><small>25 min</small></summary><p>Toil is manual, repetitive, automatable work that scales with the service and leaves no lasting value, such as hand-run deploys or restarting a leaky process. Measuring and capping it frees time for engineering, and the automation that replaces it needs rate limits, dry runs and safe defaults of its own.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-8" aria-labelledby="stage-8-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 8 · 25 topics</span>
+            <h2 id="stage-8-title">Security, Data and Cost Governance</h2>
+            <p>Covers the controls that decide whether an incident becomes a breach, data loss or a budget crisis: identity and guardrails across accounts, detection and response, managed data services with tested restores, cost control, and a platform that packages these defaults for teams.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">8.1</span>Identity and Secrets<small>6 topics</small></h3>
+              <p class="module-desc">How cloud IAM decides whether a request is allowed, how organization guardrails and federated roles span many accounts, how workloads get exactly the permissions they need without static keys, and how secrets and encryption keys are managed.</p>
+              <ol class="topics">
+                <li><details><summary><span>How IAM Evaluates a Request</span><small>35 min</small></summary><p>AWS IAM starts from implicit deny, applies identity and resource policies, and any explicit deny wins; organisation SCPs and permission boundaries cap the maximum permissions regardless of what identity policies grant. Cross-account access needs both the caller&#x27;s permission and the resource&#x27;s trust.</p></details></li>
+                <li><details><summary><span>Least Privilege in Practice</span><small>30 min</small></summary><p>Least privilege means granting only the actions and resources a principal actually uses, scoped with conditions such as source VPC, tags or MFA. In practice it is iterative: start narrow, use access logs and policy generators to tighten, and avoid wildcards on actions and resources.</p></details></li>
+                <li><details><summary><span>Organization Guardrails: SCPs and Permission Boundaries</span><small>30 min</small></summary><p>Service control policies cap what any principal in an account can do, administrators included, and permission boundaries cap what a developer-created role can ever be granted. Both only restrict: an action is allowed only if every layer (SCP, boundary, identity policy, resource policy) permits it.</p></details></li>
+                <li><details><summary><span>Cross-Account Roles and SSO Federation</span><small>30 min</small></summary><p>Humans sign in once through an identity provider (Okta, Entra ID, Google Workspace) federated over SAML or OIDC and assume short-lived roles in each account; workloads in one account assume roles in another through trust policies. External IDs prevent the confused-deputy problem when a third party assumes your role.</p></details></li>
+                <li><details><summary><span>Workload Identity Instead of Static Keys</span><small>30 min</small></summary><p>Workloads should obtain short-lived credentials from the platform: instance roles, EKS IRSA or Pod Identity, GKE Workload Identity and Azure workload identity bind a Kubernetes service account to a cloud role via OIDC tokens, so no access key is ever stored.</p></details></li>
+                <li><details><summary><span>Secrets Management and KMS Envelope Encryption</span><small>35 min</small></summary><p>KMS keys never leave the service; to encrypt large data you request a data key, encrypt locally, and store the data key encrypted under the KMS key (envelope encryption). Secrets managers add access control, audit and rotation. Kubernetes Secrets are only base64-encoded unless etcd encryption is enabled.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.2</span>Detection and Security Operations<small>4 topics</small></h3>
+              <p class="module-desc">Recording every API call where attackers cannot erase it, turning findings into owned actions, prioritizing patches by real exploitability, and responding fast when credentials leak.</p>
+              <ol class="topics">
+                <li><details><summary><span>Cloud Audit Logs and Tamper-Resistant Retention</span><small>30 min</small></summary><p>Audit logs (CloudTrail, GCP Cloud Audit Logs, Azure Activity Log) record who called which API, from where and with what result. An organization trail delivered to a separate log-archive account with object lock and integrity validation survives an attacker who compromises a workload account and tries to erase their tracks.</p></details></li>
+                <li><details><summary><span>Threat Detection and Configuration Compliance</span><small>30 min</small></summary><p>Managed detectors (GuardDuty, Security Command Center, Defender for Cloud) analyse audit, DNS and flow logs for anomalies such as crypto-mining or credentials used from unusual places, and configuration rules (AWS Config, Security Hub controls) flag drift like public buckets. Findings only matter with routing, owners and automated remediation.</p></details></li>
+                <li><details><summary><span>Vulnerability and Patch Management</span><small>30 min</small></summary><p>Patching spans host OS packages, container base images, language dependencies and managed-service versions, each with its own mechanism. Risk-based prioritization uses exploitability (CISA KEV, EPSS) and exposure rather than CVSS alone, and immutable rebuilds turn patching into a redeploy instead of a login.</p></details></li>
+                <li><details><summary><span>Responding to Leaked Cloud Credentials</span><small>30 min</small></summary><p>When an access key or token leaks, the response is to deactivate it, revoke active sessions, scope the blast radius from audit logs, remove persistence the attacker created (users, keys, roles, functions) and rotate anything the credential could read. Speed matters because automated scanners exploit leaked keys within minutes.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.3</span>Managed Data Services<small>4 topics</small></h3>
+              <p class="module-desc">Operating object storage, relational databases, connection pools and caches as managed services, with attention to access control, failover behaviour and the load each one shifts onto the others.</p>
+              <ol class="topics">
+                <li><details><summary><span>Object Storage: Access Control, Storage Classes and Lifecycle</span><small>30 min</small></summary><p>Bucket policies, IAM, Block Public Access and presigned URLs decide who reads objects; versioning protects against overwrites; lifecycle rules move objects through storage classes (Standard, Infrequent Access, Glacier) and expire them, trading retrieval cost and latency for a lower storage price.</p></details></li>
+                <li><details><summary><span>Managed Relational Databases: Multi-AZ, Replicas and Failover</span><small>30 min</small></summary><p>Managed databases (RDS, Cloud SQL, Azure Database) automate backups, patching and failover. Multi-AZ keeps a synchronous standby for durability and fails over in about a minute; read replicas are asynchronous copies for scaling reads that can lag. Applications must reconnect on failover and tolerate stale replica reads.</p></details></li>
+                <li><details><summary><span>Database Connection Pooling and Proxies</span><small>25 min</small></summary><p>Each PostgreSQL connection is a backend process with its own memory, so a database handles hundreds of connections, not tens of thousands. Autoscaled pods and serverless functions each opening pools can exhaust them, and pooling proxies (PgBouncer, RDS Proxy) multiplex many client connections over a few server connections.</p></details></li>
+                <li><details><summary><span>Managed Caches: Sizing, Eviction and Failure</span><small>30 min</small></summary><p>Managed Redis and Memcached (ElastiCache, Memorystore) cut database load for hot reads. Sizing follows hot-set size times object size plus overhead; eviction policy, TTLs and invalidation decide staleness, and a node failure or cold cache can send the full read load to the database at once.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.4</span>Backups and Disaster Recovery<small>3 topics</small></h3>
+              <p class="module-desc">Making sure data can actually be restored within the recovery point and time the business needs, including after an attacker has gained admin access to production.</p>
+              <ol class="topics">
+                <li><details><summary><span>Backups, Snapshots and Restore Testing</span><small>30 min</small></summary><p>Snapshots of a running volume are crash-consistent, not application-consistent; databases need native backups or point-in-time recovery. The 3-2-1 rule, cross-account copies and immutable storage (S3 Object Lock) protect against deletion and ransomware. A backup counts only once a restore has been tested.</p></details></li>
+                <li><details><summary><span>Disaster Recovery Strategies, RPO and RTO</span><small>30 min</small></summary><p>RPO is how much data loss is acceptable and RTO is how long recovery may take. The standard strategies, backup and restore, pilot light, warm standby, and multi-site active-active, trade lower RPO and RTO for higher steady-state cost and complexity.</p></details></li>
+                <li><details><summary><span>Ransomware-Resistant Backups</span><small>30 min</small></summary><p>Backups in the same account as production can be deleted with the same compromised credentials. Copying them to a separate account and region, locking them with WORM retention (AWS Backup Vault Lock, S3 Object Lock) and restricting who can shorten retention keeps a restorable copy through a ransomware or insider attack.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.5</span>Cloud Cost Management<small>5 topics</small></h3>
+              <p class="module-desc">Making cloud spend visible, attributable and proportional to usage: allocation and unit costs, buying capacity efficiently, data transfer charges, Kubernetes cost attribution and alerts that catch runaway spend early.</p>
+              <ol class="topics">
+                <li><details><summary><span>Cost Allocation and Unit Economics</span><small>25 min</small></summary><p>Tag or label resources by team, service and environment, enforce tags in IaC, and use showback or chargeback so owners see their spend. Normalising cost by a business unit (per 1,000 requests, per customer, per GB processed) shows whether growth is efficient.</p></details></li>
+                <li><details><summary><span>Rightsizing, Commitments and Spot Capacity</span><small>30 min</small></summary><p>Rightsize first (match instance size to observed usage), then commit to a baseline with Savings Plans, reserved instances or committed-use discounts, and run interruptible work on spot capacity, which is reclaimed with about two minutes&#x27; notice on AWS and 30 seconds on GCP.</p></details></li>
+                <li><details><summary><span>Data Transfer and NAT Gateway Costs</span><small>30 min</small></summary><p>Cloud providers charge for internet egress, for traffic between zones (on AWS, typically $0.01/GB in each direction) and for NAT gateway processing (about $0.045/GB in us-east-1). Chatty cross-AZ services and pulling S3 data through NAT can cost more than the compute.</p></details></li>
+                <li><details><summary><span>Kubernetes Cost Allocation and Bin Packing</span><small>30 min</small></summary><p>Cloud bills show nodes, not pods, so Kubernetes cost is allocated by each pod&#x27;s requests (or the larger of requests and usage) times node price, plus idle capacity. Low usage-to-request ratios and poor bin packing leave nodes half-empty; right-sized requests and consolidation tools such as Karpenter recover the waste.</p></details></li>
+                <li><details><summary><span>Budgets, Cost Anomalies and Spend Guardrails</span><small>25 min</small></summary><p>Budgets alert when actual or forecast spend crosses a threshold, and anomaly detection flags unusual daily spend by service or tag. Guardrails such as instance-type allowlists, quotas and automatic shutdown of sandbox resources stop runaway costs before the monthly bill does.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.6</span>Platform Engineering<small>3 topics</small></h3>
+              <p class="module-desc">Packaging infrastructure, delivery and operations defaults into self-service golden paths, recording who owns every service, and deciding how much provider lock-in to accept.</p>
+              <ol class="topics">
+                <li><details><summary><span>Internal Developer Platforms and Golden Paths</span><small>30 min</small></summary><p>A platform team turns repeated infrastructure work into self-service products: templates that create a repo, pipeline, namespace, dashboards and alerts in minutes. Golden paths are supported, opinionated defaults that teams may leave, and platforms succeed when run as products with users rather than as mandatory gates.</p></details></li>
+                <li><details><summary><span>Service Ownership, Catalogs and Production Readiness</span><small>25 min</small></summary><p>Every service and cloud resource needs an owner recorded where tooling can find it: a catalog with team, on-call rotation, dependencies, SLOs and runbooks. Production readiness reviews check these before launch, and ownership tags let alerts, cost reports and security findings reach the right team.</p></details></li>
+                <li><details><summary><span>Multi-Cloud, Lock-In and Portability Trade-offs</span><small>30 min</small></summary><p>Multi-cloud can mean different clouds per workload, active-active across providers, or keeping an exit option. Portability layers (Kubernetes, Terraform, open-source databases) lower switching cost but give up managed services, double the IAM, network and skills surface, and rarely deliver cheap cross-cloud failover.</p></details></li>
+              </ol>
+            </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" style="border-top:2px solid var(--line)">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand"><img src="../assets/logo.svg" alt="" width="28" height="28"/>Agentic Learning Studio</div>
+      <p style="margin-top:10px">MIT licensed. Local-first. No telemetry.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#install">Install</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/issues" target="_blank" rel="noopener">Report an issue</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

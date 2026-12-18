@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Cybersecurity Fundamentals curriculum · Agentic Learning Studio</title>
+<meta name="description" content="Cybersecurity Fundamentals: 132 topics in 8 stages. From threat modelling and cryptography to exploitation, cloud, detection and response, each idea anchored to a real breach."/>
+<link rel="canonical" href="https://alph-a07.github.io/agentic-learning-studio/courses/cybersecurity.html"/>
+<meta name="robots" content="index, follow"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Cybersecurity Fundamentals curriculum · Agentic Learning Studio"/>
+<meta property="og:description" content="Cybersecurity Fundamentals: 132 topics in 8 stages. From threat modelling and cryptography to exploitation, cloud, detection and response, each idea anchored to a real breach."/>
+<meta property="og:url" content="https://alph-a07.github.io/agentic-learning-studio/courses/cybersecurity.html"/>
+<meta property="og:image" content="https://alph-a07.github.io/agentic-learning-studio/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="theme-color" content="#f6f2ea"/>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"/>
+<link rel="alternate icon" href="../favicon.ico" type="image/x-icon"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../styles.css"/>
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search).get('theme');
+    var stored = localStorage.getItem('theme');
+    var dark = p ? p === 'dark' : stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', dark);
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#syllabus">Skip to the curriculum</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Agentic Learning Studio home">
+      <img src="../assets/logo.svg" alt="" width="32" height="32"/>
+      <span>Agentic Learning Studio</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html#how-it-works">How it works</a>
+      <a href="../index.html#features">Features</a>
+      <a href="../courses.html">Courses</a>
+      <a href="../index.html#install">Install</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <button class="icon-btn" type="button" onclick="toggleDarkMode()" aria-label="Switch light or dark theme" title="Theme (contrast)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" onclick="toggleMenu(this)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" data-open="false" onclick="closeMenu()">
+    <a href="../index.html#how-it-works">How it works</a>
+    <a href="../index.html#features">Features</a>
+    <a href="../courses.html">Courses</a>
+    <a href="../index.html#install">Install</a>
+    <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="page-head course-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../courses.html">Courses</a><span aria-hidden="true">/</span><a href="../courses.html?category=software-engineering">Software engineering</a></nav>
+      <h1>Cybersecurity Fundamentals</h1>
+      <p class="meta course-meta"><span><b>132</b> topics</span><span>~62 h</span><span>Intermediate</span><span>8 stages</span></p>
+      <p class="lead">From threat modelling and cryptography to exploitation, cloud, detection and response, each idea anchored to a real breach.</p>
+      <div class="cmd course-cmd"><code>als init --starter cybersecurity</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start Cybersecurity Fundamentals">Copy</button></div>
+      <p class="course-note">Run it in an empty folder, then open your coding agent there and type <code>/als-teach</code>. You can reorder, drop or add topics before you start.</p>
+    </div>
+  </section>
+
+  <section class="course-overview">
+    <div class="wrap overview-grid">
+          <div class="overview-block"><h2>Who it is for</h2><p>Developers, students and defenders who want to build, break and secure real systems end to end</p></div>
+          <div class="overview-block"><h2>By the end you can</h2><ul><li>Threat-model systems and prioritise risks using STRIDE, LINDDUN, attack trees and exploitability data</li><li>Apply cryptography, key management, TLS and PKI correctly and recognise the misuse behind real breaks</li><li>Find and fix web, API, injection, access-control and memory-safety flaws with concrete remediations</li><li>Harden identity, networks, cloud, containers and the software supply chain against realistic attacks</li><li>Emulate adversary tactics across the kill chain and build detections mapped to MITRE ATT&amp;CK</li><li>Run detection, incident response and forensics, and secure mobile, IoT, OT and AI/ML systems</li></ul></div>
+          <div class="overview-block"><h2>Before you start</h2><ul><li>Can read and write code in at least one language such as Python or JavaScript</li><li>Basic understanding of HTTP, TCP/IP and how web applications work</li><li>Reading simple C helps for the memory-safety cluster</li></ul></div>
+    </div>
+  </section>
+
+  <section class="syllabus" id="syllabus">
+    <div class="wrap syllabus-grid">
+      <aside class="stage-nav" aria-label="Stages">
+        <h2>Stages</h2>
+        <ol>
+            <li><a href="#stage-1">Security Foundations, Risk and Governance<span>14</span></a></li>
+            <li><a href="#stage-2">Cryptographic Foundations and PKI<span>15</span></a></li>
+            <li><a href="#stage-3">Identity, Authentication and Authorization<span>13</span></a></li>
+            <li><a href="#stage-4">Web and API Application Security<span>21</span></a></li>
+            <li><a href="#stage-5">Systems, Memory and Hardware Security<span>14</span></a></li>
+            <li><a href="#stage-6">Network, Cloud and Infrastructure Security<span>16</span></a></li>
+            <li><a href="#stage-7">Secure Development, Supply Chain and Offensive Operations<span>15</span></a></li>
+            <li><a href="#stage-8">Detection, Response and Specialised Domains<span>24</span></a></li>
+        </ol>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="toggleTopicDetails(this)" aria-pressed="false">Show what each topic covers</button>
+      </aside>
+      <div class="stages">
+        <section class="stage" id="stage-1" aria-labelledby="stage-1-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 1 · 14 topics</span>
+            <h2 id="stage-1-title">Security Foundations, Risk and Governance</h2>
+            <p>Establishes the vocabulary and discipline the rest of the course relies on: naming what must be protected and from whom, ranking risk honestly, and the frameworks and regulations that shape a security programme.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">1.1</span>Security Goals and Design Principles<small>5 topics</small></h3>
+              <p class="module-desc">The properties a secure system must preserve, the design principles for preserving them, and how to reason about who the realistic adversary actually is and what they can afford.</p>
+              <ol class="topics">
+                <li><details><summary><span>The CIA Triad and Related Security Properties</span><small>20 min</small></summary><p>Confidentiality, integrity and availability as the core goals, extended by authenticity, non-repudiation and accountability. Real incidents usually violate more than one, and controls for one property can work against another, such as encryption without key backup turning a lost key into an availability failure.</p></details></li>
+                <li><details><summary><span>Secure Design Principles: Least Privilege to Defence in Depth</span><small>25 min</small></summary><p>The Saltzer and Schroeder principles (economy of mechanism, fail-safe defaults, complete mediation, open design, separation of privilege, least privilege, least common mechanism, psychological acceptability) plus defence in depth, and the trade-offs when they conflict with usability or performance.</p></details></li>
+                <li><details><summary><span>Attack Surface, Assets and Trust Boundaries</span><small>30 min</small></summary><p>Identify the assets worth protecting, every entry point an attacker can reach (APIs, file uploads, admin panels, dependencies, staff), and the trust boundaries where data crosses from less to more trusted zones. Every boundary is where validation, authentication and authorization must happen.</p></details></li>
+                <li><details><summary><span>Adversary Models and Threat Actors</span><small>25 min</small></summary><p>Threats come from distinct actors with different goals, resources and risk tolerance: opportunistic criminals, organised ransomware crews, hacktivists, insiders and nation-state groups. A defensible design names which adversary it defends against, because pricing out a script kiddie and a funded intelligence service need very different budgets and controls.</p></details></li>
+                <li><details><summary><span>Security Economics and Human Factors</span><small>25 min</small></summary><p>Security outcomes are driven by incentives and usability, not only technical controls. When the party that bears a breach&#x27;s cost is not the one paying for defence (misaligned incentives), or a control is so painful that users route around it, the system fails regardless of cryptographic strength.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.2</span>Threat Modelling and Risk<small>5 topics</small></h3>
+              <p class="module-desc">Turning &#x27;think like an attacker&#x27; into repeatable method with STRIDE, LINDDUN and attack trees, then quantifying likelihood and impact so findings can be ranked and defended with numbers.</p>
+              <ol class="topics">
+                <li><details><summary><span>STRIDE Threat Analysis</span><small>35 min</small></summary><p>STRIDE maps threat categories to the property each violates: Spoofing (authenticity), Tampering (integrity), Repudiation (non-repudiation), Information disclosure (confidentiality), Denial of service (availability) and Elevation of privilege (authorization). Applied per element of a data-flow diagram, it turns &#x27;think like an attacker&#x27; into a checklist.</p></details></li>
+                <li><details><summary><span>Attack Trees and Abuse Cases</span><small>30 min</small></summary><p>An attack tree puts the attacker&#x27;s goal at the root and decomposes it into AND/OR sub-goals down to concrete actions, which can be annotated with cost or difficulty to find the cheapest path. Abuse cases phrase the same thinking as user stories for a malicious actor.</p></details></li>
+                <li><details><summary><span>Rating Risk: Likelihood, Impact, CVSS and EPSS</span><small>30 min</small></summary><p>Risk combines likelihood and impact for your context. CVSS scores a vulnerability&#x27;s technical severity, not its probability of exploitation; EPSS estimates exploitation probability and CISA&#x27;s Known Exploited Vulnerabilities catalogue lists what is actually being exploited. Prioritisation should use all three plus asset exposure.</p></details></li>
+                <li><details><summary><span>LINDDUN Privacy Threat Modelling</span><small>30 min</small></summary><p>LINDDUN complements STRIDE for privacy: Linkability, Identifiability, Non-repudiation, Detectability, Disclosure of information, Unawareness and Non-compliance. Applied to data flows it surfaces harms such as re-identification and excessive retention that security-only threat modelling misses.</p></details></li>
+                <li><details><summary><span>Quantitative Risk: ALE and the FAIR Model</span><small>30 min</small></summary><p>Quantitative risk expresses exposure in money: single loss expectancy times annual rate of occurrence gives annualised loss expectancy (ALE), and the FAIR model decomposes loss into frequency and magnitude. This lets security spending be weighed against expected loss reduction instead of colour-coded heat maps.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.3</span>Governance, Compliance and Frameworks<small>4 topics</small></h3>
+              <p class="module-desc">How organisations steer security at scale: control frameworks, the regulations that mandate specific duties, written policy with exceptions, and the risk carried in by vendors and suppliers.</p>
+              <ol class="topics">
+                <li><details><summary><span>Security Frameworks: NIST CSF, ISO 27001 and CIS</span><small>30 min</small></summary><p>Control frameworks organise security work: the NIST Cybersecurity Framework groups activities into Govern, Identify, Protect, Detect, Respond and Recover; ISO/IEC 27001 certifies an information security management system; CIS Controls give a prioritised implementation list. They are maps, not guarantees, and must be tailored to real risk.</p></details></li>
+                <li><details><summary><span>Regulatory Compliance: GDPR, PCI DSS and HIPAA</span><small>30 min</small></summary><p>Regulations impose concrete security duties: GDPR governs personal data of EU residents with breach notice and data-subject rights, PCI DSS sets controls for handling card data, and HIPAA protects US health information. They define scope, mandatory controls and penalties, and often drive security budgets more than threat models do.</p></details></li>
+                <li><details><summary><span>Policies, Standards and Exception Management</span><small>20 min</small></summary><p>Policies, standards and procedures turn intent into enforceable rules: a policy states what must hold, a standard the specific technology, a procedure the steps. Exception processes with expiry and explicit risk acceptance keep policies credible instead of universally ignored, and ownership assigns who accepts residual risk.</p></details></li>
+                <li><details><summary><span>Third-Party and Vendor Risk Management</span><small>25 min</small></summary><p>Most organisations inherit risk from vendors, SaaS providers and contractors that hold their data or connect to their networks. Vendor risk management assesses that exposure through questionnaires, evidence such as SOC 2 reports, contractual security terms and continuous monitoring, because a supplier&#x27;s breach becomes your incident.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-2" aria-labelledby="stage-2-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 2 · 15 topics</span>
+            <h2 id="stage-2-title">Cryptographic Foundations and PKI</h2>
+            <p>Teaches enough cryptography to use it correctly rather than invent it: what each primitive guarantees, how keys are derived, managed and rotated, how TLS and certificates combine them, and the misuse behind real breaks.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">2.1</span>Cryptographic Primitives and Their Misuse<small>5 topics</small></h3>
+              <p class="module-desc">Symmetric ciphers and modes, hashes and MACs, public-key encryption, signatures, key exchange and randomness, each paired with the mistake that breaks it in practice.</p>
+              <ol class="topics">
+                <li><details><summary><span>Symmetric Encryption, Modes and AEAD</span><small>35 min</small></summary><p>AES is a block cipher; the mode decides security. ECB leaks patterns because equal blocks encrypt equally, CBC needs unpredictable IVs and is malleable without a MAC, and AEAD modes such as AES-GCM and ChaCha20-Poly1305 provide confidentiality and integrity together but fail catastrophically if a nonce is reused under the same key.</p></details></li>
+                <li><details><summary><span>Hash Functions and Message Authentication Codes</span><small>30 min</small></summary><p>Cryptographic hashes provide preimage, second-preimage and collision resistance; MD5 and SHA-1 have practical collisions. A hash alone authenticates nothing because anyone can recompute it; a MAC such as HMAC needs a key, and naive SHA-256(key || message) is vulnerable to length extension.</p></details></li>
+                <li><details><summary><span>Public-Key Encryption and Digital Signatures</span><small>30 min</small></summary><p>Asymmetric schemes use a key pair: anyone can encrypt to or verify with the public key, only the private-key holder can decrypt or sign. They are slow, so they protect keys and signatures rather than bulk data. RSA needs proper padding (OAEP, PSS); ECDSA leaks the private key if a signing nonce repeats.</p></details></li>
+                <li><details><summary><span>Diffie-Hellman Key Exchange and Forward Secrecy</span><small>30 min</small></summary><p>Diffie-Hellman lets two parties derive a shared secret over a public channel, but unauthenticated DH is open to man-in-the-middle, so one side must sign its share. Using fresh (ephemeral) keys per session gives forward secrecy: stealing the server&#x27;s long-term key later does not decrypt recorded traffic.</p></details></li>
+                <li><details><summary><span>Randomness, Key Handling and Common Crypto Misuse</span><small>25 min</small></summary><p>Keys, nonces, tokens and salts must come from a cryptographically secure RNG (os.urandom, crypto.randomBytes), not Math.random or time-seeded generators. Other recurring misuse: hardcoded keys, home-made ciphers, reused nonces and comparing MACs with early-exit equality.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.2</span>Key Management and Advanced Protocols<small>5 topics</small></h3>
+              <p class="module-desc">Deriving keys from secrets, protecting them with KMS and HSMs, splitting and wrapping them, building end-to-end encrypted channels, and preparing for quantum-capable adversaries.</p>
+              <ol class="topics">
+                <li><details><summary><span>Key Derivation Functions: PBKDF2, HKDF and Argon2</span><small>30 min</small></summary><p>Key derivation functions turn low-entropy or raw secrets into cryptographic keys. Password-based KDFs (PBKDF2, scrypt, Argon2) add salt and cost to resist guessing; HKDF extracts and expands a strong secret into multiple purpose-bound keys. Using a password directly as an AES key, or one key for everything, are the classic errors.</p></details></li>
+                <li><details><summary><span>Key Management Lifecycle, KMS and HSMs</span><small>30 min</small></summary><p>Keys need a lifecycle: generation with good entropy, secure storage, controlled use, rotation and destruction. Hardware security modules and cloud KMS keep key material non-exportable and enforce access policy and audit, so applications call encrypt and decrypt without ever holding the raw key. Losing or leaking a key is usually worse than a cipher weakness.</p></details></li>
+                <li><details><summary><span>Envelope Encryption and Secret Sharing</span><small>30 min</small></summary><p>Envelope encryption encrypts data with a per-object data key, then encrypts that key with a master key held in a KMS, so rotating the master never touches the data. Secret sharing (Shamir) splits a secret into n shares needing any k to reconstruct, used for root keys and recovery so no single person holds the whole secret.</p></details></li>
+                <li><details><summary><span>End-to-End Encryption and the Double Ratchet</span><small>30 min</small></summary><p>End-to-end encryption keeps plaintext readable only by endpoints, not the server. The Signal protocol combines X3DH key agreement with the Double Ratchet to give forward secrecy and post-compromise security per message, and safety numbers let users detect a man-in-the-middle key swap by the provider.</p></details></li>
+                <li><details><summary><span>Post-Quantum Cryptography</span><small>25 min</small></summary><p>A large quantum computer would break RSA and elliptic-curve crypto via Shor&#x27;s algorithm, while symmetric crypto only needs larger keys against Grover&#x27;s. Post-quantum algorithms such as ML-KEM (Kyber) for key exchange and ML-DSA (Dilithium) for signatures resist both; &#x27;harvest now, decrypt later&#x27; means long-lived secrets are already at risk.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.3</span>TLS and Public Key Infrastructure<small>5 topics</small></h3>
+              <p class="module-desc">How TLS assembles the primitives into an authenticated channel, how certificates prove identity and are issued and rotated, and the downgrade and trust attacks that target the system around the maths.</p>
+              <ol class="topics">
+                <li><details><summary><span>The TLS 1.3 Handshake</span><small>35 min</small></summary><p>TLS 1.3 completes in one round trip: the ClientHello carries key shares, the server replies with its share, certificate, CertificateVerify signature and Finished, and both derive traffic keys. It removed static RSA, CBC suites and renegotiation. 0-RTT resumption saves a round trip but its early data can be replayed.</p></details></li>
+                <li><details><summary><span>Certificates, Chains of Trust and Validation</span><small>30 min</small></summary><p>A client trusts a server certificate only if it chains through intermediates to a root in its trust store, is within its validity period, matches the hostname, and is not revoked. Revocation checking is often soft-fail, so Certificate Transparency logs and short lifetimes carry much of the load.</p></details></li>
+                <li><details><summary><span>Certificate Lifecycle, ACME and Mutual TLS</span><small>25 min</small></summary><p>Certificates must be issued, deployed, renewed and revoked on a schedule; ACME (Let&#x27;s Encrypt, cert-manager) automates it, and short-lived certificates reduce reliance on revocation. Mutual TLS authenticates clients too, common between internal services, but needs its own CA and rotation.</p></details></li>
+                <li><details><summary><span>TLS Downgrade and Protocol Attacks</span><small>30 min</small></summary><p>Even with strong ciphers, TLS can be attacked by forcing weaker modes or exploiting protocol quirks: downgrade to export-grade suites (FREAK, Logjam), compression leaks (CRIME), renegotiation flaws and padding oracles (POODLE, Lucky 13). Defences are removing legacy versions and suites, downgrade-protection signalling and AEAD-only configurations.</p></details></li>
+                <li><details><summary><span>Certificate Transparency and Pinning</span><small>25 min</small></summary><p>Because any trusted CA can issue a certificate for any domain, Certificate Transparency requires CAs to log issued certificates to public append-only logs, letting domain owners detect mis-issuance. Public-key pinning ties a site to specific keys but is brittle, so it was largely replaced by CT monitoring and short certificate lifetimes.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-3" aria-labelledby="stage-3-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 3 · 13 topics</span>
+            <h2 id="stage-3-title">Identity, Authentication and Authorization</h2>
+            <p>Covers proving who a user is and deciding what they may do: storing and replacing credentials, federated login, tokens and delegated access, and the access-control models and bugs behind top breach statistics.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">3.1</span>Authentication and Sessions<small>5 topics</small></h3>
+              <p class="module-desc">Storing passwords so a leak is survivable, resisting credential and phishing attacks, moving beyond passwords to passkeys, and keeping the session after login safe.</p>
+              <ol class="topics">
+                <li><details><summary><span>Password Storage: Salts, Slow Hashes and Peppers</span><small>30 min</small></summary><p>Passwords must be stored with a slow, salted, memory-hard function (Argon2id, scrypt, bcrypt) so each guess is expensive and identical passwords hash differently. Fast hashes like SHA-256 let GPUs try billions of guesses per second; encryption is wrong because whoever holds the key recovers every password.</p></details></li>
+                <li><details><summary><span>Credential Stuffing, Password Spraying and Rate Limiting</span><small>30 min</small></summary><p>Credential stuffing replays username/password pairs leaked elsewhere; spraying tries a few common passwords across many accounts to stay under lockout thresholds. Defences combine per-account and per-IP rate limits, breached-password checks, bot detection and MFA; hard lockouts let attackers lock users out deliberately.</p></details></li>
+                <li><details><summary><span>MFA and Phishing Resistance</span><small>30 min</small></summary><p>Second factors differ in what they stop: SMS is exposed to SIM swapping, TOTP codes and push approvals can be relayed or fatigued by a real-time phishing proxy, while FIDO2/WebAuthn passkeys bind each signature to the site&#x27;s origin, so a look-alike domain gets nothing usable.</p></details></li>
+                <li><details><summary><span>Session Management: Fixation, Hijacking and Cookie Flags</span><small>30 min</small></summary><p>After login the session ID is the credential. It must be long and random, regenerated at login and privilege change, sent only in cookies marked Secure, HttpOnly and SameSite, and invalidated server-side on logout and after idle and absolute timeouts.</p></details></li>
+                <li><details><summary><span>Passwordless Authentication and Passkeys</span><small>30 min</small></summary><p>Passkeys are WebAuthn/FIDO2 credentials: a private key stored on the device (often platform-synced), a public key registered with the site, and a signed challenge per login bound to the origin. They remove shared secrets, so there is nothing to phish, reuse or leak from a server database.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.2</span>Federated Identity and Tokens<small>4 topics</small></h3>
+              <p class="module-desc">Bearer tokens and their validation pitfalls, delegated access with OAuth and OpenID Connect, enterprise single sign-on with SAML, and automated account lifecycle across many applications.</p>
+              <ol class="topics">
+                <li><details><summary><span>JWTs and Token Validation</span><small>30 min</small></summary><p>A JWT is a base64url-encoded, signed (not encrypted) set of claims. Verifiers must pin the expected algorithm and key, check exp, aud and iss, and accept that a stateless token cannot be revoked before expiry without extra state.</p></details></li>
+                <li><details><summary><span>OAuth 2.0 and OpenID Connect</span><small>35 min</small></summary><p>OAuth 2.0 delegates limited access to an API without sharing passwords; OpenID Connect adds an ID token for login. The authorization code flow with PKCE, exact redirect URI matching, the state parameter and audience checks prevent code interception, CSRF and token substitution.</p></details></li>
+                <li><details><summary><span>SAML and Enterprise Single Sign-On</span><small>30 min</small></summary><p>SAML enables enterprise single sign-on: an identity provider issues a signed XML assertion that a service provider trusts, so one login grants access to many apps. Security rests on validating the signature, audience, timestamps and recipient; weak XML signature handling and IdP-initiated flows are recurring flaw sources.</p></details></li>
+                <li><details><summary><span>Identity Federation and Lifecycle with SCIM</span><small>25 min</small></summary><p>Federation lets users from one identity domain access another&#x27;s resources via trust relationships (OIDC, SAML, workload identity federation). SCIM automates creating, updating and crucially de-provisioning accounts across apps, so leavers lose access everywhere. Orphaned accounts and stale tokens are the main failure mode.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.3</span>Authorization and Access Control Models<small>4 topics</small></h3>
+              <p class="module-desc">Expressing and enforcing permissions: RBAC, ABAC and ReBAC, the classic DAC and MAC models, policy-as-code engines, and the broken-access-control bugs that follow when checks are missing.</p>
+              <ol class="topics">
+                <li><details><summary><span>Authorization Models: RBAC, ABAC and ReBAC</span><small>30 min</small></summary><p>Role-based access control groups permissions into roles; attribute-based control evaluates policies over user, resource and context attributes; relationship-based control derives access from a graph (owner of, member of). Each trades simplicity against expressiveness, and role explosion is the typical RBAC failure.</p></details></li>
+                <li><details><summary><span>Broken Access Control and IDOR</span><small>30 min</small></summary><p>Access control fails when the server trusts the client to hide what it should not use: guessable object IDs with no ownership check (IDOR), admin endpoints protected only by a hidden menu, or checks done in the UI but not the API. Every request must be authorized server-side, per object.</p></details></li>
+                <li><details><summary><span>Access Control Models: DAC, MAC and Bell-LaPadula</span><small>30 min</small></summary><p>Classic models formalise who may do what: the access-control matrix and its rows (capabilities) and columns (ACLs), discretionary control where owners set permissions, and mandatory control where a system-wide policy (Bell-LaPadula for confidentiality, Biba for integrity) overrides owner choice using labels and clearances.</p></details></li>
+                <li><details><summary><span>Policy-as-Code and Authorization Services</span><small>30 min</small></summary><p>Large systems externalise authorization into a policy engine instead of scattering if-checks through code: Open Policy Agent evaluates Rego policies, and Zanzibar-style services answer &#x27;can user X do Y on Z?&#x27; centrally. This makes policy testable, auditable and consistent, but the decision point must be called on every request.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-4" aria-labelledby="stage-4-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 4 · 21 topics</span>
+            <h2 id="stage-4-title">Web and API Application Security</h2>
+            <p>Works through the vulnerability classes behind most application breaches: server-side injection and parsing, browser-side and client attacks, protocol and logic flaws, and the API and secure-coding practices that remove whole classes.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">4.1</span>Injection and Server-Side Flaws<small>6 topics</small></h3>
+              <p class="module-desc">Attacks where untrusted input becomes code or unintended requests on the server: SQL and command injection, path traversal, SSRF, deserialisation, and XML and template evaluation.</p>
+              <ol class="topics">
+                <li><details><summary><span>SQL Injection and Parameterised Queries</span><small>35 min</small></summary><p>SQL injection happens when input is concatenated into a query so data becomes code. Parameterised queries send code and data separately; identifiers such as table or ORDER BY columns cannot be parameters and need allow-lists. Blind and second-order injection hide in places that look safe.</p></details></li>
+                <li><details><summary><span>OS Command Injection and Path Traversal</span><small>30 min</small></summary><p>Passing input to a shell lets metacharacters (; | $()) run extra commands; the fix is calling programs with an argument array and no shell. Path traversal uses ../ or encoded variants to escape a base directory; the fix is canonicalising the path and checking it stays inside the allowed root.</p></details></li>
+                <li><details><summary><span>Server-Side Request Forgery</span><small>30 min</small></summary><p>SSRF tricks a server into making requests to destinations the attacker picks, reaching internal services and cloud metadata endpoints the attacker cannot reach directly. Robust fixes use allow-lists, resolve and pin the IP before connecting, block redirects to internal ranges and enforce IMDSv2 and egress rules.</p></details></li>
+                <li><details><summary><span>Insecure Deserialisation</span><small>30 min</small></summary><p>Native serialisation formats (Java ObjectInputStream, Python pickle, PHP unserialize, .NET BinaryFormatter) can instantiate arbitrary classes and invoke their methods during decoding, so attacker-controlled bytes can chain existing library code (&#x27;gadgets&#x27;) into remote code execution.</p></details></li>
+                <li><details><summary><span>XML External Entities and Parser Attacks</span><small>25 min</small></summary><p>XML parsers that resolve external entities and DTDs can be made to read local files, make internal network requests or exhaust memory (the billion laughs attack). The fix is disabling DTDs and external entity resolution in every parser configuration, including in libraries that parse office documents and SVGs.</p></details></li>
+                <li><details><summary><span>Server-Side Template Injection</span><small>30 min</small></summary><p>When user input is concatenated into a server-side template (Jinja2, Freemarker, Thymeleaf) rather than passed as data, the engine evaluates attacker expressions, often reaching object internals and remote code execution. The fix is rendering untrusted input as data in a sandboxed context, never compiling it as template source.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.2</span>Browser-Side and Client Attacks<small>5 topics</small></h3>
+              <p class="module-desc">Attacks that execute in or abuse the victim&#x27;s browser: cross-site scripting, request forgery, clickjacking, cross-origin misconfiguration and JavaScript prototype pollution.</p>
+              <ol class="topics">
+                <li><details><summary><span>Cross-Site Scripting and Content Security Policy</span><small>35 min</small></summary><p>XSS runs attacker script in a victim&#x27;s browser under the site&#x27;s origin. Stored, reflected and DOM-based variants differ in where the payload lives; the fix is context-aware output encoding (HTML body, attribute, JavaScript, URL) plus framework auto-escaping, with a strict CSP as a second layer.</p></details></li>
+                <li><details><summary><span>Cross-Site Request Forgery and SameSite Cookies</span><small>30 min</small></summary><p>Browsers attach cookies to requests a malicious site triggers, so a forged form post can act as the logged-in user. Defences are synchronizer or double-submit tokens, checking the Origin header, and SameSite cookies; CORS does not prevent CSRF because simple requests are still sent.</p></details></li>
+                <li><details><summary><span>Clickjacking and UI Redressing</span><small>25 min</small></summary><p>Clickjacking frames a target site invisibly over attacker content so the victim&#x27;s clicks land on real buttons (transfer, delete, grant permission) without their awareness. Defences are the X-Frame-Options header or a frame-ancestors CSP directive that forbids framing by other origins, plus confirmation steps on sensitive actions.</p></details></li>
+                <li><details><summary><span>CORS Misconfiguration</span><small>25 min</small></summary><p>The same-origin policy blocks cross-origin reads; CORS relaxes it with response headers. Dangerous configs reflect the request Origin into Access-Control-Allow-Origin while also sending Allow-Credentials true, letting any site read authenticated responses, or trust a null origin or over-broad wildcards.</p></details></li>
+                <li><details><summary><span>Prototype Pollution and Client-Side Injection</span><small>30 min</small></summary><p>In JavaScript, merging attacker-controlled keys such as __proto__ into objects can pollute Object.prototype, injecting properties seen by all objects and enabling denial of service, property smuggling, or gadget-based code execution. Related client-side sinks (DOM clobbering, unsafe eval) turn data into behaviour in the browser or Node.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.3</span>Protocol and Logic Flaws<small>5 topics</small></h3>
+              <p class="module-desc">Bugs that break no parser but exploit how HTTP, caches and workflows behave: request smuggling, cache poisoning, open redirects, race conditions and unsafe file uploads.</p>
+              <ol class="topics">
+                <li><details><summary><span>HTTP Request Smuggling</span><small>30 min</small></summary><p>When a front-end proxy and back-end server disagree on where one HTTP request ends (conflicting Content-Length and Transfer-Encoding headers), an attacker can smuggle a second request that the back-end attributes to the next user, poisoning responses, bypassing controls or hijacking sessions.</p></details></li>
+                <li><details><summary><span>Web Cache Poisoning</span><small>30 min</small></summary><p>Caches key responses on part of the request (method, path, some headers) but may reflect unkeyed inputs into the response. An attacker who gets a harmful response cached under a normal key serves it to every subsequent visitor, turning a reflected quirk into a stored, widespread attack.</p></details></li>
+                <li><details><summary><span>Open Redirects and Subdomain Takeover</span><small>25 min</small></summary><p>Open redirects send users to an attacker URL via a trusted domain&#x27;s redirect parameter, boosting phishing and sometimes stealing OAuth tokens. Subdomain takeover happens when a DNS record points at a decommissioned cloud resource an attacker can claim, letting them host content on your trusted subdomain.</p></details></li>
+                <li><details><summary><span>Business Logic Flaws and Race Conditions</span><small>30 min</small></summary><p>Some flaws break no parser but abuse intended functionality: negative quantities, repeated coupon use, skipping a checkout step, or racing two requests between a check and its use (TOCTOU) to spend the same balance twice. They evade scanners because each request looks valid; only understanding the workflow reveals them.</p></details></li>
+                <li><details><summary><span>File Upload Vulnerabilities</span><small>25 min</small></summary><p>Unrestricted uploads let attackers plant web shells, overwrite files via path traversal, or deliver stored XSS and SVG/XML payloads. Safe handling validates type by content not extension, stores files outside the web root with generated names, serves them from a separate origin, and never executes the upload directory.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.4</span>API Security and Secure Coding<small>5 topics</small></h3>
+              <p class="module-desc">Securing machine-to-machine interfaces and writing code that is safe by default: the API Top 10, GraphQL risks, validation and encoding, secrets handling, and defensive coding patterns.</p>
+              <ol class="topics">
+                <li><details><summary><span>API Security and the OWASP API Top 10</span><small>30 min</small></summary><p>APIs shift risk from pages to objects and functions: broken object-level authorization (BOLA, IDOR at scale), broken function-level authorization, mass assignment of hidden fields, excessive data exposure and missing rate limits dominate the OWASP API Security Top 10. Every endpoint must authorize per object and per field, not per route.</p></details></li>
+                <li><details><summary><span>GraphQL Security</span><small>25 min</small></summary><p>GraphQL&#x27;s flexible queries create specific risks: deeply nested or recursive queries exhaust resources, introspection exposes the schema, batching aids credential attacks, and authorization must be enforced per field and resolver rather than per endpoint. Depth and complexity limits plus disabled introspection in production are core controls.</p></details></li>
+                <li><details><summary><span>Input Validation and Output Encoding</span><small>25 min</small></summary><p>A unifying defence across injection classes: validate input against an allow-list at the trust boundary (type, length, format), then encode or escape output for the exact sink it enters (SQL parameter, HTML context, shell argument, LDAP filter). Validation reduces attack surface; context-correct encoding is what actually neutralises injection.</p></details></li>
+                <li><details><summary><span>Secrets Management and Leaked Credentials</span><small>25 min</small></summary><p>API keys, database passwords and tokens leak through source code, commit history, logs and container images. Managing them means keeping secrets out of code (vaults, environment injection), scanning repos and builds, rotating on exposure, and preferring short-lived or workload-identity credentials over long-lived static keys.</p></details></li>
+                <li><details><summary><span>Secure Coding and Safe-by-Default APIs</span><small>25 min</small></summary><p>Beyond fixing individual bugs, secure coding applies patterns that remove whole classes: fail-closed defaults, safe-by-default APIs and frameworks, least privilege for code, parameterised interfaces, and avoiding dangerous primitives (eval, string-built queries, native deserialisation). The goal is making the insecure option hard to write.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-5" aria-labelledby="stage-5-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 5 · 14 topics</span>
+            <h2 id="stage-5-title">Systems, Memory and Hardware Security</h2>
+            <p>Descends below the application to native code and the machine: how memory corruption becomes code execution, how operating systems are hardened and escalated against, and how timing and hardware leak or flip secrets.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">5.1</span>Memory Safety and Exploitation<small>5 topics</small></h3>
+              <p class="module-desc">How memory corruption in C and C++ becomes code execution, the mitigations that raise the cost, how attackers bypass them, and why memory-safe languages change the picture.</p>
+              <ol class="topics">
+                <li><details><summary><span>Buffer Overflows and Stack Smashing</span><small>35 min</small></summary><p>Writing past a fixed-size stack buffer with functions like strcpy or gets overwrites saved data above it, including the return address, so the function returns to an address the attacker chose. The stack layout of locals, saved frame pointer and return address explains why.</p></details></li>
+                <li><details><summary><span>Use-After-Free and Heap Corruption</span><small>35 min</small></summary><p>A use-after-free occurs when code keeps a pointer to freed memory; if the allocator reuses that chunk for attacker-controlled data, later use of the dangling pointer reads or calls through attacker values. Double frees and heap overflows corrupt allocator metadata in similar ways.</p></details></li>
+                <li><details><summary><span>Stack Canaries, DEP and ASLR</span><small>30 min</small></summary><p>Stack canaries place a secret value before the return address and abort if it changes; DEP/NX marks the stack and heap non-executable so injected shellcode cannot run; ASLR randomises where code, stack, heap and libraries load. Each stops a specific step, and an information leak or brute force on low-entropy ASLR undoes the last.</p></details></li>
+                <li><details><summary><span>Return-Oriented Programming and Memory-Safe Languages</span><small>30 min</small></summary><p>Return-oriented programming defeats DEP by chaining short existing instruction sequences that end in ret, so no new code is injected. Control-flow integrity and hardware shadow stacks (Intel CET) target ROP; memory-safe languages such as Rust, Go, Java and Swift remove the bug classes at the source.</p></details></li>
+                <li><details><summary><span>Format String and Integer Overflow Bugs</span><small>30 min</small></summary><p>Passing user input as a printf format string lets %x and %n read or write memory; integer overflows and signedness errors make a size calculation wrap, so a later allocation or copy is too small and overflows. Both turn innocuous-looking arithmetic or logging into memory corruption and sometimes code execution.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.2</span>Operating System and Platform Hardening<small>5 topics</small></h3>
+              <p class="module-desc">Escalating privilege on Linux and Windows, confining code with sandboxes, anchoring trust in secure boot and TPMs, and reducing exposure against configuration benchmarks.</p>
+              <ol class="topics">
+                <li><details><summary><span>Linux Privilege Escalation</span><small>30 min</small></summary><p>After landing as a low-privileged user, attackers escalate using misconfigurations: setuid binaries, writable paths in root cron jobs, sudo rules, dangerous capabilities and kernel exploits. Enumeration tools map these paths; hardening removes needless setuid bits, tightens sudo and keeps the kernel patched.</p></details></li>
+                <li><details><summary><span>Windows Privilege Escalation</span><small>30 min</small></summary><p>Windows escalation abuses service misconfigurations (unquoted paths, weak service permissions), token privileges (SeImpersonate via &#x27;potato&#x27; attacks), UAC bypasses and credential material in memory or the registry. Understanding access tokens, integrity levels and service accounts explains why each path works.</p></details></li>
+                <li><details><summary><span>Sandboxing and Process Isolation</span><small>30 min</small></summary><p>Sandboxes confine code so a compromise cannot reach the whole system: seccomp filters syscalls, namespaces and cgroups isolate containers, and browser renderer processes run with dropped privileges. Defence in depth assumes the parser or renderer will be exploited and limits what the attacker gains next.</p></details></li>
+                <li><details><summary><span>Secure Boot, TPMs and Remote Attestation</span><small>25 min</small></summary><p>A hardware root of trust verifies each boot stage&#x27;s signature before running it (secure boot), while a TPM measures components into PCRs and can seal secrets to a known-good state and attest it remotely. This defends against bootkits and lets a server prove its software state before being trusted.</p></details></li>
+                <li><details><summary><span>OS Hardening and Security Benchmarks</span><small>25 min</small></summary><p>Hardening reduces a system&#x27;s exposed functionality to what it needs: disabling unused services and accounts, enforcing secure configuration, applying least privilege, and measuring against a baseline such as the CIS Benchmarks. Configuration drift and default credentials are the gaps hardening and continuous compliance close.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.3</span>Hardware and Side-Channel Attacks<small>4 topics</small></h3>
+              <p class="module-desc">Secrets that leak through timing and caches, speculative execution breaking isolation, fault and Rowhammer attacks flipping bits, and implants hiding in firmware and hardware.</p>
+              <ol class="topics">
+                <li><details><summary><span>Timing and Cache Side Channels</span><small>30 min</small></summary><p>Side channels leak secrets through observable effects rather than the data path: execution time dependent on secret bytes, cache hit and miss timing, and power or electromagnetic emanations. Constant-time code and avoiding secret-dependent branches and memory indexing are the defences for cryptographic implementations.</p></details></li>
+                <li><details><summary><span>Speculative Execution: Spectre and Meltdown</span><small>30 min</small></summary><p>CPUs speculatively execute past branches and bounds checks, then roll back architectural state but leave microarchitectural traces (cache state) that a side channel reads. Spectre tricks a victim into leaking its own memory; Meltdown read kernel memory across the user boundary. Mitigations cost performance and are partial.</p></details></li>
+                <li><details><summary><span>Fault Injection and Rowhammer</span><small>25 min</small></summary><p>Active hardware attacks induce faults to break security: glitching voltage or clock to skip a check, and Rowhammer, where rapidly accessing DRAM rows flips bits in adjacent rows, corrupting page tables or keys. These bypass software controls entirely and matter for smartcards, embedded devices and shared memory.</p></details></li>
+                <li><details><summary><span>Firmware and Hardware Supply-Chain Risk</span><small>25 min</small></summary><p>Below the OS, firmware (UEFI, BMC, device microcontrollers) is powerful, persistent and rarely monitored, making it a prime target for implants that survive reinstalls. Hardware supply-chain risk adds counterfeit or tampered components. Defences include signed firmware, measured boot and provenance for critical hardware.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-6" aria-labelledby="stage-6-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 6 · 16 topics</span>
+            <h2 id="stage-6-title">Network, Cloud and Infrastructure Security</h2>
+            <p>Extends the view to everything the application runs on: assessing and filtering networks, securing core protocols and wireless, and the identity and configuration mistakes behind most cloud and container breaches.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">6.1</span>Network Security<small>6 topics</small></h3>
+              <p class="module-desc">Assessing what a network exposes, filtering and segmenting traffic, watching it with intrusion detection, and the spoofing, interception and flooding attacks that target the network itself.</p>
+              <ol class="topics">
+                <li><details><summary><span>Reconnaissance and Port Scanning</span><small>30 min</small></summary><p>Attackers and authorised testers map exposure first: DNS and certificate-transparency enumeration for hostnames, then port scans (nmap SYN scans send a SYN and read SYN-ACK or RST without completing the handshake) and service detection. Scanning systems without written authorisation is illegal in most jurisdictions.</p></details></li>
+                <li><details><summary><span>Firewalls: Packet Filters, Stateful and Application Layer</span><small>30 min</small></summary><p>Stateless packet filters match each packet on addresses and ports; stateful firewalls track connections so replies are allowed automatically; application-layer firewalls and WAFs inspect protocol content. Rules should default-deny in both directions, since unrestricted egress is how malware calls home and data leaves.</p></details></li>
+                <li><details><summary><span>Network Segmentation and Zero Trust</span><small>30 min</small></summary><p>Segmentation splits a network into zones with controlled paths between them so one compromised host cannot reach everything. Zero trust goes further: no request is trusted for coming from inside the network, and every access is authenticated, authorized and encrypted based on identity and device state.</p></details></li>
+                <li><details><summary><span>Intrusion Detection and Prevention</span><small>30 min</small></summary><p>Signature-based IDS (Snort, Suricata) match known attack patterns; anomaly-based systems flag deviations from a baseline; Zeek produces rich connection logs for investigation. An IPS sits inline and can block, so its false positives break legitimate traffic, and TLS everywhere limits what any network sensor sees.</p></details></li>
+                <li><details><summary><span>ARP, DNS Spoofing and On-Path Attacks</span><small>30 min</small></summary><p>On a local network, ARP has no authentication, so an attacker can claim another host&#x27;s IP and become a man in the middle; DNS spoofing and rogue DHCP similarly redirect traffic. The attacker then reads or alters unencrypted traffic, which is why end-to-end encryption and authenticated protocols matter on untrusted LANs.</p></details></li>
+                <li><details><summary><span>Denial of Service and DDoS Mitigation</span><small>25 min</small></summary><p>Denial-of-service attacks exhaust bandwidth, connection state or application resources. Volumetric floods use amplification (DNS, NTP, memcached reflecting off spoofed sources); protocol attacks exhaust state (SYN floods); application-layer attacks hit expensive endpoints. Mitigation combines upstream scrubbing, anycast, rate limiting and caching.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.2</span>Protocol and Wireless Security<small>4 topics</small></h3>
+              <p class="module-desc">Securing the internet&#x27;s trusted plumbing and its edges: DNS and DNSSEC, BGP and routing authenticity, VPN tunnels, and Wi-Fi handshakes and rogue access points.</p>
+              <ol class="topics">
+                <li><details><summary><span>DNS Security, DNSSEC and Tunnelling</span><small>30 min</small></summary><p>DNS is trusted but was unauthenticated, enabling cache poisoning and spoofed answers. DNSSEC signs records so resolvers verify authenticity (not confidentiality); DNS over HTTPS or TLS encrypts the query. Operationally, DNS is also an abuse channel for tunnelling and command-and-control.</p></details></li>
+                <li><details><summary><span>BGP and Routing Security</span><small>25 min</small></summary><p>The internet&#x27;s routing (BGP) trusts announcements, so a network can announce address space it does not own and hijack or black-hole traffic, or intercept it via a longer path. RPKI lets networks cryptographically authorise which ASNs may originate their prefixes, and route filtering limits accidental and malicious leaks.</p></details></li>
+                <li><details><summary><span>VPNs: IPsec and WireGuard</span><small>25 min</small></summary><p>VPNs build authenticated encrypted tunnels across untrusted networks. IPsec (IKE for key exchange, ESP for encryption) secures site-to-site and remote access; WireGuard offers a smaller, modern codebase with fixed modern crypto. Security depends on strong authentication, not on treating a VPN as a flat all-access network into the environment.</p></details></li>
+                <li><details><summary><span>Wi-Fi Security: WPA2, WPA3 and Rogue APs</span><small>25 min</small></summary><p>Wi-Fi security evolved from broken WEP to WPA2&#x27;s AES-CCMP and WPA3&#x27;s SAE handshake, which resists offline password guessing. Threats include rogue access points and evil-twin captive portals, deauthentication to force reconnection, and handshake capture for offline cracking of weak passphrases.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.3</span>Cloud and Container Security<small>6 topics</small></h3>
+              <p class="module-desc">Who secures what in the cloud, the exposed storage and over-privileged identities behind most cloud breaches, and hardening containers, infrastructure-as-code and serverless functions.</p>
+              <ol class="topics">
+                <li><details><summary><span>The Shared Responsibility Model</span><small>20 min</small></summary><p>The provider secures the infrastructure; the customer secures configuration, identity, data and workloads, with the line moving by service type (IaaS, PaaS, SaaS). Most cloud breaches happen on the customer&#x27;s side of that line.</p></details></li>
+                <li><details><summary><span>Public Storage and Configuration Drift</span><small>30 min</small></summary><p>Object storage exposed by public ACLs or bucket policies, databases and dashboards open to 0.0.0.0/0, disabled logging and unencrypted snapshots are the common misconfigurations. Account-level guardrails (block public access, organisation policies) and continuous posture scanning catch them before attackers&#x27; scanners do.</p></details></li>
+                <li><details><summary><span>Cloud Identity Attack Paths and Leaked Keys</span><small>35 min</small></summary><p>Once attackers hold any cloud credential they enumerate permissions and escalate: iam:PassRole with ec2:RunInstances or lambda:CreateFunction lets a weak identity act as a stronger role. Leaked long-lived keys, over-broad roles and missing MFA on console users are the usual starting points.</p></details></li>
+                <li><details><summary><span>Container and Kubernetes Hardening</span><small>30 min</small></summary><p>Privileged pods, hostPath mounts, automounted service-account tokens with broad RBAC, unauthenticated dashboards and missing network policies turn one compromised pod into a cluster compromise. Pod Security Standards, least-privilege RBAC, network policies and image admission policies close the main paths.</p></details></li>
+                <li><details><summary><span>Infrastructure-as-Code Security</span><small>25 min</small></summary><p>Terraform, CloudFormation and similar tools define infrastructure as code, so misconfigurations become repeatable and reviewable. Scanning IaC before apply (tfsec, Checkov, OPA) catches public buckets, open security groups and over-broad IAM at the pull request, and state files and provider credentials become sensitive assets to protect.</p></details></li>
+                <li><details><summary><span>Serverless Security</span><small>25 min</small></summary><p>Serverless functions remove host management but shift risk: over-broad function IAM roles, event-data injection from many triggers, secrets in environment variables, vulnerable dependencies, and denial-of-wallet from unbounded auto-scaling. Least-privilege per-function roles and input validation on every event source are the core controls.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-7" aria-labelledby="stage-7-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 7 · 15 topics</span>
+            <h2 id="stage-7-title">Secure Development, Supply Chain and Offensive Operations</h2>
+            <p>Builds security into how software is produced and tested, protects the dependencies and pipelines that ship it, and studies how real adversaries operate once inside so defenders know what to detect.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">7.1</span>Secure Development Lifecycle and Supply Chain<small>6 topics</small></h3>
+              <p class="module-desc">Designing, reviewing and testing software for security, and protecting the dependencies, build pipelines and release artifacts that turn source into running code.</p>
+              <ol class="topics">
+                <li><details><summary><span>Secure SDLC: Reviews, SAST, DAST and Fuzzing</span><small>30 min</small></summary><p>A secure development lifecycle adds security requirements and threat modelling at design, code review with security checklists, static analysis (SAST) in CI, dynamic scanning (DAST) of running apps, fuzzing of parsers, and a vulnerability disclosure process. Each finds different bug classes at different cost.</p></details></li>
+                <li><details><summary><span>Dependency Vulnerabilities and Software Composition Analysis</span><small>30 min</small></summary><p>Most application code is third-party, much of it transitive. Lockfiles pin exact versions, software composition analysis maps them to known CVEs, and reachability analysis tells whether vulnerable code is actually called. Patching speed depends on knowing where each library is deployed.</p></details></li>
+                <li><details><summary><span>Supply-Chain Attacks: Typosquatting to Build Compromise</span><small>30 min</small></summary><p>Attackers target the chain rather than the app: typosquatted and dependency-confusion packages, hijacked maintainer accounts, long-term social engineering of maintainers, and compromised build systems that insert code after review. Controls include private registries, scoped package names, pinned hashes and hardened CI.</p></details></li>
+                <li><details><summary><span>SBOMs, Artifact Signing and Build Provenance</span><small>30 min</small></summary><p>An SBOM (SPDX or CycloneDX) lists every component in an artifact; signing (Sigstore cosign, keyless via OIDC identity) proves who produced it; SLSA provenance attests how and from which source it was built. Deploy-time policy can then admit only signed artifacts with valid provenance.</p></details></li>
+                <li><details><summary><span>CI/CD Pipeline Security</span><small>30 min</small></summary><p>CI/CD systems hold powerful credentials and run arbitrary code, making them a high-value target. Risks include poisoned pipelines from untrusted pull requests, secret exfiltration via build logs, dependency and plugin compromise, and tampering between build and deploy. Controls are isolated runners, least-privilege tokens and signed, verified artifacts.</p></details></li>
+                <li><details><summary><span>Vulnerability Management and Patching</span><small>25 min</small></summary><p>Vulnerability management is the ongoing loop of discovering assets, scanning for known vulnerabilities, prioritising by exploitability and exposure, remediating within SLAs, and verifying. Scale makes prioritisation essential: you cannot patch everything at once, so KEV, EPSS and asset criticality decide the order.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.2</span>Security Testing and Offensive Methodology<small>4 topics</small></h3>
+              <p class="module-desc">Finding bugs and proving impact: coverage-guided fuzzing, scoped penetration testing, coordinated disclosure and bug bounties, and red, blue and purple team exercises.</p>
+              <ol class="topics">
+                <li><details><summary><span>Coverage-Guided Fuzzing</span><small>30 min</small></summary><p>Fuzzing feeds malformed or random inputs to find crashes that signal memory-safety or logic bugs. Coverage-guided fuzzers (AFL, libFuzzer) mutate inputs and keep those that reach new code paths, combined with sanitizers (ASan) that turn silent corruption into detectable crashes. It excels at parsers and format handling.</p></details></li>
+                <li><details><summary><span>Penetration Testing Methodology</span><small>25 min</small></summary><p>A penetration test is a scoped, authorised assessment following a methodology: reconnaissance, scanning and enumeration, exploitation, post-exploitation and privilege escalation, then reporting with reproducible evidence and risk-rated findings. Rules of engagement, scope and written authorisation separate it from crime.</p></details></li>
+                <li><details><summary><span>Bug Bounties and Coordinated Disclosure</span><small>20 min</small></summary><p>Coordinated disclosure gives researchers a safe, legal channel to report vulnerabilities and gives vendors time to fix before public release; bug-bounty programmes pay for valid findings within defined scope and safe-harbour terms. A clear security.txt, triage process and patch timeline turn external researchers into an asset.</p></details></li>
+                <li><details><summary><span>Red, Blue and Purple Teaming</span><small>25 min</small></summary><p>Red teams emulate real adversaries against people, process and technology to test detection and response, not just find bugs; blue teams defend and detect; purple teaming runs them together so each red technique is mapped to whether the blue team detected it, improving coverage measurably.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.3</span>Adversary Tactics and Post-Exploitation<small>5 topics</small></h3>
+              <p class="module-desc">How intrusions unfold after a foothold: mapping the kill chain and ATT&amp;CK, command and control, lateral movement and persistence, Active Directory attacks, and data exfiltration.</p>
+              <ol class="topics">
+                <li><details><summary><span>The Kill Chain and MITRE ATT&amp;CK</span><small>25 min</small></summary><p>The cyber kill chain and MITRE ATT&amp;CK describe intrusions as stages and tactics: initial access, execution, persistence, privilege escalation, defence evasion, credential access, lateral movement, exfiltration and impact. ATT&amp;CK enumerates concrete techniques per tactic, giving defenders a shared language to map coverage and gaps.</p></details></li>
+                <li><details><summary><span>Initial Access and Command and Control</span><small>30 min</small></summary><p>Attackers gain a first foothold via phishing, exploited public services, stolen valid credentials or supply-chain implants, then establish command and control: a beacon that calls out to an attacker server over HTTP(S), DNS or legitimate cloud services, often with jitter and domain fronting to blend in with normal traffic.</p></details></li>
+                <li><details><summary><span>Lateral Movement and Persistence</span><small>30 min</small></summary><p>After a foothold, attackers move laterally using stolen credentials and remote execution (SMB, WMI, RDP, SSH) and establish persistence so a reboot or password change does not evict them: scheduled tasks, services, registry run keys, SSH keys and new accounts. Detection focuses on anomalous authentication and new persistence artifacts.</p></details></li>
+                <li><details><summary><span>Active Directory and Kerberos Attacks</span><small>35 min</small></summary><p>Active Directory centralises enterprise identity, making it a prime target. Kerberos attacks include Kerberoasting (cracking service-account ticket hashes offline), AS-REP roasting, Pass-the-Ticket, and forging Golden and Silver Tickets after stealing the krbtgt key. Tiered admin, strong service passwords and monitoring are the defences.</p></details></li>
+                <li><details><summary><span>Data Exfiltration Techniques</span><small>25 min</small></summary><p>Exfiltration moves stolen data out while evading detection: staging and compressing it, trickling over encrypted channels, tunnelling through DNS or cloud storage, or using legitimate services to blend in. Data loss prevention, egress monitoring and anomaly detection on outbound volume and destinations aim to catch it.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-8" aria-labelledby="stage-8-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 8 · 24 topics</span>
+            <h2 id="stage-8-title">Detection, Response and Specialised Domains</h2>
+            <p>Assumes prevention will sometimes fail and covers what follows, plus the domains with their own rules: logging and detection, incident response and forensics, the human factor, and mobile, IoT, OT and AI systems.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">8.1</span>Logging, Detection and Security Operations<small>6 topics</small></h3>
+              <p class="module-desc">Recording the events that make attacks visible, writing and tuning detections, running a SIEM and SOC, and proactively hunting with threat intelligence.</p>
+              <ol class="topics">
+                <li><details><summary><span>Security Logging: What to Record and Protect</span><small>25 min</small></summary><p>Useful security logs record authentication events, authorization failures, privilege and configuration changes and access to sensitive data, with synchronised timestamps and user, source and request identifiers. Logs must exclude secrets and personal data they do not need, be shipped off-host and be retained long enough for slow investigations.</p></details></li>
+                <li><details><summary><span>Detection Rules, Sigma and MITRE ATT&amp;CK</span><small>30 min</small></summary><p>A detection rule encodes an attacker behaviour as a query over logs, ideally targeting techniques that are hard to change (credential dumping, new persistence) rather than easily changed indicators like file hashes. Sigma gives a vendor-neutral rule format and MITRE ATT&amp;CK a shared map for measuring coverage.</p></details></li>
+                <li><details><summary><span>Alert Triage and the Base-Rate Problem</span><small>30 min</small></summary><p>When malicious events are rare, even an accurate detector produces mostly false positives (the base-rate fallacy, an application of Bayes&#x27; theorem). Triage capacity, alert precision and tuning decide whether real attacks are noticed among the noise.</p></details></li>
+                <li><details><summary><span>SIEM and the Security Operations Centre</span><small>25 min</small></summary><p>A SIEM centralises logs for correlation, alerting and investigation; a security operations centre is the people and process around it, organised in tiers from triage to incident handling. Value depends on log coverage, tuned correlation rules and clear runbooks, not the tool alone; cost and noise scale with data volume.</p></details></li>
+                <li><details><summary><span>Threat Hunting</span><small>25 min</small></summary><p>Threat hunting proactively searches for intrusions that evaded alerts, driven by hypotheses from threat intel and ATT&amp;CK rather than waiting for a rule to fire. Hunters pivot through endpoint and network data looking for anomalies and attacker techniques, then turn confirmed findings into new automated detections.</p></details></li>
+                <li><details><summary><span>Threat Intelligence and Indicators</span><small>25 min</small></summary><p>Threat intelligence turns data about adversaries into action: strategic (who targets your sector), operational (campaigns and TTPs) and tactical (indicators such as hashes, domains, IPs). Indicators are shared via STIX and TAXII and feeds, but low-level indicators age fast, so behaviour-based intel is more durable than hash lists.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.2</span>Incident Response and Forensics<small>7 topics</small></h3>
+              <p class="module-desc">Running an incident from alert to recovery, automating response, and the forensic discipline of preserving, imaging and analysing disk, memory and malware.</p>
+              <ol class="topics">
+                <li><details><summary><span>The Incident Response Lifecycle</span><small>30 min</small></summary><p>NIST SP 800-61 frames response as preparation, detection and analysis, containment, eradication and recovery, and post-incident activity. Preparation (contacts, playbooks, logging, legal and communication plans) decides how well every later phase goes.</p></details></li>
+                <li><details><summary><span>Containment and Evidence Preservation</span><small>30 min</small></summary><p>Containment limits damage while keeping evidence: isolate hosts at the network level instead of powering them off, capture volatile data (memory, connections) first following the order of volatility, image disks, and rotate credentials only once the full scope is known, so the attacker is not tipped off and keeps a foothold.</p></details></li>
+                <li><details><summary><span>Ransomware Response and Recovery</span><small>30 min</small></summary><p>Modern ransomware operators steal data, delete or encrypt backups, then encrypt systems. Recovery depends on offline or immutable backups, a clean identity system (domain controllers) to rebuild from, and a decision process for extortion demands and disclosure prepared in advance.</p></details></li>
+                <li><details><summary><span>SOAR and Response Automation</span><small>20 min</small></summary><p>SOAR platforms automate repetitive response with playbooks: enrich an alert, check reputation, isolate a host, disable an account, open a ticket. Automation cuts response time and analyst fatigue, but destructive actions need guardrails and human approval, since a faulty playbook can cause its own outage.</p></details></li>
+                <li><details><summary><span>Digital Forensics Fundamentals</span><small>30 min</small></summary><p>Digital forensics recovers and interprets evidence defensibly: maintaining chain of custody, working on verified write-blocked images, and reconstructing timelines from filesystem metadata, logs and artifacts. Sound process matters as much as findings, because mishandled evidence is challengeable and can mislead the investigation.</p></details></li>
+                <li><details><summary><span>Memory Forensics</span><small>30 min</small></summary><p>Much attacker activity lives only in RAM: injected code, decrypted payloads, credentials and network connections that vanish on reboot. Memory forensics captures a RAM image and analyses it (Volatility) to find hidden processes, injected code and artifacts, which is essential against fileless and in-memory-only malware.</p></details></li>
+                <li><details><summary><span>Malware Analysis Basics</span><small>30 min</small></summary><p>Malware analysis determines what a sample does. Static analysis inspects strings, imports and structure without running it; dynamic analysis detonates it in an instrumented sandbox to observe behaviour; both must handle anti-analysis tricks like packing, obfuscation and sandbox detection. The output is indicators and behaviour for detection.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.3</span>Human and Organisational Security<small>5 topics</small></h3>
+              <p class="module-desc">Attacks that target people and physical access rather than software, and the technical and procedural controls that work better than expecting staff never to err.</p>
+              <ol class="topics">
+                <li><details><summary><span>Phishing, Vishing and Pretexting</span><small>25 min</small></summary><p>Social engineering exploits authority, urgency, familiarity and helpfulness. Phishing emails, SMS (smishing) and phone calls (vishing) use a pretext researched from public sources. Effective defences remove the payoff: phishing-resistant MFA, email authentication (SPF, DKIM, DMARC) and easy reporting.</p></details></li>
+                <li><details><summary><span>Help Desk and Account Recovery Attacks</span><small>25 min</small></summary><p>Account recovery is an authentication path, often the weakest: attackers call help desks to reset passwords or enrol new MFA devices using details gathered from social media and breaches. Recovery needs identity verification as strong as login, callbacks to known numbers and alerts to the account owner.</p></details></li>
+                <li><details><summary><span>Business Email Compromise and Payment Fraud</span><small>20 min</small></summary><p>Business email compromise uses a compromised or look-alike mailbox to redirect payments or request gift cards and data, often with no malware at all. Defences are procedural as much as technical: out-of-band verification of bank-detail changes, dual approval, DMARC enforcement and alerts on new mailbox forwarding rules.</p></details></li>
+                <li><details><summary><span>Insider Threat and Data Loss Prevention</span><small>25 min</small></summary><p>Insiders, malicious or negligent, already have access, so they bypass perimeter controls. Programmes combine least privilege and separation of duties, monitoring of unusual access and bulk data movement, and data loss prevention that flags or blocks sensitive data leaving, balanced against employee privacy and false positives.</p></details></li>
+                <li><details><summary><span>Physical Security and Tailgating</span><small>20 min</small></summary><p>Physical access often defeats digital controls: tailgating through doors, cloning RFID badges, planting rogue devices, booting from external media, or stealing unencrypted drives. Controls include badge and mantrap access, full-disk encryption, port and boot restrictions, and clean-desk and visitor policies.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.4</span>Specialised and Emerging Domains<small>6 topics</small></h3>
+              <p class="module-desc">Security where the platform changes the rules: mobile apps, IoT and embedded devices, industrial control systems, machine-learning systems, smart contracts and data privacy.</p>
+              <ol class="topics">
+                <li><details><summary><span>Mobile Application Security</span><small>25 min</small></summary><p>Mobile apps face insecure local storage, weak transport security, exposed components and reverse engineering of the client. Platform models (iOS and Android sandboxing and permissions) help, but secrets in the app, trusting a rootable device and skipping certificate validation are common flaws. The device is untrusted, so the server must enforce everything.</p></details></li>
+                <li><details><summary><span>IoT and Embedded Security</span><small>25 min</small></summary><p>IoT and embedded devices ship with weak defaults, rarely patch, expose debug and network services, and store keys in extractable flash. Constrained hardware limits crypto and monitoring. Securing them needs unique per-device credentials, signed firmware updates, minimal exposed services and network isolation from critical systems.</p></details></li>
+                <li><details><summary><span>ICS, SCADA and OT Security</span><small>25 min</small></summary><p>Industrial control systems (PLCs, SCADA) run physical processes where availability and safety outrank confidentiality, use fragile legacy protocols without authentication (Modbus, DNP3), and cannot be patched or rebooted freely. Security favours segmentation, strict IT and OT boundaries and monitoring over intrusive controls that could disrupt operations.</p></details></li>
+                <li><details><summary><span>AI/ML Security and Prompt Injection</span><small>30 min</small></summary><p>Machine-learning systems add attack surface: adversarial examples fool models, data poisoning corrupts training, model inversion and membership inference leak training data, and prompt injection makes LLM-driven apps follow attacker instructions hidden in content. Treating model inputs and outputs as untrusted and constraining tool access are core defences.</p></details></li>
+                <li><details><summary><span>Blockchain and Smart Contract Security</span><small>25 min</small></summary><p>Smart contracts are immutable, public code controlling real value, so bugs are catastrophic and permanent. Classic flaws include reentrancy, integer overflow, access-control gaps and oracle or price manipulation; off-chain risks include key theft and bridge compromises. Audits, invariant testing and careful upgrade patterns are the main defences.</p></details></li>
+                <li><details><summary><span>Privacy Engineering and Anonymisation</span><small>25 min</small></summary><p>Privacy engineering builds data protection into systems: data minimisation, purpose limitation, and techniques to reduce identifiability. Naive anonymisation fails to re-identification via quasi-identifiers; k-anonymity, l-diversity and especially differential privacy give measurable guarantees by bounding what any individual&#x27;s data reveals.</p></details></li>
+              </ol>
+            </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" style="border-top:2px solid var(--line)">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand"><img src="../assets/logo.svg" alt="" width="28" height="28"/>Agentic Learning Studio</div>
+      <p style="margin-top:10px">MIT licensed. Local-first. No telemetry.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#install">Install</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/issues" target="_blank" rel="noopener">Report an issue</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

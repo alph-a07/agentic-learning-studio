@@ -1,4 +1,4 @@
-﻿# Agentic Learning Studio — Universal Windows PowerShell Updater (v5.0.1)
+﻿# Agentic Learning Studio — Universal Windows PowerShell Updater (v5.1.0)
 [CmdletBinding()]
 param(
     [Parameter()]
@@ -7,7 +7,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 Write-Host "==========================================================" -ForegroundColor Cyan
-Write-Host "   Agentic Learning Studio — Universal Updater (v5.0.1)   " -ForegroundColor Cyan
+Write-Host "   Agentic Learning Studio — Universal Updater (v5.1.0)   " -ForegroundColor Cyan
 Write-Host "==========================================================" -ForegroundColor Cyan
 
 $HomeDir = if ($env:USERPROFILE) { $env:USERPROFILE } else { $HOME }

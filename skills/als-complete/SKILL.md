@@ -4,7 +4,7 @@ description: Verify mastery per verificationMode (als-sounding-board), author fu
 argument-hint: "[evidence]"
 compatibility: Universal (Antigravity, Claude Code, Cursor, Codex, Gemini CLI)
 metadata:
-  version: 5.0.1
+  version: 5.1.0
 ---
 
 # `/als-complete` — Mastery Verification, Telemetry & Note Synthesis

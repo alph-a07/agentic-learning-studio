@@ -109,8 +109,8 @@ def audit_pack(stem, pack):
         bad("student packs must describe syllabusAlignment (which university course / textbook chapters it maps to)")
 
     tiers = pack.get("tiers", [])
-    if not 3 <= len(tiers) <= 6:
-        bad(f"expected 3-6 tiers, got {len(tiers)}")
+    if not 4 <= len(tiers) <= 8:
+        bad(f"expected 4-8 tiers, got {len(tiers)}")
 
     seen_tier_desc, seen_cluster_desc = set(), set()
     for ti, tier in enumerate(tiers, start=1):
@@ -121,8 +121,8 @@ def audit_pack(stem, pack):
             bad(f"tier {ti}: description must be unique and >= 60 chars")
         seen_tier_desc.add(_norm(desc))
         clusters = tier.get("clusters", [])
-        if not 2 <= len(clusters) <= 6:
-            bad(f"tier {ti}: expected 2-6 clusters, got {len(clusters)}")
+        if not 2 <= len(clusters) <= 7:
+            bad(f"tier {ti}: expected 2-7 clusters, got {len(clusters)}")
         for ci, cluster in enumerate(clusters, start=1):
             if cluster.get("clusterNumber") != ci or cluster.get("code") != f"{ti}.{ci}":
                 bad(f"cluster {ti}.{ci}: clusterNumber/code must be sequential ('{ti}.{ci}')")
@@ -134,8 +134,8 @@ def audit_pack(stem, pack):
                 bad(f"cluster {ti}.{ci}: expected 3-7 topics, got {len(cluster.get('topics', []))}")
 
     topics = list(iter_topics(pack))
-    if not 44 <= len(topics) <= 72:
-        bad(f"expected 44-72 topics, got {len(topics)}")
+    if not 100 <= len(topics) <= 160:
+        bad(f"expected 100-160 topics, got {len(topics)}")
 
     order = {}
     seen = collections.defaultdict(set)

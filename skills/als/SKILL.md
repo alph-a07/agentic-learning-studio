@@ -3,7 +3,7 @@ name: als
 description: Agentic Learning Studio (als) — Universal adaptive learning studio for any domain. Purely agentic teaching backed by 6 specialized cognitive subagents, 6-level custom instructions, offline interactive HTML lessons, spaced repetition, and 7 strictly mechanical CLI utilities.
 compatibility: Universal (Antigravity, Claude Code, Cursor, Codex, Gemini CLI)
 metadata:
-  version: 5.0.1
+  version: 5.1.0
   author: Jeel Patel
   license: MIT
 ---
@@ -12,7 +12,7 @@ metadata:
 
 Any learner walks in with anything — a single urgent topic, a rough outline, a syllabus file, a goal prompt, or a multi-month mastery roadmap — and gets a bespoke adaptive studio: a causally ordered curriculum, lessons calibrated to live telemetry and learning style, custom instructions enforced by an adversarial audit gate, and active-recall closure.
 
-`pack:system-design` (50 clusters, 354 topics, quantitative calculators, failure-injection simulators) is the flagship bundled pack; every other discipline flows through Universal BYOC and 17 bundled starter courses.
+`pack:system-design` (50 clusters, 354 topics, quantitative calculators, failure-injection simulators) is the flagship bundled pack, also installable as four shorter courses (`system-design-fundamentals`, `low-level-design`, `high-level-design`, `mobile-system-design`); every other discipline flows through Universal BYOC and 17 bundled starter courses.
 
 ## Identity & Clean Break Architecture
 

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Database Internals curriculum · Agentic Learning Studio</title>
+<meta name="description" content="Database Internals: 136 topics in 8 stages. How database engines work inside: storage, B+ and LSM indexes, execution, optimisers, MVCC, recovery and distributed SQL."/>
+<link rel="canonical" href="https://alph-a07.github.io/agentic-learning-studio/courses/databases-internals.html"/>
+<meta name="robots" content="index, follow"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Database Internals curriculum · Agentic Learning Studio"/>
+<meta property="og:description" content="Database Internals: 136 topics in 8 stages. How database engines work inside: storage, B+ and LSM indexes, execution, optimisers, MVCC, recovery and distributed SQL."/>
+<meta property="og:url" content="https://alph-a07.github.io/agentic-learning-studio/courses/databases-internals.html"/>
+<meta property="og:image" content="https://alph-a07.github.io/agentic-learning-studio/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="theme-color" content="#f6f2ea"/>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"/>
+<link rel="alternate icon" href="../favicon.ico" type="image/x-icon"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../styles.css"/>
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search).get('theme');
+    var stored = localStorage.getItem('theme');
+    var dark = p ? p === 'dark' : stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', dark);
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#syllabus">Skip to the curriculum</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Agentic Learning Studio home">
+      <img src="../assets/logo.svg" alt="" width="32" height="32"/>
+      <span>Agentic Learning Studio</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html#how-it-works">How it works</a>
+      <a href="../index.html#features">Features</a>
+      <a href="../courses.html">Courses</a>
+      <a href="../index.html#install">Install</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <button class="icon-btn" type="button" onclick="toggleDarkMode()" aria-label="Switch light or dark theme" title="Theme (contrast)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" onclick="toggleMenu(this)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" data-open="false" onclick="closeMenu()">
+    <a href="../index.html#how-it-works">How it works</a>
+    <a href="../index.html#features">Features</a>
+    <a href="../courses.html">Courses</a>
+    <a href="../index.html#install">Install</a>
+    <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="page-head course-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../courses.html">Courses</a><span aria-hidden="true">/</span><a href="../courses.html?category=software-engineering">Software engineering</a></nav>
+      <h1>Database Internals</h1>
+      <p class="meta course-meta"><span><b>136</b> topics</span><span>~70 h</span><span>Advanced</span><span>8 stages</span></p>
+      <p class="lead">How database engines work inside: storage, B+ and LSM indexes, execution, optimisers, MVCC, recovery and distributed SQL.</p>
+      <div class="cmd course-cmd"><code>als init --starter databases-internals</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start Database Internals">Copy</button></div>
+      <p class="course-note">Run it in an empty folder, then open your coding agent there and type <code>/als-teach</code>. You can reorder, drop or add topics before you start.</p>
+    </div>
+  </section>
+
+  <section class="course-overview">
+    <div class="wrap overview-grid">
+          <div class="overview-block"><h2>Who it is for</h2><p>Engineers who operate or build databases and want to know what the engine does below SQL</p></div>
+          <div class="overview-block"><h2>By the end you can</h2><ul><li>Size B+ tree, hash and LSM indexes and predict their read, write and space amplification for a workload</li><li>Explain how columnar formats, compression and vectorised or compiled executors make analytic scans fast</li><li>Read query plans, locate cardinality errors and explain why an optimiser chose a bad plan</li><li>Explain how PostgreSQL and InnoDB implement MVCC and locking, and diagnose bloat, lock waits and deadlocks</li><li>Trace WAL, checkpoints and ARIES recovery to state exactly which commits survive a crash</li><li>Choose replication, partitioning and distributed-commit designs and name their failure modes</li></ul></div>
+          <div class="overview-block"><h2>Before you start</h2><ul><li>Comfortable writing SQL, including joins, indexes and transactions</li><li>Operating-system basics: processes, virtual memory, files and fsync</li><li>Data structures: balanced trees, hash tables and sorting</li><li>Computer architecture basics: CPU caches, memory latency and multicore</li></ul></div>
+          <div class="overview-block overview-wide"><h2>Maps to</h2><p>CMU 15-445/645 Intro to Database Systems end to end (storage, buffer pools, hash and B+ tree indexes, sorting, joins, execution, optimisation, concurrency control, logging, recovery, distributed databases), core CMU 15-721 Advanced Database Systems topics (MVCC design, OLAP formats and compression, vectorisation, compilation, morsel scheduling, Cascades, unnesting), and Petrov&#x27;s Database Internals Parts I and II.</p></div>
+    </div>
+  </section>
+
+  <section class="syllabus" id="syllabus">
+    <div class="wrap syllabus-grid">
+      <aside class="stage-nav" aria-label="Stages">
+        <h2>Stages</h2>
+        <ol>
+            <li><a href="#stage-1">Engine Architecture, Storage and the Buffer Pool<span>16</span></a></li>
+            <li><a href="#stage-2">Index Structures: Hash Tables, B+ Trees and LSM Trees<span>26</span></a></li>
+            <li><a href="#stage-3">Columnar Layouts, Compression and Specialised Indexes<span>15</span></a></li>
+            <li><a href="#stage-4">Query Execution<span>16</span></a></li>
+            <li><a href="#stage-5">Query Optimisation<span>13</span></a></li>
+            <li><a href="#stage-6">Transactions and Concurrency Control<span>17</span></a></li>
+            <li><a href="#stage-7">Logging, Recovery and Durable Operations<span>13</span></a></li>
+            <li><a href="#stage-8">Replication and Distributed Databases<span>20</span></a></li>
+        </ol>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="toggleTopicDetails(this)" aria-pressed="false">Show what each topic covers</button>
+      </aside>
+      <div class="stages">
+        <section class="stage" id="stage-1" aria-labelledby="stage-1-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 1 · 16 topics</span>
+            <h2 id="stage-1-title">Engine Architecture, Storage and the Buffer Pool</h2>
+            <p>Starts with a map of the whole engine and then works from the bottom up: how disks and flash behave, how values, tuples, pages and heap files are laid out, and how the buffer pool decides which pages live in memory and when they are written back.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">1.1</span>Engine Anatomy<small>3 topics</small></h3>
+              <p class="module-desc">The components a statement passes through and the lock, log and catalog managers beside them, how client connections map onto processes or threads and why poolers exist, and how the engine stores and caches its own schema.</p>
+              <ol class="topics">
+                <li><details><summary><span>Anatomy of a Database Engine</span><small>25 min</small></summary><p>The layers a SQL statement passes through (protocol handler, parser and binder, rewriter, optimiser, executor, access methods over a buffer manager and disk manager) with the lock, log and catalog managers cutting across them, and which layers an embedded engine like SQLite drops or merges.</p></details></li>
+                <li><details><summary><span>Process Models and Connection Pooling</span><small>30 min</small></summary><p>Why PostgreSQL forks one OS process per connection while MySQL and SQL Server use threads or thread pools, what each idle connection costs in memory and snapshot work, and how a pooler such as PgBouncer multiplexes thousands of clients onto tens of server sessions in session, transaction or statement mode.</p></details></li>
+                <li><details><summary><span>System Catalogs and Metadata Caches</span><small>25 min</small></summary><p>How an engine stores its own schema (tables, columns, types, indexes, statistics) as ordinary tables, the bootstrapping problem of reading the catalog before it is known, why each backend caches catalog rows and needs invalidation messages when DDL commits, and why DDL is transactional in some engines but not others.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.2</span>Devices, Values and Pages<small>6 topics</small></h3>
+              <p class="module-desc">From device to tuple: the I/O cost model for disks and flash, flash translation layers, slotted pages and record ids, how typed values are encoded, out-of-line storage for large values, and the free-space and visibility maps that organise heap files.</p>
+              <ol class="topics">
+                <li><details><summary><span>Pages, Blocks and the I/O Cost Model</span><small>30 min</small></summary><p>Why storage engines move fixed-size pages (8 KB in PostgreSQL, 16 KB in InnoDB) rather than rows, how random and sequential access costs differ on HDD and SSD, and why counting page I/Os remains the first-order cost model for a query even on flash.</p></details></li>
+                <li><details><summary><span>Flash Storage: Erase Blocks, the FTL and Device Write Amplification</span><small>30 min</small></summary><p>Why NAND flash programs 4-16 KB pages but erases only whole blocks of hundreds of pages, how the flash translation layer remaps writes out of place and garbage-collects blocks, why over-provisioning and TRIM govern sustained write speed, and how device amplification multiplies the engine&#x27;s own.</p></details></li>
+                <li><details><summary><span>Slotted Pages and Variable-Length Records</span><small>30 min</small></summary><p>How a slotted page keeps a header, a slot array growing from the front and tuple data growing from the back, why (page, slot) gives a record id that survives tuples moving inside the page during compaction, and how null bitmaps and alignment padding shape row size.</p></details></li>
+                <li><details><summary><span>Encoding Values: Integers, Decimals, Strings and Timestamps</span><small>25 min</small></summary><p>How engines lay out typed values inside a tuple: fixed-width integers and IEEE floats, arbitrary-precision NUMERIC stored as base-10000 digit groups, length-prefixed varlena strings with a short-header form, timestamps as 64-bit microseconds from an epoch, and why collation makes string comparison far costlier than memcmp.</p></details></li>
+                <li><details><summary><span>Large Values: Overflow Pages and TOAST</span><small>25 min</small></summary><p>What happens when a row outgrows its page: PostgreSQL&#x27;s TOAST compresses large attributes and moves them out of line into a side table above roughly 2 KB, InnoDB puts long BLOB and TEXT columns on overflow pages, and why this makes narrow queries cheap but reading the value expensive.</p></details></li>
+                <li><details><summary><span>Heap Files, Free-Space Maps and Visibility Maps</span><small>25 min</small></summary><p>How an unordered heap file finds a page with room for a new tuple without scanning: page directories in textbook designs, PostgreSQL&#x27;s free space map (a tree of per-page free-space categories), and the visibility map&#x27;s all-visible and all-frozen bits that let VACUUM and index-only scans skip pages.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.3</span>Buffer Pool Management<small>7 topics</small></h3>
+              <p class="module-desc">How the engine caches pages in its own memory: page table, pin counts and dirty bits, cheap approximations of LRU, scan resistance, background flushing and read-ahead, hit-ratio arithmetic, why most engines avoid mmap, and how in-memory engines drop the buffer pool entirely.</p>
+              <ol class="topics">
+                <li><details><summary><span>Buffer Pool Frames, Pinning and Dirty Pages</span><small>30 min</small></summary><p>How the buffer pool maps page ids to in-memory frames through a page table, why a pin count stops a page being evicted while a thread uses it, how the dirty flag decides whether eviction needs a write, and why the engine rather than the OS owns these decisions.</p></details></li>
+                <li><details><summary><span>Eviction Policies: LRU, Clock, LRU-K and 2Q</span><small>35 min</small></summary><p>Why exact LRU needs a list update under a lock on every page access, how Clock approximates it with one reference bit and a sweeping hand, and how LRU-K and 2Q keep access history to separate pages touched once from pages that are genuinely hot.</p></details></li>
+                <li><details><summary><span>Sequential Flooding and Scan Resistance</span><small>25 min</small></summary><p>How one full-table scan or logical backup evicts the working set under naive LRU, and the defences: InnoDB&#x27;s midpoint insertion with old and young sublists, PostgreSQL&#x27;s small ring buffers for large sequential scans, VACUUM and COPY, and synchronised scans.</p></details></li>
+                <li><details><summary><span>Background Flushing, Read-Ahead and Prefetching</span><small>30 min</small></summary><p>How background writer threads keep a supply of clean frames so foreground queries rarely write before they can read, how sequential and linear read-ahead fetch pages before they are requested, and why bitmap heap scans and leaf-level index scans issue explicit prefetch or asynchronous I/O.</p></details></li>
+                <li><details><summary><span>Buffer Hit Ratio and Working-Set Sizing</span><small>25 min</small></summary><p>Why average page access time depends on the miss rate far more than the hit ratio suggests, how access skew sets the working set a buffer pool must hold, and how to read pg_statio or InnoDB buffer pool counters to decide whether more RAM will actually help.</p></details></li>
+                <li><details><summary><span>Direct I/O, Double Buffering and Why Engines Avoid mmap</span><small>30 min</small></summary><p>Why engines with their own buffer pool open files with O_DIRECT to avoid caching each page twice, why PostgreSQL still uses buffered I/O and leans on the OS page cache, and why an mmap-based buffer pool loses control over eviction order, write-back timing and I/O error handling.</p></details></li>
+                <li><details><summary><span>In-Memory Engines and Pointer Swizzling</span><small>30 min</small></summary><p>Where an OLTP engine&#x27;s instructions go when all data fits in RAM (buffer management, latching, locking and logging rather than useful work), how in-memory engines replace page ids with direct pointers and drop the buffer pool, and how LeanStore-style pointer swizzling keeps that speed while still spilling cold pages to SSD.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-2" aria-labelledby="stage-2-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 2 · 26 topics</span>
+            <h2 id="stage-2-title">Index Structures: Hash Tables, B+ Trees and LSM Trees</h2>
+            <p>Covers the access methods under tables and indexes: hash tables for equality lookups and query operators, update-in-place B+ trees with their node layouts and concurrency protocols, and log-structured merge trees with their file formats, compaction policies and filters, compared by amplification.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">2.1</span>Hash Tables and Hash Indexes<small>4 topics</small></h3>
+              <p class="module-desc">Hash functions suited to engines, the open-addressing and cuckoo tables behind in-memory joins and aggregation, and the two classic ways a disk-resident hash index grows: extendible hashing&#x27;s directory and linear hashing&#x27;s split pointer.</p>
+              <ol class="topics">
+                <li><details><summary><span>Hash Functions for Engines: Speed, Distribution and Flooding</span><small>20 min</small></summary><p>What an engine needs from a hash function (speed on short keys, good avalanche so low bits are usable, stability across versions for on-disk structures), why fast non-cryptographic hashes replaced identity hashing, and how seeded hashing protects in-memory tables against hash-flooding inputs.</p></details></li>
+                <li><details><summary><span>In-Memory Hash Tables: Chaining, Linear Probing and Cuckoo</span><small>35 min</small></summary><p>How the hash tables inside joins and aggregations are built: chaining with pointer chasing, linear probing with cache-friendly runs that cluster at high load, Robin Hood hashing that bounds probe-length variance, cuckoo hashing with two candidate slots per key, and why deletes need tombstones under open addressing.</p></details></li>
+                <li><details><summary><span>Extendible Hashing</span><small>30 min</small></summary><p>How a disk-resident hash index grows without rehashing everything: a directory of 2^global-depth pointers to buckets that each carry a local depth, splitting only the overflowing bucket and doubling the directory only when that bucket&#x27;s local depth already equals the global depth.</p></details></li>
+                <li><details><summary><span>Linear Hashing and When Hash Indexes Win</span><small>30 min</small></summary><p>How linear hashing avoids a directory by splitting buckets in fixed round-robin order driven by a split pointer, why it tolerates temporary overflow chains, and why hash indexes support only equality lookups, give no ordered scans, and so lose to B+ trees in most general-purpose engines.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.2</span>B+ Trees in Practice<small>6 topics</small></h3>
+              <p class="module-desc">Implementation-level B+ trees: fanout and height arithmetic, node layout and key compression, split and fill-factor policy, bulk loading, the clustered-versus-heap choice that separates InnoDB from PostgreSQL, and how indexes bloat and are kept compact.</p>
+              <ol class="topics">
+                <li><details><summary><span>B+ Tree Fanout, Height and Page Arithmetic</span><small>30 min</small></summary><p>Why a B+ tree keeps records or record pointers only in linked leaves and separator keys in internal nodes, how key and pointer size set fanout, and why that fanout keeps a billion-row index three or four levels deep with the upper levels permanently cached.</p></details></li>
+                <li><details><summary><span>Inside a B+ Tree Node: Search, Prefix Compression and Suffix Truncation</span><small>30 min</small></summary><p>How a node stores sorted keys behind an offset array so binary search needs no tuple movement, how prefix compression shares the common leading part of keys within a leaf, how suffix truncation keeps only enough of a separator to tell two leaves apart, and why both raise fanout for long string or composite keys.</p></details></li>
+                <li><details><summary><span>Splits, Merges and Fill Factor</span><small>35 min</small></summary><p>How an insert into a full leaf splits it and pushes a separator up, possibly cascading to the root, why ever-increasing keys allow a rightmost split that leaves pages full instead of half full, why merges are usually deferred, and how fill factor reserves space for later in-place updates.</p></details></li>
+                <li><details><summary><span>Bulk Loading and Building Indexes</span><small>25 min</small></summary><p>Why inserting n keys one at a time repeats a root-to-leaf descent and leaves half-full pages behind each split, how a bulk load sorts once, writes leaves left to right at a target fill factor and builds parent levels bottom up, and how CREATE INDEX CONCURRENTLY keeps a table writable during the build.</p></details></li>
+                <li><details><summary><span>Clustered Indexes, Heap Tables and Secondary Indexes</span><small>35 min</small></summary><p>How InnoDB stores rows inside the primary-key B+ tree so secondary indexes carry the primary key and need a second lookup, while PostgreSQL keeps rows in an unordered heap with every index pointing at a ctid, and how covering indexes and index-only scans skip the base-table visit.</p></details></li>
+                <li><details><summary><span>Index Bloat, Deduplication and Bottom-Up Deletion</span><small>30 min</small></summary><p>Why B+ tree indexes bloat when dead entries pile up and pages are rarely merged, how deduplication stores a repeated key once with a posting list of row ids, how PostgreSQL&#x27;s bottom-up deletion clears version-churn duplicates before a page would split, and when REINDEX is still needed.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.3</span>Concurrent and Latch-Free Trees<small>4 topics</small></h3>
+              <p class="module-desc">How many threads share one index: latch crabbing and B-link trees, optimistic lock coupling with version counters, the latch-free Bw-tree with its mapping table and delta records, and the adaptive radix tree used by main-memory engines.</p>
+              <ol class="topics">
+                <li><details><summary><span>Latch Crabbing and B-link Trees</span><small>40 min</small></summary><p>How threads traverse a B+ tree concurrently by latch crabbing (hold the parent until the child is known safe), why optimistic descent with read latches and restart-on-split scales better, and how Lehman-Yao B-link trees add right-sibling links and high keys so readers survive concurrent splits.</p></details></li>
+                <li><details><summary><span>Optimistic Lock Coupling and Version Latches</span><small>30 min</small></summary><p>How optimistic lock coupling replaces read latches with per-node version counters: a reader records a node&#x27;s version, reads the node, then validates that the version is unchanged before moving on, restarting if a writer intervened, so read-mostly traversals write no shared cache lines.</p></details></li>
+                <li><details><summary><span>Bw-Trees and Latch-Free Indexes</span><small>35 min</small></summary><p>How the Bw-tree avoids latches: a mapping table translates logical page ids to physical addresses, updates prepend delta records installed with compare-and-swap, consolidation periodically folds deltas into a new base page, and epoch-based reclamation frees old pages only once no thread can still see them.</p></details></li>
+                <li><details><summary><span>Tries and the Adaptive Radix Tree</span><small>30 min</small></summary><p>How a radix tree indexes keys byte by byte so lookup cost depends on key length rather than item count, how ART adapts node size (Node4, Node16, Node48, Node256) to the number of children and collapses single-child paths, and why keys must first be made binary-comparable.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.4</span>The LSM Write Path and File Formats<small>4 topics</small></h3>
+              <p class="module-desc">How a log-structured engine accepts writes and lays out files: WAL plus memtable, skip-list memtables with concurrent inserts, the SSTable block format and block cache, and Bitcask&#x27;s hash-indexed log as the unordered contrast.</p>
+              <ol class="topics">
+                <li><details><summary><span>Memtables, SSTables and the LSM Write Path</span><small>35 min</small></summary><p>How an LSM tree turns random writes into sequential ones: append to a WAL, insert into a sorted in-memory memtable (often a skip list), freeze and flush it as an immutable sorted SSTable with an index block, and answer reads by checking memtable and SSTables newest first.</p></details></li>
+                <li><details><summary><span>Skip Lists and Concurrent Memtables</span><small>25 min</small></summary><p>How a skip list keeps keys sorted using probabilistic towers that give expected O(log n) search, why LSM engines prefer it to balanced trees for memtables (CAS-based concurrent inserts, no rebalancing, cheap ordered iteration for flushing), and how arena allocation frees a whole memtable at once.</p></details></li>
+                <li><details><summary><span>SSTable File Format: Data Blocks, Index Blocks and the Block Cache</span><small>30 min</small></summary><p>How an SSTable is laid out: data blocks of a few KB with prefix-compressed keys and restart points for binary search, an index block mapping each block&#x27;s last key to its offset, filter and properties blocks, and a fixed footer, plus how a merging iterator combines many SSTables into one sorted stream.</p></details></li>
+                <li><details><summary><span>Hash-Indexed Logs: Bitcask</span><small>25 min</small></summary><p>How Bitcask appends every write to a log file and keeps an in-memory hash map from each key to its file and offset, giving one seek per read and purely sequential writes, why every key must fit in RAM, how merging rewrites only live entries, and how hint files speed restart.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.5</span>Compaction and Amplification<small>4 topics</small></h3>
+              <p class="module-desc">The background merge that defines an LSM&#x27;s behaviour: leveled, tiered and time-window compaction, accounting for read, write and space amplification, tombstones and write stalls, and key-value separation for large values.</p>
+              <ol class="topics">
+                <li><details><summary><span>Leveled, Tiered and Time-Window Compaction</span><small>40 min</small></summary><p>How size-tiered compaction merges similar-sized SSTables (cheap writes, many overlapping runs per read), how leveled compaction keeps each level one sorted run about 10x the previous (cheaper reads and space, costlier writes), and where time-window and FIFO strategies suit TTL data.</p></details></li>
+                <li><details><summary><span>Read, Write and Space Amplification</span><small>35 min</small></summary><p>How to account for bytes physically written per byte the user writes, disk reads per lookup and disk bytes per live byte, why the RUM conjecture says an access method can optimise at most two of read, update and memory overhead, and where B+ trees and LSM trees sit.</p></details></li>
+                <li><details><summary><span>Tombstones, Write Stalls and Compaction Debt</span><small>35 min</small></summary><p>Why deletes in an LSM are writes (tombstones) that slow range scans until compaction drops them past the oldest snapshot, and how level-0 file counts and pending compaction bytes trigger slowdowns and then hard write stops when ingest outpaces compaction.</p></details></li>
+                <li><details><summary><span>Key-Value Separation: WiscKey and BlobDB</span><small>30 min</small></summary><p>Why large values make LSM compaction rewrite the same bytes again and again, how WiscKey keeps only keys and value pointers in the tree and appends values to a separate value log, what that costs in range-scan locality and value-log garbage collection, and the value size at which separation pays.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.6</span>Filters on the Read Path<small>4 topics</small></h3>
+              <p class="module-desc">Approximate membership structures that let reads skip files: Bloom filter sizing and placement, blocked, cuckoo and Ribbon filters that save memory or allow deletes, and prefix and range filters for scans.</p>
+              <ol class="topics">
+                <li><details><summary><span>Bloom Filter Sizing and False-Positive Rate</span><small>25 min</small></summary><p>How a Bloom filter answers &#x27;definitely absent&#x27; or &#x27;maybe present&#x27; with k hash functions over m bits, the false-positive formula (1 - e^(-kn/m))^k, why k = (m/n) ln 2 is optimal, and why about 10 bits per key gives roughly 1% false positives.</p></details></li>
+                <li><details><summary><span>Bloom Filters on the LSM Read Path</span><small>25 min</small></summary><p>How per-SSTable filters let a point lookup skip files that cannot hold the key, why whole-key filters do nothing for range scans unless a prefix filter matches the key design, and how partitioned filters and pinning filter blocks in memory keep their cost bounded at scale.</p></details></li>
+                <li><details><summary><span>Beyond Bloom: Blocked, Cuckoo and Ribbon Filters</span><small>30 min</small></summary><p>How blocked Bloom filters confine every probe to one cache line, how cuckoo filters store short fingerprints in buckets to support deletion and beat Bloom&#x27;s space at low false-positive rates, and how Ribbon filters solve a linear system to approach the space minimum at a higher build cost.</p></details></li>
+                <li><details><summary><span>Prefix Filters and Range Filters</span><small>25 min</small></summary><p>Why point filters cannot answer &#x27;does this file hold any key between a and b&#x27;, how prefix Bloom filters serve scans within one fixed key prefix, and how succinct tries such as SuRF answer short range queries by storing truncated key prefixes.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-3" aria-labelledby="stage-3-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 3 · 15 topics</span>
+            <h2 id="stage-3-title">Columnar Layouts, Compression and Specialised Indexes</h2>
+            <p>Moves beyond row-oriented OLTP storage: column and PAX layouts in open file formats, lightweight compression that queries can run on directly, inverted, spatial and vector indexes for data B+ trees cannot serve, and the HTAP, lakehouse and time-series designs built from these pieces.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">3.1</span>Column Stores and Data Skipping<small>4 topics</small></h3>
+              <p class="module-desc">Why analytic engines split data by column, how Parquet and ORC organise row groups, column chunks and footers, and the zone maps, BRIN indexes and bitmap indexes that let scans skip or combine blocks without touching rows.</p>
+              <ol class="topics">
+                <li><details><summary><span>Row Stores, Column Stores and PAX</span><small>35 min</small></summary><p>Why N-ary row layout suits OLTP point reads and updates while column layout suits analytic scans touching few columns, how dictionary, run-length and bit-packing compression multiply the column-store win, and how PAX groups columns inside a page or row group as Parquet does.</p></details></li>
+                <li><details><summary><span>Parquet and ORC: Row Groups, Column Chunks and Footers</span><small>30 min</small></summary><p>How Parquet splits rows into row groups, each column of a row group into a column chunk of encoded and compressed pages, and puts the schema and per-chunk min/max statistics in a footer, so readers fetch only the columns and row groups a query needs; ORC&#x27;s stripes apply the same PAX idea.</p></details></li>
+                <li><details><summary><span>Zone Maps, BRIN and Data Skipping</span><small>25 min</small></summary><p>How a zone map keeps the min and max of each block of rows so a scan skips blocks whose range cannot match, why it helps only when data is clustered on the filter column, and how PostgreSQL&#x27;s BRIN index applies the idea to heap page ranges at a tiny fraction of a B+ tree&#x27;s size.</p></details></li>
+                <li><details><summary><span>Bitmap Indexes and Roaring Bitmaps</span><small>30 min</small></summary><p>How a bitmap index keeps one bit vector per distinct value so AND, OR and NOT over predicates become word-wide bit operations, why plain bitmaps explode for high-cardinality columns, and how Roaring bitmaps choose array, bitmap or run containers per 65,536-row chunk to stay compact.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.2</span>Compression and Compressed Execution<small>5 topics</small></h3>
+              <p class="module-desc">The lightweight encodings column engines rely on (dictionary, run-length, bit-packing, delta, frame-of-reference, FSST), when to layer LZ4 or Zstd on top, and how late materialisation keeps queries working on encoded values.</p>
+              <ol class="topics">
+                <li><details><summary><span>Dictionary Encoding</span><small>25 min</small></summary><p>Replacing each value with a small integer code into a per-column or per-block dictionary, why an order-preserving dictionary lets range predicates and sorts run on codes, and what happens when a block&#x27;s distinct values grow too many for the dictionary to pay off.</p></details></li>
+                <li><details><summary><span>Run-Length Encoding and Bit-Packing</span><small>25 min</small></summary><p>How run-length encoding stores (value, run length) pairs and excels on sorted or low-cardinality columns, how bit-packing stores integers in the minimum bits their range needs, and why the sort order chosen at load time decides how well both work.</p></details></li>
+                <li><details><summary><span>Delta, Frame-of-Reference and String Compression</span><small>30 min</small></summary><p>How delta encoding stores differences between neighbouring values, how frame-of-reference subtracts a block minimum and bit-packs the remainders (with PFOR patching outliers as exceptions), and how FSST compresses short strings with a symbol table while keeping random access to each value.</p></details></li>
+                <li><details><summary><span>Page and Block Compression: LZ4, Zstd and Snappy</span><small>25 min</small></summary><p>How general-purpose compressors applied per page or block trade ratio against decode speed, why OLTP page compression must cope with pages that no longer fit after an update, and how columnar systems layer LZ4 or Zstd on top of lightweight encodings.</p></details></li>
+                <li><details><summary><span>Late Materialisation and Operating on Compressed Data</span><small>30 min</small></summary><p>Why column engines keep filters and joins working on row positions and encoded values for as long as possible, stitching full tuples only for rows that survive, and when early materialisation is better because most columns are needed for nearly every row.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.3</span>Specialised Indexes<small>3 topics</small></h3>
+              <p class="module-desc">Index structures for queries a B+ tree cannot answer: inverted indexes and GIN for full text, arrays and JSONB, R-trees and GiST for multidimensional and nearest-neighbour search, and approximate vector indexes for embeddings.</p>
+              <ol class="topics">
+                <li><details><summary><span>Inverted Indexes and GIN</span><small>30 min</small></summary><p>How an inverted index maps each term or element to a posting list of row ids, how PostgreSQL&#x27;s GIN uses it for full-text search, arrays and JSONB containment, why its pending list trades insert speed for query latency, and how posting-list compression keeps it compact.</p></details></li>
+                <li><details><summary><span>R-Trees, GiST and Multidimensional Indexing</span><small>30 min</small></summary><p>Why a one-dimensional B+ tree cannot efficiently find points inside a rectangle, how an R-tree groups objects under minimum bounding rectangles that may overlap, why overlap forces searches down several paths, and how GiST generalises the idea to serve geometry, ranges and nearest-neighbour search.</p></details></li>
+                <li><details><summary><span>Vector Indexes: IVF and HNSW</span><small>35 min</small></summary><p>Why exact nearest-neighbour search over high-dimensional embeddings degenerates to a full scan, how IVF clusters vectors and probes only the nearest lists, how HNSW navigates a layered proximity graph, and how recall, memory and build time trade off through nprobe, M and ef_search.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.4</span>Analytical and Hybrid Architectures<small>3 topics</small></h3>
+              <p class="module-desc">System designs assembled from columnar pieces: HTAP engines with delta-main storage or columnar replicas, lakehouse table formats that add transactions to files on object storage, and time-series engines with chunked storage and Gorilla compression.</p>
+              <ol class="topics">
+                <li><details><summary><span>HTAP Engines: Delta-Main Storage and Columnar Replicas</span><small>30 min</small></summary><p>How hybrid engines serve transactions and analytics from one system, either with a write-optimised row-format delta merged periodically into a read-optimised columnar main or with a columnar replica fed from the transaction log, and why freshness, merge cost and resource isolation are the hard parts.</p></details></li>
+                <li><details><summary><span>Lakehouse Table Formats: Iceberg and Delta Lake</span><small>30 min</small></summary><p>How table formats turn a directory of immutable Parquet files on object storage into a transactional table: a metadata tree or transaction log lists each snapshot&#x27;s live files, commits swap a pointer atomically, readers get snapshot isolation and time travel, and small files and deletes need compaction.</p></details></li>
+                <li><details><summary><span>Time-Series Storage: Chunks and Gorilla Compression</span><small>30 min</small></summary><p>How time-series engines partition data into time chunks so retention drops whole files and queries touch only recent chunks, and how Gorilla compression stores timestamps as delta-of-delta and floats as XOR with the previous value, so regular samples shrink to under 2 bytes each.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-4" aria-labelledby="stage-4-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 4 · 16 topics</span>
+            <h2 id="stage-4-title">Query Execution</h2>
+            <p>Follows a physical plan to its result: how executors pull tuples, batches or compiled pipelines from access paths, how sorting, aggregation, window functions and joins spend memory and I/O, and how one query spreads across cores without stragglers or memory blow-ups dominating.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">4.1</span>Execution Models and Access Paths<small>4 topics</small></h3>
+              <p class="module-desc">The three execution models used in practice (volcano iterators, vectorised batches and compiled push pipelines) and the access paths at the leaves of a plan: sequential, index, bitmap and index-only scans.</p>
+              <ol class="topics">
+                <li><details><summary><span>The Volcano Iterator Model</span><small>35 min</small></summary><p>How each operator exposes open(), next() and close() and pulls one tuple at a time from its children, why that makes operators composable and pipelined, and why per-tuple virtual calls and poor cache locality cap throughput on in-memory data.</p></details></li>
+                <li><details><summary><span>Access Paths: Sequential, Index and Bitmap Scans</span><small>30 min</small></summary><p>How the executor reaches base data: a sequential scan reading every page in order, an index scan following row ids in key order with a random heap fetch for each, a bitmap scan that collects row ids, sorts them by page and fetches each page once, and an index-only scan that skips the heap.</p></details></li>
+                <li><details><summary><span>Vectorised Execution</span><small>35 min</small></summary><p>How operators that pass batches of around a thousand values per column amortise interpretation overhead, enable SIMD and keep working data in cache, why selection vectors avoid copying filtered rows, and why vectorisation pairs naturally with columnar storage.</p></details></li>
+                <li><details><summary><span>Push-Based Pipelines and Query Compilation</span><small>35 min</small></summary><p>How push-based engines drive tuples from a scan up through a pipeline until a breaker, how compiling each pipeline into one tight loop keeps values in registers, and the trade-off against vectorisation in compile latency, debuggability and adaptivity.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.2</span>Sorting, Aggregation and Windows<small>4 topics</small></h3>
+              <p class="module-desc">External merge sort and its pass arithmetic, top-N heaps and normalised sort keys, hash versus sort aggregation with spilling and partial aggregation, and the partition-sort-frame machinery behind window functions.</p>
+              <ol class="topics">
+                <li><details><summary><span>External Merge Sort</span><small>30 min</small></summary><p>How a sort larger than memory runs in two phases (generate sorted runs of about memory size, then merge up to B-1 runs at a time), why the number of passes is 1 + ceil(log_(B-1)(N/B)), and how double buffering overlaps I/O with merging.</p></details></li>
+                <li><details><summary><span>Top-N Sorts, Normalised Sort Keys and Abbreviated Keys</span><small>25 min</small></summary><p>Why ORDER BY ... LIMIT k needs only a bounded heap of k rows, how engines turn multi-column sort keys into one memcmp-comparable byte string, and how abbreviated keys compare a fixed-size prefix first and fall back to a full comparison only on ties.</p></details></li>
+                <li><details><summary><span>Hash Aggregation, Sort Aggregation and Spilling</span><small>30 min</small></summary><p>How GROUP BY runs either by sorting and aggregating adjacent groups or by building a hash table of group keys with running aggregates, how hash aggregation partitions and spills to disk when groups exceed memory, and why partial aggregation before a merge or shuffle cuts data volume.</p></details></li>
+                <li><details><summary><span>Executing Window Functions</span><small>25 min</small></summary><p>How the executor evaluates window functions: partition and sort rows by the PARTITION BY and ORDER BY keys, then slide a frame over each partition, using running aggregates for growing frames and removable aggregates or segment trees for sliding frames so cost does not become quadratic.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.3</span>Join Algorithms<small>5 topics</small></h3>
+              <p class="module-desc">The join algorithms whose memory needs and spilling decide most run times, cache-conscious radix-partitioned hash joins, semi- and anti-joins with their NULL traps, runtime filters pushed into scans, and worst-case optimal joins for cyclic queries.</p>
+              <ol class="topics">
+                <li><details><summary><span>Join Algorithms, Memory Limits and Spilling</span><small>40 min</small></summary><p>How nested-loop, index nested-loop, hash and sort-merge joins differ in I/O cost and memory need, how Grace hash join partitions both inputs to disk when the build side exceeds memory, and how work_mem-style limits cause external sorts and hash batches.</p></details></li>
+                <li><details><summary><span>Cache-Conscious Hash Joins: Radix Partitioning</span><small>30 min</small></summary><p>Why a hash join whose table exceeds the CPU cache pays a cache or TLB miss on nearly every probe, how radix partitioning splits both inputs in one or two passes so each partition&#x27;s table fits in cache, and the continuing debate over when non-partitioned joins are just as fast.</p></details></li>
+                <li><details><summary><span>Semi-Joins, Anti-Joins and NULL-Aware Execution</span><small>25 min</small></summary><p>How EXISTS and IN become semi-joins that emit each outer row at most once, how NOT EXISTS becomes an anti-join, and why NOT IN differs: a single NULL in the subquery makes the predicate unknown for every row, forcing a NULL-aware anti-join or blocking the rewrite.</p></details></li>
+                <li><details><summary><span>Runtime Join Filters and Sideways Information Passing</span><small>25 min</small></summary><p>How a hash join, once its table is built, pushes a Bloom filter or min-max range of the build keys down to the probe-side scan so rows that cannot match are dropped before they are decoded, shuffled or probed, and why this pays most in star joins over large fact tables.</p></details></li>
+                <li><details><summary><span>Worst-Case Optimal Joins</span><small>35 min</small></summary><p>Why every plan built from binary joins can produce intermediate results far larger than the output on cyclic queries such as triangle finding, how the AGM bound caps output size, and how worst-case optimal algorithms such as Leapfrog Triejoin join all relations one variable at a time to stay within it.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.4</span>Parallel Execution and Resource Control<small>3 topics</small></h3>
+              <p class="module-desc">Using many cores for one query through exchange operators and morsel-driven scheduling, and keeping concurrent queries inside memory with per-operator budgets, memory grants and admission control.</p>
+              <ol class="topics">
+                <li><details><summary><span>Intra-Query Parallelism and Exchange Operators</span><small>30 min</small></summary><p>How one query uses many cores through inter-operator pipelining and intra-operator parallelism over data partitions, with exchange operators that gather, repartition or broadcast tuple streams between worker groups so ordinary operators run unchanged in parallel.</p></details></li>
+                <li><details><summary><span>Morsel-Driven Scheduling</span><small>25 min</small></summary><p>How morsel-driven engines cut input into small chunks of about 100,000 rows that worker threads pull from a shared queue, so work balances itself across cores, NUMA locality is kept by preferring local morsels, and the degree of parallelism can change while a query runs.</p></details></li>
+                <li><details><summary><span>Query Memory Grants and Admission Control</span><small>25 min</small></summary><p>How engines budget memory per operator (work_mem in PostgreSQL, memory grants in SQL Server), why per-operator limits multiply across concurrent queries and parallel workers, and how admission control queues queries instead of letting them thrash or be killed by the OOM killer.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-5" aria-labelledby="stage-5-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 5 · 13 topics</span>
+            <h2 id="stage-5-title">Query Optimisation</h2>
+            <p>Explains how a declarative query becomes a physical plan: the rewrites applied before costing, the statistics and cardinality estimates that drive cost, bottom-up and top-down plan search with physical properties, and the production skills of reading plans, adapting at runtime and finding queries worth fixing.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">5.1</span>Parsing, Binding and Rewriting<small>4 topics</small></h3>
+              <p class="module-desc">The stages before costing: parse trees, name and type binding against the catalog, view expansion, rule-based rewrites such as predicate pushdown and join elimination, subquery decorrelation, and answering queries from materialised views.</p>
+              <ol class="topics">
+                <li><details><summary><span>From SQL Text to Plan: Parsing, Binding and Rewriting</span><small>25 min</small></summary><p>The stages before optimisation: the parser builds a syntax tree, the binder resolves names, types and permissions against the catalog, the rewriter expands views and rules, and only then does the planner see a logical algebra tree; prepared statements skip the repeated front-end work.</p></details></li>
+                <li><details><summary><span>Rule-Based Rewrites: Predicate Pushdown, Pruning and Simplification</span><small>30 min</small></summary><p>The rewrites applied without costing because they almost always help: pushing filters below joins and into scans, pruning unused columns, folding constants, simplifying predicates, removing redundant joins through unique and foreign keys, and inferring new predicates from equality classes.</p></details></li>
+                <li><details><summary><span>Subquery Decorrelation and Unnesting</span><small>35 min</small></summary><p>Why a correlated subquery evaluated naively reruns once per outer row, how optimisers rewrite it into a join, semi-join or join against a grouped derived table, and how general unnesting with dependent joins handles cases the classic rewrite rules cannot.</p></details></li>
+                <li><details><summary><span>Materialised Views, Query Rewrite and Incremental Maintenance</span><small>30 min</small></summary><p>How a materialised view stores a query&#x27;s result, how an optimiser answers a different query from it by view matching, and how incremental view maintenance applies deltas of inserted and deleted rows instead of recomputing, including why MIN and MAX under deletes are hard.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.2</span>Statistics and Cardinality Estimation<small>3 topics</small></h3>
+              <p class="module-desc">What a cost-based optimiser knows and assumes: cost constants and sampled statistics, why distinct-value counts are hard to estimate and how sketches help, and the independence assumptions that make cardinality estimates go wrong.</p>
+              <ol class="topics">
+                <li><details><summary><span>Cost Models and Table Statistics</span><small>35 min</small></summary><p>How an optimiser estimates plan cost from page I/O and per-tuple CPU constants, and the statistics it uses: row and page counts, null fraction, distinct-value counts, most-common-value lists and equi-depth histograms built by sampling during ANALYZE.</p></details></li>
+                <li><details><summary><span>Estimating Distinct Values: Sampling Limits and HyperLogLog</span><small>30 min</small></summary><p>Why the number of distinct values is the hardest statistic to estimate from a sample, how estimators such as Haas and Stokes&#x27; Duj1 extrapolate from values seen once, and how HyperLogLog counts distinct values over a full scan in a few KB with about 1.04/sqrt(m) relative error.</p></details></li>
+                <li><details><summary><span>Cardinality Estimation and Correlated Predicates</span><small>35 min</small></summary><p>Why optimisers multiply selectivities as if predicates were independent and assume join keys overlap uniformly, how errors compound through multi-way joins, and the fixes: multi-column statistics, sampling and adaptive or runtime re-optimisation.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.3</span>Plan Search<small>3 topics</small></h3>
+              <p class="module-desc">How the optimiser explores join orders and operator choices: System R dynamic programming, Cascades-style top-down search over a memo, and the physical properties and enforcers that let a locally costlier plan win.</p>
+              <ol class="topics">
+                <li><details><summary><span>Join Ordering with Dynamic Programming</span><small>40 min</small></summary><p>Why the number of join orders grows factorially, how System R&#x27;s bottom-up dynamic programming keeps the cheapest plan per subset of relations plus plans with useful sort orders, why left-deep trees were the classic restriction, and when optimisers fall back to greedy or genetic search.</p></details></li>
+                <li><details><summary><span>Top-Down Optimisation: Volcano/Cascades and the Memo</span><small>40 min</small></summary><p>How Cascades-style optimisers search top down with a memo of groups of logically equivalent expressions, apply transformation rules (join commutativity and associativity) and implementation rules (join to hash join), and prune with cost bounds rather than enumerating every subset bottom up.</p></details></li>
+                <li><details><summary><span>Physical Properties, Interesting Orders and Enforcers</span><small>30 min</small></summary><p>How an optimiser tracks required and delivered physical properties such as sort order and data distribution, why a locally costlier plan can win because its order lets a later merge join or ORDER BY skip a sort, and how enforcers such as sort and exchange are inserted when a child cannot deliver a property.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.4</span>Plans in Production<small>3 topics</small></h3>
+              <p class="module-desc">Practical plan work: reading EXPLAIN ANALYZE to explain a regression, adaptive execution that corrects plans mid-flight, and workload statistics and wait events that show which queries and subsystems deserve attention.</p>
+              <ol class="topics">
+                <li><details><summary><span>Reading Plans and Diagnosing Plan Regressions</span><small>40 min</small></summary><p>How to read EXPLAIN ANALYZE by comparing estimated and actual rows per node to find where estimates diverge, and the common causes of sudden regressions: stale statistics, parameter-sensitive plans, generic prepared-statement plans and data skew crossing a cost threshold.</p></details></li>
+                <li><details><summary><span>Adaptive Query Execution</span><small>30 min</small></summary><p>How engines correct plans while they run: switching join strategy when the build side turns out small, re-optimising after a stage materialises with real row counts, splitting skewed partitions and coalescing tiny ones, and why OLTP engines rarely adapt within a query.</p></details></li>
+                <li><details><summary><span>Workload Observability: pg_stat_statements, Wait Events and Plan History</span><small>25 min</small></summary><p>How to find which queries cost the most in aggregate rather than which are slowest once, using normalised statement statistics, wait-event sampling that shows whether time goes to CPU, I/O, locks or the log, and plan history that reveals when a query&#x27;s plan changed.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-6" aria-labelledby="stage-6-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 6 · 17 topics</span>
+            <h2 id="stage-6-title">Transactions and Concurrency Control</h2>
+            <p>Turns isolation from definitions into mechanisms: serializability and recoverability theory, the anomalies each vendor&#x27;s levels allow, two-phase locking with lock managers and deadlocks, timestamp and optimistic protocols, and the multiversion designs that PostgreSQL and InnoDB ship.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">6.1</span>Serializability and Isolation Anomalies<small>4 topics</small></h3>
+              <p class="module-desc">Schedules and their conflict, view and recoverability classes, the concrete anomalies isolation levels permit, the gap between ANSI names and vendor behaviour, snapshot isolation&#x27;s write skew, and how serializable snapshot isolation closes it.</p>
+              <ol class="topics">
+                <li><details><summary><span>Schedules, Recoverability and Serializability Classes</span><small>30 min</small></summary><p>What a schedule is, why conflict serializability (an acyclic precedence graph) is a sufficient test engines can enforce, why view serializability is broader but NP-complete to check, and the separate recoverability ladder of recoverable, cascadeless and strict schedules with the aborts each prevents.</p></details></li>
+                <li><details><summary><span>Isolation Anomalies and What Vendors Mean by Each Level</span><small>40 min</small></summary><p>The anomalies that matter (dirty write, dirty read, lost update, non-repeatable read, read skew, phantom, write skew), which levels forbid each in the Berenson et al. critique of ANSI SQL, and why the ANSI definitions are loose enough that one level name means different things per vendor.</p></details></li>
+                <li><details><summary><span>Snapshot Isolation and Write Skew</span><small>35 min</small></summary><p>How snapshot isolation gives each transaction a consistent snapshot and aborts on write-write conflicts (first committer or first updater wins), and why two transactions that read overlapping data but write different rows can still break an invariant: write skew.</p></details></li>
+                <li><details><summary><span>Serializable Snapshot Isolation</span><small>40 min</small></summary><p>How SSI tracks read-write antidependencies with non-blocking SIREAD locks and aborts when it sees a dangerous structure (two consecutive rw-edges through a pivot transaction), why it aborts some transactions that were actually safe, and how lock granularity drives that false-positive rate.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.2</span>Lock Managers and Deadlocks<small>5 topics</small></h3>
+              <p class="module-desc">Pessimistic concurrency control as engines implement it: latches versus locks and two-phase locking, lock-manager data structures and intention modes, next-key locks against phantoms, deadlock handling, and the hot-row and queue patterns where locking caps throughput.</p>
+              <ol class="topics">
+                <li><details><summary><span>Locks vs Latches and Two-Phase Locking</span><small>35 min</small></summary><p>The difference between latches (short physical mutexes guarding in-memory structures) and locks (logical, held per transaction, visible to the deadlock detector), how two-phase locking guarantees conflict serializability, and why strict 2PL holds exclusive locks until commit to avoid cascading aborts.</p></details></li>
+                <li><details><summary><span>Lock Managers and Intention Locks</span><small>30 min</small></summary><p>How a lock manager keeps a hash table of lock heads with granted and waiting queues, the compatibility matrix for IS, IX, S, SIX and X, why intention locks let a table-level request avoid scanning row locks, and when lock escalation trades concurrency for memory.</p></details></li>
+                <li><details><summary><span>Gap Locks, Next-Key Locks and Phantoms</span><small>35 min</small></summary><p>Why locking existing rows cannot stop phantom inserts, how predicate locks solve it in theory, and how InnoDB approximates them with next-key locks (a record plus the gap before it) on index ranges under REPEATABLE READ, including why a missing index widens the lock to the whole table.</p></details></li>
+                <li><details><summary><span>Deadlock Detection and Victim Selection</span><small>30 min</small></summary><p>How a lock manager builds a waits-for graph and searches it for cycles on each wait or periodically, why timeouts are a cheaper but blunter alternative, how victims are chosen (least work done, youngest), and how wait-die and wound-wait prevent deadlock with timestamps.</p></details></li>
+                <li><details><summary><span>Hot Rows, Queue Tables and SKIP LOCKED</span><small>25 min</small></summary><p>Why a single frequently updated row (a counter, an inventory level, a queue head) serialises every transaction that touches it, how SELECT ... FOR UPDATE SKIP LOCKED lets workers claim different queue rows, and how sharded counters or batched updates spread contention.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.3</span>Timestamp Ordering and Optimistic Protocols<small>3 topics</small></h3>
+              <p class="module-desc">Concurrency control that aborts instead of waiting: basic timestamp ordering and the Thomas write rule, optimistic validation at commit, and Silo&#x27;s epoch-based design that removes the global timestamp bottleneck on many cores.</p>
+              <ol class="topics">
+                <li><details><summary><span>Timestamp Ordering and the Thomas Write Rule</span><small>30 min</small></summary><p>How basic timestamp ordering gives each transaction a start timestamp and each item read and write timestamps, aborting any operation that arrives too late for the timestamp order, how the Thomas write rule ignores obsolete writes, and why T/O suffers restarts and needs extra work for recoverability.</p></details></li>
+                <li><details><summary><span>Optimistic Concurrency Control</span><small>30 min</small></summary><p>How OCC lets transactions read and buffer writes privately, then validates at commit that nothing they read was overwritten by a concurrent committer using backward or forward validation, and why it shines at low contention but collapses into wasted work when conflicts are common.</p></details></li>
+                <li><details><summary><span>Silo and Epoch-Based Commit</span><small>30 min</small></summary><p>How Silo makes OCC scale on multicore machines without a shared timestamp counter: commit ids come from per-thread state plus a periodically advanced global epoch, validation locks the write set and rechecks read-set versions, and durability is logged in groups per epoch.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.4</span>MVCC Design and Implementations<small>5 topics</small></h3>
+              <p class="module-desc">The multiversion design space and two deployed points in it: visibility rules over transaction ids, version storage and garbage-collection choices, PostgreSQL&#x27;s append-only heap with HOT and VACUUM, InnoDB&#x27;s undo chains and purge, and what long transactions do to both.</p>
+              <ol class="topics">
+                <li><details><summary><span>MVCC Snapshots and Visibility Rules</span><small>35 min</small></summary><p>How an MVCC engine tags row versions with creating and deleting transaction ids, how a snapshot (xmin, xmax and an in-progress list) decides which version a reader sees, and why readers never block writers while concurrent writers to one row still conflict.</p></details></li>
+                <li><details><summary><span>The MVCC Design Space: Version Storage, Ordering and Garbage Collection</span><small>30 min</small></summary><p>The choices every MVCC engine makes: append-only versions in the main table versus time-travel tables versus delta (undo) records, oldest-to-newest versus newest-to-oldest chains, tuple-level versus epoch-based garbage collection, and whether indexes point at physical versions or logical row ids.</p></details></li>
+                <li><details><summary><span>PostgreSQL MVCC: Heap Versions, HOT and VACUUM</span><small>40 min</small></summary><p>Why PostgreSQL writes a new heap tuple for every UPDATE and leaves the old one dead in place, how HOT updates chain versions within one page to skip index updates when no indexed column changes, and how VACUUM and autovacuum reclaim dead tuples and maintain the visibility map.</p></details></li>
+                <li><details><summary><span>InnoDB MVCC: In-Place Updates, Undo Logs and Purge</span><small>35 min</small></summary><p>How InnoDB updates the clustered record in place and keeps the prior version in an undo log reached by a roll pointer, how a consistent read walks that chain back to the version its read view permits, and how purge discards undo once no read view needs it.</p></details></li>
+                <li><details><summary><span>Long Transactions, Bloat and XID Wraparound</span><small>30 min</small></summary><p>Why the oldest open snapshot pins every newer version in both engines, why PostgreSQL&#x27;s 32-bit transaction ids force anti-wraparound VACUUM to freeze old tuples before about 2 billion transactions pass, and what the server does if freezing cannot keep up.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-7" aria-labelledby="stage-7-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 7 · 13 topics</span>
+            <h2 id="stage-7-title">Logging, Recovery and Durable Operations</h2>
+            <p>Explains what a commit promises and how the engine keeps that promise across power loss: the write-ahead rule and its copy-on-write alternative, log buffering and fsync, ARIES and lighter in-memory recovery schemes, and the practice of backups, point-in-time recovery, durability testing and online schema change.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">7.1</span>Write-Ahead Logging<small>5 topics</small></h3>
+              <p class="module-desc">The rules and mechanics that make commits durable without flushing data pages: the WAL protocol and steal/no-force, scalable log-buffer insertion, fsync and group commit, torn-page protection, and shadow paging as the copy-on-write alternative.</p>
+              <ol class="topics">
+                <li><details><summary><span>The WAL Rule and Steal/No-Force Buffering</span><small>30 min</small></summary><p>Why the write-ahead rule (a log record is durable before the page it describes, and the commit record is durable before commit is acknowledged) lets the buffer pool steal (flush uncommitted pages) and not force (skip flushing at commit), and why that pairing requires both undo and redo.</p></details></li>
+                <li><details><summary><span>The Log Buffer and Scalable WAL Insertion</span><small>30 min</small></summary><p>How transactions copy log records into a shared in-memory log buffer, why one mutex around reserving log space becomes a bottleneck on many cores, and how engines reserve space with an atomic counter, copy records in parallel and flush only up to the highest contiguous completed position.</p></details></li>
+                <li><details><summary><span>fsync, Group Commit and Commit Latency</span><small>35 min</small></summary><p>Why each durable commit costs at least one fsync of the log, how group commit flushes many transactions&#x27; commit records together to multiply throughput, and how synchronous_commit = off or innodb_flush_log_at_trx_commit = 2 trade a bounded window of lost commits for latency.</p></details></li>
+                <li><details><summary><span>Torn Pages, Full-Page Writes and the Doublewrite Buffer</span><small>30 min</small></summary><p>Why an 8 KB or 16 KB page written as several 4 KB device sectors can be half-written on power loss, why replaying a page-level log record cannot repair a torn page, and the two standard fixes: PostgreSQL&#x27;s full-page images after each checkpoint and InnoDB&#x27;s doublewrite buffer.</p></details></li>
+                <li><details><summary><span>Shadow Paging and Copy-on-Write Commit</span><small>30 min</small></summary><p>The main alternative to WAL: never overwrite a live page, write changed pages to new locations and commit by atomically switching a root pointer, so recovery is trivial but every update copies the path to the root, scatters data and needs garbage collection of old pages.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.2</span>Crash Recovery<small>5 topics</small></h3>
+              <p class="module-desc">ARIES as used by DB2, SQL Server and much of InnoDB (LSNs and pageLSN, fuzzy checkpoints, analysis, redo and undo passes, compensation records) and the command-logging plus snapshot scheme that in-memory engines use instead.</p>
+              <ol class="topics">
+                <li><details><summary><span>LSNs, pageLSN and Log Record Types</span><small>30 min</small></summary><p>How every log record gets a monotonically increasing log sequence number, why each page stores the LSN of the last change applied to it so redo can skip work already on disk, and the difference between physical, logical and physiological (page-addressed, logical within the page) records.</p></details></li>
+                <li><details><summary><span>Fuzzy Checkpoints</span><small>30 min</small></summary><p>Why halting writes to flush every dirty page (a sharp checkpoint) is unacceptable, how a fuzzy checkpoint records the dirty page table with each page&#x27;s recLSN and the active transaction table while work continues, and how the minimum recLSN bounds both recovery time and log recycling.</p></details></li>
+                <li><details><summary><span>ARIES Analysis, Redo and Undo Passes</span><small>45 min</small></summary><p>How ARIES recovers in three passes: analysis rebuilds the dirty page and transaction tables from the last checkpoint, redo repeats history for every transaction including losers from the minimum recLSN, and undo rolls back losers in reverse LSN order along prevLSN chains.</p></details></li>
+                <li><details><summary><span>Compensation Log Records and Crashes During Recovery</span><small>30 min</small></summary><p>Why every undo step is logged as a compensation log record carrying an undoNextLSN, so a crash in the middle of undo never reverses the same change twice and recovery always makes forward progress, and how the same mechanism serves ordinary transaction rollback.</p></details></li>
+                <li><details><summary><span>Recovery Without ARIES: Command Logging and Snapshots</span><small>25 min</small></summary><p>How in-memory engines avoid page-oriented logging: they log only redo for committed transactions, or just each stored-procedure call and its parameters, take periodic consistent snapshots, and recover by loading a snapshot and replaying, at the cost of longer recovery and strictly deterministic execution.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.3</span>Backups, Durability Testing and Schema Change<small>3 topics</small></h3>
+              <p class="module-desc">Operating durable engines: physical base backups with WAL archiving for point-in-time recovery, file-system crash semantics and how engines test them, and changing schemas without stalling traffic on DDL locks.</p>
+              <ol class="topics">
+                <li><details><summary><span>Physical Backups, WAL Archiving and Point-in-Time Recovery</span><small>30 min</small></summary><p>How an online physical backup copies data files while writes continue and becomes consistent by replaying the WAL generated during the copy, how continuous WAL archiving allows restoring to any moment, and how logical dumps differ in speed, size and what they preserve.</p></details></li>
+                <li><details><summary><span>Crash Consistency of Files and How Engines Test Durability</span><small>30 min</small></summary><p>What file systems actually guarantee after power loss (a rename is durable only once its directory is fsynced, appends can persist out of order, a failed fsync can drop dirty pages) and how engines test durability with crash-point injection, power-cut rigs and deterministic simulation.</p></details></li>
+                <li><details><summary><span>Online Schema Changes and DDL Locking</span><small>30 min</small></summary><p>Why DDL needs a strong metadata lock that queues behind long queries and in turn blocks every new query, which changes are metadata-only (instant ADD COLUMN) and which rewrite the table, and how shadow-table tools copy data and swap tables to avoid long locks.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-8" aria-labelledby="stage-8-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 8 · 20 topics</span>
+            <h2 id="stage-8-title">Replication and Distributed Databases</h2>
+            <p>Extends the single-node engine across machines: shared-nothing and disaggregated architectures, leader-based and leaderless replication, partitioning and rebalancing, distributed joins and atomic commit, and storage built on consensus logs as distributed SQL systems do.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">8.1</span>Distributed Architectures<small>3 topics</small></h3>
+              <p class="module-desc">How engines scale past one machine: shared-memory, shared-disk and shared-nothing designs, Aurora&#x27;s log-shipping storage layer, and cloud warehouses that keep columnar data in object storage behind elastic compute.</p>
+              <ol class="topics">
+                <li><details><summary><span>Shared-Nothing, Shared-Disk and Shared-Memory Architectures</span><small>25 min</small></summary><p>The three ways to scale an engine beyond one CPU: shared-memory on one large box, shared-disk where every node reads the same storage and must coordinate page ownership and cache coherence, and shared-nothing where each node owns a partition, plus why cloud object storage revived shared-disk designs.</p></details></li>
+                <li><details><summary><span>The Log Is the Database: Aurora and Disaggregated Storage</span><small>30 min</small></summary><p>How Aurora sends only redo records from the database instance to a shared storage fleet that materialises pages itself, why that removes checkpoints, full-page writes and data-page network traffic from the instance, and how a 4-of-6 write quorum across three zones keeps storage available.</p></details></li>
+                <li><details><summary><span>Separating Compute and Storage: Cloud Data Warehouses</span><small>25 min</small></summary><p>How cloud warehouses keep table data as immutable columnar micro-partitions in object storage, run queries on elastic compute clusters with local SSD caches, keep metadata in a separate transactional service, and why this makes scaling and isolation easy but moves latency into cache misses.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.2</span>Leader-Based Replication<small>4 topics</small></h3>
+              <p class="module-desc">Physical versus logical replication, the commit acknowledgement modes that set data-loss exposure, the lag and read-consistency problems replicas introduce, and failover without split brain.</p>
+              <ol class="topics">
+                <li><details><summary><span>Physical vs Logical Replication</span><small>35 min</small></summary><p>How physical replication ships WAL or redo bytes so replicas are block-identical copies tied to one major version, how logical replication decodes the log into row changes that can be filtered, cross versions and feed other systems, and what each costs.</p></details></li>
+                <li><details><summary><span>Synchronous, Semi-Synchronous and Asynchronous Commit</span><small>30 min</small></summary><p>When a primary acknowledges a commit relative to a replica receiving, flushing or applying it, how that sets the recovery point after failover, and why synchronous replication turns any replica slowdown or partition into commit latency or unavailability.</p></details></li>
+                <li><details><summary><span>Replication Lag, Read-Your-Writes and Standby Conflicts</span><small>35 min</small></summary><p>What makes replicas fall behind (serial apply, large transactions, I/O), the anomalies clients see when reads go to a lagging replica, LSN- or GTID-based waits for read-your-writes, and why hot-standby queries get cancelled when replay must remove rows they can still see.</p></details></li>
+                <li><details><summary><span>Failover, Timelines and Split Brain</span><small>35 min</small></summary><p>How automated failover detects a dead primary, promotes the most up-to-date replica and fences the old one, why without fencing two primaries accept writes, and how PostgreSQL timelines or MySQL GTID sets show which writes diverged and need reconciling.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.3</span>Leaderless and Multi-Leader Replication<small>3 topics</small></h3>
+              <p class="module-desc">Replication without a single primary: Dynamo-style quorums and their limits, background convergence through hinted handoff, Merkle-tree repair and gossip, and conflict resolution with last-write-wins, version vectors and CRDTs.</p>
+              <ol class="topics">
+                <li><details><summary><span>Leaderless Replication and Tunable Quorums</span><small>30 min</small></summary><p>How Dynamo-style stores let any replica accept writes, why R + W &gt; N makes read and write sets overlap, why overlap alone does not give linearisability (sloppy quorums, concurrent writes, partially failed writes), and how read repair fixes stale replicas when keys are read.</p></details></li>
+                <li><details><summary><span>Anti-Entropy: Hinted Handoff, Merkle Trees and Gossip</span><small>30 min</small></summary><p>How leaderless systems converge in the background: hinted handoff stores writes for a down replica and replays them later, Merkle trees let two replicas find differing key ranges by exchanging hashes top down, and gossip spreads membership and failure suspicion.</p></details></li>
+                <li><details><summary><span>Multi-Leader Replication and Conflict Resolution</span><small>30 min</small></summary><p>Why accepting writes in several regions forces conflict handling: last-write-wins silently discards data, version vectors detect concurrency without resolving it, and CRDTs such as counters and observed-remove sets merge deterministically, each with different guarantees.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.4</span>Partitioning, Distributed Joins and Atomic Commit<small>5 topics</small></h3>
+              <p class="module-desc">Splitting data across nodes: range versus hash partitioning, consistent hashing and rebalancing, local or global secondary indexes, broadcast and shuffle joins, and two-phase commit with its blocking failure mode.</p>
+              <ol class="topics">
+                <li><details><summary><span>Range vs Hash Partitioning</span><small>35 min</small></summary><p>How range partitioning keeps keys ordered for scans but sends monotonically increasing keys to one hot partition, how hash partitioning spreads load but scatters range queries, and how load-based splitting, pre-splitting and compound keys handle skew.</p></details></li>
+                <li><details><summary><span>Consistent Hashing, Virtual Nodes and Rebalancing</span><small>25 min</small></summary><p>Why hash mod N remaps almost every key when N changes, how consistent hashing on a ring moves only about 1/N of keys, why virtual nodes even out load and spread recovery work, and how fixed-partition schemes move whole partitions between nodes instead.</p></details></li>
+                <li><details><summary><span>Local vs Global Secondary Indexes</span><small>25 min</small></summary><p>Why a secondary index on a partitioned table is either local (each partition indexes its own rows, so lookups fan out to every partition) or global (partitioned by the indexed value, so each write touches another partition and the index lags or needs a distributed transaction).</p></details></li>
+                <li><details><summary><span>Distributed Query Execution: Broadcast, Shuffle and Co-located Joins</span><small>30 min</small></summary><p>How a distributed engine joins across nodes: co-located joins when both tables are partitioned on the join key, broadcast joins that copy a small table to every node, and shuffle joins that repartition both sides over the network, plus why skewed keys overload one node.</p></details></li>
+                <li><details><summary><span>Two-Phase Commit and Its Failure Modes</span><small>35 min</small></summary><p>How 2PC makes a transaction atomic across partitions with a prepare phase in which participants force-log a promise and a commit phase, why a participant that voted yes is stuck if the coordinator fails, and how presumed abort and a replicated coordinator reduce the cost.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.5</span>Consensus-Based Databases<small>5 topics</small></h3>
+              <p class="module-desc">How distributed SQL systems put a consensus log under every shard: Raft replication and quorum arithmetic, multi-Raft range management, Spanner&#x27;s clock-based external consistency, Percolator-style transactions, and Calvin&#x27;s deterministic ordering that avoids commit votes.</p>
+              <ol class="topics">
+                <li><details><summary><span>Raft as a Replicated Log for a Database</span><small>35 min</small></summary><p>How a consensus log makes a single-node engine fault-tolerant: an entry commits once a majority persists it, the leader applies committed entries to its state machine, and the quorum size sets how many failures are tolerated and makes commit latency track the median replica.</p></details></li>
+                <li><details><summary><span>Multi-Raft: Ranges, Leases and Rebalancing</span><small>35 min</small></summary><p>Why distributed SQL systems split the key space into many small ranges, each its own Raft group, how leaseholders serve reads without a quorum round, how ranges split and move under size or load, and the overhead of running thousands of groups per node.</p></details></li>
+                <li><details><summary><span>Spanner: TrueTime and Commit Wait</span><small>35 min</small></summary><p>How Spanner picks commit timestamps from TrueTime intervals backed by GPS and atomic clocks, waits out the uncertainty before a commit becomes visible so timestamp order matches real-time order, and how that enables lock-free snapshot reads at any past timestamp.</p></details></li>
+                <li><details><summary><span>Percolator-Style Distributed Transactions</span><small>40 min</small></summary><p>How Percolator builds snapshot-isolation transactions over a sharded key-value store using a timestamp oracle, a primary lock that serves as the commit point and secondary locks resolved lazily, and how TiDB and CockroachDB&#x27;s parallel commits reduce 2PC latency.</p></details></li>
+                <li><details><summary><span>Deterministic Databases: Calvin</span><small>35 min</small></summary><p>How Calvin avoids two-phase commit by first agreeing on the order of transaction inputs, replicating that input log with consensus, and having every partition execute transactions deterministically in that order, so no commit vote is needed but read and write sets must be known up front.</p></details></li>
+              </ol>
+            </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" style="border-top:2px solid var(--line)">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand"><img src="../assets/logo.svg" alt="" width="28" height="28"/>Agentic Learning Studio</div>
+      <p style="margin-top:10px">MIT licensed. Local-first. No telemetry.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#install">Install</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/issues" target="_blank" rel="noopener">Report an issue</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

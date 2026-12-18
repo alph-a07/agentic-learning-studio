@@ -16,7 +16,7 @@ Software engineers, systems architects, students, and technical learners studyin
 Conventional AI chat interfaces suffer from context amnesia across sessions and model switches, flatten every topic into generic walls of Markdown, and let learners skim past prerequisite gaps without working through concrete mechanics or failure modes.
 
 ## Mechanism & Solution
-**Agentic Learning Studio (`als`) v5.0** turns an AI coding agent into a persistent, repo-native learning workbench backed by `.learning-studio/` (with automatic fallback discovery for legacy `.system-design/` workspaces).
+**Agentic Learning Studio (`als`) v5.1** turns an AI coding agent into a persistent, repo-native learning workbench backed by `.learning-studio/` (with automatic fallback discovery for legacy `.system-design/` workspaces).
 
 The control plane cleanly separates cognitive tutoring from mechanical state tooling:
 - **4 Agentic Chat Commands**:

@@ -1,37 +1,64 @@
 {
   "courseTitle": "Data Structures & Algorithms",
   "domainPack": "dsa",
-  "summary": "Complexity, core data structures, graphs, greedy and dynamic programming, at exam and interview level.",
+  "summary": "Data structures, then CLRS-style algorithm design and analysis from arrays to NP-completeness, at exam and interview level.",
   "category": "cs-fundamentals",
   "level": "intermediate",
   "audience": "CS undergraduates preparing for DSA exams, placements and coding interviews, and self-taught engineers filling the gap",
   "outcomes": [
-    "Derive the time and space complexity of iterative and recursive code, including recurrences and amortized bounds",
+    "Derive the time and space complexity of iterative and recursive code, including recurrences, amortized and expected bounds",
+    "Implement and hand-trace the standard linear, hash, tree, heap and graph structures, including B-trees and range-query trees",
     "Choose a data structure or algorithm from the problem constraints and justify it against the alternatives",
-    "Implement and hand-trace the standard sorting, searching, hashing, tree, heap and graph algorithms",
-    "Formulate greedy and dynamic-programming solutions and prove or refute them with exchange arguments and counterexamples",
-    "Recognise the common interview patterns: two pointers, sliding window, monotonic stack, binary search on the answer and backtracking",
-    "Explain P, NP and NP-completeness and use a reduction to argue that a problem is unlikely to have a fast exact algorithm"
+    "Formulate greedy, divide-and-conquer and dynamic-programming solutions and prove or refute them with invariants, exchange arguments and counterexamples",
+    "Apply flow, string, number-theoretic and geometric algorithms and recognise the common interview patterns built on them",
+    "Prove NP-completeness by reduction and respond to hardness with exact exponential methods or approximation algorithms with proven ratios"
   ],
   "prerequisites": [
     "Comfortable programming in one language (Python, Java, C++ or C): loops, functions, arrays and basic recursion",
     "School algebra: logarithms, exponents and summing a geometric series",
-    "Basic discrete mathematics: sets, functions and proof by induction"
+    "Basic discrete mathematics: sets, functions and proof by induction",
+    "Elementary probability: events, independence and expected value"
   ],
-  "syllabusAlignment": "Maps to a university Data Structures course followed by Design and Analysis of Algorithms: CLRS 3rd ed. chapters 2-4, 6-8, 10-13, 15-17, 21-25, 32 and 34, and Sedgewick & Wayne's Algorithms 4th ed. chapters 1-5. Covers the GATE CS 'Programming and Data Structures' and 'Algorithms' syllabus (P/NP goes beyond current GATE scope) plus the standard coding-interview pattern canon (LeetCode-style problems cited per topic).",
-  "totalEstimatedMinutes": 2235,
+  "syllabusAlignment": "Maps to a university Data Structures course followed by Design and Analysis of Algorithms at undergraduate depth: CLRS 3rd ed. chapters 2-18, 21-26 and 30-35, with Fibonacci heaps (ch. 19) in passing and van Emde Boas trees, multithreading, matrix operations and linear programming (ch. 20, 27-29) omitted, plus Sedgewick & Wayne's Algorithms 4th ed. chapters 1-6. Covers the GATE CS 'Programming and Data Structures' and 'Algorithms' syllabus in full (flow, FFT, geometry, NP-completeness and approximation go beyond it) and the standard coding-interview pattern canon, with LeetCode problems cited per topic.",
+  "totalEstimatedMinutes": 4585,
   "tiers": [
     {
       "tierNumber": 1,
       "title": "Analysing Algorithms",
-      "description": "Builds the vocabulary every later topic is judged in: asymptotic bounds, input-dependent running time, recurrences and amortized cost, so each algorithm in the course arrives with a provable complexity.",
+      "description": "Builds the tools every later topic is judged with: loop-invariant correctness proofs, step counting and asymptotic bounds, recurrences from recursive code, and amortized and expected-cost analysis.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "1.1",
-          "title": "Asymptotic Analysis and Constraint Budgets",
-          "description": "Defines O, Θ and Ω precisely, separates best, worst and average case, and turns stated input limits into the complexity class a solution has to hit.",
+          "title": "Correctness, Step Counting and Growth Rates",
+          "description": "Proves loops correct with invariants, counts the steps of nested loops with summations, defines O, Θ and Ω, and turns input-size and memory limits into the complexity a solution has to hit.",
           "topics": [
+            {
+              "topicId": "topic.1.1.loop-invariants-correctness",
+              "title": "Loop Invariants and Proving Correctness",
+              "understandSpec": "Stating a loop invariant and proving it in three parts (initialization, maintenance, termination) as CLRS does for insertion sort, combining the invariant with the exit condition to get the postcondition, and separating that partial-correctness argument from a termination proof based on a decreasing variant.",
+              "signOffGate": "Write the invariant for insertion sort's outer loop and prove its three parts; then state an invariant for a loop that finds an array's maximum, and use a decreasing variant to show that Euclid's gcd loop always terminates.",
+              "misconception": "Testing on many inputs is as good as a correctness proof. Tests sample a few inputs; an invariant argument covers every input, and the off-by-one boundary bugs that sampled tests miss are exactly what the maintenance step exposes.",
+              "realWorldExample": "CLRS opens with the insertion-sort invariant and DAA exams ask for invariants directly; verification languages such as Dafny and Frama-C make programmers state loop invariants so a prover can check them, and AWS has used Dafny to verify its authorization logic.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": []
+            },
+            {
+              "topicId": "topic.1.1.counting-loops-summations",
+              "title": "Counting Steps in Loops with Summations",
+              "understandSpec": "Turning nested loops into sums and evaluating them: arithmetic series for dependent loops (Σi = n(n+1)/2), geometric series for doubling loops, the harmonic series H_n ≈ ln n behind inner loops that step by the outer index, and why an i *= 2 loop inside a loop to n costs n log n, not n².",
+              "signOffGate": "Compute exactly how often the innermost statement runs for: for i in 1..n, for j in i..n; for i = 1; i < n; i *= 2; and for i in 1..n, for j = i; j <= n; j += i. Give each as a Θ bound and show the sum you evaluated.",
+              "misconception": "Two nested loops always mean O(n²). The cost depends on how the inner bound and step change with the outer index: a doubling inner loop gives n log n, and an inner loop stepping by i sums to n·H_n, also Θ(n log n).",
+              "realWorldExample": "GATE CS sets a 'how many times does this statement execute' question on nested C loops nearly every year; the sieve of Eratosthenes' n log log n bound comes from the same kind of harmonic-style sum taken over primes.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.1.loop-invariants-correctness"
+              ]
+            },
             {
               "topicId": "topic.1.1.asymptotic-notation",
               "title": "Big-O, Big-Θ and Big-Ω",
@@ -42,7 +69,9 @@
               "estimatedMinutes": 30,
               "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
-              "prerequisiteTopicIds": []
+              "prerequisiteTopicIds": [
+                "topic.1.1.counting-loops-summations"
+              ]
             },
             {
               "topicId": "topic.1.1.best-worst-average-case",
@@ -54,6 +83,20 @@
               "estimatedMinutes": 25,
               "epistemicType": "formal-math",
               "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.1.asymptotic-notation"
+              ]
+            },
+            {
+              "topicId": "topic.1.1.space-complexity",
+              "title": "Space Complexity: Auxiliary Memory and Recursion Depth",
+              "understandSpec": "Separating input space from auxiliary space, counting the stack frames a recursion holds at its deepest point, why in-place quicksort still needs O(log n) stack when it recurses on the smaller side first, memory limits as hard as time limits, and time-space trade-offs such as memo tables and lookup arrays.",
+              "signOffGate": "Give the auxiliary space of merge sort, heapsort, recursive and iterative binary search, and quicksort that recurses on the smaller side; then decide whether an int array of 10^9 entries or a 5000×5000 table of 64-bit values fits in 256 MB.",
+              "misconception": "An algorithm that allocates no arrays uses O(1) space. Every active recursive call holds a stack frame, so recursive DFS on a path-shaped tree of n nodes needs O(n) memory even though no explicit data structure is created.",
+              "realWorldExample": "Codeforces and most judges enforce 256 MB limits, and Python solutions that recurse 10^5 deep crash without raising the limit; MISRA C, used in automotive firmware, forbids recursion precisely because its stack use is hard to bound.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
                 "topic.1.1.asymptotic-notation"
               ]
@@ -79,8 +122,8 @@
         {
           "clusterNumber": 2,
           "code": "1.2",
-          "title": "Recurrences and Amortized Cost",
-          "description": "Solves the recurrences produced by recursive code with recursion trees, substitution and the Master theorem, and analyses operation sequences whose individual costs vary, such as dynamic-array growth.",
+          "title": "Solving Recurrences",
+          "description": "Solves the recurrences produced by recursive code with recursion trees, substitution proofs and the Master theorem, and handles square-root and uneven-split recurrences the theorem does not cover.",
           "topics": [
             {
               "topicId": "topic.1.2.recurrences-recursion-trees",
@@ -94,6 +137,20 @@
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
                 "topic.1.1.asymptotic-notation"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.substitution-method",
+              "title": "Substitution Proofs: Constants, Pitfalls and Strengthening",
+              "understandSpec": "Guessing a bound and proving it by strong induction with explicit constants, why the hypothesis must be the exact inequality (T(n) ≤ cn, not T(n) = O(n)), strengthening the guess by subtracting a lower-order term when the induction almost closes, and handling floors and base cases.",
+              "signOffGate": "Prove T(n) = 2T(⌊n/2⌋) + n is O(n log n) by substitution with an explicit c; show why a 'proof' that T(n) = 2T(n/2) + n is O(n) breaks; then prove T(n) = 2T(n/2) + 1 is O(n) by strengthening the hypothesis to T(n) ≤ cn − d.",
+              "misconception": "If each induction step yields T(n) ≤ cn + n, then T(n) = O(n) has been shown. The constant must not grow: cn + n is not at most cn, so the step fails; O-notation hides exactly the growth the induction has to control.",
+              "realWorldExample": "CLRS section 4.3 works through this exact trap and the subtract-a-lower-order-term fix; DAA exams ask for substitution proofs, and GATE answer options often include the tempting wrong bound that a sloppy induction produces.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "none-calm-reader",
+              "prerequisiteTopicIds": [
+                "topic.1.2.recurrences-recursion-trees"
               ]
             },
             {
@@ -112,7 +169,30 @@
               "calculator": "master_theorem"
             },
             {
-              "topicId": "topic.1.2.amortized-analysis",
+              "topicId": "topic.1.2.change-of-variables-uneven-splits",
+              "title": "Recurrences Beyond the Master Theorem",
+              "understandSpec": "Solving recurrences outside the Master theorem's form: change of variables (T(n) = 2T(√n) + log n becomes S(m) = 2S(m/2) + m with n = 2^m), uneven splits such as T(n) = T(n/3) + T(2n/3) + n bounded via the longest root-to-leaf path, and T(n) = T(n/2) + T(n/4) + n, whose level costs shrink geometrically.",
+              "signOffGate": "Solve T(n) = 2T(√n) + log n and T(n) = T(√n) + 1 by changing variables; draw the recursion tree for T(n) = T(n/3) + T(2n/3) + n and bound it above and below; then show that T(n) = T(n/2) + T(n/4) + n is Θ(n).",
+              "misconception": "With two different split sizes, the answer is whatever the larger split alone gives. The total subproblem size decides it: n/3 + 2n/3 = n keeps each full level at cost n for Θ(n log n), while n/2 + n/4 < n makes levels shrink geometrically to Θ(n).",
+              "realWorldExample": "Median-of-medians selection satisfies T(n) ≤ T(n/5) + T(7n/10) + O(n), which is linear because 1/5 + 7/10 < 1; GATE papers have asked square-root recurrences such as T(n) = 2T(√n) + 1 that need a change of variables.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.2.master-theorem",
+                "topic.1.2.substitution-method"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "1.3",
+          "title": "Amortized and Probabilistic Analysis",
+          "description": "Analyses operation sequences whose individual costs vary, such as dynamic-array growth, and the expected cost of randomised algorithms using indicator variables, uniform shuffles and stream sampling.",
+          "topics": [
+            {
+              "topicId": "topic.1.3.amortized-analysis",
               "title": "Amortized Analysis and Dynamic Arrays",
               "understandSpec": "Why appending to a doubling dynamic array is O(1) amortized though a single append can cost O(n): the aggregate, accounting and potential methods, why geometric growth (×2 or ×1.5) is required while additive growth (+k) makes n appends cost Θ(n²), and how amortized differs from average case.",
               "signOffGate": "Count total element copies for 17 appends to a dynamic array starting at capacity 1 with doubling, and again with growth of +4; prove the doubling bound with the accounting method (charge 3 per append) and show why shrinking at half-full can thrash.",
@@ -124,6 +204,35 @@
               "prerequisiteTopicIds": [
                 "topic.1.1.asymptotic-notation"
               ]
+            },
+            {
+              "topicId": "topic.1.3.indicator-random-variables",
+              "title": "Indicator Random Variables and Expected Cost",
+              "understandSpec": "Expected running time as an average over random choices, the indicator X_i = I{event i} with E[X_i] = Pr[event i], linearity of expectation even for dependent events, and the hiring problem, where a random order of n candidates causes H_n ≈ ln n hires in expectation.",
+              "signOffGate": "Compute the expected number of hires for 10 candidates in random order, the expected number of fixed points of a random permutation, and the expected number of inversions in a random permutation of n elements, writing each as a sum of indicators.",
+              "misconception": "Linearity of expectation needs the events to be independent. It holds for any random variables, which is why expected inversions can be summed pair by pair at probability 1/2 even though the pair orders are strongly correlated.",
+              "realWorldExample": "CLRS chapter 5 uses the hiring problem to set up randomised quicksort's expected-comparison proof; the birthday paradox, 23 people for a 50% chance of a shared birthday, is the same indicator sum that sizes hash tables and random IDs.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.1.asymptotic-notation",
+                "topic.1.1.best-worst-average-case"
+              ]
+            },
+            {
+              "topicId": "topic.1.3.random-permutations-reservoir",
+              "title": "Random Shuffles and Reservoir Sampling",
+              "understandSpec": "Generating a uniformly random permutation with the Fisher-Yates shuffle (swap a[i] with a uniform a[j] for j in [i, n−1]) and its invariant, why swapping with any index gives n^n biased outcomes, and reservoir sampling, which keeps a uniform k-sample of a stream of unknown length in O(k) memory.",
+              "signOffGate": "Prove that Fisher-Yates yields each of the n! permutations with probability 1/n!; count the outcomes of the naive swap-with-any-index shuffle for n = 3 to show its bias; then prove that reservoir sampling keeps each of the first N items with probability k/N.",
+              "misconception": "Any shuffle that swaps each element with a random position is uniform. Picking j from the whole array gives n^n equally likely paths, which cannot split evenly across n! permutations once n ≥ 3, so some orders come up more often.",
+              "realWorldExample": "Microsoft's 2010 EU browser-choice screen shuffled with a random sort comparator, and analysts showed some browsers landed in certain positions far more often; Shuffle an Array (LeetCode 384) and Linked List Random Node (LeetCode 382) are the interview forms.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.3.indicator-random-variables"
+              ]
             }
           ]
         }
@@ -131,17 +240,81 @@
     },
     {
       "tierNumber": 2,
-      "title": "Arrays, Hashing and Linear Structures",
-      "description": "Covers the structures and linear-time patterns that solve most array and string problems in exams and interviews, from two pointers and sliding windows to hashing, linked lists and stack-based algorithms.",
+      "title": "Linear Data Structures and Hashing",
+      "description": "The first half of a data-structures course: arrays, pointers and bits in memory, linear-scan array patterns, hash tables from interface to probing analysis, linked lists, and stack- and queue-based algorithms.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "2.1",
-          "title": "Array and String Patterns",
-          "description": "Replaces quadratic pair and subarray searches with linear scans: pointers moving from both ends, variable windows with a monotone condition, and precomputed prefix sums.",
+          "title": "Arrays, Pointers and Bits in Memory",
+          "description": "How arrays, pointers and integers are laid out in memory: address formulas for multidimensional arrays, C pointer semantics and heap allocation, bit-level operations, and sparse-matrix storage.",
           "topics": [
             {
-              "topicId": "topic.2.1.two-pointers",
+              "topicId": "topic.2.1.array-address-calculation",
+              "title": "Arrays in Memory and Address Calculation",
+              "understandSpec": "Arrays as contiguous blocks where element i lives at base + i·w, row-major versus column-major layout for 2D and 3D arrays with arbitrary lower bounds, why row-wise traversal of a C matrix is much faster than column-wise on a cached CPU, and packing a lower-triangular matrix into a 1D array.",
+              "signOffGate": "For A[−2..5][3..12] with 4-byte elements at base address 1000, compute the address of A[2][7] in row-major and in column-major order; then write the 1D index of element (i, j), i ≥ j, of an n×n lower-triangular matrix stored row by row.",
+              "misconception": "Memory layout matters to compilers, not to algorithm cost. Traversing a large C matrix column by column jumps across cache lines and can run several times slower than row by row, even though both loops are Θ(n²).",
+              "realWorldExample": "GATE CS asks row-major and column-major address questions with non-zero lower bounds regularly; Fortran, MATLAB and NumPy's order='F' arrays are column-major, so loop order in numerical code must follow the storage order.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.1.space-complexity"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.pointers-dynamic-memory-c",
+              "title": "Pointers, Parameter Passing and Dynamic Memory in C",
+              "understandSpec": "Pointers as addresses, pointer arithmetic scaled by element size, arrays decaying to pointers, pass-by-value versus passing a pointer so a function can modify the caller's variable, malloc and free for list nodes, and the bugs they invite: dangling pointers, leaks, double free and returning a local's address.",
+              "signOffGate": "Trace a C program that swaps through pointers, increments an int pointer and a char pointer, and returns the address of a local, predicting each printed value or naming the undefined behaviour; then write head insertion for a linked list that takes a Node** parameter.",
+              "misconception": "Passing a pointer lets a function change which node the caller's head points to. The pointer itself is copied; reassigning it inside the function changes only the copy, so head insertion needs a pointer to the pointer or must return the new head.",
+              "realWorldExample": "GATE CS 'Programming in C' questions trace pointer arithmetic and parameter passing every year; Microsoft and the Chromium project have each reported that about 70% of their serious security bugs are memory-safety errors such as use-after-free.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.1.array-address-calculation"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.bit-manipulation",
+              "title": "Bit Manipulation and XOR Tricks",
+              "understandSpec": "Using integers as bit sets: test, set, clear and toggle bit i, x & (x − 1) to clear the lowest set bit, x & −x to isolate it, popcount, two's complement and arithmetic versus logical shifts, and XOR's self-inverse property behind single-number and in-place swap tricks.",
+              "signOffGate": "Count the set bits of 29 with Kernighan's loop, listing x after each step; find the element appearing once in [4,1,2,1,2] with XOR; test whether n is a power of two in one expression; and enumerate all submasks of 1011₂ with the (s − 1) & mask loop.",
+              "misconception": "Right-shifting a negative int in C halves it just as it halves a positive one. In C the result is implementation-defined (C++20 fixed it as arithmetic), and an arithmetic shift rounds toward −∞, so −7 >> 1 gives −4 while −7 / 2 gives −3.",
+              "realWorldExample": "The x86 POPCNT instruction and Linux's hweight helpers count bits in free-page bitmaps and CPU masks; Single Number (LeetCode 136), Counting Bits (LeetCode 338) and Subsets via bitmasks are standard interview questions.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.2.1.array-address-calculation"
+              ]
+            },
+            {
+              "topicId": "topic.2.1.sparse-matrices",
+              "title": "Sparse Matrices: Triplet, CSR and Linked Representations",
+              "understandSpec": "Storing only the non-zero entries of a mostly-zero matrix: the triplet (row, column, value) array, compressed sparse row with row-pointer, column-index and value arrays, and orthogonal linked lists; the density at which each stops saving memory, and transposing in these formats.",
+              "signOffGate": "Convert a 4×5 matrix with 6 non-zeros into triplet and CSR form and compute the memory of each against the dense array; then trace the fast transpose that uses per-column counts and their prefix sums to place each triplet in a single pass.",
+              "misconception": "A sparse format always saves memory. Triplet form stores three numbers per non-zero, so once more than about a third of a matrix is non-zero it takes more space than a dense array with the same element size.",
+              "realWorldExample": "SciPy's csr_matrix and the Matrix Market file format store sparse data this way; PageRank over the web graph and user-item rating matrices are overwhelmingly zero, and the fast-transpose algorithm is a classic data-structures exam question.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.1.array-address-calculation"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "2.2",
+          "title": "Array and String Patterns",
+          "description": "Replaces quadratic pair and subarray searches with linear scans: two pointers, variable windows, prefix sums, using the array's own indices as a hash, and merging sorted intervals.",
+          "topics": [
+            {
+              "topicId": "topic.2.2.two-pointers",
               "title": "Two Pointers",
               "understandSpec": "Using two indices that move monotonically (from both ends of a sorted array, or a slow writer and a fast reader) to replace an O(n²) pair search with O(n), the invariant that justifies discarding candidates when a pointer moves, and why the opposite-ends variant needs sorted input.",
               "signOffGate": "Implement two-sum on a sorted array, 3Sum with duplicate skipping, and in-place removal of duplicates from a sorted array; for 3Sum on [-1,0,1,2,-1,-4] state the invariant that lets you advance the left pointer when the sum is too small.",
@@ -155,7 +328,7 @@
               ]
             },
             {
-              "topicId": "topic.2.1.sliding-window",
+              "topicId": "topic.2.2.sliding-window",
               "title": "Sliding Window",
               "understandSpec": "Maintaining a window [l, r) with an incrementally updated summary (sum, counts, distinct characters) so each element enters and leaves once, fixed-size versus variable-size windows, and the condition that makes shrinking valid: the property must be monotone as the window grows.",
               "signOffGate": "Trace the variable window for 'longest substring without repeating characters' on 'abcabcbb', showing l, r and the character map at each step; then explain why the same technique fails for 'longest subarray with sum K' when the array has negative numbers.",
@@ -165,11 +338,11 @@
               "epistemicType": "procedural-code",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.2.1.two-pointers"
+                "topic.2.2.two-pointers"
               ]
             },
             {
-              "topicId": "topic.2.1.prefix-sums",
+              "topicId": "topic.2.2.prefix-sums",
               "title": "Prefix Sums and Difference Arrays",
               "understandSpec": "Precomputing P[i] = a[0] + … + a[i-1] so any range sum is P[r] - P[l] in O(1), extending it to 2D rectangle sums by inclusion-exclusion, combining prefix sums with a hash map to count subarrays summing to K, and difference arrays for O(1) range updates.",
               "signOffGate": "For a = [3,-1,4,1,-5,9], build the prefix array, answer sum(a[1..4]), and count subarrays with sum 4 using a prefix-sum frequency map; then apply +2 to indices 1..3 and +5 to 2..5 with a difference array and recover the final array.",
@@ -179,19 +352,48 @@
               "epistemicType": "procedural-code",
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.2.1.two-pointers"
+                "topic.2.2.two-pointers"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.cyclic-sort-index-marking",
+              "title": "In-Place Index Tricks: Cyclic Sort and Sign Marking",
+              "understandSpec": "Using the array itself as a hash table when values lie in 1..n: cyclic sort swaps each value to index value − 1 with O(n) swaps in total, and sign marking records 'seen' without extra memory, answering missing, duplicate and first-missing-positive questions in O(n) time and O(1) space.",
+              "signOffGate": "Trace cyclic sort on [3,4,-1,1] to find the first missing positive, counting the swaps; find all duplicates in [4,3,2,7,8,2,3,1] by sign marking; and argue why cyclic sort performs at most n swaps across the whole run.",
+              "misconception": "The nested while loop makes cyclic sort O(n²). Every swap puts at least one value into its final slot, where it never moves again, so the total number of swaps over the whole array is at most n.",
+              "realWorldExample": "First Missing Positive (LeetCode 41), Find All Duplicates in an Array (LeetCode 442) and Missing Number (LeetCode 268) are the interview forms; the O(1) extra-space requirement is exactly what rules out the hash-set answer.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.2.two-pointers"
+              ]
+            },
+            {
+              "topicId": "topic.2.2.merge-intervals-sweep-line",
+              "title": "Merging Intervals and Sweep Lines",
+              "understandSpec": "Sorting intervals by start and merging each into the last output interval when they overlap, inserting one interval into a sorted list, and sweeping over sorted endpoint events to compute union length or free gaps, including the tie rule for intervals that only touch.",
+              "signOffGate": "Merge [[1,3],[2,6],[8,10],[9,12],[15,18]]; insert [4,9] into [[1,2],[3,5],[6,7],[8,10],[12,16]]; then compute the total length covered by (1,4), (2,5), (7,9), (8,12) with a sweep, stating how you order an end and a start at the same coordinate.",
+              "misconception": "Sorting intervals by end time is always the right first step. Merging needs start order, so each new interval can overlap only the last merged one; end-time order is the rule for picking non-overlapping intervals, a different problem.",
+              "realWorldExample": "Merge Intervals (LeetCode 56) and Insert Interval (LeetCode 57) are among the most asked interview problems; calendar apps compute free/busy blocks this way, and bedtools merge collapses overlapping genomic intervals with the same sorted scan.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.2.2.two-pointers",
+                "topic.2.2.prefix-sums"
               ]
             }
           ]
         },
         {
-          "clusterNumber": 2,
-          "code": "2.2",
+          "clusterNumber": 3,
+          "code": "2.3",
           "title": "Hashing",
-          "description": "Uses hash maps as a problem-solving tool first, then opens the box: hash functions, collisions, separate chaining versus open addressing, load factor, and the probe counts that decide when a table must resize.",
+          "description": "Uses hash maps as a problem-solving tool first, then opens the box: hash functions, chaining versus open addressing, load factor, randomised universal families, Bloom filters and hash-plus-array designs.",
           "topics": [
             {
-              "topicId": "topic.2.2.hash-maps-as-a-tool",
+              "topicId": "topic.2.3.hash-maps-as-a-tool",
               "title": "Hash Maps as a Problem-Solving Tool",
               "understandSpec": "Using a hash map or set to trade O(n) memory for O(1) expected lookups: remembering seen values (two-sum), counting frequencies, grouping by a canonical key such as sorted letters for anagrams, and recognising when a sorted array or a fixed counting array is the better choice.",
               "signOffGate": "Write one-pass two-sum on an unsorted array, group ['eat','tea','tan','ate','nat','bat'] into anagram classes, and find the first non-repeating character of 'leetcode'; give the time and space of each and say when a 26-slot array beats the map.",
@@ -201,11 +403,11 @@
               "epistemicType": "procedural-code",
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.2.1.two-pointers"
+                "topic.2.2.two-pointers"
               ]
             },
             {
-              "topicId": "topic.2.2.hash-functions-and-chaining",
+              "topicId": "topic.2.3.hash-functions-and-chaining",
               "title": "Hash Functions, Collisions and Separate Chaining",
               "understandSpec": "What a hash function must provide (determinism, uniform spread, speed), the division and multiplication methods and why k mod 2^p keeps only the low bits, why collisions are unavoidable by the pigeonhole principle, and separate chaining with expected Θ(1 + α) lookups.",
               "signOffGate": "Insert 12, 44, 13, 88, 23, 94, 11, 39, 20, 16, 5 into an 11-slot table with h(k) = k mod 11 using chaining; draw the chains, give the load factor and longest chain, and compute expected probes for a successful and an unsuccessful search.",
@@ -215,12 +417,12 @@
               "epistemicType": "mechanistic-systems",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.2.2.hash-maps-as-a-tool"
+                "topic.2.3.hash-maps-as-a-tool"
               ],
               "calculator": "hash_table"
             },
             {
-              "topicId": "topic.2.2.open-addressing-load-factor",
+              "topicId": "topic.2.3.open-addressing-load-factor",
               "title": "Open Addressing, Probing and Load Factor",
               "understandSpec": "Storing keys in the table itself and probing on collision (linear, quadratic, double hashing), primary versus secondary clustering, why deletion needs tombstones, and how expected linear-probing probes for a miss grow as ½(1 + 1/(1-α)²), forcing a resize well before the table fills.",
               "signOffGate": "Insert 10, 22, 31, 4, 15, 28, 17, 88, 59 into an 11-slot table (h(k) = k mod 11) with linear and then quadratic probing; delete one key and show a later search failing without a tombstone. Compute expected miss probes at α = 0.5 and 0.9.",
@@ -230,20 +432,65 @@
               "epistemicType": "mechanistic-systems",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.2.2.hash-functions-and-chaining"
+                "topic.2.3.hash-functions-and-chaining"
               ],
               "calculator": "hash_table"
+            },
+            {
+              "topicId": "topic.2.3.universal-hashing",
+              "title": "Universal Hashing",
+              "understandSpec": "Choosing the hash function at random from a family such as h(k) = ((ak + b) mod p) mod m so that any two distinct keys collide with probability at most 1/m, giving expected O(1 + α) chains on every input, why any single fixed function has a bad input, and seeding in practice.",
+              "signOffGate": "With p = 17, m = 6, a = 3 and b = 4, hash the keys 3, 9 and 14 and report any collisions; prove that any fixed h sends at least n keys to one slot when the universe has more than n·m keys; and state what the probability is taken over.",
+              "misconception": "Universal hashing makes each key's slot random, so the table behaves as if keys were random. The guarantee is only pairwise, collision probability ≤ 1/m over the choice of function, which bounds expected chain length but not one unlucky draw.",
+              "realWorldExample": "Carter and Wegman introduced universal hashing in 1979; Rust's HashMap draws fresh random SipHash keys for each map, and Perl 5.18 randomised hash seeds and iteration order so attackers cannot precompute colliding keys.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.3.hash-functions-and-chaining",
+                "topic.1.3.indicator-random-variables"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.bloom-filters",
+              "title": "Bloom Filters",
+              "understandSpec": "A bit array with k hash functions that answers 'possibly present' or 'definitely absent', its false-positive rate ≈ (1 − e^(−kn/m))^k, the optimal k = (m/n)·ln 2, about 9.6 bits per element for 1% false positives, no deletion without counting variants, and using it to skip expensive lookups.",
+              "signOffGate": "Size a Bloom filter for 10 million URLs at a 1% false-positive rate, giving bits, megabytes and k; insert two words into a 10-bit filter with two given hash functions, and show a query for a third word that returns a false positive.",
+              "misconception": "A Bloom filter starts returning false negatives when it gets full. Inserted items always have all their bits set, so it never does; as it fills only the false-positive rate climbs, which is why it works as a cheap 'definitely not here' check.",
+              "realWorldExample": "RocksDB and Cassandra keep a Bloom filter per SSTable so reads skip files that cannot contain a key; Chrome once checked URLs against a local Bloom filter of malicious sites before asking Google's Safe Browsing servers.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.2.3.hash-functions-and-chaining"
+              ],
+              "calculator": "bloom"
+            },
+            {
+              "topicId": "topic.2.3.insert-delete-getrandom",
+              "title": "O(1) Insert, Delete and GetRandom",
+              "understandSpec": "Pairing a dynamic array of values with a hash map from value to index so insert, delete and uniform random pick are all O(1): delete by swapping the target with the last element and popping, fixing the moved element's index, and extending the design to duplicates with a map to index sets.",
+              "signOffGate": "Implement the structure and run insert(5), insert(8), insert(2), remove(5), insert(7), remove(2), writing the array and the index map after each call; then explain why a hash set alone cannot return a uniformly random element in O(1).",
+              "misconception": "Removing from the middle of an array is always O(n). When order does not matter, swapping the element with the last one and popping is O(1); only the moved element's entry in the index map needs updating.",
+              "realWorldExample": "Insert Delete GetRandom O(1) (LeetCode 380) is a common design-round question; matchmaking services and load balancers sample random members from pools that change every second, which is what the swap-and-pop layout supports.",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.2.3.hash-maps-as-a-tool",
+                "topic.1.3.amortized-analysis"
+              ]
             }
           ]
         },
         {
-          "clusterNumber": 3,
-          "code": "2.3",
-          "title": "Linked Lists, Stacks and Queues",
-          "description": "Pointer manipulation on linked lists, LIFO and FIFO structures with their exam-favourite applications, and the monotonic stack and deque patterns that answer next-greater and window-maximum queries in O(n).",
+          "clusterNumber": 4,
+          "code": "2.4",
+          "title": "Linked Lists",
+          "description": "Pointer manipulation on singly, doubly and circular lists: in-place reversal, Floyd's cycle detection, list-based polynomial and Josephus exercises, and the hash-map-plus-list design of an LRU cache.",
           "topics": [
             {
-              "topicId": "topic.2.3.linked-list-reversal",
+              "topicId": "topic.2.4.linked-list-reversal",
               "title": "Linked Lists and In-Place Reversal",
               "understandSpec": "Singly and doubly linked lists as nodes plus pointers: O(1) insertion and deletion given a node, O(n) indexing, why a sentinel (dummy head) removes edge cases, and reversing a list iteratively with prev, curr and next while keeping the invariant that prev heads the reversed prefix.",
               "signOffGate": "Trace the iterative reversal of 1→2→3→4→5, drawing prev, curr and next after every step; then implement reversal of only positions 2..4 to get 1→4→3→2→5, and delete the k-th node from the end in one pass using a dummy head.",
@@ -253,11 +500,11 @@
               "epistemicType": "procedural-code",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.1.2.amortized-analysis"
+                "topic.1.3.amortized-analysis"
               ]
             },
             {
-              "topicId": "topic.2.3.fast-slow-pointers",
+              "topicId": "topic.2.4.fast-slow-pointers",
               "title": "Fast and Slow Pointers",
               "understandSpec": "Moving one pointer one step and another two steps to find the middle of a list, detect a cycle in O(1) space (Floyd's tortoise and hare), and locate the cycle's start by restarting one pointer from the head, with the distance argument for why they meet there.",
               "signOffGate": "On a 7-node list whose tail links back to the third node, trace tortoise and hare until they meet, then restart one pointer at the head and step both to the cycle entry; prove why using μ (distance to the cycle) and λ (cycle length).",
@@ -267,11 +514,50 @@
               "epistemicType": "procedural-code",
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.2.3.linked-list-reversal"
+                "topic.2.4.linked-list-reversal"
               ]
             },
             {
-              "topicId": "topic.2.3.stacks-queues-expressions",
+              "topicId": "topic.2.4.circular-lists-applications",
+              "title": "Circular Lists, Polynomial Addition and Josephus",
+              "understandSpec": "Circular singly linked lists kept through a tail pointer so both ends are O(1), doubly linked insertion and deletion by rewiring four pointers, polynomials stored as sorted (coefficient, exponent) term lists and added by a merge, and Josephus elimination simulated on a circular list in O(nk).",
+              "signOffGate": "Add 5x⁴ + 3x² + 1 and 4x³ − 3x² + 2x by merging their term lists and draw the result; then simulate Josephus with n = 7 and k = 3 on a circular list to find the survivor, and check it with J(n) = (J(n−1) + k) mod n.",
+              "misconception": "Deleting from a doubly linked list only needs the previous node's next pointer fixed. Both prev->next and next->prev must change, plus head and tail cases; fixing one side leaves a list that is correct forwards but broken backwards.",
+              "realWorldExample": "Round-robin CPU schedulers and playlist repeat modes cycle through circular lists; polynomial addition and the Josephus problem are standard data-structures lab exercises, and Find the Winner of the Circular Game (LeetCode 1823) is Josephus.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.4.linked-list-reversal",
+                "topic.2.1.pointers-dynamic-memory-c"
+              ]
+            },
+            {
+              "topicId": "topic.2.4.lru-cache-design",
+              "title": "Designing an LRU Cache",
+              "understandSpec": "Combining a hash map from key to node with a doubly linked list kept in recency order so get and put are both O(1): move a hit to the front and evict from the tail when full, why neither structure works alone, and how LFU extends the design with one list per frequency.",
+              "signOffGate": "Implement an LRU cache of capacity 2 and run put(1,1), put(2,2), get(1), put(3,3), get(2), put(4,4), get(1), get(3), get(4), drawing the list after each call; then count hits and misses for the reference string 7,0,1,2,0,3,0,4 with 3 slots.",
+              "misconception": "A plain list with move-to-front is enough for O(1) LRU. Removing an arbitrary element from an array or singly linked list is O(n); O(1) needs a doubly linked list plus a map to each node, which is what OrderedDict does internally.",
+              "realWorldExample": "LRU Cache (LeetCode 146) is one of the most frequently asked design questions; Python's functools.lru_cache keeps a hash map plus a circular doubly linked list, and memcached evicts with per-slab LRU lists.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.2.4.linked-list-reversal",
+                "topic.2.3.hash-maps-as-a-tool"
+              ],
+              "calculator": "page_replacement"
+            }
+          ]
+        },
+        {
+          "clusterNumber": 5,
+          "code": "2.5",
+          "title": "Stacks, Queues and Deques",
+          "description": "LIFO and FIFO structures with their exam-favourite expression algorithms, then the monotonic stack and monotonic deque patterns that answer next-greater and window-maximum queries in O(n).",
+          "topics": [
+            {
+              "topicId": "topic.2.5.stacks-queues-expressions",
               "title": "Stacks, Queues and Expression Evaluation",
               "understandSpec": "LIFO and FIFO interfaces with array, circular-buffer and linked-list implementations, a queue built from two stacks with O(1) amortized operations, and the stack algorithms exams favour: balanced brackets, infix-to-postfix conversion with precedence and associativity, and postfix evaluation.",
               "signOffGate": "Convert a + b * (c ^ d - e) ^ (f + g * h) - i to postfix, showing the operator stack after each token and treating ^ as right-associative; then evaluate the postfix expression 6 2 3 + - 3 8 2 / + * with a stack and give the result.",
@@ -281,11 +567,11 @@
               "epistemicType": "procedural-code",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.1.2.amortized-analysis"
+                "topic.1.3.amortized-analysis"
               ]
             },
             {
-              "topicId": "topic.2.3.monotonic-stack",
+              "topicId": "topic.2.5.monotonic-stack",
               "title": "Monotonic Stack",
               "understandSpec": "Keeping a stack whose values are strictly increasing or decreasing so each element is pushed and popped once, answering 'next greater' or 'previous smaller' for every index in O(n) total, and why the moment an element is popped is exactly when it learns its answer.",
               "signOffGate": "Compute the next greater element for [2,1,2,4,3] and the largest rectangle in the histogram [2,1,5,6,2,3], showing the stack of indices after each push and pop; argue why the total work is O(n) despite the nested while loop.",
@@ -295,11 +581,11 @@
               "epistemicType": "procedural-code",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.2.3.stacks-queues-expressions"
+                "topic.2.5.stacks-queues-expressions"
               ]
             },
             {
-              "topicId": "topic.2.3.deque-sliding-window-maximum",
+              "topicId": "topic.2.5.deque-sliding-window-maximum",
               "title": "Deques and Sliding Window Maximum",
               "understandSpec": "A double-ended queue with O(1) push and pop at both ends, and the monotonic deque that keeps candidate indices in decreasing value order so the window maximum sits at the front: expired indices leave from the front, dominated ones from the back, giving O(n) for all windows.",
               "signOffGate": "Implement sliding window maximum and run it on [1,3,-1,-3,5,3,6,7] with k = 3, printing the deque of indices after each step; compare it with an O(n log k) heap solution and say how each evicts stale elements.",
@@ -309,8 +595,8 @@
               "epistemicType": "procedural-code",
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.2.1.sliding-window",
-                "topic.2.3.stacks-queues-expressions"
+                "topic.2.2.sliding-window",
+                "topic.2.5.stacks-queues-expressions"
               ]
             }
           ]
@@ -319,14 +605,14 @@
     },
     {
       "tierNumber": 3,
-      "title": "Recursion, Sorting and Searching",
-      "description": "Applies recursion to exhaustive search and divide-and-conquer, analyses every major sorting algorithm against its lower bound, and generalises binary search from sorted arrays to any monotone predicate.",
+      "title": "Recursion, Sorting, Selection and Searching",
+      "description": "Applies recursion to exhaustive search and divide and conquer, analyses every major sorting algorithm against the comparison lower bound, selects order statistics in linear time, and generalises binary search to monotone predicates.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "3.1",
           "title": "Recursion and Backtracking",
-          "description": "Treats recursion as induction plus a call stack, then builds the choose-recurse-undo template for generating subsets and permutations and for constrained searches such as N-Queens.",
+          "description": "Treats recursion as induction plus a call stack, traces recursive functions the way exams ask, then builds the choose-recurse-undo template for subsets, permutations and constrained searches such as N-Queens.",
           "topics": [
             {
               "topicId": "topic.3.1.recursion-call-stack",
@@ -340,6 +626,20 @@
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
                 "topic.1.2.recurrences-recursion-trees"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.recursion-tracing-hanoi",
+              "title": "Tracing Recursive Functions: Hanoi and Call Counts",
+              "understandSpec": "Predicting the output of recursive functions that print before, between or after their calls, counting calls with a recurrence (Towers of Hanoi makes 2ⁿ − 1 moves, naive fib(n) makes 2·F(n+1) − 1 calls), and handling static variables and mutual recursion, the forms exam tracing questions take.",
+              "signOffGate": "List the moves for Towers of Hanoi with 3 disks and derive the move count; predict the output for n = 3 of a C function that calls f(n−1), prints n, then calls f(n−1) again; and count its total calls with a recurrence.",
+              "misconception": "A function that calls itself twice just takes twice as long as one that calls itself once. Two calls on n − 1 double the work at every level, giving about 2ⁿ calls instead of n; the branching factor ends up in the exponent.",
+              "realWorldExample": "GATE CS includes a 'what does this recursive C function print or return' question in most papers; the Tower of Hanoi is also used in psychology as a planning test and is the standard example of an exponential-time recursion.",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.1.recursion-call-stack"
               ]
             },
             {
@@ -375,8 +675,8 @@
         {
           "clusterNumber": 2,
           "code": "3.2",
-          "title": "Sorting Algorithms",
-          "description": "Compares elementary, divide-and-conquer and non-comparison sorts on time, space, stability and behaviour on adversarial inputs, and proves why no comparison sort can beat n log n.",
+          "title": "Comparison Sorting Algorithms",
+          "description": "Elementary and divide-and-conquer comparison sorts compared on time, space, stability and adaptivity: insertion, selection, bubble and Shell sort, then merge sort and quicksort with their partition schemes and worst cases.",
           "topics": [
             {
               "topicId": "topic.3.2.insertion-selection-stability",
@@ -390,6 +690,20 @@
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
                 "topic.1.1.best-worst-average-case"
+              ]
+            },
+            {
+              "topicId": "topic.3.2.bubble-shell-sort",
+              "title": "Bubble Sort and Shell Sort",
+              "understandSpec": "Bubble sort's adjacent swaps with an early-exit flag that makes it Θ(n) on sorted input, the fact that each adjacent swap removes exactly one inversion, and Shell sort's insertion sorts over shrinking gaps, whose cost depends on the gaps: Θ(n²) worst case for n/2, n/4, …, 1 and O(n^1.5) for Knuth's 1, 4, 13, 40, ….",
+              "signOffGate": "Write the array after each pass of bubble sort on [5,1,4,2,8], count the swaps and compare the count with the number of inversions; then run Shell sort on [35,33,42,10,14,19,27,44] with gaps 4, 2, 1, showing the array after each gap.",
+              "misconception": "Shell sort is insertion sort with extra passes, so it cannot beat Θ(n²). Large-gap passes move far-out-of-place elements a long way in one swap, and with good gap sequences the worst case drops to O(n^1.5) or below.",
+              "realWorldExample": "bzip2's block sorter uses Shell sort with Knuth's 1, 4, 13, 40, … gaps on small ranges because it is short, in-place and non-recursive; GATE asks for the number of bubble-sort swaps or passes on a given array, which is an inversion count.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.2.insertion-selection-stability"
               ]
             },
             {
@@ -435,9 +749,17 @@
               "prerequisiteTopicIds": [
                 "topic.3.2.quicksort-partition"
               ]
-            },
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "3.3",
+          "title": "Lower Bounds, Linear-Time Sorting and Selection",
+          "description": "Proves why comparison sorting needs Ω(n log n) comparisons, escapes the bound with counting, radix and bucket sort, and finds minima, maxima and arbitrary order statistics without sorting.",
+          "topics": [
             {
-              "topicId": "topic.3.2.comparison-sort-lower-bound",
+              "topicId": "topic.3.3.comparison-sort-lower-bound",
               "title": "Lower Bound for Comparison Sorting",
               "understandSpec": "Modelling any comparison sort as a binary decision tree whose leaves are the n! possible orderings, so its height, the worst-case number of comparisons, is at least log2(n!) = Ω(n log n) by Stirling's approximation; and what the bound does not cover: algorithms that read key digits.",
               "signOffGate": "Draw the decision tree insertion sort follows on three elements, count its leaves and height, and prove that no comparison sort can always sort 5 elements using only 6 comparisons, using log2(5!) ≈ 6.91.",
@@ -451,7 +773,7 @@
               ]
             },
             {
-              "topicId": "topic.3.2.counting-radix-sort",
+              "topicId": "topic.3.3.counting-radix-sort",
               "title": "Counting Sort and Radix Sort",
               "understandSpec": "Counting sort for integer keys in [0, k): count occurrences, prefix-sum the counts into positions, and place elements right to left for stability in Θ(n + k); LSD radix sort applying a stable counting sort per digit in Θ(d(n + b)), and when k or d is too large for either to pay off.",
               "signOffGate": "Sort [170,45,75,90,802,24,2,66] with base-10 LSD radix sort, writing the array after each digit pass; then show what goes wrong if the per-digit sort is not stable, using two keys that share a last digit.",
@@ -461,20 +783,131 @@
               "epistemicType": "procedural-code",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.3.2.comparison-sort-lower-bound",
-                "topic.2.1.prefix-sums"
+                "topic.3.3.comparison-sort-lower-bound",
+                "topic.2.2.prefix-sums"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.bucket-sort",
+              "title": "Bucket Sort and Expected Linear Time",
+              "understandSpec": "Scattering n keys drawn uniformly from [0, 1) into n buckets, insertion-sorting each bucket and concatenating, with expected Θ(n) time because E[n_i²] = 2 − 1/n for every bucket, and how clustered input collapses into one bucket and costs Θ(n²).",
+              "signOffGate": "Bucket-sort [0.78,0.17,0.39,0.26,0.72,0.94,0.21,0.12,0.23,0.68] into 10 buckets, drawing each bucket; compute the expected total bucket-sorting work from E[n_i²]; then construct ten keys in [0, 1) that force the quadratic case.",
+              "misconception": "Bucket sort is linear on any input because it never compares across buckets. The linear bound is an expectation under a uniform-input assumption; clustered or adversarial keys fill a few buckets and the inner sort dominates.",
+              "realWorldExample": "CLRS section 8.4 is the source of the E[n_i²] analysis; Hadoop's TeraSort and other distributed sample sorts choose bucket boundaries by sampling the keys, so skewed data still spreads evenly across machines.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.3.3.counting-radix-sort",
+                "topic.1.3.indicator-random-variables"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.min-max-tournament",
+              "title": "Minimum, Maximum and Second Largest in Few Comparisons",
+              "understandSpec": "Finding the minimum with n − 1 comparisons and why no algorithm can use fewer, finding minimum and maximum together in ⌈3n/2⌉ − 2 comparisons by comparing elements in pairs first, and the tournament method that finds the second largest in n + ⌈log2 n⌉ − 2 comparisons.",
+              "signOffGate": "Count the comparisons for simultaneous min and max of [3,5,1,8,2,9,4,7] using pairs; then find the second largest of the same array with a tournament tree, listing the ⌈log2 8⌉ candidates that lost directly to the champion.",
+              "misconception": "Finding both minimum and maximum takes 2n − 2 comparisons, one scan for each. Comparing elements in pairs first sends only the smaller to the min race and the larger to the max race, saving about n/2 comparisons.",
+              "realWorldExample": "GATE CS has asked for the minimum comparisons for min-and-max and for the second largest several times; knockout tournaments show why the true runner-up is among those the winner beat, and need not be the losing finalist.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.3.comparison-sort-lower-bound"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.quickselect",
+              "title": "Quickselect and Randomised Selection",
+              "understandSpec": "Finding the k-th smallest element by partitioning once and recursing only into the side that contains rank k, expected Θ(n) with a random pivot because expected subproblem sizes shrink geometrically, the Θ(n²) worst case, and the k-th largest as rank n − k + 1.",
+              "signOffGate": "Trace quickselect for the 4th smallest element of [7,10,4,3,20,15] with last-element Lomuto partitions, writing the subarray and the pivot's rank each round; then compare its expected cost with full sorting and with a size-k heap.",
+              "misconception": "Selection requires sorting first, so it costs Ω(n log n). Only one side of each partition is explored, so the expected work is about cn + cn/2 + cn/4 + … = O(n), beating any comparison sort when one rank is needed.",
+              "realWorldExample": "C++ std::nth_element and NumPy's np.partition implement introselect, quickselect with a guaranteed fallback; Kth Largest Element in an Array (LeetCode 215) is the interview form, and databases compute medians and percentiles by selection.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.2.quicksort-worst-case"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.median-of-medians",
+              "title": "Worst-Case Linear Selection: Median of Medians",
+              "understandSpec": "The Blum-Floyd-Pratt-Rivest-Tarjan algorithm: split the input into groups of 5, take each group's median, recursively select the median of those medians as the pivot, and guarantee at least about 3n/10 elements on each side, so T(n) ≤ T(n/5) + T(7n/10 + 6) + O(n) = O(n).",
+              "signOffGate": "Run one pivot-selection round of median of medians on a 15-element array you choose, showing the groups, their medians and the pivot; prove the 3n/10 bound, and show why groups of 3 give T(n) = T(n/3) + T(2n/3) + O(n), which is not linear.",
+              "misconception": "Median of medians returns the true median of the array. It returns an element guaranteed to lie roughly between the 30th and 70th percentiles, which is enough to shrink every recursive call by a constant fraction.",
+              "realWorldExample": "The 1973 BFPRT paper settled linear-time selection; Musser's introselect was designed to switch to it when quickselect recurses too deeply, although libstdc++'s std::nth_element falls back to heap selection instead.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.3.quickselect",
+                "topic.1.2.change-of-variables-uneven-splits"
               ]
             }
           ]
         },
         {
-          "clusterNumber": 3,
-          "code": "3.3",
-          "title": "Binary Search",
-          "description": "Writes binary search from an explicit invariant, then applies it to first and last occurrences, to answer spaces with a monotone feasibility check, and to arrays that are only partially sorted.",
+          "clusterNumber": 4,
+          "code": "3.4",
+          "title": "Divide and Conquer Beyond Sorting",
+          "description": "Applies split-solve-combine where the combine step carries the insight: maximum subarray across the midpoint, fewer recursive multiplications in Karatsuba and Strassen, and the strip argument for closest points.",
           "topics": [
             {
-              "topicId": "topic.3.3.binary-search-invariants",
+              "topicId": "topic.3.4.maximum-subarray",
+              "title": "Maximum Subarray: Divide and Conquer versus Kadane",
+              "understandSpec": "The CLRS divide-and-conquer solution that returns the best of the left half, the right half and the best crossing sum found by scanning outward from the midpoint, in Θ(n log n), and Kadane's linear scan whose state is the best sum ending at the current index, including the all-negative case.",
+              "signOffGate": "Find the maximum subarray of [13,−3,−25,20,−3,−16,−23,18,20,−7,12,−5,−22,15,−4,7] by computing the top-level crossing sum and both halves, then with Kadane's algorithm, writing best-ending-here after each element; state both running times.",
+              "misconception": "Kadane's algorithm resets the running sum to zero when it turns negative, so it returns 0 for an all-negative array. The correct update is max(x, best_ending_here + x), which returns the largest single element when every value is negative.",
+              "realWorldExample": "CLRS chapter 4 opens divide and conquer with this stock-trading framing; Maximum Subarray (LeetCode 53) is a top interview question, and Jon Bentley's Programming Pearls traced the problem from a cubic to a linear algorithm.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.2.merge-sort",
+                "topic.2.2.prefix-sums"
+              ]
+            },
+            {
+              "topicId": "topic.3.4.karatsuba-strassen",
+              "title": "Karatsuba Multiplication and Strassen's Algorithm",
+              "understandSpec": "Reducing the number of recursive multiplications: Karatsuba gets three half-size products from a1·b1, a0·b0 and (a1 + a0)(b1 + b0), so T(n) = 3T(n/2) + O(n) = O(n^1.585), and Strassen multiplies 2×2 block matrices with 7 products for O(n^2.81), plus why both switch to the classical method below a cutoff.",
+              "signOffGate": "Multiply 1234 × 5678 with one level of Karatsuba, showing the three sub-products and the recombination; solve the recurrences for 4 versus 3 half-size products and 8 versus 7 block products, and explain why libraries use schoolbook multiplication below a threshold.",
+              "misconception": "Strassen is faster than the triple loop at every matrix size. Its extra additions, worse cache behaviour and numerical error make it slower on small blocks, so practical implementations recurse only until blocks are a few hundred rows and then multiply classically.",
+              "realWorldExample": "GMP switches between schoolbook, Karatsuba, Toom-Cook and FFT multiplication by operand size; DeepMind's AlphaTensor (2022) searched for Strassen-style schemes and found a 47-multiplication method for 4×4 matrices over arithmetic mod 2.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.2.master-theorem"
+              ],
+              "calculator": "master_theorem"
+            },
+            {
+              "topicId": "topic.3.4.closest-pair-of-points",
+              "title": "Closest Pair of Points",
+              "understandSpec": "The O(n log n) divide-and-conquer algorithm: split by median x, solve each half, then check only points within δ of the dividing line in y order, where each point is compared with at most 7 successors, and why presorting by y avoids an O(n log² n) bound.",
+              "signOffGate": "Run the algorithm on 8 points you place, drawing the dividing line, δ from each half and the strip; prove the at-most-7-successors bound by packing δ/2 squares into a δ × 2δ box, and write the recurrence with and without presorting by y.",
+              "misconception": "The strip step can be quadratic because all n points may lie within δ of the line. They may, but each strip point is compared only with the next few points in y order, since at most 8 points with pairwise distance ≥ δ fit in a δ × 2δ box.",
+              "realWorldExample": "CLRS section 33.4 and Kleinberg-Tardos present this as the canonical geometric divide and conquer; air-traffic conflict detection and molecular simulation search for the closest pairs among many points, usually with grids or k-d trees in production.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.2.merge-sort",
+                "topic.3.4.maximum-subarray"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 5,
+          "code": "3.5",
+          "title": "Binary Search",
+          "description": "Writes binary search from an explicit invariant, then applies it to first and last occurrences, to monotone answer spaces, to partially sorted arrays, and to a partition across two sorted arrays.",
+          "topics": [
+            {
+              "topicId": "topic.3.5.binary-search-invariants",
               "title": "Binary Search and Its Invariants",
               "understandSpec": "Halving a sorted search range while maintaining an explicit invariant (the answer lies in [lo, hi), or lo is always false and hi always true), writing lower_bound and upper_bound for first and last occurrences, the termination argument, and computing mid without integer overflow.",
               "signOffGate": "Write lower_bound and upper_bound on [1,2,2,2,3,5] and use them to count occurrences of 2; state the loop invariant, show that the loop terminates on a 2-element range, and fix mid = (lo + hi) / 2 for 32-bit indices.",
@@ -488,7 +921,7 @@
               ]
             },
             {
-              "topicId": "topic.3.3.binary-search-on-answer",
+              "topicId": "topic.3.5.binary-search-on-answer",
               "title": "Binary Search on the Answer Space",
               "understandSpec": "Binary searching over candidate answers rather than array indices when feasibility is monotone (if capacity C works, every larger C works), writing the feasibility check as a greedy O(n) scan, the resulting O(n log range) bound, and searching real-valued answers to a tolerance.",
               "signOffGate": "Solve 'ship packages within D days' for weights [1,2,3,4,5,6,7,8,9,10] and D = 5: state the search range, write the greedy feasibility check, trace lo, mid and hi, and justify why the predicate is monotone.",
@@ -498,11 +931,11 @@
               "epistemicType": "procedural-code",
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.3.3.binary-search-invariants"
+                "topic.3.5.binary-search-invariants"
               ]
             },
             {
-              "topicId": "topic.3.3.rotated-arrays-peaks",
+              "topicId": "topic.3.5.rotated-arrays-peaks",
               "title": "Binary Search on Rotated Arrays and Peaks",
               "understandSpec": "Extending binary search to arrays that are not fully sorted: in a rotated sorted array one half around mid is always sorted, which tells you where the target can be; for peak finding the slope at mid points to a half guaranteed to contain a peak; and duplicates can destroy the O(log n) bound.",
               "signOffGate": "Trace the search for 0 in [4,5,6,7,0,1,2], stating at each step which half is sorted and why the other is discarded; find a peak in [1,2,1,3,5,6,4]; then show why searching for 0 in [1,1,1,1,0,1,1] can force O(n).",
@@ -512,7 +945,21 @@
               "epistemicType": "procedural-code",
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.3.3.binary-search-invariants"
+                "topic.3.5.binary-search-invariants"
+              ]
+            },
+            {
+              "topicId": "topic.3.5.kth-of-two-sorted-arrays",
+              "title": "k-th Element and Median of Two Sorted Arrays",
+              "understandSpec": "Binary searching a cut in the shorter of two sorted arrays so that the left parts together hold k elements and max(left) ≤ min(right), giving the k-th smallest or the median in O(log min(m, n)), with ±∞ sentinels at the edges and separate odd and even totals.",
+              "signOffGate": "Find the median of [1,3,8,9,15] and [7,11,18,19,21,25] by binary searching the cut in the shorter array, writing the four boundary values at each step; then explain why searching the shorter array keeps the matching cut in the longer one in range.",
+              "misconception": "Merging the two arrays up to the middle is the best possible, O(m + n). The partition condition is monotone in the cut position, so the cut can be binary searched in O(log min(m, n)) without reading most elements.",
+              "realWorldExample": "Median of Two Sorted Arrays (LeetCode 4) is a well-known hard interview problem; distributed databases estimate global percentiles by combining sorted summaries from shards, a large-scale relative of this partition argument.",
+              "estimatedMinutes": 40,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.5.binary-search-invariants"
               ]
             }
           ]
@@ -521,14 +968,14 @@
     },
     {
       "tierNumber": 4,
-      "title": "Trees and Heaps",
-      "description": "Introduces hierarchical structures: traversals and recursive tree reasoning, search trees that stay balanced, array-backed heaps and range-query trees, and tries and pattern matching for string keys.",
+      "title": "Trees, Heaps and Range-Query Structures",
+      "description": "Hierarchical structures from a data-structures course and CLRS chapters 6 and 12-18: binary-tree properties and traversals, balanced and augmented search trees, disk-oriented B-trees, heaps, and range-query trees.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "4.1",
-          "title": "Binary Trees and Search Trees",
-          "description": "Traversal orders and tree reconstruction, recursion that returns values from subtrees, BST operations, and the AVL and red-black rules that keep height logarithmic under any insertion order.",
+          "title": "Binary Trees",
+          "description": "Traversal orders and tree reconstruction, node, leaf and height counting results, recursion that returns values from subtrees, and threaded trees that traverse inorder without a stack.",
           "topics": [
             {
               "topicId": "topic.4.1.binary-tree-traversals",
@@ -542,7 +989,21 @@
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
                 "topic.3.1.recursion-call-stack",
-                "topic.2.3.stacks-queues-expressions"
+                "topic.2.5.stacks-queues-expressions"
+              ]
+            },
+            {
+              "topicId": "topic.4.1.binary-tree-properties",
+              "title": "Counting Properties of Binary Trees",
+              "understandSpec": "The relations exam questions test: at most 2^d nodes at depth d, at most 2^(h+1) − 1 nodes in a tree of height h, minimum height ⌈log2(n+1)⌉ − 1, leaves = nodes with two children + 1, and the differences between full, complete and perfect binary trees and their array storage.",
+              "signOffGate": "Prove that leaves = two-child nodes + 1 by counting edges two ways; compute the minimum and maximum height of a binary tree with 50 nodes; and compute the number of leaves in a complete binary tree of 100 nodes stored in an array.",
+              "misconception": "A complete binary tree is one where every node has zero or two children. That is a full (proper) binary tree; complete means every level is full except possibly the last, which fills from the left, the shape heaps rely on.",
+              "realWorldExample": "GATE CS asks node, leaf and height counts for binary trees in most years; a heap's array layout with children at 2i+1 and 2i+2 works only because the tree is complete, so the array has no holes.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.1.binary-tree-traversals"
               ]
             },
             {
@@ -560,7 +1021,30 @@
               ]
             },
             {
-              "topicId": "topic.4.1.bst-operations",
+              "topicId": "topic.4.1.morris-threaded-traversal",
+              "title": "Threaded Binary Trees and Morris Traversal",
+              "understandSpec": "Replacing null right pointers with threads to the inorder successor so inorder traversal needs no stack, and Morris traversal, which creates such threads temporarily from each node's inorder predecessor and removes them afterwards, giving O(n) time and O(1) extra space with the tree restored.",
+              "signOffGate": "Run Morris inorder traversal on a 7-node BST you draw, showing each thread as it is created and removed and the output order; count how many times each edge is walked to justify O(n) time, and mark the threads of the matching right-threaded tree.",
+              "misconception": "Morris traversal is O(n log n) or worse because it walks to each node's predecessor repeatedly. Each edge is traversed only a constant number of times, about three, across the whole run, so the total stays linear.",
+              "realWorldExample": "Threaded binary trees are a standard topic in university data-structures syllabi and in GATE; Morris traversal is the expected answer when an interviewer asks for inorder traversal or Recover Binary Search Tree (LeetCode 99) in O(1) space.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.1.binary-tree-traversals",
+                "topic.4.1.tree-recursion"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "4.2",
+          "title": "Balanced and Augmented Search Trees",
+          "description": "BST operations, the AVL and red-black rules and fix-up cases that keep height logarithmic under any insertion order, and augmenting nodes with subtree sizes for rank and select queries.",
+          "topics": [
+            {
+              "topicId": "topic.4.2.bst-operations",
               "title": "Binary Search Tree Operations",
               "understandSpec": "The BST invariant (every key in the left subtree < node < every key in the right subtree), search and insert in O(h), deletion's three cases (leaf, one child, two children replaced by the inorder successor), floor, ceiling and k-th smallest, and why inserting sorted keys degrades h to n.",
               "signOffGate": "Insert 50, 30, 70, 20, 40, 60, 80, 35 into an empty BST, then delete 30 (two children) and 70, drawing the tree after each deletion; then draw the tree produced by inserting 10, 20, 30, 40, 50 in that order.",
@@ -574,7 +1058,7 @@
               ]
             },
             {
-              "topicId": "topic.4.1.avl-trees",
+              "topicId": "topic.4.2.avl-trees",
               "title": "AVL Trees and Rotations",
               "understandSpec": "AVL trees keep every node's balance factor in {-1, 0, +1}, bounding height at about 1.44·log2 n; after insertion the lowest unbalanced ancestor is fixed by one of four cases (LL and RR single rotations, LR and RL double rotations), while deletion may need rotations all the way up.",
               "signOffGate": "Insert 10, 20, 30, 25, 28, 27 into an empty AVL tree, naming the imbalance case and drawing the tree after each rotation; then compute the minimum number of nodes in an AVL tree of height 4 from N(h) = N(h-1) + N(h-2) + 1 with N(0) = 1, N(1) = 2.",
@@ -584,11 +1068,11 @@
               "epistemicType": "procedural-code",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.4.1.bst-operations"
+                "topic.4.2.bst-operations"
               ]
             },
             {
-              "topicId": "topic.4.1.red-black-trees",
+              "topicId": "topic.4.2.red-black-trees",
               "title": "Red-Black Trees (Intuition)",
               "understandSpec": "The red-black rules (root and nil leaves black, no red node has a red child, every root-to-leaf path has the same number of black nodes) and why they force height ≤ 2·log2(n+1); their correspondence to 2-3-4 trees, and why they rebalance with fewer rotations than AVL at the cost of slightly taller trees.",
               "signOffGate": "Argue from the black-height rule that the longest root-to-leaf path is at most twice the shortest; then map a given red-black tree to its 2-3-4 tree, and decide whether a proposed colouring of a 5-node tree is valid, naming any rule it breaks.",
@@ -598,19 +1082,100 @@
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.4.1.avl-trees"
+                "topic.4.2.avl-trees"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.rb-insert-fixup",
+              "title": "Red-Black Tree Insertion Fix-Up",
+              "understandSpec": "Inserting a red node and repairing a red-red violation by the uncle's colour: recolour parent, uncle and grandparent when the uncle is red and move the problem two levels up, or rotate once or twice and recolour when it is black, so an insertion needs at most two rotations.",
+              "signOffGate": "Insert 10, 20, 30, 15, 25, 5, 1 into an empty red-black tree, naming the fix-up case at every step and drawing the tree after each insertion; then state the maximum number of rotations a single insertion can cause and why.",
+              "misconception": "Red-black insertion may rotate at every level on the way up. Only the red-uncle case propagates upward, and it only recolours; once a rotation happens the fix-up terminates, so one insertion causes at most two rotations.",
+              "realWorldExample": "CLRS chapter 13's RB-INSERT-FIXUP is the version taught and examined; the Linux kernel's lib/rbtree.c implements the same cases, and Java's TreeMap.fixAfterInsertion follows the CLRS pseudocode almost line for line.",
+              "estimatedMinutes": 40,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.2.red-black-trees"
+              ]
+            },
+            {
+              "topicId": "topic.4.2.order-statistic-trees",
+              "title": "Augmenting Trees: Order Statistics and Rank",
+              "understandSpec": "Storing the subtree size in each node of a balanced BST so select(k) and rank(x) run in O(log n), keeping sizes correct through insertions and rotations, and the general augmentation rule: a field can be maintained if it depends only on a node and its children.",
+              "signOffGate": "Annotate a 9-node BST you draw with subtree sizes and trace select(5) and rank of a chosen key; show how both affected sizes change in a left rotation; then use the structure to count, online, how many earlier elements exceed each element of [5,2,6,1,3].",
+              "misconception": "Storing each node's rank directly would make select O(1). One insertion changes the rank of every larger key, up to n updates; subtree sizes change only along the insertion path, which is why size is the field to store.",
+              "realWorldExample": "CLRS chapter 14 builds order-statistic and interval trees this way; GNU C++'s policy-based tree offers order_of_key and find_by_order, and Redis answers ZRANK on sorted sets with span counts stored in its skip list.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.4.2.bst-operations",
+                "topic.4.2.rb-insert-fixup"
               ]
             }
           ]
         },
         {
-          "clusterNumber": 2,
-          "code": "4.2",
-          "title": "Heaps, Segment Trees and Fenwick Trees",
-          "description": "Trees stored implicitly in arrays: binary heaps, heap-shaped interview patterns and heapsort, then segment and Fenwick trees for range queries with point updates in O(log n).",
+          "clusterNumber": 3,
+          "code": "4.3",
+          "title": "B-Trees and B+ Trees",
+          "description": "Multiway trees built for block storage: node occupancy rules and height bounds, splits and merges during insertion and deletion, and sizing a B+ tree index from block, key and pointer sizes.",
           "topics": [
             {
-              "topicId": "topic.4.2.binary-heaps",
+              "topicId": "topic.4.3.b-tree-structure",
+              "title": "B-Trees: Structure, Height and Search",
+              "understandSpec": "Multiway search trees designed for disks: a B-tree of minimum degree t keeps t − 1 to 2t − 1 keys per node (the root excepted) with all leaves at one depth, height at most log_t((n+1)/2), and search cost counted in block reads rather than comparisons.",
+              "signOffGate": "Compute the maximum height of a B-tree with t = 50 holding 10^9 keys and the block reads needed to search it; then search a given order-5 B-tree for a key, listing the nodes read and the comparisons made within each node.",
+              "misconception": "A B-tree is a balanced binary tree by another name. Each node holds hundreds of keys and children, so a billion keys need a handful of levels instead of about 30, and the cost that matters is disk blocks read, not comparisons.",
+              "realWorldExample": "Rudolf Bayer and Edward McCreight invented B-trees at Boeing in 1970 for disk indexes; NTFS, HFS+, Btrfs and ext4's htree directory index all use B-tree variants for file-system metadata.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.2.bst-operations",
+                "topic.4.2.avl-trees"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.b-tree-insert-delete",
+              "title": "B-Tree Insertion, Splits and Deletion",
+              "understandSpec": "Inserting into a leaf and splitting full nodes, either proactively on the way down as CLRS does or after overflow, pushing the median key up so the tree grows only at the root, and deleting by borrowing from a sibling or merging with it when a node would fall below t − 1 keys.",
+              "signOffGate": "Draw an order-3 B-tree (at most 2 keys per node) after each insertion of 10, 20, 5, 6, 12, 30, 7, 17, marking every split; then delete one key that forces a merge and one that forces a borrow, drawing the tree after each.",
+              "misconception": "B-trees grow by hanging new leaves below the old ones. They grow only at the top, when a root split creates a new root, which is why every leaf always stays at the same depth.",
+              "realWorldExample": "SQLite, PostgreSQL and MySQL InnoDB maintain their indexes with page splits and merges; PostgreSQL's fillfactor and InnoDB's MERGE_THRESHOLD tune how full a page gets before splitting and how empty before merging.",
+              "estimatedMinutes": 40,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.3.b-tree-structure"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.b-plus-trees",
+              "title": "B+ Trees and Index Sizing",
+              "understandSpec": "Keeping every record or record pointer in leaves chained left to right, with internal nodes holding only separator keys, so fanout is higher and range scans walk the leaf chain; computing a node's order from block, key and pointer sizes, and the tree's height from record count and fill factor.",
+              "signOffGate": "With 4096-byte blocks, 8-byte keys and 8-byte pointers, compute internal fanout and the height of a B+ tree indexing 10^8 records at 69% fill; then compute the order p for GATE-style block, key and pointer sizes and trace a range query along the leaves.",
+              "misconception": "B+ trees store data in internal nodes just as B-trees do. Internal nodes hold only keys and child pointers so more fit per block; every lookup ends at a leaf, and range queries follow sibling pointers instead of descending again.",
+              "realWorldExample": "Nearly every relational index, including InnoDB's clustered index and PostgreSQL's nbtree, is a B+ tree only 3 or 4 levels high even for hundreds of millions of rows; GATE CS asks B+ tree order and height computations frequently.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.4.3.b-tree-insert-delete"
+              ],
+              "calculator": "bplus_tree"
+            }
+          ]
+        },
+        {
+          "clusterNumber": 4,
+          "code": "4.4",
+          "title": "Heaps and Priority Queues",
+          "description": "Array-backed binary heaps, linear-time build and heapsort, the top-k, k-way merge and running-median patterns, and the decrease-key heap variants that shortest-path and MST algorithms depend on.",
+          "topics": [
+            {
+              "topicId": "topic.4.4.binary-heaps",
               "title": "Binary Heaps",
               "understandSpec": "A complete binary tree stored in an array (children of i at 2i+1 and 2i+2) with the heap-order property, insert by sift-up and extract-min by moving the last element to the root and sifting down, both O(log n), and why a heap gives a fast minimum but no fast search or ordered iteration.",
               "signOffGate": "Insert 5, 3, 8, 1, 9, 2 into an empty min-heap, writing the array after each sift-up; trace two extract-min operations, showing each sift-down; and compute the index of the parent of position 9 in a 0-indexed array.",
@@ -624,7 +1189,7 @@
               ]
             },
             {
-              "topicId": "topic.4.2.build-heap-heapsort",
+              "topicId": "topic.4.4.build-heap-heapsort",
               "title": "Build-Heap in Linear Time and Heapsort",
               "understandSpec": "Why building a heap bottom-up by sifting down from the last internal node costs O(n), not O(n log n) (most nodes sit near the leaves, and Σ h/2^h converges), and heapsort: build a max-heap, then repeatedly swap the root to the end, an in-place O(n log n) worst case but unstable and cache-unfriendly.",
               "signOffGate": "Run bottom-up build-max-heap on [4,1,3,2,16,9,10,14,8,7], writing the array after each sift-down; derive the O(n) bound by summing nodes per height times height, then perform the first two heapsort extractions.",
@@ -634,12 +1199,12 @@
               "epistemicType": "formal-math",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.4.2.binary-heaps",
+                "topic.4.4.binary-heaps",
                 "topic.3.2.merge-sort"
               ]
             },
             {
-              "topicId": "topic.4.2.priority-queue-patterns",
+              "topicId": "topic.4.4.priority-queue-patterns",
               "title": "Priority Queue Patterns: Top-k, k-way Merge and Running Median",
               "understandSpec": "Recognising heap-shaped problems: keep the k largest items in a min-heap of size k for O(n log k), merge k sorted lists by repeatedly popping the smallest head, and track a running median with a max-heap for the lower half and a min-heap for the upper half balanced within one element.",
               "signOffGate": "Implement top-k frequent elements, a merge of k sorted lists and a median-of-stream class; for the stream 5, 15, 1, 3, 8 write both heaps and the median after each insertion, and give the complexity of each solution.",
@@ -649,12 +1214,50 @@
               "epistemicType": "procedural-code",
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.4.2.binary-heaps",
-                "topic.2.2.hash-maps-as-a-tool"
+                "topic.4.4.binary-heaps",
+                "topic.2.3.hash-maps-as-a-tool"
               ]
             },
             {
-              "topicId": "topic.4.2.segment-tree",
+              "topicId": "topic.4.4.decrease-key-heaps",
+              "title": "Decrease-Key, d-ary Heaps and Fibonacci Heaps",
+              "understandSpec": "Supporting decrease-key with a position map (an indexed priority queue) so Dijkstra and Prim avoid stale entries, d-ary heaps trading cheaper decrease-key (log_d n) for costlier extract-min (d·log_d n), and Fibonacci heaps' O(1) amortized decrease-key behind Dijkstra's O(E + V log V) bound.",
+              "signOffGate": "Implement decrease-key on a binary min-heap with a position map and trace it on a 7-element heap; then estimate Dijkstra's cost with a binary heap, a 4-ary heap and a Fibonacci heap for V = 10^5 and E = 10^6, and say which you would ship.",
+              "misconception": "Fibonacci heaps make Dijkstra fastest in practice because their bound is best. Large constants and pointer-heavy nodes mean binary or 4-ary heaps, often with lazy deletion instead of decrease-key, usually win on real graphs.",
+              "realWorldExample": "Fredman and Tarjan introduced Fibonacci heaps in 1984 to speed up Dijkstra and Prim; the Boost Graph Library's Dijkstra uses a 4-ary indexed heap, and Python's heapq lacks decrease-key, so solutions push duplicates and skip stale ones.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.4.4.binary-heaps",
+                "topic.1.3.amortized-analysis"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 5,
+          "code": "4.5",
+          "title": "Range-Query Structures",
+          "description": "Answering range queries faster than recomputation once values change or ranges vary: sparse tables for static minima, segment trees with lazy range updates, and compact Fenwick trees.",
+          "topics": [
+            {
+              "topicId": "topic.4.5.sparse-table-rmq",
+              "title": "Sparse Tables for Range Minimum Queries",
+              "understandSpec": "Precomputing the minimum of every range of length 2^j starting at each index in O(n log n), answering any range-minimum query in O(1) from two overlapping power-of-two blocks because min is idempotent, and why the same overlap fails for sums and for arrays that change.",
+              "signOffGate": "Build the sparse table for [5,2,4,7,1,3,6,8], answer min(a[2..6]) and min(a[1..4]) naming the two blocks used for each, explain why sum(a[2..6]) cannot use overlapping blocks, and compare build and query cost with a segment tree.",
+              "misconception": "Any associative operation can use the O(1) overlapping-block query. Overlap counts middle elements twice, harmless only for idempotent operations such as min, max and gcd; sums need disjoint blocks and O(log n) time.",
+              "realWorldExample": "Sparse tables give O(1) lowest-common-ancestor queries after an Euler tour and O(1) LCP queries over suffix arrays in string-processing libraries; competitive programmers use them for static range-minimum problems.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.2.2.prefix-sums",
+                "topic.4.4.binary-heaps"
+              ]
+            },
+            {
+              "topicId": "topic.4.5.segment-tree",
               "title": "Segment Trees",
               "understandSpec": "A binary tree over array ranges where each node stores an aggregate (sum, min, max) of its segment, kept in an array of about 4n entries, answering range queries and point updates in O(log n); lazy propagation for range updates, and the associativity the aggregate must have.",
               "signOffGate": "Build a sum segment tree for [2,1,5,3,4], answer sum(a[1..3]) listing the nodes visited, update index 2 to 0 and repeat the query; then describe what a lazy tag stores for 'add v to every element in [l..r]'.",
@@ -664,12 +1267,26 @@
               "epistemicType": "procedural-code",
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.4.2.binary-heaps",
-                "topic.2.1.prefix-sums"
+                "topic.4.4.binary-heaps",
+                "topic.2.2.prefix-sums"
               ]
             },
             {
-              "topicId": "topic.4.2.fenwick-tree",
+              "topicId": "topic.4.5.lazy-propagation",
+              "title": "Lazy Propagation for Range Updates",
+              "understandSpec": "Deferring range updates in a segment tree by storing a pending tag on each fully covered node and pushing it to the children only when a later operation descends further, so range add and range sum both take O(log n); composing tags for assign plus add, and the two-Fenwick alternative.",
+              "signOffGate": "On a sum segment tree for [1,2,3,4,5,6,7,8], apply add 3 to a[2..6] and then query sum(a[4..7]), listing every node whose tag or value changes and each push-down; then write the push-down for a tree supporting both 'assign v' and 'add v'.",
+              "misconception": "Lazy propagation still updates every element in the range, just later. A tag on a covered node stands in for its whole subtree and is pushed down only when needed, which keeps each operation O(log n) instead of O(range length).",
+              "realWorldExample": "Range-add, range-sum problems on Codeforces and at ICPC need lazy segment trees, and Falling Squares (LeetCode 699) is an interview-style example; the AtCoder Library ships a reusable lazy_segtree parameterised by how tags compose.",
+              "estimatedMinutes": 40,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.5.segment-tree"
+              ]
+            },
+            {
+              "topicId": "topic.4.5.fenwick-tree",
               "title": "Fenwick Trees (Binary Indexed Trees)",
               "understandSpec": "Storing partial sums so that index i covers a range of length lowbit(i) = i & -i, giving prefix-sum queries and point updates in O(log n) with an n+1 array and a few lines of code, and why it supports invertible operations like sum but not arbitrary range minimum.",
               "signOffGate": "Build a Fenwick tree for [3,2,-1,6,5,4,-3,3] (1-indexed), list the indices that query(7) and update(3, +2) touch using i & -i, then use a Fenwick tree to count inversions in [3,1,2,5,4].",
@@ -679,59 +1296,7 @@
               "epistemicType": "procedural-code",
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.4.2.segment-tree"
-              ]
-            }
-          ]
-        },
-        {
-          "clusterNumber": 3,
-          "code": "4.3",
-          "title": "Tries and String Matching",
-          "description": "Prefix trees for dictionaries and autocomplete, then finding a pattern in text with Rabin-Karp's rolling hash and with the KMP prefix function's linear worst-case guarantee.",
-          "topics": [
-            {
-              "topicId": "topic.4.3.tries",
-              "title": "Tries",
-              "understandSpec": "A tree keyed by characters where each root path spells a prefix, giving insert and lookup in O(L) for a key of length L regardless of how many keys are stored; prefix queries and autocomplete, the memory cost of child arrays versus maps, and compressed (radix) tries.",
-              "signOffGate": "Insert 'car', 'cart', 'care', 'cat' and 'dog' into a trie, mark terminal nodes and list the nodes visited by startsWith('ca'); then implement insert, search and startsWith and estimate the node count against storing the words in a hash set.",
-              "misconception": "A trie always saves memory because shared prefixes are stored once. With a 26-pointer array per node, sparse tries use far more memory than a hash set; compression or map-based children is usually needed.",
-              "realWorldExample": "Implement Trie (LeetCode 208) and Word Search II (LeetCode 212) are common interview problems; IP routers use compressed tries for longest-prefix match on routing tables, and search boxes use tries for prefix completion.",
-              "estimatedMinutes": 30,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
-              "prerequisiteTopicIds": [
-                "topic.4.1.binary-tree-traversals",
-                "topic.2.2.hash-maps-as-a-tool"
-              ]
-            },
-            {
-              "topicId": "topic.4.3.rabin-karp",
-              "title": "String Matching and Rabin-Karp",
-              "understandSpec": "Naive matching in O(nm), and Rabin-Karp's rolling hash that updates a window's polynomial hash in O(1) per shift and verifies each hash hit to rule out spurious matches, giving expected O(n + m) but O(nm) worst case; choosing base and modulus, and why it extends to multi-pattern search.",
-              "signOffGate": "With base 10 and modulus 13, compute the hash of every length-3 window of '31415926' by rolling, find the occurrences of pattern '159', and mark any spurious hit; then explain how an adversary could force the O(nm) worst case.",
-              "misconception": "A hash match means the pattern was found. Different strings can share a hash modulo q, so every hit must be confirmed character by character, or the algorithm silently reports false matches.",
-              "realWorldExample": "rsync finds unchanged blocks with a rolling checksum so only differences are sent, and plagiarism detectors such as Stanford's MOSS fingerprint documents with hashes of k-grams; Repeated DNA Sequences (LeetCode 187) uses the same idea.",
-              "estimatedMinutes": 35,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "interactive-code-workbench",
-              "prerequisiteTopicIds": [
-                "topic.2.2.hash-functions-and-chaining",
-                "topic.2.1.sliding-window"
-              ]
-            },
-            {
-              "topicId": "topic.4.3.kmp-prefix-function",
-              "title": "Knuth-Morris-Pratt and the Prefix Function",
-              "understandSpec": "Computing the prefix (failure) function π[i], the length of the longest proper prefix of P[0..i] that is also its suffix, and using it so the text pointer never moves backward, for an O(n + m) worst case; and why π is built by matching the pattern against itself.",
-              "signOffGate": "Compute the prefix function for 'ABABCABAB', then trace KMP searching for it in 'ABABDABACDABABCABAB', showing each mismatch and the fallback π dictates; state the bound on total comparisons and why it is linear.",
-              "misconception": "On a mismatch KMP restarts the pattern from its beginning. It falls back to π[j-1], reusing the matched prefix that is also a suffix, so no text character is re-examined after the pointer passes it.",
-              "realWorldExample": "GATE CS asks for the failure function of a given pattern; Find the Index of the First Occurrence in a String (LeetCode 28) and Shortest Palindrome (LeetCode 214) are the interview forms where the prefix function gives a linear solution.",
-              "estimatedMinutes": 40,
-              "epistemicType": "procedural-code",
-              "recommendedWidget": "step-through-execution-tracer",
-              "prerequisiteTopicIds": [
-                "topic.4.3.rabin-karp"
+                "topic.4.5.segment-tree"
               ]
             }
           ]
@@ -741,13 +1306,13 @@
     {
       "tierNumber": 5,
       "title": "Graph Algorithms",
-      "description": "Models problems as graphs and answers the standard questions on them: reachability and ordering, connectivity and minimum spanning trees, and shortest paths with and without negative edge weights.",
+      "description": "Models problems as graphs and answers the standard questions on them: traversal and ordering, connectivity and its weak points, minimum spanning trees, shortest paths in every weight regime, and maximum flow and matching.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "5.1",
           "title": "Representation and Traversal",
-          "description": "Chooses between matrix and list representations, then uses BFS and DFS for unweighted distances, edge classification, cycle detection and topological ordering of dependencies.",
+          "description": "Chooses between matrix and list representations, then uses BFS and DFS for unweighted distances, edge classification, cycle detection, two-colouring and topological ordering of dependencies.",
           "topics": [
             {
               "topicId": "topic.5.1.graph-representations",
@@ -761,7 +1326,7 @@
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
                 "topic.1.1.complexity-budget",
-                "topic.2.3.linked-list-reversal"
+                "topic.2.4.linked-list-reversal"
               ]
             },
             {
@@ -776,7 +1341,7 @@
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
                 "topic.5.1.graph-representations",
-                "topic.2.3.stacks-queues-expressions"
+                "topic.2.5.stacks-queues-expressions"
               ]
             },
             {
@@ -792,6 +1357,21 @@
               "prerequisiteTopicIds": [
                 "topic.5.1.bfs",
                 "topic.3.1.recursion-call-stack"
+              ]
+            },
+            {
+              "topicId": "topic.5.1.bipartite-two-colouring",
+              "title": "Bipartite Graphs and Two-Colouring",
+              "understandSpec": "Testing whether vertices split into two sides with every edge crossing, by BFS or DFS that colours each neighbour opposite to its parent, the theorem that a graph is bipartite exactly when it has no odd cycle, and recovering that odd cycle as a certificate when colouring fails.",
+              "signOffGate": "Two-colour the graph with edges 1-2, 2-3, 3-4, 4-1, 4-5, 5-6 by BFS and list both sides; then add edge 1-5, find the conflicting edge, output the odd cycle it exposes, and explain why every tree is bipartite.",
+              "misconception": "A graph with a cycle cannot be bipartite. Only odd cycles break two-colouring; even cycles such as a square alternate colours without conflict, so grids and many cyclic graphs are still bipartite.",
+              "realWorldExample": "Is Graph Bipartite? (LeetCode 785) and Possible Bipartition (LeetCode 886) are the interview forms; worker-to-job and student-to-project assignment graphs are bipartite by construction, which is what lets matching algorithms later in the course run efficiently.",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.5.1.bfs",
+                "topic.5.1.dfs-cycle-detection"
               ]
             },
             {
@@ -813,8 +1393,8 @@
         {
           "clusterNumber": 2,
           "code": "5.2",
-          "title": "Connectivity and Minimum Spanning Trees",
-          "description": "Finds connected and strongly connected components, maintains merging sets with union-find, and builds minimum spanning trees with Kruskal and Prim, both justified by the cut property.",
+          "title": "Connectivity, Euler Tours and Union-Find",
+          "description": "Finds connected and strongly connected components, single points of failure with low-link values, walks that use every edge once, and maintains merging sets with union-find.",
           "topics": [
             {
               "topicId": "topic.5.2.connected-components-scc",
@@ -831,6 +1411,35 @@
               ]
             },
             {
+              "topicId": "topic.5.2.bridges-articulation-points",
+              "title": "Bridges and Articulation Points",
+              "understandSpec": "Tarjan's low-link values, low[v] = the earliest discovery time reachable from v's subtree with one back edge, used in a single DFS to find bridges (low[child] > disc[v]) and articulation points (low[child] ≥ disc[v], with a separate rule for the root) in O(V + E).",
+              "signOffGate": "Run DFS on the graph 1-2, 2-3, 3-1, 3-4, 4-5, 5-6, 6-4, 6-7, recording disc and low for every vertex; list the bridges and the articulation points, and justify why the DFS root needs its own condition.",
+              "misconception": "A vertex is an articulation point whenever its degree is at least two. A vertex inside a cycle has degree two and removing it disconnects nothing; what matters is whether some child subtree has no back edge climbing above it.",
+              "realWorldExample": "Critical Connections in a Network (LeetCode 1192) asks for bridges; network and power-grid engineers look for single points of failure, links or nodes whose loss splits the network, with exactly this analysis.",
+              "estimatedMinutes": 40,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.5.1.dfs-cycle-detection",
+                "topic.5.2.connected-components-scc"
+              ]
+            },
+            {
+              "topicId": "topic.5.2.eulerian-paths",
+              "title": "Eulerian Paths and Hierholzer's Algorithm",
+              "understandSpec": "Degree conditions for an Euler circuit (every vertex even, or in-degree equal to out-degree in a digraph, plus connectivity) and an Euler path (zero or two odd vertices), and Hierholzer's algorithm that splices sub-circuits by DFS in O(E), contrasted with the NP-complete Hamiltonian cycle.",
+              "signOffGate": "Decide from vertex degrees whether the Königsberg bridge multigraph has an Euler path; then run Hierholzer on the flights JFK→SFO, JFK→ATL, SFO→ATL, ATL→JFK, ATL→SFO from JFK in lexical order, showing the stack and the itinerary produced.",
+              "misconception": "Finding a walk that uses every edge once is as hard as visiting every vertex once. Euler paths are decided by degree counts and built in linear time; only the vertex version, Hamiltonian path, is NP-complete.",
+              "realWorldExample": "Euler's 1736 paper on the Königsberg bridges founded graph theory; Reconstruct Itinerary (LeetCode 332) is the interview form, and genome assemblers such as Velvet find Eulerian paths in de Bruijn graphs of DNA k-mers.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.5.1.dfs-cycle-detection"
+              ]
+            },
+            {
               "topicId": "topic.5.2.union-find",
               "title": "Union-Find with Path Compression",
               "understandSpec": "The disjoint-set structure with find and union over a parent array, union by rank or size to keep trees shallow, path compression to flatten them during find, the near-constant O(α(n)) amortized bound when both are combined, and why it supports merging but not splitting sets.",
@@ -842,11 +1451,19 @@
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
                 "topic.5.2.connected-components-scc",
-                "topic.1.2.amortized-analysis"
+                "topic.1.3.amortized-analysis"
               ]
-            },
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "5.3",
+          "title": "Minimum Spanning Trees",
+          "description": "Builds minimum spanning trees with Kruskal and Prim from the cut property, and uses the cut and cycle properties to answer uniqueness, bottleneck and weight-change questions.",
+          "topics": [
             {
-              "topicId": "topic.5.2.kruskal-cut-property",
+              "topicId": "topic.5.3.kruskal-cut-property",
               "title": "Minimum Spanning Trees: Cut Property and Kruskal",
               "understandSpec": "Why the lightest edge crossing any cut belongs to some MST (the cut property, proved by exchange), Kruskal's algorithm that sorts edges and keeps each edge joining two different union-find sets in O(E log E), the cycle property, and why distinct weights make the MST unique.",
               "signOffGate": "Run Kruskal on AB=4, AH=8, BC=8, BH=11, CD=7, CF=4, CI=2, DE=9, DF=14, EF=10, FG=2, GH=1, GI=6, HI=7, listing each edge accepted or rejected and the MST weight; then prove the cut property with an exchange argument.",
@@ -860,7 +1477,7 @@
               ]
             },
             {
-              "topicId": "topic.5.2.prim",
+              "topicId": "topic.5.3.prim",
               "title": "Prim's Algorithm",
               "understandSpec": "Growing a single tree from a start vertex by repeatedly adding the cheapest edge leaving it, using a min-heap keyed on each vertex's best connecting edge for O(E log V), or an O(V²) array version that wins on dense graphs, and how this differs from Kruskal in what it keeps sorted.",
               "signOffGate": "Run Prim from A on the same 9-vertex CLRS graph used for Kruskal, writing the heap contents and key[] after each extraction; confirm the MST weight matches, and decide which algorithm suits a dense graph given as an adjacency matrix.",
@@ -870,20 +1487,50 @@
               "epistemicType": "procedural-code",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.5.2.kruskal-cut-property",
-                "topic.4.2.binary-heaps"
+                "topic.5.3.kruskal-cut-property",
+                "topic.4.4.binary-heaps"
+              ]
+            },
+            {
+              "topicId": "topic.5.3.mst-properties",
+              "title": "MST Properties, Uniqueness and Borůvka",
+              "understandSpec": "Facts that follow from the cut and cycle properties: the unique heaviest edge of a cycle is in no MST, distinct weights give a unique MST, adding a constant to every weight keeps the MST, every MST minimises the largest edge (bottleneck), and Borůvka's O(E log V) rounds.",
+              "signOffGate": "For a 5-vertex graph you draw with one tied weight, decide whether the MST is unique and list every MST; prove that squaring all positive weights keeps the MST but can change shortest paths; then run one Borůvka round on the CLRS 9-vertex graph.",
+              "misconception": "The shortest path between two vertices always runs along the MST. The MST minimises total weight over spanning trees, not any single path; a direct edge of weight 3 beats a tree path of weight 2 + 2.",
+              "realWorldExample": "GATE CS asks MST property questions (uniqueness, number of MSTs, effect of changing weights) in most years; Borůvka designed his 1926 algorithm for the Moravian electricity network, and it is the basis of parallel MST on GPUs.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.5.3.kruskal-cut-property",
+                "topic.5.3.prim"
               ]
             }
           ]
         },
         {
-          "clusterNumber": 3,
-          "code": "5.3",
+          "clusterNumber": 4,
+          "code": "5.4",
           "title": "Shortest Paths",
-          "description": "Single-source shortest paths with Dijkstra and Bellman-Ford, including why negative edges break the first and how the second detects negative cycles, then all-pairs distances with Floyd-Warshall.",
+          "description": "Single-source shortest paths in DAGs, with Dijkstra for non-negative weights and with Bellman-Ford for negative ones, then all-pairs distances with Floyd-Warshall and Johnson's reweighting.",
           "topics": [
             {
-              "topicId": "topic.5.3.dijkstra",
+              "topicId": "topic.5.4.dag-shortest-paths",
+              "title": "Shortest and Longest Paths in DAGs",
+              "understandSpec": "Relaxing edges in topological order so each vertex's distance is final when reached, giving single-source shortest paths in O(V + E) even with negative weights, longest paths by maximising instead, and critical-path analysis where the longest path is the minimum project duration.",
+              "signOffGate": "Compute shortest distances from s in the DAG s→a=2, s→b=6, a→b=−3, a→c=4, b→c=1, b→d=5, c→d=2 by relaxing in topological order; then define a 5-task project with durations and dependencies and find its critical path.",
+              "misconception": "Longest path is NP-hard, so no efficient algorithm exists for it anywhere. That holds for general graphs; a DAG has no cycles to exploit, so longest paths come out of a single topological-order pass.",
+              "realWorldExample": "The critical-path method, developed at DuPont in the late 1950s, schedules construction and software projects; build tools such as Bazel report the critical path of the action graph to show which steps bound total build time.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.5.1.topological-sort",
+                "topic.5.1.bfs"
+              ]
+            },
+            {
+              "topicId": "topic.5.4.dijkstra",
               "title": "Dijkstra's Algorithm",
               "understandSpec": "Single-source shortest paths with non-negative weights: repeatedly settle the unsettled vertex with the smallest tentative distance and relax its edges, O((V + E) log V) with a binary heap and lazy deletion of stale entries, and the greedy invariant that fails once any edge is negative.",
               "signOffGate": "Run Dijkstra from S on S→A=4, S→B=1, B→A=2, A→C=1, B→C=5, C→D=3, writing the heap and dist[] after each extraction; then add one edge of weight -3 that makes it return a wrong distance and name the vertex settled too early.",
@@ -894,11 +1541,11 @@
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
                 "topic.5.1.bfs",
-                "topic.4.2.binary-heaps"
+                "topic.4.4.binary-heaps"
               ]
             },
             {
-              "topicId": "topic.5.3.bellman-ford",
+              "topicId": "topic.5.4.bellman-ford",
               "title": "Bellman-Ford and Negative Cycles",
               "understandSpec": "Relaxing every edge V-1 times so shortest paths of up to V-1 edges are found even with negative weights, detecting a reachable negative cycle when a V-th pass still relaxes an edge, its O(VE) cost, and the distributed version behind distance-vector routing and its count-to-infinity problem.",
               "signOffGate": "Run Bellman-Ford from S on S→A=4, S→B=5, A→C=-3, B→A=-2, C→B=6, writing dist[] after each pass in a fixed edge order; then change C→B to 3 and show the extra pass detecting the negative cycle.",
@@ -908,11 +1555,11 @@
               "epistemicType": "procedural-code",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.5.3.dijkstra"
+                "topic.5.4.dijkstra"
               ]
             },
             {
-              "topicId": "topic.5.3.floyd-warshall",
+              "topicId": "topic.5.4.floyd-warshall",
               "title": "Floyd-Warshall All-Pairs Shortest Paths",
               "understandSpec": "The DP in which dist[i][j] after phase k is the shortest path using only intermediate vertices from {1..k}, updated as min(dist[i][j], dist[i][k] + dist[k][j]) in O(V³) time and O(V²) space, why k must be the outermost loop, and negative-cycle detection from a negative diagonal entry.",
               "signOffGate": "Run Floyd-Warshall on the digraph 1→2=3, 1→4=7, 2→1=8, 2→3=2, 3→1=5, 3→4=1, 4→1=2, writing the distance matrix after each k; then explain what goes wrong if the k loop is made innermost.",
@@ -922,7 +1569,88 @@
               "epistemicType": "formal-math",
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.5.3.bellman-ford"
+                "topic.5.4.bellman-ford"
+              ]
+            },
+            {
+              "topicId": "topic.5.4.johnson-all-pairs",
+              "title": "Johnson's Algorithm for Sparse All-Pairs Paths",
+              "understandSpec": "Adding a source joined to every vertex by zero-weight edges, running Bellman-Ford once to get potentials h(v), reweighting w'(u,v) = w(u,v) + h(u) − h(v) ≥ 0 so every s-to-t path shifts by the same amount, then running Dijkstra from every vertex for O(VE log V) total.",
+              "signOffGate": "Define a 4-vertex digraph with one negative edge, compute h(v), list every reweighted edge and show each is non-negative; prove a path's new length is its old length plus h(s) − h(t); and compare Johnson with Floyd-Warshall at V = 10^4, E = 5×10^4.",
+              "misconception": "Adding one large constant to every edge removes negative weights safely. That penalises paths with more edges and can change which path is shortest; Johnson's potentials shift every s-to-t path equally, so the ordering is preserved.",
+              "realWorldExample": "CLRS section 25.3 presents Johnson's algorithm for sparse graphs; the same potential reweighting lets min-cost-flow solvers run Dijkstra despite negative residual edges, and A* search's heuristic acts as a potential in the same way.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.5.4.floyd-warshall",
+                "topic.5.4.dijkstra"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 5,
+          "code": "5.5",
+          "title": "Network Flow and Matching",
+          "description": "Maximum flow through capacitated networks with augmenting paths in residual graphs, the max-flow min-cut theorem, and bipartite matching solved as a unit-capacity flow problem.",
+          "topics": [
+            {
+              "topicId": "topic.5.5.ford-fulkerson",
+              "title": "Flow Networks and Ford-Fulkerson",
+              "understandSpec": "Flow networks with capacity and conservation constraints, the residual graph whose backward edges let flow be undone, augmenting paths, and Ford-Fulkerson's O(E·|f*|) bound for integer capacities, with the classic example where poor path choices need |f*| iterations.",
+              "signOffGate": "Find the maximum flow of the 6-vertex CLRS network (value 23) by augmenting paths, drawing the residual graph after each augmentation and marking backward edges used; then build the 4-vertex network with a capacity-1 middle edge where bad path choices need 2000 augmentations.",
+              "misconception": "Greedily pushing flow along any path and never undoing it finds the maximum. Without backward residual edges an early path can block the optimum; augmenting along a backward edge reroutes flow that was sent the wrong way.",
+              "realWorldExample": "Ford and Fulkerson's 1956 work grew out of a RAND study of Soviet railway capacity; max flow sizes network throughput, and graph-cut image segmentation such as Boykov-Kolmogorov solves one max-flow problem per image.",
+              "estimatedMinutes": 40,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.5.1.bfs",
+                "topic.5.1.dfs-cycle-detection"
+              ]
+            },
+            {
+              "topicId": "topic.5.5.edmonds-karp",
+              "title": "Edmonds-Karp and Polynomial-Time Max Flow",
+              "understandSpec": "Choosing each augmenting path by BFS, the shortest in edges, so residual distances never decrease and each edge becomes critical at most V/2 times, giving O(VE²) regardless of capacities; and Dinic's level graphs and blocking flows, O(V²E) in general and much faster on unit networks.",
+              "signOffGate": "Run Edmonds-Karp on the CLRS network, writing each BFS path and its bottleneck; then explain why the shortest-path distance to any vertex in the residual graph never decreases, and why that bounds the number of augmentations by O(VE).",
+              "misconception": "Ford-Fulkerson's running time depends only on the graph's size. With arbitrary path choices it depends on the flow value and may not even terminate with irrational capacities; choosing shortest paths is what makes the bound polynomial.",
+              "realWorldExample": "Edmonds and Karp published the BFS rule in 1972; Dinic's algorithm is the standard max-flow template in competitive programming, and Google OR-Tools ships a push-relabel max-flow solver for large instances.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.5.5.ford-fulkerson"
+              ]
+            },
+            {
+              "topicId": "topic.5.5.max-flow-min-cut",
+              "title": "The Max-Flow Min-Cut Theorem",
+              "understandSpec": "An s-t cut's capacity counts only edges from the source side to the sink side, every flow is bounded by every cut, and when no augmenting path remains the vertices reachable from s in the residual graph form a cut whose capacity equals the flow, so max flow = min cut.",
+              "signOffGate": "After computing a maximum flow, find a minimum cut by BFS from s in the final residual graph, list the cut edges and check that their capacity equals the flow; then model 'fewest edges whose removal disconnects s from t' as a min-cut problem.",
+              "misconception": "A cut's capacity counts every edge crossing it in either direction. Only edges from the source side to the sink side count; edges pointing back toward s add nothing, because flow on them would cross the cut the wrong way.",
+              "realWorldExample": "Project selection, image segmentation and baseball elimination are classic min-cut models in Kleinberg-Tardos; Menger's theorem on edge-disjoint paths, behind network link-redundancy checks, is the unit-capacity special case.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.5.5.edmonds-karp"
+              ]
+            },
+            {
+              "topicId": "topic.5.5.bipartite-matching",
+              "title": "Bipartite Matching via Max Flow",
+              "understandSpec": "Reducing maximum bipartite matching to unit-capacity max flow from a source through left vertices and right vertices to a sink, Kuhn's augmenting-path algorithm in O(VE), why integral capacities give an integral flow, and König's theorem that maximum matching equals minimum vertex cover in bipartite graphs.",
+              "signOffGate": "Build the flow network for 4 applicants and 4 jobs with eligibilities you define, find a maximum matching by augmenting paths, show one augmentation that reroutes an earlier match, and read a minimum vertex cover from the final residual graph.",
+              "misconception": "Matching each left vertex to its first free neighbour gives a maximum matching. Early choices can block later vertices; augmenting paths that alternate unmatched and matched edges are needed to reroute and reach the maximum.",
+              "realWorldExample": "Ride-hailing dispatch and exam-seat allocation are bipartite matching problems; Hopcroft-Karp's O(E√V) bound (1973) makes million-edge instances routine, and Maximum Number of Accepted Invitations (LeetCode 1820) is the interview form.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.5.5.max-flow-min-cut",
+                "topic.5.1.bipartite-two-colouring"
               ]
             }
           ]
@@ -931,14 +1659,14 @@
     },
     {
       "tierNumber": 6,
-      "title": "Greedy, Dynamic Programming and Intractability",
-      "description": "Teaches the two main design paradigms for optimisation problems, when a greedy choice is provably safe and how to formulate a DP, and closes with the theory that says when no efficient exact algorithm is expected.",
+      "title": "Greedy Algorithms and Dynamic Programming",
+      "description": "Teaches the two main design paradigms for optimisation problems: when a greedy choice is provably safe, and how to formulate, order and compress a DP across sequence, interval, tree and subset state spaces.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "6.1",
           "title": "Greedy Algorithms",
-          "description": "Proves greedy choices with exchange and stays-ahead arguments, rejects wrong rules with small counterexamples, and applies the method to interval scheduling and Huffman coding.",
+          "description": "Proves greedy choices with exchange and stays-ahead arguments, rejects wrong rules with small counterexamples, and applies the method to interval and deadline scheduling, Huffman coding and cache eviction.",
           "topics": [
             {
               "topicId": "topic.6.1.greedy-exchange-argument",
@@ -966,7 +1694,22 @@
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
                 "topic.6.1.greedy-exchange-argument",
-                "topic.4.2.binary-heaps"
+                "topic.4.4.binary-heaps"
+              ]
+            },
+            {
+              "topicId": "topic.6.1.job-sequencing-deadlines",
+              "title": "Job Sequencing with Deadlines and Minimising Lateness",
+              "understandSpec": "Scheduling unit-time jobs with deadlines and profits by taking jobs in decreasing profit and placing each in the latest free slot before its deadline, the exchange argument for optimality, union-find to find free slots fast, and earliest-deadline-first for minimising maximum lateness.",
+              "signOffGate": "Schedule jobs (deadline, profit) = (2,100), (1,19), (2,27), (1,25), (3,15) for maximum profit, writing the slot array after each job; then order jobs of lengths 3, 2, 1 with deadlines 6, 8, 9 to minimise maximum lateness and prove EDF optimal by swapping an inversion.",
+              "misconception": "Running the most profitable jobs first maximises profit. Putting a job in the latest slot its deadline allows keeps earlier slots free for jobs with tighter deadlines; running it first can lock those jobs out.",
+              "realWorldExample": "Job sequencing with deadlines is a standard DAA and GATE question; real-time operating systems schedule by earliest deadline first, and Maximum Profit in Job Scheduling (LeetCode 1235) is a weighted interview relative that needs DP instead.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.6.1.interval-scheduling",
+                "topic.5.2.union-find"
               ]
             },
             {
@@ -981,8 +1724,24 @@
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
                 "topic.6.1.greedy-exchange-argument",
-                "topic.4.2.binary-heaps"
+                "topic.4.4.binary-heaps"
               ]
+            },
+            {
+              "topicId": "topic.6.1.offline-caching-belady",
+              "title": "Offline Caching: Belady's Farthest-in-Future Rule",
+              "understandSpec": "Evicting the cached item whose next request lies farthest in the future, the exchange argument that turns any eviction schedule into this one without adding misses, why it needs the entire future request sequence, and why LRU is its practical online stand-in.",
+              "signOffGate": "With a cache of 3 and requests 7,0,1,2,0,3,0,4,2,3,0,3,2, count misses under farthest-in-future, LRU and FIFO, showing the cache after each miss; then sketch the exchange step that makes a schedule agree with the greedy one on one more request.",
+              "misconception": "LRU is the optimal eviction policy. No online policy is optimal on every sequence; Belady's offline rule beats LRU on specific sequences, and an adversary can force any online policy to miss up to k times as often as the optimum.",
+              "realWorldExample": "László Belady described the MIN algorithm at IBM in 1966; OS courses and GATE use it as the optimal baseline in page-replacement questions, and CPU-cache and CDN research scores new eviction policies by their gap to Belady's miss rate.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.6.1.greedy-exchange-argument",
+                "topic.2.4.lru-cache-design"
+              ],
+              "calculator": "page_replacement"
             }
           ]
         },
@@ -990,7 +1749,7 @@
           "clusterNumber": 2,
           "code": "6.2",
           "title": "Dynamic Programming Foundations",
-          "description": "Defines states and recurrences, contrasts memoization with tabulation, and works through 1D, grid and knapsack DPs, including the loop-order details that exams and interviews test.",
+          "description": "Defines states and recurrences, contrasts memoization with tabulation, views every DP as a path problem on a DAG, and works through grid, knapsack and counting DPs with their loop-order details.",
           "topics": [
             {
               "topicId": "topic.6.2.memoization-vs-tabulation",
@@ -1004,6 +1763,21 @@
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
                 "topic.3.1.recursion-call-stack"
+              ]
+            },
+            {
+              "topicId": "topic.6.2.dp-as-dag",
+              "title": "Dynamic Programs as Paths in a DAG",
+              "understandSpec": "Treating DP states as vertices and recurrence dependencies as edges of a DAG, so a DP is a shortest-path, longest-path or path-counting computation in topological order; why cyclic dependencies signal a state that is missing information, and reading running time as states × transitions.",
+              "signOffGate": "Draw the state DAG for coin change with coins {1, 3, 4} and amount 6, identify the shortest path that gives the answer, and compute the time bound as states × transitions; then add a rule that creates a cycle and redesign the state to remove it.",
+              "misconception": "Memoization works for any recursion with repeated subproblems. If subproblems depend on each other cyclically the recursion never bottoms out; the state must be extended, for example with a step count, until dependencies form a DAG.",
+              "realWorldExample": "Dasgupta, Papadimitriou and Vazirani's Algorithms introduces dynamic programming through DAG shortest paths; speech recognisers and GPS map-matching decode with the Viterbi algorithm, a best path through a trellis DAG of states over time.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.6.2.memoization-vs-tabulation",
+                "topic.5.4.dag-shortest-paths"
               ]
             },
             {
@@ -1047,6 +1821,21 @@
               "prerequisiteTopicIds": [
                 "topic.6.2.knapsack-0-1"
               ]
+            },
+            {
+              "topicId": "topic.6.2.counting-dp-catalan",
+              "title": "Counting with DP: Catalan Numbers and Modular Answers",
+              "understandSpec": "Counting DPs that sum over choices instead of optimising, the Catalan recurrence C(n) = Σ C(i)·C(n−1−i) that counts BST shapes, balanced bracketings and polygon triangulations, the closed form C(2n, n)/(n+1), and keeping answers mod 10^9+7 without overflow.",
+              "signOffGate": "Fill the table for the number of structurally distinct BSTs on 5 keys; draw the 5 BSTs on keys 1, 2, 3 and match them to the 5 bracketings of a·b·c·d; then rewrite the loop with modular addition and multiplication for n = 1000.",
+              "misconception": "A counting DP is the optimisation DP with max replaced by sum. Sum counts each object once only if the cases partition the objects; overlapping cases double-count, an error that max or min would silently tolerate.",
+              "realWorldExample": "GATE CS has asked for the number of distinct BSTs or binary trees on n nodes, a Catalan number; Unique Binary Search Trees (LeetCode 96) is the interview form, and contests ask for counts mod 10^9+7 because they overflow 64-bit integers quickly.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.6.2.memoization-vs-tabulation",
+                "topic.4.1.binary-tree-properties"
+              ]
             }
           ]
         },
@@ -1054,7 +1843,7 @@
           "clusterNumber": 3,
           "code": "6.3",
           "title": "DP on Sequences and Intervals",
-          "description": "DPs indexed by positions in one or two sequences or by a range: longest increasing subsequence, LCS and edit distance with traceback, and interval DP for matrix-chain ordering.",
+          "description": "DPs indexed by positions in one or two sequences or by a range: LIS, LCS and edit distance with traceback, palindromes, and interval DPs for matrix-chain order and optimal BSTs.",
           "topics": [
             {
               "topicId": "topic.6.3.longest-increasing-subsequence",
@@ -1068,7 +1857,7 @@
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
                 "topic.6.2.memoization-vs-tabulation",
-                "topic.3.3.binary-search-invariants"
+                "topic.3.5.binary-search-invariants"
               ]
             },
             {
@@ -1086,6 +1875,20 @@
               ]
             },
             {
+              "topicId": "topic.6.3.palindrome-dp",
+              "title": "Palindromic Subsequences and Partitioning",
+              "understandSpec": "Range DPs on one string: dp[i][j] for the longest palindromic subsequence, expanding around 2n − 1 centres for the longest palindromic substring in O(n²) time and O(1) space, and minimum cuts for palindrome partitioning using a precomputed isPalindrome table.",
+              "signOffGate": "Fill the longest-palindromic-subsequence table for 'bbbab' in order of increasing length; find the longest palindromic substring of 'cbbd' by expanding around centres; and compute the minimum cuts that split 'aab' into palindromes.",
+              "misconception": "The longest palindromic substring and subsequence are the same problem. A subsequence may skip characters and a substring may not: 'bbbab' has a palindromic subsequence of length 4, but its longest palindromic substring, 'bbb', has length 3.",
+              "realWorldExample": "Longest Palindromic Substring (LeetCode 5), Longest Palindromic Subsequence (LeetCode 516) and Palindrome Partitioning II (LeetCode 132) are frequent interview problems; exams like the reduction LPS(s) = LCS(s, reverse(s)).",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.6.3.lcs-edit-distance"
+              ]
+            },
+            {
               "topicId": "topic.6.3.interval-dp-matrix-chain",
               "title": "Interval DP and Matrix-Chain Multiplication",
               "understandSpec": "DP over contiguous ranges where dp[i][j] tries every split point k in i..j-1 and combines dp[i][k] with dp[k+1][j], filled in order of increasing interval length; O(n³) for matrix-chain multiplication, and why the split must be optimised rather than chosen greedily.",
@@ -1098,15 +1901,60 @@
               "prerequisiteTopicIds": [
                 "topic.6.3.lcs-edit-distance"
               ]
+            },
+            {
+              "topicId": "topic.6.3.optimal-bst",
+              "title": "Optimal Binary Search Trees",
+              "understandSpec": "Choosing the BST shape that minimises expected search cost for known access probabilities, the interval DP e[i][j] = min over roots r of e[i][r−1] + e[r+1][j] + w(i, j), O(n³) time, Knuth's root-monotonicity speed-up to O(n²), and why picking the most probable key as root fails.",
+              "signOffGate": "Build the optimal BST for keys A, B, C with access probabilities 0.34, 0.33, 0.33 by filling the cost and root tables; compute its expected search cost, and compare it with the tree that puts the most probable key at the root.",
+              "misconception": "Putting the most frequently searched key at the root gives the optimal tree. A key only slightly more popular at one end can unbalance everything else; with 0.34, 0.33, 0.33 the tree rooted at the middle key is cheaper.",
+              "realWorldExample": "CLRS section 15.5 and Knuth's 1971 paper define the problem, and it is a standard DAA exam DP next to matrix-chain multiplication; static dictionaries such as compiler keyword tables with skewed lookup frequencies are the motivating case.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.6.3.interval-dp-matrix-chain",
+                "topic.4.2.bst-operations"
+              ]
             }
           ]
         },
         {
           "clusterNumber": 4,
           "code": "6.4",
-          "title": "Exponential Algorithms and NP-Completeness",
-          "description": "Solves small instances of hard problems exactly with bitmask DP, then defines P, NP and NP-completeness and the polynomial-time reductions used to prove that a new problem is hard.",
+          "title": "DP with Richer State",
+          "description": "DPs whose state adds a mode, a tree node or a subset: buy, hold and cooldown state machines, take-or-skip values computed bottom-up over trees, and bitmask states for small exponential problems.",
           "topics": [
+            {
+              "topicId": "topic.6.4.state-machine-dp",
+              "title": "State-Machine DP: Stock Trading Problems",
+              "understandSpec": "Adding a small finite mode to the DP state, such as holding or not holding, cooling down or transactions used, writing the day-to-day transitions between modes, and rolling the table into a few variables, which turns the buy-and-sell problem family into one method.",
+              "signOffGate": "Draw the hold, sold and rest state machine for trading with a one-day cooldown and compute the maximum profit for prices [1,2,3,0,2]; then extend the state to at most 2 transactions and solve prices [3,3,5,0,0,3,1,4].",
+              "misconception": "Each stock-trading variant needs its own clever trick. They are one DP over (day, holding, transactions used, cooling down); each variant only changes which modes exist and which transitions are allowed.",
+              "realWorldExample": "Best Time to Buy and Sell Stock with Cooldown (LeetCode 309), III (LeetCode 123) and with Transaction Fee (LeetCode 714) form the interview series; regular-expression matchers run the same state-by-position tables over an automaton.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.6.2.memoization-vs-tabulation",
+                "topic.6.2.dp-as-dag"
+              ]
+            },
+            {
+              "topicId": "topic.6.4.tree-dp",
+              "title": "Dynamic Programming on Trees",
+              "understandSpec": "Computing DP values bottom-up over a rooted tree in postorder, where each node combines its children's answers: maximum-weight independent set with take and skip states, minimum vertex cover on trees, and rerooting to answer a question for every node as root in two passes, all in O(n).",
+              "signOffGate": "Compute the maximum-weight independent set of a 7-node tree with weights you assign, writing (take, skip) at every node; solve House Robber III on [3,4,5,1,3,null,1]; then sketch how rerooting gives the sum of distances from every node.",
+              "misconception": "Independent set is NP-hard, so trees need exponential search too. On a tree each subtree interacts with the rest only through its root, so two states per node suffice and the problem becomes linear time.",
+              "realWorldExample": "House Robber III (LeetCode 337), Binary Tree Cameras (LeetCode 968) and Sum of Distances in Tree (LeetCode 834) are the interview forms; phylogenetics software scores evolutionary trees with Felsenstein's pruning algorithm, a tree DP.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.4.1.tree-recursion",
+                "topic.6.2.memoization-vs-tabulation"
+              ]
+            },
             {
               "topicId": "topic.6.4.bitmask-dp-tsp",
               "title": "Bitmask DP and the Travelling Salesman Problem",
@@ -1121,9 +1969,232 @@
                 "topic.6.2.memoization-vs-tabulation",
                 "topic.1.1.complexity-budget"
               ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 7,
+      "title": "Strings, Number Theory and Geometry",
+      "description": "Specialised algorithm families from the later CLRS chapters: linear-time pattern matching and suffix structures, the number-theoretic algorithms behind RSA and the FFT, and computational-geometry primitives.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "7.1",
+          "title": "Tries and String Matching",
+          "description": "Prefix trees for dictionaries and autocomplete, finding a pattern in text with Rabin-Karp's rolling hash and KMP's prefix function, and suffix arrays for repeated-substring queries.",
+          "topics": [
+            {
+              "topicId": "topic.7.1.tries",
+              "title": "Tries",
+              "understandSpec": "A tree keyed by characters where each root path spells a prefix, giving insert and lookup in O(L) for a key of length L regardless of how many keys are stored; prefix queries and autocomplete, the memory cost of child arrays versus maps, and compressed (radix) tries.",
+              "signOffGate": "Insert 'car', 'cart', 'care', 'cat' and 'dog' into a trie, mark terminal nodes and list the nodes visited by startsWith('ca'); then implement insert, search and startsWith and estimate the node count against storing the words in a hash set.",
+              "misconception": "A trie always saves memory because shared prefixes are stored once. With a 26-pointer array per node, sparse tries use far more memory than a hash set; compression or map-based children is usually needed.",
+              "realWorldExample": "Implement Trie (LeetCode 208) and Word Search II (LeetCode 212) are common interview problems; IP routers use compressed tries for longest-prefix match on routing tables, and search boxes use tries for prefix completion.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.4.1.binary-tree-traversals",
+                "topic.2.3.hash-maps-as-a-tool"
+              ]
             },
             {
-              "topicId": "topic.6.4.p-np-np-complete",
+              "topicId": "topic.7.1.rabin-karp",
+              "title": "String Matching and Rabin-Karp",
+              "understandSpec": "Naive matching in O(nm), and Rabin-Karp's rolling hash that updates a window's polynomial hash in O(1) per shift and verifies each hash hit to rule out spurious matches, giving expected O(n + m) but O(nm) worst case; choosing base and modulus, and why it extends to multi-pattern search.",
+              "signOffGate": "With base 10 and modulus 13, compute the hash of every length-3 window of '31415926' by rolling, find the occurrences of pattern '159', and mark any spurious hit; then explain how an adversary could force the O(nm) worst case.",
+              "misconception": "A hash match means the pattern was found. Different strings can share a hash modulo q, so every hit must be confirmed character by character, or the algorithm silently reports false matches.",
+              "realWorldExample": "rsync finds unchanged blocks with a rolling checksum so only differences are sent, and plagiarism detectors such as Stanford's MOSS fingerprint documents with hashes of k-grams; Repeated DNA Sequences (LeetCode 187) uses the same idea.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.2.3.hash-functions-and-chaining",
+                "topic.2.2.sliding-window"
+              ]
+            },
+            {
+              "topicId": "topic.7.1.kmp-prefix-function",
+              "title": "Knuth-Morris-Pratt and the Prefix Function",
+              "understandSpec": "Computing the prefix (failure) function π[i], the length of the longest proper prefix of P[0..i] that is also its suffix, and using it so the text pointer never moves backward, for an O(n + m) worst case; and why π is built by matching the pattern against itself.",
+              "signOffGate": "Compute the prefix function for 'ABABCABAB', then trace KMP searching for it in 'ABABDABACDABABCABAB', showing each mismatch and the fallback π dictates; state the bound on total comparisons and why it is linear.",
+              "misconception": "On a mismatch KMP restarts the pattern from its beginning. It falls back to π[j-1], reusing the matched prefix that is also a suffix, so no text character is re-examined after the pointer passes it.",
+              "realWorldExample": "GATE CS asks for the failure function of a given pattern; Find the Index of the First Occurrence in a String (LeetCode 28) and Shortest Palindrome (LeetCode 214) are the interview forms where the prefix function gives a linear solution.",
+              "estimatedMinutes": 40,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.7.1.rabin-karp"
+              ]
+            },
+            {
+              "topicId": "topic.7.1.suffix-arrays",
+              "title": "Suffix Arrays and the LCP Array",
+              "understandSpec": "Sorting all suffixes of a string into a suffix array, building it in O(n log n) by prefix doubling with rank pairs, computing the LCP array in O(n) with Kasai's algorithm, and using them for substring search by binary search, the longest repeated substring and distinct-substring counts.",
+              "signOffGate": "Build the suffix array and LCP array of 'banana' by hand, find the longest repeated substring, count distinct substrings as n(n+1)/2 − ΣLCP, and binary search the suffix array for 'ana'.",
+              "misconception": "Keeping all suffixes in sorted order needs O(n²) memory. A suffix array stores only the n starting positions; the suffix text is read from the original string whenever two suffixes are compared.",
+              "realWorldExample": "The Burrows-Wheeler transform in bzip2 is computed from sorted rotations, and read aligners such as BWA and Bowtie index genomes with suffix-array-based FM-indexes; Longest Duplicate Substring (LeetCode 1044) is the interview form.",
+              "estimatedMinutes": 40,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.7.1.kmp-prefix-function",
+                "topic.3.3.counting-radix-sort"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "7.2",
+          "title": "Number-Theoretic and Algebraic Algorithms",
+          "description": "Euclid's algorithm and modular inverses, fast modular exponentiation, prime sieves, RSA with Miller-Rabin primality testing, and the FFT for multiplying polynomials in O(n log n).",
+          "topics": [
+            {
+              "topicId": "topic.7.2.euclid-gcd",
+              "title": "Euclid's Algorithm and Extended GCD",
+              "understandSpec": "Why gcd(a, b) = gcd(b, a mod b), why it takes O(log min(a, b)) steps with consecutive Fibonacci numbers as the worst case (Lamé's theorem), the extended algorithm that finds x and y with ax + by = gcd(a, b), and using it for linear Diophantine equations and modular inverses.",
+              "signOffGate": "Trace extended Euclid on (240, 46), writing each quotient, remainder and back-substituted coefficient, and verify 240x + 46y = 2; then find the inverse of 17 mod 3120 and decide whether 6x + 9y = 7 has integer solutions.",
+              "misconception": "Euclid's algorithm is slow on big numbers because it subtracts repeatedly. The modulo form replaces runs of subtractions with one division, and the remainder at least halves every two steps, so 2048-bit inputs need only a few thousand iterations.",
+              "realWorldExample": "Every RSA key generation computes d = e⁻¹ mod φ(n) with extended Euclid, which Python 3.8+ exposes as pow(e, -1, m); Water and Jug Problem (LeetCode 365) reduces to checking whether the target is a multiple of a gcd.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.1.1.loop-invariants-correctness",
+                "topic.1.1.counting-loops-summations"
+              ]
+            },
+            {
+              "topicId": "topic.7.2.modular-exponentiation",
+              "title": "Modular Arithmetic and Fast Exponentiation",
+              "understandSpec": "Reducing sums and products mod m at every step, computing a^b mod m by repeated squaring with O(log b) multiplications driven by the bits of b, Fermat's little theorem for inverses modulo a prime, and avoiding 64-bit overflow when multiplying residues near 10^18.",
+              "signOffGate": "Compute 3^200 mod 13 by repeated squaring, listing the squares used from the binary form of 200; then find the inverse of 4 mod 10^9+7 with Fermat's little theorem, and explain why (a * b) % m overflows in 64-bit C when m ≈ 10^18.",
+              "misconception": "Division works under a modulus like multiplication: (a / b) mod m = (a mod m) / (b mod m). Dividing must become multiplying by b's modular inverse, which exists only when gcd(b, m) = 1.",
+              "realWorldExample": "RSA encryption and Diffie-Hellman key exchange are modular exponentiation on numbers thousands of bits long; Python's three-argument pow(a, b, m) implements square-and-multiply, and Pow(x, n) (LeetCode 50) is the interview form.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.7.2.euclid-gcd",
+                "topic.2.1.bit-manipulation"
+              ]
+            },
+            {
+              "topicId": "topic.7.2.sieve-of-eratosthenes",
+              "title": "Primes: Trial Division and the Sieve of Eratosthenes",
+              "understandSpec": "Testing primality by trial division up to √n in O(√n), the Sieve of Eratosthenes that crosses out multiples starting at p² in O(n log log n), the linear sieve that also records smallest prime factors for O(log n) factorisation, and memory as the practical limit.",
+              "signOffGate": "Run the sieve up to 50, listing the primes whose multiples you cross out and why crossing starts at p²; derive the n log log n bound from the sum of n/p over primes; then factorise 360 using a smallest-prime-factor table.",
+              "misconception": "Divisors up to n/2 must be checked to be sure a number is prime. Any composite n has a factor no larger than √n, so trial division to √n suffices, turning a check on 10^12 from impractical into about 10^6 divisions.",
+              "realWorldExample": "Count Primes (LeetCode 204) is the interview form; segmented sieves such as Kim Walisch's primesieve enumerate all primes below 10^12 in seconds, and GIMPS trial-factors Mersenne candidates before running the Lucas-Lehmer test.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.1.1.counting-loops-summations",
+                "topic.7.2.euclid-gcd"
+              ]
+            },
+            {
+              "topicId": "topic.7.2.rsa-miller-rabin",
+              "title": "RSA and Miller-Rabin Primality Testing",
+              "understandSpec": "RSA key generation (primes p and q, n = pq, e coprime to φ(n), d = e⁻¹ mod φ(n)), why decryption works by Euler's theorem, finding large primes with Miller-Rabin, whose error is at most 4^(−k) after k random bases, and why security rests on factoring n being hard.",
+              "signOffGate": "Generate a toy RSA key with p = 61, q = 53 and e = 17, then encrypt m = 65 and decrypt the result; run one Miller-Rabin round on n = 561 with base 2 and show how it exposes the Carmichael number that fools Fermat's test.",
+              "misconception": "RSA is secure because its encryption formula is kept secret. The algorithm is public; security depends on the difficulty of factoring n to recover φ(n), which is why key sizes grow as factoring methods and hardware improve.",
+              "realWorldExample": "Rivest, Shamir and Adleman published RSA in 1977; OpenSSL tests candidate primes with Miller-Rabin, and the 829-bit RSA-250 challenge number was factored in 2020, one reason 2048-bit keys are the accepted minimum.",
+              "estimatedMinutes": 40,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.7.2.modular-exponentiation",
+                "topic.7.2.euclid-gcd"
+              ]
+            },
+            {
+              "topicId": "topic.7.2.fft-polynomial-multiplication",
+              "title": "The Fast Fourier Transform for Polynomial Multiplication",
+              "understandSpec": "Multiplying degree-n polynomials by evaluating both at 2n points, multiplying pointwise and interpolating back; choosing complex roots of unity so evaluation splits into even and odd halves with T(n) = 2T(n/2) + O(n) = O(n log n), and the number-theoretic transform for exact integer results.",
+              "signOffGate": "Multiply (1 + 2x) by (3 + x) through point-value form at x = 1, −1, i and −i; then write the split A(x) = A_even(x²) + x·A_odd(x²), derive the recurrence, and explain why squaring the n-th roots of unity gives the (n/2)-th roots.",
+              "misconception": "The FFT is only a signal-processing tool. It is a fast polynomial evaluation and interpolation algorithm, so it also multiplies big integers, computes convolutions, and counts pair sums or wildcard string matches in O(n log n).",
+              "realWorldExample": "Cooley and Tukey's 1965 paper made the FFT practical; GMP multiplies very large integers with FFT-based Schönhage-Strassen, and Harvey and van der Hoeven's 2019 algorithm finally reached O(n log n) integer multiplication.",
+              "estimatedMinutes": 45,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.4.karatsuba-strassen",
+                "topic.7.2.modular-exponentiation"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "7.3",
+          "title": "Computational Geometry",
+          "description": "Builds geometric algorithms on one exact primitive, the cross product: orientation and segment intersection, polygon area and containment, and convex hulls in O(n log n).",
+          "topics": [
+            {
+              "topicId": "topic.7.3.orientation-segment-intersection",
+              "title": "Cross Products, Orientation and Segment Intersection",
+              "understandSpec": "The 2D cross product (b − a) × (c − a) whose sign gives the orientation of three points (counter-clockwise, clockwise or collinear) without division or angles, the four-orientation test for segment intersection plus collinear on-segment checks, and why integer arithmetic avoids precision errors.",
+              "signOffGate": "Compute the orientation of (0,0), (4,4), (1,2) and of (0,0), (4,4), (2,2); then decide whether segments (1,1)-(10,1) and (1,2)-(10,2) intersect, and whether (10,0)-(0,10) and (0,0)-(10,10) do, showing all four orientation signs and any collinear case.",
+              "misconception": "Comparing slopes is the natural way to test orientation. Slopes need division, break on vertical lines and lose precision; the sign of a cross product answers the same question with integer multiplications only.",
+              "realWorldExample": "CLRS section 33.1 builds every geometric primitive from the cross product; CAD kernels and GIS libraries use robust orientation predicates such as Shewchuk's adaptive-precision ones, and game engines test segment crossings for collision and line of sight.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.1.asymptotic-notation"
+              ]
+            },
+            {
+              "topicId": "topic.7.3.polygon-area-point-in-polygon",
+              "title": "Polygon Area and Point-in-Polygon Tests",
+              "understandSpec": "The shoelace formula, which sums the cross products of consecutive vertices to get a simple polygon's signed area with the sign revealing clockwise or counter-clockwise order, and ray-casting and winding-number tests for containment, including the vertex and edge cases that break naive code.",
+              "signOffGate": "Compute the area of the polygon (0,0), (4,0), (4,3), (2,5), (0,3) with the shoelace formula and state its orientation; decide whether (2,2) and (5,1) lie inside by ray casting, counting crossings, and explain the rule for a ray passing through a vertex.",
+              "misconception": "A point inside a polygon's bounding box is inside the polygon. The box test can only rule points out; concave polygons leave large empty regions inside their bounds, so an exact crossing or winding test is still required.",
+              "realWorldExample": "GIS systems test millions of GPS points against city and country boundaries with point-in-polygon, PostGIS exposes it as ST_Contains, and surveyors compute land-parcel areas from boundary coordinates with the shoelace formula.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.7.3.orientation-segment-intersection"
+              ]
+            },
+            {
+              "topicId": "topic.7.3.convex-hull",
+              "title": "Convex Hulls: Graham Scan and Monotone Chain",
+              "understandSpec": "The convex hull as the smallest convex polygon containing a point set, Graham scan sorting by angle around the lowest point and Andrew's monotone chain sorting by x, both popping any point that makes a non-left turn, O(n log n) from the sort, and the matching lower bound via sorting.",
+              "signOffGate": "Run Andrew's monotone chain on (0,0), (1,1), (2,2), (2,0), (2,4), (3,3), (4,2), (0,4), writing the stack after each point for the lower and upper hulls; then explain how the turn test keeps or drops collinear boundary points.",
+              "misconception": "Jarvis march (gift wrapping) is O(n log n) like Graham scan. It costs O(nh) for h hull points, which beats O(n log n) when the hull is small and degrades to O(n²) when every point lies on the hull.",
+              "realWorldExample": "Erect the Fence (LeetCode 587) asks for a convex hull; physics engines such as Bullet approximate shapes by convex hulls because the GJK collision test works only on convex shapes, and robot planners inflate obstacles the same way.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.7.3.orientation-segment-intersection",
+                "topic.3.3.comparison-sort-lower-bound"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 8,
+      "title": "Intractability and Coping with Hard Problems",
+      "description": "Closes the course with the theory that says when no efficient exact algorithm is expected, the reductions that prove it, and the exponential-but-exact and provably approximate methods used instead.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "8.1",
+          "title": "P, NP and Reductions",
+          "description": "Defines P, NP and NP-completeness, proves hardness with polynomial-time reductions to TSP and Subset Sum, and contrasts NP-complete 3-SAT with 2-SAT, which SCCs solve in linear time.",
+          "topics": [
+            {
+              "topicId": "topic.8.1.p-np-np-complete",
               "title": "P, NP and NP-Completeness",
               "understandSpec": "Decision problems, the class P (solvable in polynomial time) and NP (a proposed solution can be checked in polynomial time), NP-hard and NP-complete, the Cook-Levin theorem that SAT is NP-complete, and what such a result means in practice: use approximation, heuristics, solvers or small-n exact methods.",
               "signOffGate": "Classify as in P, NP-complete or not known to be either: shortest path, longest simple path, 2-SAT, 3-SAT, 0/1 knapsack (decision), sorting, 3-colouring, integer factorisation; for one NP-complete problem, describe the certificate and its verifier.",
@@ -1138,7 +2209,7 @@
               ]
             },
             {
-              "topicId": "topic.6.4.polynomial-reductions",
+              "topicId": "topic.8.1.polynomial-reductions",
               "title": "Polynomial-Time Reductions",
               "understandSpec": "Reducing problem A to problem B by a polynomial-time transformation of instances that preserves yes and no answers, why the direction matters (reduce a known NP-complete problem to the new one to prove hardness), and standard chains such as 3-SAT ≤p Independent Set ≤p Vertex Cover, and Clique.",
               "signOffGate": "Reduce Independent Set to Vertex Cover using the fact that S is independent exactly when V − S is a vertex cover, check it on a 5-vertex graph you draw, and explain why reducing Vertex Cover to SAT does not prove Vertex Cover is NP-hard.",
@@ -1148,7 +2219,120 @@
               "epistemicType": "formal-math",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.6.4.p-np-np-complete"
+                "topic.8.1.p-np-np-complete"
+              ]
+            },
+            {
+              "topicId": "topic.8.1.hamcycle-tsp-subset-sum",
+              "title": "Reductions to TSP and Subset Sum",
+              "understandSpec": "Two classic CLRS reductions: Hamiltonian cycle to TSP, giving existing edges cost 0 and missing edges cost 1 and asking for a tour of cost 0, and 3-SAT to Subset Sum, building base-10 numbers with one digit per variable and per clause so a target sum encodes a satisfying assignment.",
+              "signOffGate": "Turn a 5-vertex graph you draw into a TSP instance and show that a Hamiltonian cycle maps to a zero-cost tour and back; then build the Subset Sum numbers for (x1 ∨ ¬x2 ∨ x3) ∧ (¬x1 ∨ x2 ∨ x3) and check one satisfying assignment against the target.",
+              "misconception": "A reduction has to solve the hard problem by turning it into an easy-looking one. It only translates instances in polynomial time so that yes maps to yes and no to no; nothing about the target problem gets solved by the reduction.",
+              "realWorldExample": "Karp's 1972 list included Hamiltonian cycle and knapsack; the Subset Sum reduction is why knapsack is NP-complete despite its O(nW) table, and why logistics software settles for heuristic TSP tours on large instances.",
+              "estimatedMinutes": 40,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.8.1.polynomial-reductions",
+                "topic.6.2.knapsack-0-1"
+              ]
+            },
+            {
+              "topicId": "topic.8.1.two-sat",
+              "title": "2-SAT in Linear Time",
+              "understandSpec": "Converting each clause (a ∨ b) into the implications ¬a → b and ¬b → a, the theorem that the formula is unsatisfiable exactly when some x and ¬x share a strongly connected component, reading an assignment from the SCC order, and why 2-SAT is in P while 3-SAT is NP-complete.",
+              "signOffGate": "Build the implication graph for (x1 ∨ x2) ∧ (¬x1 ∨ x3) ∧ (¬x2 ∨ ¬x3) ∧ (¬x1 ∨ ¬x2), find its SCCs, decide satisfiability and extract an assignment; then add clauses that make it unsatisfiable and point to the SCC holding both x and ¬x.",
+              "misconception": "Because 3-SAT is NP-complete, every SAT variant is hard. With two literals per clause, each choice forces implications that can be followed through a graph, so 2-SAT is solved in O(n + m).",
+              "realWorldExample": "2-SAT models placement choices with two options each, such as putting every map label on one of two sides without overlaps, and is a standard SCC application in competitive programming; the 2-SAT versus 3-SAT contrast is the textbook picture of the P/NP-complete boundary.",
+              "estimatedMinutes": 35,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.8.1.p-np-np-complete",
+                "topic.5.2.connected-components-scc"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "8.2",
+          "title": "Coping with NP-Hardness",
+          "description": "What to do once a problem is NP-hard: halve the exponent with meet in the middle, prune search trees with bounds, and use approximation algorithms with proven ratios for vertex cover, metric TSP and set cover.",
+          "topics": [
+            {
+              "topicId": "topic.8.2.meet-in-the-middle",
+              "title": "Meet in the Middle",
+              "understandSpec": "Splitting a 2ⁿ search into two halves of 2^(n/2) each, enumerating every subset sum of each half, then combining with sorting plus two pointers or binary search, so subset sum with n = 40 drops from about 10^12 states to about 2×10^6 plus an O(2^(n/2)·n) sort.",
+              "signOffGate": "Decide whether a subset of [3,34,4,12,5,2] sums to 9 by splitting it into halves, listing both halves' subset sums and matching them; then use the complexity budget to check whether brute force and meet in the middle fit in one second for n = 40.",
+              "misconception": "Meet in the middle halves the running time. It takes roughly the square root, 2ⁿ down to about 2^(n/2); the price is memory for one half's 2^(n/2) sums, which is often the real limit.",
+              "realWorldExample": "The meet-in-the-middle attack is why double DES gives about 2^57 security rather than 2^112, and why Triple DES uses three stages; Closest Subsequence Sum (LeetCode 1755) is the interview form.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.6.4.bitmask-dp-tsp",
+                "topic.3.5.binary-search-invariants"
+              ],
+              "calculator": "complexity_budget"
+            },
+            {
+              "topicId": "topic.8.2.branch-and-bound",
+              "title": "Branch and Bound",
+              "understandSpec": "Exploring a state-space tree while pruning any node whose optimistic bound cannot beat the best solution found so far, using the fractional-knapsack relaxation as the bound for 0/1 knapsack and reduced cost matrices for TSP, and how best-first order and a good initial solution shrink the tree.",
+              "signOffGate": "Solve 0/1 knapsack with capacity 10 and items (weight, value) = (2,40), (3,50), (5,100), (4,95) by branch and bound with the fractional bound, drawing the tree with each node's bound and marking pruned nodes; then say when pruning stops helping.",
+              "misconception": "Branch and bound guarantees polynomial time because it prunes. Pruning only helps when bounds are tight; in the worst case it explores the whole exponential tree, even though it often solves practical instances quickly.",
+              "realWorldExample": "Integer-programming solvers such as Gurobi and CPLEX are built on branch and bound with LP relaxations as bounds; the Concorde solver used branch and cut to prove an optimal tour for an 85,900-city TSP instance in 2006.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.8.1.p-np-np-complete",
+                "topic.6.2.knapsack-0-1"
+              ]
+            },
+            {
+              "topicId": "topic.8.2.vertex-cover-approximation",
+              "title": "Approximation Ratios and 2-Approximate Vertex Cover",
+              "understandSpec": "What an α-approximation guarantees (a solution within a factor α of optimal on every input), the maximal-matching algorithm that takes both ends of each chosen edge and is within 2 of the minimum vertex cover because any cover needs one endpoint per matched edge, and why highest-degree greedy is worse.",
+              "signOffGate": "Run the matching-based 2-approximation on a 7-vertex graph you draw, compare its cover with an optimum you find by hand, and prove the factor 2 using the matching as a lower bound; then describe a graph family where highest-degree greedy is Θ(log n) times optimal.",
+              "misconception": "An approximation algorithm is a heuristic that usually does well. It comes with a proof that every output is within a stated factor of optimal, which a heuristic without a bound cannot promise.",
+              "realWorldExample": "CLRS chapter 35 opens with this algorithm; under the Unique Games Conjecture no polynomial algorithm achieves a factor of 2 − ε for vertex cover, and network monitoring places probes on a vertex cover so every link is watched.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.8.1.polynomial-reductions",
+                "topic.5.5.bipartite-matching"
+              ]
+            },
+            {
+              "topicId": "topic.8.2.metric-tsp-approximation",
+              "title": "Approximating Metric TSP",
+              "understandSpec": "When distances obey the triangle inequality, walking an MST in preorder and skipping repeated vertices gives a tour at most twice optimal, Christofides' 1.5-approximation adds a minimum perfect matching on odd-degree vertices, and general TSP has no constant-factor approximation unless P = NP.",
+              "signOffGate": "Build the MST of 6 points in the plane you choose, produce the preorder shortcut tour and check that it costs at most twice the MST weight; then prove the factor 2 from 'an optimal tour minus one edge is a spanning tree' and name the step Christofides changes.",
+              "misconception": "Any TSP instance can be approximated within a constant factor. Without the triangle inequality a constant-factor algorithm would decide Hamiltonian cycle, so shortcutting works only when skipping a vertex never lengthens the trip.",
+              "realWorldExample": "Christofides' 1976 bound of 1.5 stood for over 40 years until Karlin, Klein and Oveis Gharan improved it by about 10^(−36) in 2020; delivery and PCB-drilling routes are metric instances where MST-based tours give quick starting solutions.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.8.2.vertex-cover-approximation",
+                "topic.8.1.hamcycle-tsp-subset-sum"
+              ]
+            },
+            {
+              "topicId": "topic.8.2.set-cover-greedy",
+              "title": "Greedy Set Cover and Logarithmic Approximation",
+              "understandSpec": "Repeatedly picking the set that covers the most still-uncovered elements, the H(n) ≈ ln n approximation ratio proved by charging each element its share of the set that first covers it, the matching hardness result, and weighted set cover by best cost per newly covered element.",
+              "signOffGate": "Run greedy set cover on the universe {1..10} with six sets you define, recording the newly covered elements at each step; compare with the optimum, and construct an instance where greedy uses about log2 n sets while two suffice.",
+              "misconception": "Greedy set cover is near-optimal because each step is locally best. Its guarantee is only about ln n times optimal, and that is essentially the best possible: Dinur and Steurer (2014) showed doing better by a constant factor is NP-hard.",
+              "realWorldExample": "Chvátal's 1979 analysis gave the H(n) bound; selecting a small test suite that covers every code path, placing fire stations and choosing antivirus signatures are set-cover problems usually solved greedily.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.8.2.vertex-cover-approximation"
               ]
             }
           ]

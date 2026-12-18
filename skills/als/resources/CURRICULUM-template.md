@@ -28,7 +28,7 @@
 
 *Depth: [concept][contrast][trap]  |  Depends on: none*
 
-### Atomic Topics∂
+### Atomic Topics
 
 - [ ]  TCP vs UDP — what reliability costs, and why real-time media often picks UDP — *Tick off when: you can explain this out loud, unprompted, in your own words, including why it exists and what it costs.*
 - [ ]  HTTP/1.1 vs HTTP/2 vs HTTP/3 — where head-of-line blocking lives at each layer and why QUIC moved to UDP — *Tick off when: you can explain this out loud, unprompted, in your own words, including why it exists and what it costs.*

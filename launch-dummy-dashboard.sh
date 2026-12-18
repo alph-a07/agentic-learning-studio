@@ -23,7 +23,7 @@ echo "  🚀 AGENTIC LEARNING STUDIO — DUMMY PROJECT WORKBENCH"
 echo "============================================================================"
 echo "📁 Project Directory: ${SCRIPT_DIR}/dummy-project"
 echo "🎯 Instance Path:     ${DUMMY_DIR}"
-echo "🌐 Launching Dashboard on http://127.0.0.1:8420..."
+echo "🌐 Launching Dashboard on http://127.0.0.1:8420 (or the next free port)..."
 echo "============================================================================"
 echo ""
 

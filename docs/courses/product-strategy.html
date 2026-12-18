@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Product Management &amp; Strategy curriculum · Agentic Learning Studio</title>
+<meta name="description" content="Product Management &amp; Strategy: 134 topics in 8 stages. Deciding what to build and proving it worked: discovery, metrics, experiments, launch, pricing, growth and strategy."/>
+<link rel="canonical" href="https://alph-a07.github.io/agentic-learning-studio/courses/product-strategy.html"/>
+<meta name="robots" content="index, follow"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Product Management &amp; Strategy curriculum · Agentic Learning Studio"/>
+<meta property="og:description" content="Product Management &amp; Strategy: 134 topics in 8 stages. Deciding what to build and proving it worked: discovery, metrics, experiments, launch, pricing, growth and strategy."/>
+<meta property="og:url" content="https://alph-a07.github.io/agentic-learning-studio/courses/product-strategy.html"/>
+<meta property="og:image" content="https://alph-a07.github.io/agentic-learning-studio/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="theme-color" content="#f6f2ea"/>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"/>
+<link rel="alternate icon" href="../favicon.ico" type="image/x-icon"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../styles.css"/>
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search).get('theme');
+    var stored = localStorage.getItem('theme');
+    var dark = p ? p === 'dark' : stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', dark);
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#syllabus">Skip to the curriculum</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Agentic Learning Studio home">
+      <img src="../assets/logo.svg" alt="" width="32" height="32"/>
+      <span>Agentic Learning Studio</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html#how-it-works">How it works</a>
+      <a href="../index.html#features">Features</a>
+      <a href="../courses.html">Courses</a>
+      <a href="../index.html#install">Install</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <button class="icon-btn" type="button" onclick="toggleDarkMode()" aria-label="Switch light or dark theme" title="Theme (contrast)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" onclick="toggleMenu(this)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" data-open="false" onclick="closeMenu()">
+    <a href="../index.html#how-it-works">How it works</a>
+    <a href="../index.html#features">Features</a>
+    <a href="../courses.html">Courses</a>
+    <a href="../index.html#install">Install</a>
+    <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="page-head course-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../courses.html">Courses</a><span aria-hidden="true">/</span><a href="../courses.html?category=product">Product</a></nav>
+      <h1>Product Management &amp; Strategy</h1>
+      <p class="meta course-meta"><span><b>134</b> topics</span><span>~64 h</span><span>Beginner</span><span>8 stages</span></p>
+      <p class="lead">Deciding what to build and proving it worked: discovery, metrics, experiments, launch, pricing, growth and strategy.</p>
+      <div class="cmd course-cmd"><code>als init --starter product-strategy</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start Product Management &amp; Strategy">Copy</button></div>
+      <p class="course-note">Run it in an empty folder, then open your coding agent there and type <code>/als-teach</code>. You can reorder, drop or add topics before you start.</p>
+    </div>
+  </section>
+
+  <section class="course-overview">
+    <div class="wrap overview-grid">
+          <div class="overview-block"><h2>Who it is for</h2><p>Aspiring and new product managers, engineers and designers moving into product, and founders acting as their own PM</p></div>
+          <div class="overview-block"><h2>By the end you can</h2><ul><li>Run unbiased interviews, surveys and usability tests, and synthesise them into jobs, opportunities and testable assumptions</li><li>Size opportunities, build simple business cases and prioritise with RICE, Kano, opportunity scores and cost of delay, knowing where each fails</li><li>Define north star, input and guardrail metrics, write SQL cohort queries, and design, size and read A/B tests and quasi-experiments</li><li>Ship safely with staged rollouts and launch reviews, and build privacy, accessibility and abuse resistance into products</li><li>Make positioning, pricing, growth and competitive-strategy decisions, and turn them into OKRs and outcome roadmaps</li><li>Communicate with executives, influence without authority, and answer PM case and behavioural interview questions</li></ul></div>
+    </div>
+  </section>
+
+  <section class="syllabus" id="syllabus">
+    <div class="wrap syllabus-grid">
+      <aside class="stage-nav" aria-label="Stages">
+        <h2>Stages</h2>
+        <ol>
+            <li><a href="#stage-1">The Product Role and Business Fundamentals<span>8</span></a></li>
+            <li><a href="#stage-2">Customer Discovery and Research<span>20</span></a></li>
+            <li><a href="#stage-3">Framing, Sizing, Prioritising and Specifying<span>18</span></a></li>
+            <li><a href="#stage-4">Metrics, Analytics and Experimentation<span>21</span></a></li>
+            <li><a href="#stage-5">Delivery, Launch and Responsible Product<span>14</span></a></li>
+            <li><a href="#stage-6">Positioning, Pricing and Growth<span>23</span></a></li>
+            <li><a href="#stage-7">Strategy, Competitive Advantage and Roadmapping<span>16</span></a></li>
+            <li><a href="#stage-8">Leadership, Specialised Products and Case Interviews<span>14</span></a></li>
+        </ol>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="toggleTopicDetails(this)" aria-pressed="false">Show what each topic covers</button>
+      </aside>
+      <div class="stages">
+        <section class="stage" id="stage-1" aria-labelledby="stage-1-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 1 · 8 topics</span>
+            <h2 id="stage-1-title">The Product Role and Business Fundamentals</h2>
+            <p>Defines what a product manager is accountable for, how product work splits into discovery and delivery across different kinds of products, and the business-model and unit-economics arithmetic every product decision is ultimately judged against.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">1.1</span>The PM Role and Product Sense<small>5 topics</small></h3>
+              <p class="module-desc">What the job is and is not: outcome ownership without authority, the four risks discovery must retire, how the role varies by product type, and product sense as a structured way to critique any product.</p>
+              <ol class="topics">
+                <li><details><summary><span>What a Product Manager Owns</span><small>25 min</small></summary><p>What a product manager is accountable for: the outcome a product change produces for customers and the business, not the volume of features shipped; how that differs from project management and from engineering&#x27;s ownership of the &#x27;how&#x27;, and why a PM leads through context and evidence rather than authority.</p></details></li>
+                <li><details><summary><span>Value, Usability, Feasibility and Viability Risk</span><small>25 min</small></summary><p>Cagan&#x27;s four risks every product idea carries: value (will customers choose it), usability (can they work out how to use it), feasibility (can engineering build it with the time, skills and technology available) and business viability (does it work for legal, sales, finance and the brand), and why discovery exists to retire them before delivery spends money.</p></details></li>
+                <li><details><summary><span>Product Types and PM Flavours</span><small>25 min</small></summary><p>How the PM job changes with the product: consumer PMs work from large behavioural datasets and fast experiments, B2B PMs from a few high-value accounts and sales input, platform and API PMs serve developers, growth PMs own a funnel metric, and internal-tools PMs serve colleagues who cannot churn.</p></details></li>
+                <li><details><summary><span>Dual-Track Discovery and Delivery</span><small>25 min</small></summary><p>One product team runs two parallel tracks: discovery decides what is worth building by testing ideas cheaply, delivery builds and ships the ones that survived; the product trio (PM, design lead, tech lead) does discovery together so validated ideas arrive in delivery already feasible and understood.</p></details></li>
+                <li><details><summary><span>Product Sense: Critiquing a Product You Use</span><small>30 min</small></summary><p>Product sense as a learnable skill rather than taste: identifying who a product is for and which job it serves, locating the moments of friction or delight in its main flow, and proposing an improvement whose winners, losers and success metric you can name.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.2</span>How Products Make Money<small>3 topics</small></h3>
+              <p class="module-desc">Subscription, transactional, advertising and marketplace business models, lifetime value against acquisition cost, and where a product sits on its adoption S-curve, so PMs can read the commercial consequences of their roadmap.</p>
+              <ol class="topics">
+                <li><details><summary><span>Business Model Types</span><small>25 min</small></summary><p>The main ways products make money (subscription, one-off transactions, advertising, marketplace take rates, usage-based fees) and how each decides who the paying customer is, which metrics matter most (retention, conversion, impressions, liquidity, consumption) and what kind of features the business rewards.</p></details></li>
+                <li><details><summary><span>Unit Economics: LTV, CAC and Payback</span><small>30 min</small></summary><p>Customer lifetime value approximated as monthly revenue per customer x gross margin / monthly churn, compared with customer acquisition cost (all sales and marketing spend / new customers); the LTV:CAC ratio and the months of gross margin needed to repay CAC decide whether growth creates or destroys value.</p></details></li>
+                <li><details><summary><span>Product Lifecycle and S-Curves</span><small>25 min</small></summary><p>Products move through introduction, growth, maturity and decline, with adoption tracing an S-curve; priorities shift from finding fit, to scaling, to efficiency and defence, and mature businesses must start the next S-curve before the current one flattens, often by cannibalising themselves.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-2" aria-labelledby="stage-2-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 2 · 20 topics</span>
+            <h2 id="stage-2-title">Customer Discovery and Research</h2>
+            <p>Builds the evidence-gathering habits everything else rests on: interviewing without bias on a weekly cadence, segmenting customers and mapping their journeys, combining surveys, usability tests and analytics, and testing the riskiest assumption cheaply before building.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">2.1</span>Customer Interviews and Jobs-to-be-Done<small>6 topics</small></h3>
+              <p class="module-desc">How to learn what customers need: the job they hire a product for, recruiting the right people, interviews anchored in past behaviour, the biases that corrupt evidence, and synthesising notes into opportunities every week.</p>
+              <ol class="topics">
+                <li><details><summary><span>Jobs-to-be-Done and the Forces of Progress</span><small>35 min</small></summary><p>Customers &#x27;hire&#x27; a product to make progress in a specific circumstance, so competition is defined by the job, not the product category; Bob Moesta&#x27;s four forces (push of the current situation, pull of the new solution, anxiety about change, habit of the present) explain why people switch or stay put.</p></details></li>
+                <li><details><summary><span>Recruiting the Right Interview Participants</span><small>25 min</small></summary><p>Who you talk to determines what you learn: screening on recent behaviour rather than demographics or self-description, recruiting across segments, including churned users and non-customers, hiding the study&#x27;s purpose in the screener, and setting sample sizes of roughly five to eight per segment.</p></details></li>
+                <li><details><summary><span>Interviewing About Past Behaviour, Not Opinions</span><small>30 min</small></summary><p>Why customer interviews should ask for specific past episodes (&#x27;tell me about the last time you...&#x27;) rather than opinions or predictions, how to dig with follow-ups about what happened next, what it cost and what they tried, and why compliments and &#x27;would you use this?&#x27; answers carry almost no evidence.</p></details></li>
+                <li><details><summary><span>Leading Questions and Interview Bias</span><small>25 min</small></summary><p>How leading questions, pitching mid-interview, confirmation bias in note-taking and recruiting only friendly users contaminate discovery, and the counter-techniques: open prompts, deliberate silence, asking for counter-examples, recording verbatim quotes and a second note-taker who challenges the synthesis.</p></details></li>
+                <li><details><summary><span>Synthesising Research into Opportunities</span><small>30 min</small></summary><p>Turning raw interview notes into evidence a team can use: separating observations from interpretations, writing a one-page snapshot per interview, clustering needs into themes by affinity mapping, counting how many participants support each theme, and phrasing the results as opportunities rather than features.</p></details></li>
+                <li><details><summary><span>Continuous Discovery Cadence</span><small>25 min</small></summary><p>Making discovery a weekly habit rather than a project: the product trio talks to at least one customer every week, automates recruiting so interviews keep arriving, keeps an evolving opportunity map, and runs small assumption tests continuously so evidence is always fresh when decisions come.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.2</span>Segments, Personas and Journeys<small>4 topics</small></h3>
+              <p class="module-desc">Dividing a market into segments that behave differently, picking an ideal customer profile, writing personas that carry evidence rather than stereotypes, mapping end-to-end journeys, and untangling buyers from users in B2B.</p>
+              <ol class="topics">
+                <li><details><summary><span>Market Segmentation and the Ideal Customer Profile</span><small>30 min</small></summary><p>Splitting a market into segments that differ in needs, behaviour and willingness to pay (not just demographics), judging each segment by size, urgency, reachability and fit with the product, and writing an ideal customer profile that sales, marketing and product all use to say who comes first.</p></details></li>
+                <li><details><summary><span>Personas That Carry Evidence</span><small>25 min</small></summary><p>A persona is a concrete portrait of a segment&#x27;s goals, context, behaviours and frustrations, built from research so it can settle design arguments; proto-personas built from assumptions are hypotheses to test, and personas that describe hobbies and stock photos instead of behaviour add nothing.</p></details></li>
+                <li><details><summary><span>Customer Journey Mapping</span><small>30 min</small></summary><p>A journey map lays out the stages a customer goes through to get a job done (becoming aware, evaluating, onboarding, regular use, renewal or leaving), with their actions, touchpoints, thoughts and emotions at each stage, revealing pain points that fall between teams that each own only one part of it.</p></details></li>
+                <li><details><summary><span>B2B Buyers, Users and the Buying Committee</span><small>25 min</small></summary><p>In B2B the person who uses the product, the champion who pushes for it, the economic buyer who signs, and IT, security and procurement reviewers who can veto it are often different people with different criteria; discovery and product requirements must cover each role, not only the end user.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.3</span>Surveys, Usability Tests and Behavioural Data<small>5 topics</small></h3>
+              <p class="module-desc">The research methods beyond interviews: writing surveys that measure what you intend, moderated usability tests with five users, mining product analytics for opportunities, triangulating qualitative and quantitative findings, and triaging inbound feedback.</p>
+              <ol class="topics">
+                <li><details><summary><span>Survey Design and Its Biases</span><small>30 min</small></summary><p>Surveys measure how common something is, not why: writing single-concept, neutral questions, choosing scales and response options, avoiding double-barrelled and leading items, and correcting for sampling and non-response bias, while knowing that stated preferences and intentions predict behaviour poorly.</p></details></li>
+                <li><details><summary><span>Moderated Usability Testing</span><small>30 min</small></summary><p>Watching representative users attempt realistic tasks on a prototype or product while thinking aloud: writing task scenarios that do not give away the answer, staying silent instead of helping, recording task success, time and errors, and rating problems by severity and frequency.</p></details></li>
+                <li><details><summary><span>Analytics-Led Discovery</span><small>25 min</small></summary><p>Using behavioural data to find opportunities rather than only to report: path analysis, unexpected workarounds, features used far more or less than expected, and segments that behave differently, each treated as a question to take into interviews rather than a conclusion in itself.</p></details></li>
+                <li><details><summary><span>Triangulating Qualitative and Quantitative Evidence</span><small>25 min</small></summary><p>Combining methods so each covers the others&#x27; blind spots: interviews explain why, analytics show how many and how often, surveys test how widespread a pattern is; when they disagree, the disagreement usually reveals a measurement problem or a segment the team had missed.</p></details></li>
+                <li><details><summary><span>Triaging Feedback and Feature Requests</span><small>25 min</small></summary><p>Handling the flood of inbound requests from support, sales and customers: logging each with the requester&#x27;s segment and underlying problem, grouping by job rather than by proposed solution, weighting by strategic fit and evidence rather than volume or loudness, and closing the loop with requesters.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.4</span>Assumption Testing and Prototyping<small>5 topics</small></h3>
+              <p class="module-desc">Cheap ways to find out an idea is wrong before building it: ranking assumptions, choosing prototype fidelity, fake doors, concierge and Wizard-of-Oz MVPs, and kill criteria set before the result is known.</p>
+              <ol class="topics">
+                <li><details><summary><span>Finding the Riskiest Assumption</span><small>25 min</small></summary><p>Listing the assumptions a product idea depends on across desirability, viability and feasibility, then ranking them by importance and by how little evidence supports them, so the first test targets the assumption that would kill the idea if false rather than the one easiest to check.</p></details></li>
+                <li><details><summary><span>Choosing Prototype Fidelity</span><small>25 min</small></summary><p>Matching the prototype to the question: paper sketches and clickable wireframes test flow and comprehension, high-fidelity mock-ups test visual trust and desirability, and live-data prototypes test value with real usage; too much fidelity too early slows learning and makes feedback about polish instead of substance.</p></details></li>
+                <li><details><summary><span>Fake Doors, Smoke Tests and Landing Pages</span><small>30 min</small></summary><p>Measuring demand before building: a fake-door button or a landing page with a sign-up or pre-order step yields a conversion rate you compare against a threshold set in advance; the trade-offs are bias from the traffic source, the ethics of disappointing users, and the gap between a click and real use.</p></details></li>
+                <li><details><summary><span>Concierge and Wizard-of-Oz MVPs</span><small>25 min</small></summary><p>Delivering a product&#x27;s value by hand before automating it: a concierge MVP serves customers openly and manually, a Wizard-of-Oz MVP shows an automated-looking front end with people behind it; both test value and reveal the real workflow, but neither proves the automated version is feasible or economical.</p></details></li>
+                <li><details><summary><span>Kill Criteria, Pivots and Product-Market Fit Signals</span><small>30 min</small></summary><p>Setting kill criteria (a measurable state plus a date, agreed before starting) so a struggling bet is stopped or pivoted rather than extended indefinitely; the common pivot types (segment, problem, solution, channel); and product-market-fit signals such as flattening retention and the Sean Ellis &#x27;very disappointed&#x27; survey.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-3" aria-labelledby="stage-3-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 3 · 18 topics</span>
+            <h2 id="stage-3-title">Framing, Sizing, Prioritising and Specifying</h2>
+            <p>Turns discovery into decisions: write solution-free problem statements, generate and cost alternatives, size opportunities with defensible arithmetic, rank work while knowing each framework&#x27;s limits, and write specs, stories and requirements teams can build from.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">3.1</span>Problem Framing and Opportunity Sizing<small>6 topics</small></h3>
+              <p class="module-desc">Stating the problem without a built-in solution, sizing it with TAM/SAM/SOM and Fermi estimates, mapping outcome to opportunities on a tree, widening the solution space, and turning a bet into a simple business case.</p>
+              <ol class="topics">
+                <li><details><summary><span>Writing a Problem Statement Before a Solution</span><small>25 min</small></summary><p>Writing a problem statement that names the user, their situation, the obstacle, the supporting evidence and the outcome that would show it is solved, without embedding a solution, so the team can generate and compare several solutions instead of debating one.</p></details></li>
+                <li><details><summary><span>TAM, SAM and SOM: Top-Down vs Bottom-Up</span><small>35 min</small></summary><p>Total, serviceable and obtainable market: TAM is everyone with the problem, SAM the part your product and channels can reach, SOM what you can realistically win within a few years; bottom-up sizing (countable customers times price) is more defensible than a top-down percentage of an industry report.</p></details></li>
+                <li><details><summary><span>Fermi Estimates and Sanity Checks</span><small>30 min</small></summary><p>Decomposing an unknown quantity into factors you can estimate (population, share, frequency, capacity), multiplying through with rounded numbers, and checking the result against an independent anchor; errors in independent factors partly cancel, so an order-of-magnitude answer is usually reachable.</p></details></li>
+                <li><details><summary><span>Opportunity Solution Trees</span><small>30 min</small></summary><p>Teresa Torres&#x27;s opportunity solution tree links one desired outcome to customer opportunities (needs, pain points, desires) found in interviews, then to candidate solutions and an assumption test for each, making it visible when a team jumps from an outcome straight to a favourite solution.</p></details></li>
+                <li><details><summary><span>Generating Many Solutions Before Choosing One</span><small>25 min</small></summary><p>Why teams that compare several candidate solutions pick better ones than teams that refine their first idea: individual sketching before group discussion, borrowing analogies from other domains, forcing at least three distinct approaches per opportunity, and comparing them against the same assumptions.</p></details></li>
+                <li><details><summary><span>Building a Simple Business Case</span><small>30 min</small></summary><p>Expressing a bet in money: incremental revenue or saved cost per period, the investment in build and run costs, payback period and a simple net present value at a stated discount rate, with best, base and worst cases so the decision rests on which assumptions matter rather than on a single number.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.2</span>Prioritisation Frameworks<small>6 topics</small></h3>
+              <p class="module-desc">RICE, the Kano model, outcome-driven opportunity scores, cost of delay and build-buy-partner choices worked by hand on concrete numbers, followed by the ways scoring frameworks mislead teams that treat them as a strategy.</p>
+              <ol class="topics">
+                <li><details><summary><span>RICE Scoring</span><small>30 min</small></summary><p>RICE = Reach x Impact x Confidence / Effort, as published by Intercom: reach per time period, impact on a fixed scale (3, 2, 1, 0.5, 0.25), confidence as a percentage and effort in person-months; it forces explicit estimates, but small changes in subjective inputs can reorder the list.</p></details></li>
+                <li><details><summary><span>The Kano Model</span><small>30 min</small></summary><p>Kano classifies features by how satisfaction responds to their presence: must-be (absence angers, presence is expected), performance (more is better, roughly linear), attractive (delights, absence unnoticed), indifferent and reverse; categories are measured with paired functional and dysfunctional questions and drift as delighters become expected.</p></details></li>
+                <li><details><summary><span>Outcome-Driven Opportunity Scoring</span><small>30 min</small></summary><p>Tony Ulwick&#x27;s outcome-driven innovation asks customers to rate how important each desired outcome is and how satisfied they are with current solutions; opportunity = importance + max(importance - satisfaction, 0) on 0-10 scales, so important, poorly served outcomes rise to the top.</p></details></li>
+                <li><details><summary><span>Cost of Delay and WSJF</span><small>30 min</small></summary><p>Cost of delay is the value lost for each unit of time a feature is not in customers&#x27; hands; dividing it by duration (CD3, called WSJF in SAFe) orders work to minimise total delay cost, which favours short urgent items and exposes deadlines whose value falls off a cliff.</p></details></li>
+                <li><details><summary><span>Build, Buy or Partner</span><small>25 min</small></summary><p>Deciding whether to build a capability, buy a vendor product or acquire a company, or partner: compare total cost of ownership, time to market, strategic differentiation, control over the roadmap and dependency risk; build what differentiates you and rent what is commodity, unless the dependency itself is a strategic risk.</p></details></li>
+                <li><details><summary><span>Where Prioritisation Frameworks Fail</span><small>30 min</small></summary><p>Where scoring frameworks mislead: false precision from multiplying guesses, inputs tuned to favour pet projects, ignoring dependencies and strategic bets that score badly in isolation, comparing items of very different sizes, and treating a ranked list as a substitute for a strategy.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.3</span>PRDs, Stories and Scoping<small>6 topics</small></h3>
+              <p class="module-desc">Writing the documents that align a team (a lean PRD, Amazon&#x27;s PR/FAQ, user stories with testable acceptance criteria, a story map) and making quality attributes such as speed and reliability explicit before cutting an appetite-sized MVP.</p>
+              <ol class="topics">
+                <li><details><summary><span>Writing a PRD: Goals, Non-Goals and Requirements</span><small>35 min</small></summary><p>What a PRD or one-pager is for: aligning a team on the problem, target user, goals and success metrics, explicit non-goals, prioritised requirements, open questions and launch criteria, while leaving the &#x27;how&#x27; to engineering and design; its length should match the risk, and it is a living document, not a contract.</p></details></li>
+                <li><details><summary><span>Working Backwards: Amazon&#x27;s PR/FAQ</span><small>30 min</small></summary><p>Amazon&#x27;s Working Backwards process starts with a mock press release (customer, problem, solution, a customer quote) and an FAQ answering hard external and internal questions before anything is built, forcing the team to state customer value and confront cost, risk and scope while changes are still cheap.</p></details></li>
+                <li><details><summary><span>User Stories and Acceptance Criteria</span><small>30 min</small></summary><p>A user story is a placeholder for a conversation (&#x27;As a role, I want capability, so that benefit&#x27;) whose acceptance criteria, often written as given-when-then examples, make &#x27;done&#x27; testable; good stories follow INVEST (independent, negotiable, valuable, estimable, small, testable) and are split by workflow or rule, not by technical layer.</p></details></li>
+                <li><details><summary><span>Story Mapping and Release Slicing</span><small>30 min</small></summary><p>Jeff Patton&#x27;s story map arranges user activities left to right in the order a user performs them, with stories stacked beneath by priority; horizontal cuts across the map define releases that each deliver a thin end-to-end path, instead of finishing one activity perfectly while others do not exist.</p></details></li>
+                <li><details><summary><span>Non-Functional Requirements as Product Decisions</span><small>25 min</small></summary><p>Quality attributes such as latency, availability, security, privacy, accessibility, localisation and scalability are product requirements with user and business consequences; PMs state them as measurable targets (p95 page load under 1.5 s, 99.9% monthly uptime) and trade them off with engineering explicitly.</p></details></li>
+                <li><details><summary><span>Scoping an MVP: Appetite and Cutting Scope</span><small>30 min</small></summary><p>Scoping a first release by fixing time and varying scope: set an appetite (how much time the problem is worth), cut to the smallest end-to-end slice that tests the riskiest assumption, and tell a minimum viable product apart from one that is merely broken or too thin to judge.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-4" aria-labelledby="stage-4-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 4 · 21 topics</span>
+            <h2 id="stage-4-title">Metrics, Analytics and Experimentation</h2>
+            <p>Gives the quantitative toolkit for knowing whether a product works: north star, input and guardrail metrics, tracking plans and SQL cohort queries, A/B tests designed, sized and read without fooling yourself, and causal methods for when randomisation is impossible.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">4.1</span>Product Metrics<small>7 topics</small></h3>
+              <p class="module-desc">Choosing a north star and validating that its leading indicators really predict it, protecting it with guardrails, reading funnels, cohorts and stickiness ratios correctly, and designing metrics that resist Goodhart&#x27;s law.</p>
+              <ol class="topics">
+                <li><details><summary><span>North Star and Input Metrics</span><small>35 min</small></summary><p>A north star metric captures the value customers receive in a way that predicts long-term business results, and a metric tree decomposes it into input metrics teams can move directly; output metrics such as revenue lag and cannot be acted on week to week.</p></details></li>
+                <li><details><summary><span>Leading Indicators and Proxy Validation</span><small>30 min</small></summary><p>Short-term metrics are useful only if they predict the long-term outcome you care about: validate a proxy by checking that it correlates with long-run retention or revenue across users and, better, that experiments which moved it also moved the long-term outcome in the same direction.</p></details></li>
+                <li><details><summary><span>Guardrail Metrics and Counter-Metrics</span><small>25 min</small></summary><p>Guardrail metrics are watched to make sure that improving a target metric does not damage something else that matters, such as latency, unsubscribes, refund rate or support contacts; they need thresholds agreed in advance and are distinct from the primary success metric.</p></details></li>
+                <li><details><summary><span>Funnel Analysis and Conversion</span><small>30 min</small></summary><p>A funnel measures the fraction of users completing each step of a flow (visit, sign-up, activation, purchase); the largest drop is not always the best target, step definitions and time windows change the numbers, and a funnel shows where users leave, not why.</p></details></li>
+                <li><details><summary><span>Retention Cohorts and Curve Shape</span><small>35 min</small></summary><p>Grouping users by sign-up period and tracking the share still active over time: a curve that flattens shows a retained core (a product-market-fit signal), one that decays toward zero means growth is leaking; blended retention hides cohort changes, and the definition of &#x27;active&#x27; drives the result.</p></details></li>
+                <li><details><summary><span>Engagement Depth and Stickiness</span><small>25 min</small></summary><p>DAU/MAU measures what share of monthly users come back on a typical day, while a power-user curve (the histogram of days active in the last 28) shows whether a product has a committed core; the right frequency depends on the job, so a tax app and a messaging app should never be judged by the same ratio.</p></details></li>
+                <li><details><summary><span>Goodhart&#x27;s Law and Gaming-Resistant Metrics</span><small>25 min</small></summary><p>Goodhart&#x27;s law in product teams: once a metric becomes a target, people and ranking systems optimise the measurement rather than the value behind it; resistance comes from pairing quantity with quality metrics, auditing for proxy drift and retiring targets that no longer track value.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.2</span>Instrumentation and Product Analytics<small>5 topics</small></h3>
+              <p class="module-desc">Getting trustworthy numbers in the first place and reading them well: event tracking plans, a cohort retention query in SQL, segment cuts that expose Simpson&#x27;s paradox, growth accounting, and a weekly metrics review that drives decisions.</p>
+              <ol class="topics">
+                <li><details><summary><span>Event Tracking Plans and Instrumentation</span><small>25 min</small></summary><p>A tracking plan defines which user actions are recorded, with consistent object-action names, required properties, user and account identifiers, and owners; without it, analytics fill with duplicate and ambiguous events, and the questions the team needs to answer after launch cannot be answered.</p></details></li>
+                <li><details><summary><span>Writing a Cohort Retention Query in SQL</span><small>40 min</small></summary><p>Building a retention table yourself: derive each user&#x27;s cohort from their first activity date, join their activity events, compute the period offset since cohort start, count distinct active users per cohort and offset, and divide by cohort size; small choices (calendar versus rolling periods, what counts as active) change the answer.</p></details></li>
+                <li><details><summary><span>Segment Cuts and Simpson&#x27;s Paradox</span><small>25 min</small></summary><p>An aggregate metric can move in the opposite direction from every segment within it when the mix of segments shifts; analysis must check mix changes (platform, country, new versus returning, acquisition channel) before concluding that behaviour changed.</p></details></li>
+                <li><details><summary><span>Growth Accounting and the Quick Ratio</span><small>30 min</small></summary><p>Splitting active users (or revenue) each period into new, retained, resurrected and churned flows shows what drives net growth; the growth quick ratio = (new + resurrected) / churned, and a ratio near 1 means the product must refill a leaking bucket just to stand still.</p></details></li>
+                <li><details><summary><span>Running a Weekly Metrics Review</span><small>25 min</small></summary><p>A recurring review that turns dashboards into decisions: a small set of input and output metrics with targets, week-over-week and year-over-year comparisons, owners who explain variances in advance, and anomalies followed up rather than admired; the meeting&#x27;s output is actions, not slides.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.3</span>Experimentation and A/B Tests<small>6 topics</small></h3>
+              <p class="module-desc">Controlled experiments end to end: design and randomisation unit, sample size and power, reading p-values and sample ratio mismatch, variance reduction, interference between arms in marketplaces and networks, and long-term effects that short tests miss.</p>
+              <ol class="topics">
+                <li><details><summary><span>Designing an A/B Test</span><small>35 min</small></summary><p>Designing a controlled experiment: a falsifiable hypothesis, the randomisation unit (user, session, account), one primary metric plus guardrails, a duration and decision rule fixed in advance, and checks for interference when users in different arms interact with each other.</p></details></li>
+                <li><details><summary><span>Sample Size, Power and Minimum Detectable Effect</span><small>35 min</small></summary><p>Why an experiment needs enough users to detect the effect you care about: required sample size grows with metric variance and falls with the square of the minimum detectable effect; Lehr&#x27;s rule n = 16 sigma^2 / delta^2 per arm gives about 80% power at alpha = 0.05, so halving the MDE quadruples the traffic.</p></details></li>
+                <li><details><summary><span>Reading Results: p-Values, Peeking and SRM</span><small>35 min</small></summary><p>Interpreting results correctly: a p-value is the probability of data at least this extreme if there were no effect, not the probability the change works; confidence intervals show plausible effect sizes; peeking and checking many metrics inflate false positives; a sample ratio mismatch means the experiment itself is broken.</p></details></li>
+                <li><details><summary><span>Variance Reduction with CUPED</span><small>30 min</small></summary><p>CUPED adjusts each user&#x27;s metric using a pre-experiment covariate (usually the same metric before the test): Y_adj = Y - theta (X - mean X) with theta = cov(X,Y)/var(X), cutting variance by a factor of 1 - rho^2, which shrinks the required sample size by the same factor without biasing the estimate.</p></details></li>
+                <li><details><summary><span>Interference in Marketplaces and Networks</span><small>30 min</small></summary><p>A/B tests assume one user&#x27;s treatment does not affect another&#x27;s outcome; in marketplaces treated buyers take inventory from control buyers, and in social products treated users message control users, biasing results, so teams randomise by cluster, region or time window (switchbacks) instead of by user.</p></details></li>
+                <li><details><summary><span>Novelty Effects, Holdouts and Long-Term Impact</span><small>30 min</small></summary><p>Why short experiments mislead: novelty and change-aversion effects fade, learning effects build over weeks, and many small wins may not add up; a long-running holdout group that never receives a set of changes measures their combined long-term impact.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.4</span>Causal Inference Without a Clean A/B Test<small>3 topics</small></h3>
+              <p class="module-desc">What to do when a launch cannot be randomised per user: spotting confounding in observational comparisons, difference-in-differences with parallel trends, and geo experiments or synthetic controls for market-level changes.</p>
+              <ol class="topics">
+                <li><details><summary><span>Observational Analysis and Confounding</span><small>25 min</small></summary><p>Comparing users who did something with users who did not mixes the effect of the action with the reasons people chose it: confounders, selection bias and reverse causation explain most &#x27;users of feature X retain twice as well&#x27; findings, and adjusting for observed variables cannot fix unobserved ones.</p></details></li>
+                <li><details><summary><span>Difference-in-Differences</span><small>30 min</small></summary><p>When a change hits one group but not another, the effect is estimated as the treated group&#x27;s before-after change minus the comparison group&#x27;s before-after change; the key assumption is parallel trends, which you check on pre-period data, and it fails if something else changes for only one group.</p></details></li>
+                <li><details><summary><span>Geo Experiments and Synthetic Controls</span><small>30 min</small></summary><p>When changes can only be applied to whole markets (TV advertising, city-level pricing, a regional launch), teams randomise regions or build a synthetic control: a weighted mix of untreated regions that tracked the treated one before the change, whose post-period path estimates the counterfactual.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-5" aria-labelledby="stage-5-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 5 · 14 topics</span>
+            <h2 id="stage-5-title">Delivery, Launch and Responsible Product</h2>
+            <p>Follows an idea from backlog to customers and beyond: working inside agile delivery, staging rollouts behind flags, running launch and incident processes, judging adoption after launch, retiring features, and building privacy, accessibility and safety into the product.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">5.1</span>Working Inside Agile Delivery<small>3 topics</small></h3>
+              <p class="module-desc">The PM&#x27;s part in Scrum and Kanban ceremonies, keeping a backlog refined and small enough to reason about, and triaging bugs by severity and customer impact rather than by who complained loudest.</p>
+              <ol class="topics">
+                <li><details><summary><span>Scrum, Kanban and Flow for PMs</span><small>30 min</small></summary><p>What the PM does in Scrum (product owner: ordering the backlog, sprint goals, reviews) and in Kanban (continuous flow with work-in-progress limits), and how flow metrics connect: by Little&#x27;s law, average cycle time = work in progress / throughput, so cutting WIP is the fastest way to ship sooner.</p></details></li>
+                <li><details><summary><span>Backlog Refinement and Hygiene</span><small>20 min</small></summary><p>Keeping a backlog useful: refining only the next few weeks of work into ready, estimated stories, keeping later items as coarse problems, regularly deleting stale tickets, and resisting the backlog as a parking lot that implies every idea will eventually be built.</p></details></li>
+                <li><details><summary><span>Bug Triage: Severity, Priority and Bug Bars</span><small>25 min</small></summary><p>Separating severity (how bad the impact is: data loss, blocked workflow, cosmetic) from priority (how soon to fix, given affected users, revenue, workarounds and release timing), agreeing a bug bar for what blocks a release, and tracking escaped defects as a quality signal.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.2</span>Rollouts, Launches and Incidents<small>4 topics</small></h3>
+              <p class="module-desc">Shipping safely and visibly: feature flags and percentage rollouts with kill switches, go/no-go launch readiness reviews, telling users about changes they did not ask for, and the PM&#x27;s role when production breaks.</p>
+              <ol class="topics">
+                <li><details><summary><span>Feature Flags and Staged Rollouts</span><small>30 min</small></summary><p>Decoupling deploy from release: code ships behind a flag that can be switched on for employees, then 1%, 10%, 50% and 100% of users, with guardrail metrics checked at each step and a kill switch that turns the feature off in seconds; flags also enable experiments, but stale flags become technical debt.</p></details></li>
+                <li><details><summary><span>Launch Readiness and Go/No-Go Reviews</span><small>25 min</small></summary><p>A launch is ready only when every function is: support has docs and macros, sales and marketing have messaging, legal and privacy have signed off, monitoring and rollback exist, and success metrics are instrumented; a go/no-go review checks these against criteria agreed in advance, not against enthusiasm.</p></details></li>
+                <li><details><summary><span>Communicating Changes Users Did Not Ask For</span><small>20 min</small></summary><p>Changes to familiar flows, removed features, price or terms changes trigger loss aversion; communicating them well means explaining the why from the user&#x27;s perspective, giving notice and an opt-in period where possible, showing what stays the same, and having support ready for the backlash.</p></details></li>
+                <li><details><summary><span>The PM&#x27;s Role in Incidents</span><small>30 min</small></summary><p>During a production incident engineering leads the fix while the PM assesses customer and business impact, coordinates status-page and customer communication, helps decide trade-offs such as rolling back a feature, and afterwards drives a blameless post-incident review whose actions actually get prioritised.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.3</span>After Launch: Adoption and Retirement<small>3 topics</small></h3>
+              <p class="module-desc">Closing the loop on a shipped bet: post-launch reviews against the original goals, measuring feature adoption and feature-level retention, and sunsetting features or products without stranding the customers who rely on them.</p>
+              <ol class="topics">
+                <li><details><summary><span>Post-Launch Reviews Against Original Goals</span><small>25 min</small></summary><p>Closing the loop on a shipped bet: comparing results with the goals and kill criteria written before launch, separating the feature&#x27;s effect from noise and seasonality, deciding to iterate, scale, or roll back, and recording what the team learned about its assumptions for future bets.</p></details></li>
+                <li><details><summary><span>Feature Adoption and Feature Retention</span><small>25 min</small></summary><p>Measuring a feature&#x27;s success with an adoption funnel (exposed, tried, used repeatedly) and feature-level retention, separating discoverability problems (few users ever see it) from value problems (many try it once and stop), and comparing against the share of users who have the job the feature serves.</p></details></li>
+                <li><details><summary><span>Sunsetting Features and Products</span><small>25 min</small></summary><p>Removing what no longer earns its keep: measuring usage and maintenance cost, identifying who depends on it and why, offering alternatives or migration paths and data export, giving staged notice, and accepting that removing features is how products stay simple and teams stay fast.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.4</span>Privacy, Accessibility, Ethics and Safety<small>4 topics</small></h3>
+              <p class="module-desc">Product obligations that are both legal and moral: privacy by design and data minimisation under GDPR, accessibility to WCAG, recognising dark patterns in your own flows, and designing against abuse before bad actors find the gaps.</p>
+              <ol class="topics">
+                <li><details><summary><span>Privacy by Design and Data Minimisation</span><small>30 min</small></summary><p>Building privacy into products rather than bolting it on: collect only data with a stated purpose, keep it only as long as needed, obtain valid consent or another lawful basis under GDPR, honour access and deletion requests, and run a privacy review before launching features that use personal data in new ways.</p></details></li>
+                <li><details><summary><span>Accessibility as a Product Requirement</span><small>25 min</small></summary><p>Making products usable by people with visual, motor, hearing and cognitive disabilities: WCAG&#x27;s perceivable, operable, understandable and robust principles, AA-level criteria such as contrast ratios, keyboard access and screen-reader labels, and testing with assistive technology and disabled users early rather than auditing at the end.</p></details></li>
+                <li><details><summary><span>Dark Patterns and Ethical Design</span><small>25 min</small></summary><p>Dark patterns are designs that push users into choices they would not otherwise make: roach-motel cancellation, confirmshaming, pre-ticked boxes, hidden costs, forced continuity; they lift short-term metrics while eroding trust, and regulators in the US and EU increasingly treat them as unfair practices.</p></details></li>
+                <li><details><summary><span>Designing Against Abuse</span><small>30 min</small></summary><p>Every feature that lets users reach each other or post content will be abused: thinking through spam, harassment, fraud and impersonation before launch, choosing safe defaults, adding friction and rate limits where abuse concentrates, building reporting and moderation flows, and measuring prevalence rather than only takedowns.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-6" aria-labelledby="stage-6-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 6 · 23 topics</span>
+            <h2 id="stage-6-title">Positioning, Pricing and Growth</h2>
+            <p>Covers how a product reaches and earns from its market: positioning and messaging against real alternatives, go-to-market motions and sales partnership, value-based pricing and its elasticity, and the channels, loops, activation and retention economics behind growth.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">6.1</span>Positioning and Go-to-Market<small>6 topics</small></h3>
+              <p class="module-desc">Deciding what the product is compared against and how to say it, whether it is sold product-led or sales-led, which beachhead and launch phases come first, and how to arm and learn from a sales team.</p>
+              <ol class="topics">
+                <li><details><summary><span>Positioning Against Competitive Alternatives</span><small>30 min</small></summary><p>Positioning defines who the product is for, what it is compared against and why it wins; April Dunford&#x27;s method starts from customers&#x27; real alternatives (including spreadsheets and doing nothing), derives the unique attributes and the value they enable, then picks the market category that makes that value obvious.</p></details></li>
+                <li><details><summary><span>Messaging and the Value Proposition</span><small>25 min</small></summary><p>Turning positioning into words customers respond to: a value proposition that names the customer, the outcome and the proof, a messaging hierarchy from headline to supporting benefits to features, and testing message variants with real prospects instead of debating adjectives internally.</p></details></li>
+                <li><details><summary><span>Product-Led vs Sales-Led Go-to-Market</span><small>30 min</small></summary><p>The main go-to-market motions: product-led (users discover, try and buy self-serve, so the product must deliver value without a salesperson), sales-led (account executives sell to buyers who are not the users, justified by large contracts) and hybrid; the choice follows from price point, buyer versus user, and time to value.</p></details></li>
+                <li><details><summary><span>Beachhead Segments and Launch Sequencing</span><small>30 min</small></summary><p>Choosing a beachhead, a narrow segment whose members talk to each other and share an urgent need, to win before expanding (Moore&#x27;s Crossing the Chasm), and sequencing a launch through alpha, private beta and general availability so that feedback, support and infrastructure scale together.</p></details></li>
+                <li><details><summary><span>Partnering with Sales: Enablement and Feedback</span><small>25 min</small></summary><p>In sales-assisted businesses the PM equips sales with positioning, demos, competitive battlecards and clear answers on what the product does not do, and turns sales feedback into evidence by asking for the problem behind each request, the deal size and how often it recurs.</p></details></li>
+                <li><details><summary><span>Win-Loss Analysis</span><small>25 min</small></summary><p>Interviewing recent buyers and lost prospects to learn why deals were really won or lost: talking to them soon after the decision, using a neutral interviewer, digging past &#x27;price&#x27; to the value gap behind it, and coding reasons across many deals so patterns rather than anecdotes reach the roadmap.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.2</span>Pricing and Packaging<small>7 topics</small></h3>
+              <p class="module-desc">Pricing from customer value with the right value metric, building tiers and freemium plans, researching willingness to pay, reasoning about elasticity and usage-based models, and handling discounts and price increases.</p>
+              <ol class="topics">
+                <li><details><summary><span>Value-Based Pricing and the Value Metric</span><small>35 min</small></summary><p>Setting price from the value customers receive and their next-best alternative rather than from cost or competitors, and choosing a value metric (per seat, per unit of usage, per transaction) that grows with the value delivered; the trade-off is revenue predictability against fairness and expansion.</p></details></li>
+                <li><details><summary><span>Packaging: Tiers, Anchors and Freemium</span><small>30 min</small></summary><p>Packaging decides which features go into which plan: good-better-best tiers, anchoring with a high-priced option, the decoy effect, and freemium versus free trial, where freemium trades a low conversion rate for reach and a time-limited trial trades reach for urgency.</p></details></li>
+                <li><details><summary><span>Researching Willingness to Pay</span><small>30 min</small></summary><p>Methods for estimating willingness to pay before changing prices: Van Westendorp&#x27;s four price-sensitivity questions, Gabor-Granger purchase-intent ladders, conjoint analysis of feature-price trade-offs, and real-money tests; stated answers are biased, and existing customers react to changes differently from new ones.</p></details></li>
+                <li><details><summary><span>Price Elasticity and Revenue</span><small>30 min</small></summary><p>Price elasticity of demand is the percentage change in quantity divided by the percentage change in price; when demand is inelastic (|e| &lt; 1) a price rise increases revenue, when elastic it reduces it, and elasticity differs by segment, so a single price leaves money on the table with some customers and loses others.</p></details></li>
+                <li><details><summary><span>Usage-Based and Hybrid Pricing</span><small>25 min</small></summary><p>Charging per unit consumed (API calls, compute, messages) lowers the barrier to start and lets revenue expand automatically, but makes bills unpredictable for customers and revenue volatile for the company; hybrids combine a platform fee or committed spend with usage overages to balance both.</p></details></li>
+                <li><details><summary><span>Freemium Conversion Economics</span><small>30 min</small></summary><p>A free tier is a marketing cost: its users cost money to serve and support, so freemium works only when free users convert, refer paying users or create network value; the levers are the free-paid boundary, the upgrade trigger at the moment of need, and the cost to serve each free user.</p></details></li>
+                <li><details><summary><span>Discounting, Grandfathering and Price Increases</span><small>25 min</small></summary><p>Discounts train customers to wait and erode the anchor, so they need rules (annual prepay, volume, non-profit) and approval limits; price increases need a value story, notice, and a choice about grandfathering existing customers, which protects trust at the cost of revenue and complexity.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.3</span>Acquisition Channels and Growth Loops<small>5 topics</small></h3>
+              <p class="module-desc">Why loops compound where funnels do not, matching a product to the few channels that fit it, measuring marginal rather than blended acquisition cost, viral coefficient arithmetic, and product-qualified leads in product-led sales.</p>
+              <ol class="topics">
+                <li><details><summary><span>Growth Loops vs Funnels</span><small>30 min</small></summary><p>A funnel treats acquisition as a one-way pipe fed by spend, while a growth loop is a closed cycle in which the output of one user&#x27;s activity (content, invites, revenue reinvested in ads or sales) brings in the next users; loops compound, so cycle time and the conversion at each step determine growth.</p></details></li>
+                <li><details><summary><span>Product-Channel Fit</span><small>25 min</small></summary><p>Products grow through one or two dominant acquisition channels whose economics fit the product&#x27;s price, audience and use: low price needs low-cost channels such as virality, SEO or app stores, high contract values can afford sales; teams test several channels cheaply, then concentrate on the one that works.</p></details></li>
+                <li><details><summary><span>Attribution, Incrementality and Marginal CAC</span><small>30 min</small></summary><p>Attribution models (last click, first click, multi-touch) assign credit but not causation; incrementality tests measure what spend actually adds, and marginal CAC, the cost of the next customer, rises as channels saturate even while blended CAC looks healthy because organic users dilute it.</p></details></li>
+                <li><details><summary><span>Viral Coefficient, Cycle Time and Referrals</span><small>30 min</small></summary><p>The viral coefficient K = invites sent per user x conversion per invite; K above 1 means each generation recruits a larger one, cycle time sets the speed, and with K below 1 a seed of N users converges to about N/(1-K), so virality usually amplifies other acquisition rather than replacing it.</p></details></li>
+                <li><details><summary><span>Product-Qualified Leads and Product-Led Sales</span><small>25 min</small></summary><p>In product-led businesses, usage signals (team size, key actions, hitting plan limits, many users from one company domain) identify accounts ready for a sales conversation; a product-qualified lead score routes them to sales or to self-serve upgrade prompts, and the hand-off must not interrupt users who are succeeding alone.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.4</span>Activation, Engagement and Retention<small>5 topics</small></h3>
+              <p class="module-desc">Finding and testing an activation threshold, designing onboarding that reaches it, building habits without manipulation, diagnosing why customers churn, and net revenue retention as the engine of B2B growth.</p>
+              <ol class="topics">
+                <li><details><summary><span>Activation and the Aha Moment</span><small>30 min</small></summary><p>Activation is the first moment a new user experiences the core value; teams look for a behavioural threshold that predicts retention (friends added, messages sent, projects created within a window), then redesign onboarding to get more users there sooner, remembering that the correlation may not be causal.</p></details></li>
+                <li><details><summary><span>Designing Onboarding to Reach Value</span><small>30 min</small></summary><p>Onboarding exists to get new users to their first experience of value quickly: removing steps before value, deferring sign-up and permissions until they are needed, using templates and sample data instead of empty states, and measuring time to value rather than tour completion.</p></details></li>
+                <li><details><summary><span>Habit Formation and Engagement Loops</span><small>30 min</small></summary><p>Habit-forming products pair a trigger (external, then internal) with an easy action, a variable reward and an investment that improves the next use; BJ Fogg&#x27;s model says behaviour needs motivation, ability and a prompt at once, and the same techniques become manipulation when they serve the product rather than the user.</p></details></li>
+                <li><details><summary><span>Diagnosing Churn: Voluntary and Involuntary</span><small>25 min</small></summary><p>Splitting churn into voluntary (customers decide to leave: no value, switched competitor, job ended) and involuntary (failed payments, expired cards), finding leading signals of each, and matching the fix: dunning and card updaters for involuntary churn, value and onboarding work for voluntary churn.</p></details></li>
+                <li><details><summary><span>Churn, Expansion and Net Revenue Retention</span><small>30 min</small></summary><p>Net revenue retention = (starting recurring revenue + expansion - contraction - churn) / starting revenue for a cohort; above 100% means existing customers grow revenue on their own, which changes how much acquisition the business needs, and logo churn and revenue churn can tell very different stories.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-7" aria-labelledby="stage-7-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 7 · 16 topics</span>
+            <h2 id="stage-7-title">Strategy, Competitive Advantage and Roadmapping</h2>
+            <p>Connects long-term advantage to near-term plans: a product vision and a strategy with a real diagnosis, competitive and industry analysis, what makes a position defensible, and how OKRs and outcome roadmaps turn strategy into sequenced work while saying no to the rest.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">7.1</span>Vision, Strategy and Industry Analysis<small>5 topics</small></h3>
+              <p class="module-desc">Writing a product vision people can act on, Rumelt&#x27;s kernel of diagnosis, guiding policy and coherent actions, the symptoms of bad strategy, honest competitor analysis, and Porter&#x27;s five forces applied to a product&#x27;s market.</p>
+              <ol class="topics">
+                <li><details><summary><span>Writing a Product Vision</span><small>25 min</small></summary><p>A product vision describes the future the team is trying to create for customers, typically three to ten years out, specifically enough to rule options out and inspire people to join; it differs from a mission (why the company exists) and from a strategy (how to get there given the obstacles).</p></details></li>
+                <li><details><summary><span>The Kernel of Strategy: Diagnosis, Guiding Policy, Action</span><small>35 min</small></summary><p>Richard Rumelt&#x27;s kernel: a diagnosis that names the critical challenge, a guiding policy that sets the overall approach to it, and a set of coherent actions that reinforce each other; good strategy concentrates resources on a few pivotal points rather than pursuing every goal at once.</p></details></li>
+                <li><details><summary><span>Recognising Bad Strategy</span><small>25 min</small></summary><p>Rumelt&#x27;s four hallmarks of bad strategy: fluff (buzzwords posing as insight), failure to face the challenge, mistaking goals for strategy, and bad strategic objectives that are a laundry list of everything; spotting them in your own planning documents is as important as writing a good kernel.</p></details></li>
+                <li><details><summary><span>Honest Competitive Analysis</span><small>30 min</small></summary><p>Analysing competitors by the jobs they serve, their target segments, business models and likely next moves, not by a feature checklist; including indirect alternatives and non-consumption, studying what customers say when they switch, and resisting the temptation to make the grid show you winning.</p></details></li>
+                <li><details><summary><span>Porter&#x27;s Five Forces for Product Teams</span><small>30 min</small></summary><p>Porter&#x27;s five forces (rivalry, threat of new entrants, threat of substitutes, buyer power, supplier power) explain why some markets are structurally profitable and others are not, and tell a product team which force their roadmap must counter, for example switching costs against buyer power.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.2</span>Competitive Advantage and Market Dynamics<small>6 topics</small></h3>
+              <p class="module-desc">Sources of durable advantage from Helmer&#x27;s 7 Powers, network effects and cold start, marketplace liquidity, platform envelopment, Christensen&#x27;s disruption theory, and choosing how to respond when a competitor moves.</p>
+              <ol class="topics">
+                <li><details><summary><span>Moats: Helmer&#x27;s 7 Powers</span><small>35 min</small></summary><p>Hamilton Helmer&#x27;s 7 Powers names the sources of durable advantage (scale economies, network economies, counter-positioning, switching costs, branding, cornered resource, process power), each needing both a benefit and a barrier that stops competitors copying it; features and speed alone are not moats.</p></details></li>
+                <li><details><summary><span>Network Effects and the Cold-Start Problem</span><small>35 min</small></summary><p>Direct network effects (each user makes the product more valuable to others), indirect or two-sided ones (more buyers attract more sellers) and data network effects; why value usually depends on the local network rather than total users, why cold start dominates early, and how multi-homing weakens the effect.</p></details></li>
+                <li><details><summary><span>Marketplace Liquidity and the Chicken-and-Egg Problem</span><small>30 min</small></summary><p>A marketplace is liquid when buyers reliably find what they want and sellers reliably sell, measured by search-to-fill or listing-to-sale rates within a time window; teams solve chicken-and-egg by constraining the market (one city or category), seeding the hard side, or giving one side single-player value.</p></details></li>
+                <li><details><summary><span>Platforms, Aggregators and Envelopment</span><small>35 min</small></summary><p>Platforms create value by enabling interactions between groups (developers and users, buyers and sellers), aggregators gain power by owning the user relationship, and envelopment is a platform bundling a rival&#x27;s product into its own offering, using shared users to win a market it could not win on features.</p></details></li>
+                <li><details><summary><span>Disruptive Innovation, Used Correctly</span><small>30 min</small></summary><p>Christensen&#x27;s disruption describes entrants that start with products incumbents&#x27; best customers dismiss (low-end or new-market footholds) and improve until they serve the mainstream; incumbents ignore them rationally because their best customers are more profitable, and many popular &#x27;disruptor&#x27; stories do not fit the theory.</p></details></li>
+                <li><details><summary><span>Responding to Competitor Moves</span><small>25 min</small></summary><p>When a competitor launches something, the options are ignore, match, differentiate or leapfrog; the choice depends on whether the move threatens your core segment&#x27;s job, whether you have a structural advantage (distribution, data, network) and the cost of being second, not on the noise the launch makes.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.3</span>OKRs, Roadmaps and Saying No<small>5 topics</small></h3>
+              <p class="module-desc">Setting objectives and key results that measure outcomes, outcome-based now/next/later roadmaps, sequencing by dependency and opportunity cost, declining requests without losing trust, and giving honest dates under uncertainty.</p>
+              <ol class="topics">
+                <li><details><summary><span>OKRs for Product Teams</span><small>30 min</small></summary><p>Objectives and key results: a qualitative objective plus two to four measurable key results that describe outcomes, not tasks; committed versus aspirational OKRs, scoring at quarter end, and the common failures of output key results, too many OKRs, and cascading targets that remove teams&#x27; freedom to choose solutions.</p></details></li>
+                <li><details><summary><span>Outcome Roadmaps and Now/Next/Later</span><small>30 min</small></summary><p>A roadmap communicates strategy as sequenced problems or outcomes rather than a dated list of features; the now/next/later format matches detail to certainty (committed work now, broad themes later) and avoids the false commitments that date-bound feature roadmaps create.</p></details></li>
+                <li><details><summary><span>Sequencing, Dependencies and Opportunity Cost</span><small>30 min</small></summary><p>Ordering a roadmap by dependencies (platform work that several later bets depend on), learning value (running the riskiest bet early) and opportunity cost (what the team is not doing meanwhile), and balancing the portfolio across core improvements, new bets and technical health.</p></details></li>
+                <li><details><summary><span>Saying No Without Losing Trust</span><small>25 min</small></summary><p>Declining requests while keeping trust: tying the no to the current strategy and outcome, making the trade-off explicit (&#x27;yes to this means no to X&#x27;), offering an alternative or a condition for revisiting, and keeping a visible log so requests are not silently lost.</p></details></li>
+                <li><details><summary><span>Committing to Dates Under Uncertainty</span><small>25 min</small></summary><p>Why software estimates are uncertain (unknown scope, discovery during the build, dependencies), how the cone of uncertainty narrows as work progresses, giving ranges with confidence levels instead of single dates, and holding real deadlines by fixing the date and flexing scope.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-8" aria-labelledby="stage-8-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 8 · 14 topics</span>
+            <h2 id="stage-8-title">Leadership, Specialised Products and Case Interviews</h2>
+            <p>Covers the people side of the job, the product types that bend the usual playbook (APIs and machine-learning features), and the interview that gets you hired: stakeholders, written communication, influence, and the standard PM case and behavioural questions.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">8.1</span>Stakeholders, Teams and Communication<small>6 topics</small></h3>
+              <p class="module-desc">Mapping and pre-wiring stakeholders, partnering with engineering and design, explicit decision rights, writing updates executives actually read, and disagreeing productively with people you do not manage.</p>
+              <ol class="topics">
+                <li><details><summary><span>Stakeholder Mapping and Pre-Wiring Decisions</span><small>25 min</small></summary><p>Placing stakeholders on a power-versus-interest grid to decide how to engage each (manage closely, keep satisfied, keep informed, monitor), learning what each one is measured on, and pre-wiring important decisions in one-to-one conversations before the group meeting.</p></details></li>
+                <li><details><summary><span>Working with Engineering: Estimates and Tech Debt</span><small>30 min</small></summary><p>Building a partnership with engineering: involving engineers in discovery so feasibility shapes solutions, treating estimates as a joint risk assessment, making technical debt visible as a product trade-off with business consequences, and separating the &#x27;what and why&#x27; from the &#x27;how&#x27;.</p></details></li>
+                <li><details><summary><span>Working with Design: Critique and Problem Ownership</span><small>25 min</small></summary><p>Partnering with designers: bringing them in at problem definition rather than for visual polish, running critiques against goals and user evidence instead of taste, and exploring several options before converging so alternatives are compared before one is refined.</p></details></li>
+                <li><details><summary><span>Decision Rights: DACI, Two-Way Doors and Disagree and Commit</span><small>25 min</small></summary><p>Making decision rights explicit: DACI (driver, approver, contributors, informed) names who decides; Bezos&#x27;s one-way versus two-way doors match the weight of the process to how reversible the decision is; disagree and commit lets a team move after a decision while recording dissent.</p></details></li>
+                <li><details><summary><span>Writing Updates Executives Read</span><small>25 min</small></summary><p>Executives read the first lines and decide whether to keep going: lead with the answer or the ask, then the evidence, then detail (the pyramid principle); say what changed since last time, flag risks before they become surprises, and make any decision you need explicit with options and a recommendation.</p></details></li>
+                <li><details><summary><span>Influence and Productive Disagreement</span><small>25 min</small></summary><p>Influencing people you do not manage by understanding what each is measured on, trading in the currencies they value (information, credit, help with their goals), making disagreements about evidence and goals rather than people, and escalating cleanly together when you cannot resolve a conflict yourselves.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.2</span>APIs, Machine Learning and AI Products<small>3 topics</small></h3>
+              <p class="module-desc">Where the standard playbook changes: developers as customers and APIs as contracts, features whose outputs are probabilistic and sometimes wrong, and evaluation sets that tell an LLM feature is good enough to ship.</p>
+              <ol class="topics">
+                <li><details><summary><span>API and Developer Products</span><small>30 min</small></summary><p>When developers are the customer, the API is the user interface and a contract: time to first successful call is the activation metric, documentation and error messages are core features, and breaking changes need versioning, deprecation windows and migration guides because other businesses depend on them.</p></details></li>
+                <li><details><summary><span>Products Built on Probabilistic Models</span><small>30 min</small></summary><p>Machine-learning features are sometimes wrong, so product design must choose the operating point between precision and recall based on the cost of each error type, design for graceful failure (confidence display, undo, human review), and plan the data and feedback loops that keep the model improving.</p></details></li>
+                <li><details><summary><span>Evaluating LLM Features Before and After Launch</span><small>30 min</small></summary><p>Large-language-model features need evaluation sets of real inputs with graded expected outputs, rubrics for quality, safety and faithfulness, automated and human grading, and production monitoring for regressions when prompts or models change; &#x27;it looked good in the demo&#x27; is not evidence.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.3</span>Product Case Interviews<small>5 topics</small></h3>
+              <p class="module-desc">The four standard PM interview question types (product design, metric diagnosis, strategy and execution trade-offs) plus the behavioural round, each practised against a real prompt under time pressure.</p>
+              <ol class="topics">
+                <li><details><summary><span>Product Design Interview Questions</span><small>40 min</small></summary><p>Answering product design questions with a structure such as CIRCLES (comprehend, identify the customer, report needs, cut through prioritisation, list solutions, evaluate trade-offs, summarise): narrow to one user, justify the pain point, generate options, choose one and define its success metric.</p></details></li>
+                <li><details><summary><span>Metric Drop Diagnosis Questions</span><small>40 min</small></summary><p>Diagnosing a metric drop, in interviews and on the job: confirm the data (tracking bugs, definition changes), scope it by time, platform, region and segment, separate internal causes (releases, experiments) from external ones (seasonality, competitors, outages), then form and test hypotheses.</p></details></li>
+                <li><details><summary><span>Product Strategy Interview Questions</span><small>40 min</small></summary><p>Answering strategy questions (should we enter a market, build a feature, respond to a competitor) by stating the company&#x27;s goals, sizing the opportunity, mapping competitors and the company&#x27;s right to win, weighing risks and opportunity cost, and landing on a clear recommendation.</p></details></li>
+                <li><details><summary><span>Execution and Trade-Off Interview Questions</span><small>35 min</small></summary><p>Execution questions ask what you would do when metrics conflict or resources are short; strong answers restate the goal, quantify the trade-off, check segments and long-term effects, and make a decision with a plan to monitor it and roll it back.</p></details></li>
+                <li><details><summary><span>Behavioural Interview Questions</span><small>30 min</small></summary><p>Behavioural rounds test past conduct as evidence of future behaviour: answers structured as situation, task, action and result (STAR) with your own actions, numbers and what you learned; a prepared set of six to eight stories mapped to common themes (conflict, failure, influence, ambiguity, data-driven decisions).</p></details></li>
+              </ol>
+            </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" style="border-top:2px solid var(--line)">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand"><img src="../assets/logo.svg" alt="" width="28" height="28"/>Agentic Learning Studio</div>
+      <p style="margin-top:10px">MIT licensed. Local-first. No telemetry.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#install">Install</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/issues" target="_blank" rel="noopener">Report an issue</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

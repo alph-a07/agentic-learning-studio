@@ -25,7 +25,7 @@
 
 Most technical study stops at static summaries or stateless chat threads that nod along to hand-waving explanations. When an architecture interview probes tail-latency amplification—or a compiler, database, ML loss curve, or product strategy trade-off breaks in practice—context resets wipe away what you thought you understood.
 
-**Agentic Learning Studio (`als`) v5.0** runs inside your local repository with **Antigravity, Claude Code, Cursor, or Codex**. Originally built as System Design Studio (still the most complete course: the 50-cluster, 354-topic `system-design` pack), `als` now handles **any subject**—from a pasted syllabus, job description, or single urgent topic—via guided onboarding, standalone zero-CDN interactive HTML lessons, direct-manipulation widgets, conversational verification, and git-backed notes.
+**Agentic Learning Studio (`als`) v5.1** runs inside your local repository with **Antigravity, Claude Code, Cursor, or Codex**. Originally built as System Design Studio (still the most complete course: the 50-cluster, 354-topic `system-design` pack), `als` now handles **any subject**—from a pasted syllabus, job description, or single urgent topic—via guided onboarding, standalone zero-CDN interactive HTML lessons, direct-manipulation widgets, conversational verification, and git-backed notes.
 
 ```text
   ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -45,7 +45,8 @@ Most technical study stops at static summaries or stateless chat threads that no
 ### 1. Guided BYOC Onboarding & 17 Starter Courses
 Start from a structured starter pack or Bring Your Own Curriculum (BYOC) from any URL, Markdown syllabus, PDF outline, or goal prompt:
 - **System Design (`--starter system-design`)**: The most complete course, a 50-cluster, 354-topic syllabus (Network Transport, LLD, Distributed Infra, Mobile Sync, Production ADRs) plus focused interview/backend/mobile goal tracks.
-- **17 Starter Courses**, focused starting points of 50 to 66 topics that you can extend: `computer-networking`, `dbms`, `dsa`, `operating-systems`, `ai-ml-systems`, `backend-engineering`, `cloud-infrastructure`, `cybersecurity`, `data-engineering`, `databases-internals`, `frontend-engineering`, `language-internals`, `machine-learning-foundations`, `mobile-development`, `product-strategy`, `software-architecture`, and `statistics-and-probability`. Every topic ships a specific outcome, a sign-off check, the common misconception, and a real-world example.
+- **System Design as four shorter courses**, cut from the same syllabus and each ending with the practice loop: `system-design-fundamentals` (50 topics), `low-level-design` (107), `high-level-design` (147) and `mobile-system-design` (89).
+- **17 Starter Courses** of 128 to 140 topics each (roughly 55 to 76 hours), each covering its subject end to end and easy to trim or extend: `computer-networking`, `dbms`, `dsa`, `operating-systems`, `ai-ml-systems`, `backend-engineering`, `cloud-infrastructure`, `cybersecurity`, `data-engineering`, `databases-internals`, `frontend-engineering`, `language-internals`, `machine-learning-foundations`, `mobile-development`, `product-strategy`, `software-architecture`, and `statistics-and-probability`. Every topic ships a specific outcome, a sign-off check, the common misconception, and a real-world example.
 - **Automatic Gap Bridging**: Compiles prerequisites into a 3-level causal DAG (`Tiers -> Clusters -> Topics`) and splices bridge topics automatically (`compile_curriculum.py --splice-bridge`) whenever a prerequisite gap surfaces.
 
 ### 2. Pedagogy-Driven Directive Engine & 6 Widget Classes
@@ -111,17 +112,23 @@ Open your AI coding agent in the project directory:
 1. Run `/als-onboard` *(if using bare `als init` or wanting a bespoke syllabus/pedagogy calibration)*
 2. Run `/als-teach` to generate and open an interactive offline HTML lesson
 3. Run `/als-complete` when ready to confirm mastery, log `MASTERY-LOG.md`, synthesize study notes, and advance
-4. Run `als dashboard` anytime to browse all workspaces, notes, SM-2 cards, and rendered lessons on `http://localhost:8420`
+4. Run `als dashboard` anytime to browse all workspaces, notes, SM-2 cards, and rendered lessons on `http://localhost:8420` (or the next free port if 8420 is taken)
 
 ### Uninstall
 
-From a repository checkout, remove the installed commands and their PATH entries with:
+From a repository checkout, remove the skills, subagents, chat commands, the `als` (and legacy `sds`) CLI and their PATH entries with:
+
+```bash
+bash uninstall.sh
+```
+
+Your learning projects are kept. To delete everything the skill created as well (every registered project's `.learning-studio/` workspace and notes, settings, instructions, the project registry and `~/.learning-studio`), add `--purge`:
 
 ```bash
 bash uninstall.sh --purge
 ```
 
-Add `--defaults` for non-interactive use. `--purge` also removes the global studio directory; project workspaces and their notes are preserved.
+Add `--defaults` for non-interactive use.
 
 ---
 

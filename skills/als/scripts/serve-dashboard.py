@@ -15,7 +15,10 @@ import os
 import sys
 import json
 import re
+import errno
 import socket
+import stat
+import hashlib
 import argparse
 import datetime
 import webbrowser
@@ -27,6 +30,7 @@ import shutil
 from pathlib import Path
 from http.server import HTTPServer, BaseHTTPRequestHandler
 import urllib.parse
+import urllib.request
 
 try:
     from http.server import ThreadingHTTPServer as StudioHTTPServer
@@ -36,13 +40,71 @@ except ImportError:
         daemon_threads = True
 
 DEFAULT_PORT = 8420
+PORT_SEARCH_LIMIT = 50
+DASHBOARD_APP_ID = "agentic-learning-studio-dashboard"
+PORT_IN_USE_ERRNOS = {errno.EADDRINUSE, errno.EACCES, 10013, 10048}
 
-def find_available_port(start_port=DEFAULT_PORT, max_tries=20):
-    for port in range(start_port, start_port + max_tries):
-        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
-            if s.connect_ex(('127.0.0.1', port)) != 0:
-                return port
-    return start_port
+try:
+    with open(os.path.abspath(__file__), "rb") as _self_file:
+        DASHBOARD_BUILD = hashlib.sha1(_self_file.read()).hexdigest()[:12]
+except OSError:
+    DASHBOARD_BUILD = "unknown"
+
+
+class DashboardServer(StudioHTTPServer):
+    daemon_threads = True
+    # On Windows SO_REUSEADDR lets a second process bind a port that is already
+    # listening, so two dashboards would silently share it.
+    allow_reuse_address = os.name != "nt"
+
+    def server_bind(self):
+        if os.name == "nt" and hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+
+def _port_answers(port):
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.settimeout(0.3)
+        return s.connect_ex(("127.0.0.1", port)) == 0
+
+
+def find_running_dashboard(port):
+    """Return health info if `port` serves this same dashboard build for the same studio directory."""
+    try:
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/health", timeout=0.8) as resp:
+            info = json.loads(resp.read().decode("utf-8"))
+    except Exception:
+        return None
+    if (
+        isinstance(info, dict)
+        and info.get("app") == DASHBOARD_APP_ID
+        and info.get("build") == DASHBOARD_BUILD
+        and info.get("globalDir") == normalize_path(get_global_studio_dir())
+    ):
+        return info
+    return None
+
+
+def bind_dashboard_server(host, preferred_port, handler_cls, allow_reuse=True):
+    """Bind the first usable port at or after preferred_port.
+
+    Returns (server, None) for a fresh server, or (None, port) when an identical
+    dashboard is already serving the same studio directory on that port.
+    """
+    last_port = min(preferred_port + PORT_SEARCH_LIMIT, 65536)
+    for port in range(preferred_port, last_port):
+        if _port_answers(port):
+            if allow_reuse and find_running_dashboard(port):
+                return None, port
+            continue
+        try:
+            return DashboardServer((host, port), handler_cls), None
+        except OSError as e:
+            if e.errno in PORT_IN_USE_ERRNOS or getattr(e, "winerror", None) in PORT_IN_USE_ERRNOS:
+                continue
+            raise
+    return DashboardServer((host, 0), handler_cls), None
 
 def get_local_network_ip():
     """Detects primary LAN IPv4 address for auto-hosting on network."""
@@ -65,6 +127,50 @@ def get_global_studio_dir():
 
 def get_projects_registry_path():
     return os.path.join(get_global_studio_dir(), "projects.json")
+
+
+def normalize_path(raw_path):
+    if not raw_path:
+        return ""
+    return os.path.realpath(os.path.abspath(os.path.expanduser(raw_path)))
+
+
+def _force_rmtree(path):
+    def _make_writable_and_retry(func, target, _exc):
+        try:
+            os.chmod(os.path.dirname(target), stat.S_IRWXU)
+            os.chmod(target, stat.S_IRWXU)
+            func(target)
+        except OSError:
+            pass
+
+    if sys.version_info >= (3, 12):
+        shutil.rmtree(path, onexc=_make_writable_and_retry)
+    else:
+        shutil.rmtree(path, onerror=_make_writable_and_retry)
+
+
+def remove_project_directory(project_path):
+    """Delete a project folder. Returns a leftover path if some files could not be removed.
+
+    The folder is first renamed to a hidden sibling so it disappears from its
+    registered location in one step, even if removing its contents is slow or
+    partially fails.
+    """
+    if not os.path.lexists(project_path):
+        return None
+    parent, name = os.path.split(project_path.rstrip(os.sep))
+    staging = os.path.join(parent, f".{name}.als-deleting-{os.getpid()}-{int(time.time() * 1000)}")
+    try:
+        os.rename(project_path, staging)
+    except OSError:
+        staging = project_path
+    _force_rmtree(staging)
+    if not os.path.lexists(staging):
+        return None
+    if staging == project_path:
+        raise OSError(f"Could not delete every file in {project_path}. Check permissions and close programs using it.")
+    return staging
 
 
 def project_directory_for_deletion(project, projects):
@@ -147,6 +253,18 @@ def load_projects_registry():
         return {"$schemaVersion": "3.2", "activeProjectId": None, "projects": [], "unregisteredPaths": []}
 
 REGISTRY_LOCK = threading.RLock()
+RUNTIME_PROJECT_FIELDS = ("progress", "missingOnDisk", "gitBranch", "activeTopicTitle")
+
+
+def _persistable_registry(data):
+    out = dict(data)
+    out["projects"] = [
+        {k: v for k, v in p.items() if k not in RUNTIME_PROJECT_FIELDS}
+        for p in data.get("projects", [])
+        if isinstance(p, dict)
+    ]
+    return out
+
 
 def save_projects_registry(data):
     with REGISTRY_LOCK:
@@ -154,8 +272,12 @@ def save_projects_registry(data):
         os.makedirs(os.path.dirname(reg_path), exist_ok=True)
         temp_path = f"{reg_path}.tmp.{os.getpid()}.{threading.get_ident()}"
         with open(temp_path, "w", encoding="utf-8") as f:
-            json.dump(data, f, indent=2, ensure_ascii=False)
+            json.dump(_persistable_registry(data), f, indent=2, ensure_ascii=False)
         os.replace(temp_path, reg_path)
+
+
+def _has_workspace_state(project_path):
+    return any(os.path.isdir(os.path.join(project_path, sd)) for sd in STATE_DIR_NAMES)
 
 def _parse_cursor_focus_id(inst_dir):
     cursor_path = os.path.join(inst_dir, "CURSOR.md")
@@ -236,57 +358,59 @@ def resolve_manifest_metrics(manifest_path, base_dir=None):
 
 def get_live_projects_registry(current_inst_dir=None, save_back=True):
     """
-    Live consumer of disk data across .learning-studio (v5) and .system-design (legacy).
+    Live view of the project registry, reconciled with what is actually on disk.
+
+    Entries whose folder no longer exists (or no longer holds a learning
+    workspace) are dropped, duplicates of the same real path are merged, and
+    only the studio projects folder plus the workspace being served are
+    auto-registered. The registry file is rewritten only when it changed.
     """
-    reg = load_projects_registry()
-    projects = reg.get("projects", [])
-    active_id = reg.get("activeProjectId")
-    unregistered = set(reg.get("unregisteredPaths", []))
+    with REGISTRY_LOCK:
+        loaded = load_projects_registry()
+        before = json.dumps(_persistable_registry(loaded), sort_keys=True)
+        reg = json.loads(json.dumps(loaded))
+        active_id = reg.get("activeProjectId")
 
-    seen_paths = {}
-    for p in projects:
-        pp = os.path.abspath(os.path.expanduser(p.get("projectPath", "")))
-        seen_paths[pp] = p
+        unregistered = {normalize_path(u) for u in reg.get("unregisteredPaths", []) if u}
+        unregistered = {u for u in unregistered if os.path.isdir(u)}
 
-    candidates = []
+        projects = []
+        seen_paths = set()
+        for p in reg.get("projects", []):
+            if not isinstance(p, dict):
+                continue
+            p_path = normalize_path(p.get("projectPath"))
+            if not p_path or p_path in seen_paths:
+                continue
+            if not os.path.isdir(p_path) or not _has_workspace_state(p_path):
+                continue
+            seen_paths.add(p_path)
+            projects.append(p)
 
-    studio_projects_dir = os.path.join(get_global_studio_dir(), "projects")
-    if os.path.isdir(studio_projects_dir):
-        try:
-            for entry in os.listdir(studio_projects_dir):
-                cand = os.path.join(studio_projects_dir, entry)
-                if os.path.isdir(cand):
-                    candidates.append(cand)
-        except Exception:
-            pass
-
-    if current_inst_dir:
-        cand_inst = os.path.abspath(os.path.expanduser(current_inst_dir))
-        candidates.append(get_base_dir_from_inst(cand_inst))
-
-    if not os.environ.get("ALS_GLOBAL_DIR"):
-        cwd = os.path.abspath(os.getcwd())
-        candidates.append(cwd)
-        parent_cwd = os.path.dirname(cwd)
-        if os.path.isdir(parent_cwd) and parent_cwd != cwd:
+        studio_projects_dir = os.path.join(get_global_studio_dir(), "projects")
+        studio_projects_norm = normalize_path(studio_projects_dir)
+        candidates = []
+        if os.path.isdir(studio_projects_dir):
             try:
-                for entry in os.listdir(parent_cwd):
-                    cand = os.path.join(parent_cwd, entry)
+                for entry in sorted(os.listdir(studio_projects_dir)):
+                    cand = os.path.join(studio_projects_dir, entry)
                     if os.path.isdir(cand):
                         candidates.append(cand)
-            except Exception:
+            except OSError:
                 pass
+        if current_inst_dir:
+            candidates.append(get_base_dir_from_inst(os.path.abspath(os.path.expanduser(current_inst_dir))))
 
-    for cand_path in candidates:
-        cand_path = os.path.abspath(cand_path)
-        if cand_path in unregistered:
-            continue
-        ws_dir = find_workspace_instance_dir(cand_path)
-        m_path = os.path.join(ws_dir, "manifest.json") if ws_dir else ""
-        if not m_path or not os.path.isfile(m_path):
-            continue
+        for cand_path in candidates:
+            cand_path = os.path.abspath(cand_path)
+            cand_norm = normalize_path(cand_path)
+            if cand_norm in seen_paths or cand_norm in unregistered:
+                continue
+            ws_dir = find_workspace_instance_dir(cand_path)
+            m_path = os.path.join(ws_dir, "manifest.json") if ws_dir else ""
+            if not m_path or not os.path.isfile(m_path):
+                continue
 
-        if cand_path not in seen_paths:
             metrics = resolve_manifest_metrics(m_path, cand_path)
             folder_name = os.path.basename(cand_path)
             name = (metrics.get("instanceName") if metrics else None) or folder_name
@@ -298,9 +422,9 @@ def get_live_projects_registry(current_inst_dir=None, save_back=True):
                 final_id = f"{slug_id}-{counter}"
                 counter += 1
 
-            location_type = "default" if cand_path.startswith(studio_projects_dir) else "custom"
+            location_type = "default" if cand_norm.startswith(studio_projects_norm + os.sep) else "custom"
             now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat()
-            new_p = {
+            projects.append({
                 "id": final_id,
                 "name": name,
                 "locationType": location_type,
@@ -311,37 +435,33 @@ def get_live_projects_registry(current_inst_dir=None, save_back=True):
                 "notesStructure": "per-topic",
                 "createdAt": now_iso,
                 "lastActive": now_iso
-            }
-            projects.append(new_p)
-            seen_paths[cand_path] = new_p
+            })
+            seen_paths.add(cand_norm)
 
-    refreshed_projects = []
-    for p in projects:
-        p_path = os.path.abspath(os.path.expanduser(p.get("projectPath", "")))
-        ws_dir = find_workspace_instance_dir(p_path)
-        m_path = os.path.join(ws_dir, "manifest.json") if ws_dir else ""
-        metrics = resolve_manifest_metrics(m_path, p_path)
-        if metrics:
-            p["name"] = metrics["instanceName"] or p.get("name")
-            if metrics.get("domainPack"):
-                p["domainPack"] = metrics["domainPack"]
-            p["track"] = metrics["track"] or p.get("track") or "full-mastery"
-            p["gitBranch"] = metrics["gitBranch"]
-            p["lastActive"] = metrics["lastActive"]
-            p["activeTopicTitle"] = metrics["activeTopicTitle"]
-            p["progress"] = {
-                "totalTopics": metrics["totalTopics"],
-                "verifiedTopics": metrics["verifiedTopics"],
-                "completed": metrics["completed"],
-                "total": metrics["total"],
-                "percentage": metrics["percentage"],
-                "activeTopicId": metrics["activeTopicId"],
-                "activeTopicTitle": metrics["activeTopicTitle"],
-                "activeClusterId": metrics["activeClusterId"]
-            }
-            refreshed_projects.append(p)
-        else:
-            if os.path.isdir(p_path):
+        for p in projects:
+            p_path = os.path.abspath(os.path.expanduser(p.get("projectPath", "")))
+            ws_dir = find_workspace_instance_dir(p_path)
+            m_path = os.path.join(ws_dir, "manifest.json") if ws_dir else ""
+            metrics = resolve_manifest_metrics(m_path, p_path)
+            if metrics:
+                p["name"] = metrics["instanceName"] or p.get("name")
+                if metrics.get("domainPack"):
+                    p["domainPack"] = metrics["domainPack"]
+                p["track"] = metrics["track"] or p.get("track") or "full-mastery"
+                p["gitBranch"] = metrics["gitBranch"]
+                p["lastActive"] = metrics["lastActive"]
+                p["activeTopicTitle"] = metrics["activeTopicTitle"]
+                p["progress"] = {
+                    "totalTopics": metrics["totalTopics"],
+                    "verifiedTopics": metrics["verifiedTopics"],
+                    "completed": metrics["completed"],
+                    "total": metrics["total"],
+                    "percentage": metrics["percentage"],
+                    "activeTopicId": metrics["activeTopicId"],
+                    "activeTopicTitle": metrics["activeTopicTitle"],
+                    "activeClusterId": metrics["activeClusterId"]
+                }
+            else:
                 default_total = 114 if p.get("track") == "interview-sprint" else 0
                 p["progress"] = {
                     "totalTopics": default_total,
@@ -353,41 +473,24 @@ def get_live_projects_registry(current_inst_dir=None, save_back=True):
                     "activeTopicTitle": "Foundation Initialization",
                     "activeClusterId": "none"
                 }
-                refreshed_projects.append(p)
-            else:
-                p["missingOnDisk"] = True
-                p["progress"] = {
-                    "totalTopics": 0,
-                    "verifiedTopics": 0,
-                    "completed": 0,
-                    "total": 0,
-                    "percentage": 0
-                }
-                refreshed_projects.append(p)
 
-    reg["projects"] = refreshed_projects
+        reg["projects"] = projects
+        reg["unregisteredPaths"] = sorted(unregistered)
 
-    if not active_id or not any(p.get("id") == active_id for p in refreshed_projects):
-        if refreshed_projects:
+        if not active_id or not any(p.get("id") == active_id for p in projects):
             matched = None
-            if current_inst_dir:
-                c_base = get_base_dir_from_inst(os.path.abspath(os.path.expanduser(current_inst_dir)))
-                matched = next((p for p in refreshed_projects if os.path.abspath(os.path.expanduser(p.get("projectPath", ""))) == c_base), None)
-            reg["activeProjectId"] = matched["id"] if matched else refreshed_projects[0]["id"]
+            if projects and current_inst_dir:
+                c_base = normalize_path(get_base_dir_from_inst(os.path.abspath(os.path.expanduser(current_inst_dir))))
+                matched = next((p for p in projects if normalize_path(p.get("projectPath")) == c_base), None)
+            reg["activeProjectId"] = matched["id"] if matched else (projects[0]["id"] if projects else None)
 
-    if save_back:
-        try:
-            with REGISTRY_LOCK:
-                # Re-read activeProjectId right before saving so concurrent /api/projects/switch is never overwritten
-                latest = load_projects_registry()
-                latest_active = latest.get("activeProjectId")
-                if latest_active and any(p.get("id") == latest_active for p in refreshed_projects):
-                    reg["activeProjectId"] = latest_active
+        if save_back and json.dumps(_persistable_registry(reg), sort_keys=True) != before:
+            try:
                 save_projects_registry(reg)
-        except Exception:
-            pass
+            except OSError:
+                pass
 
-    return reg
+        return reg
 
 def resolve_instance_dir(raw_dir=None, project_id=None):
     reg = get_live_projects_registry(save_back=False)
@@ -1575,6 +1678,11 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
     .project-card.active-card {
       border: 3px solid var(--border-color);
       box-shadow: 5px 5px 0px var(--primary-container);
+    }
+
+    .project-card.is-deleting {
+      opacity: 0.45;
+      pointer-events: none;
     }
 
     .card-top-row {
@@ -4521,7 +4629,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         <!-- Studio Version Badge (Click to check updates) -->
         <button type="button" class="version-tag-pill" id="nav-version-pill" onclick="openSettingsModal('updates')" title="Agentic Learning Studio Version (Click to check for updates)">
           <span class="status-dot green" style="width:6px; height:6px;"></span>
-          <span id="nav-version-label">v5.0.1</span>
+          <span id="nav-version-label">v5.1.0</span>
         </button>
 
         <button aria-label="Refresh data" class="icon-action-btn" onclick="refreshData(true)" type="button" title="Refresh local data">
@@ -4997,6 +5105,10 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
           <label class="form-label" for="new-project-track">System Design track</label>
           <select id="new-project-track" class="form-input">
             <option value="full-mastery">Full course: all 50 modules (354 topics)</option>
+            <option value="system-design-fundamentals">System Design Fundamentals (50 topics)</option>
+            <option value="low-level-design">Low-Level Design (107 topics)</option>
+            <option value="high-level-design">High-Level Design (147 topics)</option>
+            <option value="mobile-system-design">Mobile System Design (89 topics)</option>
             <option value="interview-sprint">Interview sprint: core distributed systems</option>
             <option value="distributed-systems">Distributed systems and storage</option>
             <option value="mobile-offline">Mobile and offline-first systems</option>
@@ -5232,7 +5344,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
                 Studio Updates &amp; Version
               </div>
               <div style="font-family:var(--font-mono); font-size:11px; color:var(--on-surface-variant); margin-top:2px;">
-                Installed Version: <strong id="settings-installed-version" style="color:var(--on-primary-container); background:var(--primary-container); border:1px solid var(--border-color); padding:1px 6px; border-radius:3px; font-weight:700;">v5.0.1</strong>
+                Installed Version: <strong id="settings-installed-version" style="color:var(--on-primary-container); background:var(--primary-container); border:1px solid var(--border-color); padding:1px 6px; border-radius:3px; font-weight:700;">v5.1.0</strong>
               </div>
             </div>
             <button type="button" class="btn-ghost" id="btn-check-updates" onclick="checkForUpdates(true)" style="padding:4px 8px; font-size:10px; display:inline-flex; align-items:center; gap:4px;">
@@ -6135,11 +6247,31 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
 
     // Render Projects (Cards Home Vibe)
+    // Projects deleted in this tab stay hidden even if an older /api/projects
+    // response that still lists them arrives after the delete.
+    const deletedProjectIds = new Set();
+    let projectsRequestSeq = 0;
+
     async function loadProjects() {
+      const requestSeq = ++projectsRequestSeq;
       try {
-        const res = await fetch('/api/projects');
+        const res = await fetch('/api/projects', { cache: 'no-store' });
         if (!res.ok) return;
-        projectsData = await res.json();
+        const data = await res.json();
+        if (requestSeq !== projectsRequestSeq) return;
+        data.projects = (data.projects || []).filter(p => !deletedProjectIds.has(p.id));
+        if (deletedProjectIds.has(data.activeProjectId)) {
+          data.activeProjectId = data.projects[0]?.id || null;
+        }
+        projectsData = data;
+        renderProjects();
+      } catch (e) {
+        console.error('Projects load error:', e);
+      }
+    }
+
+    function renderProjects() {
+      try {
         const grid = document.getElementById('projects-grid');
         grid.innerHTML = '';
 
@@ -6150,6 +6282,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
           const isActive = (p.id === activeId);
           const card = document.createElement('div');
           card.className = `project-card ${isActive ? 'active-card' : ''}`;
+          card.dataset.projectId = p.id;
 
           const verified = p.progress?.verifiedTopics ?? p.progress?.completed ?? 0;
           const total = p.progress?.totalTopics ?? p.progress?.total ?? (p.track === 'full-mastery' ? 354 : (p.track === 'interview-sprint' ? 114 : 0));
@@ -6199,10 +6332,14 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         // Update Top Navbar Project Select Dropdown
         const navSelect = document.getElementById('nav-project-select');
         if (navSelect && projects.length > 0) {
+          navSelect.disabled = false;
           navSelect.innerHTML = projects.map(p => `
             <option value="${escapeHtml(p.id)}" ${p.id === activeId ? 'selected' : ''}>${escapeHtml(p.name)}</option>
           `).join('');
           navSelect.value = activeId || (projects[0] ? projects[0].id : '');
+        } else if (navSelect) {
+          navSelect.innerHTML = '<option value="">No courses yet</option>';
+          navSelect.disabled = true;
         }
 
         // Append "+ Scaffolding Card"
@@ -6257,20 +6394,41 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       if (!confirm(`Permanently delete "${name}" and every file in:\n\n${projectPath}\n\nThis cannot be undone.`)) {
         return;
       }
+      const card = [...document.querySelectorAll('#projects-grid .project-card')].find(c => c.dataset.projectId === projectId);
+      if (card) {
+        card.classList.add('is-deleting');
+        card.querySelectorAll('button').forEach(b => { b.disabled = true; });
+      }
       try {
         const res = await fetch('/api/projects/delete', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ projectId, deleteDirectory: true })
         });
+        const result = await res.json().catch(() => ({}));
         if (!res.ok) {
-          const err = await res.json().catch(() => ({}));
-          alert('Failed to delete project: ' + (err.error || 'Please check the project directory and permissions.'));
+          if (card) {
+            card.classList.remove('is-deleting');
+            card.querySelectorAll('button').forEach(b => { b.disabled = false; });
+          }
+          alert('Failed to delete project: ' + (result.error || 'Please check the project directory and permissions.'));
           return;
         }
-        showToast('Project directory deleted');
+        deletedProjectIds.add(projectId);
+        if (projectsData) {
+          projectsData.projects = (projectsData.projects || []).filter(p => p.id !== projectId);
+          projectsData.activeProjectId = result.activeProjectId ?? projectsData.projects[0]?.id ?? null;
+          projectsRequestSeq++;
+          renderProjects();
+        }
+        showToast(result.warning ? `Project deleted. ${result.warning}` : 'Project deleted');
+        await loadProjects();
         await refreshData();
       } catch (e) {
+        if (card) {
+          card.classList.remove('is-deleting');
+          card.querySelectorAll('button').forEach(b => { b.disabled = false; });
+        }
         alert('Failed to delete project: ' + (e.message || 'Please check the project directory and permissions.'));
       }
     }
@@ -6333,6 +6491,8 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
           body: JSON.stringify({ name, track, starter, path })
         });
         if (res.ok) {
+          const created = await res.json().catch(() => ({}));
+          if (created.projectId) deletedProjectIds.delete(created.projectId);
           closeModal('new-project-modal');
           showToast('Project created');
           refreshData();
@@ -9969,7 +10129,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         const res = await fetch(`/api/update?force=${force}`);
         if (res.ok) {
           const data = await res.json();
-          const curr = data.currentVersion || 'v5.0.1';
+          const curr = data.currentVersion || 'v5.1.0';
           const remote = data.remoteVersion || curr;
           const isAvail = (data.updateAvailable === true);
 
@@ -10005,7 +10165,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         const res = await fetch('/api/update?force=false');
         if (res.ok) {
           const data = await res.json();
-          const curr = data.currentVersion || 'v5.0.1';
+          const curr = data.currentVersion || 'v5.1.0';
           const remote = data.remoteVersion || curr;
           const formattedCurr = curr.startsWith('v') ? curr : `v${curr}`;
           const formattedRemote = remote.startsWith('v') ? remote : `v${remote}`;
@@ -10368,9 +10528,23 @@ class StudioDashboardHandler(BaseHTTPRequestHandler):
             reg = get_live_projects_registry(current_inst_dir=StudioDashboardHandler.inst_dir)
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
             self.send_cors()
             self.end_headers()
             self.wfile.write(json.dumps(reg).encode("utf-8"))
+            return
+
+        elif path == "/api/health":
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(json.dumps({
+                "app": DASHBOARD_APP_ID,
+                "build": DASHBOARD_BUILD,
+                "globalDir": normalize_path(get_global_studio_dir()),
+                "pid": os.getpid(),
+            }).encode("utf-8"))
             return
 
         elif path == "/api/revisions":
@@ -10412,7 +10586,7 @@ class StudioDashboardHandler(BaseHTTPRequestHandler):
             except Exception as e:
                 update_info = {
                     "status": "error",
-                    "currentVersion": "5.0.1",
+                    "currentVersion": "5.1.0",
                     "remoteVersion": None,
                     "updateAvailable": False,
                     "error": str(e)
@@ -11291,8 +11465,7 @@ p, .editorial-lead, h1, h2, h3, h4, h5, h6, li, blockquote,
 
                 try:
                     delete_path = project_directory_for_deletion(deleted_proj, projects)
-                    if os.path.exists(delete_path):
-                        shutil.rmtree(delete_path)
+                    leftover_path = remove_project_directory(delete_path)
                 except (OSError, ValueError) as e:
                     self.send_response(400 if isinstance(e, ValueError) else 500)
                     self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -11301,23 +11474,18 @@ p, .editorial-lead, h1, h2, h3, h4, h5, h6, li, blockquote,
                     self.wfile.write(json.dumps({"error": str(e)}).encode("utf-8"))
                     return
 
-                # Check if this project is currently served by this handler instance
-                was_current = (reg.get("activeProjectId") == project_id)
-                if deleted_proj and self.inst_dir:
-                    d_path = os.path.abspath(os.path.expanduser(deleted_proj.get("projectPath", "")))
-                    curr_path = os.path.abspath(self.inst_dir)
-                    if curr_path == d_path or curr_path.startswith(d_path + os.sep) or d_path.startswith(curr_path):
-                        was_current = True
+                deleted_norm = normalize_path(deleted_proj.get("projectPath"))
+                served_norm = normalize_path(get_base_dir_from_inst(self.inst_dir)) if self.inst_dir else ""
+                was_current = (
+                    reg.get("activeProjectId") == project_id
+                    or (served_norm and (served_norm == deleted_norm or served_norm.startswith(deleted_norm + os.sep)))
+                )
 
-                # Record in unregisteredPaths so auto-discovery does not immediately resurrect it
-                if deleted_proj and deleted_proj.get("projectPath"):
-                    del_p = os.path.abspath(os.path.expanduser(deleted_proj.get("projectPath")))
-                    unreg = set(reg.get("unregisteredPaths", []))
-                    unreg.add(del_p)
-                    reg["unregisteredPaths"] = list(unreg)
-
-                reg["projects"] = [p for p in reg.get("projects", []) if p.get("id") != project_id]
-                if was_current or reg.get("activeProjectId") == project_id:
+                reg["projects"] = [p for p in projects if p.get("id") != project_id]
+                reg["unregisteredPaths"] = [
+                    u for u in reg.get("unregisteredPaths", []) if normalize_path(u) != deleted_norm
+                ]
+                if was_current:
                     reg["activeProjectId"] = reg["projects"][0]["id"] if reg["projects"] else None
 
                 save_projects_registry(reg)
@@ -11330,15 +11498,19 @@ p, .editorial-lead, h1, h2, h3, h4, h5, h6, li, blockquote,
                         StudioDashboardHandler.inst_dir = new_active_inst
                         StudioDashboardHandler.base_dir = get_base_dir_from_inst(new_active_inst)
 
+            response = {
+                "status": "deleted",
+                "projectId": project_id,
+                "deletedDirectory": delete_path,
+                "activeProjectId": reg.get("activeProjectId"),
+            }
+            if leftover_path:
+                response["warning"] = f"Some files could not be removed and were left in {leftover_path}"
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_cors()
             self.end_headers()
-            self.wfile.write(json.dumps({
-                "status": "deleted",
-                "projectId": project_id,
-                "deletedDirectory": delete_path
-            }).encode("utf-8"))
+            self.wfile.write(json.dumps(response).encode("utf-8"))
             return
 
         elif path == "/api/note":
@@ -11673,16 +11845,41 @@ def main():
         sys.exit(1)
 
     base_dir = get_base_dir_from_inst(inst_dir)
-    port = args.port or find_available_port(DEFAULT_PORT)
+    preferred_port = args.port or DEFAULT_PORT
 
     StudioDashboardHandler.inst_dir = inst_dir
     StudioDashboardHandler.base_dir = base_dir
     StudioDashboardHandler.pinned_instance = bool(args.instance_dir or args.project_id)
 
     host = "0.0.0.0" if args.network else "127.0.0.1"
-    server = StudioHTTPServer((host, port), StudioDashboardHandler)
-    server.daemon_threads = True
+    server, running_port = bind_dashboard_server(
+        host,
+        preferred_port,
+        StudioDashboardHandler,
+        allow_reuse=not (args.instance_dir or args.network),
+    )
+
+    if server is None:
+        url = f"http://127.0.0.1:{running_port}"
+        if args.project_id:
+            try:
+                req = urllib.request.Request(
+                    f"{url}/api/projects/switch",
+                    data=json.dumps({"projectId": args.project_id}).encode("utf-8"),
+                    headers={"Content-Type": "application/json"},
+                )
+                urllib.request.urlopen(req, timeout=2.0).close()
+            except Exception:
+                pass
+        print(f"[*] Agentic Learning Studio Dashboard is already running at: {url}")
+        if not args.no_browser:
+            webbrowser.open(url)
+        return
+
+    port = server.server_address[1]
     url = f"http://127.0.0.1:{port}"
+    if port != preferred_port:
+        print(f"[i] Port {preferred_port} is in use, so the dashboard is using port {port} instead.")
 
     print(f"[*] Agentic Learning Studio Dashboard active at: {url}")
     if args.network:

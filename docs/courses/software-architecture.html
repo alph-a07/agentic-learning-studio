@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Software Architecture curriculum · Agentic Learning Studio</title>
+<meta name="description" content="Software Architecture: 135 topics in 8 stages. Architecture as a discipline: quality attributes, styles, DDD, distribution, decisions, documentation, governance."/>
+<link rel="canonical" href="https://alph-a07.github.io/agentic-learning-studio/courses/software-architecture.html"/>
+<meta name="robots" content="index, follow"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Software Architecture curriculum · Agentic Learning Studio"/>
+<meta property="og:description" content="Software Architecture: 135 topics in 8 stages. Architecture as a discipline: quality attributes, styles, DDD, distribution, decisions, documentation, governance."/>
+<meta property="og:url" content="https://alph-a07.github.io/agentic-learning-studio/courses/software-architecture.html"/>
+<meta property="og:image" content="https://alph-a07.github.io/agentic-learning-studio/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="theme-color" content="#f6f2ea"/>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"/>
+<link rel="alternate icon" href="../favicon.ico" type="image/x-icon"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../styles.css"/>
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search).get('theme');
+    var stored = localStorage.getItem('theme');
+    var dark = p ? p === 'dark' : stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', dark);
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#syllabus">Skip to the curriculum</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Agentic Learning Studio home">
+      <img src="../assets/logo.svg" alt="" width="32" height="32"/>
+      <span>Agentic Learning Studio</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html#how-it-works">How it works</a>
+      <a href="../index.html#features">Features</a>
+      <a href="../courses.html">Courses</a>
+      <a href="../index.html#install">Install</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <button class="icon-btn" type="button" onclick="toggleDarkMode()" aria-label="Switch light or dark theme" title="Theme (contrast)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" onclick="toggleMenu(this)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" data-open="false" onclick="closeMenu()">
+    <a href="../index.html#how-it-works">How it works</a>
+    <a href="../index.html#features">Features</a>
+    <a href="../courses.html">Courses</a>
+    <a href="../index.html#install">Install</a>
+    <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="page-head course-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../courses.html">Courses</a><span aria-hidden="true">/</span><a href="../courses.html?category=software-engineering">Software engineering</a></nav>
+      <h1>Software Architecture</h1>
+      <p class="meta course-meta"><span><b>135</b> topics</span><span>~60 h</span><span>Advanced</span><span>8 stages</span></p>
+      <p class="lead">Architecture as a discipline: quality attributes, styles, DDD, distribution, decisions, documentation, governance.</p>
+      <div class="cmd course-cmd"><code>als init --starter software-architecture</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start Software Architecture">Copy</button></div>
+      <p class="course-note">Run it in an empty folder, then open your coding agent there and type <code>/als-teach</code>. You can reorder, drop or add topics before you start.</p>
+    </div>
+  </section>
+
+  <section class="course-overview">
+    <div class="wrap overview-grid">
+          <div class="overview-block"><h2>Who it is for</h2><p>Senior engineers, tech leads and new architects who make or review structural decisions across services and teams</p></div>
+          <div class="overview-block"><h2>By the end you can</h2><ul><li>Elicit architecturally significant requirements and turn quality attributes into measurable scenarios met by named tactics</li><li>Select and combine architecture styles, from pipelines and microkernels to event-driven, space-based and cell-based systems</li><li>Find bounded contexts with DDD and decompose a monolith&#x27;s code and data using explicit granularity forces</li><li>Design distributed workflows, contracts and resilience patterns that tolerate partial failure and evolve without lockstep releases</li><li>Design with ADD, evaluate with ATAM and risk storming, and record decisions and views in ADRs, C4 and arc42</li><li>Measure architecture debt and erosion, migrate incrementally, and govern many teams through guardrails and influence</li></ul></div>
+          <div class="overview-block"><h2>Before you start</h2><ul><li>Several years building and operating production software in a team</li><li>Working knowledge of object-oriented design, relational databases and HTTP APIs</li><li>Exposure to message queues or distributed systems concepts such as replication and eventual consistency</li></ul></div>
+    </div>
+  </section>
+
+  <section class="syllabus" id="syllabus">
+    <div class="wrap syllabus-grid">
+      <aside class="stage-nav" aria-label="Stages">
+        <h2>Stages</h2>
+        <ol>
+            <li><a href="#stage-1">Foundations of Architectural Thinking<span>10</span></a></li>
+            <li><a href="#stage-2">Modularity and Design Principles<span>15</span></a></li>
+            <li><a href="#stage-3">Quality Attributes and Tactics<span>19</span></a></li>
+            <li><a href="#stage-4">Architecture Styles<span>13</span></a></li>
+            <li><a href="#stage-5">Domain-Driven Design and Service Decomposition<span>19</span></a></li>
+            <li><a href="#stage-6">Distributed Communication, Contracts and Data<span>21</span></a></li>
+            <li><a href="#stage-7">Designing, Evaluating and Documenting Architecture<span>16</span></a></li>
+            <li><a href="#stage-8">Evolution, Governance and Leadership<span>22</span></a></li>
+        </ol>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="toggleTopicDetails(this)" aria-pressed="false">Show what each topic covers</button>
+      </aside>
+      <div class="stages">
+        <section class="stage" id="stage-1" aria-labelledby="stage-1-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 1 · 10 topics</span>
+            <h2 id="stage-1-title">Foundations of Architectural Thinking</h2>
+            <p>Establishes what architecture is and who it serves: definitions grounded in cost of change, the structures and views used to reason about a system, significant requirements, and how architects work alongside delivery teams.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">1.1</span>What Software Architecture Is<small>5 topics</small></h3>
+              <p class="module-desc">Pin down the subject: competing definitions, trade-offs as the central activity, module, runtime and allocation structures, stakeholders and their concerns, and the requirements that actually shape structure.</p>
+              <ol class="topics">
+                <li><details><summary><span>What Software Architecture Is</span><small>25 min</small></summary><p>Competing definitions and what they share: Bass et al.&#x27;s set of structures needed to reason about a system, Booch&#x27;s significant decisions measured by cost of change, Ralph Johnson&#x27;s &#x27;the important stuff, whatever that is&#x27;; and architecture versus design as a continuum, not a line drawn at a level of abstraction.</p></details></li>
+                <li><details><summary><span>Trade-offs and the Laws of Software Architecture</span><small>20 min</small></summary><p>Richards and Ford&#x27;s first law (everything in software architecture is a trade-off) and second law (why is more important than how); framing every option by what it costs rather than what it promises, and spotting &#x27;best practice&#x27; claims that hide the context they depend on.</p></details></li>
+                <li><details><summary><span>Module, Component-and-Connector and Allocation Structures</span><small>30 min</small></summary><p>The three kinds of structure: module structures (static code units and their uses, layer and decomposition relations), component-and-connector structures (runtime elements and their interactions) and allocation structures (mapping to hardware, files and teams); a view as a representation of one structure, and which qualities each lets you reason about.</p></details></li>
+                <li><details><summary><span>Stakeholders, Concerns and Viewpoints</span><small>25 min</small></summary><p>Identifying stakeholders (users, operators, developers, security, finance, regulators) and their concerns, the ISO/IEC/IEEE 42010 vocabulary of stakeholder, concern, viewpoint and view, and why an architecture serves several audiences whose concerns conflict.</p></details></li>
+                <li><details><summary><span>Architecturally Significant Requirements</span><small>25 min</small></summary><p>Which requirements shape structure: mostly quality attributes and constraints (regulation, mandated technology, budget, deadline) plus a few functional ones; eliciting them by interviewing stakeholders, mining documents and running a quality attribute workshop, since most are never written down.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.2</span>The Architect&#x27;s Role and Way of Working<small>5 topics</small></h3>
+              <p class="module-desc">Understand what architects are accountable for at different scopes, how they bridge strategy and code, stay technically credible, and scale design effort to risk inside iterative delivery.</p>
+              <ol class="topics">
+                <li><details><summary><span>Architect Roles: Enterprise, Solution and Application</span><small>25 min</small></summary><p>What architects are expected to do (make and record structural decisions, analyse characteristics, keep current, check compliance, understand the business, navigate politics), how enterprise, solution, application and staff-engineer roles differ in scope and time horizon, and the ivory-tower failure mode.</p></details></li>
+                <li><details><summary><span>Riding the Architect Elevator</span><small>20 min</small></summary><p>Gregor Hohpe&#x27;s metaphor of the architect connecting the penthouse (strategy, executives) with the engine room (code, infrastructure), translating business goals into technical options and technical risks into business terms, and why an architect who stays on one floor loses influence.</p></details></li>
+                <li><details><summary><span>Staying Hands-On Without Becoming the Bottleneck</span><small>20 min</small></summary><p>Why architects must keep coding to stay credible and calibrated, and how to do it without owning critical-path work: proofs of concept, technical-debt stories, fitness functions and tooling, code review; and the shift from technical depth to breadth as the role grows.</p></details></li>
+                <li><details><summary><span>Risk-Driven Architecture: How Much Is Enough</span><small>25 min</small></summary><p>George Fairbanks&#x27; risk-driven model: identify and prioritise risks, apply techniques (analysis, modelling, prototyping) that reduce them, and stop when the remaining risk is acceptable; scaling design effort to the system&#x27;s novelty, size and cost of failure rather than following a fixed process.</p></details></li>
+                <li><details><summary><span>Architecture in Agile Delivery</span><small>25 min</small></summary><p>Reconciling architecture with iterative delivery: emergent versus intentional design, a walking skeleton that exercises every major component end to end in the first iterations, architectural runway, and deciding which decisions to make early because they are expensive to reverse.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-2" aria-labelledby="stage-2-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 2 · 15 topics</span>
+            <h2 id="stage-2-title">Modularity and Design Principles</h2>
+            <p>Builds the vocabulary every later decision relies on: what coupling and cohesion actually measure, where SOLID helps and where it over-abstracts, how layered, hexagonal and clean architectures direct dependencies, and how a system is partitioned into components and quanta.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">2.1</span>Coupling, Cohesion and Information Hiding<small>4 topics</small></h3>
+              <p class="module-desc">Reason precisely about why some systems are cheap to change and others are not: kinds and strengths of coupling, connascence, information hiding, deep modules, and enforcing module boundaries in code.</p>
+              <ol class="topics">
+                <li><details><summary><span>Coupling, Cohesion and Dependency Direction</span><small>30 min</small></summary><p>Coupling as the degree to which a change in one module forces changes in another, cohesion as how strongly a module&#x27;s parts belong together, why volatile modules should depend on stable ones rather than the reverse, and reading a dependency graph for cycles and hubs.</p></details></li>
+                <li><details><summary><span>Connascence: Grading the Strength of Coupling</span><small>30 min</small></summary><p>Connascence as a scale for coupling, from static forms (name, type, meaning, position, algorithm) to dynamic ones (execution order, timing, value, identity), with the rules that stronger forms should be refactored into weaker ones and kept local, since degree and locality matter as much as kind.</p></details></li>
+                <li><details><summary><span>Information Hiding and Deep Modules</span><small>30 min</small></summary><p>Parnas&#x27;s criterion of decomposing by design decisions likely to change rather than by processing steps, Ousterhout&#x27;s deep modules (a simple interface over substantial functionality) versus shallow ones, and how information leakage shows up as changes that always touch several modules together.</p></details></li>
+                <li><details><summary><span>Enforcing Module Boundaries in Code</span><small>25 min</small></summary><p>Turning intended boundaries into enforced ones: a public API and private internals per module, build-level visibility (Java modules, Bazel visibility, Go internal packages), and architecture tests that fail CI when a forbidden dependency appears, so the design does not erode one import at a time.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.2</span>SOLID in Context<small>4 topics</small></h3>
+              <p class="module-desc">Read SOLID as heuristics about change rather than rules about classes: what each principle protects against, the concrete smell it addresses, and the over-engineering that follows from applying it everywhere.</p>
+              <ol class="topics">
+                <li><details><summary><span>Single Responsibility as Reasons to Change</span><small>25 min</small></summary><p>SRP restated as &#x27;a module should be responsible to one actor&#x27;, so code serving different stakeholders (finance&#x27;s pay calculation, HR&#x27;s hours report) is separated even when it looks alike, and why splitting by technical step rather than by actor creates coupling instead of removing it.</p></details></li>
+                <li><details><summary><span>Open-Closed and Liskov Substitution</span><small>30 min</small></summary><p>Open-closed as protecting stable code from predictable kinds of change through extension points, and Liskov substitution as the behavioural contract that makes those extension points safe: subtypes may not strengthen preconditions, weaken postconditions or break invariants.</p></details></li>
+                <li><details><summary><span>Interface Segregation and Dependency Inversion</span><small>25 min</small></summary><p>Interface segregation as giving each client a role interface containing only what it uses, and dependency inversion as letting high-level policy own the abstractions that low-level details implement, so source-code dependencies point against the flow of control.</p></details></li>
+                <li><details><summary><span>When SOLID Over-Engineers</span><small>25 min</small></summary><p>Recognising speculative generality: interfaces with one implementation, strategy hierarchies for variation that never arrives, and indirection that makes code harder to read and change; using the rule of three and the reversibility of a change to decide when an abstraction earns its keep.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.3</span>Layered, Hexagonal and Clean Architecture<small>4 topics</small></h3>
+              <p class="module-desc">Compare the styles that organise one deployable around its domain: their dependency rules, how each isolates infrastructure and supports testing, and the ceremony each imposes on small changes.</p>
+              <ol class="topics">
+                <li><details><summary><span>Layered Architecture and Its Failure Modes</span><small>25 min</small></summary><p>Presentation, business, persistence and database layers with strict or relaxed layering, the separation of concerns they buy, and their characteristic failures: the architecture sinkhole, where requests pass through layers that add nothing, and domain logic leaking into controllers or SQL.</p></details></li>
+                <li><details><summary><span>Hexagonal Architecture: Ports and Adapters</span><small>30 min</small></summary><p>Placing the application core behind ports (interfaces it owns, both driving and driven) with adapters for HTTP, CLI, databases and brokers outside, so the core can be exercised by tests without infrastructure, and the cost in mapping code between core and adapter models.</p></details></li>
+                <li><details><summary><span>Clean Architecture and the Dependency Rule</span><small>30 min</small></summary><p>Concentric entities, use cases, interface adapters and frameworks under one rule: source dependencies point inward only, and data crossing a boundary takes forms the inner circle defines; comparing it with hexagonal and onion architecture and judging when the extra mapping is justified.</p></details></li>
+                <li><details><summary><span>Vertical Slices versus Horizontal Layers</span><small>20 min</small></summary><p>Organising code by feature, with each request handler owning its query, logic and mapping, instead of by technical layer; trading duplication across slices for changes that stay inside one folder, and recognising when a shared domain model is still needed for invariants spanning features.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.4</span>Partitioning, Components and Quanta<small>3 topics</small></h3>
+              <p class="module-desc">Move from classes to coarse-grained structure: choose technical or domain partitioning at the top level, identify components from requirements without falling into the entity trap, and count architecture quanta.</p>
+              <ol class="topics">
+                <li><details><summary><span>Technical versus Domain Partitioning</span><small>25 min</small></summary><p>Top-level partitioning by technical capability (presentation, business, persistence) versus by domain (orders, payments, catalogue), how each aligns with team structure and change patterns, and why domain partitioning eases a later move to services while technical partitioning spreads every feature across all partitions.</p></details></li>
+                <li><details><summary><span>Identifying Components</span><small>30 min</small></summary><p>Turning requirements into a first component design with the actor/actions approach, the workflow approach, or EventStorming output; assigning requirements to components and iterating; and the entity trap, where components mirror database entities and become CRUD wrappers with the real logic scattered among them.</p></details></li>
+                <li><details><summary><span>The Architecture Quantum</span><small>25 min</small></summary><p>An architecture quantum as an independently deployable artefact with high functional cohesion, high static coupling inside, and synchronous dynamic coupling to its runtime dependencies; why quanta, not services, are the unit for choosing characteristics, and how a shared database or synchronous call merges quanta.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-3" aria-labelledby="stage-3-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 3 · 19 topics</span>
+            <h2 id="stage-3-title">Quality Attributes and Tactics</h2>
+            <p>Turns non-functional goals into designable properties: identify the characteristics that drive a system, state them as measurable scenarios and objectives, and apply tactics for availability, performance, change, operability, security, privacy, cost and energy.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">3.1</span>Specifying Quality Attributes<small>3 topics</small></h3>
+              <p class="module-desc">Derive the few characteristics that matter from business goals, write them as six-part scenarios ranked in a utility tree, and operationalise them as indicators, objectives and error budgets.</p>
+              <ol class="topics">
+                <li><details><summary><span>Identifying Architecture Characteristics</span><small>25 min</small></summary><p>Deriving characteristics from domain concerns (time to market suggests agility, testability and deployability; acquisitions suggest interoperability) and from requirements, separating explicit ones from implicit ones such as security, and limiting the driving set to a handful because each adds design cost.</p></details></li>
+                <li><details><summary><span>Quality Attribute Scenarios</span><small>25 min</small></summary><p>Specifying quality requirements as six-part scenarios (source, stimulus, artifact, environment, response, response measure) so that &#x27;the system must be scalable&#x27; becomes testable, and building a utility tree that ranks scenarios by business value and architectural difficulty.</p></details></li>
+                <li><details><summary><span>Operationalising Characteristics: SLIs, SLOs and Budgets</span><small>30 min</small></summary><p>Turning scenarios into measured targets: service level indicators chosen from user-visible behaviour (availability ratio, latency percentiles), objectives over a time window, error budgets that trade reliability against release speed, and latency budgets split across a request path.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.2</span>Availability, Performance and Scalability<small>6 topics</small></h3>
+              <p class="module-desc">Apply detection, recovery and prevention tactics, compute availability across dependencies, reason with CAP and PACELC, size for throughput with queueing laws, scale along three axes and treat caches as load-bearing parts.</p>
+              <ol class="topics">
+                <li><details><summary><span>Availability Tactics: Detect, Recover, Prevent</span><small>30 min</small></summary><p>Availability tactics as reusable design moves: detecting faults (heartbeat, ping/echo, monitors, sanity checks), recovering (active, passive and spare redundancy, rollback, retry, degradation) and preventing (removal from service, transactions); and how tactics differ from patterns, which bundle several tactics.</p></details></li>
+                <li><details><summary><span>Composing Availability Across Dependencies</span><small>25 min</small></summary><p>How availability multiplies across serial dependencies (three 99.9% services give about 99.7%) and improves with redundancy (1 - (1 - a)^n for independent replicas), why correlated failures break the independence assumption, and how this bounds the SLO a service can honestly promise.</p></details></li>
+                <li><details><summary><span>CAP and PACELC as Design Constraints</span><small>30 min</small></summary><p>What the CAP theorem actually states (during a network partition a replicated store must choose between linearizable consistency and availability), why it is not &#x27;pick two of three&#x27;, and how PACELC adds the everyday latency-versus-consistency choice when there is no partition.</p></details></li>
+                <li><details><summary><span>Performance Tactics: Controlling Demand and Managing Resources</span><small>30 min</small></summary><p>Performance as managing event arrivals against service capacity: controlling demand (sampling, rate limiting, prioritising, cutting overhead) and managing resources (concurrency, replication, caching, scheduling); using Little&#x27;s law, L = λW, to relate throughput, latency and work in flight when sizing pools and queues.</p></details></li>
+                <li><details><summary><span>Scalability Dimensions: The Scale Cube</span><small>25 min</small></summary><p>Scaling along three axes: X (identical clones behind a load balancer), Y (splitting by function or service) and Z (partitioning data by customer, region or key); which bottleneck each removes and what it costs, and elasticity as scaling with demand automatically instead of provisioning for peak.</p></details></li>
+                <li><details><summary><span>Caching as an Architectural Decision</span><small>30 min</small></summary><p>Where caches sit (client, CDN, gateway, service, database) and who owns invalidation, the consistency each placement gives up, sizing from working set and hit ratio, and the failure behaviours that make caches architectural: cold starts, thundering herds and a database that can no longer survive without the cache.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.3</span>Modifiability, Testability, Deployability and Observability<small>4 topics</small></h3>
+              <p class="module-desc">Design for the cost of change after launch: tactics that localise change and choose binding time, seams that make components testable, releases decoupled from deploys, and systems that can explain their own behaviour.</p>
+              <ol class="topics">
+                <li><details><summary><span>Modifiability Tactics and Binding Time</span><small>25 min</small></summary><p>Modifiability tactics: reduce module size, increase cohesion, reduce coupling (encapsulate, use an intermediary, restrict dependencies, abstract common services) and defer binding (compile-time parameters, configuration, plug-ins, runtime discovery); weighing late binding&#x27;s flexibility against its cost in complexity and testing.</p></details></li>
+                <li><details><summary><span>Designing for Testability</span><small>25 min</small></summary><p>Testability as the controllability and observability of a component&#x27;s state: seams for substituting dependencies, deterministic time and randomness, test-specific interfaces, and how architecture decides the test suite&#x27;s shape, from fast unit tests around a hexagonal core to slow end-to-end tests around a tangled one.</p></details></li>
+                <li><details><summary><span>Deployability: Releasing Safely and Independently</span><small>30 min</small></summary><p>Deployability as the cost, speed and safety of getting a change to production: separating deployment from release with feature flags, blue-green and canary rollouts, rollback versus roll-forward, and the precondition of independent deployability (backward-compatible interfaces, no lockstep releases).</p></details></li>
+                <li><details><summary><span>Observability as an Architecture Characteristic</span><small>25 min</small></summary><p>Designing systems that can explain their own behaviour: structured logs, metrics and distributed traces, propagating trace context across synchronous and asynchronous hops, wide high-cardinality events for questions nobody predicted, and the cost and sampling trade-offs that make telemetry a budget item.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.4</span>Security, Privacy, Cost and Sustainability<small>6 topics</small></h3>
+              <p class="module-desc">Treat protection and economics as structural qualities: security tactics and threat modelling, trust boundaries without a trusted network, personal data that can be found and erased, and unit cost and energy as design inputs.</p>
+              <ol class="topics">
+                <li><details><summary><span>Security Tactics: Detect, Resist, React, Recover</span><small>30 min</small></summary><p>Security as an architectural quality: tactics to detect attacks (intrusion detection, integrity checks), resist them (authenticate, authorise, limit exposure, encrypt, separate entities), react (revoke access, lock accounts) and recover (audit trails, restore), guided by least privilege, defence in depth and secure defaults.</p></details></li>
+                <li><details><summary><span>Threat Modelling with STRIDE</span><small>30 min</small></summary><p>Threat modelling as a design activity: draw a data-flow diagram with trust boundaries, enumerate threats per element with STRIDE (spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege), and rank them to choose mitigations before code exists.</p></details></li>
+                <li><details><summary><span>Trust Boundaries and Zero-Trust Architecture</span><small>25 min</small></summary><p>Replacing a trusted internal network with explicit trust decisions per request: strong user and workload identity (mTLS, workload identity), policy enforcement at every hop, short-lived credentials, segmentation that limits blast radius, and the operational cost of running identity infrastructure.</p></details></li>
+                <li><details><summary><span>Privacy by Design and Data Residency</span><small>25 min</small></summary><p>Treating personal data as an architectural concern: minimisation and purpose limitation, classifying and tagging personal data, keeping it in known stores so access and erasure requests are feasible, pseudonymisation, and regional residency rules that shape the deployment topology.</p></details></li>
+                <li><details><summary><span>Cost as an Architecture Characteristic</span><small>25 min</small></summary><p>Treating cost as a quality attribute with scenarios and budgets: unit economics (cost per order or tenant), how structure drives spend (cross-zone transfer, over-provisioning, chatty services, managed versus self-run components), and making cost visible to teams through tagging and showback.</p></details></li>
+                <li><details><summary><span>Energy Efficiency and Sustainable Architecture</span><small>20 min</small></summary><p>Energy and carbon as architecture characteristics: energy per unit of work, carbon-aware scheduling of flexible workloads by time and region, reducing idle capacity, efficient data formats and transfer patterns, and the tension with availability goals that keep redundant capacity running.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-4" aria-labelledby="stage-4-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 4 · 13 topics</span>
+            <h2 id="stage-4-title">Architecture Styles</h2>
+            <p>Surveys the named styles an architect chooses from, from single-process pipelines and plug-in kernels to service-based, event-driven, space-based, serverless and cell-based systems, and how to select and combine them from driving characteristics.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">4.1</span>Foundational Styles<small>4 topics</small></h3>
+              <p class="module-desc">Study the styles that predate services and still appear inside them: pipe-and-filter, microkernel with plug-ins, the difference between logical layers and physical tiers, and REST as Fielding defined it.</p>
+              <ol class="topics">
+                <li><details><summary><span>Pipeline (Pipe-and-Filter) Architecture</span><small>25 min</small></summary><p>Filters that transform data and pipes that connect them, with producer, transformer, tester and consumer filters; the modifiability and reuse this buys, its limits for interactive or stateful work, and how the style reappears in Unix shells, ETL tools and stream processors.</p></details></li>
+                <li><details><summary><span>Microkernel (Plug-in) Architecture</span><small>25 min</small></summary><p>A minimal core system plus plug-in modules connected through a registry and contracts, giving extensibility and per-customer customisation; the hard parts are designing and versioning the plug-in contract and isolating plug-ins that misbehave.</p></details></li>
+                <li><details><summary><span>Logical Layers versus Physical Tiers</span><small>20 min</small></summary><p>Distinguishing logical layers (code organisation) from physical tiers (separate processes or machines), the classic client-server, two-tier and three-tier deployments, and why adding a tier adds latency, failure points and security boundaries while adding a layer adds only indirection.</p></details></li>
+                <li><details><summary><span>REST as an Architectural Style</span><small>30 min</small></summary><p>Fielding&#x27;s derivation of REST from constraints (client-server, stateless, cacheable, uniform interface, layered system, optional code on demand), what each constraint buys in scalability and evolvability, and why most &#x27;REST APIs&#x27; are HTTP RPC that skip hypermedia and the uniform interface.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.2</span>Distributed Styles<small>6 topics</small></h3>
+              <p class="module-desc">Compare distributed styles by what they cost and what they buy: coarse service-based systems, the ESB era and its lessons, broker and mediator event topologies, space-based grids, serverless functions and cells.</p>
+              <ol class="topics">
+                <li><details><summary><span>Service-Based Architecture</span><small>25 min</small></summary><p>A pragmatic distributed style: a user interface, a handful (often 4 to 12) of coarse-grained domain services deployed separately, and usually one shared database; how it gains independent deployment and fault isolation at far lower cost than microservices, and where the shared database limits it.</p></details></li>
+                <li><details><summary><span>Orchestration-Driven SOA and the ESB</span><small>25 min</small></summary><p>The 2000s service-oriented style: enterprise services, a central enterprise service bus doing routing, transformation and orchestration, and reuse as the main goal; why it produced tight coupling through a canonical data model and a central integration team, and which ideas survive in microservices.</p></details></li>
+                <li><details><summary><span>Event-Driven Topologies: Broker versus Mediator</span><small>30 min</small></summary><p>Two topologies for event-driven processing: broker, where processors react to events and publish new ones with no central control, and mediator, where an event mediator routes an initiating event through steps; their trade-offs in throughput, error handling and knowing when a workflow has finished.</p></details></li>
+                <li><details><summary><span>Space-Based Architecture</span><small>25 min</small></summary><p>Taking the database out of the synchronous path for extreme, spiky load: processing units with replicated in-memory data grids, a messaging grid, data pumps that persist asynchronously, and the risks of collisions between replicas, loss of unpersisted data and high cost.</p></details></li>
+                <li><details><summary><span>Serverless Architecture</span><small>25 min</small></summary><p>Functions and managed services billed per use as a style: event-triggered stateless functions, managed queues and databases, limits on duration and concurrency, cold starts, vendor coupling, and when per-invocation pricing beats or loses to always-on services.</p></details></li>
+                <li><details><summary><span>Cell-Based Architecture and Blast Radius</span><small>30 min</small></summary><p>Partitioning a whole stack into independent cells, each serving a subset of customers with its own copy of services and data, behind a thin routing layer; how cells cap the blast radius of bad deploys and poison requests, and the costs in routing, cell migration and fleet-wide operations.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.3</span>Selecting and Combining Styles<small>3 topics</small></h3>
+              <p class="module-desc">Score candidate styles against the top characteristics, assign different styles to different quanta of one system, and decide when the user interface itself should be decomposed by team.</p>
+              <ol class="topics">
+                <li><details><summary><span>Selecting a Style from Characteristics</span><small>30 min</small></summary><p>Choosing a style by rating candidates against the driving characteristics (deployability, elasticity, fault tolerance, simplicity, cost, testability), considering partitioning, the number of quanta needed and data constraints, and treating the result as a trade-off argument recorded in an ADR rather than a lookup.</p></details></li>
+                <li><details><summary><span>Combining Styles Across Quanta</span><small>25 min</small></summary><p>Real systems mix styles: a microkernel inside one service, an event-driven pipeline beside a request/response core, a space-based component for one spiky workflow; choosing a style per quantum from that quantum&#x27;s characteristics while keeping the number of styles a team must master small.</p></details></li>
+                <li><details><summary><span>Micro-Frontends</span><small>25 min</small></summary><p>Applying domain decomposition to the user interface: composing a web app from fragments owned by different teams, integration options (build-time packages, runtime composition with module federation, server-side or edge composition, iframes), and the costs in bundle size, consistency and a shared design system.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-5" aria-labelledby="stage-5-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 5 · 19 topics</span>
+            <h2 id="stage-5-title">Domain-Driven Design and Service Decomposition</h2>
+            <p>Finds the boundaries the rest of the architecture should follow and acts on them: strategic and tactical DDD, choosing how many deployables to have, and decomposing a monolith&#x27;s code and data methodically using explicit granularity forces.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">5.1</span>Strategic Design<small>5 topics</small></h3>
+              <p class="module-desc">Divide a large domain into parts that can be modelled, owned and changed independently, and make the technical and political relationships between those parts explicit.</p>
+              <ol class="topics">
+                <li><details><summary><span>Ubiquitous Language</span><small>20 min</small></summary><p>A shared, precise vocabulary between domain experts and developers, used in conversation, code and tests; how one word meaning different things to different departments signals a context boundary; and why translating between business and code terms is a steady source of bugs.</p></details></li>
+                <li><details><summary><span>Core, Supporting and Generic Subdomains</span><small>25 min</small></summary><p>Classifying parts of the business as core (competitive advantage: build and invest), supporting (necessary and specific: build simply) or generic (solved problems: buy or adopt), and using that to decide where senior engineers, rigorous modelling and custom code go.</p></details></li>
+                <li><details><summary><span>Bounded Contexts</span><small>30 min</small></summary><p>A bounded context as the explicit boundary within which one model and its language are consistent, usually owned by one team; finding boundaries from language shifts, differing invariants and change cadence; and why boundaries rarely follow database tables.</p></details></li>
+                <li><details><summary><span>Context Maps and Integration Relationships</span><small>30 min</small></summary><p>Mapping relationships between bounded contexts with the DDD patterns (partnership, shared kernel, customer-supplier, conformist, anticorruption layer, open host service with a published language, separate ways), each reflecting a power relationship between teams as much as a technical choice.</p></details></li>
+                <li><details><summary><span>Anticorruption Layers</span><small>25 min</small></summary><p>An anticorruption layer as a translating boundary (facades, adapters, translators) that stops a legacy or third-party model from leaking into your context, the ongoing cost of maintaining the translation, and when conforming to the upstream model is the cheaper choice.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.2</span>Tactical Design and Discovery<small>5 topics</small></h3>
+              <p class="module-desc">Decide whether a rich model is warranted, then model inside one bounded context: entities and value objects, aggregates sized to the invariants they protect, domain events that record what happened, and EventStorming to discover them with domain experts.</p>
+              <ol class="topics">
+                <li><details><summary><span>Transaction Script, Table Module or Domain Model</span><small>25 min</small></summary><p>Fowler&#x27;s three ways to organise domain logic: transaction scripts (one procedure per request), table module, and a rich domain model; how the complexity of business rules decides between them, and the anemic domain model, where entities hold data and services hold all the behaviour.</p></details></li>
+                <li><details><summary><span>Entities and Value Objects</span><small>25 min</small></summary><p>Entities defined by an identity that persists through change versus value objects defined only by their attributes, immutable and replaceable; why money, date ranges and addresses should be value objects with their own validation, and how primitive obsession spreads rules across a codebase.</p></details></li>
+                <li><details><summary><span>Aggregates and Consistency Boundaries</span><small>35 min</small></summary><p>An aggregate as a cluster of objects with one root that enforces invariants transactionally, with Vernon&#x27;s rules: protect true invariants inside, keep aggregates small, reference other aggregates by identity, and use eventual consistency between them; and how aggregate size drives contention.</p></details></li>
+                <li><details><summary><span>Domain Events</span><small>25 min</small></summary><p>Domain events as named facts in the past tense (OrderPlaced, PaymentCaptured) raised by aggregates, used to trigger side effects inside a context and to integrate across contexts; distinguishing internal domain events from public integration events and choosing each one&#x27;s payload.</p></details></li>
+                <li><details><summary><span>EventStorming for Discovering Boundaries</span><small>25 min</small></summary><p>Running a big-picture EventStorming workshop: domain experts and engineers place domain events on a timeline, add commands, actors, policies and hot spots, then use pivotal events and shifts in language to propose bounded contexts and aggregate candidates.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.3</span>Monolith, Modular Monolith or Microservices<small>5 topics</small></h3>
+              <p class="module-desc">Choose deployment granularity from team count, change patterns and operational maturity, and recognise the costs that appear only once a network sits between modules.</p>
+              <ol class="topics">
+                <li><details><summary><span>Choosing Deployment Granularity</span><small>35 min</small></summary><p>The real trade-offs between a monolith, a modular monolith and microservices: independent deployment, scaling and team autonomy against network failures, distributed data, operational overhead and harder cross-boundary refactoring, and why team count usually decides more than load.</p></details></li>
+                <li><details><summary><span>The Modular Monolith</span><small>30 min</small></summary><p>One deployable divided into modules aligned with bounded contexts, each with a public API, private internals and its own tables, communicating through interfaces or in-process events, so boundaries are enforced and later extractable without paying network costs up front.</p></details></li>
+                <li><details><summary><span>Microservice Prerequisites and Operational Cost</span><small>25 min</small></summary><p>The capabilities a team needs before splitting services pays off (rapid provisioning, monitoring and tracing, automated deployment, on-call ownership, a platform for repeated concerns such as templates, discovery and secrets) and estimating the per-service operational tax.</p></details></li>
+                <li><details><summary><span>The Distributed Monolith</span><small>30 min</small></summary><p>The anti-pattern where services must deploy together, share a database or call each other in long synchronous chains, giving microservices&#x27; costs without their independence; detecting it from lockstep releases, shared schemas and availability that multiplies down call chains.</p></details></li>
+                <li><details><summary><span>Data Ownership and Database per Service</span><small>30 min</small></summary><p>Why each service should own its data and expose it only through its API, what that costs (no cross-service joins or transactions, duplicated reference data, reporting via a separate pipeline), and intermediate steps such as schema-per-service on a shared server.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.4</span>Service Granularity and Decomposition<small>4 topics</small></h3>
+              <p class="module-desc">Split or merge services from explicit forces, break a monolith apart through measured component steps, pull a shared schema into owned data domains, and choose how logic is reused across service boundaries.</p>
+              <ol class="topics">
+                <li><details><summary><span>Service Granularity: Disintegrators and Integrators</span><small>30 min</small></summary><p>Deciding whether to split or merge services from explicit forces: disintegrators (scope and function, code volatility, scalability, fault tolerance, security, extensibility) against integrators (database transactions, workflow and choreography, shared code, data relationships), weighed rather than aiming for &#x27;micro&#x27;.</p></details></li>
+                <li><details><summary><span>Component-Based Decomposition Patterns</span><small>30 min</small></summary><p>Breaking up a monolith methodically: identify and size components, gather common domain components, flatten component hierarchies, determine dependencies between components, group components into domains, and only then extract domain services, using metrics at each step to decide where to cut.</p></details></li>
+                <li><details><summary><span>Pulling Apart a Shared Database</span><small>30 min</small></summary><p>Moving from a shared schema to data owned per service: identifying data domains, assigning tables to them, replacing cross-domain foreign keys and joins, moving domains into separate schemas and then servers, and handling shared reference data and reporting during the transition.</p></details></li>
+                <li><details><summary><span>Code Reuse Across Service Boundaries</span><small>25 min</small></summary><p>Options for logic many services need: replicating the code, shared libraries with versioning, a shared service called at runtime, and sidecars for operational concerns; the coupling and change cost each creates, and why shared domain logic is the riskiest to centralise.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-6" aria-labelledby="stage-6-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 6 · 21 topics</span>
+            <h2 id="stage-6-title">Distributed Communication, Contracts and Data</h2>
+            <p>Handles what distribution forces on you once boundaries exist: synchronous and event-driven integration, sagas and read models, contracts that evolve without lockstep releases, resilience against partial failure, and data architecture across services and analytics.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">6.1</span>Integration and Event-Driven Architecture<small>5 topics</small></h3>
+              <p class="module-desc">Pick how services communicate and what that does to coupling: synchronous calls versus messages, the different things people mean by event-driven, broker semantics, reliable publishing and edge APIs.</p>
+              <ol class="topics">
+                <li><details><summary><span>Synchronous and Asynchronous Integration</span><small>30 min</small></summary><p>Temporal coupling in request/response calls (both sides must be up and fast) versus messaging (the sender continues, the receiver catches up), how availability composes down synchronous chains, and the costs of asynchrony: eventual consistency, harder debugging and pending states users can see.</p></details></li>
+                <li><details><summary><span>Event Notification, State Transfer and Event Sourcing</span><small>30 min</small></summary><p>Distinguishing patterns all called event-driven: event notification (thin event, consumers call back for data), event-carried state transfer (fat event, consumers keep a local copy), event sourcing (events are the system of record) and CQRS, with the coupling and consistency each creates.</p></details></li>
+                <li><details><summary><span>Logs versus Queues: Broker Semantics</span><small>30 min</small></summary><p>Log-based brokers (Kafka, Pulsar) with retained, partitioned, replayable streams and per-partition ordering versus queue brokers (RabbitMQ, SQS) with per-message acknowledgement and competing consumers; delivery guarantees, partition keys for ordering, and the consequences for replay and consumer scaling.</p></details></li>
+                <li><details><summary><span>Transactional Outbox and Change Data Capture</span><small>25 min</small></summary><p>Why a service cannot atomically update its database and publish to a broker, how a transactional outbox (event row committed with the state change, relayed later) or log-based change data capture solves it, and the architectural result: consumers receive at-least-once, per-aggregate-ordered events.</p></details></li>
+                <li><details><summary><span>API Gateways and Backends for Frontends</span><small>25 min</small></summary><p>An API gateway as the edge for routing, authentication, rate limiting and TLS, versus a backend for frontend that aggregates and shapes data for one client type; and the failure where business logic accumulates in a shared gateway, recreating a monolith that every team must change.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.2</span>Sagas, CQRS and Event Sourcing<small>4 topics</small></h3>
+              <p class="module-desc">Coordinate work that spans services without distributed transactions, and judge when separating reads from writes, or storing events as the source of truth, pays for its considerable complexity.</p>
+              <ol class="topics">
+                <li><details><summary><span>Sagas: Choreography versus Orchestration</span><small>40 min</small></summary><p>A saga as a sequence of local transactions with compensating actions in place of a distributed transaction; choreography (each service reacts to events) versus orchestration (a coordinator issues commands), trading decentralisation against visibility of the overall process and cyclic event dependencies.</p></details></li>
+                <li><details><summary><span>Compensating Actions and Pivot Transactions</span><small>30 min</small></summary><p>Designing compensations as semantic undos (refund rather than delete) that may themselves fail, ordering steps so compensatable ones precede the pivot transaction and only retriable ones follow it, and countering isolation anomalies such as other sagas reading in-flight state.</p></details></li>
+                <li><details><summary><span>CQRS and Read Models</span><small>30 min</small></summary><p>Separating the write model that enforces invariants from read models shaped for queries and kept current by events or change data capture; what it buys (independent scaling and per-query schemas) and what it costs (lag between write and read, more moving parts, rebuild tooling).</p></details></li>
+                <li><details><summary><span>Event Sourcing: Benefits and Hidden Costs</span><small>35 min</small></summary><p>Storing every state change as an immutable event and deriving current state by replay or snapshots; the gains (complete audit, temporal queries, new projections from history) and the costs: event schema evolution and upcasting, erasure obligations under GDPR, projection rebuild time and a steep learning curve.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.3</span>API and Contract Evolution<small>4 topics</small></h3>
+              <p class="module-desc">Change interfaces between teams without lockstep releases: precise compatibility rules, schema evolution in binary formats, consumer-driven contracts, and versioning policies with real deprecation.</p>
+              <ol class="topics">
+                <li><details><summary><span>Backward, Forward and Full Compatibility</span><small>30 min</small></summary><p>Defining compatibility precisely (backward: new readers handle old data; forward: old readers handle new data), why both matter during rolling deploys and replay of stored events, the tolerant reader pattern, and Hyrum&#x27;s law: every observable behaviour eventually becomes someone&#x27;s dependency.</p></details></li>
+                <li><details><summary><span>Schema Evolution with Protobuf, Avro and a Registry</span><small>30 min</small></summary><p>How Protobuf stays compatible through field numbers and reserved tags, how Avro resolves writer and reader schemas using defaults, and how a schema registry enforces BACKWARD, FORWARD or FULL compatibility at publish time for event streams.</p></details></li>
+                <li><details><summary><span>Consumer-Driven Contracts Between Teams</span><small>25 min</small></summary><p>Using consumer-driven contracts as the agreement between teams: consumers declare exactly what they depend on, providers verify every contract in CI, and a broker tells each team whether a version is safe to deploy, replacing shared end-to-end environments as the integration gate.</p></details></li>
+                <li><details><summary><span>Versioning Strategy and Deprecation Policy</span><small>25 min</small></summary><p>Choosing between never-break (additive evolution only), versioned endpoints, and date-pinned versions with server-side transformation; publishing a deprecation policy backed by telemetry on who still calls old versions; and handling the long tail of consumers who never migrate.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.4</span>Resilience Under Partial Failure<small>4 topics</small></h3>
+              <p class="module-desc">Keep failures local when dependencies slow down or die: deadline-based timeouts, safe retries with idempotency, breakers and bulkheads, backpressure and shedding under overload, and when a service mesh should own these policies.</p>
+              <ol class="topics">
+                <li><details><summary><span>Timeouts, Retries and Idempotency</span><small>30 min</small></summary><p>Every remote call needs a timeout derived from the caller&#x27;s own deadline; retries help with transient faults but multiply load, so they need exponential backoff with jitter, retry budgets, and idempotent operations (idempotency keys, conditional writes) so a repeated request does not repeat its effect.</p></details></li>
+                <li><details><summary><span>Circuit Breakers and Bulkheads</span><small>30 min</small></summary><p>Containing failure between components: a circuit breaker stops calling a failing dependency (closed, open, half-open) so callers fail fast and the dependency can recover; bulkheads isolate thread pools, connections or instances per dependency or tenant; fallbacks define the degraded behaviour users see.</p></details></li>
+                <li><details><summary><span>Backpressure, Rate Limiting and Load Shedding</span><small>25 min</small></summary><p>Keeping a system stable when demand exceeds capacity: bounded queues and backpressure that push the limit upstream, token-bucket rate limits per client, admission control and load shedding that reject low-priority work early, and why unbounded queues turn overload into latency that never recovers.</p></details></li>
+                <li><details><summary><span>Sidecars and the Service Mesh</span><small>25 min</small></summary><p>Moving cross-cutting networking (mTLS, retries, timeouts, traffic splitting, telemetry) out of application code into sidecar or node-level proxies run by a control plane; what that standardises across languages, and its cost in latency, resources and one more critical system to operate.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.5</span>Data Architecture Across Services<small>4 topics</small></h3>
+              <p class="module-desc">Choose data stores per workload without drowning in operations, read data another service owns, separate analytical from operational data through warehouses, lakes or a data mesh, and combine batch with streaming.</p>
+              <ol class="topics">
+                <li><details><summary><span>Polyglot Persistence and Choosing Data Stores</span><small>25 min</small></summary><p>Matching stores to access patterns (relational for transactional integrity, document for aggregates read whole, key-value for lookups, wide-column for write-heavy time series, graph for traversals, search indexes for text) against the cost of every extra store a team must run, back up and secure.</p></details></li>
+                <li><details><summary><span>Reading Data Another Service Owns</span><small>25 min</small></summary><p>Ways a service can read data it does not own: synchronous interservice calls, column or schema replication fed by events, a replicated in-memory cache, and a shared data domain; each traded on latency, consistency, fault tolerance, data volume and clarity of ownership.</p></details></li>
+                <li><details><summary><span>Analytical Data: Warehouses, Lakes and Data Mesh</span><small>30 min</small></summary><p>Separating operational from analytical data: the warehouse with modelled schemas, the lake of raw files, the lakehouse combining them, and data mesh&#x27;s four principles (domain ownership, data as a product, self-serve platform, federated governance) as a response to a central data team becoming the bottleneck.</p></details></li>
+                <li><details><summary><span>Batch and Stream: Lambda and Kappa Architectures</span><small>30 min</small></summary><p>Lambda architecture&#x27;s separate batch and speed layers merged at query time versus Kappa architecture&#x27;s single replayable stream; Lambda&#x27;s duplicated logic and reconciliation cost, and the retention, replay and state-management demands Kappa places on the log and the stream processor.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-7" aria-labelledby="stage-7-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 7 · 16 topics</span>
+            <h2 id="stage-7-title">Designing, Evaluating and Documenting Architecture</h2>
+            <p>Makes architecture work deliberate and reviewable: a repeatable design method, technology choices and spikes, scenario- and risk-based evaluation, decision records and design docs, and documentation organised by views for each audience.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">7.1</span>Design Methods and Technology Choices<small>4 topics</small></h3>
+              <p class="module-desc">Design iteratively from drivers with ADD, select technologies and vendors on total and exit cost, settle doubts with time-boxed spikes, and borrow from reference architectures without inheriting their assumptions.</p>
+              <ol class="topics">
+                <li><details><summary><span>Attribute-Driven Design</span><small>35 min</small></summary><p>ADD as an iterative design method: choose drivers (significant requirements, constraints, concerns), pick an element to refine, select design concepts (styles, patterns, tactics, reference architectures, technologies) that satisfy the drivers, instantiate them, sketch views, record decisions, then analyse and set the next iteration&#x27;s goal.</p></details></li>
+                <li><details><summary><span>Technology Selection and Build versus Buy</span><small>30 min</small></summary><p>Evaluating technologies and vendors: criteria derived from characteristics, total cost of ownership over several years, exit cost and lock-in, maturity, community and hiring, a time-boxed evaluation, and deciding build versus buy from whether the capability is core.</p></details></li>
+                <li><details><summary><span>Architectural Spikes and Proofs of Concept</span><small>25 min</small></summary><p>Reducing architectural risk with time-boxed experiments: state the question and success criterion first, build the smallest prototype that answers it (load test, failover test, integration spike), measure, then discard it or deliberately harden it.</p></details></li>
+                <li><details><summary><span>Reference Architectures and Pattern Languages</span><small>20 min</small></summary><p>Reusing proven design knowledge: reference architectures (cloud vendors&#x27; published designs, industry models) and pattern languages (enterprise integration patterns, enterprise application patterns), and judging fit, since a reference architecture encodes someone else&#x27;s drivers and may bring components you do not need.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.2</span>Evaluating Architectures<small>4 topics</small></h3>
+              <p class="module-desc">Find risks before production does: ATAM-style scenario analysis, collaborative risk storming, cost-benefit ranking of architectural investments, and assessment of a running system you did not design.</p>
+              <ol class="topics">
+                <li><details><summary><span>Trade-off Analysis with ATAM</span><small>35 min</small></summary><p>Running an ATAM-style evaluation: present business drivers and the architecture, build the utility tree, analyse architectural approaches against top scenarios, and record sensitivity points, trade-off points, risks and non-risks, so trade-offs are argued from scenarios rather than preferences.</p></details></li>
+                <li><details><summary><span>Risk Storming</span><small>25 min</small></summary><p>A collaborative way to find architectural risk: participants individually mark risks on the architecture diagram, rated as likelihood times impact on a 1 to 9 matrix, then converge, discuss disagreements and agree mitigations; individual-first rating surfaces risks that open group discussion suppresses.</p></details></li>
+                <li><details><summary><span>Cost-Benefit Analysis of Architectural Strategies</span><small>30 min</small></summary><p>Adding economics to trade-off analysis as the SEI&#x27;s CBAM does: estimate each strategy&#x27;s utility gain across scenarios, its cost and schedule impact, compute a return, and rank strategies, accepting rough estimates in exchange for explicit, comparable assumptions.</p></details></li>
+                <li><details><summary><span>Assessing an Existing Architecture</span><small>25 min</small></summary><p>Evaluating a running system you did not design: interviewing teams, reading code and dependency structure, mining incident, deployment and change data, comparing documented intent with actual structure, and producing findings ranked by business risk with a few recommendations.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.3</span>Recording Decisions<small>3 topics</small></h3>
+              <p class="module-desc">Leave a trail that explains why the system looks the way it does: architecture decision records, design documents reviewed before code exists, and judging which decisions deserve slow deliberation.</p>
+              <ol class="topics">
+                <li><details><summary><span>Architecture Decision Records</span><small>25 min</small></summary><p>Recording significant decisions as short, immutable documents (title, status, context, decision, consequences) kept next to the code, superseding rather than editing them, and deciding what is architecturally significant: costly to reverse, cross-team, or shaping quality attributes.</p></details></li>
+                <li><details><summary><span>Design Documents and RFC Processes</span><small>25 min</small></summary><p>Writing a design document or RFC before significant work: context, goals and non-goals, proposed design, alternatives considered, cross-cutting concerns (security, privacy, operations), and an asynchronous review; how it differs from an ADR and when each is appropriate.</p></details></li>
+                <li><details><summary><span>Reversible Decisions and the Last Responsible Moment</span><small>25 min</small></summary><p>Classifying decisions as one-way doors (data stores, public APIs, language) or two-way doors (cheap to undo), spending analysis in proportion, deferring irreversible choices until the cost of delay exceeds the value of more information, and designing to make choices reversible.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.4</span>Documenting Architecture<small>5 topics</small></h3>
+              <p class="module-desc">Describe a system for its different readers: C4 zoom levels, Kruchten&#x27;s 4+1 views, element catalogues and interface specifications, runtime and deployment views, and lean arc42-structured documentation kept with the code.</p>
+              <ol class="topics">
+                <li><details><summary><span>C4 Diagrams: Context, Containers, Components</span><small>25 min</small></summary><p>Describing a system at four zoom levels (system context, containers, components, code) with consistent notation, choosing the level that suits each audience, and keeping diagrams honest by generating them from a model (diagrams as code) instead of hand-drawn boxes that drift.</p></details></li>
+                <li><details><summary><span>Kruchten&#x27;s 4+1 View Model</span><small>25 min</small></summary><p>Describing an architecture through logical, process, development and physical views tied together by scenarios (the +1), which stakeholders each view serves, how the views relate to module, runtime and allocation structures, and where C4 diagrams fit within it.</p></details></li>
+                <li><details><summary><span>Views and Beyond: Element Catalogues and Interfaces</span><small>30 min</small></summary><p>The SEI&#x27;s approach: choose views by stakeholder need, document each with a primary presentation, element catalogue, context diagram, variability guide and rationale, and specify interfaces with resources, data types, error handling and quality attributes, plus the material that ties views together.</p></details></li>
+                <li><details><summary><span>Runtime and Deployment Views</span><small>25 min</small></summary><p>Documenting behaviour and placement: sequence diagrams for key scenarios including failure paths, state machines for long-lived entities, and deployment diagrams mapping containers to nodes, zones and regions, so availability and latency can be reasoned about from the documentation.</p></details></li>
+                <li><details><summary><span>Structuring Documentation with arc42</span><small>20 min</small></summary><p>The arc42 template&#x27;s twelve sections (goals, constraints, context, solution strategy, building blocks, runtime, deployment, cross-cutting concepts, decisions, quality requirements, risks and debt, glossary), keeping documentation lean and in the repository as docs-as-code, and choosing which sections a system needs.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-8" aria-labelledby="stage-8-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 8 · 22 topics</span>
+            <h2 id="stage-8-title">Evolution, Governance and Leadership</h2>
+            <p>Keeps architecture healthy over years and across many teams: incremental migration, measuring debt and erosion, aligning teams with the design, governing through guardrails and advice instead of gates, and leading through influence and strategy.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">8.1</span>Evolutionary Architecture and Migration<small>5 topics</small></h3>
+              <p class="module-desc">Change a running system&#x27;s structure incrementally and safely: guard characteristics with fitness functions, replace legacy behind an interception layer, swap implementations behind abstractions, and verify new code against old before cutover.</p>
+              <ol class="topics">
+                <li><details><summary><span>Architectural Fitness Functions</span><small>30 min</small></summary><p>Fitness functions as automated, objective checks of an architectural characteristic (dependency rules, latency budgets, coupling trends, security scans, independent deployability), run in CI or continuously in production, so the architecture is protected by tests and not by review alone.</p></details></li>
+                <li><details><summary><span>Strangler Fig Migration</span><small>35 min</small></summary><p>Replacing a legacy system incrementally by putting an interception layer (proxy, gateway or event router) in front of it, moving one capability at a time to new code and retiring the old parts instead of a big-bang rewrite; and the hard part, migrating data and shared state alongside behaviour.</p></details></li>
+                <li><details><summary><span>Branch by Abstraction</span><small>25 min</small></summary><p>Replacing a component deep inside a codebase on trunk: introduce an abstraction over the old implementation, migrate callers to it, build the new implementation behind it with a toggle, switch over, then delete the old code and often the abstraction, all without long-lived branches.</p></details></li>
+                <li><details><summary><span>Parallel Runs, Shadow Traffic and Dark Launches</span><small>30 min</small></summary><p>Gaining confidence before cutover by running old and new implementations side by side: shadowing production traffic to the new path, comparing results and recording mismatches, suppressing the candidate&#x27;s side effects, and deciding when mismatch rates are low enough to switch.</p></details></li>
+                <li><details><summary><span>Decommissioning Legacy Safely</span><small>20 min</small></summary><p>Finishing a migration: proving nothing still uses the old system through traffic logs, data lineage and dependency scans; scream tests and staged shutdown; archiving data under retention rules; and removing code, infrastructure and runbooks so the old path cannot quietly return.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.2</span>Architecture Health: Debt, Erosion and Recovery<small>4 topics</small></h3>
+              <p class="module-desc">Measure how far a system has drifted from its intended shape: classify debt by the interest it charges, detect erosion with reflexion models, mine version history for hotspots and hidden coupling, and recover lost architecture.</p>
+              <ol class="topics">
+                <li><details><summary><span>Technical Debt and Architecture Debt</span><small>25 min</small></summary><p>Fowler&#x27;s debt quadrant (deliberate or inadvertent, prudent or reckless), architecture debt as structural shortcuts whose interest is paid on every change, estimating that interest from change cost and incident data, and a debt register so repayment competes fairly with features.</p></details></li>
+                <li><details><summary><span>Architecture Erosion and Drift</span><small>25 min</small></summary><p>How the implemented architecture diverges from the intended one: drift (additions the design never covered) and erosion (changes that violate it), caused by deadline shortcuts, knowledge loss and missing enforcement; detecting divergence with reflexion models and conformance checks.</p></details></li>
+                <li><details><summary><span>Change Coupling and Hotspots from Version Control</span><small>30 min</small></summary><p>Mining version-control history for architectural insight: hotspots (files with both high change frequency and high complexity), temporal coupling (files that change together without a static dependency), knowledge maps of who knows what, and using them to target refactoring where it pays.</p></details></li>
+                <li><details><summary><span>Recovering the Architecture of a Legacy System</span><small>25 min</small></summary><p>Reconstructing an undocumented system&#x27;s architecture: extracting dependencies and clustering them into candidate modules, tracing runtime behaviour through logs and traces, interviewing long-tenured staff, and validating the recovered model against how the system actually changes and fails.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.3</span>Conway&#x27;s Law and Team Topologies<small>4 topics</small></h3>
+              <p class="module-desc">Treat team structure as an architectural input: Conway&#x27;s law, deliberately shaping teams to get the system you want, team types and interaction modes, and cognitive load as a limit on how much each team can own.</p>
+              <ol class="topics">
+                <li><details><summary><span>Conway&#x27;s Law</span><small>25 min</small></summary><p>Conway&#x27;s observation that systems mirror the communication structures of the organisations that build them, why it holds (interfaces get negotiated where people communicate), reading an architecture&#x27;s seams from the org chart, and the empirical evidence for this mirroring.</p></details></li>
+                <li><details><summary><span>The Inverse Conway Manoeuvre</span><small>25 min</small></summary><p>Deliberately shaping team boundaries and communication paths to match the architecture you want, before or alongside the technical change; the risks of reorganising without changing the code; and why team-aligned service ownership is a prerequisite for independent deployment.</p></details></li>
+                <li><details><summary><span>Team Types and Interaction Modes</span><small>30 min</small></summary><p>Team Topologies&#x27; four team types (stream-aligned, platform, enabling, complicated-subsystem) and three interaction modes (collaboration, X-as-a-Service, facilitating), assigning ownership so most change stays within one stream-aligned team, and knowing when a collaboration should end.</p></details></li>
+                <li><details><summary><span>Cognitive Load as a Boundary Constraint</span><small>25 min</small></summary><p>Using team cognitive load (intrinsic, extraneous, germane) to size services and ownership so a team owns no more domain and infrastructure than it can reason about; spotting overload from on-call pain and slow onboarding; and fixing it by moving boundaries, platforming or cutting scope.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.4</span>Architecture Governance<small>5 topics</small></h3>
+              <p class="module-desc">Keep dozens of teams&#x27; decisions coherent without a bottleneck: principles that rule options out, automated guardrails in place of review gates, paved roads, a managed technology portfolio and the advice process.</p>
+              <ol class="topics">
+                <li><details><summary><span>Architecture Principles</span><small>20 min</small></summary><p>Writing principles that guide many decisions without the architect in the room: each with a statement, rationale and implications, specific enough to rule options out, few enough to remember and revisited when they stop helping; and how principles differ from standards and rules.</p></details></li>
+                <li><details><summary><span>Governance: Guardrails versus Review Boards</span><small>25 min</small></summary><p>Ways to keep many teams&#x27; decisions coherent: architecture review boards as approval gates, automated guardrails (policy as code, fitness functions, platform defaults), and forums that advise rather than approve; the delay and concealment gates cause, and which decisions still need central review.</p></details></li>
+                <li><details><summary><span>Paved Roads and Platform Engineering</span><small>25 min</small></summary><p>Encouraging consistency by making the right way the easy way: golden paths with service templates, standard CI/CD, observability and security built in, an internal developer platform run as a product, and the balance between supported defaults and permitted deviations.</p></details></li>
+                <li><details><summary><span>Technology Radars and the Technology Portfolio</span><small>20 min</small></summary><p>Managing which technologies an organisation uses: a radar with adopt, trial, assess and hold rings, a lightweight process for proposing and retiring entries, a limit on supported stacks, and lifecycle tracking so obsolete technologies are migrated rather than left to rot.</p></details></li>
+                <li><details><summary><span>Decentralised Decisions: The Advice Process</span><small>25 min</small></summary><p>Letting anyone make an architectural decision provided they seek advice from those affected and from people with relevant expertise, record it in an ADR and air it in an advisory forum; how this scales decision-making beyond one architect while keeping accountability and coherence.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.5</span>Leadership and Architectural Strategy<small>4 topics</small></h3>
+              <p class="module-desc">Lead beyond your own code: present trade-offs to executives as funded options, negotiate with peers you cannot instruct, and use capability maps and Wardley maps to aim architecture at business strategy.</p>
+              <ol class="topics">
+                <li><details><summary><span>Presenting Architecture to Executives</span><small>25 min</small></summary><p>Getting decisions made at the top: framing proposals as options with costs, risks and timelines, leading with the decision needed, quantifying risk in business terms (revenue at risk, delay), using one clear diagram, and handling &#x27;just make it work&#x27; pushback without hiding the trade-off.</p></details></li>
+                <li><details><summary><span>Negotiation and Influence Without Authority</span><small>25 min</small></summary><p>Persuading peers and teams who do not report to you: uncovering interests behind stated positions, separating people from the problem, inventing options for mutual gain, demonstrating rather than arguing, and choosing battles so credibility remains for the ones that matter.</p></details></li>
+                <li><details><summary><span>Business Capability Maps</span><small>25 min</small></summary><p>A business capability map as a stable, hierarchical model of what the business does, independent of org chart, process or system; using it to align systems and teams with capabilities, find duplicate systems serving one capability, and direct investment to strategic capabilities.</p></details></li>
+                <li><details><summary><span>Wardley Mapping for Architectural Strategy</span><small>30 min</small></summary><p>Wardley maps place the components of a user&#x27;s value chain by visibility and evolution stage (genesis, custom-built, product, commodity), guiding build-versus-buy, exposing inertia, and anticipating components becoming commodities so architecture strategy follows the landscape.</p></details></li>
+              </ol>
+            </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" style="border-top:2px solid var(--line)">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand"><img src="../assets/logo.svg" alt="" width="28" height="28"/>Agentic Learning Studio</div>
+      <p style="margin-top:10px">MIT licensed. Local-first. No telemetry.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#install">Install</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/issues" target="_blank" rel="noopener">Report an issue</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

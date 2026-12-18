@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Low-Level Design curriculum · Agentic Learning Studio</title>
+<meta name="description" content="Low-Level Design: 107 topics in 2 stages. Object modelling, patterns in context, state machines, concurrency and the classic LLD interview problems."/>
+<link rel="canonical" href="https://alph-a07.github.io/agentic-learning-studio/courses/low-level-design.html"/>
+<meta name="robots" content="index, follow"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Low-Level Design curriculum · Agentic Learning Studio"/>
+<meta property="og:description" content="Low-Level Design: 107 topics in 2 stages. Object modelling, patterns in context, state machines, concurrency and the classic LLD interview problems."/>
+<meta property="og:url" content="https://alph-a07.github.io/agentic-learning-studio/courses/low-level-design.html"/>
+<meta property="og:image" content="https://alph-a07.github.io/agentic-learning-studio/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="theme-color" content="#f6f2ea"/>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"/>
+<link rel="alternate icon" href="../favicon.ico" type="image/x-icon"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../styles.css"/>
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search).get('theme');
+    var stored = localStorage.getItem('theme');
+    var dark = p ? p === 'dark' : stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', dark);
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#syllabus">Skip to the curriculum</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Agentic Learning Studio home">
+      <img src="../assets/logo.svg" alt="" width="32" height="32"/>
+      <span>Agentic Learning Studio</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html#how-it-works">How it works</a>
+      <a href="../index.html#features">Features</a>
+      <a href="../courses.html">Courses</a>
+      <a href="../index.html#install">Install</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <button class="icon-btn" type="button" onclick="toggleDarkMode()" aria-label="Switch light or dark theme" title="Theme (contrast)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" onclick="toggleMenu(this)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" data-open="false" onclick="closeMenu()">
+    <a href="../index.html#how-it-works">How it works</a>
+    <a href="../index.html#features">Features</a>
+    <a href="../courses.html">Courses</a>
+    <a href="../index.html#install">Install</a>
+    <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="page-head course-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../courses.html">Courses</a><span aria-hidden="true">/</span><a href="../courses.html?category=software-engineering">Software engineering</a></nav>
+      <h1>Low-Level Design</h1>
+      <p class="meta course-meta"><span><b>107</b> topics</span><span>Intermediate</span><span>2 stages</span></p>
+      <p class="lead">Object modelling, patterns in context, state machines, concurrency and the classic LLD interview problems.</p>
+      <div class="cmd course-cmd"><code>als init --starter low-level-design</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start Low-Level Design">Copy</button></div>
+      <p class="course-note">Run it in an empty folder, then open your coding agent there and type <code>/als-teach</code>. You can reorder, drop or add topics before you start.</p>
+    </div>
+  </section>
+
+  <section class="course-overview">
+    <div class="wrap overview-grid">
+          <div class="overview-block"><h2>Who it is for</h2><p>Engineers preparing for machine-coding or LLD rounds, or wanting cleaner class-level design</p></div>
+          <div class="overview-block"><h2>By the end you can</h2><ul><li>Turn a vague requirement into entities, invariants and clear ownership</li><li>Choose a design pattern from the shape of the problem and spot when one is misused</li><li>Model workflows as explicit state machines and make classes safe under concurrency</li><li>Solve classic LLD problems (parking lot, rate limiter, booking, expense splitting) end to end with tests</li></ul></div>
+          <div class="overview-block"><h2>Before you start</h2><ul><li>Fluency in one object-oriented language (Java, C++, Python, Kotlin, ...)</li><li>Basic data structures</li></ul></div>
+          <div class="overview-block overview-wide related-courses"><h2>Part of</h2><ul><li><a href="system-design.html">the full System Design course</a> <span>354 topics</span></li></ul><p>Every stage here comes from the full course, so your progress carries the same topic names.</p></div>
+    </div>
+  </section>
+
+  <section class="syllabus" id="syllabus">
+    <div class="wrap syllabus-grid">
+      <aside class="stage-nav" aria-label="Stages">
+        <h2>Stages</h2>
+        <ol>
+            <li><a href="#stage-1">Low-Level Design<span>94</span></a></li>
+            <li><a href="#stage-2">Applying It: Reviews, Decisions &amp; the Practice Loop<span>13</span></a></li>
+        </ol>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="toggleTopicDetails(this)" aria-pressed="false">Show what each topic covers</button>
+      </aside>
+      <div class="stages">
+        <section class="stage" id="stage-1" aria-labelledby="stage-1-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 1 · 94 topics</span>
+            <h2 id="stage-1-title">Low-Level Design</h2>
+            <p>Modeling, change-resilient class design, patterns chosen by problem shape, concurrency inside a process, then the classic problems. Builds directly on your OOP/SOLID and Architecture tiers from the Android doc.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">1.1</span>From Requirements to Model: Entities, Invariants &amp; Ownership<small>7 topics</small></h3>
+              <ol class="topics">
+                <li><div class="topic-plain"><span>Extract nouns and verbs, then separate real entities from attributes and from behaviors</span></div></li>
+                <li><details><summary><span>Value object vs entity</span></summary><p>Identity decides equals/hashCode and lifecycle</p></details></li>
+                <li><details><summary><span>Invariants</span></summary><p>What must always be true, and which single class is responsible for enforcing it</p></details></li>
+                <li><details><summary><span>Aggregate boundary</span></summary><p>The unit that changes together and is saved/locked together</p></details></li>
+                <li><details><summary><span>State ownership</span></summary><p>Who may mutate what; one writer per piece of state</p></details></li>
+                <li><details><summary><span>Make illegal states unrepresentable</span></summary><p>Sealed types over flag/nullable combinations</p></details></li>
+                <li><details><summary><span>Clarifying questions before modeling</span></summary><p>Scope, scale, concurrency, extensibility axes</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.2</span>Designing for Change: Cohesion, Coupling &amp; Variation Points<small>7 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Cohesion and coupling</span></summary><p>How to judge them informally in a class</p></details></li>
+                <li><details><summary><span>Find the axis of change first and abstract only what varies</span></summary><p>Why abstracting everything fails</p></details></li>
+                <li><details><summary><span>Composition over inheritance as a default</span></summary><p>And what inheritance still buys</p></details></li>
+                <li><details><summary><span>Depend on abstractions at boundaries you own, on concretes inside a module</span></summary><p>The rule of three</p></details></li>
+                <li><details><summary><span>Dependency direction and layering</span></summary><p>Who may import whom</p></details></li>
+                <li><div class="topic-plain"><span>Law of Demeter and tell-don&#x27;t-ask as coupling reducers</span></div></li>
+                <li><details><summary><span>Over-engineering signals</span></summary><p>Single-implementation interfaces, speculative generality, pattern-for-pattern&#x27;s-sake</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.3</span>Patterns in Context I: Choosing by Problem Shape<small>7 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Strategy</span></summary><p>Swap an algorithm at runtime; versus if/else on type</p></details></li>
+                <li><details><summary><span>State</span></summary><p>Behavior changes with state; versus Strategy: who triggers the change</p></details></li>
+                <li><details><summary><span>Observer / in-process pub-sub</span></summary><p>Decoupling, lifetime and leak risks, ordering</p></details></li>
+                <li><details><summary><span>Command</span></summary><p>Action as object: queueing, undo/redo, logging, retry</p></details></li>
+                <li><details><summary><span>Decorator</span></summary><p>Stack behavior behind one interface; versus inheritance explosion</p></details></li>
+                <li><details><summary><span>Factory Method / Abstract Factory / Builder</span></summary><p>When creation complexity justifies each</p></details></li>
+                <li><div class="topic-plain"><span>For every pattern: the force that justifies it, and the cost it adds</span></div></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.4</span>Patterns in Context II: Structure, Pipelines &amp; Their Misuse<small>7 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Chain of Responsibility</span></summary><p>Middleware, OkHttp interceptors, event dispatch</p></details></li>
+                <li><details><summary><span>Template Method vs Strategy</span></summary><p>Inheritance vs composition for algorithm skeletons</p></details></li>
+                <li><details><summary><span>Adapter vs Facade vs Proxy</span></summary><p>Same wrapping shape, three different intents</p></details></li>
+                <li><details><summary><span>Mediator vs Observer</span></summary><p>Central coordination vs broadcast</p></details></li>
+                <li><details><summary><span>Visitor and double dispatch</span></summary><p>And when sealed classes plus exhaustive when replace it</p></details></li>
+                <li><details><summary><span>Flyweight / Composite / Memento / Iterator</span></summary><p>Recognizing them in standard libraries</p></details></li>
+                <li><details><summary><span>Pattern misuse</span></summary><p>Singleton as global state, god factories, pattern soup</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.5</span>State Machines &amp; Workflows as First-Class Design<small>7 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Explicit states, events, transitions, guards and actions</span></summary><p>A table, not scattered ifs</p></details></li>
+                <li><details><summary><span>Illegal transitions</span></summary><p>Reject, ignore, or error; why the choice is a product decision</p></details></li>
+                <li><details><summary><span>Sealed types plus a pure transition function</span></summary><p>The same shape as an MVI reducer</p></details></li>
+                <li><details><summary><span>Idempotent transitions</span></summary><p>Retries and double taps must not corrupt state</p></details></li>
+                <li><details><summary><span>Persisting a state machine</span></summary><p>Current state plus event log; resuming after a crash</p></details></li>
+                <li><details><summary><span>Timeouts and expirations as events</span></summary><p>Reservation holds, pending payments</p></details></li>
+                <li><div class="topic-plain"><span>Hierarchical states when flat tables explode</span></div></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.6</span>API &amp; Contract Design for Classes and Modules<small>7 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Smallest public surface</span></summary><p>What to expose, what to keep internal</p></details></li>
+                <li><details><summary><span>Error modeling</span></summary><p>Exceptions vs Result/sealed outcomes; expected failures vs bugs</p></details></li>
+                <li><details><summary><span>Validation placement</span></summary><p>At the boundary vs in the constructor/factory; parse, don&#x27;t validate</p></details></li>
+                <li><div class="topic-plain"><span>Immutability and defensive copying at API edges</span></div></li>
+                <li><div class="topic-plain"><span>Builders, defaults and named arguments vs constructor explosion</span></div></li>
+                <li><details><summary><span>Backward-compatible evolution</span></summary><p>Adding optional parameters or methods without breaking callers</p></details></li>
+                <li><details><summary><span>Naming and abstraction level</span></summary><p>One level per function or class</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.7</span>Concurrency in Class Design<small>8 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Shared mutable state is the problem</span></summary><p>Isolate it, confine it, or make it immutable</p></details></li>
+                <li><details><summary><span>Check-then-act and read-modify-write races</span></summary><p>Atomic op vs lock vs single-writer actor</p></details></li>
+                <li><details><summary><span>Lock granularity</span></summary><p>Coarse vs fine vs striping; deadlock via lock ordering</p></details></li>
+                <li><div class="topic-plain"><span>Composing thread-safe operations is not automatically thread-safe</span></div></li>
+                <li><div class="topic-plain"><span>Producer-consumer with bounded queues; blocking vs suspending designs</span></div></li>
+                <li><div class="topic-plain"><span>Choosing concurrent collections by access pattern</span></div></li>
+                <li><details><summary><span>Kotlin tools</span></summary><p>Mutex, confinement via limitedParallelism(1), actor-style channel loop</p></details></li>
+                <li><details><summary><span>Visibility and safe publication</span></summary><p>Final fields, volatile, immutable snapshots</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.8</span>Data Structure Selection for Design Problems<small>8 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Choose by operations needed</span></summary><p>Lookup, ordered, range, top-K, membership, prefix</p></details></li>
+                <li><div class="topic-plain"><span>HashMap + doubly linked list for O(1) LRU; LinkedHashMap access-order shortcut and its limits</span></div></li>
+                <li><details><summary><span>Heap / PriorityQueue</span></summary><p>Top-K, time-ordered scheduling, lazy deletion</p></details></li>
+                <li><details><summary><span>Trie</span></summary><p>Prefix search and autocomplete; memory tradeoffs</p></details></li>
+                <li><details><summary><span>Sorted maps and interval structures (TreeMap floor/ceiling)</span></summary><p>Booking overlaps, time windows</p></details></li>
+                <li><details><summary><span>Sliding window and deque structures</span></summary><p>Rate limiting, moving metrics</p></details></li>
+                <li><div class="topic-plain"><span>Bitsets, bloom filters and counting structures at LLD scale</span></div></li>
+                <li><details><summary><span>Complexity under real constraints</span></summary><p>Memory, cache locality, concurrency</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.9</span>Testability, Time &amp; Randomness as Design Inputs<small>7 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Seams</span></summary><p>Constructor-injected collaborators, clock, ID generator, random source</p></details></li>
+                <li><details><summary><span>Fakes over mocks for stable contracts</span></summary><p>And why</p></details></li>
+                <li><div class="topic-plain"><span>Deterministic tests for time-based logic (TTL, rate limits) via an injected clock</span></div></li>
+                <li><details><summary><span>Testing concurrency</span></summary><p>What can and can&#x27;t be tested reliably; stress tests plus invariants</p></details></li>
+                <li><details><summary><span>Designing for observability</span></summary><p>Events and logs as part of the class design</p></details></li>
+                <li><div class="topic-plain"><span>Property-based testing for state machines and data structures</span></div></li>
+                <li><div class="topic-plain"><span>Contract tests shared between real and fake implementations</span></div></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.10</span>Classic LLD I: Caches, Limiters, Stores &amp; Loggers<small>6 topics</small></h3>
+              <ol class="topics">
+                <li><div class="topic-plain"><span>LRU/LFU cache with TTL, thread-safe, with a pluggable eviction policy</span></div></li>
+                <li><details><summary><span>Rate limiter</span></summary><p>Token bucket, leaky bucket, fixed window, sliding-window log/counter; boundary-burst behavior of each</p></details></li>
+                <li><details><summary><span>In-memory KV store with TTL</span></summary><p>Lazy vs active expiration, background sweeper design</p></details></li>
+                <li><details><summary><span>Logger framework</span></summary><p>Levels, appenders, formatters, async appending, chain/observer usage</p></details></li>
+                <li><details><summary><span>Event bus</span></summary><p>Topics, subscribers, in-process delivery, isolating slow subscribers</p></details></li>
+                <li><details><summary><span>Extension questions to expect</span></summary><p>Distributed version, metrics, hot-reloaded config</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.11</span>Classic LLD II: State-Heavy Machines (Parking Lot, Elevator, Vending, ATM)<small>5 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Parking lot</span></summary><p>Slot allocation strategy, pricing strategy, tickets, concurrency on allocation</p></details></li>
+                <li><details><summary><span>Elevator</span></summary><p>Scheduling algorithm as a Strategy, per-car state, request queues, direction logic</p></details></li>
+                <li><details><summary><span>Vending machine / ATM</span></summary><p>State pattern, inventory/cash invariants, failure mid-transaction</p></details></li>
+                <li><div class="topic-plain"><span>The recurring move: separate state, policy and orchestration</span></div></li>
+                <li><details><summary><span>Edge cases interviewers probe</span></summary><p>Power loss, simultaneous requests, partial failure, refunds</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.12</span>Classic LLD III: Booking, Splitting &amp; Money<small>6 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Seat/slot booking</span></summary><p>Hold with expiry, confirm, release; double-booking prevention (lock vs optimistic version vs DB constraint)</p></details></li>
+                <li><details><summary><span>Splitwise</span></summary><p>Balance graph, debt simplification, exact vs percent vs equal splits, rounding</p></details></li>
+                <li><details><summary><span>Money</span></summary><p>Never floats; minor units or BigDecimal, currency, rounding rules, who absorbs the remainder cent</p></details></li>
+                <li><details><summary><span>Ledger thinking</span></summary><p>Append-only entries vs mutable balances</p></details></li>
+                <li><div class="topic-plain"><span>Idempotent operations for retries; audit trail</span></div></li>
+                <li><details><summary><span>Library / reservation systems</span></summary><p>Holds, fines, availability queries</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.13</span>Classic LLD IV: Editors, Games, File Systems &amp; Schedulers<small>6 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Text editor</span></summary><p>Command for undo/redo; buffer structures (gap buffer, rope, piece table) at concept level</p></details></li>
+                <li><details><summary><span>Tic-tac-toe / chess</span></summary><p>Board model, per-piece move validation, game state, win detection, adding new rules</p></details></li>
+                <li><details><summary><span>File system</span></summary><p>Composite, path resolution, permissions, links</p></details></li>
+                <li><details><summary><span>Task scheduler</span></summary><p>Time/priority ordering, delayed and recurring tasks, retries, cancellation, worker pool</p></details></li>
+                <li><details><summary><span>Notification system</span></summary><p>Channels, templates, preferences, retry, rate limiting, dedupe</p></details></li>
+                <li><details><summary><span>Turn-based games</span></summary><p>Turn engine, injected randomness</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.14</span>LLD Interview Execution &amp; Review Loop<small>6 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Time plan</span></summary><p>Clarify, entities/API, core code, extensions</p></details></li>
+                <li><details><summary><span>Order of delivery</span></summary><p>Requirements, class list, key interfaces, flows, then code the core path</p></details></li>
+                <li><details><summary><span>Narrating tradeoffs</span></summary><p>Say the alternative you rejected and why</p></details></li>
+                <li><div class="topic-plain"><span>Handling a new requirement live without a rewrite</span></div></li>
+                <li><details><summary><span>Self-review checklist</span></summary><p>SRP, invariants, concurrency, testability, naming</p></details></li>
+                <li><details><summary><span>Post-mortem habit</span></summary><p>Compare against a reference and log divergences</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-2" aria-labelledby="stage-2-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 2 · 13 topics</span>
+            <h2 id="stage-2-title">Applying It: Reviews, Decisions &amp; the Practice Loop</h2>
+            <p>What turns knowledge into the ability to hold your own in a design discussion. Start the practice loop (4.2) as soon as Tier 1 starts — it runs alongside everything.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">4.1</span>Tradeoff Articulation, ADRs &amp; Design Reviews at Work<small>7 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Decision records</span></summary><p>Context, options, decision, consequences, revisit triggers</p></details></li>
+                <li><div class="topic-plain"><span>Naming constraints and non-goals up front</span></div></li>
+                <li><details><summary><span>Quantifying tradeoffs</span></summary><p>Latency, cost, complexity, team skill, reversibility</p></details></li>
+                <li><div class="topic-plain"><span>Reversible vs irreversible decisions (two-way vs one-way doors)</span></div></li>
+                <li><details><summary><span>Reviewing other people&#x27;s designs</span></summary><p>Questions on failure modes, scale limits, migration path, ownership</p></details></li>
+                <li><details><summary><span>Presenting to different audiences</span></summary><p>Engineers, PMs, leadership</p></details></li>
+                <li><div class="topic-plain"><span>Avoiding resume-driven design; the simplest thing that works, plus the trigger to evolve</span></div></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.2</span>Practice Loop, Spaced Review &amp; Gap Tracking<small>6 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Weekly cadence</span></summary><p>One LLD, one HLD, one mobile design, timed</p></details></li>
+                <li><details><summary><span>Divergence log</span></summary><p>Compare to references and record where your reasoning differed and why</p></details></li>
+                <li><details><summary><span>Spaced re-design</span></summary><p>Redo a past problem cold after 2–4 weeks</p></details></li>
+                <li><details><summary><span>Teach-back</span></summary><p>Explain a cluster to someone, or write it as a short doc</p></details></li>
+                <li><div class="topic-plain"><span>Reading real postmortems and engineering blogs; extract the design lesson</span></div></li>
+                <li><details><summary><span>Gap triage</span></summary><p>Map recurring misses back to the cluster that owns them</p></details></li>
+              </ol>
+            </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" style="border-top:2px solid var(--line)">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand"><img src="../assets/logo.svg" alt="" width="28" height="28"/>Agentic Learning Studio</div>
+      <p style="margin-top:10px">MIT licensed. Local-first. No telemetry.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#install">Install</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/issues" target="_blank" rel="noopener">Report an issue</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

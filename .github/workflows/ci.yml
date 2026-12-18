@@ -87,6 +87,11 @@ jobs:
           test -f /tmp/test-sh-home/.codex/prompts/als-teach.md
           test -x /tmp/test-sh-home/.learning-studio/bin/als
 
+          HOME=/tmp/test-sh-home bash $GITHUB_WORKSPACE/uninstall.sh -y
+          test ! -e /tmp/test-sh-home/.learning-studio/bin/als
+          if grep -Fqs ".learning-studio/bin" /tmp/test-sh-home/.bashrc /tmp/test-sh-home/.profile; then echo "PATH entry left behind"; exit 1; fi
+          test -d /tmp/test-sh-home/.learning-studio
+
           HOME=/tmp/test-sh-home bash $GITHUB_WORKSPACE/uninstall.sh -y --purge
           test ! -d /tmp/test-sh-home/.gemini/antigravity/skills/als
           test ! -d /tmp/test-sh-home/.gemini/antigravity/skills/als-teach

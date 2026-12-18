@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Machine Learning Foundations curriculum · Agentic Learning Studio</title>
+<meta name="description" content="Machine Learning Foundations: 135 topics in 8 stages. Maths foundations to deep generative models: classical ML, learning theory, honest evaluation and practice on real data."/>
+<link rel="canonical" href="https://alph-a07.github.io/agentic-learning-studio/courses/machine-learning-foundations.html"/>
+<meta name="robots" content="index, follow"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Machine Learning Foundations curriculum · Agentic Learning Studio"/>
+<meta property="og:description" content="Machine Learning Foundations: 135 topics in 8 stages. Maths foundations to deep generative models: classical ML, learning theory, honest evaluation and practice on real data."/>
+<meta property="og:url" content="https://alph-a07.github.io/agentic-learning-studio/courses/machine-learning-foundations.html"/>
+<meta property="og:image" content="https://alph-a07.github.io/agentic-learning-studio/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="theme-color" content="#f6f2ea"/>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"/>
+<link rel="alternate icon" href="../favicon.ico" type="image/x-icon"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../styles.css"/>
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search).get('theme');
+    var stored = localStorage.getItem('theme');
+    var dark = p ? p === 'dark' : stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', dark);
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#syllabus">Skip to the curriculum</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Agentic Learning Studio home">
+      <img src="../assets/logo.svg" alt="" width="32" height="32"/>
+      <span>Agentic Learning Studio</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html#how-it-works">How it works</a>
+      <a href="../index.html#features">Features</a>
+      <a href="../courses.html">Courses</a>
+      <a href="../index.html#install">Install</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <button class="icon-btn" type="button" onclick="toggleDarkMode()" aria-label="Switch light or dark theme" title="Theme (contrast)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" onclick="toggleMenu(this)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" data-open="false" onclick="closeMenu()">
+    <a href="../index.html#how-it-works">How it works</a>
+    <a href="../index.html#features">Features</a>
+    <a href="../courses.html">Courses</a>
+    <a href="../index.html#install">Install</a>
+    <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="page-head course-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../courses.html">Courses</a><span aria-hidden="true">/</span><a href="../courses.html?category=data-and-ai">Data &amp; AI</a></nav>
+      <h1>Machine Learning Foundations</h1>
+      <p class="meta course-meta"><span><b>135</b> topics</span><span>~64 h</span><span>Intermediate</span><span>8 stages</span></p>
+      <p class="lead">Maths foundations to deep generative models: classical ML, learning theory, honest evaluation and practice on real data.</p>
+      <div class="cmd course-cmd"><code>als init --starter machine-learning-foundations</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start Machine Learning Foundations">Copy</button></div>
+      <p class="course-note">Run it in an empty folder, then open your coding agent there and type <code>/als-teach</code>. You can reorder, drop or add topics before you start.</p>
+    </div>
+  </section>
+
+  <section class="course-overview">
+    <div class="wrap overview-grid">
+          <div class="overview-block"><h2>Who it is for</h2><p>Students and engineers taking a first serious ML course who code in Python and know basic calculus and linear algebra</p></div>
+          <div class="overview-block"><h2>By the end you can</h2><ul><li>Derive linear, logistic and generalised linear models from maximum likelihood and train them by gradient and Newton methods</li><li>Diagnose underfitting and overfitting with learning curves and learning theory, and choose a regulariser to fix it</li><li>Design a leakage-free evaluation with the right split, metric and significance test, and size the test set to resolve real differences</li><li>Choose between linear models, boosted trees, kernel methods, probabilistic models and neural networks for a given dataset</li><li>Implement backpropagation, train and debug CNN, sequence and Transformer models, and explain how VAEs, GANs and diffusion models generate data</li><li>Ship models responsibly: calibrate and threshold predictions, explain them, check group fairness and monitor for drift and feedback loops</li></ul></div>
+          <div class="overview-block"><h2>Before you start</h2><ul><li>Python and NumPy at the level of writing loops and array operations</li><li>Single-variable calculus (derivatives, chain rule) and basic linear algebra (vectors, matrix products)</li><li>Introductory probability: expectation, variance, conditional probability</li></ul></div>
+          <div class="overview-block overview-wide"><h2>Maps to</h2><p>Maps to Stanford CS229 plus the core of a first deep learning course (CS231n/CS224n level); readings from Bishop, Pattern Recognition and Machine Learning (ch. 1-9, 12-14), Hastie, Tibshirani &amp; Friedman, The Elements of Statistical Learning (ch. 2-5, 7-10, 12, 14-16), Goodfellow, Bengio &amp; Courville, Deep Learning (ch. 2-12, 14, 20), Murphy, Probabilistic Machine Learning: An Introduction (ch. 2-8, 20-22), Shalev-Shwartz &amp; Ben-David, Understanding Machine Learning (ch. 2-6) and Sutton &amp; Barto, Reinforcement Learning (ch. 3, 4, 6, 13).</p></div>
+    </div>
+  </section>
+
+  <section class="syllabus" id="syllabus">
+    <div class="wrap syllabus-grid">
+      <aside class="stage-nav" aria-label="Stages">
+        <h2>Stages</h2>
+        <ol>
+            <li><a href="#stage-1">Mathematical Foundations<span>12</span></a></li>
+            <li><a href="#stage-2">The Learning Problem and Linear Models<span>18</span></a></li>
+            <li><a href="#stage-3">Generalisation, Learning Theory and Honest Evaluation<span>23</span></a></li>
+            <li><a href="#stage-4">Trees, Ensembles and Kernel Methods<span>15</span></a></li>
+            <li><a href="#stage-5">Unsupervised, Latent-Variable and Reinforcement Learning<span>16</span></a></li>
+            <li><a href="#stage-6">Neural Networks and Deep Learning<span>14</span></a></li>
+            <li><a href="#stage-7">Deep Architectures and Generative Models<span>16</span></a></li>
+            <li><a href="#stage-8">Machine Learning in Practice<span>21</span></a></li>
+        </ol>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="toggleTopicDetails(this)" aria-pressed="false">Show what each topic covers</button>
+      </aside>
+      <div class="stages">
+        <section class="stage" id="stage-1" aria-labelledby="stage-1-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 1 · 12 topics</span>
+            <h2 id="stage-1-title">Mathematical Foundations</h2>
+            <p>The linear algebra, probability and optimisation that every later derivation leans on: projections and the SVD, likelihood and priors, convexity, constrained optimisation and the information-theoretic view of loss functions.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">1.1</span>Linear Algebra for Machine Learning<small>4 topics</small></h3>
+              <p class="module-desc">Vectors, norms and projections as the geometry of data, eigendecomposition and positive definiteness, the SVD behind PCA and low-rank models, and the matrix calculus identities used to derive gradients.</p>
+              <ol class="topics">
+                <li><details><summary><span>Vectors, Norms and Orthogonal Projections</span><small>30 min</small></summary><p>Data points as vectors in R^d, the L1, L2 and L-infinity norms and their unit balls, the dot product as the product of lengths and cos(angle), cosine similarity, and projecting onto a subspace with P = A(A^T A)^-1 A^T, which is the operation least squares performs.</p></details></li>
+                <li><details><summary><span>Eigendecomposition and Positive Definite Matrices</span><small>30 min</small></summary><p>Eigenvectors as directions a matrix only stretches, the spectral theorem for symmetric matrices A = Q Lambda Q^T, positive (semi)definite matrices as those with non-negative eigenvalues, and why covariance matrices, Hessians of convex losses and kernel matrices are all PSD.</p></details></li>
+                <li><details><summary><span>Singular Value Decomposition and Low-Rank Approximation</span><small>35 min</small></summary><p>Every matrix factors as X = U Sigma V^T with orthonormal U and V and non-negative singular values; truncating to the top k singular values gives the best rank-k approximation in Frobenius norm (Eckart-Young), and the condition number is sigma_max / sigma_min.</p></details></li>
+                <li><details><summary><span>Matrix Calculus: Gradients of Vector Expressions</span><small>30 min</small></summary><p>The gradient as a vector of partial derivatives with the same shape as the parameter, the Jacobian and Hessian, and the identities used daily in ML: the gradient of a^T w is a, of w^T A w is (A + A^T)w, and of ||Xw - y||^2 is 2X^T(Xw - y).</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.2</span>Probability and Statistical Estimation<small>5 topics</small></h3>
+              <p class="module-desc">Random variables and the distributions that model labels and noise, the multivariate Gaussian, Bayes&#x27; rule with base rates, and estimating parameters by maximum likelihood and by MAP with priors.</p>
+              <ol class="topics">
+                <li><details><summary><span>Random Variables, Expectation and Common Distributions</span><small>25 min</small></summary><p>Discrete and continuous random variables, PMFs and densities, expectation, variance and covariance, linearity of expectation, and the distributions ML leans on: Bernoulli, categorical, binomial, Poisson, uniform, Gaussian and Laplace.</p></details></li>
+                <li><details><summary><span>The Multivariate Gaussian</span><small>30 min</small></summary><p>The density with mean vector mu and covariance Sigma, contours as ellipses aligned with Sigma&#x27;s eigenvectors, the Mahalanobis distance, and the closure properties that make it tractable: marginals and conditionals of a Gaussian are Gaussian with closed-form parameters.</p></details></li>
+                <li><details><summary><span>Bayes&#x27; Rule, Base Rates and Conditional Independence</span><small>25 min</small></summary><p>Conditional probability, the product and sum rules, Bayes&#x27; rule as prior times likelihood over evidence, base-rate neglect, and conditional independence (A independent of B given C) as the assumption that makes high-dimensional models tractable.</p></details></li>
+                <li><details><summary><span>Maximum Likelihood Estimation</span><small>30 min</small></summary><p>Choosing parameters that maximise the probability of the observed data, why we maximise the log-likelihood instead, deriving the MLE for Bernoulli and Gaussian parameters, and its properties: consistent and asymptotically efficient, but overconfident on small samples.</p></details></li>
+                <li><details><summary><span>MAP Estimation and Priors as Regularisers</span><small>30 min</small></summary><p>Maximum a posteriori estimation adds a log-prior to the log-likelihood; a Gaussian prior on weights yields the L2 penalty and a Laplace prior yields L1; conjugate priors such as Beta-Bernoulli give closed-form posteriors and pseudo-count smoothing.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.3</span>Optimisation and Information Theory<small>3 topics</small></h3>
+              <p class="module-desc">Why convex problems are easy and non-convex ones are not, Lagrange multipliers and KKT conditions for constrained problems such as the SVM, and entropy and KL divergence as the language of loss functions.</p>
+              <ol class="topics">
+                <li><details><summary><span>Convex Sets, Convex Functions and Why They Matter</span><small>30 min</small></summary><p>Convex sets and functions, the tests (chord above the curve, non-negative second derivative, PSD Hessian), why every local minimum of a convex function is global, and which ML losses are convex (least squares, logistic, hinge) and which are not (neural networks, k-means).</p></details></li>
+                <li><details><summary><span>Lagrange Multipliers, Duality and KKT Conditions</span><small>35 min</small></summary><p>Optimising under equality constraints with Lagrange multipliers, inequality constraints with the KKT conditions (stationarity, feasibility, complementary slackness), and the dual problem whose solution lower-bounds the primal and equals it under strong duality.</p></details></li>
+                <li><details><summary><span>Entropy, Cross-Entropy and KL Divergence</span><small>30 min</small></summary><p>Entropy as expected surprise in bits or nats, cross-entropy H(p, q) as the cost of coding p with a code built for q, KL(p || q) = H(p, q) - H(p) as a non-negative, asymmetric gap, and mutual information as the KL between a joint and the product of its marginals.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-2" aria-labelledby="stage-2-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 2 · 18 topics</span>
+            <h2 id="stage-2-title">The Learning Problem and Linear Models</h2>
+            <p>Frames learning as minimising expected loss from finite data, builds linear, logistic and generalised linear models with the first- and second-order optimisers that train them, and contrasts them with generative classifiers built on Bayes&#x27; rule.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">2.1</span>What It Means to Learn from Data<small>3 topics</small></h3>
+              <p class="module-desc">States the supervised learning setup (inputs, labels, hypothesis class, loss), separates training error from the error that matters, and insists on a baseline before any model is trusted.</p>
+              <ol class="topics">
+                <li><details><summary><span>The Learning Problem: Data, Hypotheses and Loss</span><small>25 min</small></summary><p>Supervised learning as choosing a function from a hypothesis class that maps inputs to labels with low expected loss on new data drawn from the same distribution; regression versus classification; and how unsupervised and reinforcement learning differ in what signal is available.</p></details></li>
+                <li><details><summary><span>Empirical Risk, True Risk and Generalisation</span><small>30 min</small></summary><p>Empirical risk minimisation: training minimises average loss on the sample as a proxy for expected loss under the data distribution. The gap between them grows with model flexibility and shrinks with more data, and the i.i.d. assumption is what links the two.</p></details></li>
+                <li><details><summary><span>Baselines and Inductive Bias</span><small>20 min</small></summary><p>Why every model encodes assumptions (smoothness, linearity, locality, translation invariance) that decide what it can learn from limited data, the no free lunch theorem as the formal version, and why a trivial baseline must be beaten before a model is worth discussing.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.2</span>Linear, Logistic and Generalised Linear Models<small>6 topics</small></h3>
+              <p class="module-desc">Least squares and basis expansions for curved fits, losses as noise models, logistic and softmax regression for classification, and the GLM family that adds Poisson and Gamma responses through link functions.</p>
+              <ol class="topics">
+                <li><details><summary><span>Linear Regression and the Normal Equations</span><small>35 min</small></summary><p>Modelling y = w^T x + b, minimising mean squared error, the closed-form solution w = (X^T X)^-1 X^T y as a projection onto the column space of X, and what happens when features are collinear and X^T X is singular or ill-conditioned.</p></details></li>
+                <li><details><summary><span>Basis Function Expansions and Splines</span><small>30 min</small></summary><p>Fitting non-linear curves with linear models by mapping x to features phi(x): polynomials, piecewise-linear hinges, B-splines and radial basis functions; why high-degree polynomials oscillate at the edges (Runge&#x27;s phenomenon) while splines stay local, and how knots set flexibility.</p></details></li>
+                <li><details><summary><span>Loss Functions as Noise Assumptions: Squared, Absolute and Huber</span><small>25 min</small></summary><p>Minimising squared loss is maximum likelihood under Gaussian noise and estimates the conditional mean; absolute loss corresponds to Laplace noise and estimates the conditional median; Huber loss is quadratic near zero and linear in the tails, so outliers pull less.</p></details></li>
+                <li><details><summary><span>Logistic Regression and Cross-Entropy Loss</span><small>35 min</small></summary><p>Modelling P(y=1|x) = sigmoid(w^T x + b), why the Bernoulli negative log-likelihood (binary cross-entropy) is convex in w while squared loss on a sigmoid is not, the gradient (p - y)x, and why weights diverge on linearly separable data without regularisation.</p></details></li>
+                <li><details><summary><span>Softmax Regression for Multiple Classes</span><small>25 min</small></summary><p>Extending logistic regression to K classes with softmax over K linear scores, categorical cross-entropy, the log-sum-exp trick for numerical stability, and why framework losses take raw logits rather than probabilities.</p></details></li>
+                <li><details><summary><span>Generalised Linear Models and the Exponential Family</span><small>35 min</small></summary><p>The exponential family form p(y) = h(y) exp(eta T(y) - A(eta)), and GLMs as a linear predictor eta = w^T x plus a link function: identity for Gaussian, logit for Bernoulli, log for Poisson counts. All share the gradient form (y - mu)x.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.3</span>Gradient Descent, Newton&#x27;s Method and Conditioning<small>5 topics</small></h3>
+              <p class="module-desc">Optimises a differentiable loss by stepping against the gradient, analyses how learning rate and curvature decide convergence, scales it with stochastic mini-batches, and uses curvature directly with Newton&#x27;s method and IRLS.</p>
+              <ol class="topics">
+                <li><details><summary><span>Gradient Descent Mechanics</span><small>30 min</small></summary><p>The update w &lt;- w - eta * grad L(w), why the negative gradient is the direction of steepest local decrease, full-batch gradient descent on a convex loss, and stopping criteria based on gradient norm or validation loss.</p></details></li>
+                <li><details><summary><span>Learning Rates and Convergence</span><small>30 min</small></summary><p>How the step size interacts with curvature: on a quadratic with largest Hessian eigenvalue L, gradient descent converges only if eta &lt; 2/L, oscillates near that bound and diverges above it; too small a step wastes compute. Includes learning rate range tests.</p></details></li>
+                <li><details><summary><span>Stochastic and Mini-Batch Gradient Descent</span><small>30 min</small></summary><p>Replacing the full gradient with an unbiased estimate from a mini-batch, the variance of that estimate falling as 1/B, why SGD needs a decaying learning rate to converge, the noise as a mild regulariser, and the linear scaling rule for large batches.</p></details></li>
+                <li><details><summary><span>Feature Scaling and Ill-Conditioned Losses</span><small>25 min</small></summary><p>Why features on very different scales stretch the loss surface into a narrow valley (high condition number), forcing a tiny learning rate and slow zig-zag progress, and how standardisation or normalisation fixes it. Also why scaling leaves tree models unaffected.</p></details></li>
+                <li><details><summary><span>Newton&#x27;s Method and Iteratively Reweighted Least Squares</span><small>30 min</small></summary><p>Newton&#x27;s method steps by H^-1 times the gradient, using curvature to converge quadratically near the optimum regardless of feature scale; for logistic regression each step is a weighted least-squares solve (IRLS). Each step costs O(d^3), which is why quasi-Newton L-BFGS is used for large d.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.4</span>Generative and Bayesian Classifiers<small>4 topics</small></h3>
+              <p class="module-desc">Models how inputs are generated within each class and inverts with Bayes&#x27; rule: LDA, QDA and naive Bayes, when they beat discriminative models, and Bayesian linear regression for honest predictive uncertainty.</p>
+              <ol class="topics">
+                <li><details><summary><span>Generative versus Discriminative Classifiers</span><small>20 min</small></summary><p>Discriminative models learn P(y|x) directly; generative models learn P(x|y) and P(y) and classify with Bayes&#x27; rule. Generative models can handle missing inputs and need less data when their assumptions hold, but discriminative models usually win asymptotically.</p></details></li>
+                <li><details><summary><span>Gaussian Discriminant Analysis: LDA and QDA</span><small>30 min</small></summary><p>Modelling each class as a Gaussian; with a shared covariance the log-odds are linear in x (LDA) and the posterior takes exactly the logistic form, while separate covariances give quadratic boundaries (QDA) at the cost of many more parameters.</p></details></li>
+                <li><details><summary><span>Naive Bayes Classifiers</span><small>30 min</small></summary><p>Assuming features are conditionally independent given the class so P(x|y) factorises into per-feature terms; multinomial and Bernoulli variants for text, Gaussian for continuous features, Laplace smoothing for unseen words, and why its probabilities are badly calibrated even when its rankings are good.</p></details></li>
+                <li><details><summary><span>Bayesian Linear Regression and Predictive Uncertainty</span><small>35 min</small></summary><p>Placing a Gaussian prior on the weights gives a Gaussian posterior in closed form; the posterior mean equals the ridge solution, and the predictive variance combines noise with parameter uncertainty that grows away from the training data.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-3" aria-labelledby="stage-3-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 3 · 23 topics</span>
+            <h2 id="stage-3-title">Generalisation, Learning Theory and Honest Evaluation</h2>
+            <p>Explains why models fail on new data and how capacity, regularisation and sample size govern it in theory and in practice, then builds the evaluation discipline (splits, metrics, confidence intervals, significance tests) that decides whether a reported number can be believed.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">3.1</span>Bias, Variance and Regularisation<small>5 topics</small></h3>
+              <p class="module-desc">Decomposes error into bias, variance and noise, relates both to model capacity, and introduces ridge, the lasso with the coordinate-descent solver behind it, and early stopping as ways to trade a little bias for much less variance.</p>
+              <ol class="topics">
+                <li><details><summary><span>Overfitting, Underfitting and Model Capacity</span><small>25 min</small></summary><p>How training and validation error move as model capacity grows: both high when underfitting, a widening gap when overfitting, and the role of dataset size. Notes the double descent phenomenon in heavily over-parameterised models as a caveat to the classic U-curve.</p></details></li>
+                <li><details><summary><span>The Bias-Variance Decomposition</span><small>30 min</small></summary><p>For squared loss, expected test error = bias^2 + variance + irreducible noise, where expectation is over training sets. High-bias models are wrong in the same way on every training set; high-variance models are wrong differently each time.</p></details></li>
+                <li><details><summary><span>Ridge (L2) and Lasso (L1) Regularisation</span><small>35 min</small></summary><p>Adding lambda ||w||^2 shrinks all weights smoothly and gives the closed form (X^T X + lambda I)^-1 X^T y; adding lambda ||w||_1 drives some weights exactly to zero because the L1 ball has corners. Elastic net combines both for correlated features.</p></details></li>
+                <li><details><summary><span>Solving the Lasso: Soft-Thresholding and Regularisation Paths</span><small>30 min</small></summary><p>The L1 penalty is not differentiable at zero, so the lasso is solved by coordinate descent with the soft-thresholding update w_j = S(rho_j, lambda) or by proximal gradient; warm-starting along a decreasing lambda grid traces the whole regularisation path cheaply.</p></details></li>
+                <li><details><summary><span>Early Stopping and Validation Curves</span><small>20 min</small></summary><p>Monitoring validation loss during training and keeping the best checkpoint, why early stopping acts like L2 regularisation for gradient descent on linear models, and how validation curves over a hyperparameter locate the sweet spot.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.2</span>Learning Theory<small>4 topics</small></h3>
+              <p class="module-desc">Turns the intuition that bigger hypothesis classes need more data into bounds: Hoeffding and the union bound, PAC sample complexity, VC dimension, and the double-descent results that classic bounds fail to predict.</p>
+              <ol class="topics">
+                <li><details><summary><span>Concentration Inequalities: Hoeffding and the Union Bound</span><small>30 min</small></summary><p>Hoeffding&#x27;s inequality bounds how far a sample mean of bounded variables strays from its expectation, P(|mean - mu| &gt; eps) &lt;= 2 exp(-2 n eps^2), and the union bound extends a guarantee to many hypotheses at once at the price of a log(number of hypotheses) term.</p></details></li>
+                <li><details><summary><span>PAC Learning and Sample Complexity for Finite Classes</span><small>30 min</small></summary><p>Probably approximately correct learning: with probability at least 1 - delta, ERM over a finite class H returns a hypothesis within epsilon of the best in H given m &gt;= (log|H| + log(2/delta)) / (2 epsilon^2) examples. Bigger classes need only logarithmically more data.</p></details></li>
+                <li><details><summary><span>VC Dimension and Infinite Hypothesis Classes</span><small>35 min</small></summary><p>Shattering, the growth function, and the VC dimension as the size of the largest set a class can shatter: d + 1 for linear classifiers in R^d. The VC bound replaces log|H| with a term in the VC dimension, so infinite classes can still generalise.</p></details></li>
+                <li><details><summary><span>Double Descent and Benign Overfitting</span><small>30 min</small></summary><p>Test error can fall, peak at the interpolation threshold where parameters roughly equal data points, then fall again as models grow; minimum-norm solutions and the implicit regularisation of gradient descent explain why interpolating noisy data need not hurt.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.3</span>Splits, Cross-Validation and Leakage<small>4 topics</small></h3>
+              <p class="module-desc">How to carve data so the test score estimates real-world performance: train/validation/test roles, cross-validation schemes that respect groups and time, hyperparameter search, and the many ways information leaks from test into training.</p>
+              <ol class="topics">
+                <li><details><summary><span>Train, Validation and Test Splits</span><small>25 min</small></summary><p>The training set fits parameters, the validation set chooses hyperparameters and models, and the test set is touched once for a final estimate. Reusing the test set for decisions turns it into a validation set and biases the estimate upwards.</p></details></li>
+                <li><details><summary><span>Cross-Validation: k-Fold, Stratified, Grouped and Time-Series</span><small>30 min</small></summary><p>k-fold cross-validation as a lower-variance estimate than a single split, stratification for imbalanced labels, GroupKFold when rows share an entity, forward-chaining splits for time series, and nested CV when tuning and evaluating together.</p></details></li>
+                <li><details><summary><span>Data Leakage and How to Detect It</span><small>30 min</small></summary><p>Target leakage (features that encode the label or are only known after it), train-test contamination (fitting scalers, imputers or feature selection on all data), and temporal leakage; and the warning signs: suspiciously high scores and a single dominant feature.</p></details></li>
+                <li><details><summary><span>Hyperparameter Search: Grid, Random and Beyond</span><small>25 min</small></summary><p>Distinguishing parameters (learned) from hyperparameters (set before training), why random search beats grid search when only a few hyperparameters matter, log-scale sampling for learning rates and penalties, and early-termination methods such as successive halving.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.4</span>Choosing and Reading Metrics<small>6 topics</small></h3>
+              <p class="module-desc">Translates predictions into numbers that match the decision: confusion-matrix metrics and their multiclass averages, threshold-free ranking of scores, proper scoring rules for probabilities, ranked-list metrics for search, and regression metrics with their hidden assumptions.</p>
+              <ol class="topics">
+                <li><details><summary><span>Confusion Matrix, Precision, Recall and F1</span><small>25 min</small></summary><p>The four cells of the confusion matrix, precision = TP/(TP+FP), recall = TP/(TP+FN), F1 as their harmonic mean, and why accuracy misleads under imbalance. Moving the threshold trades precision against recall.</p></details></li>
+                <li><details><summary><span>ROC AUC versus Precision-Recall AUC</span><small>25 min</small></summary><p>The ROC curve plots TPR against FPR over all thresholds and its AUC equals the probability a random positive scores above a random negative; the PR curve plots precision against recall and is far more sensitive to performance on rare positives.</p></details></li>
+                <li><details><summary><span>Multiclass Metrics: Macro, Micro and Weighted Averaging</span><small>20 min</small></summary><p>Extending precision, recall and F1 to K classes with per-class one-vs-rest scores, then macro averaging (each class equal), micro averaging (each example equal, so micro-F1 equals accuracy for single-label tasks) and weighted averaging, plus top-k accuracy.</p></details></li>
+                <li><details><summary><span>Log Loss and Proper Scoring Rules</span><small>25 min</small></summary><p>A scoring rule is proper if reporting your true belief minimises expected score; log loss and the Brier score are proper, while accuracy and AUC ignore probability values. Log loss punishes confident mistakes without bound; Brier is bounded and splits into calibration and refinement terms.</p></details></li>
+                <li><details><summary><span>Ranking Metrics: Precision@k, MAP and NDCG</span><small>25 min</small></summary><p>Evaluating ordered lists rather than individual predictions: precision and recall at k, mean reciprocal rank, mean average precision, and NDCG with graded relevance and a logarithmic position discount, normalised by the ideal ordering.</p></details></li>
+                <li><details><summary><span>Regression Metrics: MSE, MAE, R^2 and MAPE</span><small>20 min</small></summary><p>What each regression metric rewards: RMSE punishes large errors, MAE is robust and in original units, R^2 compares to predicting the mean, and MAPE blows up near zero and penalises over- and under-forecasts asymmetrically.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.5</span>Comparing Models with Statistical Care<small>4 topics</small></h3>
+              <p class="module-desc">Treats every metric as an estimate with sampling error: bootstrap intervals, paired significance tests between two models, sizing test sets to detect the differences you care about, and when only an online experiment can decide.</p>
+              <ol class="topics">
+                <li><details><summary><span>Bootstrap Confidence Intervals for Metrics</span><small>25 min</small></summary><p>Resampling the test set with replacement to approximate the sampling distribution of any metric (AUC, F1, NDCG) without a formula; percentile intervals, the number of resamples needed, and resampling by group when test rows are correlated.</p></details></li>
+                <li><details><summary><span>Paired Tests for Comparing Two Models</span><small>30 min</small></summary><p>Comparing models on the same test examples with paired tests: McNemar&#x27;s test on disagreement counts, the paired bootstrap on per-example losses, and the 5x2 cross-validation t-test; why naive t-tests on overlapping CV folds have inflated false-positive rates.</p></details></li>
+                <li><details><summary><span>How Big Must the Test Set Be?</span><small>20 min</small></summary><p>Sizing evaluation data from the precision you need: the standard error of an accuracy p on n examples is sqrt(p(1 - p) / n), so halving the interval needs four times the data, and rare-class metrics depend on the number of positives, not the total size.</p></details></li>
+                <li><details><summary><span>Offline Metrics versus Online A/B Tests</span><small>25 min</small></summary><p>Offline metrics on logged data estimate a proxy, while online controlled experiments measure the business outcome under real user feedback; randomisation units, guardrail metrics, novelty effects, and why offline gains often fail to transfer.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-4" aria-labelledby="stage-4-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 4 · 15 topics</span>
+            <h2 id="stage-4-title">Trees, Ensembles and Kernel Methods</h2>
+            <p>The non-neural workhorses for tabular and small-data problems: decision trees and the bagging, boosting and stacking ensembles built from them, and the margin, kernel and Gaussian-process methods that let linear algebra learn non-linear functions.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">4.1</span>Decision Trees and Bagging<small>3 topics</small></h3>
+              <p class="module-desc">Builds trees by greedy impurity reduction, controls their size with cost-complexity pruning, and averages bootstrapped, feature-subsampled trees into random forests with free out-of-bag estimates.</p>
+              <ol class="topics">
+                <li><details><summary><span>Decision Trees and Impurity-Based Splitting</span><small>30 min</small></summary><p>Growing a tree by choosing, at each node, the feature and threshold that most reduce Gini impurity or entropy; why greedy splitting is tractable but not optimal; how depth, minimum leaf size and pruning control variance; and axis-aligned boundaries as the key limitation.</p></details></li>
+                <li><details><summary><span>Cost-Complexity Pruning</span><small>25 min</small></summary><p>Growing a deep tree and pruning it back by minimising training error plus alpha times the number of leaves; weakest-link pruning yields a nested sequence of subtrees and cross-validation over alpha picks the size. Pre-pruning by depth can stop before an interaction appears.</p></details></li>
+                <li><details><summary><span>Bagging and Random Forests</span><small>30 min</small></summary><p>Bagging trains trees on bootstrap samples and averages them, cutting variance; random forests also sample a random subset of features at each split to decorrelate the trees. Out-of-bag error gives a free validation estimate.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.2</span>Boosting and Model Stacking<small>5 topics</small></h3>
+              <p class="module-desc">Sequential ensembles that correct their predecessors&#x27; errors, from AdaBoost&#x27;s reweighting to gradient boosting and the engineering inside XGBoost and LightGBM, plus stacking diverse models and reading their feature importances honestly.</p>
+              <ol class="topics">
+                <li><details><summary><span>AdaBoost and Exponential Loss</span><small>30 min</small></summary><p>AdaBoost reweights training examples after each weak learner so misclassified points get more attention, combining learners with weights alpha = 0.5 log((1 - err) / err); it is forward stagewise minimisation of exponential loss, which makes it sensitive to label noise.</p></details></li>
+                <li><details><summary><span>Gradient Boosting and XGBoost</span><small>35 min</small></summary><p>Boosting fits each new shallow tree to the negative gradient of the loss (residuals for squared loss), adding it with a small learning rate; how learning rate, number of trees, depth and subsampling interact, and why boosting can overfit while forests rarely do.</p></details></li>
+                <li><details><summary><span>Inside XGBoost, LightGBM and CatBoost</span><small>35 min</small></summary><p>What makes modern boosting libraries fast and accurate: second-order (Newton) leaf values with an L2 penalty on leaf weights, histogram binning of features, LightGBM&#x27;s leaf-wise growth controlled by num_leaves, native categorical handling, and CatBoost&#x27;s ordered boosting against target leakage.</p></details></li>
+                <li><details><summary><span>Stacking and Blending Ensembles</span><small>25 min</small></summary><p>Training a meta-model on out-of-fold predictions of diverse base models, why out-of-fold predictions are mandatory to avoid leakage, simple averaging and blending as robust alternatives, and why diversity between base models is what makes an ensemble help.</p></details></li>
+                <li><details><summary><span>Feature Importance: Impurity, Permutation and SHAP</span><small>25 min</small></summary><p>Impurity-based importance is biased towards high-cardinality and continuous features; permutation importance measures the drop in held-out score when a feature is shuffled but splits credit between correlated features; SHAP attributes individual predictions. None of them is causal.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.3</span>Neighbours, Margins, Kernels and Gaussian Processes<small>7 topics</small></h3>
+              <p class="module-desc">Instance-based k-NN and the curse of dimensionality, maximum-margin SVMs and their dual, the kernel trick and kernel ridge regression, and Gaussian processes with their use in Bayesian optimisation of expensive tuning runs.</p>
+              <ol class="topics">
+                <li><details><summary><span>k-Nearest Neighbours and the Curse of Dimensionality</span><small>25 min</small></summary><p>Predicting from the k closest training points, k as a bias-variance knob, the need for scaled features, and why in high dimensions distances concentrate so the nearest and farthest neighbours are almost equally far away.</p></details></li>
+                <li><details><summary><span>Support Vector Machines: Maximum Margin and Hinge Loss</span><small>35 min</small></summary><p>Choosing the separating hyperplane that maximises the margin, the soft-margin formulation as hinge loss plus L2 penalty with C controlling the trade-off, and why only support vectors determine the solution. Compare with logistic regression&#x27;s loss.</p></details></li>
+                <li><details><summary><span>The SVM Dual and Support Vectors</span><small>35 min</small></summary><p>Applying Lagrange duality to the soft-margin SVM gives a quadratic program with one multiplier per example, 0 &lt;= alpha_i &lt;= C; the weight vector is a combination of examples with non-zero alpha (the support vectors), and the data enters only through inner products.</p></details></li>
+                <li><details><summary><span>The Kernel Trick</span><small>30 min</small></summary><p>Algorithms that only use inner products can replace x^T z with a kernel k(x, z) equal to an inner product in a feature space that is never built explicitly. The RBF kernel&#x27;s gamma controls smoothness, and the n x n kernel matrix limits scaling to large datasets.</p></details></li>
+                <li><details><summary><span>Kernel Ridge Regression and the Representer Theorem</span><small>30 min</small></summary><p>The representer theorem says the minimiser of a regularised loss over a kernel&#x27;s function space is a combination of kernels at the training points, so ridge regression becomes alpha = (K + lambda I)^-1 y; training costs O(n^3) and each prediction O(n), and random Fourier features approximate it in linear time.</p></details></li>
+                <li><details><summary><span>Gaussian Process Regression</span><small>35 min</small></summary><p>A Gaussian process is a distribution over functions set by a mean and a kernel; conditioning on observations gives a closed-form posterior mean (identical to kernel ridge) and variance, kernel hyperparameters are fit by maximising the marginal likelihood, and exact inference costs O(n^3).</p></details></li>
+                <li><details><summary><span>Bayesian Optimisation for Expensive Tuning</span><small>25 min</small></summary><p>Tuning an expensive black-box function by fitting a surrogate model (a GP or tree-structured Parzen estimator) to past trials and choosing the next point with an acquisition function such as expected improvement, which balances exploring uncertain regions against exploiting good ones.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-5" aria-labelledby="stage-5-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 5 · 16 topics</span>
+            <h2 id="stage-5-title">Unsupervised, Latent-Variable and Reinforcement Learning</h2>
+            <p>Learning without a label for every input: clustering, mixture models fitted by EM, graphical and sequence models, dimensionality reduction and recommenders for structure, and reinforcement learning from rewards that arrive only after actions.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">5.1</span>Clustering<small>4 topics</small></h3>
+              <p class="module-desc">Partitions unlabelled data with k-means and its initialisation, builds nested cluster trees with agglomerative linkage, and finds arbitrarily shaped clusters and noise with density-based DBSCAN and HDBSCAN.</p>
+              <ol class="topics">
+                <li><details><summary><span>k-Means and Lloyd&#x27;s Algorithm</span><small>30 min</small></summary><p>Alternating assignment of points to the nearest centroid and recomputing centroids as means, why each step cannot increase within-cluster sum of squares so the algorithm converges, and why it converges to a local rather than global optimum.</p></details></li>
+                <li><details><summary><span>k-Means++, Choosing k and Where k-Means Fails</span><small>25 min</small></summary><p>k-means++ seeding, which picks centroids with probability proportional to squared distance, choosing k with the elbow method and silhouette scores, and the cases k-means handles badly: elongated or nested clusters, very different densities and unscaled features.</p></details></li>
+                <li><details><summary><span>Hierarchical Agglomerative Clustering</span><small>25 min</small></summary><p>Starting from singletons and repeatedly merging the closest pair of clusters, where closeness is set by the linkage (single, complete, average, Ward); reading a dendrogram and cutting it at a height, and the O(n^2) memory that limits it to tens of thousands of points.</p></details></li>
+                <li><details><summary><span>Density-Based Clustering with DBSCAN and HDBSCAN</span><small>25 min</small></summary><p>DBSCAN grows clusters from core points that have at least minPts neighbours within radius eps, labels sparse points as noise, and finds arbitrarily shaped clusters without choosing k; HDBSCAN removes the single global eps so clusters of different density can coexist.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.2</span>Latent Variables, EM and Graphical Models<small>4 topics</small></h3>
+              <p class="module-desc">Models data as generated by hidden causes: Gaussian mixtures with soft assignments, the EM algorithm that fits them, Bayesian networks that factorise joint distributions, and hidden Markov models for sequences.</p>
+              <ol class="topics">
+                <li><details><summary><span>Gaussian Mixture Models</span><small>30 min</small></summary><p>Modelling data as a weighted sum of K Gaussians with a latent component label per point, soft assignments (responsibilities) instead of hard ones, k-means as the limit of a GMM with shared spherical covariance shrinking to zero, and choosing K with BIC.</p></details></li>
+                <li><details><summary><span>The Expectation-Maximisation Algorithm</span><small>35 min</small></summary><p>EM maximises likelihood with latent variables by alternating an E-step that computes the posterior over latents and an M-step that maximises the expected complete-data log-likelihood; it is coordinate ascent on the evidence lower bound, so the likelihood never decreases but can stall at a local optimum.</p></details></li>
+                <li><details><summary><span>Bayesian Networks and d-Separation</span><small>30 min</small></summary><p>Directed acyclic graphs that factorise a joint distribution into local conditionals P(x_i | parents), reading conditional independencies off the graph with d-separation, explaining away at colliders, and how factorisation cuts parameter counts from exponential to roughly linear in the number of variables.</p></details></li>
+                <li><details><summary><span>Hidden Markov Models, Forward and Viterbi</span><small>35 min</small></summary><p>Sequences generated by a hidden Markov chain that emits observations; the forward algorithm computes the sequence likelihood in O(T K^2) by dynamic programming, Viterbi finds the most likely state path, and Baum-Welch fits the parameters with EM.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.3</span>Dimensionality Reduction, Recommenders and Anomalies<small>4 topics</small></h3>
+              <p class="module-desc">Finds low-dimensional structure for compression and visualisation with PCA, t-SNE and UMAP, factorises user-item matrices for recommendation, and flags unusual points with density, isolation and reconstruction scores.</p>
+              <ol class="topics">
+                <li><details><summary><span>Principal Component Analysis</span><small>35 min</small></summary><p>Finding orthogonal directions of maximum variance via the eigenvectors of the covariance matrix or the SVD of the centred data, reading the explained variance ratio, and why standardising first matters when features have different units. PCA is linear and unsupervised.</p></details></li>
+                <li><details><summary><span>t-SNE and UMAP for Visualisation</span><small>25 min</small></summary><p>Non-linear embeddings that preserve local neighbourhoods: t-SNE matches neighbour probabilities using a heavy-tailed distribution in 2-D, UMAP builds a fuzzy neighbour graph and optimises a layout faster; perplexity and n_neighbors trade local against global structure.</p></details></li>
+                <li><details><summary><span>Matrix Factorisation for Recommender Systems</span><small>35 min</small></summary><p>Approximating a sparse user-item rating matrix by the product of low-rank user and item factors, fitting only observed entries with a regularised loss by SGD or alternating least squares, adding user and item biases, and implicit-feedback variants with confidence weights.</p></details></li>
+                <li><details><summary><span>Anomaly Detection: Density, Isolation and Reconstruction</span><small>25 min</small></summary><p>Flagging rare unusual points without labels: Gaussian density and Mahalanobis scores, isolation forests that isolate outliers in fewer random splits, local outlier factor for local density, and PCA reconstruction error; setting a threshold from an expected contamination rate.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.4</span>Reinforcement Learning Foundations<small>4 topics</small></h3>
+              <p class="module-desc">Agents that learn from delayed rewards: Markov decision processes and Bellman equations, dynamic programming when the model is known, Q-learning with exploration when it is not, and policy-gradient methods.</p>
+              <ol class="topics">
+                <li><details><summary><span>Markov Decision Processes and the Bellman Equations</span><small>30 min</small></summary><p>States, actions, transition probabilities, rewards and a discount factor; policies and the value functions V and Q; and the Bellman expectation and optimality equations that express a state&#x27;s value through the values of its successors.</p></details></li>
+                <li><details><summary><span>Value Iteration and Policy Iteration</span><small>30 min</small></summary><p>Solving a known MDP by dynamic programming: value iteration applies the Bellman optimality backup until it converges (the backup is a gamma-contraction), while policy iteration alternates exact policy evaluation with greedy improvement and usually needs few iterations.</p></details></li>
+                <li><details><summary><span>Q-Learning and the Exploration Trade-off</span><small>30 min</small></summary><p>Learning action values from experience without a model using the temporal-difference update Q(s, a) += alpha (r + gamma max Q(s&#x27;, a&#x27;) - Q(s, a)), epsilon-greedy and UCB exploration, and the deadly triad of function approximation, bootstrapping and off-policy data.</p></details></li>
+                <li><details><summary><span>Policy Gradients and REINFORCE</span><small>35 min</small></summary><p>Optimising a parameterised policy directly by gradient ascent on expected return, the log-derivative trick giving grad J = E[grad log pi(a|s) G], variance reduction with a baseline, and actor-critic methods that learn the baseline as a value function.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-6" aria-labelledby="stage-6-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 6 · 14 topics</span>
+            <h2 id="stage-6-title">Neural Networks and Deep Learning</h2>
+            <p>Builds networks from neurons and computes their gradients with backpropagation in matrix form, then covers the initialisation, optimiser, normalisation, regularisation and memory choices that make deep networks trainable on real hardware.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">6.1</span>From Perceptrons to Backpropagation<small>5 topics</small></h3>
+              <p class="module-desc">Stacks linear units with non-linearities into multilayer perceptrons, shows why the non-linearity is essential, derives backpropagation as the chain rule over a computational graph, and implements it in batched matrix form.</p>
+              <ol class="topics">
+                <li><details><summary><span>From Perceptrons to Multilayer Perceptrons</span><small>30 min</small></summary><p>The perceptron as a thresholded linear unit and its convergence on separable data, the XOR problem that no single-layer perceptron can solve, and how a hidden layer with a non-linear activation solves it. The universal approximation theorem says what width can do, not how to train it.</p></details></li>
+                <li><details><summary><span>Activation Functions: Sigmoid, tanh, ReLU and GELU</span><small>20 min</small></summary><p>How activation shape affects training: sigmoid and tanh saturate so their gradients vanish for large inputs, ReLU passes gradients unchanged for positive inputs but can leave units permanently dead, and smooth variants such as GELU are used in Transformers.</p></details></li>
+                <li><details><summary><span>Backpropagation by Hand</span><small>40 min</small></summary><p>Representing a network as a computational graph, doing a forward pass that caches intermediate values, then a backward pass that applies the chain rule from loss to inputs, reusing each node&#x27;s upstream gradient so all gradients cost about as much as one forward pass.</p></details></li>
+                <li><details><summary><span>Vectorised Backpropagation for a Mini-Batch</span><small>40 min</small></summary><p>Writing an MLP&#x27;s forward and backward passes as matrix operations over a batch: dZ = dA * f&#x27;(Z), dW = X^T dZ / B, db as column sums and dX = dZ W^T; keeping shapes consistent, and why the batch dimension turns per-example gradient sums into one matrix product.</p></details></li>
+                <li><details><summary><span>Automatic Differentiation in Practice</span><small>25 min</small></summary><p>How frameworks record operations on tensors and run reverse-mode autodiff, why gradients accumulate across backward calls until zeroed, detaching tensors and no_grad for inference, and using gradient checks to catch custom-layer bugs.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.2</span>Making Deep Networks Train<small>5 topics</small></h3>
+              <p class="module-desc">The engineering that turned deep networks from unstable to routine: variance-preserving initialisation, controlling vanishing and exploding gradients, adaptive optimisers with schedules, and batch, layer and RMS normalisation with residual connections.</p>
+              <ol class="topics">
+                <li><details><summary><span>Weight Initialisation: Xavier and He</span><small>25 min</small></summary><p>Why all-zero weights leave every hidden unit identical (symmetry), and how Xavier/Glorot (variance 2/(fan_in + fan_out)) and He (variance 2/fan_in for ReLU) keep activation and gradient variance roughly constant across layers.</p></details></li>
+                <li><details><summary><span>Vanishing and Exploding Gradients</span><small>30 min</small></summary><p>Backpropagated gradients are products of per-layer Jacobians, so they shrink or grow exponentially with depth; symptoms include early layers not learning or NaN losses. Fixes include ReLU, careful initialisation, normalisation, residual connections and gradient clipping.</p></details></li>
+                <li><details><summary><span>Momentum, RMSProp, Adam and Learning Rate Schedules</span><small>35 min</small></summary><p>Momentum accumulates a velocity that damps oscillation across a valley; RMSProp scales each parameter&#x27;s step by a running RMS of its gradients; Adam combines both with bias correction. Warmup and cosine or step decay schedules, and AdamW&#x27;s decoupled weight decay, complete the standard recipe.</p></details></li>
+                <li><details><summary><span>Batch Normalisation and Residual Connections</span><small>30 min</small></summary><p>BatchNorm standardises each feature over the mini-batch and learns a scale and shift, using running statistics at inference; residual connections add a layer&#x27;s input to its output so gradients have an identity path. Together they made networks with 100+ layers trainable.</p></details></li>
+                <li><details><summary><span>Layer Normalisation and Its Variants</span><small>25 min</small></summary><p>LayerNorm normalises across features within each example, so it works at batch size 1 and on variable-length sequences where BatchNorm struggles; RMSNorm drops the mean subtraction, GroupNorm sits between them for vision, and pre-norm versus post-norm placement changes Transformer stability.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.3</span>Regularisation, Memory and the Loss Landscape<small>4 topics</small></h3>
+              <p class="module-desc">Keeps large networks from memorising and fits them on real GPUs: dropout, weight decay and data augmentation, mixed precision and activation checkpointing, and what the geometry of the loss surface says about generalisation.</p>
+              <ol class="topics">
+                <li><details><summary><span>Dropout and Weight Decay</span><small>20 min</small></summary><p>Dropout randomly zeros activations during training (scaled by 1/(1-p) in the inverted form) so units cannot co-adapt, and is disabled at inference; weight decay shrinks weights each step like an L2 penalty, though the two differ under Adam.</p></details></li>
+                <li><details><summary><span>Data Augmentation</span><small>25 min</small></summary><p>Expanding the training set with label-preserving transformations (flips, crops, colour jitter, noise, back-translation) that encode invariances the model should have, mixing methods such as mixup and CutMix, and test-time augmentation; an augmentation that changes the label silently corrupts training.</p></details></li>
+                <li><details><summary><span>GPU Memory, Mixed Precision and Checkpointing</span><small>30 min</small></summary><p>Where training memory goes (weights, gradients, Adam&#x27;s two extra values per parameter, and activations growing with batch size and depth), FP16 and BF16 mixed precision with loss scaling, gradient accumulation for large effective batches, and activation checkpointing that trades recompute for memory.</p></details></li>
+                <li><details><summary><span>Loss Landscapes, Saddle Points and Flat Minima</span><small>25 min</small></summary><p>Neural network losses are non-convex, but in high dimensions most critical points are saddles rather than poor local minima; wide flat minima are associated with better generalisation, small batches and large learning rates bias SGD toward them, and independently trained solutions can often be joined by low-loss paths.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-7" aria-labelledby="stage-7-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 7 · 16 topics</span>
+            <h2 id="stage-7-title">Deep Architectures and Generative Models</h2>
+            <p>Architectures whose inductive biases match images and sequences, the self-supervised pretraining and adaptation that let one model serve many tasks, and the autoencoder, adversarial, diffusion and autoregressive models that generate new data.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">7.1</span>Convolutional Networks for Vision<small>3 topics</small></h3>
+              <p class="module-desc">Convolution for spatial locality and weight sharing, the architecture families from VGG to EfficientNet that trade accuracy against compute, and detection and segmentation heads that localise objects rather than just naming them.</p>
+              <ol class="topics">
+                <li><details><summary><span>Convolutional Neural Networks</span><small>35 min</small></summary><p>Convolution as a small filter slid across the input with shared weights, giving translation equivariance and far fewer parameters than a dense layer; stride, padding and pooling; the output-size formula (W - K + 2P)/S + 1; and growing receptive fields with depth.</p></details></li>
+                <li><details><summary><span>CNN Architecture Families: VGG to ResNet to EfficientNet</span><small>30 min</small></summary><p>How CNN design evolved: stacks of small 3x3 filters (VGG), 1x1 bottlenecks and multi-branch blocks (Inception), residual blocks (ResNet), depthwise-separable convolutions for mobile (MobileNet), and compound scaling of depth, width and resolution (EfficientNet), compared by accuracy per FLOP.</p></details></li>
+                <li><details><summary><span>Object Detection and Segmentation</span><small>30 min</small></summary><p>Turning a CNN backbone into a detector that outputs boxes and classes (two-stage Faster R-CNN versus one-stage YOLO), anchor boxes, intersection over union, non-maximum suppression and mean average precision, plus pixel-level segmentation with encoder-decoder networks such as U-Net.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.2</span>Sequence Models and Attention<small>5 topics</small></h3>
+              <p class="module-desc">From raw text to sequence models: subword tokenisation, learned embeddings, recurrent networks and encoder-decoder translation, and the attention mechanism and Transformer block that replaced recurrence.</p>
+              <ol class="topics">
+                <li><details><summary><span>Tokenisation and Subword Vocabularies</span><small>25 min</small></summary><p>Splitting text into model inputs: word vocabularies and their out-of-vocabulary problem, character models&#x27; long sequences, and subword schemes (byte-pair encoding, WordPiece, unigram) that learn frequent fragments; vocabulary size trades sequence length against embedding-table size.</p></details></li>
+                <li><details><summary><span>Word Embeddings: word2vec and Distributional Meaning</span><small>30 min</small></summary><p>Representing tokens as dense vectors learned from context, word2vec&#x27;s skip-gram objective with negative sampling, why similar contexts yield nearby vectors, vector-arithmetic analogies and their limits, and embedding layers as lookup tables trained end to end.</p></details></li>
+                <li><details><summary><span>Recurrent Networks and LSTMs</span><small>30 min</small></summary><p>An RNN applies the same cell at each time step, carrying a hidden state; backpropagation through time unrolls it, which is where gradients vanish or explode. LSTM and GRU gates create an additive memory path that preserves gradients over longer spans.</p></details></li>
+                <li><details><summary><span>Sequence-to-Sequence Models and Teacher Forcing</span><small>30 min</small></summary><p>Encoder-decoder models that map an input sequence to an output sequence of different length, teacher forcing in training versus feeding back predictions at inference (exposure bias), the fixed-vector bottleneck, and the Bahdanau attention that removed it.</p></details></li>
+                <li><details><summary><span>Attention and the Transformer</span><small>40 min</small></summary><p>Scaled dot-product attention softmax(QK^T / sqrt(d_k))V lets every position weigh every other directly; multi-head attention, positional encodings, and residual plus layer-norm blocks form the Transformer. Cost grows quadratically with sequence length.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.3</span>Pretraining, Transfer and Representation Learning<small>4 topics</small></h3>
+              <p class="module-desc">Learning reusable representations from unlabelled data with next-token, masked and contrastive objectives, then adapting them to a task by full fine-tuning or by training small low-rank adapters.</p>
+              <ol class="topics">
+                <li><details><summary><span>Self-Supervised Pretraining Objectives and Scaling</span><small>30 min</small></summary><p>Creating targets from raw data: next-token prediction for decoder-only models, masked-token prediction for encoders such as BERT, span corruption for encoder-decoders, and scaling laws that relate loss to parameter count, data and compute.</p></details></li>
+                <li><details><summary><span>Transfer Learning and Fine-Tuning</span><small>25 min</small></summary><p>Reusing a network pretrained on a large dataset as a feature extractor or initialisation, choosing between freezing layers and full fine-tuning based on dataset size and similarity, and using a lower learning rate for pretrained weights.</p></details></li>
+                <li><details><summary><span>Parameter-Efficient Fine-Tuning and LoRA</span><small>25 min</small></summary><p>Adapting a large pretrained model by training few new parameters: adapters, prompt tuning, and LoRA, which adds a trainable low-rank update BA to frozen weight matrices; rank, scaling and target modules as knobs, and merging the update for zero inference overhead.</p></details></li>
+                <li><details><summary><span>Contrastive Representation Learning</span><small>30 min</small></summary><p>Learning embeddings by pulling together two views of the same example and pushing apart other examples with the InfoNCE loss, augmentations and batch size as the source of positives and negatives, and image-text contrastive training that enables zero-shot classification.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.4</span>Deep Generative Models<small>4 topics</small></h3>
+              <p class="module-desc">Models that sample new data: variational autoencoders trained on the evidence lower bound, adversarial generator-discriminator games, denoising diffusion, and the decoding strategies that turn a language model&#x27;s probabilities into text.</p>
+              <ol class="topics">
+                <li><details><summary><span>Autoencoders and Variational Autoencoders</span><small>35 min</small></summary><p>Autoencoders compress inputs through a bottleneck and reconstruct them; VAEs make the code probabilistic, train on the evidence lower bound (reconstruction plus KL to a prior) with the reparameterisation trick, and generate new samples by decoding draws from the prior.</p></details></li>
+                <li><details><summary><span>Generative Adversarial Networks</span><small>30 min</small></summary><p>A generator and a discriminator trained as a minimax game whose optimum matches the data distribution; failure modes include mode collapse, vanishing generator gradients and oscillation, addressed by the non-saturating loss, Wasserstein losses and spectral normalisation.</p></details></li>
+                <li><details><summary><span>Diffusion Models</span><small>35 min</small></summary><p>A fixed forward process gradually adds Gaussian noise to data; a network learns to predict the noise at each step, and sampling runs the reverse process from pure noise. Noise schedules, classifier-free guidance and the many-step sampling cost define the trade-offs.</p></details></li>
+                <li><details><summary><span>Decoding: Greedy, Beam, Temperature and Nucleus Sampling</span><small>25 min</small></summary><p>Generating sequences token by token from a language model: greedy and beam search for likely outputs, temperature scaling of logits, and top-k and nucleus (top-p) sampling for diverse ones, and why maximising likelihood in open-ended generation produces repetitive, bland text.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-8" aria-labelledby="stage-8-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 8 · 21 topics</span>
+            <h2 id="stage-8-title">Machine Learning in Practice</h2>
+            <p>Turns the theory into models that work on messy real data and keep working: feature and label quality, imbalance and calibrated decisions, systematic debugging, explanations and fairness checks, and serving, compression and monitoring in production.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">8.1</span>Features, Labels and Data Preparation<small>6 topics</small></h3>
+              <p class="module-desc">Encodes raw columns and text into model inputs, handles missing values and selects features without leaking information, packages preprocessing into pipelines, and measures and repairs noisy labels.</p>
+              <ol class="topics">
+                <li><details><summary><span>Feature Engineering and Categorical Encoding</span><small>30 min</small></summary><p>One-hot encoding for low-cardinality categories, target encoding and the hashing trick for high-cardinality ones, cyclical encodings for time, ratios and interactions for linear models, and why target encoding leaks unless computed out of fold.</p></details></li>
+                <li><details><summary><span>Missing Values and Imputation</span><small>20 min</small></summary><p>Missing completely at random, at random, and not at random, and why the mechanism decides whether deletion or imputation is safe; mean, median, model-based imputation, and missingness indicators that let the model learn from the fact a value is absent.</p></details></li>
+                <li><details><summary><span>Text Features: Bag of Words, n-grams and TF-IDF</span><small>25 min</small></summary><p>Turning documents into sparse count vectors, adding n-grams to capture short phrases, weighting by term frequency times inverse document frequency to downweight common words, and why a linear model on TF-IDF remains a strong, fast text-classification baseline.</p></details></li>
+                <li><details><summary><span>Feature Selection: Filter, Wrapper and Embedded Methods</span><small>25 min</small></summary><p>Reducing inputs to cut cost, noise and overfitting: filter methods (correlation, mutual information), wrapper methods (recursive feature elimination, forward selection) and embedded methods (L1, tree importance), and why selection must happen inside each cross-validation fold.</p></details></li>
+                <li><details><summary><span>Reproducible Preprocessing with Pipelines</span><small>20 min</small></summary><p>Chaining imputation, encoding, scaling and the estimator into one object that is fit only on training folds, so cross-validation is leak-free and the exact same transforms are applied at serving time; training-serving skew when they diverge.</p></details></li>
+                <li><details><summary><span>Label Noise and Annotation Quality</span><small>25 min</small></summary><p>How annotation errors arise (ambiguous guidelines, fatigue, crowd workers), measuring agreement with Cohen&#x27;s kappa, symmetric versus class-dependent noise, confident learning to flag likely mislabels from out-of-fold probabilities, and why noisy test labels can change model rankings.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.2</span>Imbalance, Calibration and Decisions<small>4 topics</small></h3>
+              <p class="module-desc">Handles rare positive classes, makes predicted probabilities mean what they say, converts probabilities into actions using error costs, and wraps models in conformal prediction sets with guaranteed coverage.</p>
+              <ol class="topics">
+                <li><details><summary><span>Class Imbalance: Resampling, Weights and SMOTE</span><small>25 min</small></summary><p>Options for rare positives: class weights in the loss, undersampling the majority, oversampling or SMOTE for the minority, and simply moving the threshold. Resampling changes predicted probabilities, so they must be corrected or recalibrated afterwards.</p></details></li>
+                <li><details><summary><span>Probability Calibration</span><small>25 min</small></summary><p>A model is calibrated if, among cases scored 0.8, about 80% are positive. Reliability diagrams, Brier score and expected calibration error measure it; Platt scaling, isotonic regression and temperature scaling fix it on a held-out set without changing ranking.</p></details></li>
+                <li><details><summary><span>Choosing Decision Thresholds from Costs</span><small>20 min</small></summary><p>Turning calibrated probabilities into actions: with false-positive cost C_FP and false-negative cost C_FN, predicting positive when p &gt; C_FP / (C_FP + C_FN) minimises expected cost. The default 0.5 threshold is only right for equal costs.</p></details></li>
+                <li><details><summary><span>Conformal Prediction and Distribution-Free Intervals</span><small>30 min</small></summary><p>Wrapping any model to output prediction sets or intervals with guaranteed coverage: split conformal computes nonconformity scores on a calibration set and uses their (1 - alpha) quantile; the guarantee is marginal and needs exchangeability, so it fails under shift.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.3</span>Debugging Models Systematically<small>3 topics</small></h3>
+              <p class="module-desc">A repeatable process for a model that underperforms: read learning curves to separate bias from variance, run sanity checks that catch pipeline bugs, and use error analysis to decide what to fix next.</p>
+              <ol class="topics">
+                <li><details><summary><span>Diagnosing with Learning Curves</span><small>25 min</small></summary><p>Plotting training and validation error against training set size: converging high errors indicate bias (more data will not help), a persistent gap indicates variance (more data or regularisation will). This tells you whether to collect data or change the model.</p></details></li>
+                <li><details><summary><span>Sanity Checks: Overfit One Batch First</span><small>20 min</small></summary><p>Checks that catch silent bugs before expensive runs: the initial loss matches the expected value (log K for K classes), the model can drive loss to near zero on one small batch, labels line up with inputs after augmentation, and gradients are non-zero in every layer.</p></details></li>
+                <li><details><summary><span>Error Analysis and Deciding What to Fix</span><small>20 min</small></summary><p>Manually inspecting a sample of misclassified validation examples, tagging them by cause (label noise, ambiguous input, missing feature, rare subgroup), and estimating the ceiling each fix could deliver before spending effort on it.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.4</span>Interpretability, Fairness and Causality<small>4 topics</small></h3>
+              <p class="module-desc">Explains what a trained model responds to with partial dependence and Shapley values, measures group fairness and its unavoidable trade-offs, and separates predictive questions from causal ones that models cannot answer alone.</p>
+              <ol class="topics">
+                <li><details><summary><span>Partial Dependence and ICE Plots</span><small>25 min</small></summary><p>Showing how predictions respond to one feature by averaging over the data (partial dependence) or per instance (individual conditional expectation), spotting interactions when ICE curves cross, and why correlated features make PDPs evaluate impossible inputs, with ALE plots as the fix.</p></details></li>
+                <li><details><summary><span>Shapley Values and SHAP Explanations</span><small>30 min</small></summary><p>Shapley values from cooperative game theory as the unique attribution satisfying efficiency, symmetry, dummy and additivity; SHAP&#x27;s approximations (KernelSHAP, exact polynomial-time TreeSHAP), the choice of background data, and interventional versus observational variants.</p></details></li>
+                <li><details><summary><span>Group Fairness Criteria and Their Trade-offs</span><small>30 min</small></summary><p>Demographic parity, equalised odds and predictive parity (calibration within groups) as formal criteria, the impossibility results showing they cannot all hold when base rates differ, and mitigation by pre-processing, constrained training or group-specific thresholds.</p></details></li>
+                <li><details><summary><span>Prediction versus Causal Questions</span><small>25 min</small></summary><p>Predictive models estimate P(y|x) under the observed distribution, while decisions often ask what happens under an intervention; confounding, Simpson&#x27;s paradox and selection bias explain why an accurate predictor can recommend a harmful action, and why experiments or causal methods are needed instead.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.5</span>Deploying and Maintaining Models<small>4 topics</small></h3>
+              <p class="module-desc">Gets a model into production and keeps it honest there: serving patterns and latency budgets, quantisation and distillation for cheaper inference, dataset shift, and feedback loops that let a model corrupt its own training data.</p>
+              <ol class="topics">
+                <li><details><summary><span>Serving Models: Batch, Online and Latency Budgets</span><small>30 min</small></summary><p>Batch scoring versus online inference, how a p99 latency budget constrains model choice and feature computation, feature stores that keep training-time and serving-time feature values consistent, and shadow deployments and canaries for safe rollout.</p></details></li>
+                <li><details><summary><span>Model Compression: Quantisation, Pruning and Distillation</span><small>30 min</small></summary><p>Shrinking models for cheaper or on-device inference: post-training and quantisation-aware INT8 or 4-bit quantisation, magnitude and structured pruning, and knowledge distillation where a small student matches a large teacher&#x27;s softened outputs, each traded against accuracy.</p></details></li>
+                <li><details><summary><span>Dataset Shift: Covariate, Label and Concept Drift</span><small>25 min</small></summary><p>Covariate shift (P(x) changes), label shift (P(y) changes) and concept drift (P(y|x) changes) break the i.i.d. assumption in different ways; monitoring input distributions and delayed labels, and retraining or reweighting in response.</p></details></li>
+                <li><details><summary><span>Feedback Loops, Retraining and Monitoring</span><small>25 min</small></summary><p>Models that influence the data they are later trained on (recommendations, credit approvals, predictive policing), delayed and censored labels, choosing a retraining cadence from drift and label latency, and monitoring prediction distributions, data quality and business metrics with alerts.</p></details></li>
+              </ol>
+            </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" style="border-top:2px solid var(--line)">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand"><img src="../assets/logo.svg" alt="" width="28" height="28"/>Agentic Learning Studio</div>
+      <p style="margin-top:10px">MIT licensed. Local-first. No telemetry.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#install">Install</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/issues" target="_blank" rel="noopener">Report an issue</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

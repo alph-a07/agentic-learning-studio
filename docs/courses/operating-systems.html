@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Operating Systems curriculum · Agentic Learning Studio</title>
+<meta name="description" content="Operating Systems: 136 topics in 8 stages. Kernels, processes, scheduling, synchronization, memory, storage, file systems and virtualization, with exam numericals."/>
+<link rel="canonical" href="https://alph-a07.github.io/agentic-learning-studio/courses/operating-systems.html"/>
+<meta name="robots" content="index, follow"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Operating Systems curriculum · Agentic Learning Studio"/>
+<meta property="og:description" content="Operating Systems: 136 topics in 8 stages. Kernels, processes, scheduling, synchronization, memory, storage, file systems and virtualization, with exam numericals."/>
+<meta property="og:url" content="https://alph-a07.github.io/agentic-learning-studio/courses/operating-systems.html"/>
+<meta property="og:image" content="https://alph-a07.github.io/agentic-learning-studio/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="theme-color" content="#f6f2ea"/>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"/>
+<link rel="alternate icon" href="../favicon.ico" type="image/x-icon"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../styles.css"/>
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search).get('theme');
+    var stored = localStorage.getItem('theme');
+    var dark = p ? p === 'dark' : stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', dark);
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#syllabus">Skip to the curriculum</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Agentic Learning Studio home">
+      <img src="../assets/logo.svg" alt="" width="32" height="32"/>
+      <span>Agentic Learning Studio</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html#how-it-works">How it works</a>
+      <a href="../index.html#features">Features</a>
+      <a href="../courses.html">Courses</a>
+      <a href="../index.html#install">Install</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <button class="icon-btn" type="button" onclick="toggleDarkMode()" aria-label="Switch light or dark theme" title="Theme (contrast)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" onclick="toggleMenu(this)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" data-open="false" onclick="closeMenu()">
+    <a href="../index.html#how-it-works">How it works</a>
+    <a href="../index.html#features">Features</a>
+    <a href="../courses.html">Courses</a>
+    <a href="../index.html#install">Install</a>
+    <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="page-head course-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../courses.html">Courses</a><span aria-hidden="true">/</span><a href="../courses.html?category=cs-fundamentals">CS fundamentals</a></nav>
+      <h1>Operating Systems</h1>
+      <p class="meta course-meta"><span><b>136</b> topics</span><span>~68 h</span><span>Intermediate</span><span>8 stages</span></p>
+      <p class="lead">Kernels, processes, scheduling, synchronization, memory, storage, file systems and virtualization, with exam numericals.</p>
+      <div class="cmd course-cmd"><code>als init --starter operating-systems</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start Operating Systems">Copy</button></div>
+      <p class="course-note">Run it in an empty folder, then open your coding agent there and type <code>/als-teach</code>. You can reorder, drop or add topics before you start.</p>
+    </div>
+  </section>
+
+  <section class="course-overview">
+    <div class="wrap overview-grid">
+          <div class="overview-block"><h2>Who it is for</h2><p>CS undergraduates in an OS course or preparing for GATE CS and placements, and engineers who want to know what the kernel does</p></div>
+          <div class="overview-block"><h2>By the end you can</h2><ul><li>Trace system calls, interrupts, booting, process creation, IPC and context switches through the kernel structures involved</li><li>Compute Gantt charts and waiting, turnaround and response times for FCFS, SJF, SRTF, priority, RR, HRRN and stride scheduling</li><li>Write correct synchronization with locks, semaphores, condition variables and RCU, and prevent, avoid or detect deadlock</li><li>Translate addresses through page tables and TLBs, count page faults under FIFO, OPT, LRU and clock, and trace kernel allocators</li><li>Explain how disks, SSDs, RAID, journaling, log-structured and copy-on-write file systems keep data durable and consistent</li><li>Evaluate isolation mechanisms from access control, password storage and secure boot to hypervisors and containers</li></ul></div>
+          <div class="overview-block"><h2>Before you start</h2><ul><li>C programming, including pointers, structs and compiling multi-file programs</li><li>Basic computer organization: registers, the memory hierarchy and caches</li><li>Core data structures: queues, linked lists, trees and hash tables</li></ul></div>
+          <div class="overview-block overview-wide"><h2>Maps to</h2><p>Silberschatz, Galvin and Gagne, Operating System Concepts (10th ed.), chapters 1-21 end to end: introduction and OS structures (services, system-call families, linkers and loaders, booting, debugging), processes and IPC including sockets and RPC, threads and implicit threading, CPU scheduling including real-time, Linux and Windows policies and algorithm evaluation, synchronization tools and examples including memory barriers and transactional memory, deadlocks, main memory with the x86-64 and ARMv8 case studies, virtual memory including kernel allocation, compression and huge pages, mass storage with RAID, I/O systems, file-system interface, implementation and internals including VFS and NFS, security, protection, virtual machines, distributed file systems, and the Linux and Windows case studies. OSTEP&#x27;s three parts end to end: virtualization (limited direct execution, MLFQ, lottery and stride, multiprocessor scheduling, memory API, free-space management, paging, TLBs, swapping mechanisms and policies, complete VM systems), concurrency (locks, lock-based data structures, condition variables, semaphores, concurrency bugs, event-based concurrency) and persistence (I/O devices, hard disks, RAID, files and directories, file-system implementation, FFS, journaling, LFS, flash SSDs, data integrity, NFS and AFS). Covers the full GATE CS Operating System syllabus: system calls, processes, threads, inter-process communication, concurrency and synchronization, deadlock, CPU and I/O scheduling, memory management and virtual memory, and file systems.</p></div>
+    </div>
+  </section>
+
+  <section class="syllabus" id="syllabus">
+    <div class="wrap syllabus-grid">
+      <aside class="stage-nav" aria-label="Stages">
+        <h2>Stages</h2>
+        <ol>
+            <li><a href="#stage-1">The Kernel and System Structure<span>10</span></a></li>
+            <li><a href="#stage-2">Processes, IPC and Threads<span>14</span></a></li>
+            <li><a href="#stage-3">CPU Scheduling<span>15</span></a></li>
+            <li><a href="#stage-4">Synchronization, Concurrency and Deadlock<span>23</span></a></li>
+            <li><a href="#stage-5">Memory Management and Virtual Memory<span>27</span></a></li>
+            <li><a href="#stage-6">I/O Systems and Mass Storage<span>14</span></a></li>
+            <li><a href="#stage-7">File Systems<span>18</span></a></li>
+            <li><a href="#stage-8">Protection, Security and Virtualization<span>15</span></a></li>
+        </ol>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="toggleTopicDetails(this)" aria-pressed="false">Show what each topic covers</button>
+      </aside>
+      <div class="stages">
+        <section class="stage" id="stage-1" aria-labelledby="stage-1-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 1 · 10 topics</span>
+            <h2 id="stage-1-title">The Kernel and System Structure</h2>
+            <p>Establishes what the kernel is, how control passes between user programs and the kernel, how a system is linked, booted and observed, and how production kernels are actually organized.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">1.1</span>The Kernel Boundary and Kernel Designs<small>6 topics</small></h3>
+              <p class="module-desc">The mode bit, interrupts, traps and the timer that let the kernel keep control, the services and system-call families it exposes, and the monolithic, microkernel and hybrid ways of structuring it.</p>
+              <ol class="topics">
+                <li><details><summary><span>What an Operating System Does</span><small>25 min</small></summary><p>The OS as resource allocator and control program: how it virtualizes the CPU, memory and storage into processes, address spaces and files, why it must also protect programs from each other, and what separates the kernel from the system programs and libraries shipped with it.</p></details></li>
+                <li><details><summary><span>Interrupts, Traps and Exceptions</span><small>30 min</small></summary><p>How a device raises a hardware interrupt, how the CPU saves state and jumps through the interrupt vector table to a handler, how traps (system-call instructions) and exceptions (page fault, divide by zero) reuse the same path, and why handlers split into a fast top half and a deferred bottom half.</p></details></li>
+                <li><details><summary><span>User Mode, Kernel Mode and System Calls</span><small>35 min</small></summary><p>Why the CPU has a mode bit and privileged instructions, how a system call crosses from user to kernel mode through a trap (syscall instruction, syscall number in a register, kernel dispatch table), what libc wrappers add on top, and why each crossing costs far more than a function call.</p></details></li>
+                <li><details><summary><span>OS Services and the System-Call API</span><small>25 min</small></summary><p>The services an OS offers (program execution, I/O, file systems, communication, error detection, accounting, protection), the families of system calls (process control, file and device management, information, communication, protection), and why programs target an API such as POSIX or the Windows API rather than raw syscall numbers.</p></details></li>
+                <li><details><summary><span>Limited Direct Execution and the Timer Interrupt</span><small>30 min</small></summary><p>Why the OS runs user code directly on the CPU for speed yet must keep control: restricted operations go through traps into handlers the kernel registered at boot, a timer interrupt lets it preempt a process that never makes a system call, and user registers are saved on a per-process kernel stack before the scheduler decides whether to switch.</p></details></li>
+                <li><details><summary><span>Monolithic, Microkernel and Hybrid Kernels</span><small>30 min</small></summary><p>Where each design puts drivers, file systems and the network stack: one address space in a monolithic kernel, user-space servers talking over IPC in a microkernel, and a mix in hybrids. The trade-off is fault isolation and verifiability against IPC overhead, with loadable modules as the monolithic compromise.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.2</span>Building, Booting and Observing a System<small>4 topics</small></h3>
+              <p class="module-desc">From object files to a loaded ELF image, from power-on to PID 1, the layering of Linux, Windows, macOS and Android, and the tracing tools that reveal what a running kernel is doing.</p>
+              <ol class="topics">
+                <li><details><summary><span>Compilers, Linkers, Loaders and ELF</span><small>30 min</small></summary><p>The path from source to running process: compiling to relocatable object files, the linker resolving symbols and relocations into an executable, the ELF layout of sections and program headers, and how execve plus the dynamic loader ld.so map segments and resolve shared-library symbols lazily through the PLT and GOT.</p></details></li>
+                <li><details><summary><span>Booting: Firmware, Bootloader and init</span><small>25 min</small></summary><p>What happens between power-on and a login prompt: firmware (BIOS or UEFI) runs its self-test and finds a boot device, a bootloader such as GRUB loads the kernel and an initramfs, the kernel initializes memory, devices and the scheduler, mounts the root file system and starts PID 1, which brings up services.</p></details></li>
+                <li><details><summary><span>Case Studies: Linux, Windows NT, macOS and Android</span><small>30 min</small></summary><p>How real kernels mix the textbook structures: Linux as a modular monolithic kernel, Windows NT&#x27;s layered executive over a small kernel and a hardware abstraction layer, macOS&#x27;s XNU combining Mach and BSD, and Android adding the ART runtime, Binder IPC and a vendor HAL on top of a Linux kernel.</p></details></li>
+                <li><details><summary><span>Observing and Debugging the Kernel</span><small>30 min</small></summary><p>The tools that make kernel behaviour visible: counters in /proc and /sys, strace for system calls, perf for sampled CPU profiles and hardware counters, eBPF programs attached to tracepoints and kprobes, and core dumps and kernel oops messages for post-mortem work, along with the overhead each one adds.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-2" aria-labelledby="stage-2-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 2 · 14 topics</span>
+            <h2 id="stage-2-title">Processes, IPC and Threads</h2>
+            <p>Builds the process and thread abstractions that every later topic schedules, synchronizes or gives memory to, together with the channels that let separate processes cooperate.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">2.1</span>Processes and Context Switching<small>3 topics</small></h3>
+              <p class="module-desc">What a process looks like in memory and inside the kernel, how Unix creates, replaces and reaps processes, and what it costs to switch between them.</p>
+              <ol class="topics">
+                <li><details><summary><span>The Process, Its Address Space and the PCB</span><small>30 min</small></summary><p>The difference between a program on disk and a process in execution: the address-space layout (text, data, BSS, heap, stack), the process control block holding state, registers, scheduling and memory information, and the ready and device queues that long-, medium- and short-term schedulers move PCBs between.</p></details></li>
+                <li><details><summary><span>fork(), exec() and the Process Lifecycle</span><small>35 min</small></summary><p>Why Unix splits process creation into fork() (duplicate the caller, copy-on-write) and exec() (replace the program image), how a process moves through new, ready, running, waiting and terminated, and what zombie and orphan states mean for the parent.</p></details></li>
+                <li><details><summary><span>Context Switching and Its Cost</span><small>30 min</small></summary><p>What the kernel does on a context switch (save registers and program counter into the PCB, pick the next task, switch kernel stack and page-table base, restore), how this differs from a mere mode switch, and why the indirect cost of cold caches and TLB misses usually exceeds the few microseconds of direct work.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.2</span>Inter-Process Communication<small>5 topics</small></h3>
+              <p class="module-desc">Ways processes with separate address spaces exchange data and notifications: shared memory and message queues, pipes, signals, and sockets with remote procedure calls layered on top.</p>
+              <ol class="topics">
+                <li><details><summary><span>Shared Memory vs Message Passing</span><small>30 min</small></summary><p>The two IPC models: shared memory, where the kernel maps the same physical pages into both processes and then stays out of the way, versus message passing, where every send and receive goes through the kernel. Covers direct versus mailbox naming, blocking versus non-blocking sends, and why shared memory needs explicit synchronization.</p></details></li>
+                <li><details><summary><span>POSIX Shared Memory and Message Queues</span><small>35 min</small></summary><p>The concrete APIs behind the two IPC models: shm_open, ftruncate and mmap to create a named shared region that both processes map, and mq_open, mq_send and mq_receive for kernel-managed message queues with priorities and a bounded capacity, plus how the older System V shmget and msgget calls differ.</p></details></li>
+                <li><details><summary><span>Pipes and Named Pipes</span><small>35 min</small></summary><p>How pipe() creates a unidirectional kernel buffer with a read end and a write end, how fork() and dup2() wire it into a shell pipeline, the blocking rules when the buffer is full or empty, and why EOF reaches the reader only after every write end is closed; named pipes (FIFOs) extend this to unrelated processes.</p></details></li>
+                <li><details><summary><span>Signals and Asynchronous Notification</span><small>30 min</small></summary><p>How the kernel delivers a signal by marking it pending and diverting the target to its handler on the next return to user mode, the default actions, why SIGKILL and SIGSTOP cannot be caught, how SIGCHLD lets a parent reap children, and why only async-signal-safe functions may run inside a handler.</p></details></li>
+                <li><details><summary><span>Sockets and Remote Procedure Calls</span><small>30 min</small></summary><p>Sockets as the IPC endpoint that works within one machine (Unix-domain) and across a network (TCP, UDP), the socket, bind, listen, accept and connect sequence, and how RPC hides messaging behind a function call with stubs, marshalling and a choice of at-most-once or at-least-once semantics when messages are lost.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.3</span>Threads and Multicore Programming<small>6 topics</small></h3>
+              <p class="module-desc">Multiple flows of control in one address space: what threads share, the limit Amdahl&#x27;s law puts on parallel speedup, how runtimes map threads onto kernel tasks, and thread pools and fork-join frameworks.</p>
+              <ol class="topics">
+                <li><details><summary><span>Threads vs Processes</span><small>25 min</small></summary><p>What threads of one process share (code, heap, globals, open files) and what each owns (stack, registers, program counter, thread-local storage), why creating and switching threads is cheaper than processes, and the price: one stray write or crash takes down every thread in the process.</p></details></li>
+                <li><details><summary><span>Multicore Programming and Amdahl&#x27;s Law</span><small>25 min</small></summary><p>Concurrency (tasks making interleaved progress) versus parallelism (tasks running at the same instant), data versus task parallelism, the work of dividing, balancing and ordering tasks across cores, and Amdahl&#x27;s law, speedup &lt;= 1 / (S + (1 - S) / N), which shows the serial fraction S capping the gain from N cores.</p></details></li>
+                <li><details><summary><span>User Threads, Kernel Threads and Threading Models</span><small>30 min</small></summary><p>How user-level threads managed by a runtime map onto kernel-scheduled threads in the many-to-one, one-to-one and many-to-many models, why many-to-one blocks the whole process on one blocking system call and cannot use multiple cores, and how modern M:N runtimes avoid that.</p></details></li>
+                <li><details><summary><span>Pthreads and Threading Pitfalls</span><small>35 min</small></summary><p>Creating, joining and detaching POSIX threads, passing arguments safely, and the classic issues: fork() in a multithreaded program copies only the calling thread, which thread receives a process-directed signal, cancellation points, and why thread pools beat unbounded thread creation.</p></details></li>
+                <li><details><summary><span>Implicit Threading: Thread Pools, Fork-Join and OpenMP</span><small>30 min</small></summary><p>Handing thread management to libraries and compilers: thread pools that reuse a fixed set of workers for queued tasks, fork-join with work-stealing deques, OpenMP parallel-for pragmas and dispatch queues; how to size a pool for CPU-bound versus I/O-bound work, and why tasks rather than threads become the unit of design.</p></details></li>
+                <li><details><summary><span>clone(), vfork() and Linux Tasks</span><small>30 min</small></summary><p>Why Linux has one creation primitive, clone(), whose flags choose what parent and child share (memory, file table, signal handlers, namespaces), so processes and threads are both tasks to the scheduler; and why vfork() and posix_spawn() exist to avoid duplicating a large address space only to call exec.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-3" aria-labelledby="stage-3-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 3 · 15 topics</span>
+            <h2 id="stage-3-title">CPU Scheduling</h2>
+            <p>Turns the ready queue into decisions: the metrics schedulers optimize, classic algorithms worked through Gantt charts, proportional-share designs, and the policies multicore, real-time and production kernels use.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">3.1</span>Scheduling Criteria and Classic Algorithms<small>6 topics</small></h3>
+              <p class="module-desc">Single-CPU scheduling with worked Gantt charts: FCFS, SJF, SRTF, priority with aging, round robin, highest response ratio next and the multilevel feedback queue.</p>
+              <ol class="topics">
+                <li><details><summary><span>Scheduling Criteria and Metrics</span><small>20 min</small></summary><p>The CPU-I/O burst cycle, preemptive versus non-preemptive scheduling and the dispatcher, and the metrics schedulers optimize: CPU utilization, throughput, turnaround time (completion minus arrival), waiting time (turnaround minus burst) and response time, which pull against each other.</p></details></li>
+                <li><details><summary><span>FCFS, SJF and SRTF</span><small>35 min</small></summary><p>First-come first-served and its convoy effect, why shortest-job-first is provably optimal for average waiting time when burst lengths are known, how SRTF adds preemption on each arrival, and why neither is directly implementable: the next burst must be predicted, typically by exponential averaging τ(n+1) = α·t(n) + (1-α)·τ(n).</p></details></li>
+                <li><details><summary><span>Priority Scheduling, Starvation and Aging</span><small>30 min</small></summary><p>Preemptive and non-preemptive priority scheduling, why a steady stream of high-priority work can starve low-priority processes forever, how aging raises a waiting process&#x27;s priority over time to bound that wait, and the convention clash where some systems treat a lower number as higher priority.</p></details></li>
+                <li><details><summary><span>Round Robin and Choosing the Time Quantum</span><small>30 min</small></summary><p>How round robin bounds response time by preempting every q time units, why a quantum that is too small drowns the CPU in context switches while one that is too large degrades into FCFS, and the rule of thumb that ~80% of CPU bursts should finish within one quantum.</p></details></li>
+                <li><details><summary><span>Highest Response Ratio Next</span><small>25 min</small></summary><p>The non-preemptive policy that runs the job with the largest response ratio (waiting time + burst) / burst: short jobs go first as in SJF, but a long job&#x27;s ratio grows while it waits, which bounds starvation without a separate aging rule; ratios are recomputed at every completion.</p></details></li>
+                <li><details><summary><span>Multilevel Queues and the MLFQ</span><small>35 min</small></summary><p>Fixed multilevel queues that separate foreground and background classes, and the multilevel feedback queue that learns a job&#x27;s behaviour: start at top priority, demote jobs that use up their allotment, keep I/O-bound jobs high, and periodically boost everyone to prevent starvation and gaming.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.2</span>Proportional Share and Evaluating Schedulers<small>4 topics</small></h3>
+              <p class="module-desc">Schedulers that divide the CPU by weight rather than strict priority (lottery, stride, CFS and EEVDF) and the modelling, queueing and simulation methods used to compare scheduling policies.</p>
+              <ol class="topics">
+                <li><details><summary><span>Lottery and Stride Scheduling</span><small>25 min</small></summary><p>Proportional-share scheduling: lottery scheduling gives each job tickets and draws a random winner every quantum so CPU share converges to ticket share, with ticket transfer and currencies; stride scheduling is the deterministic version that advances each job&#x27;s pass value by stride = L / tickets and always runs the lowest pass.</p></details></li>
+                <li><details><summary><span>Linux CFS and Fair-Share Scheduling</span><small>35 min</small></summary><p>How the Completely Fair Scheduler drops fixed quanta: each task accrues virtual runtime scaled by its nice-value weight, the runnable task with the smallest vruntime (leftmost in a red-black tree) runs next, and a target latency is divided among runnable tasks with a minimum granularity floor.</p></details></li>
+                <li><details><summary><span>EEVDF: Lag, Eligibility and Virtual Deadlines</span><small>30 min</small></summary><p>The scheduler that replaced CFS in Linux 6.6: a task&#x27;s lag (CPU time owed minus time received) decides whether it is eligible, and eligible tasks run in order of virtual deadline, roughly eligible time plus requested slice divided by weight, so a task asking for short slices gets low latency without gaining a larger share.</p></details></li>
+                <li><details><summary><span>Evaluating Schedulers: Models, Queueing and Simulation</span><small>30 min</small></summary><p>Four ways to judge a scheduler before deploying it: deterministic modelling on a fixed workload, queueing models such as Little&#x27;s law n = lambda x W linking queue length, arrival rate and wait, trace-driven simulation, and implementation with measurement, ordered from cheapest and least faithful to costliest and most faithful.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.3</span>Multicore, Real-Time and Production Schedulers<small>5 topics</small></h3>
+              <p class="module-desc">Scheduling across many and unequal cores, meeting deadlines with rate-monotonic and EDF policies, and how Linux scheduling classes and the Windows dispatcher expose these ideas to programs.</p>
+              <ol class="topics">
+                <li><details><summary><span>Multiprocessor and Multicore Scheduling</span><small>30 min</small></summary><p>Asymmetric versus symmetric multiprocessing, a shared run queue versus per-CPU run queues, processor affinity and the cache-warmth argument for it, load balancing by push and pull migration, and how NUMA and hardware threads (SMT) change where a task should run.</p></details></li>
+                <li><details><summary><span>Heterogeneous Cores and Energy-Aware Scheduling</span><small>25 min</small></summary><p>Scheduling when cores differ: big.LITTLE and Intel P-core/E-core designs, placing tasks by tracked utilization so background work lands on efficient cores, dynamic voltage and frequency scaling and its coupling to the scheduler, and why racing to idle can use less energy than running slowly.</p></details></li>
+                <li><details><summary><span>Real-Time Scheduling and Priority Inversion</span><small>35 min</small></summary><p>Hard versus soft real-time, periodic tasks with period and deadline, rate-monotonic scheduling and its utilization bound n(2^(1/n) - 1), about 69% as n grows, earliest-deadline-first which can reach 100%, and priority inversion with its fix, priority inheritance.</p></details></li>
+                <li><details><summary><span>Scheduling Classes: SCHED_OTHER, FIFO, RR and DEADLINE</span><small>30 min</small></summary><p>How Linux stacks scheduling classes in strict priority order (stop, deadline, real-time, fair, idle), the POSIX real-time policies SCHED_FIFO and SCHED_RR with priorities 1-99, SCHED_DEADLINE&#x27;s runtime, deadline and period reservations, process versus system contention scope, and the RT throttle that stops a runaway real-time task freezing the machine.</p></details></li>
+                <li><details><summary><span>Windows Scheduling: Priority Classes and Dynamic Boosts</span><small>25 min</small></summary><p>The Windows dispatcher&#x27;s 32 priority levels split into a variable band (1-15) and a real-time band (16-31), priority classes combined with relative thread priorities, temporary boosts after I/O completion and for the foreground window, quantum stretching, and how this design differs from Linux&#x27;s weight-based fairness.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-4" aria-labelledby="stage-4-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 4 · 23 topics</span>
+            <h2 id="stage-4-title">Synchronization, Concurrency and Deadlock</h2>
+            <p>Once threads share memory and can be preempted anywhere, correctness needs locks, semaphores and monitors; this tier builds them from atomic instructions and memory ordering, applies them to real data structures and bugs, and ends with deadlock and other liveness failures.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">4.1</span>Critical Sections, Memory Ordering and Locks<small>6 topics</small></h3>
+              <p class="module-desc">From the lost-update race to working locks: the critical-section requirements, Peterson&#x27;s algorithm, memory models and fences, atomic instructions, fair spinlocks and blocking mutexes.</p>
+              <ol class="topics">
+                <li><details><summary><span>Race Conditions and the Critical-Section Problem</span><small>30 min</small></summary><p>Why count++ compiles to load, add and store so that two interleaved threads can lose updates, what a critical section is, and the three requirements any solution must meet: mutual exclusion, progress, and bounded waiting.</p></details></li>
+                <li><details><summary><span>Peterson&#x27;s Solution</span><small>30 min</small></summary><p>The two-process software solution using flag[2] and turn, a proof that it satisfies mutual exclusion, progress and bounded waiting, and why it fails on modern CPUs and compilers that reorder independent loads and stores unless memory barriers are added.</p></details></li>
+                <li><details><summary><span>Memory Models and Memory Barriers</span><small>35 min</small></summary><p>Why compilers and CPUs reorder loads and stores, sequential consistency versus the weaker models real hardware provides (x86 TSO lets a later load pass an earlier store; ARM and POWER allow much more), fences and acquire/release ordering in C11 and Java, and why a data race in C or C++ is undefined behaviour rather than merely a stale read.</p></details></li>
+                <li><details><summary><span>Hardware Atomics: Test-and-Set and Compare-and-Swap</span><small>30 min</small></summary><p>How atomic read-modify-write instructions such as test_and_set and compare_and_swap make a lock possible in a few lines, why a plain TAS spin lock gives mutual exclusion but not bounded waiting, how a waiting array fixes that, and the ABA problem that CAS-based lock-free code must handle.</p></details></li>
+                <li><details><summary><span>Fair and Scalable Locks: Ticket and MCS Locks</span><small>30 min</small></summary><p>Why test-and-set spinlocks are unfair and bounce the lock&#x27;s cache line between cores under contention, how a ticket lock built on fetch-and-add serves waiters in FIFO order, and how MCS queue locks let each waiter spin on its own cache line so coherence traffic stays flat as cores are added.</p></details></li>
+                <li><details><summary><span>Mutex Locks and Spinlocks</span><small>30 min</small></summary><p>Busy-waiting spinlocks versus blocking mutexes that put the waiter to sleep, why spinning wins only on multiprocessors for critical sections shorter than two context switches, why spinning on a uniprocessor is pointless, and how futex-based mutexes stay in user space when uncontended.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.2</span>Semaphores, Monitors and Classic Problems<small>6 topics</small></h3>
+              <p class="module-desc">Higher-level primitives and the canonical coordination problems used to test them: bounded buffer, readers-writers, dining philosophers, reusable barriers and the sleeping barber.</p>
+              <ol class="topics">
+                <li><details><summary><span>Semaphores</span><small>35 min</small></summary><p>Dijkstra&#x27;s counting and binary semaphores with wait() (P) and signal() (V), the blocking implementation with a waiting queue, and the three uses: mutual exclusion, counting a pool of resources, and ordering (S2 runs only after S1); a misplaced wait() is enough to deadlock.</p></details></li>
+                <li><details><summary><span>Monitors and Condition Variables</span><small>35 min</small></summary><p>Monitors as a construct that guarantees one active thread inside, condition variables whose wait() atomically releases the lock and whose signal() wakes a waiter, Hoare versus Mesa semantics, and why Mesa semantics (used by pthreads and Java) require re-checking the condition in a while loop.</p></details></li>
+                <li><details><summary><span>Producer-Consumer (Bounded Buffer)</span><small>30 min</small></summary><p>The bounded-buffer solution with three semaphores (mutex = 1, empty = n, full = 0), why the producer must call wait(empty) before wait(mutex), and the equivalent monitor solution with two condition variables.</p></details></li>
+                <li><details><summary><span>Readers-Writers</span><small>30 min</small></summary><p>Allowing many concurrent readers but exclusive writers, the first readers-writers solution with a read_count and why it can starve writers, the writer-preference variant that can starve readers, and when a reader-writer lock actually beats a plain mutex.</p></details></li>
+                <li><details><summary><span>Dining Philosophers</span><small>25 min</small></summary><p>Five philosophers and five chopsticks: why picking up the left then the right chopstick can deadlock, and the standard fixes (a global resource order, at most four seated, picking up both atomically inside a monitor), each judged against both deadlock and starvation.</p></details></li>
+                <li><details><summary><span>Semaphore Patterns: Rendezvous, Barrier and Sleeping Barber</span><small>35 min</small></summary><p>Reusable semaphore idioms beyond mutual exclusion: signalling and rendezvous between two threads, a reusable barrier built from a counter and two turnstiles, and the sleeping-barber problem, where a bounded waiting room, a customer count and a barber-ready signal must combine without lost wake-ups.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.3</span>Concurrency in Practice<small>5 topics</small></h3>
+              <p class="module-desc">How real systems scale and break: lock-based concurrent data structures, the atomicity and order bugs found in the field, lock-free structures with safe reclamation, RCU and transactional memory.</p>
+              <ol class="topics">
+                <li><details><summary><span>Lock-Based Concurrent Data Structures</span><small>30 min</small></summary><p>Turning sequential structures into thread-safe ones that still scale: one big lock versus fine-grained locking, the approximate counter with per-CPU local counts flushed past a threshold, hand-over-hand locking on linked lists, and per-bucket locks for hash tables, and why more locks do not automatically mean more speed.</p></details></li>
+                <li><details><summary><span>Common Concurrency Bugs and Race Detection</span><small>30 min</small></summary><p>The field-study taxonomy of non-deadlock concurrency bugs: atomicity violations, where a check-then-use is interrupted by another thread, and order violations, where code assumes another thread has already initialized something; how each is fixed, and how happens-before race detectors such as ThreadSanitizer and Helgrind find them at run time.</p></details></li>
+                <li><details><summary><span>Lock-Free Data Structures and Safe Memory Reclamation</span><small>35 min</small></summary><p>Progress guarantees (blocking, lock-free, wait-free), the Treiber stack and Michael-Scott queue built from compare-and-swap retry loops, and the reclamation problem: a removed node cannot be freed while another thread may still read it, solved with hazard pointers, epoch-based reclamation or a garbage collector.</p></details></li>
+                <li><details><summary><span>Read-Copy-Update (RCU)</span><small>30 min</small></summary><p>How RCU lets readers traverse shared data without locks or atomic writes: a writer copies an element, modifies the copy and publishes it with one pointer store, and the old version is freed only after a grace period in which every reader that might hold it has finished, which suits read-mostly data but not write-heavy workloads.</p></details></li>
+                <li><details><summary><span>Transactional Memory and Other Alternatives to Locks</span><small>25 min</small></summary><p>Approaches that take synchronization out of the programmer&#x27;s hands: transactional memory that runs a block atomically and retries on conflict, in hardware such as Intel TSX or in software; message passing through channels and actors; and functional languages whose immutable data needs no locks, each with its limits.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.4</span>Deadlock and Liveness<small>6 topics</small></h3>
+              <p class="module-desc">The four necessary conditions and the strategies against deadlock (prevention, Banker&#x27;s avoidance, detection and recovery), resource-count bounds that rule it out, and livelock and starvation.</p>
+              <ol class="topics">
+                <li><details><summary><span>Deadlock Conditions and Resource-Allocation Graphs</span><small>30 min</small></summary><p>The four Coffman conditions that must all hold for deadlock (mutual exclusion, hold and wait, no preemption, circular wait), modelling processes and resource instances as a resource-allocation graph, and why a cycle proves deadlock only when every resource type has a single instance.</p></details></li>
+                <li><details><summary><span>Deadlock Prevention</span><small>25 min</small></summary><p>Breaking each Coffman condition in turn: making resources sharable, requesting everything up front (low utilization, starvation), preempting resources whose state can be saved and restored, and imposing a global order on lock acquisition, the only approach widely practical in real code.</p></details></li>
+                <li><details><summary><span>Resource Counting: When Is Deadlock Impossible?</span><small>25 min</small></summary><p>The counting argument behind a classic exam question: if n processes each need at most k instances of one resource type, deadlock is impossible with at least n(k - 1) + 1 instances, generalizing to the sum of (max_i - 1) plus one for unequal needs, and with fewer some allocation leaves every process stuck.</p></details></li>
+                <li><details><summary><span>Deadlock Avoidance: Safe States and the Banker&#x27;s Algorithm</span><small>40 min</small></summary><p>Safe versus unsafe states, the Banker&#x27;s algorithm&#x27;s Max, Allocation, Need and Available matrices, the safety algorithm that searches for a safe sequence, and the resource-request algorithm that grants a request only if the resulting state is still safe.</p></details></li>
+                <li><details><summary><span>Deadlock Detection and Recovery</span><small>30 min</small></summary><p>Detecting deadlock with a wait-for graph for single-instance resources and a Banker&#x27;s-style detection algorithm for multiple instances, how often to run detection, recovery by terminating processes or preempting resources with victim selection and rollback, and the &#x27;ignore it&#x27; choice most kernels make.</p></details></li>
+                <li><details><summary><span>Livelock, Starvation and Lock Timeouts</span><small>30 min</small></summary><p>Liveness failures that are not deadlock: livelock, where threads keep reacting to each other without progress, starvation under unfair locks or schedulers, and the practical tools: trylock with randomized backoff, lock timeouts that surface the problem, and acquiring locks in address order when the set is known only at run time.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-5" aria-labelledby="stage-5-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 5 · 27 topics</span>
+            <h2 id="stage-5-title">Memory Management and Virtual Memory</h2>
+            <p>Follows an address from the program to physical RAM: allocation in user space and in the kernel, paging hardware and the TLB, then demand paging, replacement policies, thrashing and how production kernels reclaim memory.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">5.1</span>Address Spaces and Memory Allocation<small>6 topics</small></h3>
+              <p class="module-desc">Binding addresses, the malloc and mmap API and its bugs, contiguous allocation and fragmentation, heap free lists, the kernel&#x27;s buddy and slab allocators, and whole-process swapping.</p>
+              <ol class="topics">
+                <li><details><summary><span>Address Binding, Logical and Physical Addresses</span><small>25 min</small></summary><p>When symbolic addresses become physical ones (compile, load or execution time), how the MMU&#x27;s relocation and limit registers translate and check every logical address at run time, and how dynamic linking and position-independent code let shared libraries load at any address.</p></details></li>
+                <li><details><summary><span>The Memory API: malloc, free, brk and mmap</span><small>30 min</small></summary><p>What a C program&#x27;s memory calls actually do: stack versus heap allocation, malloc and free as a user-space library built on the brk/sbrk and mmap system calls, and the classic bugs (missing allocation, buffer overrun, uninitialized read, leak, use-after-free, double free) with the tools that catch them.</p></details></li>
+                <li><details><summary><span>Contiguous Allocation and Fragmentation</span><small>30 min</small></summary><p>Fixed and variable partitions, first-fit, best-fit and worst-fit placement, external versus internal fragmentation, compaction and its cost, and Knuth&#x27;s 50-percent rule, under which first fit can leave about a third of memory unusable.</p></details></li>
+                <li><details><summary><span>Heap Free-Space Management: Splitting, Coalescing and Size Classes</span><small>30 min</small></summary><p>How an allocator tracks free memory inside a heap: an embedded free list whose headers store block sizes, splitting a block on allocation and coalescing neighbours on free, placement policies, segregated lists and size classes for common sizes, and how each choice trades speed against fragmentation.</p></details></li>
+                <li><details><summary><span>Kernel Memory Allocation: Buddy System and Slab Allocator</span><small>30 min</small></summary><p>Why the kernel allocates memory differently from user programs, the buddy system that splits and merges power-of-two blocks of physically contiguous pages and the internal fragmentation it causes, and the slab allocator that keeps caches of ready-made objects such as inodes and task structs to cut initialization cost and fragmentation.</p></details></li>
+                <li><details><summary><span>Swapping Whole Processes</span><small>20 min</small></summary><p>Standard swapping, in which the OS moves an entire process image between memory and a backing store to run more processes than RAM holds, its cost dominated by transfer time proportional to process size, the problem of processes with pending I/O into their buffers, and why modern systems page instead.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.2</span>Paging and Translation Hardware<small>6 topics</small></h3>
+              <p class="module-desc">Pages, frames and page tables, hierarchical and inverted tables, the TLB and keeping it coherent across cores, segmentation, and how x86-64 and ARMv8 implement translation.</p>
+              <ol class="topics">
+                <li><details><summary><span>Paging and Address Translation</span><small>35 min</small></summary><p>Splitting physical memory into frames and logical memory into equal-sized pages, translating an address by page number and offset through a per-process page table, why paging removes external fragmentation but keeps internal fragmentation in the last page, and the page-table-entry bits (valid, dirty, protection).</p></details></li>
+                <li><details><summary><span>Multi-Level, Hashed and Inverted Page Tables</span><small>35 min</small></summary><p>Why a flat page table for a large address space is impossibly big, how hierarchical page tables allocate inner tables only for regions in use, how hashed and inverted page tables trade lookup speed for size, and how many memory references a page-table walk costs per level.</p></details></li>
+                <li><details><summary><span>The TLB and Effective Access Time</span><small>35 min</small></summary><p>How the translation lookaside buffer caches recent page-to-frame mappings, what a TLB miss costs with a multi-level walk, how the hit ratio drives effective access time, and why context switches either flush the TLB or tag entries with address-space identifiers.</p></details></li>
+                <li><details><summary><span>TLB Management: Software-Managed TLBs and Shootdowns</span><small>30 min</small></summary><p>Who fills the TLB on a miss (a hardware page-table walker on x86 and ARM, a kernel trap handler on MIPS and SPARC), TLB reach as entries times page size, and why changing a mapping on one core requires a TLB shootdown: an inter-processor interrupt telling every core that may cache the entry to invalidate it.</p></details></li>
+                <li><details><summary><span>Segmentation</span><small>25 min</small></summary><p>Dividing the address space into variable-length logical segments (code, data, stack) addressed as &lt;segment, offset&gt;, translation through a segment table of base and limit, per-segment protection and sharing, the external fragmentation it brings back, and segmentation combined with paging.</p></details></li>
+                <li><details><summary><span>Case Study: x86-64 and ARMv8 Address Translation</span><small>35 min</small></summary><p>How real hardware implements the textbook: x86-64 splits 48-bit virtual addresses 9+9+9+9+12 across four levels rooted at CR3, with canonical addresses, 2 MB and 1 GB pages and PCIDs; ARMv8 uses separate TTBR0 and TTBR1 tables for user and kernel halves with 4, 16 or 64 KB granules; legacy x86 segmentation remains vestigial.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.3</span>Demand Paging and Memory Mapping<small>5 topics</small></h3>
+              <p class="module-desc">Loading pages on first touch, copy-on-write and mmap, the anonymous and file-backed pages that swap space serves, page-size and huge-page trade-offs, and access patterns that multiply faults.</p>
+              <ol class="topics">
+                <li><details><summary><span>Demand Paging and Page Faults</span><small>35 min</small></summary><p>Loading pages only when first touched, the valid-invalid bit, the full page-fault sequence (trap, find a free frame, schedule the disk read, update the table, restart the instruction), and why even a tiny fault rate dominates effective access time when a fault costs milliseconds against nanoseconds.</p></details></li>
+                <li><details><summary><span>Copy-on-Write and Memory-Mapped Files</span><small>30 min</small></summary><p>How fork() shares parent pages read-only and copies a page only when either side writes to it, how mmap() maps a file into the address space so that page faults read it and dirty pages are written back, and the MAP_SHARED versus MAP_PRIVATE distinction.</p></details></li>
+                <li><details><summary><span>Anonymous vs File-Backed Pages and Swap Space</span><small>30 min</small></summary><p>The two kinds of pages a kernel can evict: file-backed pages, which are dropped or written back to their file, and anonymous pages (heap, stack), which need swap space; swap partitions versus swap files, the swap map tracking slot use, and how swappiness biases reclaim between the two.</p></details></li>
+                <li><details><summary><span>Page Size Trade-offs and Huge Pages</span><small>30 min</small></summary><p>What page size trades off: small pages cut internal fragmentation and move only what is needed, large pages shrink page tables, extend TLB reach and reduce fault counts; how huge pages are offered (reserved hugetlbfs pages versus transparent huge pages) and the latency spikes THP compaction can cause.</p></details></li>
+                <li><details><summary><span>Prepaging, Program Structure and Page Locking</span><small>25 min</small></summary><p>Choices outside the replacement policy that change fault counts: prepaging a working set at start or resume, how loop order over a 2-D array decides whether each page is touched once or once per element, and locking pages in memory (mlock, I/O interlock) so pages under DMA or real-time use are never evicted.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.4</span>Page Replacement Policies<small>5 topics</small></h3>
+              <p class="module-desc">Choosing a victim frame: FIFO, OPT and LRU, Belady&#x27;s anomaly, clock approximations, counting policies with page buffering, and scan-resistant designs such as 2Q and ARC.</p>
+              <ol class="topics">
+                <li><details><summary><span>Page Replacement: FIFO, OPT and LRU</span><small>35 min</small></summary><p>What happens when no frame is free: choosing a victim and writing it back only if dirty, and the classic policies: FIFO; the optimal policy (Belady&#x27;s MIN) that evicts the page used farthest in the future and serves as a lower bound; and LRU, which approximates OPT by looking backward.</p></details></li>
+                <li><details><summary><span>Belady&#x27;s Anomaly and Stack Algorithms</span><small>25 min</small></summary><p>Why adding frames can increase page faults under FIFO, how the stack property (the pages held with n frames are always a subset of those held with n+1) rules the anomaly out for LRU and OPT, and how to tell from an algorithm&#x27;s definition whether it can exhibit it.</p></details></li>
+                <li><details><summary><span>Clock and LRU Approximation</span><small>30 min</small></summary><p>Why exact LRU needs bookkeeping on every memory reference and so is not built into hardware, how the reference bit enables the second-chance (clock) algorithm, how the enhanced version uses the (reference, dirty) pair to prefer clean victims, and how real kernels approximate LRU with active and inactive lists.</p></details></li>
+                <li><details><summary><span>LFU, MFU and Page Buffering</span><small>30 min</small></summary><p>Counting-based replacement (least frequently used, which keeps once-popular pages too long unless counts decay, and most frequently used, built on the opposite guess) and page-buffering tricks: a pool of free frames so a faulting process need not wait for a dirty victim&#x27;s write-back, and rescuing a freed page from the pool if it is touched again.</p></details></li>
+                <li><details><summary><span>Scan-Resistant Policies: 2Q, ARC and LRU-K</span><small>35 min</small></summary><p>Why plain LRU is flushed by one sequential scan of data used only once, and the policies that resist it: LRU-K ranking by the K-th most recent access, 2Q admitting new pages to a probationary queue first, and ARC balancing recency and frequency lists adaptively using ghost entries for recently evicted pages.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.5</span>Frame Allocation, Thrashing and Reclaim in Practice<small>5 topics</small></h3>
+              <p class="module-desc">Dividing frames among processes, the working-set cure for thrashing, memory compression, Linux overcommit and the OOM killer, and placing memory well on NUMA machines.</p>
+              <ol class="topics">
+                <li><details><summary><span>Frame Allocation: Equal, Proportional, Global and Local</span><small>25 min</small></summary><p>How many frames each process gets: the architectural minimum set by the instruction set, equal versus proportional allocation by size or priority, and global replacement (take frames from anyone, better throughput) versus local replacement (predictable per-process performance).</p></details></li>
+                <li><details><summary><span>Thrashing and the Working-Set Model</span><small>30 min</small></summary><p>Why a process given fewer frames than its current locality spends more time paging than executing, the feedback loop in which low CPU utilization tempts the OS to raise multiprogramming and makes it worse, and the two controls: the working-set model with window Δ and page-fault-frequency bounds.</p></details></li>
+                <li><details><summary><span>Memory Compression and zswap</span><small>25 min</small></summary><p>Compressing cold pages in RAM instead of writing them to disk: a compressed pool (zswap, zram, macOS and Windows memory compression) holds pages at 2-4x density, decompression costs microseconds against milliseconds for a disk read, and the trade-off between CPU time spent and memory recovered.</p></details></li>
+                <li><details><summary><span>Memory Reclaim, Overcommit and the OOM Killer</span><small>30 min</small></summary><p>How Linux decides what to free and when: zone watermarks that wake kswapd for background reclaim or force direct reclaim in the allocating task, overcommit modes that let malloc succeed beyond physical memory, and the OOM killer, which kills the process with the highest oom_score when reclaim fails.</p></details></li>
+                <li><details><summary><span>NUMA-Aware Memory Placement</span><small>25 min</small></summary><p>Why memory attached to another socket costs roughly 1.5-2x more to reach, first-touch allocation that places a page on the node of the thread that first writes it, interleave and bind policies set with numactl or mbind, and automatic NUMA balancing, which migrates pages toward the threads using them.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-6" aria-labelledby="stage-6-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 6 · 14 topics</span>
+            <h2 id="stage-6-title">I/O Systems and Mass Storage</h2>
+            <p>Moves from the CPU&#x27;s view of devices to persistent storage hardware: how the kernel drives devices and serves I/O requests, how disks and SSDs behave, and how RAID and checksums survive device failure.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">6.1</span>I/O Hardware and the Kernel I/O Subsystem<small>6 topics</small></h3>
+              <p class="module-desc">Polling, interrupts and DMA, the device classes and drivers that hide hardware, buffering and caching, the full path of a read request, and blocking versus event-driven and asynchronous I/O.</p>
+              <ol class="topics">
+                <li><details><summary><span>Polling vs Interrupt-Driven I/O</span><small>25 min</small></summary><p>How the CPU talks to a device controller through status, control and data registers (port-mapped or memory-mapped), busy-wait polling versus interrupt-driven completion, and why interrupts lose to polling at very high event rates where per-interrupt overhead causes receive livelock.</p></details></li>
+                <li><details><summary><span>Direct Memory Access</span><small>25 min</small></summary><p>How a DMA controller moves a block between device and memory without the CPU copying each word, the setup (buffer address, count, direction) and single completion interrupt, cycle stealing on the memory bus, and why DMA needs pinned buffers and an IOMMU for safety.</p></details></li>
+                <li><details><summary><span>Device Drivers and the Kernel I/O Interface</span><small>25 min</small></summary><p>How the kernel hides device differences behind a few classes: block devices addressed by block number, character devices as byte streams and network devices reached through sockets; the driver as the module that turns generic requests into controller commands, major and minor numbers on device files, and ioctl as the escape hatch.</p></details></li>
+                <li><details><summary><span>Buffering, Caching and Spooling</span><small>30 min</small></summary><p>Why the kernel I/O subsystem buffers (to absorb speed mismatch, adapt transfer sizes and give copy semantics), how single and double buffering differ, how the page cache turns writes into delayed write-back, and why fsync() is the only durability guarantee an application gets.</p></details></li>
+                <li><details><summary><span>The Life of an I/O Request</span><small>30 min</small></summary><p>Following one read() of an uncached file block through the stack: system call, VFS and file system mapping the offset to a block, page-cache miss, block-layer queueing and merging, driver command to the controller, DMA, completion interrupt, and waking the blocked process, with where the time goes at each step.</p></details></li>
+                <li><details><summary><span>Blocking, Non-Blocking and Asynchronous I/O</span><small>35 min</small></summary><p>Three ways a program can wait for I/O: blocking calls that suspend the thread, non-blocking calls that return EAGAIN with readiness multiplexed by select, poll or epoll, and asynchronous I/O that submits work and collects completions later (io_uring, Windows IOCP); and why event-driven servers built on them need no thread per connection.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.2</span>Disks, SSDs and NVMe<small>5 topics</small></h3>
+              <p class="module-desc">The physical behaviour of storage: hard-disk geometry and access time, partitioning and attachment, head-scheduling algorithms, flash translation layers and NVMe&#x27;s multi-queue design.</p>
+              <ol class="topics">
+                <li><details><summary><span>Disk Structure and Access Time</span><small>25 min</small></summary><p>Platters, tracks, sectors and cylinders, logical block addressing, and the components of an access (seek time, rotational latency of half a revolution on average, transfer time) that together explain why random I/O on a hard disk is orders of magnitude slower than sequential I/O.</p></details></li>
+                <li><details><summary><span>Partitioning, Formatting and Storage Attachment</span><small>25 min</small></summary><p>Preparing a raw device for use: low-level formatting into sectors with ECC, partition tables (MBR&#x27;s four primary partitions and 2 TiB limit versus GPT), logical formatting that writes a file system, boot and swap partitions, bad-block remapping, and how storage attaches locally, over a SAN at block level or over NAS at file level.</p></details></li>
+                <li><details><summary><span>Disk Scheduling: FCFS, SSTF, SCAN, C-SCAN and LOOK</span><small>35 min</small></summary><p>Ordering pending requests to cut head movement: FCFS, SSTF (greedy, can starve distant requests), SCAN (the elevator), C-SCAN (more uniform waits by returning without servicing), and LOOK and C-LOOK, which reverse at the last pending request instead of the disk edge.</p></details></li>
+                <li><details><summary><span>SSDs and Flash Storage</span><small>25 min</small></summary><p>Why flash has no seek: pages are read and written but only whole erase blocks can be erased, so the flash translation layer remaps writes out of place, garbage-collects and wear-levels; this causes write amplification, makes TRIM important and makes head-movement scheduling pointless.</p></details></li>
+                <li><details><summary><span>NVMe and the Multi-Queue Block Layer</span><small>30 min</small></summary><p>Why SATA&#x27;s single 32-command queue bottlenecks flash, how NVMe gives each core its own submission and completion queue pair over PCIe (up to 64K queues of 64K commands), how Linux&#x27;s blk-mq maps those queues to CPUs, and why queue depth decides how much of a drive&#x27;s rated IOPS a workload sees.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.3</span>RAID and Data Integrity<small>3 topics</small></h3>
+              <p class="module-desc">Surviving device failures and silent corruption: RAID levels and their capacity, the write penalty and rebuild risk of parity RAID, and end-to-end checksums with periodic scrubbing.</p>
+              <ol class="topics">
+                <li><details><summary><span>RAID Levels 0, 1, 5, 6 and 10</span><small>35 min</small></summary><p>Combining disks for speed and redundancy: striping (RAID 0), mirroring (RAID 1), striping with distributed parity reconstructed by XOR (RAID 5), double parity (RAID 6) and nested RAID 10, with the capacity, number of tolerated failures and read and write cost of each.</p></details></li>
+                <li><details><summary><span>RAID Write Penalty, Reliability and Rebuilds</span><small>30 min</small></summary><p>The quantitative side of RAID: the RAID 5 small-write penalty of four I/Os (read old data and parity, write new data and parity), random and sequential throughput per level, mean time to data loss, and why long rebuilds of large disks risk a second failure or an unrecoverable read error, motivating RAID 6 and declustered parity.</p></details></li>
+                <li><details><summary><span>Data Integrity: Checksums, Scrubbing and Silent Corruption</span><small>30 min</small></summary><p>Failures short of whole-disk loss: latent sector errors, silent bit corruption, misdirected and lost writes; how checksums such as CRC32C, Fletcher or SHA-256 stored apart from the data detect them, why the check must also cover the block&#x27;s identity, and how periodic scrubbing finds errors before the redundant copy is needed.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-7" aria-labelledby="stage-7-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 7 · 18 topics</span>
+            <h2 id="stage-7-title">File Systems</h2>
+            <p>Builds the file abstraction from the system-call interface down to on-disk structures, then covers crash consistency, log-structured and copy-on-write designs, and file systems shared over a network.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">7.1</span>File-System Interface<small>5 topics</small></h3>
+              <p class="module-desc">Files, descriptors and open-file tables, file locking, directories and links, mounting and the VFS layer, and what readers can expect when several processes share a file.</p>
+              <ol class="topics">
+                <li><details><summary><span>Files, File Descriptors and the Open-File Table</span><small>30 min</small></summary><p>A file as a named sequence of bytes with attributes, the operations (create, open, read, write, seek, close, unlink), the per-process descriptor table pointing into a system-wide open-file table with offsets and reference counts, and sequential versus direct access.</p></details></li>
+                <li><details><summary><span>File Locking: Advisory, Mandatory and Range Locks</span><small>30 min</small></summary><p>Coordinating processes that share a file: shared versus exclusive locks, whole-file flock versus byte-range fcntl locks, advisory locks that only cooperating processes honour versus mandatory locks enforced on every read and write, lock inheritance across fork, and why fcntl locks vanish when any descriptor for the file is closed.</p></details></li>
+                <li><details><summary><span>Directory Structures, Hard Links and Symbolic Links</span><small>25 min</small></summary><p>Single-level, two-level, tree and acyclic-graph directories, path resolution from the root or current directory, hard links as extra names for the same inode versus symbolic links as files containing a path, and why hard links to directories are forbidden.</p></details></li>
+                <li><details><summary><span>Mounting and the Virtual File System</span><small>30 min</small></summary><p>How many file systems appear as one tree: mounting attaches a file system&#x27;s root at a directory, and the VFS layer defines common objects (superblock, inode, dentry, file) with operation tables that each concrete file system fills in, so open and read work the same on ext4, NFS, procfs or a FUSE file system.</p></details></li>
+                <li><details><summary><span>Consistency Semantics for Shared Files</span><small>25 min</small></summary><p>What a reader sees while another process writes the same file: Unix semantics (every write visible to all readers at once), session semantics (changes visible to others only after close, as in AFS), immutable-shared-file semantics, and how each choice trades ease of reasoning against caching and scalability.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.2</span>File-System Implementation<small>7 topics</small></h3>
+              <p class="module-desc">On-disk layout and path lookup, block allocation, inodes, directory indexes, free-space tracking, locality-aware placement in FFS and ext4, and caching and read-ahead.</p>
+              <ol class="topics">
+                <li><details><summary><span>On-Disk Layout and the Cost of Path Lookup</span><small>30 min</small></summary><p>The on-disk structures of a simple Unix file system (superblock, inode and data bitmaps, inode table, data region), how to find inode i&#x27;s block from its number, and the exact sequence of disk reads and writes needed to open a path, read a block and create a file, which shows why metadata caching matters.</p></details></li>
+                <li><details><summary><span>Allocation Methods: Contiguous, Linked and Indexed</span><small>30 min</small></summary><p>How a file&#x27;s blocks are located on disk: contiguous allocation (fast sequential and random access, external fragmentation, hard to grow), linked allocation and its FAT variant (no external fragmentation, slow random access), and indexed allocation (fast random access at the cost of index blocks).</p></details></li>
+                <li><details><summary><span>Inodes and Multi-Level Indexing</span><small>30 min</small></summary><p>The Unix inode: metadata (owner, mode, size, timestamps, link count) plus 12 direct, one single-indirect, one double-indirect and one triple-indirect block pointer, why this layout favours small files, and how to compute the maximum file size and the disk reads needed to reach a given byte offset.</p></details></li>
+                <li><details><summary><span>Directory Implementation: Linear Lists, Hash Tables and B-Trees</span><small>30 min</small></summary><p>How a directory maps names to inode numbers on disk: an unsorted linear list (simple, but lookup and create scan every entry), a hash table over entries, and balanced trees such as B+ trees, with the cost of lookup, insertion, deletion and listing in each and what happens as a directory grows to millions of entries.</p></details></li>
+                <li><details><summary><span>Free-Space Management</span><small>20 min</small></summary><p>Tracking free blocks with a bit vector, a linked free list, grouping, or counting (start, length runs), the space and search-time cost of each, and why bitmaps and extent trees dominate in practice: they make finding contiguous free runs cheap.</p></details></li>
+                <li><details><summary><span>Locality-Aware Layout: FFS Cylinder Groups and ext4 Block Groups</span><small>30 min</small></summary><p>Why the original Unix file system delivered only a few percent of disk bandwidth (scattered blocks, 512-byte blocks), and how BSD&#x27;s Fast File System fixed it: cylinder groups that keep a directory&#x27;s files and inodes together, larger blocks with fragments, spreading large files across groups, ideas that ext4&#x27;s block groups still follow.</p></details></li>
+                <li><details><summary><span>File-System Performance: Unified Cache, Read-Ahead and Delayed Allocation</span><small>30 min</small></summary><p>Techniques that make file I/O fast: a unified page cache shared by read/write and mmap so data is not cached twice, read-ahead triggered by detected sequential access, free-behind for streaming reads, delayed allocation that picks block locations at write-back time to keep files contiguous, and the cost of synchronous metadata writes.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.3</span>Crash Consistency and Modern File-System Designs<small>3 topics</small></h3>
+              <p class="module-desc">Keeping metadata consistent across crashes with journaling, and the log-structured and copy-on-write designs that write new data out of place instead of updating it in place.</p>
+              <ol class="topics">
+                <li><details><summary><span>Journaling and Crash Consistency</span><small>40 min</small></summary><p>Why appending one block needs three separate writes (data, inode, bitmap) that a crash can interrupt, what fsck must scan to repair the damage, how write-ahead journaling makes the update atomic by logging and committing before checkpointing, the data versus metadata journaling trade-off, and copy-on-write file systems as the alternative.</p></details></li>
+                <li><details><summary><span>Log-Structured File Systems</span><small>35 min</small></summary><p>Rosenblum and Ousterhout&#x27;s idea of buffering all updates, data and metadata alike, into large segments written sequentially, the inode map that locates inodes that no longer have fixed addresses, the checkpoint region, and segment cleaning that compacts live blocks, whose cost rises steeply as the disk fills.</p></details></li>
+                <li><details><summary><span>Copy-on-Write File Systems: ZFS, Btrfs and Snapshots</span><small>30 min</small></summary><p>Never overwriting live data: each update writes new blocks and new parent pointers up to the root and then atomically switches the root (the uberblock), giving crash consistency without a journal, cheap snapshots and clones that share unchanged blocks, and checksummed trees, at the cost of fragmentation and write amplification.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.4</span>Network and Distributed File Systems<small>3 topics</small></h3>
+              <p class="module-desc">Sharing files across machines: NFS&#x27;s stateless protocol, AFS&#x27;s whole-file caching with callbacks, and GFS and HDFS for clusters of thousands of commodity nodes.</p>
+              <ol class="topics">
+                <li><details><summary><span>NFS: Stateless Servers and Client Caching</span><small>35 min</small></summary><p>Sun&#x27;s Network File System design: a stateless server and opaque file handles so a crashed server can reboot without clients noticing, idempotent requests such as READ and WRITE at explicit offsets that make retries safe, and client caching with attribute timeouts and close-to-open consistency.</p></details></li>
+                <li><details><summary><span>AFS: Whole-File Caching and Callbacks</span><small>30 min</small></summary><p>The Andrew File System&#x27;s answer to scale: clients fetch whole files and cache them on local disk, the server promises a callback when a cached file changes instead of clients asking on every open, session semantics where the last close wins, and measurements showing how this cut server load relative to per-open validation.</p></details></li>
+                <li><details><summary><span>Cluster File Systems: GFS and HDFS</span><small>30 min</small></summary><p>File systems built for thousands of commodity machines: a single master that keeps all metadata in memory, large chunks (64-128 MB) replicated three times across servers and racks, clients that read data directly from chunk servers, relaxed append-oriented semantics, and the master as both simplification and bottleneck.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-8" aria-labelledby="stage-8-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 8 · 15 topics</span>
+            <h2 id="stage-8-title">Protection, Security and Virtualization</h2>
+            <p>Applies everything earlier to isolation: access-control models, the attacks an OS faces and its defences from login to the boot chain, then hypervisors and containers that run many isolated systems on one machine.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">8.1</span>Protection Models<small>3 topics</small></h3>
+              <p class="module-desc">Who may access what: the access matrix with ACLs and capability lists, capability-based kernels and revocation, and mandatory access control that even root cannot override.</p>
+              <ol class="topics">
+                <li><details><summary><span>Protection Domains, the Access Matrix, ACLs and Capabilities</span><small>30 min</small></summary><p>The principle of least privilege, protection domains and the access matrix of domains by objects, its two practical encodings as per-object access control lists and per-domain capability lists, and how hardware rings and Unix owner/group/other bits implement simplified versions.</p></details></li>
+                <li><details><summary><span>Capability-Based Protection and Revocation</span><small>30 min</small></summary><p>Capabilities as unforgeable tokens that both name an object and grant rights to it, how hardware tags, kernel-held tables or cryptography keep them unforgeable, the ambient-authority problem they avoid, and revocation schemes (reacquisition, back-pointers, indirection, keys) with their costs.</p></details></li>
+                <li><details><summary><span>Mandatory Access Control: SELinux and AppArmor</span><small>30 min</small></summary><p>Discretionary access control, where owners grant access, versus mandatory policy set by an administrator that even root cannot override: SELinux type enforcement with labels on every process and file, AppArmor&#x27;s path-based profiles, role-based access control, and multilevel security models such as Bell-LaPadula.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.2</span>Security Threats and Defences<small>6 topics</small></h3>
+              <p class="module-desc">How attackers break an OS&#x27;s rules and how it resists: threat categories, password storage, memory-corruption mitigations, privilege separation, speculative-execution side channels and the trusted boot chain.</p>
+              <ol class="topics">
+                <li><details><summary><span>Security Threats: Malware, Rootkits and the Supply Chain</span><small>25 min</small></summary><p>The security goals (confidentiality, integrity, availability) and the threats against an OS: trojans, viruses and worms, ransomware, rootkits that hide inside the kernel, supply-chain compromises and denial of service, along with the layers where defence can act (physical, network, OS, application, human).</p></details></li>
+                <li><details><summary><span>User Authentication and Password Storage</span><small>30 min</small></summary><p>How an OS verifies who a user is (something known, held or inherent), storing passwords as salted, deliberately slow hashes (bcrypt, scrypt, yescrypt, Argon2) in a root-only shadow file rather than as plaintext, why salts defeat precomputed tables, and how PAM, one-time passwords and hardware keys plug into login.</p></details></li>
+                <li><details><summary><span>Buffer Overflows and OS Mitigations</span><small>30 min</small></summary><p>How a stack buffer overflow overwrites the saved return address to hijack control flow, and the layered OS and compiler defences: non-executable stacks (NX/DEP), stack canaries and ASLR, plus why return-oriented programming and information leaks defeat any single defence on its own.</p></details></li>
+                <li><details><summary><span>Privilege Separation and Sandboxing</span><small>30 min</small></summary><p>Running with the least privilege possible: setuid programs and why they are risky, splitting root&#x27;s powers into Linux capabilities, dropping privileges after startup, and filtering system calls with seccomp-bpf so that a compromised process can do little harm.</p></details></li>
+                <li><details><summary><span>Side Channels: Spectre, Meltdown and KPTI</span><small>30 min</small></summary><p>How speculative execution leaks data through the cache: Meltdown read kernel memory from user mode because permission checks lagged speculative loads, Spectre steers a victim into speculatively touching secrets through mispredicted branches, and the costly OS responses such as kernel page-table isolation, retpolines and flushing state on context switch.</p></details></li>
+                <li><details><summary><span>Secure Boot, TPMs and Full-Disk Encryption</span><small>30 min</small></summary><p>Protecting the system before and beneath the running OS: UEFI Secure Boot checking signatures along the boot chain, measured boot recording hashes in a TPM&#x27;s PCRs for attestation, full-disk encryption keys sealed to those measurements, and what each defends against: stolen laptops, bootkits and evil-maid tampering.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.3</span>Virtual Machines and Containers<small>6 topics</small></h3>
+              <p class="module-desc">Running whole operating systems or isolated process groups on shared hardware: hypervisors, memory and I/O virtualization, memory overcommit, live migration, namespaces, cgroups and image layers.</p>
+              <ol class="topics">
+                <li><details><summary><span>Hypervisors and Trap-and-Emulate</span><small>35 min</small></summary><p>Type 1 (bare-metal) versus type 2 (hosted) hypervisors, trap-and-emulate where the guest kernel runs deprivileged and sensitive instructions trap to the hypervisor, the Popek-Goldberg condition that classic x86 violated, and the fixes: binary translation, paravirtualization and hardware support (VT-x, AMD-V).</p></details></li>
+                <li><details><summary><span>Memory and I/O Virtualization</span><small>30 min</small></summary><p>The second translation layer (guest virtual to guest physical to host physical), handled by hypervisor-maintained shadow page tables or hardware nested paging (EPT/NPT), why a nested TLB miss can cost up to 24 memory references, and I/O virtualization by emulation, paravirtual virtio drivers or device passthrough.</p></details></li>
+                <li><details><summary><span>VM Memory Overcommit: Ballooning and Page Sharing</span><small>30 min</small></summary><p>Giving VMs more memory in total than the host has: a balloon driver in the guest that allocates and pins memory so the guest&#x27;s own reclaim chooses victims, transparent page sharing that merges identical pages copy-on-write, hypervisor swapping as a last resort, and why the guest knows better than the hypervisor which pages are cold.</p></details></li>
+                <li><details><summary><span>Live Migration of Virtual Machines</span><small>30 min</small></summary><p>Moving a running VM between hosts with a sub-second pause: iterative pre-copy of memory while tracking pages dirtied in each round, a final stop-and-copy of the remaining dirty set and CPU state, post-copy as the alternative, and why a write-heavy guest can keep the dirty set from ever converging.</p></details></li>
+                <li><details><summary><span>Containers: Namespaces and cgroups</span><small>35 min</small></summary><p>A container is an ordinary process tree isolated by namespaces (PID, mount, network, UTS, IPC, user) that change what it can see and limited by cgroups that cap what it can use (CPU, memory, I/O), all on one shared host kernel; against VMs the trade-off is startup time and density versus isolation strength.</p></details></li>
+                <li><details><summary><span>Container Images, Layers and OverlayFS</span><small>30 min</small></summary><p>What a container image is: a stack of read-only tar layers plus a manifest, assembled at run time by a union file system such as OverlayFS with a writable upper layer that copies files up on first modification, content-addressed layers shared between images, and why writes to the container&#x27;s root are slow and ephemeral.</p></details></li>
+              </ol>
+            </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" style="border-top:2px solid var(--line)">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand"><img src="../assets/logo.svg" alt="" width="28" height="28"/>Agentic Learning Studio</div>
+      <p style="margin-top:10px">MIT licensed. Local-first. No telemetry.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#install">Install</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/issues" target="_blank" rel="noopener">Report an issue</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

@@ -73,10 +73,18 @@
     document.body.removeChild(ta);
   }
 
+  window.toggleTopicDetails = function (btn) {
+    var open = btn.getAttribute('aria-pressed') !== 'true';
+    document.querySelectorAll('.topics details').forEach(function (d) { d.open = open; });
+    btn.setAttribute('aria-pressed', String(open));
+    btn.textContent = open ? 'Hide topic details' : 'Show what each topic covers';
+  };
+
   // Course catalogue: search + category filter, state mirrored in the URL.
   var catalog = document.getElementById('catalog');
   if (!catalog) return;
-  var cards = Array.prototype.slice.call(catalog.querySelectorAll('.course'));
+  var cards = Array.prototype.slice.call(catalog.querySelectorAll('.course:not([data-featured])'));
+  var featured = catalog.querySelector('.catalog-featured');
   var groups = Array.prototype.slice.call(catalog.querySelectorAll('.catalog-group'));
   var input = document.getElementById('course-search');
   var buttons = Array.prototype.slice.call(document.querySelectorAll('.filters button'));
@@ -97,6 +105,7 @@
     groups.forEach(function (g) {
       g.hidden = !g.querySelector('.course:not([hidden])');
     });
+    if (featured) featured.hidden = state.cat !== 'all' || !!q;
     buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.filter === state.cat)); });
     count.textContent = shown === cards.length ? cards.length + ' courses' : shown + ' of ' + cards.length + ' courses';
     empty.setAttribute('data-show', String(shown === 0));
@@ -117,9 +126,5 @@
   if (location.hash) {
     var target = document.getElementById(location.hash.slice(1));
     if (target && target.hidden) { state.cat = 'all'; state.q = ''; input.value = ''; apply(); }
-    if (target) {
-      var d = target.querySelector('details');
-      if (d) d.open = true;
-    }
   }
 })();

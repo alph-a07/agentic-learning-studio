@@ -1076,7 +1076,7 @@ def main():
         description="[Maintainer Only] Launch isolated QA dashboard populated with real multi-domain generated lessons."
     )
     parser.add_argument("--sandbox-dir", default=DEFAULT_SANDBOX, help="Isolated QA sandbox directory (default: .dev-sandbox/visual-qa)")
-    parser.add_argument("--port", type=int, default=8425, help="Port for QA dashboard (default: 8425)")
+    parser.add_argument("--port", type=int, default=8425, help="Preferred port for QA dashboard (default: 8425; the next free port is used if it is taken)")
     parser.add_argument("--project", default="distributed-systems-qa", help="Initial active project ID")
     parser.add_argument("--no-browser", action="store_true", help="Do not automatically open browser")
     parser.add_argument("--rebuild", action="store_true", help="Rebuild all QA projects and real lessons from scratch")
@@ -1106,7 +1106,7 @@ def main():
     ]
     if args.no_browser:
         cmd.append("--no-browser")
-    print(f"[QA] Launching isolated visual QA dashboard on port {args.port} (ALS_GLOBAL_DIR={global_dir})...")
+    print(f"[QA] Launching isolated visual QA dashboard with {len(QA_PROJECTS)} projects (ALS_GLOBAL_DIR={global_dir})...")
     return subprocess.call(cmd, env=env)
 
 

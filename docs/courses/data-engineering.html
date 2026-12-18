@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Data Engineering curriculum · Agentic Learning Studio</title>
+<meta name="description" content="Data Engineering: 128 topics in 8 stages. Batch, streaming and lakehouse pipelines that stay correct under retries, late data, schema change and growth."/>
+<link rel="canonical" href="https://alph-a07.github.io/agentic-learning-studio/courses/data-engineering.html"/>
+<meta name="robots" content="index, follow"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Data Engineering curriculum · Agentic Learning Studio"/>
+<meta property="og:description" content="Data Engineering: 128 topics in 8 stages. Batch, streaming and lakehouse pipelines that stay correct under retries, late data, schema change and growth."/>
+<meta property="og:url" content="https://alph-a07.github.io/agentic-learning-studio/courses/data-engineering.html"/>
+<meta property="og:image" content="https://alph-a07.github.io/agentic-learning-studio/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="theme-color" content="#f6f2ea"/>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"/>
+<link rel="alternate icon" href="../favicon.ico" type="image/x-icon"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../styles.css"/>
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search).get('theme');
+    var stored = localStorage.getItem('theme');
+    var dark = p ? p === 'dark' : stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', dark);
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#syllabus">Skip to the curriculum</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Agentic Learning Studio home">
+      <img src="../assets/logo.svg" alt="" width="32" height="32"/>
+      <span>Agentic Learning Studio</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html#how-it-works">How it works</a>
+      <a href="../index.html#features">Features</a>
+      <a href="../courses.html">Courses</a>
+      <a href="../index.html#install">Install</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <button class="icon-btn" type="button" onclick="toggleDarkMode()" aria-label="Switch light or dark theme" title="Theme (contrast)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" onclick="toggleMenu(this)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" data-open="false" onclick="closeMenu()">
+    <a href="../index.html#how-it-works">How it works</a>
+    <a href="../index.html#features">Features</a>
+    <a href="../courses.html">Courses</a>
+    <a href="../index.html#install">Install</a>
+    <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="page-head course-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../courses.html">Courses</a><span aria-hidden="true">/</span><a href="../courses.html?category=data-and-ai">Data &amp; AI</a></nav>
+      <h1>Data Engineering</h1>
+      <p class="meta course-meta"><span><b>128</b> topics</span><span>~56 h</span><span>Intermediate</span><span>8 stages</span></p>
+      <p class="lead">Batch, streaming and lakehouse pipelines that stay correct under retries, late data, schema change and growth.</p>
+      <div class="cmd course-cmd"><code>als init --starter data-engineering</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start Data Engineering">Copy</button></div>
+      <p class="course-note">Run it in an empty folder, then open your coding agent there and type <code>/als-teach</code>. You can reorder, drop or add topics before you start.</p>
+    </div>
+  </section>
+
+  <section class="course-overview">
+    <div class="wrap overview-grid">
+          <div class="overview-block"><h2>Who it is for</h2><p>Software and analytics engineers building data pipelines, warehouses, lakehouses and streaming platforms</p></div>
+          <div class="overview-block"><h2>By the end you can</h2><ul><li>Ingest from databases, APIs and files, then build idempotent, tested, backfillable batch pipelines orchestrated as DAGs</li><li>Model analytical data with a declared grain, conformed dimensions, the right SCD type and a shared semantic layer</li><li>Lay out lakehouse tables with sound formats, partitioning, compaction and catalogs, and explain how Iceberg or Delta commits work</li><li>Diagnose slow Spark and warehouse queries from plans and profiles, and choose between distributed, single-node and federated engines</li><li>Build Kafka, Flink and CDC pipelines with stated delivery guarantees, event-time windows, watermarks and bounded state</li><li>Run a governed platform with contracts, SLOs, observability, access controls and serving paths to apps, CRMs and ML</li></ul></div>
+          <div class="overview-block"><h2>Before you start</h2><ul><li>Fluent SQL including joins, GROUP BY and window functions</li><li>Comfortable writing Python or another general-purpose language</li><li>Basic understanding of relational databases and transactions</li><li>Familiarity with a command line, Git and at least one cloud provider</li></ul></div>
+    </div>
+  </section>
+
+  <section class="syllabus" id="syllabus">
+    <div class="wrap syllabus-grid">
+      <aside class="stage-nav" aria-label="Stages">
+        <h2>Stages</h2>
+        <ol>
+            <li><a href="#stage-1">Foundations: Sources, Formats and Ingestion<span>13</span></a></li>
+            <li><a href="#stage-2">Reliable Batch Pipelines, Orchestration and Testing<span>15</span></a></li>
+            <li><a href="#stage-3">Analytical SQL and Data Modelling<span>19</span></a></li>
+            <li><a href="#stage-4">Storage: Object Stores, Files and Table Formats<span>18</span></a></li>
+            <li><a href="#stage-5">Distributed Processing and Query Engines<span>18</span></a></li>
+            <li><a href="#stage-6">Streaming with Kafka, Flink and CDC<span>24</span></a></li>
+            <li><a href="#stage-7">Data Quality, Observability and Operations<span>10</span></a></li>
+            <li><a href="#stage-8">Governance, Serving and Platform Architecture<span>11</span></a></li>
+        </ol>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="toggleTopicDetails(this)" aria-pressed="false">Show what each topic covers</button>
+      </aside>
+      <div class="stages">
+        <section class="stage" id="stage-1" aria-labelledby="stage-1-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 1 · 13 topics</span>
+            <h2 id="stage-1-title">Foundations: Sources, Formats and Ingestion</h2>
+            <p>Starts where data is born: the lifecycle that frames the course, how operational and analytical workloads differ, the encodings and types that silently corrupt data, and the patterns for pulling data out of databases, APIs and partner file drops.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">1.1</span>The Data Lifecycle and Source Systems<small>4 topics</small></h3>
+              <p class="module-desc">Frames the field: the stages data passes through from source to consumer, why analytics is moved off operational databases, where transformation should happen, and when streaming justifies its operational cost.</p>
+              <ol class="topics">
+                <li><details><summary><span>The Data Engineering Lifecycle</span><small>20 min</small></summary><p>Data moves through generation in source systems, ingestion, storage, transformation and serving to analytics, ML or operational tools. Security, data management, orchestration and DataOps cut across every stage, and most platform failures happen at the hand-offs between stages rather than inside one tool.</p></details></li>
+                <li><details><summary><span>OLTP versus OLAP Workloads</span><small>20 min</small></summary><p>Operational databases serve many small, indexed reads and writes per second with strict latency, while analytical queries scan and aggregate millions of rows across a few columns. Heavy analytics on the production primary competes for buffer cache, locks and I/O, which is why data is copied into separate analytical systems.</p></details></li>
+                <li><details><summary><span>ETL versus ELT</span><small>25 min</small></summary><p>ETL transforms data before loading it into the warehouse; ELT loads raw data first and transforms with SQL inside a scalable warehouse. ELT keeps raw history for reprocessing and suits cloud warehouses, but lands raw PII and messy data where many people can query it.</p></details></li>
+                <li><details><summary><span>Batch or Streaming: Choosing the Latency Tier</span><small>25 min</small></summary><p>Streaming lowers latency from hours to seconds but adds state, ordering, late data and always-on operations. The decision should follow the business freshness requirement, not fashion; Lambda runs both paths, while Kappa replays a single streaming path from a retained log.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.2</span>Formats, Types and Time<small>4 topics</small></h3>
+              <p class="module-desc">The representation problems behind many silent data bugs: untyped text formats, schema-bearing binary encodings, timestamps and time zones, and exact versus floating-point numbers.</p>
+              <ol class="topics">
+                <li><details><summary><span>CSV and JSON Ingestion Pitfalls</span><small>25 min</small></summary><p>CSV has no enforced standard for quoting, escaping, encodings or nulls and carries no types, so embedded newlines, commas inside fields, byte-order marks and the string &#x27;NULL&#x27; corrupt loads silently. JSON keeps structure but lets types drift between records, and large integers lose precision when parsed as doubles.</p></details></li>
+                <li><details><summary><span>Avro, Protobuf and Schema-Bearing Encodings</span><small>30 min</small></summary><p>Binary encodings store records compactly against an explicit schema. Avro writes no field tags, so decoding needs the writer&#x27;s schema, resolved against the reader&#x27;s by field name; Protobuf and Thrift tag each field with a number, so unknown fields are skipped. Field numbers, names and defaults decide which schema changes are safe.</p></details></li>
+                <li><details><summary><span>Timestamps, Time Zones and Calendar Logic</span><small>25 min</small></summary><p>Storing instants in UTC with an explicit type (TIMESTAMP WITH TIME ZONE, or Spark&#x27;s TIMESTAMP versus TIMESTAMP_NTZ) removes ambiguity, while local wall-clock time is kept for business-day logic. Daylight-saving transitions create skipped and repeated hours, and a &#x27;daily&#x27; partition depends on which zone defines the day.</p></details></li>
+                <li><details><summary><span>Numeric Precision: Floats, Decimals and Money</span><small>20 min</small></summary><p>Binary floating point cannot represent most decimal fractions exactly, so currency stored as DOUBLE drifts when summed, and parallel engines can return different totals depending on aggregation order. Fixed-point DECIMAL(p, s) or integer minor units give exact sums, but precision and scale must be sized to avoid overflow and silent rounding.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.3</span>Ingestion Patterns<small>5 topics</small></h3>
+              <p class="module-desc">Getting data out of sources reliably: high-watermark incremental extracts, snapshot diffs for hard deletes, paginated and rate-limited APIs, partner file drops, and deciding when to buy a managed connector.</p>
+              <ol class="topics">
+                <li><details><summary><span>Incremental Loads and High-Watermarks</span><small>30 min</small></summary><p>Instead of reloading full tables, incremental loads extract rows changed since a stored high-watermark, usually an updated_at column or sequence ID. Clock skew, long-running transactions committing old timestamps and hard deletes all evade a naive watermark, so loads use a lookback window plus deduplication.</p></details></li>
+                <li><details><summary><span>Detecting Hard Deletes with Snapshot Diffs</span><small>25 min</small></summary><p>When a source has no change log and rows are physically deleted, deletions are visible only by comparing a full extract of keys with the previous one. Key-only snapshots, per-row content hashes and anti-joins classify inserts, updates and deletes, at the cost of scanning the whole source every run.</p></details></li>
+                <li><details><summary><span>Extracting from APIs: Pagination, Rate Limits and Retries</span><small>30 min</small></summary><p>SaaS APIs return data in pages via offset, cursor or time-window parameters, enforce rate limits and fail transiently. Offset pagination skips or repeats records when data changes mid-extract, so cursor pagination plus a client that respects a token-bucket limit and backs off on HTTP 429 gives complete, polite extracts.</p></details></li>
+                <li><details><summary><span>File Drops, Landing Zones and Manifests</span><small>25 min</small></summary><p>Partners often deliver files over SFTP or to object storage. A robust ingest lands files immutably in a raw zone, decides a delivery is complete from a manifest or _SUCCESS marker rather than file arrival, records which files were loaded, and quarantines malformed ones so reprocessing never re-reads or skips a file.</p></details></li>
+                <li><details><summary><span>Managed Connectors: Build versus Buy</span><small>20 min</small></summary><p>Connector services such as Fivetran, Airbyte and Stitch replicate common SaaS and database sources with schema drift handling and retries built in, priced by rows or credits. Building in-house wins for unusual sources, very high change volumes or strict control, but then every upstream API change is your maintenance.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-2" aria-labelledby="stage-2-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 2 · 15 topics</span>
+            <h2 id="stage-2-title">Reliable Batch Pipelines, Orchestration and Testing</h2>
+            <p>Makes batch pipelines safe to rerun and to change: idempotent and atomic writes, deterministic logic and late data, orchestration with data intervals, triggers and resource limits, and the testing, CI and infrastructure-as-code practices that let teams ship changes confidently.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">2.1</span>Correctness of Batch Writes<small>4 topics</small></h3>
+              <p class="module-desc">The properties that make reruns harmless: idempotent writes, atomic publication so readers never see partial tables, deterministic logic that reproduces past outputs, and lookback windows for data that arrives late.</p>
+              <ol class="topics">
+                <li><details><summary><span>Idempotent Writes and Deduplication</span><small>30 min</small></summary><p>A pipeline step is idempotent if running it twice yields the same table as running it once. Overwriting a whole partition, or MERGE on a natural key, makes retries safe; blind INSERT appends duplicates on every retry. Deduplication needs a stable key and a deterministic rule for which copy wins.</p></details></li>
+                <li><details><summary><span>Atomic Publishing: Staging Tables and Swaps</span><small>25 min</small></summary><p>Consumers should see either the old table or the new one, never a half-written mix. Building into a staging table and then swapping it in (ALTER TABLE SWAP, CREATE OR REPLACE, repointing a view, or a single table-format commit) makes publication atomic, while DELETE followed by INSERT exposes an empty or partial table.</p></details></li>
+                <li><details><summary><span>Deterministic and Reproducible Transformations</span><small>25 min</small></summary><p>A rerun reproduces yesterday&#x27;s output only if the transformation depends solely on its inputs and data interval. Calls to now() or current_date, ROW_NUMBER without a tiebreaker, random sampling, reads of mutable &#x27;latest&#x27; tables and floating-point aggregation order all make results drift between runs.</p></details></li>
+                <li><details><summary><span>Late-Arriving Data in Batch Pipelines</span><small>25 min</small></summary><p>Events can land after their day&#x27;s partition was processed, from offline mobile clients, delayed partner files or source corrections. Batch pipelines absorb them with lookback windows that reprocess recent partitions, restatement of affected aggregates and a declared cut-off after which published numbers are frozen.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.2</span>Orchestration, Scheduling and Backfills<small>7 topics</small></h3>
+              <p class="module-desc">Running pipelines as dependency graphs: DAG design, the data interval each run owns, safe backfills, retries and alerting, data-aware triggers, asset-centric scheduling, and the pools that stop one workload starving another.</p>
+              <ol class="topics">
+                <li><details><summary><span>Designing Pipeline DAGs</span><small>25 min</small></summary><p>An orchestrator runs tasks as a directed acyclic graph of dependencies. Good DAGs have small, idempotent, single-purpose tasks with explicit inputs and outputs, avoid passing data through the scheduler, and express cross-DAG dependencies through data availability rather than wall-clock timing.</p></details></li>
+                <li><details><summary><span>Schedules, Logical Dates and Data Intervals</span><small>25 min</small></summary><p>A scheduled run processes a data interval, and in Airflow the logical date marks the start of that interval, so the daily run for 1 March executes after 1 March ends. Templating queries on the interval rather than on now() is what makes runs reproducible and backfillable.</p></details></li>
+                <li><details><summary><span>Backfills Without Duplicates or Outages</span><small>30 min</small></summary><p>A backfill reruns a pipeline over historical intervals after a logic fix or new source. It is safe only if each run is idempotent and scoped to its interval, concurrency is limited so sources and warehouses are not overwhelmed, and consumers are shielded from half-rebuilt tables.</p></details></li>
+                <li><details><summary><span>Retries, Timeouts and Pipeline Alerting</span><small>20 min</small></summary><p>Transient failures should retry with backoff, permanent ones should fail fast, and every task needs a timeout so a hung query cannot block the DAG. Alerting should page on missed data deadlines that consumers care about, not on every task failure that a retry will fix.</p></details></li>
+                <li><details><summary><span>Sensors and Event-Driven Triggers</span><small>25 min</small></summary><p>Cron schedules assume upstream data is ready at a fixed time; sensors poll for a condition and event-driven triggers react to a file arrival, table update or message. Polling sensors that occupy worker slots can starve a cluster, so deferrable sensors and data-aware scheduling are preferred.</p></details></li>
+                <li><details><summary><span>Asset-Based Orchestration and Freshness</span><small>25 min</small></summary><p>Task-centric orchestrators schedule steps; asset-centric ones model the tables and files those steps produce, with lineage between them. Declaring assets lets the orchestrator report what is stale, rematerialise only what changed upstream, and enforce a freshness policy per dataset.</p></details></li>
+                <li><details><summary><span>Concurrency, Pools and Priority in Orchestrators</span><small>25 min</small></summary><p>Orchestrators cap parallelism globally, per DAG and per task group, and pools limit how many tasks hit one shared resource such as a source database or API. Priority weights decide what runs first when slots are scarce, so a large backfill does not delay the morning&#x27;s production runs.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.3</span>Testing, CI and Infrastructure as Code<small>4 topics</small></h3>
+              <p class="module-desc">Software delivery practices applied to data: unit tests on hand-built fixtures, isolated environments and state-aware CI, diffing old against new outputs, and declaring platform resources in reviewed code.</p>
+              <ol class="topics">
+                <li><details><summary><span>Unit Testing Transformations</span><small>30 min</small></summary><p>Unit tests run transformation logic on small, hand-written input rows and compare the result with expected output, catching logic errors before they touch real data. Pure functions, injectable input tables and fixtures for nulls, duplicates and boundary timestamps make SQL and PySpark code testable.</p></details></li>
+                <li><details><summary><span>Environments and CI for Data Pipelines</span><small>30 min</small></summary><p>Changes should be built and tested in isolated dev and CI environments before production. Zero-copy clones, per-branch schemas and state-aware builds that run only modified models and their children keep CI fast, and production deploys promote the same tested code rather than re-editing it.</p></details></li>
+                <li><details><summary><span>Data Diffs and Reconciliation</span><small>25 min</small></summary><p>Before replacing a model or migrating a pipeline, compare old and new outputs: row counts, key overlap, per-column value differences and aggregate totals. Checksumming ranges of the key space lets huge tables be compared without moving every row, and reconciliation against source systems proves completeness.</p></details></li>
+                <li><details><summary><span>Infrastructure as Code for Data Platforms</span><small>25 min</small></summary><p>Warehouses, buckets, IAM roles, Kafka topics and orchestrator deployments drift when configured by hand in consoles. Declaring them in Terraform or a similar tool, reviewing plans in pull requests and locking shared state makes environments reproducible and permissions auditable.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-3" aria-labelledby="stage-3-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 3 · 19 topics</span>
+            <h2 id="stage-3-title">Analytical SQL and Data Modelling</h2>
+            <p>Shapes raw data into tables analysts can trust: the SQL patterns analytical work depends on, the main schools of warehouse design, Kimball dimensional modelling with history and many-to-many relationships, and transformation code managed with dbt and a semantic layer.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">3.1</span>Analytical SQL Patterns<small>4 topics</small></h3>
+              <p class="module-desc">The SQL behaviours and idioms behind most analytical queries and many wrong answers: NULL logic, window functions for ranking and running totals, sessionisation, and mergeable approximate aggregates.</p>
+              <ol class="topics">
+                <li><details><summary><span>NULL Semantics and Three-Valued Logic</span><small>20 min</small></summary><p>SQL NULL means unknown, so comparisons with NULL yield UNKNOWN and WHERE drops those rows. NOT IN against a subquery containing a NULL returns nothing, COUNT(col) skips NULLs while COUNT(*) does not, AVG ignores them, and joins on nullable keys silently lose rows; IS DISTINCT FROM and COALESCE make intent explicit.</p></details></li>
+                <li><details><summary><span>Window Functions for Ranking, Deduplication and Running Totals</span><small>30 min</small></summary><p>Window functions compute over rows related to the current row without collapsing them: ROW_NUMBER, RANK and DENSE_RANK order within partitions, LAG and LEAD reach neighbouring rows, and framed SUMs give running totals. The frame clause (ROWS versus RANGE) and tiebreakers decide whether results are correct and deterministic.</p></details></li>
+                <li><details><summary><span>Sessionisation and Gaps-and-Islands</span><small>25 min</small></summary><p>Sessionisation groups events into sessions separated by inactivity: LAG gives the gap to the previous event, a flag marks gaps over a threshold, and a running SUM of flags assigns session ids. The same pattern finds islands of consecutive values, such as login streaks or periods a sensor was offline.</p></details></li>
+                <li><details><summary><span>Approximate Distinct Counts and Sketches</span><small>30 min</small></summary><p>Exact COUNT(DISTINCT) needs memory proportional to the number of distinct values and its results cannot be combined across days. HyperLogLog estimates cardinality in kilobytes with errors under 2%, and its sketches merge, so daily sketches roll up to monthly uniques; t-digest and KLL sketches do the same for percentiles.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.2</span>Warehouse Modelling Approaches<small>4 topics</small></h3>
+              <p class="module-desc">Choosing a modelling philosophy before drawing tables: normalisation against denormalisation, Inmon&#x27;s enterprise warehouse versus Kimball&#x27;s marts, Data Vault for integration and audit, and layered raw-to-curated architectures.</p>
+              <ol class="topics">
+                <li><details><summary><span>Normalisation versus Denormalisation for Analytics</span><small>25 min</small></summary><p>Normalised schemas (3NF) remove redundancy so each fact is stored once, protecting OLTP writes from update anomalies. Analytical models deliberately denormalise into wide dimensions to cut joins and simplify queries, accepting redundancy because pipelines rebuild the data rather than users updating it in place.</p></details></li>
+                <li><details><summary><span>Inmon, Kimball and Warehouse Architectures</span><small>20 min</small></summary><p>Inmon&#x27;s corporate information factory builds a normalised enterprise warehouse first and derives departmental marts from it; Kimball builds conformed dimensional marts incrementally, planned with a bus matrix. The choice trades integration rigour and upfront cost against speed to first value, and most modern stacks blend the two.</p></details></li>
+                <li><details><summary><span>Data Vault: Hubs, Links and Satellites</span><small>30 min</small></summary><p>Data Vault 2.0 models business keys as hubs, relationships as links and descriptive history as satellites, all insert-only with load timestamps and record sources. It absorbs new sources and schema changes without remodelling, but queries need many joins, so dimensional marts are built on top of it.</p></details></li>
+                <li><details><summary><span>Layered Architectures: Raw, Cleaned and Curated</span><small>20 min</small></summary><p>Layered architectures separate raw data as landed (bronze), cleaned and conformed data (silver) and business-level marts (gold). Each layer has its own contract, access rules and rebuild path, so a bug is fixed by replaying from the lowest affected layer instead of patching published tables by hand.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.3</span>Dimensional Modelling Core<small>5 topics</small></h3>
+              <p class="module-desc">Kimball-style star schemas: separating facts from dimensions, declaring grain first, choosing fact table types, keying dimensions with surrogate keys conformed across marts, and the recurring date, role-playing, junk and degenerate patterns.</p>
+              <ol class="topics">
+                <li><details><summary><span>Star Schemas: Facts and Dimensions</span><small>30 min</small></summary><p>A star schema puts numeric measurements of business events in a central fact table keyed by surrogate keys to denormalised dimension tables (customer, product, date) that carry the descriptive attributes used to filter and group. It trades storage redundancy for simple, fast analytical joins.</p></details></li>
+                <li><details><summary><span>Declaring the Grain</span><small>25 min</small></summary><p>The grain states exactly what one fact row represents, such as one order line per day. Declaring it first determines which dimensions and measures are valid; mixing grains in one table causes double counting, and adding a lower-grain dimension silently fans out rows.</p></details></li>
+                <li><details><summary><span>Fact Table Types and Additivity</span><small>25 min</small></summary><p>Transaction facts record events, periodic snapshots record state at regular intervals, and accumulating snapshots track a process through milestones. Measures are additive, semi-additive (balances, which cannot be summed over time) or non-additive (ratios), which decides how they may be aggregated.</p></details></li>
+                <li><details><summary><span>Surrogate Keys, Conformed Dimensions and the Bus Matrix</span><small>25 min</small></summary><p>Surrogate keys are warehouse-generated identifiers that decouple dimensions from source keys, survive key reuse and enable Type 2 history. Conformed dimensions share keys and attribute meanings across fact tables, and a bus matrix maps business processes to the dimensions they share so metrics from different marts can be combined.</p></details></li>
+                <li><details><summary><span>Date, Role-Playing, Junk and Degenerate Dimensions</span><small>20 min</small></summary><p>Some dimension patterns recur: a date dimension carrying fiscal periods and holidays, role-playing dimensions where one date table serves order, ship and due dates, degenerate dimensions such as an invoice number stored on the fact, and junk dimensions that bundle low-cardinality flags.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.4</span>Dimension History and Complex Relationships<small>3 topics</small></h3>
+              <p class="module-desc">Keeping dimensional models correct as the world changes: slowly changing dimension types, facts that arrive before their dimension rows, and bridge tables that relate one fact to many members without double counting.</p>
+              <ol class="topics">
+                <li><details><summary><span>Slowly Changing Dimensions</span><small>35 min</small></summary><p>When a dimension attribute changes, Type 1 overwrites it (history lost), Type 2 adds a new row with valid_from, valid_to and a current flag (history kept, facts join to the version valid at event time), and Type 3 keeps a previous-value column. The choice is a business decision about which reports must restate.</p></details></li>
+                <li><details><summary><span>Late-Arriving Dimensions and Inferred Members</span><small>25 min</small></summary><p>Facts can arrive before the dimension row they reference, such as an order for a customer not yet synced. Pipelines either insert an inferred placeholder member and fill it in when details arrive, or park the fact until the dimension lands; with Type 2 dimensions, facts must also match the version valid at event time.</p></details></li>
+                <li><details><summary><span>Bridge Tables and Many-to-Many Relationships</span><small>25 min</small></summary><p>When one fact relates to many dimension members, such as an account with several holders or a patient with several diagnoses, a bridge table links them with allocation weights. Without weights, joining through the bridge multiplies the fact&#x27;s measures and overstates totals.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.5</span>Transformation in the Warehouse<small>3 topics</small></h3>
+              <p class="module-desc">Turning the model into code: SQL transformations managed as a tested dependency graph, incremental models that process only new data, and a semantic layer so every dashboard computes a metric the same way.</p>
+              <ol class="topics">
+                <li><details><summary><span>SQL Transformation Projects with dbt</span><small>30 min</small></summary><p>dbt treats each model as a SELECT statement, builds a dependency graph from ref() calls, and materialises models as views, tables or incremental tables. Layering into staging, intermediate and mart models, with tests and documentation alongside, brings software engineering practice to SQL.</p></details></li>
+                <li><details><summary><span>Incremental Models and MERGE</span><small>30 min</small></summary><p>Incremental models process only new or changed source rows and MERGE them into the target on a unique key, cutting cost from full rebuilds. Late-arriving rows need a lookback window, and logic changes still require a full refresh, so incremental logic must be designed to be rebuildable.</p></details></li>
+                <li><details><summary><span>Wide Tables, Semantic Layers and Metric Definitions</span><small>25 min</small></summary><p>Analysts need one definition of &#x27;active user&#x27; or &#x27;net revenue&#x27;. A semantic layer defines metrics once over the star schema and generates the SQL for each tool, whereas copying the logic into every dashboard or a sprawl of wide tables lets definitions drift apart.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-4" aria-labelledby="stage-4-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 4 · 18 topics</span>
+            <h2 id="stage-4-title">Storage: Object Stores, Files and Table Formats</h2>
+            <p>Descends to the storage layer analytic engines read: object store semantics and storage classes, columnar files with their encodings, indexes and in-memory counterpart, physical layout, and the lakehouse table formats, maintenance and catalogs that add transactions to object storage.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">4.1</span>Object Storage and Storage Layouts<small>3 topics</small></h3>
+              <p class="module-desc">The substrate under every lake: how object stores differ from filesystems in consistency, rename and request pricing, how storage classes and lifecycle rules shape cost, and why analytic data is laid out by column.</p>
+              <ol class="topics">
+                <li><details><summary><span>Object Storage Semantics and Request Costs</span><small>25 min</small></summary><p>Object stores such as S3, GCS and Azure Blob hold immutable objects under flat keys rather than a filesystem: there is no atomic directory rename, listing is paginated and billed per request, and throughput scales per key prefix. S3 has been strongly consistent for reads after writes since December 2020, but multi-object operations are still not atomic.</p></details></li>
+                <li><details><summary><span>Storage Classes, Lifecycle Rules and Tiering Costs</span><small>20 min</small></summary><p>Cloud storage classes trade per-GB price against retrieval cost and latency, from standard through infrequent access to archive tiers. Lifecycle rules move or delete objects by age, but minimum storage durations, per-object transition fees and retrieval charges can make tiering small or frequently read files more expensive.</p></details></li>
+                <li><details><summary><span>Row versus Columnar Storage</span><small>20 min</small></summary><p>Row formats store each record contiguously, ideal for point reads and writes; columnar formats store each column contiguously, so analytic queries read only referenced columns and compress similar values well. The cost is expensive single-row updates and wide-row reconstruction.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.2</span>Columnar Files, Encodings and Indexes<small>5 topics</small></h3>
+              <p class="module-desc">Inside analytic file formats: Parquet&#x27;s row groups and statistics, compression choices, when ORC or Avro fits better, bloom filters and page indexes for selective lookups, and Arrow as the in-memory columnar format.</p>
+              <ol class="topics">
+                <li><details><summary><span>Parquet Internals: Row Groups, Pages and Statistics</span><small>30 min</small></summary><p>A Parquet file holds row groups, each containing one column chunk per column split into pages, with a footer recording schema and min/max statistics. Dictionary and run-length encoding compress repetitive values, and engines use footer statistics to skip row groups that cannot match a predicate.</p></details></li>
+                <li><details><summary><span>Compression Codecs and Splittability</span><small>20 min</small></summary><p>Snappy and LZ4 favour speed, ZSTD gives better ratios at modest CPU cost, and gzip compresses well but a gzipped CSV cannot be split, so one task must read it serially. Parquet compresses per page, so any codec stays splittable inside it.</p></details></li>
+                <li><details><summary><span>ORC, Avro and Choosing a File Format</span><small>20 min</small></summary><p>ORC is a columnar format with stripes, lightweight indexes and optional bloom filters, strongest in the Hive and Trino ecosystems; Avro container files are row-oriented with an embedded schema, suiting write-heavy landing and streaming. The right format depends on whether the workload appends whole records or scans a few columns.</p></details></li>
+                <li><details><summary><span>Bloom Filters and Page Indexes for Selective Lookups</span><small>25 min</small></summary><p>Min/max statistics cannot skip data for high-cardinality columns such as user_id when values are spread across every file. Bloom filters answer &#x27;definitely not here&#x27; with a tunable false-positive rate, and Parquet page indexes narrow reads to individual pages, making selective lookups cheap without full scans.</p></details></li>
+                <li><details><summary><span>Apache Arrow and Zero-Copy Data Interchange</span><small>20 min</small></summary><p>Arrow defines a standard columnar in-memory layout, so engines and languages exchange data without serialising row by row. Spark-to-pandas transfers, DuckDB querying a pandas DataFrame, and ADBC or Arrow Flight drivers move record batches with little or no copying, removing conversion as the bottleneck.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.3</span>Partitioning and File Layout<small>3 topics</small></h3>
+              <p class="module-desc">Physical layout decides scan cost: choosing partition columns and their cardinality, avoiding the small-files problem, and clustering data within partitions so statistics can skip it.</p>
+              <ol class="topics">
+                <li><details><summary><span>Partitioning Strategy and Pruning</span><small>25 min</small></summary><p>Partitioning stores data in directories by column value (dt=2024-03-01) so queries filtering on that column skip whole partitions. Good partition keys are low cardinality and match common filters; high-cardinality keys such as user_id create millions of tiny partitions.</p></details></li>
+                <li><details><summary><span>The Small-Files Problem and File Sizing</span><small>25 min</small></summary><p>Every file costs a metadata entry, an open request and often a task, so millions of small files make listing, planning and scanning slow regardless of total bytes. Streaming writes and over-partitioning produce them; target files of roughly 128 MB to 1 GB and compact regularly.</p></details></li>
+                <li><details><summary><span>Clustering, Sorting and Z-Ordering</span><small>25 min</small></summary><p>Within partitions, sorting or clustering co-locates similar values so file and row group statistics become selective. Linear sort helps one column; Z-order and Hilbert curves interleave several columns at the cost of weaker skipping on each, and clustering decays as new unsorted data arrives.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.4</span>Lakehouse Table Formats<small>7 topics</small></h3>
+              <p class="module-desc">How Apache Iceberg and Delta Lake turn files in object storage into transactional tables: commit protocols, time travel, schema and partition evolution, row-level updates, routine compaction, write conflicts between jobs, and the catalogs that hold the current metadata pointer.</p>
+              <ol class="topics">
+                <li><details><summary><span>Iceberg and Delta Commits: ACID on Object Storage</span><small>35 min</small></summary><p>Object stores offer no multi-file transactions, so table formats keep metadata that lists a table&#x27;s live files. Iceberg commits by atomically swapping the catalog pointer to a new metadata file; Delta appends numbered JSON commits to _delta_log. Both use optimistic concurrency and retry on conflict.</p></details></li>
+                <li><details><summary><span>Time Travel, Snapshot Expiry and Vacuum</span><small>25 min</small></summary><p>Because commits create new snapshots without deleting old files, readers can query a table as of an earlier version, which helps audits and rollback. Storage grows until old snapshots are expired and unreferenced files are removed, which also ends time travel to those versions.</p></details></li>
+                <li><details><summary><span>Schema and Partition Evolution</span><small>25 min</small></summary><p>Iceberg tracks columns by ID, so columns can be added, renamed or reordered without rewriting files, and a table&#x27;s partition spec can change while old data keeps its old layout. Delta supports schema evolution with column mapping. Type changes and dropped columns still break downstream readers.</p></details></li>
+                <li><details><summary><span>Row-Level Updates: Copy-on-Write and Merge-on-Read</span><small>30 min</small></summary><p>Updating a few rows in immutable files requires either rewriting every affected file (copy-on-write, slower writes, fast reads) or writing delete files and new rows that readers merge at query time (merge-on-read, fast writes, slower reads until compaction). Update frequency decides the mode.</p></details></li>
+                <li><details><summary><span>Compaction and Routine Table Maintenance</span><small>25 min</small></summary><p>Lakehouse tables degrade as streaming appends and merge-on-read deletes pile up small files, delete files and bloated manifests. Scheduled maintenance rewrites data files to target sizes, applies pending deletes, rewrites manifests, expires snapshots and removes orphan files, ideally only in partitions that changed.</p></details></li>
+                <li><details><summary><span>Write Conflicts: Compaction, Updates and Isolation Levels</span><small>25 min</small></summary><p>Optimistic concurrency lets blind appends commit in parallel, but operations that rewrite files conflict when they touch the same files: a compaction and a MERGE on one partition can abort each other repeatedly. Isolation levels such as Serializable versus WriteSerializable and partition-scoped jobs decide which conflicts occur.</p></details></li>
+                <li><details><summary><span>Catalogs and Metastores</span><small>25 min</small></summary><p>A catalog maps table names to their current metadata and enforces permissions, so every engine sees the same table. The Hive Metastore keeps partition lists in a relational database, while Iceberg REST catalogs such as Polaris, Unity Catalog and AWS Glue track metadata pointers, commit atomically and vend scoped storage credentials.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-5" aria-labelledby="stage-5-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 5 · 18 topics</span>
+            <h2 id="stage-5-title">Distributed Processing and Query Engines</h2>
+            <p>Explains how analytic queries execute and why they get slow or expensive: the data-parallel model behind Spark, its optimiser, shuffles, skew and memory, cloud warehouse billing, profiling and optimisation, and vectorised, single-node and federated engines.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">5.1</span>From MapReduce to Spark Plans<small>4 topics</small></h3>
+              <p class="module-desc">How data-parallel jobs are expressed and planned: the map-shuffle-reduce model, Spark&#x27;s lazy jobs, stages and tasks, Catalyst rewrites and pushdown, and the cost of crossing into Python.</p>
+              <ol class="topics">
+                <li><details><summary><span>MapReduce and the Data-Parallel Model</span><small>25 min</small></summary><p>MapReduce splits input across machines, applies a map function to each record, shuffles intermediate pairs by key and reduces each key&#x27;s values, re-executing failed tasks for fault tolerance. Writing every stage to disk made it robust but slow for multi-step pipelines, which Spark addressed with in-memory, lineage-based datasets.</p></details></li>
+                <li><details><summary><span>Spark&#x27;s Execution Model: Jobs, Stages and Tasks</span><small>30 min</small></summary><p>Transformations build a lazy logical plan; an action triggers a job that the optimiser compiles into stages separated by shuffle boundaries, with one task per partition running on executors. Narrow transformations pipeline within a stage; wide ones such as groupBy and join require a shuffle.</p></details></li>
+                <li><details><summary><span>Catalyst, Predicate Pushdown and Column Pruning</span><small>30 min</small></summary><p>Spark&#x27;s Catalyst optimiser rewrites the logical plan before execution: it pushes filters and projections down to the data source, prunes unused columns, folds constants and reorders joins. Reading the physical plan with explain() shows whether a filter reached the Parquet scan or a UDF or cast blocked it.</p></details></li>
+                <li><details><summary><span>Python UDFs, Pandas UDFs and Arrow</span><small>25 min</small></summary><p>A row-at-a-time Python UDF ships every row from the JVM to a Python worker and back through pickle serialisation, and hides its logic from the optimiser. Vectorised pandas UDFs exchange Arrow batches and run much faster, while built-in SQL functions avoid Python entirely.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.2</span>Shuffles, Skew and Cluster Resources<small>5 topics</small></h3>
+              <p class="module-desc">Why Spark jobs slow down or fail at scale: shuffle and join strategies, skewed keys, partition sizing with adaptive execution, executor memory and spill, and running clusters elastically on spot capacity.</p>
+              <ol class="topics">
+                <li><details><summary><span>Shuffles and Join Strategies</span><small>30 min</small></summary><p>A shuffle repartitions data by key across the network and disk and is usually a job&#x27;s most expensive step. Spark broadcasts a small table to every executor to avoid shuffling the large one, otherwise shuffles both sides for a sort-merge join; choosing correctly can change runtime by an order of magnitude.</p></details></li>
+                <li><details><summary><span>Data Skew and Salting</span><small>30 min</small></summary><p>When a few keys hold most rows, the tasks handling them run far longer than the rest, so a stage takes as long as its largest partition. Diagnosis comes from task-duration and shuffle-read distributions; fixes include salting hot keys, isolating them, filtering null keys and adaptive skew-join splitting.</p></details></li>
+                <li><details><summary><span>Partition Sizing and Adaptive Query Execution</span><small>25 min</small></summary><p>Too few shuffle partitions cause spills and out-of-memory errors; too many create scheduling overhead and small output files. Spark&#x27;s default of 200 shuffle partitions suits almost no real workload, so adaptive query execution coalesces partitions and re-plans joins using runtime statistics.</p></details></li>
+                <li><details><summary><span>Executor Memory, Spill and Cluster Sizing</span><small>30 min</small></summary><p>Each Spark executor divides its heap between execution memory (shuffles, joins, sorts) and storage memory (cache), plus overhead for off-heap buffers and Python. A task whose data exceeds execution memory spills to disk, and an undersized overhead gets the container killed, so cores, memory and partition size must be chosen together.</p></details></li>
+                <li><details><summary><span>Autoscaling, Spot Instances and Ephemeral Clusters</span><small>25 min</small></summary><p>Batch clusters can be created per job, autoscaled on pending tasks and run largely on spot or preemptible instances at deep discounts. Preemption loses executors and the shuffle files on them, so stages recompute unless graceful decommissioning migrates blocks or an external shuffle service keeps them.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.3</span>Warehouse Engines, Optimisation and Cost<small>6 topics</small></h3>
+              <p class="module-desc">How cloud warehouses separate storage from compute and bill for scans, how to isolate workloads, read query profiles, precompute with materialised views and caches, and why optimisers depend on accurate statistics.</p>
+              <ol class="topics">
+                <li><details><summary><span>MPP Warehouses and Separated Storage and Compute</span><small>25 min</small></summary><p>Massively parallel processing warehouses distribute scans and joins across nodes. Modern cloud warehouses keep data in object storage and attach independently sized compute clusters, so compute can scale or pause separately from storage, while local caches mitigate remote-storage latency.</p></details></li>
+                <li><details><summary><span>Modelling Query Scan Cost</span><small>25 min</small></summary><p>On-demand warehouses bill by bytes scanned, so cost follows column selection, partition pruning and clustering rather than result size. LIMIT does not reduce bytes scanned in BigQuery, SELECT * reads every column, and a missing partition filter scans the full table history.</p></details></li>
+                <li><details><summary><span>Workload Isolation, Right-Sizing and Cost Attribution</span><small>25 min</small></summary><p>Shared compute lets one heavy job starve dashboards and hides who spends what. Separate warehouses or reservations per workload, auto-suspend, query timeouts, resource monitors and tags for cost attribution keep latency predictable and make teams accountable for their spend.</p></details></li>
+                <li><details><summary><span>Reading Warehouse Query Profiles</span><small>25 min</small></summary><p>A query profile shows the operator tree with time, rows and bytes per step, partitions scanned versus total, spill to local and remote storage, and row explosions in joins. Reading it turns &#x27;the query is slow&#x27; into a specific cause such as missing pruning, a fan-out join or an undersized warehouse spilling.</p></details></li>
+                <li><details><summary><span>Materialised Views, Aggregate Tables and Result Caching</span><small>25 min</small></summary><p>Precomputing expensive aggregates trades storage and refresh cost for faster reads: materialised views refresh incrementally, aggregate tables are rebuilt by pipelines, and result caches return identical recent queries for free. Each option needs an invalidation story for when underlying data changes.</p></details></li>
+                <li><details><summary><span>Cost-Based Optimisation and Table Statistics</span><small>30 min</small></summary><p>Cost-based optimisers estimate row counts from statistics such as table size, distinct values and histograms to choose join order, join algorithm and broadcast decisions. Missing or stale statistics and correlated predicates produce estimates off by orders of magnitude, and errors compound with every join.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.4</span>Vectorised, Single-Node and Federated Engines<small>3 topics</small></h3>
+              <p class="module-desc">Alternatives to the cluster-and-warehouse default: vectorised execution that makes each core faster, in-process engines such as DuckDB and Polars, and federated SQL across many sources with Trino.</p>
+              <ol class="topics">
+                <li><details><summary><span>Vectorised and Columnar Execution Engines</span><small>25 min</small></summary><p>Row-at-a-time interpreters spend most cycles on per-row function calls and branches. Vectorised engines process batches of one column at a time in tight loops that use CPU caches and SIMD instructions, while compiling engines generate code per query; both give large speed-ups on scans and aggregations.</p></details></li>
+                <li><details><summary><span>Single-Node Engines: DuckDB and Polars</span><small>20 min</small></summary><p>Many analytic datasets fit on one machine: in-process engines such as DuckDB and Polars query hundreds of gigabytes of Parquet on a laptop or a single large VM without cluster scheduling, shuffles or network overhead. Distributed engines earn their cost only beyond single-node memory, disk or concurrency limits.</p></details></li>
+                <li><details><summary><span>Federated Query Engines: Trino and Presto</span><small>25 min</small></summary><p>Trino and Presto separate execution from storage, querying lakes, relational databases and other systems through connectors in one SQL statement. Pushing filters and aggregations into each source matters, because cross-source joins pull data over the network into workers that hold it in memory and, by default, restart failed queries from scratch.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-6" aria-labelledby="stage-6-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 6 · 24 topics</span>
+            <h2 id="stage-6-title">Streaming with Kafka, Flink and CDC</h2>
+            <p>Moves from bounded batches to unbounded streams: Kafka&#x27;s replicated log and delivery semantics, event-time processing with windows, watermarks and managed state, operating streams under load, change data capture from databases, and architectures that combine streams with lakehouse tables and real-time serving.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">6.1</span>Kafka Fundamentals<small>7 topics</small></h3>
+              <p class="module-desc">The distributed log at the centre of most streaming platforms: partitions and ordering, replication and acknowledgements, producer batching, consumer groups, offsets, exactly-once semantics, and retention versus compaction.</p>
+              <ol class="topics">
+                <li><details><summary><span>Kafka Topics, Partitions and Ordering</span><small>25 min</small></summary><p>A Kafka topic is a set of append-only partition logs replicated across brokers. Producers choose a partition by hashing the record key, so ordering is guaranteed only within a partition, retention is by time or size, and log compaction keeps the latest value per key.</p></details></li>
+                <li><details><summary><span>Kafka Replication: ISR, acks and min.insync.replicas</span><small>30 min</small></summary><p>Each partition has a leader and followers, and the in-sync replica set (ISR) holds replicas caught up within a time bound. With acks=all a write succeeds once every ISR member has it, while min.insync.replicas sets how small the ISR may shrink before writes are refused, trading availability for durability.</p></details></li>
+                <li><details><summary><span>Producer Batching, Compression and Partitioners</span><small>25 min</small></summary><p>Producers buffer records into per-partition batches, send when batch.size fills or linger.ms expires, and compress whole batches. Bigger batches raise throughput and compression ratio at some latency cost. Keyed records are hashed to a partition for ordering, while records without keys use a sticky partitioner to fill batches.</p></details></li>
+                <li><details><summary><span>Consumer Groups, Lag and Rebalancing</span><small>25 min</small></summary><p>Within a consumer group each partition is assigned to exactly one consumer, so parallelism is capped by partition count. Membership changes trigger rebalances that pause consumption; cooperative incremental rebalancing reduces the pause, and consumer lag measures how far processing trails production.</p></details></li>
+                <li><details><summary><span>Offsets and Delivery Semantics</span><small>25 min</small></summary><p>Consumers record progress by committing offsets. Committing before processing gives at-most-once (crashes lose records); committing after gives at-least-once (crashes reprocess records). Auto-commit on a timer can do either unpredictably, so downstream writes must be idempotent.</p></details></li>
+                <li><details><summary><span>Idempotent Producers and Kafka Transactions</span><small>30 min</small></summary><p>Kafka&#x27;s exactly-once semantics combine idempotent producers (sequence numbers per partition deduplicate retries) with transactions that atomically write output records and consumer offsets, read by read_committed consumers. It covers read-process-write within Kafka, not side effects in external systems.</p></details></li>
+                <li><details><summary><span>Retention, Log Compaction and Tiered Storage</span><small>25 min</small></summary><p>Topics either delete old segments by time or size, or compact them to keep the latest value per key, with null-value tombstones marking deletions. Compacted topics act as changelogs that rebuild a table&#x27;s current state, and tiered storage moves older segments to object storage so retention is not bounded by broker disks.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.2</span>Stream Processing: Time, Windows and State<small>7 topics</small></h3>
+              <p class="module-desc">Computing over unbounded data correctly: event time versus processing time, window types, watermarks and late data, checkpointed state with savepoints and rescaling, end-to-end exactly-once sinks, and streaming joins.</p>
+              <ol class="topics">
+                <li><details><summary><span>Event Time versus Processing Time</span><small>20 min</small></summary><p>Event time is when something happened; processing time is when the system sees it. Network delays, mobile clients reconnecting and backfills make the two diverge, so aggregations keyed on processing time give different answers on every replay while event-time results are reproducible.</p></details></li>
+                <li><details><summary><span>Tumbling, Sliding and Session Windows</span><small>25 min</small></summary><p>Windows bound infinite streams for aggregation: tumbling windows are fixed and non-overlapping, sliding (hopping) windows overlap so each event lands in several windows, and session windows close after a gap of inactivity, so their boundaries depend on the data.</p></details></li>
+                <li><details><summary><span>Watermarks and Late Data</span><small>30 min</small></summary><p>A watermark asserts that no events older than time t are expected, letting event-time windows close and emit results. A tight watermark gives low latency but drops more late events; a loose one waits longer. Allowed lateness and side outputs decide what happens to data arriving after the watermark.</p></details></li>
+                <li><details><summary><span>Stateful Processing and Checkpoints</span><small>35 min</small></summary><p>Windows, joins and deduplication keep state per key, often in RocksDB. Flink snapshots state consistently with checkpoint barriers flowing through the dataflow, an asynchronous variant of the Chandy-Lamport algorithm, and on failure restores the last checkpoint and rewinds Kafka offsets to match.</p></details></li>
+                <li><details><summary><span>State Backends, Savepoints and Rescaling</span><small>30 min</small></summary><p>Stream processors keep state on the heap or in embedded RocksDB, with incremental checkpoints uploading only changed files. Savepoints are user-triggered, portable snapshots used to upgrade code or change parallelism; keyed state is redistributed in key groups, so maximum parallelism must be fixed up front.</p></details></li>
+                <li><details><summary><span>End-to-End Exactly-Once: Transactional and Idempotent Sinks</span><small>30 min</small></summary><p>Exactly-once output needs the sink to cooperate: either writes are idempotent (upsert by key) so replays are harmless, or the sink participates in two-phase commit, with pre-committed writes made visible only when the checkpoint completes. Transactional sinks add latency equal to the checkpoint interval.</p></details></li>
+                <li><details><summary><span>Stream-Stream and Stream-Table Joins</span><small>30 min</small></summary><p>Stream-stream joins must buffer both sides until a match can no longer arrive, so they need time bounds to keep state finite. Stream-table joins enrich events with the current or as-of-event-time version of a slowly changing table, which matters when the table updates after the event.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.3</span>Operating Streaming Pipelines<small>3 topics</small></h3>
+              <p class="module-desc">Keeping streams healthy under real load: sizing partition counts for throughput and ordering, recognising and relieving backpressure, and moving data in and out of Kafka with Connect.</p>
+              <ol class="topics">
+                <li><details><summary><span>Sizing Kafka Partition Counts</span><small>20 min</small></summary><p>Partition count caps consumer parallelism and is derived from target throughput divided by per-partition throughput on the producer and consumer sides. Too many partitions add leader elections, open files and latency, and adding partitions later changes the key-to-partition mapping and breaks per-key ordering.</p></details></li>
+                <li><details><summary><span>Backpressure and Flow Control</span><small>25 min</small></summary><p>When a downstream operator or sink is slower than its input, buffers fill and the pipeline must slow its sources rather than drop data or exhaust memory. Flink propagates backpressure through credit-based flow control, so lag accumulates at the Kafka source, and autoscalers add parallelism based on lag and busy-time metrics.</p></details></li>
+                <li><details><summary><span>Kafka Connect: Source and Sink Connectors</span><small>25 min</small></summary><p>Kafka Connect runs source and sink connectors as distributed tasks that move data between Kafka and external systems, storing offsets, configs and status in internal topics. Single message transforms handle light reshaping, converters control serialisation, and dead-letter queues capture records that fail.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.4</span>Change Data Capture<small>4 topics</small></h3>
+              <p class="module-desc">Streaming the changes of operational databases into analytics: log-based capture, lock-free incremental snapshots and DDL handling, applying change streams to lakehouse tables, and the outbox pattern that avoids dual writes.</p>
+              <ol class="topics">
+                <li><details><summary><span>Log-Based Change Data Capture</span><small>30 min</small></summary><p>Log-based CDC reads the database&#x27;s replication log (MySQL binlog, Postgres WAL via logical decoding) to emit every insert, update and delete in commit order with low source load. It needs an initial snapshot, careful schema-change handling, and monitoring of the replication slot it holds.</p></details></li>
+                <li><details><summary><span>Incremental Snapshots and Schema Changes in CDC</span><small>30 min</small></summary><p>A CDC pipeline must copy existing rows and then stream changes without gaps or stale overwrites. Lock-based full snapshots stall large tables, so watermark-based incremental snapshots interleave chunked reads with the log stream. Schema changes (DDL) must also flow downstream without breaking consumers.</p></details></li>
+                <li><details><summary><span>Applying CDC Streams to Lakehouse Tables</span><small>30 min</small></summary><p>A CDC stream becomes a queryable table by deduplicating each micro-batch to the latest change per key by log sequence number, then MERGE-ing inserts, updates and deletes into the target. Out-of-order batches, missing deletes and file churn from frequent merges are the usual problems.</p></details></li>
+                <li><details><summary><span>The Transactional Outbox and Dual Writes</span><small>25 min</small></summary><p>A service that writes to its database and separately publishes to Kafka can fail between the two, leaving them inconsistent. The outbox pattern writes the event to an outbox table in the same transaction as the business change, and CDC publishes it, giving atomicity without distributed transactions.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.5</span>Streaming Architectures and Real-Time Serving<small>3 topics</small></h3>
+              <p class="module-desc">Putting streams to work end to end: Lambda versus Kappa reprocessing designs, committing streams into lakehouse tables without drowning in small files, and real-time OLAP stores for user-facing analytics.</p>
+              <ol class="topics">
+                <li><details><summary><span>Lambda and Kappa Architectures</span><small>25 min</small></summary><p>Lambda runs a batch layer for accurate recomputation and a speed layer for fresh approximate results, merging them at query time at the cost of two codebases. Kappa keeps one streaming pipeline and reprocesses by replaying retained log history. Unified engines and lakehouse tables have blurred the line between them.</p></details></li>
+                <li><details><summary><span>Streaming Ingestion into Lakehouse Tables</span><small>25 min</small></summary><p>Writing a stream into Iceberg, Delta or Hudi forces a choice of commit interval: frequent commits give fresh data but create many small files, snapshots and commit conflicts, while long intervals delay readers. Checkpoint-aligned commits make the sink exactly-once, and background compaction repairs the layout.</p></details></li>
+                <li><details><summary><span>Real-Time OLAP Stores: Druid, Pinot and ClickHouse</span><small>25 min</small></summary><p>User-facing analytics needs sub-second aggregations over fresh events at high query concurrency, which warehouses handle poorly. Real-time OLAP stores ingest directly from Kafka, index columns, pre-aggregate with rollups or star-tree indexes and serve thousands of queries per second, at the cost of limited joins and upserts.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-7" aria-labelledby="stage-7-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 7 · 10 topics</span>
+            <h2 id="stage-7-title">Data Quality, Observability and Operations</h2>
+            <p>Keeps a growing platform trustworthy day to day: automated checks and learned monitors, producer-owned contracts and schema compatibility, safe publishing, measurable freshness targets, pipeline instrumentation and lineage, and disciplined handling of incidents and migrations.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">7.1</span>Data Quality and Contracts<small>5 topics</small></h3>
+              <p class="module-desc">Catching bad data before consumers do: testing freshness, volume and distributions, anomaly monitors with learned baselines, contracts between producing and consuming teams, schema registry compatibility rules, and write-audit-publish.</p>
+              <ol class="topics">
+                <li><details><summary><span>Data Quality Checks: Freshness, Volume and Distribution</span><small>25 min</small></summary><p>Quality checks assert expectations about tables: freshness, row volume, schema, uniqueness, referential integrity and value distributions. Blocking checks stop bad data from publishing, while monitoring checks alert; thresholds must reflect seasonality or they page on every weekend.</p></details></li>
+                <li><details><summary><span>Data Observability and Anomaly Detection</span><small>25 min</small></summary><p>Hand-written checks cover known failure modes; observability tools learn baselines for freshness, volume, null rates and distributions across all tables and alert on deviations. Seasonality-aware thresholds, lineage-based grouping of alerts and routing to owners decide whether alerts are trusted or muted.</p></details></li>
+                <li><details><summary><span>Data Contracts between Producers and Consumers</span><small>25 min</small></summary><p>A data contract is an explicit, versioned agreement owned by the producing team about a dataset&#x27;s schema, semantics, quality guarantees and freshness. Enforced in the producer&#x27;s CI and at ingestion, it moves breakage from downstream dashboards to the upstream pull request that caused it.</p></details></li>
+                <li><details><summary><span>Schema Registries and Compatibility Modes</span><small>25 min</small></summary><p>A schema registry versions the Avro, Protobuf or JSON schemas of a topic and rejects incompatible changes. BACKWARD compatibility (new readers can read old data) requires upgrading consumers first; FORWARD (old readers can read new data) requires upgrading producers first; FULL requires both.</p></details></li>
+                <li><details><summary><span>Write-Audit-Publish and Quarantine</span><small>25 min</small></summary><p>Write-audit-publish writes new data to a staging location or branch, runs quality checks against it, and atomically publishes only if they pass, so consumers never see bad data. Failed batches are quarantined for inspection rather than silently dropped or published.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.2</span>Reliability Operations<small>5 topics</small></h3>
+              <p class="module-desc">Running data as a reliable service: SLOs and error budgets for freshness, instrumenting runs with metrics, lineage for impact analysis, playbooks and postmortems for data incidents, and validated parallel-run migrations.</p>
+              <ol class="topics">
+                <li><details><summary><span>Data SLAs, SLOs and Freshness Budgets</span><small>25 min</small></summary><p>A data SLO states a measurable target such as &#x27;on 99% of days, orders_daily is complete by 06:00 UTC&#x27;, backed by an indicator computed from pipeline metadata. Error budgets decide when reliability work takes priority, and dependencies compound, so a mart cannot be more reliable than the chain that feeds it.</p></details></li>
+                <li><details><summary><span>Instrumenting Pipelines: Metrics, Logs and Run Metadata</span><small>25 min</small></summary><p>Pipelines need the observability services get: per-run duration, rows in and out, bytes scanned, cost, retries and lag emitted as metrics, structured logs tied to run IDs, and run metadata linked to lineage. Trends across runs reveal creeping slowdowns and cost growth before deadlines are missed.</p></details></li>
+                <li><details><summary><span>Lineage and Data Catalogs</span><small>20 min</small></summary><p>Lineage records which jobs read and wrote which datasets, ideally down to columns, so teams can assess the impact of a change, find the root cause of bad data, and prove where regulated data flows. Catalogs combine lineage with ownership, documentation and discovery.</p></details></li>
+                <li><details><summary><span>Data Incident Response and Postmortems</span><small>30 min</small></summary><p>A data incident follows a playbook: detect, size the blast radius through lineage, tell consumers, stop propagation by pausing downstream jobs, fix and backfill, then verify. Blameless postmortems turn each incident into a new check, contract or design change.</p></details></li>
+                <li><details><summary><span>Migrating Pipelines and Warehouses Safely</span><small>30 min</small></summary><p>Migrations between warehouses, engines or table formats succeed by running old and new systems in parallel, diffing outputs table by table, moving consumers in waves and keeping a rollback path. Dialect differences in NULL handling, time zones, integer division and case sensitivity cause most mismatches.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-8" aria-labelledby="stage-8-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 8 · 11 topics</span>
+            <h2 id="stage-8-title">Governance, Serving and Platform Architecture</h2>
+            <p>Closes the loop from platform to consumers and the organisation: protecting and sharing sensitive data lawfully, serving data back to applications, CRMs, ML models and retrieval systems, and organising and sizing the platform as a whole.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">8.1</span>Security, Privacy and Sharing<small>4 topics</small></h3>
+              <p class="module-desc">Meeting security and legal obligations at platform scale: classifying and masking sensitive data, encryption and secret handling, honouring deletion requests in immutable storage, and sharing live data across organisations safely.</p>
+              <ol class="topics">
+                <li><details><summary><span>Classifying, Masking and Controlling Access to Sensitive Data</span><small>25 min</small></summary><p>Sensitive columns are tagged by classification, then protected with role-based access, column masking policies, row access policies and tokenisation. Unsalted hashing of emails or phone numbers is not anonymisation, because a dictionary of known values reverses it.</p></details></li>
+                <li><details><summary><span>Encryption, Key Management and Pipeline Secrets</span><small>25 min</small></summary><p>Data platforms encrypt at rest with provider-managed or customer-managed keys using envelope encryption, encrypt in transit with TLS, and sometimes add column-level encryption for the most sensitive fields. Pipeline credentials belong in a secrets manager or workload identity, never in DAG code or notebooks.</p></details></li>
+                <li><details><summary><span>Retention and Deletion in Immutable Storage</span><small>30 min</small></summary><p>Regulations such as GDPR&#x27;s right to erasure require deleting a person&#x27;s data from every copy, but lakehouse tables keep old snapshots and files. Deletion pipelines must delete rows, rewrite or compact affected files, expire snapshots, and reach derived tables and backups; crypto-shredding can make this tractable.</p></details></li>
+                <li><details><summary><span>Data Sharing and Clean Rooms</span><small>25 min</small></summary><p>Instead of exporting files, platforms can share live tables across accounts or organisations, granting revocable read access to data in place. Clean rooms go further, letting two parties compute agreed aggregates over joined data without either seeing the other&#x27;s rows.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.2</span>Serving Data to Products and Models<small>4 topics</small></h3>
+              <p class="module-desc">Delivering warehouse outputs where they create value: reverse ETL into operational tools, low-latency serving stores for applications, point-in-time correct feature stores for ML, and embedding pipelines for retrieval.</p>
+              <ol class="topics">
+                <li><details><summary><span>Reverse ETL and Operational Analytics</span><small>25 min</small></summary><p>Reverse ETL syncs modelled warehouse data such as lead scores, customer health or audiences back into operational tools like CRMs, ad platforms and support desks. Syncs must diff against what was last sent, respect destination API limits, map identities and handle failures per record.</p></details></li>
+                <li><details><summary><span>Serving Data to Applications</span><small>25 min</small></summary><p>Applications reading derived data need millisecond lookups at high request rates, which analytic stores are not built for. Pipelines publish results into key-value stores, search indexes or caches, using bulk-loaded immutable snapshots or streamed upserts, with versioned datasets for fast rollback.</p></details></li>
+                <li><details><summary><span>Feature Stores and Point-in-Time Correct Joins</span><small>30 min</small></summary><p>ML training data must use feature values as they were at each label&#x27;s timestamp, or future information leaks into training and the model looks better offline than in production. Feature stores provide point-in-time (as-of) joins for training and an online store sharing the same definitions for low-latency inference.</p></details></li>
+                <li><details><summary><span>Data Pipelines for Embeddings and Retrieval</span><small>25 min</small></summary><p>Retrieval-augmented applications depend on pipelines that extract documents, chunk them, compute embeddings and upsert them into a vector index with metadata and permissions. Change detection, re-embedding after model upgrades, propagating deletions and freshness are data engineering problems, not model problems.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.3</span>Platform Organisation and Design<small>3 topics</small></h3>
+              <p class="module-desc">Seeing the platform as a whole: domain ownership and data products, forecasting capacity and cost, and a capstone design that integrates every earlier decision for one company.</p>
+              <ol class="topics">
+                <li><details><summary><span>Data Mesh, Domain Ownership and Data Products</span><small>25 min</small></summary><p>Data mesh assigns analytical data ownership to the domain teams that produce it, publishing data products with contracts, documentation and SLOs on a self-serve platform under federated governance. It relieves central-team bottlenecks but needs domain teams with data skills and a strong platform.</p></details></li>
+                <li><details><summary><span>Capacity and Cost Forecasting for Data Platforms</span><small>25 min</small></summary><p>Storage, compute and streaming capacity grow with data volume, retention, query demand and the number of teams. Forecasting from per-dataset growth rates, retention policies and query concurrency lets a platform budget, commit to discounted capacity and find the tables or users driving growth.</p></details></li>
+                <li><details><summary><span>Designing an End-to-End Data Platform</span><small>45 min</small></summary><p>Integrating the course means making connected decisions: ingestion per source, storage and table format, batch and streaming paths, modelling layers, orchestration, quality gates, governance and serving, each justified by freshness, scale, cost and team constraints rather than by tool fashion.</p></details></li>
+              </ol>
+            </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" style="border-top:2px solid var(--line)">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand"><img src="../assets/logo.svg" alt="" width="28" height="28"/>Agentic Learning Studio</div>
+      <p style="margin-top:10px">MIT licensed. Local-first. No telemetry.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#install">Install</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/issues" target="_blank" rel="noopener">Report an issue</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Database Management Systems curriculum · Agentic Learning Studio</title>
+<meta name="description" content="Database Management Systems: 132 topics in 8 stages. ER design, SQL, normalisation, storage, indexing, query optimisation, transactions, recovery and distributed data, exam-style."/>
+<link rel="canonical" href="https://alph-a07.github.io/agentic-learning-studio/courses/dbms.html"/>
+<meta name="robots" content="index, follow"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Database Management Systems curriculum · Agentic Learning Studio"/>
+<meta property="og:description" content="Database Management Systems: 132 topics in 8 stages. ER design, SQL, normalisation, storage, indexing, query optimisation, transactions, recovery and distributed data, exam-style."/>
+<meta property="og:url" content="https://alph-a07.github.io/agentic-learning-studio/courses/dbms.html"/>
+<meta property="og:image" content="https://alph-a07.github.io/agentic-learning-studio/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="theme-color" content="#f6f2ea"/>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"/>
+<link rel="alternate icon" href="../favicon.ico" type="image/x-icon"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../styles.css"/>
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search).get('theme');
+    var stored = localStorage.getItem('theme');
+    var dark = p ? p === 'dark' : stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', dark);
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#syllabus">Skip to the curriculum</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Agentic Learning Studio home">
+      <img src="../assets/logo.svg" alt="" width="32" height="32"/>
+      <span>Agentic Learning Studio</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html#how-it-works">How it works</a>
+      <a href="../index.html#features">Features</a>
+      <a href="../courses.html">Courses</a>
+      <a href="../index.html#install">Install</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <button class="icon-btn" type="button" onclick="toggleDarkMode()" aria-label="Switch light or dark theme" title="Theme (contrast)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" onclick="toggleMenu(this)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" data-open="false" onclick="closeMenu()">
+    <a href="../index.html#how-it-works">How it works</a>
+    <a href="../index.html#features">Features</a>
+    <a href="../courses.html">Courses</a>
+    <a href="../index.html#install">Install</a>
+    <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="page-head course-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../courses.html">Courses</a><span aria-hidden="true">/</span><a href="../courses.html?category=cs-fundamentals">CS fundamentals</a></nav>
+      <h1>Database Management Systems</h1>
+      <p class="meta course-meta"><span><b>132</b> topics</span><span>~66 h</span><span>Intermediate</span><span>8 stages</span></p>
+      <p class="lead">ER design, SQL, normalisation, storage, indexing, query optimisation, transactions, recovery and distributed data, exam-style.</p>
+      <div class="cmd course-cmd"><code>als init --starter dbms</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start Database Management Systems">Copy</button></div>
+      <p class="course-note">Run it in an empty folder, then open your coding agent there and type <code>/als-teach</code>. You can reorder, drop or add topics before you start.</p>
+    </div>
+  </section>
+
+  <section class="course-overview">
+    <div class="wrap overview-grid">
+          <div class="overview-block"><h2>Who it is for</h2><p>CS undergraduates taking a DBMS course or preparing for GATE CS and placements, and developers who write SQL but never learned the theory</p></div>
+          <div class="overview-block"><h2>By the end you can</h2><ul><li>Design an ER model from requirements and map it to a minimal set of relations with correct primary and foreign keys</li><li>Write and predict by hand SQL with outer joins, NULLs, correlated subqueries, window functions and recursive CTEs, and call it safely from application code</li><li>Find candidate keys and canonical covers, determine the highest normal form and decompose losslessly into 3NF or BCNF</li><li>Compute disk, B+ tree, hashing, sort and join costs in block transfers and estimate result sizes the way an optimiser does</li><li>Test schedules for conflict and view serializability and recoverability, and trace 2PL, timestamp, optimistic and MVCC protocols and log-based recovery</li><li>Choose isolation levels, indexes, partitioning, NoSQL, distributed-commit and warehouse designs by naming the anomaly or cost each choice accepts</li></ul></div>
+          <div class="overview-block"><h2>Before you start</h2><ul><li>Programming in any language</li><li>Sets, relations and predicate logic from discrete mathematics</li><li>Basic data structures (trees, hashing) and Big-O notation</li></ul></div>
+          <div class="overview-block overview-wide"><h2>Maps to</h2><p>Undergraduate DBMS course end to end. Silberschatz-Korth-Sudarshan, Database System Concepts (7th ed.): Ch. 1-25 plus the online formal relational query languages chapter (relational model, SQL from introductory to advanced, E-R model, relational design, complex data types, application development and security, big data, data analytics, physical storage, storage structures, indexing, query processing and optimisation, transactions, concurrency control, recovery, database architectures, parallel and distributed storage, query processing and transactions, advanced indexing, tuning and benchmarking); only Ch. 26 (blockchain) is left out. Elmasri-Navathe, Fundamentals of Database Systems (7th ed.): Ch. 1-10 and 13-30 (concepts, ER/EER, relational model, SQL, algebra and calculus, ER-to-relational mapping, SQL programming, XML, normalisation, files, hashing and indexing, query processing and optimisation, physical design and tuning, transactions, concurrency, recovery, distributed databases, NoSQL, big data, temporal, spatial and deductive data, information retrieval, data mining, warehousing and security); Ch. 11-12 (PHP, ODMG object databases) are touched only through database APIs and ORMs. Covers the whole GATE CS Databases syllabus (ER model; relational algebra, tuple calculus and SQL; integrity constraints and normal forms; file organisation and indexing with B and B+ trees; transactions and concurrency control), including GATE-style counting drills. Engine internals beyond textbook depth belong to the separate databases-internals course.</p></div>
+    </div>
+  </section>
+
+  <section class="syllabus" id="syllabus">
+    <div class="wrap syllabus-grid">
+      <aside class="stage-nav" aria-label="Stages">
+        <h2>Stages</h2>
+        <ol>
+            <li><a href="#stage-1">Database Systems and Conceptual Design<span>15</span></a></li>
+            <li><a href="#stage-2">The Relational Model and Formal Query Languages<span>11</span></a></li>
+            <li><a href="#stage-3">SQL in Depth<span>21</span></a></li>
+            <li><a href="#stage-4">Relational Database Design and Normalisation<span>15</span></a></li>
+            <li><a href="#stage-5">Storage and Indexing<span>14</span></a></li>
+            <li><a href="#stage-6">Query Processing, Optimisation and Tuning<span>15</span></a></li>
+            <li><a href="#stage-7">Transactions, Concurrency Control and Recovery<span>22</span></a></li>
+            <li><a href="#stage-8">Beyond the Single Relational Server<span>19</span></a></li>
+        </ol>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="toggleTopicDetails(this)" aria-pressed="false">Show what each topic covers</button>
+      </aside>
+      <div class="stages">
+        <section class="stage" id="stage-1" aria-labelledby="stage-1-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 1 · 15 topics</span>
+            <h2 id="stage-1-title">Database Systems and Conceptual Design</h2>
+            <p>Starts from why organisations move off flat files and how data models evolved, then teaches the ER model and the mapping rules that turn an ER diagram into tables, so later tiers have a concrete schema to query and normalise.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">1.1</span>Why a DBMS: Models, Architecture and Data Independence<small>5 topics</small></h3>
+              <p class="module-desc">Contrasts file-processing systems with a DBMS, traces data models from IMS to relational, and introduces the three-level architecture, the engine&#x27;s components and the client-server tiers deployed around it.</p>
+              <ol class="topics">
+                <li><details><summary><span>File Systems vs a DBMS</span><small>20 min</small></summary><p>What goes wrong when each application keeps data in its own files: redundancy and inconsistency, a new program for every new question, integrity rules buried in code, no atomic multi-file updates, unsafe concurrent access and coarse security; and which of these a DBMS fixes by centralising schema, constraints, transactions and access control.</p></details></li>
+                <li><details><summary><span>Data Models: Hierarchical, Network, Relational and Beyond</span><small>20 min</small></summary><p>What a data model fixes (structures, operations, constraints); IMS hierarchical trees and CODASYL network sets navigated record by record through pointers; Codd&#x27;s 1970 proposal of set-at-a-time declarative access; and how document and graph models later reintroduced nesting and pointers for particular access patterns.</p></details></li>
+                <li><details><summary><span>Three-Schema Architecture and Data Independence</span><small>25 min</small></summary><p>The ANSI/SPARC split into external (user views), conceptual (logical schema) and internal (physical storage) levels, the mappings between them, and why physical data independence is easy to achieve while logical data independence is only partial: adding or splitting tables can still break applications.</p></details></li>
+                <li><details><summary><span>DBMS Structure, Catalog and Database Languages</span><small>25 min</small></summary><p>The components a statement passes through (DDL interpreter, DML compiler, query optimiser, execution engine, buffer, transaction and storage managers), the data dictionary that records schemas and constraints, and the split between DDL, DML, DCL and TCL and between procedural and declarative DML.</p></details></li>
+                <li><details><summary><span>Two-Tier and Three-Tier Architectures and Database Roles</span><small>25 min</small></summary><p>Centralised, two-tier client-server and three-tier (browser, application server, database) deployments plus embedded databases; where business logic, credentials and connections live in each; and the people around a database (DBA, designers, application programmers, end users) and what each is responsible for.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.2</span>The Entity-Relationship Model<small>5 topics</small></h3>
+              <p class="module-desc">Builds the vocabulary of ER and EER diagrams: attribute kinds, relationship degree and cardinality, participation, weak entities and class hierarchies, plus translating between Chen, crow&#x27;s foot and UML notation.</p>
+              <ol class="topics">
+                <li><details><summary><span>Entities, Attributes and Key Attributes</span><small>25 min</small></summary><p>Entity types vs entity sets, and the attribute kinds the ER model distinguishes: simple vs composite, single-valued vs multivalued, stored vs derived, and nullable; how a key attribute identifies each entity, and why deciding attribute versus separate entity is the first design choice.</p></details></li>
+                <li><details><summary><span>Relationships, Cardinality Ratios and Participation</span><small>30 min</small></summary><p>Relationship types and their degree (unary, binary, ternary), role names in recursive relationships, cardinality ratios 1:1, 1:N and M:N, total vs partial participation, (min,max) notation, and why a ternary relationship is not generally equivalent to three binary ones.</p></details></li>
+                <li><details><summary><span>Alternative ER Notations: Crow&#x27;s Foot and UML Class Diagrams</span><small>25 min</small></summary><p>The same design drawn in Chen notation, crow&#x27;s foot (Information Engineering) and UML class diagrams: how each shows cardinality, participation, weak entities and inheritance, why Chen ratio labels and (min,max) pairs sit on opposite sides, and how to translate between notations without flipping a cardinality.</p></details></li>
+                <li><details><summary><span>Weak Entity Sets and Identifying Relationships</span><small>20 min</small></summary><p>Why some entities have no key of their own, how a weak entity is identified by its owner&#x27;s key plus a partial key (discriminator) through an identifying relationship with total participation, and when to model a concept as weak versus giving it a surrogate key.</p></details></li>
+                <li><details><summary><span>Specialisation, Generalisation and Aggregation</span><small>30 min</small></summary><p>Top-down specialisation and bottom-up generalisation in the EER model, attribute inheritance, disjoint vs overlapping and total vs partial constraints on a hierarchy, and aggregation for treating a relationship as an entity so it can take part in another relationship.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.3</span>From ER Diagrams to Relations<small>5 topics</small></h3>
+              <p class="module-desc">Settles the design choices an ER diagram leaves open, applies the ER-to-relational mapping algorithm step by step including GATE&#x27;s minimum-table questions, and ends with a full requirements-to-schema case study.</p>
+              <ol class="topics">
+                <li><details><summary><span>ER Design Issues: Reifying Relationships and Placing Attributes</span><small>25 min</small></summary><p>Design choices the ER model leaves open: when a relationship should become an entity of its own (it needs its own identity, history or further relationships), where a relationship attribute may live (on the N side of 1:N, only on the relationship for M:N), and replacing a ternary relationship by an artificial entity with three binary relationships that is truly equivalent.</p></details></li>
+                <li><details><summary><span>Mapping Entities, Weak Entities and Attributes</span><small>30 min</small></summary><p>The mapping steps for strong entities (key becomes primary key, composite attributes flattened), weak entities (owner key plus partial key, ON DELETE CASCADE), multivalued attributes (a separate relation keyed by owner key and value) and derived attributes (normally not stored).</p></details></li>
+                <li><details><summary><span>Mapping Relationships by Cardinality</span><small>30 min</small></summary><p>Where each relationship goes: 1:N as a foreign key on the N side, 1:1 as a foreign key on the total-participation side or a merged table, M:N and n-ary as a separate relation keyed by the participants&#x27; keys, with relationship attributes travelling along; and how these rules give the minimum table count.</p></details></li>
+                <li><details><summary><span>Mapping Specialisation Hierarchies</span><small>25 min</small></summary><p>The Elmasri-Navathe options for a class hierarchy (superclass plus subclass tables, subclass tables only, one table with a type discriminator, one table with Boolean flags for overlap) and their trade-offs in NULLs, joins, enforcing subclass constraints and supporting overlapping or partial specialisation.</p></details></li>
+                <li><details><summary><span>Case Study: From Requirements to a Hospital Schema</span><small>45 min</small></summary><p>Running a full design cycle on a written brief: extracting entity and relationship candidates from nouns and verbs, recording cardinality assumptions, drawing the ER diagram, mapping it to tables, and checking the schema against sample queries and update scenarios before any normalisation.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-2" aria-labelledby="stage-2-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 2 · 11 topics</span>
+            <h2 id="stage-2-title">The Relational Model and Formal Query Languages</h2>
+            <p>Defines relations, keys and integrity constraints precisely, then covers relational algebra, tuple and domain calculus and Datalog, the formal languages SQL is compiled into and that exam questions test directly.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">2.1</span>Relations, Keys and Integrity<small>4 topics</small></h3>
+              <p class="module-desc">Formal definitions of relation, schema and instance, the hierarchy of superkeys, candidate keys and primary keys with exam-style superkey counting, and how foreign keys and referential actions keep related tables consistent.</p>
+              <ol class="topics">
+                <li><details><summary><span>Relations, Tuples, Domains and Schemas</span><small>20 min</small></summary><p>Codd&#x27;s relational model: a relation as a set of tuples over a schema of attributes with atomic domains, why tuple and attribute order carry no meaning, what NULL represents, and the gap between this set-based model and SQL tables, which allow duplicate rows.</p></details></li>
+                <li><details><summary><span>Superkeys, Candidate Keys and Primary Keys</span><small>25 min</small></summary><p>A superkey uniquely identifies tuples, a candidate key is a minimal superkey, the primary key is the candidate the designer picks and the rest are alternate keys; why keys follow from the meaning of the data rather than the current rows, and how natural and surrogate keys trade meaning for stability.</p></details></li>
+                <li><details><summary><span>Counting Superkeys and Candidate Keys</span><small>20 min</small></summary><p>Counting superkeys combinatorially: with n attributes and a single k-attribute candidate key there are 2^(n−k) superkeys; with two candidate keys inclusion–exclusion gives 2^(n−|K1|) + 2^(n−|K2|) − 2^(n−|K1 ∪ K2|); and why every attribute outside all keys doubles the count.</p></details></li>
+                <li><details><summary><span>Integrity Constraints and Referential Actions</span><small>30 min</small></summary><p>Domain, NOT NULL, key, entity integrity (no NULL in a primary key) and referential integrity; what a foreign key guarantees, how ON DELETE/UPDATE CASCADE, SET NULL, SET DEFAULT and RESTRICT respond to a violating change, and why a foreign key may be NULL while a primary key may not.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.2</span>Relational Algebra<small>4 topics</small></h3>
+              <p class="module-desc">The operators σ, π, ρ, set operations and joins composed into query trees, the extended operators for aggregation and bags that SQL depends on, and division for universally quantified questions.</p>
+              <ol class="topics">
+                <li><details><summary><span>Selection, Projection, Rename and Set Operations</span><small>30 min</small></summary><p>The unary operators σ, π and ρ, the set operators ∪, ∩ and − with their union-compatibility requirement, and Cartesian product; why π removes duplicates in the algebra, why ∩ is derivable as r − (r − s), and how operators compose into a query tree.</p></details></li>
+                <li><details><summary><span>Theta, Equi, Natural and Outer Joins</span><small>35 min</small></summary><p>Joins as selection over a Cartesian product: theta join, equijoin, natural join on all common attributes (a Cartesian product when there are none), and left, right and full outer joins that pad unmatched tuples with NULLs; plus the minimum and maximum result sizes of each.</p></details></li>
+                <li><details><summary><span>Extended Algebra: Aggregation, Generalised Projection and Bags</span><small>30 min</small></summary><p>The operators SQL needs that basic algebra lacks: generalised projection with arithmetic, grouping and aggregation (G γ count(x) (r)), duplicate elimination δ, and multiset versions of union, intersection and difference that keep counts the way UNION ALL, INTERSECT ALL and EXCEPT ALL do.</p></details></li>
+                <li><details><summary><span>The Division Operator and &#x27;For All&#x27; Queries</span><small>30 min</small></summary><p>Why r ÷ s answers universally quantified questions such as &#x27;students who took every course in a set&#x27;, its definition from basic operators, π_{R−S}(r) − π_{R−S}((π_{R−S}(r) × s) − r), and why an empty divisor makes every candidate qualify.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.3</span>Relational Calculus and Datalog<small>3 topics</small></h3>
+              <p class="module-desc">Declarative counterparts of the algebra: tuple and domain relational calculus with their safety conditions, and Datalog rules whose recursion reaches queries the algebra cannot express.</p>
+              <ol class="topics">
+                <li><details><summary><span>Tuple Relational Calculus and Safe Expressions</span><small>30 min</small></summary><p>Declarative queries of the form {t | P(t)} with ∃ and ∀ over tuple variables, translating between TRC, relational algebra and SQL, why unsafe expressions such as {t | ¬(t ∈ r)} describe infinite results, and Codd&#x27;s theorem that safe TRC and relational algebra are equally expressive.</p></details></li>
+                <li><details><summary><span>Domain Relational Calculus and Query-By-Example</span><small>25 min</small></summary><p>Queries of the form {&lt;x1, ..., xn&gt; | P(x1, ..., xn)} whose variables range over attribute values rather than tuples, joins expressed by reusing a variable in two positions, safety defined through the values appearing in the formula, and DRC as the theory behind Query-By-Example&#x27;s grid interface.</p></details></li>
+                <li><details><summary><span>Datalog and Recursive Queries</span><small>35 min</small></summary><p>Datalog rules head :- body over stored (EDB) and derived (IDB) relations, why non-recursive Datalog matches relational algebra, why recursion such as ancestor or prerequisite closure adds power the algebra lacks, safety and stratified negation, and naive versus semi-naive fixpoint evaluation.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-3" aria-labelledby="stage-3-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 3 · 21 topics</span>
+            <h2 id="stage-3-title">SQL in Depth</h2>
+            <p>Turns the formal languages into working SQL on a real engine, from DDL, joins and NULL logic through aggregation, recursion and procedural SQL to calling SQL safely from application code and controlling who may run it.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">3.1</span>Core SQL: Definition, Retrieval and Modification<small>6 topics</small></h3>
+              <p class="module-desc">Schema definition with constraints, the logical evaluation order of SELECT, upserts and bulk modification, set operations and pagination, joins and three-valued logic, all run against the university schema.</p>
+              <ol class="topics">
+                <li><details><summary><span>DDL: Tables, Data Types and Declarative Constraints</span><small>30 min</small></summary><p>CREATE, ALTER and DROP TABLE; choosing types (INTEGER, NUMERIC vs FLOAT for money, VARCHAR, DATE and TIMESTAMP); declaring PRIMARY KEY, UNIQUE, NOT NULL, CHECK, DEFAULT and FOREIGN KEY; and how DROP, TRUNCATE and DELETE differ.</p></details></li>
+                <li><details><summary><span>SELECT Semantics and Logical Evaluation Order</span><small>30 min</small></summary><p>The logical order FROM, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, LIMIT; SQL&#x27;s bag semantics and when DISTINCT is needed; why a SELECT alias cannot be used in WHERE; and INSERT, UPDATE and DELETE as set-at-a-time operations.</p></details></li>
+                <li><details><summary><span>INSERT ... SELECT, Upserts and MERGE</span><small>25 min</small></summary><p>Bulk INSERT ... SELECT, UPDATE driven by a subquery or join, the insert-or-update problem and its race under concurrency, PostgreSQL&#x27;s INSERT ... ON CONFLICT DO UPDATE, MySQL&#x27;s ON DUPLICATE KEY UPDATE, the standard MERGE statement, and RETURNING to fetch generated keys without a second query.</p></details></li>
+                <li><details><summary><span>SQL Set Operations, Sorting and Pagination</span><small>25 min</small></summary><p>UNION versus UNION ALL, INTERSECT and EXCEPT with their duplicate rules, ORDER BY with NULLS FIRST/LAST and non-unique sort keys, LIMIT/OFFSET versus FETCH FIRST, and why OFFSET paging slows down and skips or repeats rows under concurrent inserts while keyset (seek) pagination does not.</p></details></li>
+                <li><details><summary><span>Inner, Outer and Self Joins in SQL</span><small>35 min</small></summary><p>JOIN ... ON vs USING vs NATURAL JOIN, LEFT, RIGHT and FULL OUTER JOIN and which rows each preserves, self-joins with table aliases for hierarchies, and the trap where a WHERE predicate on the right-hand table turns a LEFT JOIN back into an inner join.</p></details></li>
+                <li><details><summary><span>NULL Semantics and Three-Valued Logic</span><small>30 min</small></summary><p>NULL as unknown or inapplicable, comparisons that yield UNKNOWN, the AND/OR/NOT truth tables over TRUE, FALSE and UNKNOWN, WHERE keeping only TRUE rows, IS NULL vs = NULL, aggregates ignoring NULLs while COUNT(*) does not, and COALESCE.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.2</span>Aggregation and Subqueries<small>5 topics</small></h3>
+              <p class="module-desc">GROUP BY/HAVING and its ROLLUP, CUBE and GROUPING SETS extensions, nested and correlated subqueries, the EXISTS/IN/NOT IN distinctions, and CTEs with LATERAL joins for readable multi-step queries.</p>
+              <ol class="topics">
+                <li><details><summary><span>Aggregation with GROUP BY and HAVING</span><small>30 min</small></summary><p>How GROUP BY partitions rows, why every non-aggregated SELECT column must be a grouping column, WHERE filtering rows before grouping versus HAVING filtering groups after, COUNT(DISTINCT), and why an aggregate without GROUP BY over an empty table still returns one row.</p></details></li>
+                <li><details><summary><span>ROLLUP, CUBE and GROUPING SETS</span><small>30 min</small></summary><p>GROUPING SETS, ROLLUP and CUBE as shorthand for a union of GROUP BY queries, the n + 1 groupings ROLLUP and 2^n groupings CUBE produce over n columns, NULLs marking super-aggregate rows, and the GROUPING() function that tells a genuine NULL from a subtotal marker.</p></details></li>
+                <li><details><summary><span>Nested and Correlated Subqueries</span><small>35 min</small></summary><p>Scalar, row and table subqueries in WHERE, FROM and SELECT; IN, ANY and ALL semantics (&gt; ALL over an empty set is true); and correlated subqueries that reference the outer row and are logically re-evaluated per outer tuple, versus uncorrelated ones evaluated once.</p></details></li>
+                <li><details><summary><span>EXISTS vs IN and the NOT IN NULL Trap</span><small>30 min</small></summary><p>EXISTS tests whether a correlated subquery returns any row, IN compares against a value list, and both become semi-joins. The asymmetry is in negation: NOT IN returns no rows if the subquery yields a NULL, while NOT EXISTS behaves as expected. Also relational division with double NOT EXISTS.</p></details></li>
+                <li><details><summary><span>Common Table Expressions and LATERAL Joins</span><small>25 min</small></summary><p>WITH clauses that name intermediate results for readability and reuse, whether an engine inlines or materialises a CTE (PostgreSQL before and after version 12), and LATERAL (CROSS APPLY) subqueries that may reference earlier FROM items, which makes top-N-per-group queries direct.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.3</span>Views, Window Functions, Recursion and Procedural SQL<small>5 topics</small></h3>
+              <p class="module-desc">Views and materialised views, window functions for ranking and running totals, recursive CTEs for hierarchies, and triggers, functions and stored procedures that run logic inside the engine.</p>
+              <ol class="topics">
+                <li><details><summary><span>Views, Updatable Views and Materialised Views</span><small>25 min</small></summary><p>Views as stored queries expanded at query time, their role in logical data independence and access control, when a view is updatable (one base table, no aggregates, DISTINCT or GROUP BY), WITH CHECK OPTION, and materialised views that store results and must be refreshed.</p></details></li>
+                <li><details><summary><span>Window Functions</span><small>35 min</small></summary><p>OVER (PARTITION BY ... ORDER BY ...) computes a per-row result across related rows without collapsing them: ROW_NUMBER, RANK and DENSE_RANK and how they treat ties, LAG and LEAD, running totals with frame clauses, and why window results cannot be filtered in the same query&#x27;s WHERE.</p></details></li>
+                <li><details><summary><span>Recursive Queries with WITH RECURSIVE</span><small>30 min</small></summary><p>WITH RECURSIVE as an anchor query unioned with a recursive step evaluated to a fixpoint; using it for org charts, course prerequisites and bills of materials; UNION versus UNION ALL for termination on cyclic data; depth limits and cycle detection; and why aggregates are restricted inside the recursive part.</p></details></li>
+                <li><details><summary><span>Assertions and Triggers</span><small>30 min</small></summary><p>Rules that span rows or tables: SQL assertions (in the standard, rarely implemented), row-level vs statement-level BEFORE and AFTER triggers with OLD and NEW, typical uses such as audit logs and maintaining derived values, and why cascading or recursive triggers make behaviour hard to reason about.</p></details></li>
+                <li><details><summary><span>Stored Procedures, Functions and Procedural SQL</span><small>30 min</small></summary><p>SQL/PSM and its dialects such as PL/pgSQL and T-SQL: user-defined functions returning scalars or tables, procedures with IN and OUT parameters, variables, loops, cursors and exception handlers running inside the engine, and the trade-off between fewer round trips and logic kept outside normal version control and tests.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.4</span>SQL in Applications and Database Security<small>5 topics</small></h3>
+              <p class="module-desc">Privileges and roles, calling SQL through JDBC-style APIs, SQL injection and its fix, ORMs and the N+1 problem, and row-level, mandatory and encryption-based protection that goes beyond GRANT.</p>
+              <ol class="topics">
+                <li><details><summary><span>Authorisation: GRANT, REVOKE and Roles</span><small>25 min</small></summary><p>Privileges on tables, columns and views (SELECT, INSERT, UPDATE, DELETE, REFERENCES), GRANT ... WITH GRANT OPTION, the authorisation graph and cascading REVOKE, roles that bundle privileges, and views that expose only chosen rows or columns to a user.</p></details></li>
+                <li><details><summary><span>Calling SQL from Code: JDBC, ODBC, Cursors and Batching</span><small>30 min</small></summary><p>The impedance mismatch between set-at-a-time SQL and record-at-a-time host languages; embedded SQL versus call-level interfaces (ODBC, JDBC, Python DB-API); connections, statements, result-set cursors and fetch size; prepared statements with bind parameters; batching; and controlling transactions through the autocommit flag.</p></details></li>
+                <li><details><summary><span>SQL Injection and Parameterised Queries</span><small>25 min</small></summary><p>How concatenating user input into SQL lets an attacker change the query&#x27;s structure (tautologies, UNION-based extraction, stacked queries, blind injection), why prepared statements with bound parameters stop it, where they cannot help (table names, ORDER BY columns), and defence in depth through least-privilege accounts.</p></details></li>
+                <li><details><summary><span>ORMs and the N+1 Query Problem</span><small>25 min</small></summary><p>How object-relational mappers map classes to tables and associations to foreign keys, lazy versus eager loading, the N+1 query pattern lazy loading produces, fixing it with joins or batched IN queries, and the cases (reports, bulk updates) where dropping to raw SQL is the better tool.</p></details></li>
+                <li><details><summary><span>Beyond GRANT: Row-Level Security, Mandatory Access and Encryption</span><small>30 min</small></summary><p>Limits of discretionary GRANT-based control; mandatory access control with security labels and Bell-LaPadula&#x27;s no-read-up, no-write-down rules; role-based access control; row-level security policies; inference attacks through statistical queries; and encryption at rest, in transit and per column.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-4" aria-labelledby="stage-4-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 4 · 15 topics</span>
+            <h2 id="stage-4-title">Relational Database Design and Normalisation</h2>
+            <p>Gives the theory for judging a schema: functional dependencies, closures, keys and canonical covers, normal forms from 1NF to 5NF, decomposition algorithms with their guarantees, and design for time-varying data.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">4.1</span>Functional Dependencies<small>4 topics</small></h3>
+              <p class="module-desc">From update anomalies to FDs, Armstrong&#x27;s axioms, attribute closure, systematic candidate-key finding and minimal covers: the calculations underneath every normal-form question.</p>
+              <ol class="topics">
+                <li><details><summary><span>Redundancy, Update Anomalies and Functional Dependencies</span><small>25 min</small></summary><p>How a badly grouped schema causes insertion, deletion and modification anomalies, the definition of a functional dependency X → Y (tuples agreeing on X agree on Y), trivial vs non-trivial FDs, and why FDs come from the meaning of the data rather than from one table instance.</p></details></li>
+                <li><details><summary><span>Armstrong&#x27;s Axioms and Attribute Closure</span><small>35 min</small></summary><p>Reflexivity, augmentation and transitivity as sound and complete rules for deriving FDs, the derived union, decomposition and pseudotransitivity rules, and the attribute-closure algorithm X⁺, which decides whether X → Y follows from F and whether X is a superkey in polynomial time.</p></details></li>
+                <li><details><summary><span>Finding All Candidate Keys</span><small>35 min</small></summary><p>A systematic method: attributes never on a right-hand side belong to every key, attributes only on right-hand sides belong to none, then grow the core with closures; identifying prime attributes; and why the number of candidate keys can be exponential in the number of attributes.</p></details></li>
+                <li><details><summary><span>Canonical Cover and Equivalence of FD Sets</span><small>30 min</small></summary><p>Computing a minimal (canonical) cover: split right-hand sides, remove extraneous left-side attributes by closure, then drop redundant FDs; why the result is not unique; and testing whether two FD sets F and G are equivalent by checking that each is implied by the other.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.2</span>Normal Forms<small>5 topics</small></h3>
+              <p class="module-desc">1NF through 5NF defined precisely, each with the dependency it forbids, the redundancy it removes and the example that separates it from the next form, ending with join dependencies.</p>
+              <ol class="topics">
+                <li><details><summary><span>First and Second Normal Form</span><small>30 min</small></summary><p>1NF as atomic values with no repeating groups, 2NF as no partial dependency of a non-prime attribute on part of a candidate key, why a relation whose candidate keys are all single attributes is automatically in 2NF, and the decomposition that removes a partial dependency.</p></details></li>
+                <li><details><summary><span>Third Normal Form and Transitive Dependencies</span><small>30 min</small></summary><p>3NF stated two ways: no transitive dependency of a non-prime attribute on a key, and Zaniolo&#x27;s test that for every non-trivial X → A either X is a superkey or A is prime; why the prime-attribute clause exists, and what redundancy 3NF still allows.</p></details></li>
+                <li><details><summary><span>Boyce-Codd Normal Form and 3NF vs BCNF</span><small>35 min</small></summary><p>BCNF requires the left side of every non-trivial FD to be a superkey; it differs from 3NF only when overlapping candidate keys make a dependent attribute prime. The trade-off: BCNF removes that redundancy but may be unreachable without losing a dependency.</p></details></li>
+                <li><details><summary><span>Multivalued Dependencies and 4NF</span><small>30 min</small></summary><p>A multivalued dependency X ↠ Y says the set of Y values for an X is independent of the other attributes; why two independent multivalued facts in one relation force a cross product of rows, how 4NF removes non-trivial MVDs whose left side is not a superkey, and a brief look at join dependencies and 5NF.</p></details></li>
+                <li><details><summary><span>Join Dependencies and Fifth Normal Form</span><small>30 min</small></summary><p>A join dependency *(R1, ..., Rn) holds when R always equals the join of its projections; how a cyclic agent–company–product rule creates a JD that no MVD implies; 5NF (project-join normal form) as every JD being implied by candidate keys; and why 5NF violations are rare and hard to spot.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.3</span>Decomposition and Design Practice<small>6 topics</small></h3>
+              <p class="module-desc">Tests for lossless joins and dependency preservation, projecting FDs onto fragments, the 3NF synthesis and BCNF algorithms, a spreadsheet-to-BCNF case study, and modelling temporal data.</p>
+              <ol class="topics">
+                <li><details><summary><span>Lossless-Join Decomposition</span><small>30 min</small></summary><p>Why a decomposition must let the natural join reproduce exactly the original relation, the binary test (R1 ∩ R2 → R1 or R1 ∩ R2 → R2 must follow from F), spurious tuples when it fails, and the tableau (chase) method for decompositions into more than two relations.</p></details></li>
+                <li><details><summary><span>Dependency-Preserving Decomposition</span><small>30 min</small></summary><p>A decomposition preserves dependencies when the FDs enforceable inside individual fragments together imply all of F, so constraints can be checked without joins; testing it with projected closures, and why losslessness and dependency preservation are independent properties.</p></details></li>
+                <li><details><summary><span>Projecting Dependencies onto Decomposed Relations</span><small>30 min</small></summary><p>Computing the FDs that hold on a fragment Ri: take the closure of each subset X of Ri under F and keep X → (X⁺ ∩ Ri); why copying only the original FDs that fit inside Ri misses implied ones; and using the projection to test each fragment&#x27;s normal form and to check dependency preservation.</p></details></li>
+                <li><details><summary><span>3NF Synthesis, BCNF Decomposition and Denormalisation</span><small>35 min</small></summary><p>The 3NF synthesis algorithm (one relation per canonical-cover FD plus a key relation if needed), which is always lossless and dependency preserving; the BCNF decomposition algorithm, always lossless but not always preserving; and when deliberate denormalisation for read performance is worth the anomalies.</p></details></li>
+                <li><details><summary><span>Case Study: Normalising a Spreadsheet to BCNF</span><small>45 min</small></summary><p>The full design-theory workflow on a messy flat file: eliciting FDs from business rules, finding keys, determining the normal form, choosing 3NF synthesis or BCNF decomposition, verifying lossless join and dependency preservation, and deciding which redundancy to keep for reporting.</p></details></li>
+                <li><details><summary><span>Modelling Temporal Data: Valid Time and History Tables</span><small>30 min</small></summary><p>Why time-varying facts (a salary that changes, a course&#x27;s instructor per term) break keys and FDs that hold only at an instant; valid-from/valid-to periods; valid time versus transaction time; temporal keys that forbid overlapping periods; and SQL:2011 system-versioned tables.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-5" aria-labelledby="stage-5-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 5 · 14 topics</span>
+            <h2 id="stage-5-title">Storage and Indexing</h2>
+            <p>Moves below the logical schema to devices, pages and indexes: how disks, SSDs and RAID store blocks, how the buffer manager caches them, and how ordered, hashed, bitmap and log-structured indexes find records.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">5.1</span>Storage Devices, Files and Buffers<small>5 topics</small></h3>
+              <p class="module-desc">Disk and SSD access costs, RAID levels, packing records into blocks and file organisations, the buffer manager&#x27;s replacement policy, and the row-versus-column layout choice that separates OLTP and analytics engines.</p>
+              <ol class="topics">
+                <li><details><summary><span>Storage Media: Disks, SSDs and Access Time</span><small>30 min</small></summary><p>The hierarchy from registers to tape with cost and latency per level; disk access time as seek + rotational latency + transfer; why random I/O is orders of magnitude slower than sequential; how flash SSDs remove seeks but add erase-before-write, page and erase-block granularity and wear; and why DBMS cost models count block transfers and seeks.</p></details></li>
+                <li><details><summary><span>RAID Levels and Reliability</span><small>25 min</small></summary><p>Striping for parallel throughput and mirroring or parity for reliability; RAID 0, 1, 5, 6 and 10 compared on usable capacity, read and write performance and failures tolerated; the small-write penalty of parity RAID (four I/Os per update in RAID 5); and why long rebuild windows raise the risk of data loss.</p></details></li>
+                <li><details><summary><span>Records, Blocks and File Organisation</span><small>25 min</small></summary><p>How fixed- and variable-length records are packed into disk blocks (slotted pages), blocking factor bfr = ⌊B/R⌋ and spanned vs unspanned records, and the cost of search, insert and delete in heap, sorted and hashed files measured in block accesses.</p></details></li>
+                <li><details><summary><span>Buffer Manager: Pinning, Dirty Pages and Replacement</span><small>30 min</small></summary><p>The buffer pool caching disk blocks in memory frames; pin counts and dirty bits; why LRU suits general caching but fails on repeated scans of a relation larger than the pool (sequential flooding); clock and MRU as alternatives; and why a DBMS manages its own buffer instead of trusting the OS page cache.</p></details></li>
+                <li><details><summary><span>Row Stores, Column Stores and Compression</span><small>30 min</small></summary><p>Row (n-ary) layout versus one file per column; why analytic queries touching 3 of 100 columns read far less from a column store; run-length, dictionary and bit-packing compression that works best on a single column&#x27;s values; vectorised execution; and why single-row lookups and updates favour row stores.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.2</span>Ordered Indexes and B+ Trees<small>5 topics</small></h3>
+              <p class="module-desc">Primary, clustering and secondary indexes, B-tree and B+ tree structure, order, splits and merges, composite and covering indexes, and B+ tree file organisation with bulk loading, all with block-access arithmetic.</p>
+              <ol class="topics">
+                <li><details><summary><span>Primary, Clustering and Secondary Indexes</span><small>35 min</small></summary><p>Primary indexes on the ordering key (sparse), clustering indexes on a non-key ordering field, secondary indexes on any other field (dense, with an indirection level for duplicates), why a file has at most one primary or clustering index, and how multilevel indexes cut search to about log base fan-out of the index size.</p></details></li>
+                <li><details><summary><span>B-Trees and B+ Trees: Structure, Order and Height</span><small>35 min</small></summary><p>Balanced multiway search trees with one node per block: B-trees keep record pointers in every node, B+ trees keep them only in leaves, which are linked for range scans; computing the order from block, key and pointer sizes, the half-full occupancy rule, and why height stays small for millions of keys.</p></details></li>
+                <li><details><summary><span>B+ Tree Insertion, Splits and Deletion</span><small>40 min</small></summary><p>Insertion that descends to a leaf and splits it when full, copying the middle key up, versus internal-node splits that move the key up; root splits as the only way height grows; and deletion with redistribution from a sibling or merging on underflow.</p></details></li>
+                <li><details><summary><span>Composite, Covering and Partial Indexes</span><small>30 min</small></summary><p>Multi-attribute indexes on (A, B) sorted lexicographically and the leftmost-prefix rule that decides which predicates can seek on them, index-only scans when the index covers every referenced column (INCLUDE columns), partial indexes on a subset of rows, and expression indexes such as on lower(email).</p></details></li>
+                <li><details><summary><span>B+ Tree Files, Non-Unique Keys and Bulk Loading</span><small>30 min</small></summary><p>B+ tree file organisation storing whole records in the leaves; handling duplicate search keys by appending a record identifier; secondary indexes that point by primary key instead of physical address; and bottom-up bulk loading of sorted input that fills leaves to a chosen factor in one pass.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.3</span>Hashing and Specialised Indexes<small>4 topics</small></h3>
+              <p class="module-desc">Static, extendible and linear hashing for equality lookups, bitmap indexes for low-cardinality analytic predicates, and LSM trees with Bloom filters for write-heavy workloads.</p>
+              <ol class="topics">
+                <li><details><summary><span>Static and Extendible Hashing</span><small>40 min</small></summary><p>Static hashing with a fixed bucket count, overflow chains and degradation as data grows; extendible hashing with a directory of 2^d pointers, global and local depth, splitting only the overflowing bucket and doubling the directory only when its local depth equals the global depth; and why hash indexes cannot answer range queries.</p></details></li>
+                <li><details><summary><span>Linear Hashing</span><small>35 min</small></summary><p>Growing a hash file one bucket at a time without a directory: a split pointer advances through buckets in order, each split rehashes one bucket with h_{i+1}(k) = k mod 2^(i+1)·N, lookups choose h_i or h_{i+1} by comparing the bucket number with the pointer, and splits are triggered by load factor rather than by the bucket that overflowed.</p></details></li>
+                <li><details><summary><span>Bitmap Indexes</span><small>30 min</small></summary><p>One bit vector per distinct value with a bit per row; answering conjunctions and disjunctions by bitwise AND and OR and counts by popcount; index size versus column cardinality; run-length compression (WAH, Roaring); why bitmaps suit read-mostly low-cardinality columns; and bitmaps built on the fly from B+ tree scans.</p></details></li>
+                <li><details><summary><span>Log-Structured Merge Trees and Bloom Filters</span><small>35 min</small></summary><p>Write-optimised indexing that buffers inserts in an in-memory memtable, flushes sorted immutable runs (SSTables) and merges them by compaction; why writes become sequential while a read may probe several runs; and per-run Bloom filters that skip runs lacking the key at a tunable false-positive rate.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-6" aria-labelledby="stage-6-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 6 · 15 topics</span>
+            <h2 id="stage-6-title">Query Processing, Optimisation and Tuning</h2>
+            <p>Explains how the engine evaluates and optimises a query in block transfers, from sorting and join algorithms through cost estimation and rewrites to the workload-driven physical design and capacity checks a DBA performs.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">6.1</span>Evaluating Relational Operators<small>6 topics</small></h3>
+              <p class="module-desc">Cost models, selection and sorting algorithms, the four join algorithms with their block-transfer formulas, sort- and hash-based aggregation, and pipelined versus materialised evaluation of a query tree.</p>
+              <ol class="topics">
+                <li><details><summary><span>Query Cost Model and Selection Algorithms</span><small>30 min</small></summary><p>The parse, optimise, evaluate pipeline; cost measured in block transfers and seeks; selection algorithms (linear scan, binary search, primary-index equality, secondary-index equality and range, conjunctive selection by intersecting record-pointer sets) with their costs; and why a secondary index can lose to a full scan.</p></details></li>
+                <li><details><summary><span>External Merge Sort</span><small>30 min</small></summary><p>Sorting data larger than memory with M buffer blocks: create ⌈b/M⌉ sorted runs, then merge M − 1 runs at a time; the pass count ⌈log_{M−1}(b/M)⌉ and the resulting block-transfer cost, and why sorting underlies ORDER BY, GROUP BY, DISTINCT and sort-merge join.</p></details></li>
+                <li><details><summary><span>Nested-Loop and Block Nested-Loop Joins</span><small>30 min</small></summary><p>The tuple nested-loop join with worst-case cost n_r·b_s + b_r block transfers, block nested-loop reading the inner relation once per outer block (b_r·b_s + b_r) or once per M − 2 outer blocks, and why the smaller relation should usually be the outer one.</p></details></li>
+                <li><details><summary><span>Index Nested-Loop, Sort-Merge and Hash Joins</span><small>35 min</small></summary><p>Index nested-loop join (b_r + n_r·c, with c the cost of one index lookup), sort-merge join (b_r + b_s once both inputs are sorted, equijoins only), and hash join (partition both inputs on the join key, then build and probe, about 3(b_r + b_s) without recursive partitioning); which conditions and memory each needs.</p></details></li>
+                <li><details><summary><span>Duplicate Elimination, Aggregation and Set-Operation Algorithms</span><small>30 min</small></summary><p>Implementing DISTINCT, GROUP BY and set operations by sorting (duplicates become adjacent) or by hashing (partition, then an in-memory table per partition); computing aggregates incrementally from partial state such as (sum, count) for AVG; and the block-transfer costs, which mirror external sort and hash join.</p></details></li>
+                <li><details><summary><span>Pipelining, Materialisation and the Iterator Model</span><small>25 min</small></summary><p>Evaluating a query tree by writing each intermediate result to disk versus streaming tuples between operators; the open-next-close (Volcano) iterator interface; demand-driven versus producer-driven pipelines; blocking operators such as sort and hash build; and the I/O saved by not materialising.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.2</span>Query Optimisation<small>5 topics</small></h3>
+              <p class="module-desc">Equivalence rules, result-size estimation from catalog statistics, cost-based join ordering read through EXPLAIN, decorrelation of nested subqueries, and maintaining and matching materialised views.</p>
+              <ol class="topics">
+                <li><details><summary><span>Equivalence Rules and Heuristic Optimisation</span><small>30 min</small></summary><p>The relational algebra equivalences an optimiser relies on (cascading and commuting σ, pushing σ and π below joins, join commutativity and associativity, turning σ over × into a join) and the heuristic plan: select early, project early, do the most restrictive joins first and avoid Cartesian products.</p></details></li>
+                <li><details><summary><span>Estimating Result Sizes: Selectivity and Histograms</span><small>30 min</small></summary><p>Catalog statistics n_r, b_r and V(A, r); size estimates for σ_{A=v} (n_r / V(A, r)), range predicates, conjunctions under the independence assumption and joins (n_r · n_s / max(V(A, r), V(A, s))); equi-width versus equi-depth histograms; and how correlated columns break these formulas.</p></details></li>
+                <li><details><summary><span>Cost-Based Join Ordering and Reading EXPLAIN</span><small>40 min</small></summary><p>Why join orders explode ((2(n−1))!/(n−1)! for n relations), System R dynamic programming over left-deep trees, cardinality estimation from statistics and histograms, and reading an EXPLAIN plan: node types, estimated vs actual rows, and spotting the misestimate behind a bad plan.</p></details></li>
+                <li><details><summary><span>Optimising Nested Subqueries: Decorrelation and Semi-Joins</span><small>30 min</small></summary><p>Why naive evaluation reruns a correlated subquery for every outer row; rewriting EXISTS and IN into semi-joins and NOT EXISTS into anti-joins; decorrelating a scalar aggregate subquery into a join with a grouped derived table; and why NOT IN&#x27;s NULL semantics block the anti-join rewrite.</p></details></li>
+                <li><details><summary><span>Materialised View Maintenance and Query Rewriting</span><small>30 min</small></summary><p>Keeping a materialised view current by full recomputation versus incremental maintenance from deltas (inserted and deleted tuples pushed through joins, counts kept for aggregates); immediate versus deferred refresh; and optimisers answering a query from a matching view instead of the base tables.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.3</span>Physical Design, Tuning and Benchmarking<small>4 topics</small></h3>
+              <p class="module-desc">Choosing indexes and structures from a measured workload, partitioning large tables, sizing connection pools with Little&#x27;s Law, and reading benchmark results without being misled.</p>
+              <ol class="topics">
+                <li><details><summary><span>Physical Design and Tuning from a Workload</span><small>35 min</small></summary><p>Turning a workload (query mix, frequencies, update rates) into physical choices: indexes and clustering, precomputed or denormalised tables, and settings such as buffer size; using slow-query logs and statement statistics to find the queries that matter; and why every index taxes writes.</p></details></li>
+                <li><details><summary><span>Table Partitioning Within One Server</span><small>30 min</small></summary><p>Range, list and hash partitioning of one logical table into child tables on a single server, partition pruning at plan and execution time, local versus global indexes, why dropping an old monthly partition beats DELETE for retention, and why unique constraints across partitions become hard.</p></details></li>
+                <li><details><summary><span>Connection Pools and Throughput: Little&#x27;s Law</span><small>25 min</small></summary><p>Little&#x27;s Law L = λW applied to a database: concurrent transactions equal throughput times latency; why every connection costs memory and scheduling; sizing a pool from core count and query latency; and how lock waits raise W, inflate concurrency and spiral into timeouts.</p></details></li>
+                <li><details><summary><span>Benchmarks: TPC-C, TPC-H and Measuring Fairly</span><small>25 min</small></summary><p>What OLTP and decision-support benchmarks model (TPC-C&#x27;s order-entry transactions measured in tpmC, TPC-H&#x27;s 22 ad hoc queries at a scale factor), price-performance metrics, and benchmarking pitfalls: warm versus cold caches, unrealistic data distributions and vendors tuning specifically for the benchmark.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-7" aria-labelledby="stage-7-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 7 · 22 topics</span>
+            <h2 id="stage-7-title">Transactions, Concurrency Control and Recovery</h2>
+            <p>Covers how a DBMS keeps data correct under concurrent access and crashes, from SQL transaction control and serializability theory through locking, timestamps, validation and MVCC to logging, ARIES and backups.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">7.1</span>Transactions and Schedules<small>6 topics</small></h3>
+              <p class="module-desc">ACID properties, transaction states and SQL transaction control, then the schedule theory exams test: conflict and view serializability, counting schedules and serial orders, and the recoverable, cascadeless and strict hierarchy.</p>
+              <ol class="topics">
+                <li><details><summary><span>Transactions, ACID and Transaction States</span><small>25 min</small></summary><p>A transaction as a unit of work made of read(X) and write(X) ending in commit or abort; what each ACID property means and which component provides it (recovery manager for atomicity and durability, concurrency control for isolation, constraints plus the programmer for consistency); and the active, partially committed, failed, aborted and committed states.</p></details></li>
+                <li><details><summary><span>Transactions in SQL: COMMIT, ROLLBACK, Savepoints and Autocommit</span><small>25 min</small></summary><p>BEGIN, COMMIT and ROLLBACK; autocommit making each statement its own transaction; savepoints for partial rollback; how an error aborts the whole transaction in PostgreSQL but only the statement in MySQL; implicit commits caused by DDL in some engines; and SET TRANSACTION for isolation level and read-only mode.</p></details></li>
+                <li><details><summary><span>Schedules, Conflict Serializability and Precedence Graphs</span><small>35 min</small></summary><p>Serial vs interleaved schedules, conflicting operations (same item, different transactions, at least one write), conflict equivalence by swapping adjacent non-conflicting operations, and the precedence-graph test: conflict serializable iff the graph is acyclic, with a topological sort giving the serial order.</p></details></li>
+                <li><details><summary><span>Counting Schedules and Equivalent Serial Orders</span><small>25 min</small></summary><p>The number of interleavings of transactions with n1, n2, ... operations, (n1 + n2 + ...)! / (n1! · n2! · ...); the k! serial schedules of k transactions; the serial orders a conflict-serializable schedule is equivalent to (topological sorts of its precedence graph); and counting schedules conflict-equivalent to a given one.</p></details></li>
+                <li><details><summary><span>View Serializability and Blind Writes</span><small>30 min</small></summary><p>View equivalence (same initial reads, same reads-from pairs, same final writes), why every conflict-serializable schedule is view serializable but not conversely, how blind writes create view-serializable schedules with cyclic precedence graphs, and why testing view serializability is NP-complete.</p></details></li>
+                <li><details><summary><span>Recoverable, Cascadeless and Strict Schedules</span><small>30 min</small></summary><p>Recoverability (a transaction commits only after every transaction it read from commits), cascading rollback when a reader of uncommitted data must also abort, cascadeless schedules that read only committed data, strict schedules that also forbid overwriting uncommitted writes, and how they nest: strict ⊂ cascadeless ⊂ recoverable.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.2</span>Lock-Based Concurrency Control<small>5 topics</small></h3>
+              <p class="module-desc">Two-phase locking and its strict variants, deadlock prevention and detection, multiple-granularity intention locks, phantoms with index and predicate locking, and the non-two-phase tree protocol.</p>
+              <ol class="topics">
+                <li><details><summary><span>Two-Phase Locking and Its Variants</span><small>35 min</small></summary><p>Shared and exclusive locks with the compatibility matrix, basic 2PL (a growing then a shrinking phase) guaranteeing conflict serializability, strict 2PL holding exclusive locks until commit for cascadeless recovery, rigorous 2PL holding all locks, lock upgrades, and why 2PL does not prevent deadlock.</p></details></li>
+                <li><details><summary><span>Deadlock Prevention, Detection and Recovery</span><small>30 min</small></summary><p>Deadlock under locking, prevention with timestamps (wait-die: an older requester waits, a younger one aborts; wound-wait: an older requester preempts the holder, a younger one waits), timeouts, detection with a wait-for graph and victim selection, and starvation when the same victim is chosen repeatedly.</p></details></li>
+                <li><details><summary><span>Multiple-Granularity Locking and Intention Locks</span><small>30 min</small></summary><p>Locking at database, table, page and row levels arranged as a tree; intention locks IS, IX and SIX that announce finer locks below; the compatibility matrix among IS, IX, S, SIX and X; acquiring top-down and releasing bottom-up; and lock escalation when a transaction holds too many row locks.</p></details></li>
+                <li><details><summary><span>Phantoms, Predicate Locks and Index Locking</span><small>30 min</small></summary><p>Why locking existing rows cannot stop another transaction inserting a new row that satisfies a query&#x27;s predicate (a phantom), predicate locking as the theoretical fix, index locking with next-key or gap locks as the practical one, and their cost in blocked inserts.</p></details></li>
+                <li><details><summary><span>Graph-Based Locking: The Tree Protocol</span><small>25 min</small></summary><p>Non-two-phase locking over a tree of data items using exclusive locks: the first lock may be on any node, later locks only on children of nodes currently held, and a released item may not be relocked; why this ensures conflict serializability and freedom from deadlock but not recoverability.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.3</span>Timestamps, Optimism, MVCC and Isolation Levels<small>5 topics</small></h3>
+              <p class="module-desc">Timestamp ordering with the Thomas write rule, validation-based optimistic control, MVCC and snapshot isolation, the SQL isolation levels engines actually ship, and application-level defences against lost updates.</p>
+              <ol class="topics">
+                <li><details><summary><span>Timestamp Ordering and the Thomas Write Rule</span><small>30 min</small></summary><p>Basic timestamp ordering with R-TS(Q) and W-TS(Q): a read is rejected if a younger transaction already wrote Q, a write if a younger one already read or wrote Q, and the rejected transaction restarts with a new timestamp; the Thomas write rule ignores obsolete writes and so admits some non-conflict-serializable schedules.</p></details></li>
+                <li><details><summary><span>Validation-Based (Optimistic) Concurrency Control</span><small>30 min</small></summary><p>Running transactions in read, validation and write phases with recorded read and write sets; the validation test that for TS(Ti) &lt; TS(Tj) requires Ti to finish before Tj starts, or Ti&#x27;s writes to miss Tj&#x27;s reads with Ti finishing before Tj validates; and why it wins when conflicts are rare and wastes work when they are common.</p></details></li>
+                <li><details><summary><span>MVCC and Snapshot Isolation</span><small>35 min</small></summary><p>Multiversion concurrency control keeps old row versions so readers see a consistent snapshot without blocking writers; snapshot isolation&#x27;s first-committer-wins rule for write-write conflicts; why SI still permits write skew; and the garbage-collection cost of old versions.</p></details></li>
+                <li><details><summary><span>SQL Isolation Levels and Read Anomalies</span><small>35 min</small></summary><p>The ANSI levels READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ and SERIALIZABLE defined by the anomalies they forbid (dirty read, non-repeatable read, phantom), what real engines actually provide at each level, and how to pick a level for a given workload.</p></details></li>
+                <li><details><summary><span>Lost Updates in Applications: Version Columns and Retries</span><small>25 min</small></summary><p>The read-modify-write lost update spread across separate web requests, where database isolation cannot help; optimistic locking with a version column checked by UPDATE ... WHERE version = ?; atomic in-place updates such as SET stock = stock − 1; and retrying on serialization failures (SQLSTATE 40001) and deadlocks with backoff.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.4</span>Recovery and Durability<small>6 topics</small></h3>
+              <p class="module-desc">Log-based recovery under write-ahead logging, shadow paging, the fsync cost of commit and group commit, checkpoints, the ARIES algorithm, and backups with point-in-time recovery and remote standby sites.</p>
+              <ol class="topics">
+                <li><details><summary><span>Log-Based Recovery, WAL and Undo/Redo</span><small>35 min</small></summary><p>Failure classes (transaction, system crash, media), update log records &lt;T, X, old, new&gt;, the write-ahead logging rule (log record before data page, commit record forced before acknowledging), deferred modification (redo only) vs immediate modification (undo and redo), and the steal/no-force buffer policy that needs both.</p></details></li>
+                <li><details><summary><span>Shadow Paging and Copy-on-Write Commit</span><small>25 min</small></summary><p>Recovery without a log by copy-on-write: updates go to fresh copies of pages listed in a new page table, the shadow table still points to the old pages, and commit is one atomic write of the root pointer; why abort and crash recovery become trivial, and why fragmentation, garbage collection and costly commits limited its use.</p></details></li>
+                <li><details><summary><span>Commit Latency, fsync and Group Commit</span><small>25 min</small></summary><p>Durability requires the commit record on stable storage before the client is told, so every commit waits for a log flush; how this caps commits per second at the device&#x27;s flush rate; group commit batching many transactions&#x27; log records into one flush; and the durability trade-off of asynchronous commit.</p></details></li>
+                <li><details><summary><span>Checkpoints and Restart Recovery</span><small>30 min</small></summary><p>Why recovery without checkpoints would scan the whole log, what a checkpoint does (flush log and dirty pages, write &lt;checkpoint L&gt; listing active transactions), how restart then limits redo to work after the checkpoint and undo to transactions active at or after it, and how fuzzy checkpoints avoid pausing updates.</p></details></li>
+                <li><details><summary><span>ARIES Recovery: An Overview</span><small>40 min</small></summary><p>ARIES&#x27;s log sequence numbers and pageLSN, the dirty page and transaction tables, the three restart passes (analysis, redo that repeats history, undo), compensation log records that keep undo correct across repeated crashes, fuzzy checkpoints, and why ARIES supports steal/no-force buffering with fine-grained locking.</p></details></li>
+                <li><details><summary><span>Backups, Point-in-Time Recovery and Remote Backup Sites</span><small>30 min</small></summary><p>Recovering from media loss with a base backup plus archived log replay to a target time; physical versus logical (dump) backups; remote backup sites kept current by log shipping; failure detection and takeover; one-safe, two-safe and two-very-safe commit; and recovery point versus recovery time objectives.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-8" aria-labelledby="stage-8-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 8 · 19 topics</span>
+            <h2 id="stage-8-title">Beyond the Single Relational Server</h2>
+            <p>Extends the relational core to semi-structured, text and spatial data, NoSQL stores, parallel and distributed databases with their commit and consensus protocols, and warehouses, OLAP and big-data analytics.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">8.1</span>Complex Data Types<small>4 topics</small></h3>
+              <p class="module-desc">JSON and XML inside and alongside relational engines, inverted indexes and ranking for text search, and spatial data with R-tree indexes, each showing what the plain relational model lacks.</p>
+              <ol class="topics">
+                <li><details><summary><span>Semi-Structured Data: JSON in Relational Databases</span><small>30 min</small></summary><p>Why records with optional and nested fields strain fixed schemas; JSON and JSONB column types; path operators and JSON_TABLE for querying and unnesting; GIN indexes on JSONB; and when a JSON column is reasonable versus when it hides attributes that deserve real columns and constraints.</p></details></li>
+                <li><details><summary><span>XML Data: Trees, XPath and XQuery</span><small>30 min</small></summary><p>XML documents as ordered labelled trees of elements and attributes, schemas in DTD and XML Schema, XPath path expressions with predicates and axes, XQuery FLWOR expressions that join and restructure documents, and how relational engines shred or natively store XML.</p></details></li>
+                <li><details><summary><span>Text Search: Inverted Indexes and Ranking</span><small>30 min</small></summary><p>Keyword queries over documents instead of exact predicates; tokenisation and stemming; inverted indexes mapping each term to a posting list; TF-IDF scoring and the idea behind BM25; precision and recall; and why LIKE &#x27;%word%&#x27; cannot use a B+ tree.</p></details></li>
+                <li><details><summary><span>Spatial Data and R-Tree Indexes</span><small>30 min</small></summary><p>Geometric types (point, line, polygon), spatial predicates such as contains, intersects and within-distance, why one-dimensional B+ tree ordering fails for 2D range and nearest-neighbour queries, and R-trees that group objects by minimum bounding rectangles with a filter-then-refine step.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.2</span>NoSQL Data Models and CAP<small>4 topics</small></h3>
+              <p class="module-desc">Key-value, document, wide-column and graph models, designing documents around access patterns, querying property graphs, and the CAP and PACELC trade-offs behind eventual consistency.</p>
+              <ol class="topics">
+                <li><details><summary><span>NoSQL Data Models</span><small>30 min</small></summary><p>Key-value, document, wide-column and graph models, what each gives up from the relational model (joins, enforced schema, multi-row transactions, ad hoc queries) in exchange for scale-out or flexible schemas, and modelling data around access patterns rather than entities.</p></details></li>
+                <li><details><summary><span>Document Modelling: Embedding versus Referencing</span><small>30 min</small></summary><p>Designing MongoDB-style documents around access patterns: embedding one-to-few children for single-read access, referencing for one-to-many or many-to-many, the document size limit and the unbounded-array antipattern, duplicating read-hot fields, and what multi-document transactions now cost.</p></details></li>
+                <li><details><summary><span>Graph Databases and Pattern Queries</span><small>30 min</small></summary><p>The property-graph model of nodes, edges and properties; pattern-matching queries in Cypher or SQL/PGQ; why variable-length traversals such as friends-of-friends need repeated self-joins in SQL but are adjacency walks in a native graph store; and where graph stores struggle, such as aggregates over all nodes.</p></details></li>
+                <li><details><summary><span>CAP Theorem and Consistency Models</span><small>30 min</small></summary><p>CAP as a statement about network partitions: while one lasts, a replicated store must choose between linearisable consistency and answering every request; PACELC&#x27;s latency-versus-consistency trade-off when there is no partition; and eventual consistency with tunable quorums where R + W &gt; N.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.3</span>Parallel and Distributed Databases<small>6 topics</small></h3>
+              <p class="module-desc">Shared-nothing parallelism, replication and sharding, consistent hashing, fragmentation and semi-join query processing, and the two-phase commit and Raft protocols that keep distributed data atomic and replicated.</p>
+              <ol class="topics">
+                <li><details><summary><span>Parallel Architectures: Shared Memory, Shared Disk, Shared Nothing</span><small>30 min</small></summary><p>Speedup and scaleup as goals; shared-memory, shared-disk and shared-nothing designs, what each shares and how it scales; interference and skew as limits; and how parallel operators partition data by round-robin, hash or range so each node scans and joins its own slice.</p></details></li>
+                <li><details><summary><span>Replication and Sharding Basics</span><small>35 min</small></summary><p>Leader-follower replication (synchronous vs asynchronous, replication lag and read-your-writes) and sharding by range or hash on a shard key: how the key choice decides hot spots, cross-shard queries and rebalancing cost, and why joins and transactions get hard once data is split.</p></details></li>
+                <li><details><summary><span>Partitioning with Consistent Hashing</span><small>25 min</small></summary><p>Why hash(key) mod N remaps nearly every key when N changes; consistent hashing on a ring, where adding a node moves only about 1/N of the keys; virtual nodes that even out load across unequal servers; and fixed hash slots as the alternative used by some stores.</p></details></li>
+                <li><details><summary><span>Distributed Query Processing: Fragmentation and Semi-Joins</span><small>30 min</small></summary><p>Horizontal, vertical and mixed fragmentation with correctness rules (completeness, reconstruction, disjointness), location transparency, and distributed join strategies that minimise network transfer: shipping the smaller relation, or a semi-join that sends only join-key values first.</p></details></li>
+                <li><details><summary><span>Distributed Transactions: Two-Phase Commit</span><small>35 min</small></summary><p>Atomic commit across sites: the coordinator&#x27;s prepare phase, participants force-writing a prepared record and voting, the decision logged and broadcast, recovery rules for each crash point, and the blocking problem when the coordinator fails after participants have voted yes.</p></details></li>
+                <li><details><summary><span>Replicated Logs and Consensus: Raft</span><small>35 min</small></summary><p>Why replicas need consensus to agree on one log order despite crashes; Raft&#x27;s leader election with terms and majority votes; log entries committed once a majority stores them; why 2f + 1 nodes tolerate f failures; and how distributed SQL databases run one consensus group per data range.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.4</span>Data Warehousing, OLAP and Big-Data Analytics<small>5 topics</small></h3>
+              <p class="module-desc">Star schemas and their grain, OLAP cube operations, ETL with slowly changing dimensions, MapReduce and Spark for large-scale processing, and association-rule mining over transaction data.</p>
+              <ol class="topics">
+                <li><details><summary><span>Data Warehouses: Star and Snowflake Schemas</span><small>30 min</small></summary><p>OLTP versus OLAP workloads, why warehouses copy data out of operational systems, fact tables of measures at a declared grain with foreign keys to dimension tables, star versus snowflake dimensions, and why deliberately denormalised dimensions suit analytical queries.</p></details></li>
+                <li><details><summary><span>OLAP Cubes: Roll-Up, Drill-Down, Slice and Dice</span><small>30 min</small></summary><p>The data-cube view of a fact table; roll-up, drill-down, slice, dice and pivot expressed as GROUP BY variants; MOLAP versus ROLAP versus HOLAP storage; and precomputing aggregates over the lattice of cuboids, where each cuboid can be computed from a finer ancestor.</p></details></li>
+                <li><details><summary><span>ETL Pipelines and Slowly Changing Dimensions</span><small>30 min</small></summary><p>Extract-transform-load versus ELT, change data capture from the database log, cleaning and matching keys across sources, surrogate keys in dimensions, and slowly changing dimension types 1 (overwrite), 2 (new row with validity dates) and 3 (previous-value column) with the history each keeps.</p></details></li>
+                <li><details><summary><span>Big-Data Processing: MapReduce and Spark</span><small>30 min</small></summary><p>Map and reduce functions over key-value pairs with a shuffle that groups by key; how GROUP BY and joins compile into MapReduce jobs; fault tolerance by re-running tasks; why iterative jobs suffered from materialising to disk; and Spark&#x27;s in-memory datasets with lineage and SQL on top.</p></details></li>
+                <li><details><summary><span>Data Mining: Association Rules and Apriori</span><small>30 min</small></summary><p>Finding frequent itemsets and association rules in transaction data; support, confidence and lift; the Apriori property that every subset of a frequent itemset is frequent; candidate generation and pruning level by level; and a glance at classification and clustering as the other main mining tasks.</p></details></li>
+              </ol>
+            </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" style="border-top:2px solid var(--line)">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand"><img src="../assets/logo.svg" alt="" width="28" height="28"/>Agentic Learning Studio</div>
+      <p style="margin-top:10px">MIT licensed. Local-first. No telemetry.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#install">Install</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/issues" target="_blank" rel="noopener">Report an issue</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

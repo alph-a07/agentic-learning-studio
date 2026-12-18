@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Mobile App Development curriculum · Agentic Learning Studio</title>
+<meta name="description" content="Mobile App Development: 132 topics in 8 stages. Building iOS and Android apps: platform basics, UI, architecture, testing, data, device APIs, performance, security, release."/>
+<link rel="canonical" href="https://alph-a07.github.io/agentic-learning-studio/courses/mobile-development.html"/>
+<meta name="robots" content="index, follow"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Mobile App Development curriculum · Agentic Learning Studio"/>
+<meta property="og:description" content="Mobile App Development: 132 topics in 8 stages. Building iOS and Android apps: platform basics, UI, architecture, testing, data, device APIs, performance, security, release."/>
+<meta property="og:url" content="https://alph-a07.github.io/agentic-learning-studio/courses/mobile-development.html"/>
+<meta property="og:image" content="https://alph-a07.github.io/agentic-learning-studio/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="theme-color" content="#f6f2ea"/>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"/>
+<link rel="alternate icon" href="../favicon.ico" type="image/x-icon"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../styles.css"/>
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search).get('theme');
+    var stored = localStorage.getItem('theme');
+    var dark = p ? p === 'dark' : stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', dark);
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#syllabus">Skip to the curriculum</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Agentic Learning Studio home">
+      <img src="../assets/logo.svg" alt="" width="32" height="32"/>
+      <span>Agentic Learning Studio</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html#how-it-works">How it works</a>
+      <a href="../index.html#features">Features</a>
+      <a href="../courses.html">Courses</a>
+      <a href="../index.html#install">Install</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <button class="icon-btn" type="button" onclick="toggleDarkMode()" aria-label="Switch light or dark theme" title="Theme (contrast)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" onclick="toggleMenu(this)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" data-open="false" onclick="closeMenu()">
+    <a href="../index.html#how-it-works">How it works</a>
+    <a href="../index.html#features">Features</a>
+    <a href="../courses.html">Courses</a>
+    <a href="../index.html#install">Install</a>
+    <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="page-head course-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../courses.html">Courses</a><span aria-hidden="true">/</span><a href="../courses.html?category=software-engineering">Software engineering</a></nav>
+      <h1>Mobile App Development</h1>
+      <p class="meta course-meta"><span><b>132</b> topics</span><span>~65 h</span><span>Intermediate</span><span>8 stages</span></p>
+      <p class="lead">Building iOS and Android apps: platform basics, UI, architecture, testing, data, device APIs, performance, security, release.</p>
+      <div class="cmd course-cmd"><code>als init --starter mobile-development</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start Mobile App Development">Copy</button></div>
+      <p class="course-note">Run it in an empty folder, then open your coding agent there and type <code>/als-teach</code>. You can reorder, drop or add topics before you start.</p>
+    </div>
+  </section>
+
+  <section class="course-overview">
+    <div class="wrap overview-grid">
+          <div class="overview-block"><h2>Who it is for</h2><p>Developers building native iOS or Android apps, or cross-platform apps with React Native or Flutter</p></div>
+          <div class="overview-block"><h2>By the end you can</h2><ul><li>Build declarative screens that survive configuration changes and process death, work with screen readers and adapt to any language</li><li>Structure an app into testable layers with repositories, reactive state, dependency injection and fast unit, UI and screenshot tests</li><li>Keep scrolling, startup, battery and memory within budget by moving work off the main thread and profiling on real devices</li><li>Build offline-first features on typed API clients, safe token refresh, on-device databases and an outbox with a conflict policy</li><li>Ship safely with CI, staged rollouts, crash symbolication, feature flags, in-app purchases and hardware-backed key storage</li><li>Choose between native, React Native, Flutter and Kotlin Multiplatform for a given product and team</li></ul></div>
+          <div class="overview-block"><h2>Before you start</h2><ul><li>Programming experience in Swift, Kotlin, Dart or JavaScript</li><li>Has built or contributed to at least one mobile app</li><li>Basic HTTP and JSON APIs</li></ul></div>
+    </div>
+  </section>
+
+  <section class="syllabus" id="syllabus">
+    <div class="wrap syllabus-grid">
+      <aside class="stage-nav" aria-label="Stages">
+        <h2>Stages</h2>
+        <ol>
+            <li><a href="#stage-1">Platform Foundations, Lifecycle and the Main Thread<span>17</span></a></li>
+            <li><a href="#stage-2">Building User Interfaces<span>21</span></a></li>
+            <li><a href="#stage-3">App Architecture and Testing<span>17</span></a></li>
+            <li><a href="#stage-4">Networking, Authentication, Storage and Offline Sync<span>24</span></a></li>
+            <li><a href="#stage-5">Platform Constraints and Performance<span>15</span></a></li>
+            <li><a href="#stage-6">Device Capabilities and System Integration<span>11</span></a></li>
+            <li><a href="#stage-7">Security and Privacy<span>9</span></a></li>
+            <li><a href="#stage-8">Shipping, Monetisation and Cross-Platform Choices<span>18</span></a></li>
+        </ol>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="toggleTopicDetails(this)" aria-pressed="false">Show what each topic covers</button>
+      </aside>
+      <div class="stages">
+        <section class="stage" id="stage-1" aria-labelledby="stage-1-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 1 · 17 topics</span>
+            <h2 id="stage-1-title">Platform Foundations, Lifecycle and the Main Thread</h2>
+            <p>Opens with what an app is to each OS (components, bundles, entitlements, the sandbox) and the languages and build tools, then the two facts that shape every app: the OS decides when the process lives, and one main thread must produce every frame.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">1.1</span>App Anatomy and the Sandbox<small>4 topics</small></h3>
+              <p class="module-desc">Shows how Android manifests and iOS bundles declare an app&#x27;s entry points and capabilities, how the sandbox isolates apps and which channels cross it, and what simulators and emulators hide.</p>
+              <ol class="topics">
+                <li><details><summary><span>Android App Components and the Manifest</span><small>30 min</small></summary><p>The four Android component types (activities, services, broadcast receivers, content providers), how the manifest declares them with intent filters, permissions and the exported flag, and why the system, not your code, instantiates components and may start your process to run just one of them.</p></details></li>
+                <li><details><summary><span>iOS App Bundles, Info.plist and Entitlements</span><small>25 min</small></summary><p>What an .app bundle contains (executable, Info.plist, asset catalogs, embedded frameworks and extensions), how Info.plist keys declare capabilities and usage-description strings, and how entitlements signed into the binary grant services such as push, App Groups, Keychain sharing and associated domains.</p></details></li>
+                <li><details><summary><span>The App Sandbox and Talking to Other Apps</span><small>30 min</small></summary><p>Why each app runs in its own sandbox with a private data directory and identity, and the sanctioned channels for crossing it: Android explicit and implicit intents, content URIs with granted permissions, iOS URL schemes, App Group shared containers and the share sheet.</p></details></li>
+                <li><details><summary><span>Simulators, Emulators and Real Devices</span><small>20 min</small></summary><p>How the iOS Simulator runs your app compiled for the Mac rather than emulating iPhone hardware, how the Android Emulator boots a full system image, which behaviours each misrepresents (speed, memory limits, push, camera, sensors, heat), and which checks need real low-end hardware.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.2</span>Languages, Builds and Dependencies<small>4 topics</small></h3>
+              <p class="module-desc">Covers the Swift and Kotlin features mobile code depends on, how Gradle variants and Xcode configurations produce different builds from one codebase, and how third-party dependencies are resolved and audited.</p>
+              <ol class="topics">
+                <li><details><summary><span>Swift Value Semantics, ARC and Copy-on-Write</span><small>30 min</small></summary><p>Why Swift structs and enums are copied on assignment while class instances are shared, how Automatic Reference Counting frees an object when its strong count reaches zero with no tracing collector, how weak and unowned references work, and how copy-on-write keeps large arrays cheap to pass.</p></details></li>
+                <li><details><summary><span>Kotlin for Android: Null Safety, Sealed Types and Java Interop</span><small>30 min</small></summary><p>The Kotlin features Android code leans on: nullable types and smart casts, data classes, sealed hierarchies checked by exhaustive when, extension functions and lambdas with receivers, and the platform types that appear when calling Java APIs, where null safety is not enforced.</p></details></li>
+                <li><details><summary><span>Build Configuration: Gradle Variants and Xcode Targets</span><small>30 min</small></summary><p>How an Android build combines Gradle modules, build types (debug, release) and product flavours into variants, and how an Xcode project uses targets, schemes, build configurations and xcconfig files, so one codebase yields staging and production apps with different IDs, endpoints and signing.</p></details></li>
+                <li><details><summary><span>Third-Party Dependencies: SPM, Gradle and Version Conflicts</span><small>25 min</small></summary><p>How Swift Package Manager and Gradle resolve dependencies (semantic-version ranges, Package.resolved and lock files, Gradle picking the highest requested version), why version catalogs centralise versions, and what each SDK costs in app size, startup time, permissions and privacy disclosures.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.3</span>Lifecycle and Process Death<small>3 topics</small></h3>
+              <p class="module-desc">Follows apps and screens through their lifecycle states, shows how and why the OS kills backgrounded processes, and decides which state must survive each kind of restart.</p>
+              <ol class="topics">
+                <li><details><summary><span>Activity, Scene and App Lifecycle States</span><small>30 min</small></summary><p>The states an app and its screens move through on each platform (Android Activity created, started, resumed, paused, stopped, destroyed; iOS scene phases active, inactive and background, then suspended), which callbacks fire on each transition, and why work must pause or persist at the right one.</p></details></li>
+                <li><details><summary><span>Process Death and the Low-Memory Killer</span><small>30 min</small></summary><p>Why mobile OSes kill backgrounded processes without warning to reclaim memory (Android&#x27;s lmkd ranking processes by importance, iOS jetsam enforcing memory limits), why users still expect to return exactly where they left off, and how to trigger process death on demand to test restoration.</p></details></li>
+                <li><details><summary><span>Saving State Across Configuration Changes and Process Death</span><small>35 min</small></summary><p>The difference between state that survives a configuration change (ViewModel, kept in memory) and state that survives process death (SavedStateHandle, rememberSaveable, @SceneStorage, UIKit state restoration), the size limits of saved-state bundles, and what belongs on disk instead.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.4</span>The Main Thread, Concurrency and the Frame Budget<small>6 topics</small></h3>
+              <p class="module-desc">Explains why the UI thread must never block, how much work fits in a frame at 60 and 120 Hz, how to move work off the main thread without data races or lifecycle leaks, and how long lists stay smooth.</p>
+              <ol class="topics">
+                <li><details><summary><span>The Main Thread Rule, ANRs and Watchdog Kills</span><small>30 min</small></summary><p>Why all UI work runs on one main thread and what happens when it blocks: Android shows Application Not Responding after about 5 seconds without handling input, iOS&#x27;s watchdog terminates apps that hang at launch or during lifecycle transitions, and StrictMode and the Main Thread Checker catch slow calls in development.</p></details></li>
+                <li><details><summary><span>Frame Budgets: 16 ms, 120 Hz and Jank</span><small>30 min</small></summary><p>How the display refresh rate sets the frame deadline (16.7 ms at 60 Hz, 8.3 ms at 120 Hz), how the UI thread and render thread split each frame&#x27;s work (input, measure, layout, draw, then GPU), and why a single missed deadline is a dropped frame the user perceives as stutter.</p></details></li>
+                <li><details><summary><span>Coroutines, Swift Concurrency and Leaving the Main Thread</span><small>35 min</small></summary><p>How Kotlin coroutines (dispatchers, viewModelScope) and Swift concurrency (async/await, actors, @MainActor) move blocking work to background threads and hop back to update UI, and how structured concurrency cancels work when the screen that started it goes away.</p></details></li>
+                <li><details><summary><span>Data Races: Actors, Sendable and Thread Confinement</span><small>35 min</small></summary><p>Why shared mutable state touched from several threads loses updates or crashes intermittently, and the mobile tools that prevent it: confining state to one thread or actor, Swift actors and Sendable checking, Kotlin Mutex and single-threaded dispatchers, and immutable snapshots handed between threads.</p></details></li>
+                <li><details><summary><span>Lifecycle-Aware Work: repeatOnLifecycle and SwiftUI task</span><small>25 min</small></summary><p>How to tie observation and long-running work to a visible lifecycle state so it stops when the screen leaves the foreground: repeatOnLifecycle and collectAsStateWithLifecycle on Android, SwiftUI&#x27;s .task modifier cancelled on disappear, and why launchWhenStarted-style pausing was deprecated.</p></details></li>
+                <li><details><summary><span>Lists, View Recycling and Lazy Layouts</span><small>30 min</small></summary><p>Why long lists create views only for visible rows and reuse them (RecyclerView view holders, UICollectionView cell reuse, LazyColumn, SwiftUI List), why stable item identities matter for diffing and animation, and the classic bugs: stale images in reused cells and heavy work during bind.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-2" aria-labelledby="stage-2-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 2 · 21 topics</span>
+            <h2 id="stage-2-title">Building User Interfaces</h2>
+            <p>Covers how SwiftUI and Jetpack Compose turn state into UI, how layout, theming, gestures, text input and animation work, how navigation and deep links are modelled, and how screens serve screen readers, every window size and every language.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">2.1</span>Declarative UI and State<small>4 topics</small></h3>
+              <p class="module-desc">Explains the declarative model, when UI functions re-run and why identity matters, who owns each piece of state, and how a screen-level state holder keeps data flowing one way.</p>
+              <ol class="topics">
+                <li><details><summary><span>From UIKit and Views to SwiftUI and Jetpack Compose</span><small>30 min</small></summary><p>Why declarative toolkits describe the UI as a function of state and let the framework diff and apply changes, unlike UIKit and Android Views where code mutates widgets directly, and what that changes: no manual view syncing, but a new need to know when UI functions re-run.</p></details></li>
+                <li><details><summary><span>Recomposition, Skipping and View Identity</span><small>35 min</small></summary><p>How Compose decides which composables to re-run when state changes and when it may skip them (stable parameters, equality), how SwiftUI tracks view identity structurally by position and explicitly with id(), and why changing identity resets state while unstable parameters cause excess recomposition.</p></details></li>
+                <li><details><summary><span>State Ownership: @State, Bindings, remember and Hoisting</span><small>30 min</small></summary><p>Who owns each piece of state in declarative UI: local view state (@State, remember), state passed down with write access (@Binding, or a value plus a callback), observable models (@Observable, StateFlow), and why hoisting state to the caller makes components reusable and testable.</p></details></li>
+                <li><details><summary><span>Unidirectional Data Flow and ViewModels</span><small>30 min</small></summary><p>How a screen-level state holder exposes immutable UI state and accepts events, why a single state type rules out impossible combinations of loading, error and data flags, and the trade-off between MVVM and stricter reducer architectures such as MVI or The Composable Architecture.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.2</span>Layout, Theming and Interop<small>3 topics</small></h3>
+              <p class="module-desc">Works through how parents and children negotiate size in each toolkit, how a design system&#x27;s semantic tokens drive light, dark and dynamic themes, and how declarative screens host legacy UIKit and Android views.</p>
+              <ol class="topics">
+                <li><details><summary><span>How Layout Works: Constraints, Measurement and Placement</span><small>35 min</small></summary><p>How each toolkit sizes and positions views: Compose passes constraints down and sizes back up in a single measure pass, SwiftUI parents propose a size that children may ignore, Auto Layout solves linear constraints, and why nested weights or intrinsic measurement can make layout the slow part of a frame.</p></details></li>
+                <li><details><summary><span>Design Systems: Material 3, HIG and Theme Tokens</span><small>25 min</small></summary><p>How Material 3 and Apple&#x27;s Human Interface Guidelines shape platform conventions, how a design system encodes colour, type, shape and spacing as semantic tokens rather than raw values, and how themes switch for dark mode, wallpaper-derived dynamic colour and brand variants.</p></details></li>
+                <li><details><summary><span>Interop: Embedding UIKit and Android Views in Declarative UI</span><small>30 min</small></summary><p>How teams migrate gradually by hosting legacy views inside declarative screens and the reverse (UIViewRepresentable, UIHostingController, AndroidView, ComposeView), who owns state at the boundary, and the lifecycle and performance pitfalls of wrapping maps, web views and video players.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.3</span>Touch, Text Input and Animation<small>3 topics</small></h3>
+              <p class="module-desc">Handles the interactive side of screens: who claims a touch when gestures compete, how keyboards, autofill and focus behave in forms, and how interruptible spring animations stay inside the frame budget.</p>
+              <ol class="topics">
+                <li><details><summary><span>Touch Handling, Gestures and Nested Scrolling</span><small>30 min</small></summary><p>How touches are delivered and claimed (hit testing, the responder chain, Android&#x27;s dispatch and intercept methods, Compose pointer input), how competing gesture recognisers are disambiguated, and why a horizontal carousel inside a vertical list needs explicit nested-scroll coordination.</p></details></li>
+                <li><details><summary><span>Text Input, Software Keyboards and Forms</span><small>30 min</small></summary><p>How text fields talk to the input method (IME actions, keyboard types, autocorrect, autofill content types and password managers), how the keyboard resizes or overlays the window (window insets, the keyboard safe area), and how to validate and move focus without fighting the user.</p></details></li>
+                <li><details><summary><span>Animation: Springs, Interruptible Transitions and Shared Elements</span><small>30 min</small></summary><p>How declarative toolkits animate state changes (animate*AsState, withAnimation, transitions), why springs that carry velocity feel better than fixed-duration curves when users interrupt them, which properties are cheap to animate (transform, opacity) versus costly (layout), and how shared-element transitions link screens.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.4</span>Navigation and Deep Links<small>3 topics</small></h3>
+              <p class="module-desc">Models navigation as a back stack of typed destinations that can be restored and driven by verified links, including what system back should do on each platform.</p>
+              <ol class="topics">
+                <li><details><summary><span>Navigation Stacks, Tabs and System Back</span><small>30 min</small></summary><p>How mobile navigation is modelled as a back stack of destinations (NavigationStack with a path, Navigation Compose&#x27;s NavHost, UINavigationController), how tabs keep separate stacks, and why Android&#x27;s predictive back gesture requires the app to declare back handling up front rather than intercept it.</p></details></li>
+                <li><details><summary><span>Navigation as State: Type-Safe Routes and Restoration</span><small>30 min</small></summary><p>Representing the navigation stack as serialisable data (a path of typed route values) rather than imperative push calls, so it can be restored after process death, driven by deep links and tested, and why passing large objects between screens instead of ids breaks restoration.</p></details></li>
+                <li><details><summary><span>Deep Links, Universal Links and App Links</span><small>30 min</small></summary><p>How custom URL schemes differ from verified HTTPS links (iOS Universal Links via apple-app-site-association, Android App Links via assetlinks.json with autoVerify), why domain verification stops another app claiming your links, and how a cold-start deep link must build a sensible back stack.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.5</span>Accessibility and Adaptive Layout<small>5 topics</small></h3>
+              <p class="module-desc">Makes screens usable with VoiceOver and TalkBack, at large text sizes, with enough contrast and reduced motion, across phones, tablets and foldables, and checks the result with scanners and automated audits.</p>
+              <ol class="topics">
+                <li><details><summary><span>Screen Readers: VoiceOver and TalkBack Semantics</span><small>30 min</small></summary><p>How VoiceOver and TalkBack build their model of the UI from accessibility labels, traits or roles, values and hints, how grouping and ordering elements shapes what a screen-reader user hears and swipes through, and why custom gestures need accessible alternatives.</p></details></li>
+                <li><details><summary><span>Dynamic Type, Font Scaling and Touch Targets</span><small>25 min</small></summary><p>How users&#x27; text-size settings (iOS Dynamic Type, Android font scale up to 200%) apply only to text using scalable units and styles (sp, text styles), why fixed-height containers truncate scaled text, and the minimum touch targets of 44 by 44 points on iOS and 48 by 48 dp on Android.</p></details></li>
+                <li><details><summary><span>Adaptive Layouts for Tablets, Foldables and Multi-Window</span><small>30 min</small></summary><p>Why layouts should respond to window size rather than device type (window size classes compact, medium and expanded), how list-detail and navigation-rail patterns adapt, how fold postures and multi-window resizing change the window at runtime, and why locking orientation is no longer a safe shortcut.</p></details></li>
+                <li><details><summary><span>Colour Contrast, Colour Blindness and Reduce Motion</span><small>25 min</small></summary><p>The WCAG contrast ratios text needs (4.5:1 for body text, 3:1 for large text and UI components), why colour alone must never carry meaning for colour-blind users, and how to honour system settings for reduced motion, bold text, increased contrast and reduced transparency.</p></details></li>
+                <li><details><summary><span>Accessibility Audits: Scanners, Automated Checks and User Testing</span><small>25 min</small></summary><p>What automated tools catch (missing labels, small targets, low contrast) and what they miss (confusing focus order, unannounced state changes, unusable custom controls), how accessibility checks run inside UI tests, and why testing with disabled users remains necessary.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.6</span>Internationalisation<small>3 topics</small></h3>
+              <p class="module-desc">Prepares an app for other languages and regions: externalised strings with correct plural rules, mirrored right-to-left layouts, and locale-aware dates, numbers, currencies and time zones.</p>
+              <ol class="topics">
+                <li><details><summary><span>Localised Strings: Resources, Plurals and String Catalogs</span><small>30 min</small></summary><p>How apps move user-visible text into strings.xml or Xcode String Catalogs, why concatenating fragments breaks word order in other languages, how plural rules differ by language (one, few, many, other), and how pseudo-localisation exposes hard-coded and truncated strings.</p></details></li>
+                <li><details><summary><span>Right-to-Left Layout and Bidirectional Text</span><small>25 min</small></summary><p>How layouts mirror for Arabic, Hebrew and Persian when start and end (leading and trailing) replace left and right, which icons should and should not flip, and how bidirectional text mixes right-to-left words with numbers, URLs and Latin-script names.</p></details></li>
+                <li><details><summary><span>Dates, Numbers, Currencies and Time Zones</span><small>30 min</small></summary><p>Why dates, numbers and currencies must follow the user&#x27;s locale (decimal separators, digit systems, 12- or 24-hour clocks), why stored timestamps should be UTC instants while calendar events keep their zone, and the bugs around daylight-saving transitions and manual clock changes.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-3" aria-labelledby="stage-3-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 3 · 17 topics</span>
+            <h2 id="stage-3-title">App Architecture and Testing</h2>
+            <p>Structures an app so it can grow and be verified: layers and repositories, reactive streams of state, dependency injection and modules, then tests from fast local unit tests up to UI, screenshot and lifecycle tests.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">3.1</span>Layers, Repositories and Errors<small>3 topics</small></h3>
+              <p class="module-desc">Separates UI, domain and data layers, puts one repository in charge of each type of data, and models failures so each error reaches the user as a specific message with a useful action.</p>
+              <ol class="topics">
+                <li><details><summary><span>Layered Architecture: UI, Domain and Data Layers</span><small>30 min</small></summary><p>How mobile apps separate a UI layer (screens and state holders), an optional domain layer (use cases that combine repositories) and a data layer (repositories and data sources), which way dependencies point, and what each layer may know about Android or iOS framework types.</p></details></li>
+                <li><details><summary><span>Repositories: One API Over Network, Database and Cache</span><small>30 min</small></summary><p>How a repository hides whether data comes from the network, a database or memory, exposes domain models instead of DTOs or database entities, owns the refresh policy, and becomes the single place that performs writes for one type of data.</p></details></li>
+                <li><details><summary><span>Modelling Errors Across Layers</span><small>25 min</small></summary><p>How failures travel from data sources to the screen: exceptions versus Result values or typed error enums, mapping transport errors (timeout, 401, 500, decoding) into domain errors, deciding which are retryable, and turning them into user-facing messages without leaking internals.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.2</span>Reactive Streams and Observation<small>4 topics</small></h3>
+              <p class="module-desc">Explains cold and hot Kotlin flows, SwiftUI&#x27;s Observation framework and Combine, the operators that tame type-ahead search, and why one-off events are safer modelled as state.</p>
+              <ol class="topics">
+                <li><details><summary><span>Streams of State: Flow, StateFlow and SharedFlow</span><small>35 min</small></summary><p>The difference between cold streams that start work for each collector (Flow) and hot streams that share one source (StateFlow holding a current value, SharedFlow broadcasting), and how stateIn with WhileSubscribed(5000) keeps upstream work alive across rotation but stops it in the background.</p></details></li>
+                <li><details><summary><span>Observation on iOS: @Observable, Combine and AsyncSequence</span><small>30 min</small></summary><p>How SwiftUI learns that data changed: the Observation framework&#x27;s @Observable macro tracks which properties each view body reads, the older ObservableObject with @Published invalidates observers on any change, and Combine publishers or AsyncSequence deliver streams from other layers.</p></details></li>
+                <li><details><summary><span>Stream Operators for UI: Debounce, Combine and Switch-to-Latest</span><small>30 min</small></summary><p>How a handful of operators solve common screen problems: debounce waits for typing to pause, distinctUntilChanged drops repeats, flatMapLatest or switchToLatest cancels the previous search when a new query arrives, and combine merges filters and data into one UI state.</p></details></li>
+                <li><details><summary><span>One-Off Events: Navigation, Snackbars and Lost Signals</span><small>25 min</small></summary><p>Why commands such as &#x27;show a snackbar&#x27; or &#x27;navigate to the receipt&#x27; are awkward in state-driven UI: events sent through a SharedFlow or Channel can be dropped while the screen is stopped or replayed after rotation, and why modelling them as state the UI consumes and acknowledges is the safer default.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.3</span>Dependency Injection and Modularisation<small>3 topics</small></h3>
+              <p class="module-desc">Wires dependencies through constructors with Hilt, Koin or a Swift composition root, splits the codebase into feature and core modules with enforced boundaries, and keeps build times under control.</p>
+              <ol class="topics">
+                <li><details><summary><span>Dependency Injection: Hilt, Koin and Swift Composition Roots</span><small>30 min</small></summary><p>Why classes should receive their dependencies rather than build them, how Hilt (compile-time, generated by Dagger) and Koin (a runtime container) wire Android apps and scope objects to app, activity or ViewModel lifetimes, and how Swift apps use initialiser injection, a composition root or SwiftUI&#x27;s environment.</p></details></li>
+                <li><details><summary><span>Modularising an App: Feature, Core and API Modules</span><small>30 min</small></summary><p>How splitting an app into Gradle modules or Swift packages enforces boundaries and speeds builds, the usual shapes (feature modules over core modules, api and impl splits), why features should not depend on one another, and how navigation crosses module boundaries.</p></details></li>
+                <li><details><summary><span>Build Speed: Incremental Compilation and Build Caches</span><small>25 min</small></summary><p>Where mobile build time goes (configuration, annotation processing, Kotlin and Swift compilation, resource processing, linking), what keeps builds incremental, how Gradle&#x27;s build and configuration caches and remote caches skip work, and why KSP replaced kapt for annotation processing.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.4</span>Unit Tests and Test Doubles<small>3 topics</small></h3>
+              <p class="module-desc">Decides which checks run at which level of the mobile test pyramid, prefers fakes over mocks, and tests ViewModels and asynchronous code deterministically with virtual time.</p>
+              <ol class="topics">
+                <li><details><summary><span>The Mobile Test Pyramid: Local, Instrumented and Device Tests</span><small>25 min</small></summary><p>Which tests run where and what they cost: local JVM or macOS unit tests in milliseconds, Robolectric and simulator tests in seconds, instrumented and XCUITest runs on devices in minutes, and how to decide which behaviour is checked at which level.</p></details></li>
+                <li><details><summary><span>Test Doubles: Fakes, Stubs and Mocks</span><small>25 min</small></summary><p>The kinds of test double and when each fits: fakes are working lightweight implementations such as an in-memory repository, stubs return canned answers, mocks verify calls, and why interface-based fakes survive refactors better than mocking every collaborator.</p></details></li>
+                <li><details><summary><span>Testing ViewModels and Asynchronous Code</span><small>35 min</small></summary><p>How to test state holders deterministically: replace Dispatchers.Main with a test dispatcher, control virtual time with runTest and advanceTimeBy, assert on StateFlow emissions with Turbine, and write async XCTest or Swift Testing tests that await results with an injected clock instead of sleeping.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.5</span>UI, Screenshot and Lifecycle Tests<small>4 topics</small></h3>
+              <p class="module-desc">Drives real screens with Espresso, Compose testing and XCUITest, catches visual regressions with screenshot tests, reproduces rotation and process-death bugs in tests, and adds static analysis to CI.</p>
+              <ol class="topics">
+                <li><details><summary><span>UI Tests: Espresso, Compose Testing and XCUITest</span><small>35 min</small></summary><p>How UI test frameworks find elements (view matchers, the Compose semantics tree, accessibility identifiers), synchronise with the app (Espresso idling resources, Compose&#x27;s automatic waiting, XCUITest&#x27;s waitForExistence), and why stable test tags and page objects keep suites maintainable.</p></details></li>
+                <li><details><summary><span>Screenshot Tests for Components and Themes</span><small>25 min</small></summary><p>How screenshot tests render components in known states and compare them pixel by pixel with recorded golden images, why JVM renderers (Paparazzi, Roborazzi) and swift-snapshot-testing run without devices, and how to handle font rendering differences, thresholds and diff review.</p></details></li>
+                <li><details><summary><span>Testing Rotation, Process Death and Restoration</span><small>30 min</small></summary><p>How to turn lifecycle bugs into repeatable tests: ActivityScenario.recreate for configuration changes, StateRestorationTester for rememberSaveable, SavedStateHandle-based ViewModel tests, and iOS state restoration checks, plus the manual &#x27;Don&#x27;t keep activities&#x27; pass that still finds surprises.</p></details></li>
+                <li><details><summary><span>Static Analysis: Android Lint, Detekt and SwiftLint</span><small>20 min</small></summary><p>What static analysers catch before any test runs (API-level misuse, missing permission checks, leaked resources, threading annotations, style), how a custom lint rule encodes a team convention, and how baselines let a legacy codebase adopt strict checks without fixing everything first.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-4" aria-labelledby="stage-4-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 4 · 24 topics</span>
+            <h2 id="stage-4-title">Networking, Authentication, Storage and Offline Sync</h2>
+            <p>Talks to APIs through typed clients, treats the network as slow and intermittent, signs users in safely, then builds the on-device storage and sync machinery that lets an app keep working without a connection.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">4.1</span>Talking to APIs<small>6 topics</small></h3>
+              <p class="module-desc">Builds typed HTTP clients with interceptors, decodes payloads that drift from the schema, compares GraphQL with REST, uses HTTP caching and cursor pagination, and tests the client against scripted servers.</p>
+              <ol class="topics">
+                <li><details><summary><span>HTTP Clients: URLSession, OkHttp, Retrofit and Ktor</span><small>30 min</small></summary><p>How the standard clients are structured (URLSession with configurations and tasks, OkHttp with a connection pool and an interceptor chain, Retrofit and Ktor generating typed APIs on top), and how interceptors centralise headers, auth, logging and metrics for every request.</p></details></li>
+                <li><details><summary><span>Decoding JSON: Codable, kotlinx.serialization and Bad Payloads</span><small>30 min</small></summary><p>How Codable, kotlinx.serialization and Moshi map JSON onto typed models, what happens on missing keys, nulls, unknown enum values and extra fields, how to set defaults and ignore unknowns, and why a decoding failure should surface as a clean error rather than a crash.</p></details></li>
+                <li><details><summary><span>GraphQL on Mobile: Typed Queries and Normalised Caches</span><small>30 min</small></summary><p>How GraphQL lets each screen request exactly the fields it shows, how Apollo Kotlin and Apollo iOS generate typed models from queries, how a normalised cache keyed by type and id updates every screen that shows an object, and the trade-offs against REST in caching, uploads and query cost.</p></details></li>
+                <li><details><summary><span>HTTP Caching on Device: Cache-Control and ETags</span><small>30 min</small></summary><p>How client HTTP caches (OkHttp Cache, URLCache) honour Cache-Control max-age, no-cache and no-store, how ETag and If-None-Match turn a re-download into a tiny 304 response, and when an app-level database cache suits a screen better than HTTP caching.</p></details></li>
+                <li><details><summary><span>Paginated Lists: Cursors, Paging 3 and Infinite Scroll</span><small>35 min</small></summary><p>How to load long lists page by page: cursor versus offset pagination, requesting the next page before the user reaches the end, showing load and error states in the list footer, deduplicating items that shift between pages, and how Paging 3 and SwiftUI&#x27;s onAppear pattern structure this.</p></details></li>
+                <li><details><summary><span>Testing Network Code with MockWebServer and URLProtocol</span><small>30 min</small></summary><p>How to test API clients and repositories against scripted HTTP responses without a real backend: OkHttp&#x27;s MockWebServer serving queued responses, a custom URLProtocol intercepting URLSession, recorded JSON fixtures, and assertions on the requests the client actually sent.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.2</span>Networking on Unreliable Links<small>5 topics</small></h3>
+              <p class="module-desc">Covers cellular latency and radio energy, connectivity changes and captive portals, safe retries with idempotency keys, resumable large transfers, and live WebSocket or SSE connections that must reconnect.</p>
+              <ol class="topics">
+                <li><details><summary><span>Cellular Networks: Latency, Radio States and Tail Energy</span><small>35 min</small></summary><p>Why mobile networks have high, variable latency, how the cellular radio&#x27;s power states (idle, connected, then a tail of several seconds before dropping back) make many small spread-out requests cost far more battery than one batched request, and how the bandwidth-delay product limits throughput on high-RTT links.</p></details></li>
+                <li><details><summary><span>Connectivity Changes, Captive Portals and Reachability</span><small>30 min</small></summary><p>Why &#x27;connected&#x27; does not mean &#x27;reachable&#x27;: devices switch between Wi-Fi and cellular mid-request, captive portals answer every URL with a login page, and VPNs or metered links change policy, and how NWPathMonitor and Android&#x27;s NetworkCallback inform, but never replace, handling each request&#x27;s failure.</p></details></li>
+                <li><details><summary><span>Timeouts, Retries with Backoff and Idempotency Keys</span><small>30 min</small></summary><p>Choosing connect and read timeouts for mobile links, retrying only safe failures with exponential backoff and jitter so millions of devices do not stampede a recovering server, and using idempotency keys so a retried POST cannot create a duplicate order.</p></details></li>
+                <li><details><summary><span>Large Uploads: Resumable and Background Transfers</span><small>35 min</small></summary><p>Why a 200 MB video upload over cellular must be chunked and resumable from the last acknowledged offset, how background URLSession and WorkManager keep transfers going while the app is suspended, and the edge cases: force-quit, expiring upload URLs and duplicate chunks.</p></details></li>
+                <li><details><summary><span>Real-Time Connections: WebSockets and Server-Sent Events</span><small>30 min</small></summary><p>How an app holds a live connection for chat, prices or presence (WebSockets, server-sent events), why the OS suspends it once the app is backgrounded so push must cover the gap, and how to reconnect with backoff, heartbeats and resumption from the last received event id.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.3</span>Authentication and Sessions<small>3 topics</small></h3>
+              <p class="module-desc">Signs users in through the system browser with OAuth and PKCE, refreshes tokens without racing parallel requests, and adds passkeys and platform sign-in options that resist phishing.</p>
+              <ol class="topics">
+                <li><details><summary><span>Signing In: OAuth 2.0, PKCE and the System Browser</span><small>35 min</small></summary><p>Why native apps sign users in through the system browser (ASWebAuthenticationSession, Custom Tabs) rather than embedded web views, how the authorisation code flow with PKCE stops an intercepted redirect from being redeemed, and how the redirect returns control to the app.</p></details></li>
+                <li><details><summary><span>Access Tokens, Refresh and the Concurrent-Refresh Race</span><small>30 min</small></summary><p>How short-lived access tokens and longer-lived refresh tokens split the risk, and why several requests failing with 401 at once must share one refresh (single-flight) instead of each refreshing, a mistake that rotating refresh tokens turn into a forced logout.</p></details></li>
+                <li><details><summary><span>Passkeys, Sign in with Apple and Credential Manager</span><small>30 min</small></summary><p>How passkeys replace passwords with a platform-synced key pair bound to your domain, how an app and website share credentials through associated domains or Digital Asset Links, and how Sign in with Apple and Android&#x27;s Credential Manager fit alongside passwords.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.4</span>On-Device Storage<small>6 topics</small></h3>
+              <p class="module-desc">Chooses between key-value stores, databases and files, migrates schemas safely across skipped versions, observes queries reactively, and decides what the OS may delete and what backups carry to a new phone.</p>
+              <ol class="topics">
+                <li><details><summary><span>Key-Value Storage: DataStore, SharedPreferences and UserDefaults</span><small>25 min</small></summary><p>What key-value stores suit (settings, feature toggles, a few small values) and what they do not (lists, secrets, large blobs), why SharedPreferences&#x27; synchronous API blocks the main thread while DataStore exposes a transactional Flow, and why UserDefaults should stay small.</p></details></li>
+                <li><details><summary><span>SQLite, Room and SwiftData on the Device</span><small>35 min</small></summary><p>Why SQLite underlies most mobile persistence (Room, Core Data, SwiftData, SQLDelight), how write-ahead logging lets reads proceed during writes, why queries belong off the main thread, and how observable queries (Flow, @Query) push changes to the UI when rows change.</p></details></li>
+                <li><details><summary><span>Schema Migrations on Devices You Do Not Control</span><small>30 min</small></summary><p>Why mobile database migrations must handle users jumping across many versions (v3 straight to v9), run before the first query and never lose data, how Room and Core Data migrations are written and tested, and why destructive fallbacks quietly wipe offline-only data.</p></details></li>
+                <li><details><summary><span>Observable Queries: Room Flows, SwiftData and GRDB</span><small>30 min</small></summary><p>How on-device databases notify the UI when data changes (Room DAO methods returning Flow, SwiftData&#x27;s @Query and Core Data fetched results, GRDB&#x27;s ValueObservation), what triggers a re-query, and why writing in one place then updates every screen showing that data.</p></details></li>
+                <li><details><summary><span>Files, Caches and What the OS May Delete</span><small>25 min</small></summary><p>Which directories the OS backs up, keeps or purges (iOS Documents backed up, Caches purgeable under storage pressure, tmp; Android filesDir versus cacheDir and scoped storage), how to size and evict an image cache, and why user-created data must never live in a cache directory.</p></details></li>
+                <li><details><summary><span>Backups, Device Transfers and Restore</span><small>25 min</small></summary><p>What Android Auto Backup and iOS iCloud backup or device-to-device transfer copy to a new phone, why restored data can meet a fresh install without Keychain items, push tokens or device-bound keys, and how to include or exclude files deliberately.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.5</span>Offline-First and Sync<small>4 topics</small></h3>
+              <p class="module-desc">Builds an offline-first architecture around a local source of truth, a persistent outbox, explicit conflict resolution and incremental sync with tombstones.</p>
+              <ol class="topics">
+                <li><details><summary><span>Offline-First: The Local Database as Source of Truth</span><small>30 min</small></summary><p>The offline-first pattern where the UI reads only from the local database and a sync layer reconciles with the server in the background, how it gives instant UI and offline operation, and what it costs: sync code, conflict handling and data the user may see change later.</p></details></li>
+                <li><details><summary><span>The Outbox Pattern and Queued Mutations</span><small>35 min</small></summary><p>How an outbox table records each user mutation locally in the same transaction as the optimistic change, a worker drains it in order with retries when connectivity returns, and client-generated ids plus idempotency keys make replays safe.</p></details></li>
+                <li><details><summary><span>Sync Conflicts: Last-Writer-Wins, Merges and CRDTs</span><small>40 min</small></summary><p>What happens when two devices edit the same record offline, why last-writer-wins by wall clock silently drops edits and suffers from clock skew, how field-level merges, version vectors and server rules reduce loss, and when CRDTs justify their complexity.</p></details></li>
+                <li><details><summary><span>Delta Sync with Change Tokens and Tombstones</span><small>30 min</small></summary><p>How clients pull only what changed since their last sync using a server-issued cursor or change token, why deletions need tombstones so other devices learn about them, and how to recover with a full resync when a token expires.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-5" aria-labelledby="stage-5-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 5 · 15 topics</span>
+            <h2 id="stage-5-title">Platform Constraints and Performance</h2>
+            <p>Works inside the limits the OS imposes to protect battery, heat and memory (restricted background execution, best-effort push, per-process memory caps, the cost of every second at launch), then profiles and benchmarks to find and prevent regressions.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">5.1</span>Background Execution and Push<small>4 topics</small></h3>
+              <p class="module-desc">Explains what each platform lets an app do once it leaves the foreground, how to schedule deferrable work the OS will honour, when a foreground service is justified, and how push delivery really works.</p>
+              <ol class="topics">
+                <li><details><summary><span>Background Execution Limits: Doze, Standby Buckets and Suspension</span><small>30 min</small></summary><p>Why both platforms restrict background work to save battery: iOS suspends apps shortly after backgrounding except for declared modes, Android&#x27;s Doze, App Standby Buckets and background service limits defer or block work, and why exact background timing is never guaranteed.</p></details></li>
+                <li><details><summary><span>Scheduling Deferrable Work: WorkManager and BGTaskScheduler</span><small>30 min</small></summary><p>How WorkManager on Android (constraints, backoff, unique and periodic work with a 15-minute minimum interval) and BGTaskScheduler on iOS (app refresh tasks with about 30 seconds of runtime, processing tasks when idle) schedule work the OS runs when it chooses, and how to make tasks resumable when cut short.</p></details></li>
+                <li><details><summary><span>Foreground Services, Service Types and Ongoing Work</span><small>30 min</small></summary><p>How Android foreground services let user-visible work (navigation, workouts, calls, media) keep running behind a persistent notification, why Android 14 requires a declared service type with a matching permission, when starting one from the background is forbidden, and the closest iOS equivalents.</p></details></li>
+                <li><details><summary><span>Push Notifications: APNs, FCM and the Token Lifecycle</span><small>35 min</small></summary><p>The path a push takes from your server through APNs or FCM to the device, how device tokens are issued, rotated and invalidated, the difference between alert pushes and silent or data pushes, and why delivery is best-effort with no ordering guarantee.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.2</span>Battery, Heat and Memory<small>4 topics</small></h3>
+              <p class="module-desc">Attributes battery drain to radio, GPS, wake locks and CPU, responds to thermal throttling and low-power modes, finds leaks and retain cycles, and sizes image memory before it gets the process killed.</p>
+              <ol class="topics">
+                <li><details><summary><span>Where the Battery Goes: Radio, GPS, Wake Locks and CPU</span><small>30 min</small></summary><p>The main energy consumers on a phone (cellular radio, GPS, screen, a CPU kept awake by wake locks) and how app behaviour maps onto them, why continuous high-accuracy location is among the most expensive features apps ship, and how lower accuracy, batching and geofences reduce it.</p></details></li>
+                <li><details><summary><span>Thermal Throttling and Low Power Mode</span><small>25 min</small></summary><p>Why sustained work heats the phone until the OS slows the CPU and GPU to cool it, how apps read thermal state (ProcessInfo.thermalState, PowerManager thermal status) and Low Power or Battery Saver mode, and how to degrade gracefully by lowering frame rate, resolution or refresh frequency.</p></details></li>
+                <li><details><summary><span>Memory Limits, Leaks and Retain Cycles</span><small>35 min</small></summary><p>Why mobile apps run under per-process memory limits that the OS enforces by killing them, how leaks arise (Swift retain cycles between closures and self, Android Activities held by static references or long-lived listeners), and how Xcode&#x27;s Memory Graph Debugger and LeakCanary find them.</p></details></li>
+                <li><details><summary><span>Image Memory: Decoded Size, Downsampling and Caches</span><small>25 min</small></summary><p>Why an image&#x27;s memory cost is its decoded size (width times height times bytes per pixel), not its file size, how to downsample to the display size during decode, and how image libraries&#x27; memory and disk caches trade hit rate against memory pressure.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.3</span>Startup Time and App Size<small>4 topics</small></h3>
+              <p class="module-desc">Measures and shortens the path from tap to first frame, including ahead-of-time compilation with Baseline Profiles, shrinks what users must download, and watches both in field data by device and version.</p>
+              <ol class="topics">
+                <li><details><summary><span>Cold, Warm and Hot Start</span><small>35 min</small></summary><p>What happens between tap and first frame on a cold start (process creation, runtime and dynamic library loading, Application or AppDelegate setup, first screen layout), how it differs from warm and hot starts, and the usual fixes: lazy SDK initialisation, Baseline Profiles and fewer dynamic frameworks.</p></details></li>
+                <li><details><summary><span>Ahead-of-Time Compilation, Baseline Profiles and dyld</span><small>30 min</small></summary><p>How Android&#x27;s ART runs new code interpreted or JIT-compiled until profiles drive ahead-of-time compilation, how Baseline Profiles ship a list of hot startup and scrolling methods so they are compiled at install, and how iOS launch time depends on dyld loading and binding dynamic frameworks.</p></details></li>
+                <li><details><summary><span>App Size: App Bundles, Thinning and Shrinking</span><small>25 min</small></summary><p>Why download size affects install conversion, how Android App Bundles and iOS app thinning deliver only the code and resources a device needs, how R8 shrinks and obfuscates code, and the usual size culprits: bundled SDKs, uncompressed media and native libraries for every ABI.</p></details></li>
+                <li><details><summary><span>Measuring Performance in the Field: Android Vitals and MetricKit</span><small>25 min</small></summary><p>Why lab profiling on a flagship phone misses what users experience, how Android vitals, MetricKit and APM SDKs collect startup, hang, crash and energy data from real devices, and how segmenting by device class, OS version and app version exposes regressions.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.4</span>Profiling and Performance Tests<small>3 topics</small></h3>
+              <p class="module-desc">Reads system traces from Perfetto and Instruments, finds GPU-side costs such as overdraw and offscreen rendering, and turns startup and scrolling speed into benchmarks that fail CI on regression.</p>
+              <ol class="topics">
+                <li><details><summary><span>Profiling: Instruments, Android Studio Profiler and Perfetto</span><small>35 min</small></summary><p>How to find where time goes: sampling profilers versus method tracing and its overhead, system traces that show threads, locks, binder calls and frames together, custom trace sections (Trace.beginSection, os_signpost), and why profiling needs release-like builds on real devices.</p></details></li>
+                <li><details><summary><span>GPU Cost: Overdraw, Offscreen Passes and Blur</span><small>30 min</small></summary><p>Why a frame can miss its deadline on the render thread or GPU while the main thread is idle: overdraw from stacked opaque backgrounds, offscreen passes caused by path-less shadows, masks, group opacity and blur, and large bitmaps uploaded as textures mid-scroll.</p></details></li>
+                <li><details><summary><span>Performance Regression Tests: Macrobenchmark and XCTest Metrics</span><small>30 min</small></summary><p>How to turn performance into tests that fail on regression: Jetpack Macrobenchmark measuring startup and frame timing on a real device, Microbenchmark for hot functions, XCTest metrics such as XCTApplicationLaunchMetric, and how fixed devices, iterations and thresholds tame noise.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-6" aria-labelledby="stage-6-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 6 · 11 topics</span>
+            <h2 id="stage-6-title">Device Capabilities and System Integration</h2>
+            <p>Uses the hardware and OS surfaces that make an app mobile: permissions, location, camera and Bluetooth, audio and video with system media controls, and widgets, notifications, share sheets and intents that work outside the app.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">6.1</span>Permissions, Location and Hardware<small>4 topics</small></h3>
+              <p class="module-desc">Asks for permissions in context, trades location accuracy against battery within background limits, runs a camera capture pipeline off the main thread, and talks to Bluetooth LE peripherals.</p>
+              <ol class="topics">
+                <li><details><summary><span>Runtime Permissions, Privacy Manifests and Tracking Consent</span><small>30 min</small></summary><p>How runtime permissions work on each platform (ask in context; on iOS a denial means the prompt cannot be shown again; Android&#x27;s repeated-denial rule and one-time permissions), App Tracking Transparency, privacy manifests and nutrition labels, and how features should degrade when access is denied.</p></details></li>
+                <li><details><summary><span>Location: Permission Levels, Accuracy and Geofences</span><small>30 min</small></summary><p>How apps request location (while in use versus always, precise versus approximate), how the fused location provider and CLLocationManager trade accuracy and update interval against battery, why background location is tightly restricted, and what geofencing and significant-change monitoring offer instead.</p></details></li>
+                <li><details><summary><span>Camera Capture: CameraX and AVFoundation Sessions</span><small>35 min</small></summary><p>How camera apps configure a capture session with inputs and outputs (preview, photo, video, frame analysis), bind it to the lifecycle so the camera is released in the background, handle orientation and aspect ratios, and keep per-frame analysis off the main thread.</p></details></li>
+                <li><details><summary><span>Bluetooth Low Energy: Scanning, GATT and Background Rules</span><small>30 min</small></summary><p>How BLE apps discover peripherals by scanning advertisements, connect and read or write GATT services and characteristics, subscribe to notifications, what each platform allows in the background, and the permissions BLE scanning needs today.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.2</span>Media and Photos<small>3 topics</small></h3>
+              <p class="module-desc">Plays audio and video that survives the screen turning off, shares the speaker politely through audio sessions and audio focus, and lets users pick photos without granting broad library access.</p>
+              <ol class="topics">
+                <li><details><summary><span>Audio and Video Playback: Media3 ExoPlayer and AVPlayer</span><small>30 min</small></summary><p>How player stacks stream media (HLS and DASH adaptive bitrate, buffering, hardware decoders), how a playback service or background audio mode keeps audio alive with lock-screen controls through a media session, and how picture-in-picture and decoder release fit the lifecycle.</p></details></li>
+                <li><details><summary><span>Audio Sessions, Audio Focus and Interruptions</span><small>25 min</small></summary><p>How the OS arbitrates sound between apps: iOS AVAudioSession categories and modes, Android audio focus requests and ducking, and how an app must react to interruptions such as phone calls, alarms, navigation prompts and headphones being unplugged.</p></details></li>
+                <li><details><summary><span>Photo Pickers, Scoped Storage and Limited Library Access</span><small>25 min</small></summary><p>How system pickers (PHPickerViewController, SwiftUI PhotosPicker, the Android Photo Picker) let users share chosen photos with no library permission, how scoped storage and MediaStore govern shared media on Android, and how iOS limited library access changes what an app sees.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.3</span>Widgets, Notifications and System Surfaces<small>4 topics</small></h3>
+              <p class="module-desc">Extends the app beyond its own screens: timeline-driven home-screen widgets, notification channels and actions, share extensions running in their own process, and App Intents the assistant can invoke.</p>
+              <ol class="topics">
+                <li><details><summary><span>Home-Screen Widgets: WidgetKit and Jetpack Glance</span><small>30 min</small></summary><p>Why widgets are snapshots the system renders from a timeline or update schedule rather than mini-apps, how WidgetKit reload budgets and AppWidget update intervals work, how widgets read data through App Groups or shared storage, and what interactive widgets may do.</p></details></li>
+                <li><details><summary><span>Notification UX: Channels, Categories, Actions and Grouping</span><small>25 min</small></summary><p>How notifications appear and what users control: Android channels whose importance is set once and then owned by the user, iOS categories with actions and interruption levels, inline reply, grouping and summaries, and why notification spam makes users switch them all off.</p></details></li>
+                <li><details><summary><span>Share Sheets and Share Extensions</span><small>30 min</small></summary><p>How apps send content out through the system share sheet with typed items (URLs, images, text) and receive content through an Android share target or an iOS share extension, which runs as a separate process under a tight memory limit and passes work to the main app through shared storage.</p></details></li>
+                <li><details><summary><span>App Intents, Shortcuts and Assistant Integration</span><small>25 min</small></summary><p>How apps expose actions and content so assistants, Spotlight, Shortcuts and widgets can invoke them without opening the app: Apple&#x27;s App Intents with entities and parameters, Android App Actions and launcher shortcuts, and designing intents as small, typed commands with clear side effects.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-7" aria-labelledby="stage-7-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 7 · 9 topics</span>
+            <h2 id="stage-7-title">Security and Privacy</h2>
+            <p>Assumes a hostile environment (a stolen device, malware next door, a proxy on the network, a user who decompiles the app) and protects secrets, data at rest, inter-app entry points and everything that leaks through logs and screenshots.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">7.1</span>Secrets, Keys and Trust<small>6 topics</small></h3>
+              <p class="module-desc">Threat-models the app against OWASP MASVS, keeps keys in hardware-backed storage, encrypts data at rest, binds biometrics to cryptographic keys, pins server identity and assumes the binary will be reverse-engineered.</p>
+              <ol class="topics">
+                <li><details><summary><span>Threat Modelling a Mobile App with OWASP MASVS</span><small>30 min</small></summary><p>Who attacks a mobile app and how (a thief holding the device, malware on the same phone, a network attacker, the user tampering with their own copy), how OWASP MASVS groups controls for storage, crypto, auth, network, platform, code and resilience, and why the server must never trust the client.</p></details></li>
+                <li><details><summary><span>Keychain and Keystore: Protecting Secrets on the Device</span><small>30 min</small></summary><p>How the iOS Keychain and Android Keystore protect secrets and keys with hardware (Secure Enclave, TEE or StrongBox), how access-control settings such as &#x27;when unlocked&#x27; and biometric binding work, why keys can be non-exportable, and why plain preferences or UserDefaults must never hold tokens.</p></details></li>
+                <li><details><summary><span>Encrypting Data at Rest: Data Protection Classes and SQLCipher</span><small>30 min</small></summary><p>How iOS Data Protection ties file keys to the passcode (complete, complete unless open, until first user authentication), how Android file-based encryption separates credential- and device-encrypted storage, and when an app adds its own layer such as SQLCipher with a Keystore-wrapped key.</p></details></li>
+                <li><details><summary><span>Biometric Authentication That Survives Hooking</span><small>30 min</small></summary><p>Why a biometric prompt that only returns success or failure is defeated by hooking its callback, how binding the prompt to a Keystore or Secure Enclave key (a CryptoObject, or a Keychain item with biometric access control) makes success a cryptographic operation, and how to design the passcode fallback.</p></details></li>
+                <li><details><summary><span>Certificate Pinning and Its Failure Modes</span><small>30 min</small></summary><p>How pinning restricts which certificates or public keys an app trusts for its API beyond the system CA store, why pinning SPKI hashes with backup pins is safer than pinning a leaf certificate, and how a botched rotation can lock every installed version out of the server.</p></details></li>
+                <li><details><summary><span>Reverse Engineering, Secrets in the Binary and App Attestation</span><small>30 min</small></summary><p>Why anything shipped in an app binary (API keys, endpoints, feature logic) can be extracted with tools such as jadx or class-dump, what obfuscation does and does not buy, and how Play Integrity and App Attest let a server check that requests come from a genuine, unmodified app.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.2</span>Attack Surface and Data Leakage<small>3 topics</small></h3>
+              <p class="module-desc">Closes the ways other apps and web content reach in (exported components, pending intents, URL schemes, WebView bridges) and the ways data leaks out through logs, snapshots, the clipboard and crash reports.</p>
+              <ol class="topics">
+                <li><details><summary><span>Attack Surface Through IPC: Exported Components and Link Hijacking</span><small>30 min</small></summary><p>How other apps on the same device reach yours: exported activities, services, receivers and providers, pending intents other apps can fill in, intent redirection, and custom URL schemes any app can register; and how permissions, explicit intents and immutable pending intents close those doors.</p></details></li>
+                <li><details><summary><span>WebView Security: JavaScript Bridges and Untrusted Content</span><small>25 min</small></summary><p>Why WebViews are a common mobile attack surface: JavaScript bridges (addJavascriptInterface, WKScriptMessageHandler) exposing native functions to any page that loads, file-access settings, navigation to untrusted origins, and how to restrict origins, validate messages and open external content in the browser.</p></details></li>
+                <li><details><summary><span>Data Leakage: Logs, Screenshots, Clipboard and Keyboards</span><small>25 min</small></summary><p>The unintended channels through which sensitive data leaves an app: logs captured in bug reports, app-switcher snapshots, screenshots and screen recordings, the clipboard, keyboard caches and third-party keyboards, analytics and crash payloads, and how to close each one.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-8" aria-labelledby="stage-8-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 8 · 18 topics</span>
+            <h2 id="stage-8-title">Shipping, Monetisation and Cross-Platform Choices</h2>
+            <p>Ends with shipping and owning an app for years: CI and beta testing, releasing without the ability to roll back, selling subscriptions and measuring usage, and choosing a cross-platform strategy deliberately.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">8.1</span>CI, Beta Testing and Device Farms<small>4 topics</small></h3>
+              <p class="module-desc">Signs builds and moves them through a CI pipeline to store upload, distributes betas through TestFlight and Play testing tracks, and runs UI suites across a sharded matrix of real devices.</p>
+              <ol class="topics">
+                <li><details><summary><span>Code Signing, Provisioning and Store Review</span><small>30 min</small></summary><p>How iOS certificates, provisioning profiles and entitlements and Android signing keys prove an update comes from the same developer, why Play App Signing separates the upload key from the app signing key, and how review rules against downloading executable code limit what can change without a release.</p></details></li>
+                <li><details><summary><span>CI/CD for Mobile: Build Numbers, fastlane and macOS Runners</span><small>30 min</small></summary><p>How a mobile pipeline builds, tests, signs and uploads each change: macOS runners for iOS, caching Gradle and derived data, monotonically increasing build numbers, fastlane lanes or Gradle Play Publisher for uploads, and signing secrets kept outside the repository.</p></details></li>
+                <li><details><summary><span>Beta Testing: TestFlight, Play Testing Tracks and Feedback</span><small>25 min</small></summary><p>How pre-release builds reach testers: TestFlight internal and external groups with beta review and 90-day expiry, Play&#x27;s internal, closed and open testing tracks, Firebase App Distribution for ad hoc builds, and how to gather useful feedback and crash data from testers.</p></details></li>
+                <li><details><summary><span>Device Farms, Test Sharding and Flaky Tests</span><small>25 min</small></summary><p>How to run UI tests across many real devices and OS versions (Firebase Test Lab, AWS Device Farm, Gradle Managed Devices), shard suites to cut wall-clock time, detect and quarantine flaky tests from retry statistics, and pick a device matrix from your users&#x27; actual hardware.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.2</span>Release Engineering<small>5 topics</small></h3>
+              <p class="module-desc">Rolls builds out in stages, symbolicates crashes, controls features remotely, keeps APIs working for the long tail of old app versions, and asks for store ratings at the right moment.</p>
+              <ol class="topics">
+                <li><details><summary><span>Staged Rollouts and Phased Releases</span><small>30 min</small></summary><p>Why a mobile release cannot be rolled back once installed, how Google Play staged rollouts and App Store phased release limit the blast radius, which health metrics gate each step, and how halting a rollout differs from fixing forward with a new build.</p></details></li>
+                <li><details><summary><span>Crash Reporting and Symbolication</span><small>30 min</small></summary><p>How crash reporters capture a stack trace at the moment of failure, why release builds produce raw addresses or obfuscated names, how dSYM files and R8 mapping files map them back to source, and how to group, rank and triage crashes by affected users.</p></details></li>
+                <li><details><summary><span>Feature Flags, Remote Config and Kill Switches</span><small>25 min</small></summary><p>How remote flags separate shipping code from enabling features, why mobile flags need safe defaults for first launch and offline use, how kill switches disable a broken feature without a release, and the cleanup debt flags create when old app versions live for years.</p></details></li>
+                <li><details><summary><span>Old App Versions, API Compatibility and Forced Upgrades</span><small>30 min</small></summary><p>Why a mobile backend serves many app versions at once for years, how to evolve APIs without breaking clients that cannot be updated (additive changes, tolerant parsing, versioned endpoints), and when a minimum-version check and forced upgrade are justified.</p></details></li>
+                <li><details><summary><span>Store Ratings and In-App Review Prompts</span><small>20 min</small></summary><p>How store ratings drive ranking and install conversion, how the in-app review APIs (RequestReviewAction or SKStoreReviewController, Play In-App Review) show a system prompt under quotas the app cannot see, and when to ask: after a success moment, never after an error or as a gate.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.3</span>Purchases and Product Analytics<small>3 topics</small></h3>
+              <p class="module-desc">Sells subscriptions through StoreKit 2 and Play Billing, decides entitlements on the server from verified store data, and records product events against a schema that respects consent.</p>
+              <ol class="topics">
+                <li><details><summary><span>In-App Purchases and Subscriptions: StoreKit 2 and Play Billing</span><small>35 min</small></summary><p>How digital goods are sold through the store billing systems, the product types (consumables, non-consumables, auto-renewing subscriptions), the purchase flow and transaction lifecycle, why purchases must be finished or acknowledged, and how restores, refunds and grace periods change entitlements.</p></details></li>
+                <li><details><summary><span>Server-Side Purchase Verification and Entitlements</span><small>30 min</small></summary><p>Why entitlements should be decided by your server from store-verified data rather than by the client: verifying signed transactions or purchase tokens with the App Store Server API and Google Play Developer API, processing server notifications for renewals, refunds and billing retries, and keeping an entitlement record.</p></details></li>
+                <li><details><summary><span>Product Analytics: Event Schemas, Batching and Consent</span><small>25 min</small></summary><p>How apps record product events against a typed schema with consistent names, batch and upload them without draining battery, cope with offline periods, device clock skew and duplicates, respect consent and tracking rules, and check data quality before it drives decisions.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.4</span>Cross-Platform Trade-offs<small>6 topics</small></h3>
+              <p class="module-desc">Opens up how React Native and Flutter render and reach native APIs, compares sharing logic with Kotlin Multiplatform and hybrid WebView shells, and turns the comparison into a decision for a product and team.</p>
+              <ol class="topics">
+                <li><details><summary><span>React Native: JavaScript, Native Views and the New Architecture</span><small>35 min</small></summary><p>How React Native runs JavaScript on its own thread and renders real native views, why the old asynchronous JSON bridge added latency and serialisation cost, and how the New Architecture (JSI, the Fabric renderer, TurboModules) enables synchronous native calls and concurrent React features.</p></details></li>
+                <li><details><summary><span>Flutter: Owning the Rendering Pipeline</span><small>30 min</small></summary><p>How Flutter draws every pixel with its own engine (Impeller, previously Skia) instead of platform widgets and compiles Dart ahead of time for release, and what that buys (consistent rendering, smooth animation) and costs (re-implementing platform look, text input and accessibility bridging, larger binaries).</p></details></li>
+                <li><details><summary><span>Bridging to Native: Turbo Modules, Platform Channels and Expo Modules</span><small>30 min</small></summary><p>How cross-platform apps reach platform APIs the framework does not wrap: React Native Turbo Modules with typed specs over JSI, Flutter platform channels with message codecs and Pigeon-generated bindings, the Expo Modules API, and the threading and lifecycle rules each native side must follow.</p></details></li>
+                <li><details><summary><span>Sharing Logic Without Sharing UI: Kotlin Multiplatform</span><small>30 min</small></summary><p>The middle path of sharing business logic, networking and storage in Kotlin Multiplatform while keeping native SwiftUI and Compose UIs, how expect and actual declarations reach platform APIs, and the costs: Swift interop quirks, build tooling and iOS developers needing Kotlin.</p></details></li>
+                <li><details><summary><span>Hybrid Apps: Capacitor, WebView Shells and Server-Driven UI</span><small>25 min</small></summary><p>How WebView-based apps (Capacitor, Cordova, web screens inside native shells) reuse web code, where they fall short on scrolling, gestures, offline use and accessibility, and how server-driven UI sends screen descriptions rather than code so layouts change without a release.</p></details></li>
+                <li><details><summary><span>Choosing Native, React Native, Flutter or KMP</span><small>30 min</small></summary><p>A decision framework for platform strategy weighing team skills, UI fidelity, performance-critical features, day-one access to new platform APIs, hiring, existing web code and long-term maintenance, and why the answer is often a hybrid rather than all-or-nothing.</p></details></li>
+              </ol>
+            </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" style="border-top:2px solid var(--line)">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand"><img src="../assets/logo.svg" alt="" width="28" height="28"/>Agentic Learning Studio</div>
+      <p style="margin-top:10px">MIT licensed. Local-first. No telemetry.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#install">Install</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/issues" target="_blank" rel="noopener">Report an issue</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

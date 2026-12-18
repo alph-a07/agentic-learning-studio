@@ -1,5 +1,5 @@
 #!/bin/sh
-# Agentic Learning Studio — Learning Instance Initializer (v5.0.1)
+# Agentic Learning Studio — Learning Instance Initializer (v5.1.0)
 # Scaffolds an isolated .learning-studio/ workspace with starter-pack curricula,
 # curated Systems tracks, BYO markdown syllabi, or an empty studio skeleton,
 # and registers it in ~/.learning-studio/projects.json.
@@ -76,7 +76,7 @@ while [ $# -gt 0 ]; do
       echo "  --name <str>             Project display name"
       echo "  --id <str>               Project unique identifier (slug)"
       echo "  --path <dir>             Target directory"
-      echo "  --starter <pack>         Starter pack slug (e.g. system-design, language-internals, machine-learning-foundations)"
+      echo "  --starter <pack>         Starter pack slug (e.g. system-design, low-level-design, operating-systems, dsa)"
       echo "  --track <track>          Curated System Design track (full-mastery, interview-sprint, distributed-systems, staff-architect, mobile-offline)"
       echo "  --byo <file.md>          Bring-Your-Own markdown curriculum file"
       echo "  --notes-dir <dir>        Custom notes directory"
@@ -150,6 +150,13 @@ mkdir -p "${LESSONS_DIR}" "${INSTANCE_DIR}/highlights" "${RESOLVED_NOTES_DIR}"
 if [ "$STARTER_PACK" = "algorithms-intuition" ]; then
   STARTER_PACK="dsa"
 fi
+
+case "$STARTER_PACK" in
+  system-design-fundamentals|low-level-design|high-level-design|mobile-system-design)
+    CHOSEN_TRACK="$STARTER_PACK"
+    STARTER_PACK=""
+    ;;
+esac
 
 if [ "$STARTER_PACK" = "system-design" ] && [ -f "${SCRIPT_DIR}/configure-curriculum.py" ]; then
   echo "🎯 Configuring flagship System Design track (full-mastery)..."

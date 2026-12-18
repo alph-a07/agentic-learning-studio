@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Computer Networks curriculum · Agentic Learning Studio</title>
+<meta name="description" content="Computer Networks: 138 topics in 8 stages. From signals and frames through IP routing, TCP, DNS and the Web to network security, with the delay, window and subnet maths exams ask."/>
+<link rel="canonical" href="https://alph-a07.github.io/agentic-learning-studio/courses/computer-networking.html"/>
+<meta name="robots" content="index, follow"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Computer Networks curriculum · Agentic Learning Studio"/>
+<meta property="og:description" content="Computer Networks: 138 topics in 8 stages. From signals and frames through IP routing, TCP, DNS and the Web to network security, with the delay, window and subnet maths exams ask."/>
+<meta property="og:url" content="https://alph-a07.github.io/agentic-learning-studio/courses/computer-networking.html"/>
+<meta property="og:image" content="https://alph-a07.github.io/agentic-learning-studio/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="theme-color" content="#f6f2ea"/>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"/>
+<link rel="alternate icon" href="../favicon.ico" type="image/x-icon"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../styles.css"/>
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search).get('theme');
+    var stored = localStorage.getItem('theme');
+    var dark = p ? p === 'dark' : stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', dark);
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#syllabus">Skip to the curriculum</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Agentic Learning Studio home">
+      <img src="../assets/logo.svg" alt="" width="32" height="32"/>
+      <span>Agentic Learning Studio</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html#how-it-works">How it works</a>
+      <a href="../index.html#features">Features</a>
+      <a href="../courses.html">Courses</a>
+      <a href="../index.html#install">Install</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <button class="icon-btn" type="button" onclick="toggleDarkMode()" aria-label="Switch light or dark theme" title="Theme (contrast)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" onclick="toggleMenu(this)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" data-open="false" onclick="closeMenu()">
+    <a href="../index.html#how-it-works">How it works</a>
+    <a href="../index.html#features">Features</a>
+    <a href="../courses.html">Courses</a>
+    <a href="../index.html#install">Install</a>
+    <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="page-head course-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../courses.html">Courses</a><span aria-hidden="true">/</span><a href="../courses.html?category=cs-fundamentals">CS fundamentals</a></nav>
+      <h1>Computer Networks</h1>
+      <p class="meta course-meta"><span><b>138</b> topics</span><span>~67 h</span><span>Intermediate</span><span>8 stages</span></p>
+      <p class="lead">From signals and frames through IP routing, TCP, DNS and the Web to network security, with the delay, window and subnet maths exams ask.</p>
+      <div class="cmd course-cmd"><code>als init --starter computer-networking</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start Computer Networks">Copy</button></div>
+      <p class="course-note">Run it in an empty folder, then open your coding agent there and type <code>/als-teach</code>. You can reorder, drop or add topics before you start.</p>
+    </div>
+  </section>
+
+  <section class="course-overview">
+    <div class="wrap overview-grid">
+          <div class="overview-block"><h2>Who it is for</h2><p>CS undergraduates in a Computer Networks course or preparing for GATE and placements, and developers debugging latency, DNS or TLS</p></div>
+          <div class="overview-block"><h2>By the end you can</h2><ul><li>Compute transmission, propagation and queuing delay, sliding-window link utilisation, and TCP throughput limits from the bandwidth-delay product</li><li>Subnet, allocate and aggregate IPv4 address blocks with CIDR and VLSM, and resolve forwarding decisions by longest prefix match</li><li>Trace protocol exchanges packet by packet: ARP, DHCP, DNS resolution, the TCP handshake and teardown, congestion-window evolution and the TLS 1.3 handshake</li><li>Run link-state and distance-vector routing by hand and explain how OSPF, BGP, multicast trees and SDN controllers turn them into real routing, including how BGP fails</li><li>Apply the cryptography behind TLS, IPsec, DNSSEC and WPA, and design firewall, QoS and DDoS defences for a real network</li><li>Diagnose real latency, DNS, MTU and certificate failures using traceroute, dig, openssl and packet captures</li></ul></div>
+          <div class="overview-block"><h2>Before you start</h2><ul><li>Binary and hexadecimal arithmetic</li><li>Basic probability (binomial and exponential) for statistical multiplexing, ALOHA and queueing</li><li>Reading short Python or C programs</li><li>Graphs and shortest paths at an introductory level (helpful, not required)</li><li>Modular arithmetic at discrete-maths level for the RSA and Diffie-Hellman topics</li></ul></div>
+          <div class="overview-block overview-wide"><h2>Maps to</h2><p>Taught bottom-up in Tanenbaum &amp; Wetherall order and mapped chapter by chapter to Kurose &amp; Ross. Tier 1 covers T&amp;W Ch 1 and K&amp;R Ch 1 (network types, switching, layering, delay, queueing, measurement); Tier 2 T&amp;W Ch 2-3 (physical layer, modulation, DSL, cable, PON and satellite access, framing, CRC, Hamming and Reed-Solomon codes, sliding-window ARQ, HDLC and PPP); Tier 3 T&amp;W Ch 4 with K&amp;R Ch 6 and 7.1-7.3 (channel partitioning, CDMA, ALOHA, CSMA, CSMA/CD, token passing, Ethernet, ARP, switches, STP, VLANs, 802.11); Tier 4 T&amp;W Ch 5.1 and 5.4-5.7 with K&amp;R Ch 4 (router internals, IPv4, fragmentation, CIDR, DHCP, NAT, ICMP, IPv6, scheduling, token bucket, IntServ and DiffServ, AQM, tunnels, MPLS, generalised forwarding); Tier 5 T&amp;W Ch 5.2 with K&amp;R Ch 5 and 7.4-7.7 (flooding, link-state, distance-vector and hierarchical routing, RIP, OSPF, BGP, anycast, broadcast and multicast, SDN, data-centre fabrics, SNMP and NETCONF, cellular networks, mobility and handover); Tier 6 T&amp;W Ch 6 with K&amp;R Ch 3 (UDP, TCP, flow and congestion control, ECN, RPC, RTP, SCTP and MPTCP); Tier 7 T&amp;W Ch 7 with K&amp;R Ch 2 and 9 (sockets, DNS and DNSSEC, SMTP, MIME, FTP, HTTP/1.1 to HTTP/3, CDNs, P2P and DHTs, DASH, VoIP); Tier 8 T&amp;W Ch 8 with K&amp;R Ch 8 (symmetric and public-key cryptography, RSA, MACs and signatures, authentication, TLS, PKI, IPsec, WPA, firewalls, IDS, DDoS) and K&amp;R 6.7&#x27;s day in the life of a web request. Covers the full GATE CS Computer Networks syllabus: OSI and TCP/IP layering; packet, circuit and virtual-circuit switching; framing, error detection, MAC and Ethernet bridging; shortest-path, flooding, distance-vector and link-state routing; fragmentation, IPv4, CIDR, ARP, DHCP, ICMP and NAT; UDP, TCP, sockets, flow and congestion control; DNS, SMTP, HTTP, FTP and email.</p></div>
+    </div>
+  </section>
+
+  <section class="syllabus" id="syllabus">
+    <div class="wrap syllabus-grid">
+      <aside class="stage-nav" aria-label="Stages">
+        <h2>Stages</h2>
+        <ol>
+            <li><a href="#stage-1">Foundations: How the Internet Is Built and Measured<span>13</span></a></li>
+            <li><a href="#stage-2">Physical Layer and Data Link Control<span>19</span></a></li>
+            <li><a href="#stage-3">Medium Access, LANs and Wireless Links<span>16</span></a></li>
+            <li><a href="#stage-4">Network Layer: IP and the Data Plane<span>20</span></a></li>
+            <li><a href="#stage-5">Network Layer: Routing, Control Plane and Mobility<span>20</span></a></li>
+            <li><a href="#stage-6">Transport Layer<span>17</span></a></li>
+            <li><a href="#stage-7">Application Layer<span>20</span></a></li>
+            <li><a href="#stage-8">Network Security<span>13</span></a></li>
+        </ol>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="toggleTopicDetails(this)" aria-pressed="false">Show what each topic covers</button>
+      </aside>
+      <div class="stages">
+        <section class="stage" id="stage-1" aria-labelledby="stage-1-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 1 · 13 topics</span>
+            <h2 id="stage-1-title">Foundations: How the Internet Is Built and Measured</h2>
+            <p>Sets up the vocabulary and the arithmetic used everywhere later: network types, the edge and core, packet switching and layering, the four delay components, queueing with Little&#x27;s law, and how to measure and capture real traffic.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">1.1</span>Edge, Core, Switching and Layering<small>7 topics</small></h3>
+              <p class="module-desc">Maps the physical Internet from home access links to tier-1 backbones, classifies networks by scale and topology, contrasts circuit and packet switching, and introduces layered services, standards bodies, headers and packet capture.</p>
+              <ol class="topics">
+                <li><details><summary><span>Network Edge, Access Networks and the Core</span><small>20 min</small></summary><p>The Internet as hosts at the edge, access networks (DSL, cable, FTTH, Wi-Fi, cellular) that attach them, and a core mesh of routers run by tiered ISPs interconnected at IXPs; why large content providers now build private WANs and peer directly, flattening the old tier-1 hierarchy.</p></details></li>
+                <li><details><summary><span>Network Types and Topologies: PAN, LAN, MAN and WAN</span><small>20 min</small></summary><p>Networks classified by scale (PAN, LAN, MAN, WAN, internetwork) and by physical or logical topology (bus, ring, star, mesh, tree); how link count, single points of failure and broadcast reach differ, and why a full mesh of n nodes needs n(n−1)/2 links while a star needs n−1.</p></details></li>
+                <li><details><summary><span>Circuit, Packet and Virtual-Circuit Switching</span><small>30 min</small></summary><p>Circuit switching reserves a fixed share of every link (FDM or TDM slots) for a call, guaranteeing rate but wasting idle capacity; packet switching uses store-and-forward and statistical multiplexing, admitting more users at the cost of queuing delay and loss. Virtual circuits sit between: per-connection path setup with packet forwarding.</p></details></li>
+                <li><details><summary><span>OSI vs TCP/IP Layering</span><small>20 min</small></summary><p>Why networks are built as layers that each offer a service to the one above, how the seven OSI layers map onto the five-layer Internet stack (presentation and session fold into the application), and where real protocols such as TLS and ARP refuse to fit neatly into one layer.</p></details></li>
+                <li><details><summary><span>Services, Protocols, Interfaces and Standards Bodies</span><small>20 min</small></summary><p>A layer&#x27;s service (what it offers upward through primitives such as CONNECT, SEND and DISCONNECT) is separate from its protocol (the rules peers follow) and its interface; services are connection-oriented or connectionless, reliable or not, and IETF RFCs, IEEE 802 and ITU-T recommendations define the real ones.</p></details></li>
+                <li><details><summary><span>Encapsulation and Header Overhead</span><small>25 min</small></summary><p>Each layer wraps the unit from above in its own header (segment, datagram, frame), and each peer reads only its own layer&#x27;s header; fixed header costs (20 B TCP, 20 B IPv4, 18 B Ethernet plus preamble and inter-frame gap) cap goodput, especially for small payloads.</p></details></li>
+                <li><details><summary><span>Reading Packet Captures with tcpdump and Wireshark</span><small>30 min</small></summary><p>A capture records frames as the NIC hands them to the kernel; tcpdump&#x27;s BPF capture filters choose what to record, Wireshark&#x27;s display filters choose what to show, and the dissector tree peels each frame into Ethernet, IP, TCP and application headers so every later protocol can be checked against real bytes.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.2</span>Delay, Loss, Queueing and Throughput<small>6 topics</small></h3>
+              <p class="module-desc">Derives transmission, propagation, processing and queuing delay, models queues with Little&#x27;s law and M/M/1, finds the delay-minimising packet size, and measures RTT, throughput and goodput on real paths.</p>
+              <ol class="topics">
+                <li><details><summary><span>Transmission, Propagation, Processing and Queuing Delay</span><small>25 min</small></summary><p>Nodal delay is d_proc + d_queue + d_trans + d_prop, where transmission delay L/R depends on packet size and link rate while propagation delay d/s depends only on distance and medium; which term dominates on a LAN, a long-haul fibre and a satellite hop.</p></details></li>
+                <li><details><summary><span>Queuing Delay, Traffic Intensity and Packet Loss</span><small>30 min</small></summary><p>Traffic intensity La/R predicts queuing: negligible delay when small, delay growing without bound as it approaches 1, and an ever-growing queue above 1. Finite buffers turn overload into packet loss; oversized buffers turn it into latency instead.</p></details></li>
+                <li><details><summary><span>Little&#x27;s Law and the M/M/1 Queue</span><small>30 min</small></summary><p>Little&#x27;s law L = λW links average occupancy, arrival rate and time in system for any stable queue; the M/M/1 model with Poisson arrivals and exponential service gives mean time in system 1/(μ − λ) and mean occupancy ρ/(1 − ρ), turning the qualitative traffic-intensity curve into numbers.</p></details></li>
+                <li><details><summary><span>Store-and-Forward Delay and End-to-End Throughput</span><small>30 min</small></summary><p>A store-and-forward router must receive a whole packet before forwarding it, so P packets over N equal links take (N+P−1)·L/R; splitting a message into packets pipelines transmission across hops, and end-to-end throughput is set by the slowest (bottleneck) link.</p></details></li>
+                <li><details><summary><span>Message Switching, Packetisation and the Optimal Packet Size</span><small>30 min</small></summary><p>Message switching stores and forwards a whole message at each hop; cutting it into packets pipelines the hops, but every packet carries a header, so the total delay (P + N − 1)(p + h)/R has a minimum at a payload near √(M·h/(N − 1)) rather than at the smallest possible packet.</p></details></li>
+                <li><details><summary><span>Measuring RTT, Throughput and Goodput</span><small>30 min</small></summary><p>Throughput is bits delivered per second at some layer; goodput counts only application payload after headers and retransmissions; RTT from ping, the TCP handshake or timestamps includes queuing. iperf3 and mtr measure these, and a single-flow test can understate what parallel flows reach.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-2" aria-labelledby="stage-2-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 2 · 19 topics</span>
+            <h2 id="stage-2-title">Physical Layer and Data Link Control</h2>
+            <p>Moves bits onto copper, fibre and radio and frames them across one link: channel capacity, signal loss, coding and modulation, the access networks that reach homes, error detection and correction, and sliding-window reliability as implemented by HDLC and PPP.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">2.1</span>Signals, Capacity and Modulation<small>5 topics</small></h3>
+              <p class="module-desc">Covers what limits a channel&#x27;s bit rate (Nyquist and Shannon), how decibels track signal loss, how line codes and QAM constellations put bits on a medium, and how FDM, TDM and WDM share it.</p>
+              <ol class="topics">
+                <li><details><summary><span>Bandwidth, Baud Rate, Nyquist and Shannon</span><small>30 min</small></summary><p>The difference between bandwidth in hertz, baud (symbols per second) and bit rate; Nyquist&#x27;s noiseless limit 2B·log2(V) and Shannon&#x27;s capacity B·log2(1+S/N) with S/N converted from decibels, and why adding signal levels stops helping once noise dominates.</p></details></li>
+                <li><details><summary><span>Attenuation, Decibels and Link Budgets</span><small>25 min</small></summary><p>Signals weaken with distance: loss in dB is 10·log10(P_in/P_out), dB losses add along a path, dBm references 1 mW, and a link budget subtracts cable, connector and splice losses from transmit power to check the received power stays above receiver sensitivity with margin.</p></details></li>
+                <li><details><summary><span>Line Coding: NRZ, NRZI, Manchester and 4B/5B</span><small>25 min</small></summary><p>Why bits are not sent as plain voltage levels: long runs of identical bits lose clock synchronisation and add DC bias. NRZ-L, NRZI, Manchester (a transition every bit, doubling the baud rate) and block codes such as 4B/5B and 8b/10b trade signalling rate for guaranteed transitions.</p></details></li>
+                <li><details><summary><span>Digital Modulation: ASK, FSK, PSK and QAM</span><small>30 min</small></summary><p>Passband links carry bits by varying a carrier&#x27;s amplitude, frequency or phase; QAM varies amplitude and phase together, so a constellation of M points carries log2(M) bits per symbol, but denser constellations pack points closer and need a higher SNR for the same error rate.</p></details></li>
+                <li><details><summary><span>Multiplexing (FDM, TDM, WDM) and Transmission Media</span><small>25 min</small></summary><p>How one medium is shared: FDM splits frequency, synchronous TDM gives each source a fixed slot whether or not it has data, statistical TDM allocates slots on demand, and WDM puts many wavelengths on one fibre; plus why twisted pair, coax, fibre and radio differ in attenuation, bandwidth and noise immunity.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.2</span>Access Networks: DSL, Cable, Fibre and Satellite<small>3 topics</small></h3>
+              <p class="module-desc">Compares the last-mile technologies that connect homes and businesses, showing why DSL rates fall with loop length, why cable and PON capacity is shared among neighbours, and why satellite latency depends on orbit height.</p>
+              <ol class="topics">
+                <li><details><summary><span>The Telephone Local Loop, DSL and Cable (DOCSIS) Access</span><small>25 min</small></summary><p>DSL reuses the copper telephone loop by splitting its spectrum into many narrow subcarriers (DMT), with more spectrum downstream than upstream, so the rate falls with loop length; cable runs DOCSIS over shared hybrid fibre-coax, where all homes on a node share the downstream channels and contend for upstream slots.</p></details></li>
+                <li><details><summary><span>Fibre to the Home and Passive Optical Networks</span><small>25 min</small></summary><p>A passive optical network shares one fibre from the provider&#x27;s OLT through unpowered splitters to 32-128 homes; downstream is broadcast on one wavelength and encrypted per ONT, while upstream uses TDMA grants scheduled by the OLT after ranging, so homes never collide.</p></details></li>
+                <li><details><summary><span>Satellite Links: GEO Latency and LEO Constellations</span><small>25 min</small></summary><p>A geostationary satellite orbits 35,786 km up, so one ground-satellite-ground hop adds roughly 240-280 ms one way and TCP struggles with the resulting BDP; low-Earth-orbit constellations at 500-1,200 km cut RTTs to tens of milliseconds but need frequent handovers between fast-moving satellites.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.3</span>Framing and Error Control<small>5 topics</small></h3>
+              <p class="module-desc">Shows how a receiver finds frame boundaries with stuffing, and compares parity, the Internet checksum, CRC, Hamming, Reed-Solomon and LDPC codes by which errors each detects or corrects and what each costs in check bits.</p>
+              <ol class="topics">
+                <li><details><summary><span>Framing: Byte Count, Byte Stuffing and Bit Stuffing</span><small>25 min</small></summary><p>How a receiver finds frame boundaries in a bit stream: a length field (fragile if corrupted), flag bytes with escape-byte stuffing, or the HDLC flag 01111110 with a 0 inserted after every five consecutive 1s, and the worst-case overhead each scheme adds.</p></details></li>
+                <li><details><summary><span>Parity Bits and the Internet Checksum</span><small>25 min</small></summary><p>Single parity detects any odd number of flipped bits; two-dimensional parity can locate and correct a single error; the 16-bit one&#x27;s-complement Internet checksum is cheap in software but blind to reordered 16-bit words and many multi-bit errors, so it backs up rather than replaces the link CRC.</p></details></li>
+                <li><details><summary><span>Cyclic Redundancy Check (CRC)</span><small>35 min</small></summary><p>CRC treats bits as polynomial coefficients over GF(2): append r zeros, divide by an (r+1)-bit generator using XOR long division, and send the remainder. A good generator catches all single-bit errors, all odd-count errors when (x+1) is a factor, and every burst of length r or less.</p></details></li>
+                <li><details><summary><span>Hamming Distance and Hamming Codes</span><small>35 min</small></summary><p>Detecting d errors needs minimum code distance d+1 and correcting d needs 2d+1; Hamming codes put parity bits at power-of-two positions so the syndrome spells out the bad bit, needing r check bits with 2^r ≥ m + r + 1; and when forward error correction beats retransmission.</p></details></li>
+                <li><details><summary><span>Forward Error Correction: Reed-Solomon, Convolutional and LDPC Codes</span><small>30 min</small></summary><p>Practical FEC goes beyond Hamming: Reed-Solomon codes correct t symbol errors with 2t check symbols and are strong against bursts; convolutional codes spread each bit over several outputs and are decoded with Viterbi; LDPC and turbo codes approach Shannon capacity; interleaving turns bursts into scattered errors.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.4</span>Flow Control, Sliding-Window ARQ and HDLC<small>6 topics</small></h3>
+              <p class="module-desc">Builds reliability over a lossy link from stop-and-wait to Go-Back-N and Selective Repeat, sizes the window and sequence space from bandwidth and delay, measures each scheme under frame errors, and reads HDLC and PPP as real implementations.</p>
+              <ol class="topics">
+                <li><details><summary><span>Stop-and-Wait ARQ and Link Utilisation</span><small>30 min</small></summary><p>Stop-and-wait sends one frame, waits for its ACK and retransmits on timeout; a 1-bit sequence number distinguishes a retransmission from a new frame when an ACK is lost. Utilisation is 1/(1+2a) with a = propagation time / transmission time, so it collapses on long or fast links.</p></details></li>
+                <li><details><summary><span>Go-Back-N ARQ</span><small>30 min</small></summary><p>Go-Back-N allows up to N unacknowledged frames, uses cumulative ACKs and one timer for the oldest frame, and has the receiver discard any out-of-order frame, so one loss forces retransmission of everything sent after it: a simple receiver bought with wasted bandwidth under loss.</p></details></li>
+                <li><details><summary><span>Selective Repeat ARQ</span><small>30 min</small></summary><p>Selective Repeat acknowledges each frame individually, keeps a timer per frame and buffers out-of-order frames at the receiver, so only lost frames are resent; the price is receiver memory and a sequence space at least twice the window so old and new frames stay distinguishable.</p></details></li>
+                <li><details><summary><span>Sizing the Window and the Sequence Number Space</span><small>35 min</small></summary><p>A sliding window keeps the pipe full when W ≥ 1 + 2a frames, giving utilisation min(1, W/(1+2a)); the sequence field must then satisfy W ≤ 2^k − 1 for Go-Back-N and W ≤ 2^(k−1) for Selective Repeat, tying link geometry directly to header size.</p></details></li>
+                <li><details><summary><span>ARQ Efficiency with Frame Errors</span><small>30 min</small></summary><p>With frame error probability p, stop-and-wait needs 1/(1 − p) attempts per frame, giving utilisation (1 − p)/(1 + 2a); with a window of at least 1 + 2a, Selective Repeat achieves 1 − p while Go-Back-N achieves (1 − p)/(1 + 2ap), because each loss resends a whole window.</p></details></li>
+                <li><details><summary><span>HDLC and PPP: Data Link Protocols in Practice</span><small>25 min</small></summary><p>HDLC frames carry flag, address, control and FCS fields: I-frames hold numbered data with piggybacked acknowledgements, S-frames (RR, RNR, REJ, SREJ) do flow and error control, U-frames manage the link; PPP keeps HDLC-like framing but adds LCP option negotiation and NCPs such as IPCP to configure IP.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-3" aria-labelledby="stage-3-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 3 · 16 topics</span>
+            <h2 id="stage-3-title">Medium Access, LANs and Wireless Links</h2>
+            <p>Shares one channel among many stations and joins links into LANs: partitioning, random-access and collision-free MAC protocols, Ethernet from coax to 100G, ARP, switches, spanning tree and VLANs, then radio links and the 802.11 protocols that run over them.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">3.1</span>Medium Access Control Protocols<small>5 topics</small></h3>
+              <p class="module-desc">Analyses how stations share one channel: TDMA, FDMA and CDMA partitioning, ALOHA&#x27;s throughput limits, CSMA persistence policies, CSMA/CD and the minimum frame size, and collision-free bit-map, token and countdown schemes.</p>
+              <ol class="topics">
+                <li><details><summary><span>Channel Partitioning: TDMA, FDMA and CDMA</span><small>30 min</small></summary><p>Static MAC protocols divide a shared channel: TDMA gives each station a time slot, FDMA a frequency band, and CDMA a chip sequence orthogonal to every other, so stations transmit at once and a receiver recovers one of them from the normalised inner product of the received signal with that station&#x27;s code.</p></details></li>
+                <li><details><summary><span>Pure and Slotted ALOHA</span><small>30 min</small></summary><p>Random access without carrier sensing: pure ALOHA&#x27;s vulnerable period of two frame times gives throughput S = G·e^(−2G), peaking at 1/(2e) ≈ 18.4%; slotting halves the vulnerable period to S = G·e^(−G), peaking at 1/e ≈ 36.8% at G = 1, at the cost of clock synchronisation.</p></details></li>
+                <li><details><summary><span>1-Persistent, Non-Persistent and p-Persistent CSMA</span><small>25 min</small></summary><p>Carrier sensing still needs a policy for a busy channel: 1-persistent transmits the instant it goes idle (low delay, collisions when several are waiting), non-persistent waits a random time before sensing again (fewer collisions, more delay), and p-persistent sends in each slot with probability p, trading the two.</p></details></li>
+                <li><details><summary><span>CSMA/CD and the Minimum Frame Size</span><small>30 min</small></summary><p>Carrier sense cannot prevent collisions because a station hears another only after the propagation delay; collision detection aborts and jams early, but only if the sender is still transmitting when the collision returns, so a frame must last at least 2·Tprop, giving L_min = 2·Tprop·R.</p></details></li>
+                <li><details><summary><span>Collision-Free Protocols: Bit-Map, Token Passing and Binary Countdown</span><small>30 min</small></summary><p>Some MAC protocols avoid collisions by design: the bit-map protocol reserves one contention slot per station, token passing lets only the holder of a circulating token send, and binary countdown resolves contention by broadcasting station addresses bit by bit; each bounds delay but pays overhead that caps efficiency.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.2</span>Ethernet and Switched LANs<small>7 topics</small></h3>
+              <p class="module-desc">Connects hosts within one LAN: the Ethernet frame and its speed generations, IP-to-MAC resolution with ARP, switch learning and flooding, collision versus broadcast domains, loop prevention with spanning tree, and VLAN segmentation.</p>
+              <ol class="topics">
+                <li><details><summary><span>Ethernet Frames and Binary Exponential Backoff</span><small>25 min</small></summary><p>The Ethernet II frame (preamble and SFD, destination and source MAC, EtherType, 46-1500 B payload, CRC-32 FCS: 64-1518 B excluding preamble), padding for short payloads, and backoff after the nth collision choosing K from 0 to 2^min(n,10) − 1 slot times, giving up after 16 attempts.</p></details></li>
+                <li><details><summary><span>Ethernet Evolution: Fast, Gigabit, 10G and Beyond</span><small>25 min</small></summary><p>Ethernet kept its frame format while the physical layer changed: 100BASE-TX, 1000BASE-T over four pairs, 10G and 100G-plus over fibre; full-duplex point-to-point links to switches made CSMA/CD obsolete, autonegotiation picks speed and duplex, and PAUSE frames add link-level flow control.</p></details></li>
+                <li><details><summary><span>ARP: Mapping IP Addresses to MAC Addresses</span><small>25 min</small></summary><p>Why a frame needs a MAC address even though the packet carries an IP address: ARP broadcasts a who-has request and caches the unicast reply; a host ARPs only for destinations on its own subnet and otherwise for its default gateway; gratuitous ARP announces changes and nothing is authenticated.</p></details></li>
+                <li><details><summary><span>Switches, MAC Learning and Broadcast Domains</span><small>30 min</small></summary><p>A switch learns source-MAC-to-port mappings, forwards known unicast out of one port, floods unknown and broadcast frames, and ages entries out; this gives each port its own collision domain but leaves one broadcast domain, and a loop becomes a broadcast storm unless the Spanning Tree Protocol blocks a link.</p></details></li>
+                <li><details><summary><span>Repeaters, Hubs, Bridges, Switches and Routers: Collision and Broadcast Domains</span><small>25 min</small></summary><p>Each interconnection device works at one layer: repeaters and hubs regenerate bits and extend a single collision domain, bridges and switches forward by MAC address and give each port its own collision domain, routers forward by IP address and end the broadcast domain, and gateways translate at higher layers.</p></details></li>
+                <li><details><summary><span>The Spanning Tree Protocol</span><small>35 min</small></summary><p>Redundant switch links create loops that layer 2 cannot survive, because frames have no TTL; STP elects the root bridge with the lowest bridge ID, picks each switch&#x27;s root port by lowest path cost and one designated port per segment, blocks the rest and recomputes when BPDUs stop; RSTP cuts convergence from about 50 s to seconds.</p></details></li>
+                <li><details><summary><span>VLANs and 802.1Q Trunking</span><small>25 min</small></summary><p>VLANs partition one switched network into separate broadcast domains; access ports carry one VLAN untagged while trunk ports insert a 4-byte 802.1Q tag with a 12-bit VLAN ID (4094 usable), and traffic between VLANs must pass through a router or layer-3 switch.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.3</span>Wireless Links and 802.11<small>4 topics</small></h3>
+              <p class="module-desc">Explains why radio loses frames through path loss, fading and interference, how 802.11 avoids collisions and addresses frames through access points, and how rate adaptation, aggregation and power saving shape Wi-Fi throughput.</p>
+              <ol class="topics">
+                <li><details><summary><span>Wireless Link Characteristics: Path Loss, Multipath and SNR</span><small>25 min</small></summary><p>Radio links differ from wires: free-space path loss grows with the square of distance and of frequency, walls absorb, multipath reflections cause fading and inter-symbol interference, and interference adds noise, so the bit error rate depends on SNR and the modulation chosen, and links fade in and out within milliseconds.</p></details></li>
+                <li><details><summary><span>CSMA/CA, Hidden Terminals and RTS/CTS</span><small>30 min</small></summary><p>Why 802.11 avoids rather than detects collisions: a radio cannot hear others while transmitting, and hidden terminals cannot hear each other at all. DIFS, a random backoff that counts down only while the channel is idle, link-layer ACKs after SIFS and optional RTS/CTS reservation replace collision detection.</p></details></li>
+                <li><details><summary><span>802.11 Architecture, Frame Addressing and Roaming</span><small>25 min</small></summary><p>An 802.11 BSS is a set of stations associated with an access point that bridges to Ethernet; stations find APs through beacons or probes on non-overlapping channels; data frames carry three addresses (receiver, transmitter and router or final destination); roaming between APs on one subnet keeps the IP because switches relearn the MAC.</p></details></li>
+                <li><details><summary><span>802.11 Rate Adaptation, Aggregation and Power Management</span><small>30 min</small></summary><p>Wi-Fi picks a modulation and coding scheme per frame from recent delivery success (rate adaptation), amortises fixed preamble and backoff costs with A-MPDU aggregation and block ACKs, and lets clients sleep between beacons, waking for traffic flagged in the TIM; one slow client consumes airtime for everyone.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-4" aria-labelledby="stage-4-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 4 · 20 topics</span>
+            <h2 id="stage-4-title">Network Layer: IP and the Data Plane</h2>
+            <p>Moves packets across many links: the IPv4 datagram and fragmentation, router internals, address planning with CIDR and VLSM, DHCP, NAT, ICMP and IPv6, then the scheduling, shaping and queue management behind quality of service, and the tunnels and label switching layered on IP.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">4.1</span>The IPv4 Datagram and the Router<small>3 topics</small></h3>
+              <p class="module-desc">Separates per-packet forwarding from route computation, walks through router hardware and head-of-line blocking, decodes the IPv4 header field by field, and works fragmentation and path MTU discovery.</p>
+              <ol class="topics">
+                <li><details><summary><span>Forwarding vs Routing and Router Internals</span><small>30 min</small></summary><p>Forwarding is the per-packet data-plane action of moving a packet from input to output port in nanoseconds; routing is the control-plane computation of the table over milliseconds to seconds. Inside a router: input-port lookup, a switching fabric (memory, bus or crossbar), output queues, and head-of-line blocking at input queues.</p></details></li>
+                <li><details><summary><span>The IPv4 Datagram Header</span><small>30 min</small></summary><p>The 20-60 byte IPv4 header: version, IHL in 32-bit words, DSCP/ECN, total length, identification, DF/MF flags, fragment offset, TTL, protocol number (1 ICMP, 6 TCP, 17 UDP), header checksum and addresses; which fields routers modify per hop and why that forces a checksum update.</p></details></li>
+                <li><details><summary><span>IP Fragmentation and Path MTU Discovery</span><small>35 min</small></summary><p>When a datagram exceeds the next link&#x27;s MTU, an IPv4 router splits it into fragments whose data lengths are multiples of 8 bytes, sharing one identification value, with offsets in 8-byte units and MF set on all but the last; only the destination reassembles, so one lost fragment loses the datagram, and DF plus ICMP lets hosts discover the path MTU instead.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.2</span>Addressing, Subnetting and Prefix Matching<small>5 topics</small></h3>
+              <p class="module-desc">Takes IPv4 addressing from classful blocks to CIDR, with the subnetting, special-purpose and broadcast addresses, VLSM allocation, aggregation and longest-prefix-match calculations that dominate exam papers and real address plans.</p>
+              <ol class="topics">
+                <li><details><summary><span>Classful Addressing and Why It Failed</span><small>20 min</small></summary><p>Classes A (/8, leading 0), B (/16, leading 10), C (/24, leading 110), D (multicast, 1110) and E; special ranges such as 127.0.0.0/8 loopback and the RFC 1918 private blocks; and why fixed class sizes wasted addresses and exhausted class B space, forcing CIDR.</p></details></li>
+                <li><details><summary><span>CIDR Notation and Subnetting</span><small>35 min</small></summary><p>CIDR writes a block as a.b.c.d/x where the first x bits are the network prefix; a /x block holds 2^(32−x) addresses and 2^(32−x) − 2 usable hosts after the network and broadcast addresses; subnetting borrows host bits to make equal smaller blocks, and ANDing with the mask tells whether two hosts share a subnet.</p></details></li>
+                <li><details><summary><span>Special-Purpose IPv4 Addresses and Subnet Edge Cases</span><small>25 min</small></summary><p>Not every address is assignable: each subnet&#x27;s network and directed-broadcast addresses, limited broadcast 255.255.255.255, 0.0.0.0 as &#x27;this host&#x27;, 127/8 loopback, 169.254/16 link-local, RFC 1918 private and 100.64/10 shared space, 224/4 multicast and the documentation ranges; /31 and /32 prefixes behave specially.</p></details></li>
+                <li><details><summary><span>VLSM: Variable-Length Subnet Planning</span><small>30 min</small></summary><p>Variable-length subnet masks size each subnet to its need instead of using one fixed mask; allocating the largest blocks first on boundaries aligned to their own size avoids overlaps and keeps leftover space contiguous for growth.</p></details></li>
+                <li><details><summary><span>Supernetting, Route Aggregation and Longest Prefix Match</span><small>35 min</small></summary><p>Contiguous, aligned blocks can be advertised as one shorter prefix to shrink routing tables, so forwarding needs longest prefix match: the most specific matching entry wins, which lets a customer keep a more-specific route inside an aggregate. Lookups use tries in software and TCAM in hardware.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.3</span>DHCP, NAT, ICMP and IPv6<small>5 topics</small></h3>
+              <p class="module-desc">Covers the protocols that make IP usable: automatic configuration with DHCP, address sharing with NAT, error reporting and path discovery with ICMP, and IPv6&#x27;s header, address scopes, autoconfiguration and migration path.</p>
+              <ol class="topics">
+                <li><details><summary><span>DHCP: Discover, Offer, Request, Acknowledge</span><small>25 min</small></summary><p>How a host with no address obtains one: a broadcast Discover from 0.0.0.0 over UDP ports 67/68, then Offer, Request and Ack, with the lease renewed at half its lifetime; DHCP also delivers the mask, default gateway and DNS servers, and relay agents carry the broadcast across subnets.</p></details></li>
+                <li><details><summary><span>NAT and Port Address Translation</span><small>30 min</small></summary><p>A NAT router rewrites a private source IP and port to its public IP and a chosen port, keeping a translation table to reverse the replies; this stretched IPv4 but breaks end-to-end addressing, drops unsolicited inbound connections, and forces peer-to-peer applications into hole punching or relays.</p></details></li>
+                <li><details><summary><span>ICMP, ping and traceroute</span><small>25 min</small></summary><p>ICMP carries network-layer errors and probes inside IP: echo request and reply (types 8 and 0), destination unreachable (type 3, including code 4 &#x27;fragmentation needed&#x27;) and time exceeded (type 11). traceroute sends probes with TTL 1, 2, 3 and so on, and collects the time-exceeded replies to reveal each hop.</p></details></li>
+                <li><details><summary><span>IPv6 Addressing, Header and Transition</span><small>35 min</small></summary><p>IPv6 uses 128-bit addresses and a fixed 40-byte header with extension headers, no header checksum and no router fragmentation; Neighbor Discovery replaces ARP and SLAAC lets hosts configure themselves; dual stack, tunnelling and NAT64/DNS64 carry the transition from IPv4.</p></details></li>
+                <li><details><summary><span>IPv6 Address Types, SLAAC and Neighbor Discovery</span><small>30 min</small></summary><p>IPv6 addresses are scoped: global unicast 2000::/3, link-local fe80::/10 on every interface, unique local fc00::/7 and multicast ff00::/8, with no broadcast. A host forms an interface ID (EUI-64 or random), runs duplicate address detection, learns prefixes from Router Advertisements and resolves neighbours via solicited-node multicast.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.4</span>Scheduling, Traffic Shaping and Quality of Service<small>4 topics</small></h3>
+              <p class="module-desc">Decides which queued packet leaves next and how fast flows may send: FIFO, priority and weighted fair queueing, leaky and token buckets, the IntServ and DiffServ service models, and early-drop queue management against bufferbloat.</p>
+              <ol class="topics">
+                <li><details><summary><span>Packet Scheduling: FIFO, Priority, Round Robin and WFQ</span><small>30 min</small></summary><p>When packets queue for an output link the scheduler picks the next one: FIFO serves in arrival order, strict priority always serves the high class first and can starve the others, round robin cycles through classes, and weighted fair queueing guarantees class i a share w_i/Σw of the link while others are busy.</p></details></li>
+                <li><details><summary><span>Traffic Shaping: Leaky Bucket and Token Bucket</span><small>30 min</small></summary><p>A leaky bucket smooths output to a constant rate; a token bucket with rate r and depth b admits bursts up to b while bounding the long-term rate to r, so traffic in time t is at most b + r·t and a burst at line rate M lasts S = b/(M − r). Shaping delays excess traffic; policing drops or marks it.</p></details></li>
+                <li><details><summary><span>Quality of Service: IntServ, RSVP and DiffServ</span><small>25 min</small></summary><p>IntServ reserves resources per flow with RSVP signalling and admission control, guaranteeing delay but keeping per-flow state in every router; DiffServ marks packets with a 6-bit DSCP at the network edge and core routers apply per-hop behaviours such as Expedited and Assured Forwarding, scaling well but assuring only classes.</p></details></li>
+                <li><details><summary><span>Active Queue Management: RED, CoDel and PIE</span><small>30 min</small></summary><p>Drop-tail queues signal congestion only once they are full, causing bufferbloat and synchronised TCP backoff; RED drops or marks with a probability that rises between two average-queue thresholds, while CoDel targets the time packets spend queued (5 ms over a 100 ms interval) and PIE controls estimated queue delay.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.5</span>Middleboxes, Tunnels and Label Switching<small>3 topics</small></h3>
+              <p class="module-desc">Looks at what sits in and on top of the IP path: middleboxes that strain the end-to-end argument, tunnels and overlays that carry one network across another, and MPLS label switching for carrier traffic engineering and VPNs.</p>
+              <ol class="topics">
+                <li><details><summary><span>Middleboxes and the End-to-End Argument</span><small>25 min</small></summary><p>The end-to-end argument (Saltzer, Reed and Clark, 1984) holds that functions such as reliability and security can only be completed at the endpoints, so the core should stay simple; yet NATs, firewalls, load balancers and WAN optimisers now sit in the path, reading and rewriting packets and making new transport features hard to deploy.</p></details></li>
+                <li><details><summary><span>Tunnelling and Overlays: IP-in-IP, GRE and VXLAN</span><small>25 min</small></summary><p>A tunnel carries one protocol&#x27;s packets as the payload of another: IP-in-IP and GRE wrap a whole IP packet in a new IP header so it can cross a network that cannot route it, VXLAN wraps Ethernet frames in UDP to stretch layer-2 segments over a layer-3 fabric, and each wrapper shrinks the usable MTU.</p></details></li>
+                <li><details><summary><span>MPLS Label Switching and Traffic Engineering</span><small>30 min</small></summary><p>MPLS inserts a 32-bit shim with a 20-bit label between layer 2 and IP; label-switching routers forward by exact label lookup and swap, while the ingress router picks the label-switched path, so traffic can follow explicitly engineered routes and carriers can run isolated customer VPNs over one core.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-5" aria-labelledby="stage-5-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 5 · 20 topics</span>
+            <h2 id="stage-5-title">Network Layer: Routing, Control Plane and Mobility</h2>
+            <p>Explains how forwarding tables get filled and kept valid: shortest-path algorithms and their failure modes, hierarchical, intra-AS and inter-AS routing, broadcast and multicast trees, software-defined control and network management, and routing to hosts that move.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">5.1</span>Routing Algorithms<small>5 topics</small></h3>
+              <p class="module-desc">Starts from the optimality principle and flooding, works Dijkstra&#x27;s link-state and Bellman-Ford distance-vector algorithms by hand, shows why distance vector counts to infinity, and computes how hierarchy shrinks routing tables.</p>
+              <ol class="topics">
+                <li><details><summary><span>The Optimality Principle, Sink Trees and Flooding</span><small>25 min</small></summary><p>If router J lies on the optimal path from I to K, the optimal path from J to K follows the same route, so all best routes to one destination form a sink tree; flooding sends each packet out every link except the one it arrived on, reaching every router by every path, and needs hop limits or sequence numbers to stop.</p></details></li>
+                <li><details><summary><span>Link-State Routing and Dijkstra&#x27;s Algorithm</span><small>35 min</small></summary><p>Every router floods link-state advertisements so all hold the same topology map, then runs Dijkstra to build a shortest-path tree and its forwarding table; the cost is O(n²) or O(E log V) per run, and load-sensitive link costs can make routes oscillate.</p></details></li>
+                <li><details><summary><span>Distance-Vector Routing and Bellman-Ford</span><small>30 min</small></summary><p>Each router keeps estimates D_x(y) = min over neighbours v of c(x,v) + D_v(y) and sends its vector to its neighbours whenever it changes; the computation is distributed, iterative and asynchronous, needs no global map, and converges to shortest paths while costs stay fixed.</p></details></li>
+                <li><details><summary><span>Count-to-Infinity, Split Horizon and Poisoned Reverse</span><small>35 min</small></summary><p>Good news propagates in a few exchanges but bad news slowly: when a link cost rises, neighbours bounce stale routes through each other, raising the cost in small steps. Split horizon and poisoned reverse fix two-node loops but not loops of three or more routers, which is why RIP caps infinity at 16.</p></details></li>
+                <li><details><summary><span>Hierarchical Routing and Routing Table Size</span><small>25 min</small></summary><p>Flat routing needs a table entry per router; grouping routers into regions, and regions into clusters, lets each router keep entries for its own region plus one per other region, cutting the table from N entries to about 2√N with two levels and to about e·ln N with ln N levels, at the cost of some longer paths.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.2</span>Intra-AS and Inter-AS Routing Protocols<small>5 topics</small></h3>
+              <p class="module-desc">Applies the algorithms to the real Internet: why routing is split by autonomous system, RIP and OSPF inside an AS, BGP&#x27;s policy-driven route selection between ASes, anycast and inbound traffic engineering, and how leaks and hijacks happen.</p>
+              <ol class="topics">
+                <li><details><summary><span>Autonomous Systems, Intra-AS Routing and RIP</span><small>25 min</small></summary><p>Routing splits into intra-AS protocols that optimise cost inside one administration and inter-AS routing that follows business policy, for scale and autonomy; RIP is the simplest intra-AS protocol, with a hop-count metric, a 15-hop limit, advertisements every 30 seconds over UDP 520 and a 180-second route timeout.</p></details></li>
+                <li><details><summary><span>OSPF: Areas, LSAs and Link Costs</span><small>30 min</small></summary><p>OSPF floods link-state advertisements reliably directly over IP (protocol 89), discovers neighbours with hellos, and organises routers into areas around backbone area 0, with border routers summarising between areas so floods and SPF runs stay local; link cost is reference bandwidth divided by interface bandwidth.</p></details></li>
+                <li><details><summary><span>BGP: Path Vectors, Route Selection and Policy</span><small>40 min</small></summary><p>BGP sessions over TCP port 179 exchange prefixes with attributes such as AS-PATH (also used for loop detection) and NEXT-HOP; eBGP runs between ASes and iBGP inside one. Selection prefers the highest LOCAL-PREF, then the shortest AS-PATH, then the closest NEXT-HOP (hot-potato), and export follows customer, peer and provider relationships.</p></details></li>
+                <li><details><summary><span>Anycast and BGP Traffic Engineering</span><small>30 min</small></summary><p>Anycast announces one prefix from many sites so BGP delivers each client to a topologically near one, spreading load and absorbing DDoS traffic with no client changes; operators steer inbound traffic with AS-path prepending, MED and more-specific prefixes, and outbound traffic with local preference.</p></details></li>
+                <li><details><summary><span>BGP Route Leaks, Hijacks and RPKI</span><small>35 min</small></summary><p>BGP accepts announcements largely on trust: a hijack originates someone else&#x27;s prefix, a leak re-advertises routes beyond their intended scope, and a withdrawal can make a network vanish. RPKI route origin validation, max-prefix limits and customer prefix filters reduce the risk, but RPKI checks only the origin AS, not the path.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.3</span>Broadcast and Multicast Routing<small>3 topics</small></h3>
+              <p class="module-desc">Delivers one packet to many receivers efficiently with reverse path forwarding and spanning trees, manages group membership through IGMP, and contrasts source-based and shared multicast trees built by DVMRP and PIM.</p>
+              <ol class="topics">
+                <li><details><summary><span>Broadcast Routing: Reverse Path Forwarding and Spanning Trees</span><small>25 min</small></summary><p>Delivering one packet to every router can use source duplication, uncontrolled flooding, sequence-number-controlled flooding, reverse path forwarding (forward a broadcast only if it arrived on the link toward the source on the unicast shortest path), or a spanning tree that puts exactly one copy on each tree link.</p></details></li>
+                <li><details><summary><span>IP Multicast Addressing and IGMP</span><small>25 min</small></summary><p>IP multicast sends one packet to a group address in 224.0.0.0/4 that any host may join; hosts tell their local router which groups they want with IGMP membership reports and leaves, the router queries periodically, switches snoop IGMP to keep group traffic off uninterested ports, and group IPs map onto 01:00:5E Ethernet MACs.</p></details></li>
+                <li><details><summary><span>Multicast Routing: DVMRP, PIM and Shared Trees</span><small>30 min</small></summary><p>Multicast routers build delivery trees: source-based trees, one per sender, built by flood-and-prune RPF in DVMRP or PIM dense mode, suit dense groups, while shared trees rooted at a rendezvous point (PIM sparse mode) scale to sparse groups at the price of longer paths and load on the RP.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.4</span>SDN, Data-Centre Fabrics and Network Management<small>4 topics</small></h3>
+              <p class="module-desc">Covers the modern control plane: match-action forwarding and OpenFlow, logically centralised SDN controllers, leaf-spine data-centre fabrics with ECMP, and the SNMP, NETCONF and telemetry tools operators use to run networks.</p>
+              <ol class="topics">
+                <li><details><summary><span>Generalised Forwarding: Match-Plus-Action and OpenFlow</span><small>30 min</small></summary><p>Generalised forwarding replaces &#x27;look up the destination, pick a port&#x27; with flow tables whose prioritised entries match many header fields (ingress port, MACs, VLAN, IPs, transport ports) and apply actions such as forward, drop, rewrite a field or send to the controller, so one abstraction expresses switching, routing, firewalling and NAT.</p></details></li>
+                <li><details><summary><span>SDN Controllers and the Logically Centralised Control Plane</span><small>30 min</small></summary><p>Software-defined networking moves the control plane into a logically centralised controller that collects topology and state from switches through a southbound API such as OpenFlow, runs network applications through northbound APIs and installs flow tables; this eases traffic engineering but makes controller availability and consistency critical.</p></details></li>
+                <li><details><summary><span>Data-Centre Networks: Clos Fabrics and ECMP</span><small>30 min</small></summary><p>Data centres replaced oversubscribed tree topologies with leaf-spine Clos fabrics in which every leaf connects to every spine, giving many equal-cost paths; ECMP hashes each flow&#x27;s 5-tuple onto one path so a flow&#x27;s packets stay in order, and the oversubscription ratio sets worst-case cross-rack bandwidth.</p></details></li>
+                <li><details><summary><span>Network Management: SNMP, NETCONF/YANG and Telemetry</span><small>25 min</small></summary><p>Operators monitor and configure devices through management protocols: SNMP polls counters in a MIB over UDP and receives traps, NETCONF and RESTCONF push structured configuration modelled in YANG with transactional commit and rollback, and streaming telemetry replaces slow polling with pushed counters.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.5</span>Cellular Networks and Mobility<small>3 topics</small></h3>
+              <p class="module-desc">Follows a phone through a 4G or 5G network: radio access and core elements, how home agents and gateways keep a stable address while the device moves, and how handover keeps calls and connections alive between cells.</p>
+              <ol class="topics">
+                <li><details><summary><span>Cellular Network Architecture: 4G LTE and 5G</span><small>30 min</small></summary><p>A cellular network splits into a radio access network of base stations (eNodeB, gNB) and a core: in 4G the MME handles signalling and mobility, the HSS stores subscriber data, and serving and PDN gateways tunnel user IP traffic in GTP; 5G breaks the core into service-based functions (AMF, SMF, UPF) and adds network slicing.</p></details></li>
+                <li><details><summary><span>Mobility Management: Home Networks, Indirect and Direct Routing</span><small>30 min</small></summary><p>A mobile node keeps a permanent home address while visiting other networks: with indirect routing a home agent intercepts its packets and tunnels them to a care-of address, giving triangle routing, while direct routing lets the correspondent learn the care-of address; Mobile IP standardised this and cellular cores use home and visited networks.</p></details></li>
+                <li><details><summary><span>Handover in Cellular and Wi-Fi Networks</span><small>25 min</small></summary><p>Handover moves an active connection between base stations based on signal measurements: the source base station decides, prepares the target, orders the phone to switch and forwards buffered packets, while the core moves the GTP tunnel endpoint; Wi-Fi roaming is client-driven and far less coordinated.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-6" aria-labelledby="stage-6-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 6 · 17 topics</span>
+            <h2 id="stage-6-title">Transport Layer</h2>
+            <p>Builds process-to-process delivery on top of best-effort IP: UDP, the TCP state machine, reliable delivery, timers and small-segment rules, flow control, congestion signals from loss, delay and ECN, and transports designed for RPC, real-time media and multiple paths.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">6.1</span>UDP, TCP Segments and Connection Management<small>4 topics</small></h3>
+              <p class="module-desc">Introduces ports and demultiplexing, UDP&#x27;s 8-byte header, TCP&#x27;s byte-numbered segments, the handshake, teardown and TIME_WAIT, and the less-travelled states, resets and half-closes that show up in production socket listings.</p>
+              <ol class="topics">
+                <li><details><summary><span>Ports, Demultiplexing and UDP</span><small>25 min</small></summary><p>Transport protocols deliver to processes using 16-bit ports: UDP demultiplexes on destination IP and port, TCP on the full 4-tuple. UDP adds only an 8-byte header (ports, length, checksum) with no handshake, ordering or retransmission and preserves message boundaries; FTP&#x27;s separate control (21) and data connections show one application using several ports.</p></details></li>
+                <li><details><summary><span>TCP Segment Structure and Sequence Numbers</span><small>30 min</small></summary><p>TCP numbers bytes, not segments: the sequence number is the first byte&#x27;s position counted from a random ISN, and the ACK is the next byte expected. The header holds ports, seq, ack, header length, flags (SYN, ACK, FIN, RST, PSH, ECE, CWR), a 16-bit receive window, checksum and options such as MSS, window scale, SACK and timestamps.</p></details></li>
+                <li><details><summary><span>Three-Way Handshake, Teardown and TIME_WAIT</span><small>35 min</small></summary><p>SYN, SYN-ACK and ACK synchronise both ISNs and negotiate options; FIN/ACK pairs close each direction independently; the side that closes first waits in TIME_WAIT for 2×MSL to absorb delayed duplicates and resend a lost final ACK. Half-open SYN floods exhaust server state unless SYN cookies are used.</p></details></li>
+                <li><details><summary><span>The TCP State Machine, RST and Half-Close</span><small>30 min</small></summary><p>TCP&#x27;s 11 states include paths beyond the textbook handshake: simultaneous open and close, half-close where one side has sent FIN but still reads, CLOSE_WAIT that lasts until the application calls close, and RST, which aborts a connection at once, rejects segments for closed ports and is never retransmitted.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.2</span>Reliable Delivery, Timers and Flow Control<small>4 topics</small></h3>
+              <p class="module-desc">Shows how TCP recovers losses with cumulative ACKs, duplicate-ACK fast retransmit and adaptive timeouts, how the receive window stops a fast sender overrunning a slow reader, and how Nagle&#x27;s algorithm and delayed ACKs interact.</p>
+              <ol class="topics">
+                <li><details><summary><span>TCP Reliable Delivery and Fast Retransmit</span><small>30 min</small></summary><p>TCP combines cumulative ACKs and a single retransmission timer with receiver buffering of out-of-order segments; three duplicate ACKs trigger fast retransmit before the timer fires, delayed ACKs halve ACK traffic, and SACK tells the sender exactly which blocks arrived.</p></details></li>
+                <li><details><summary><span>RTT Estimation and the Retransmission Timeout</span><small>30 min</small></summary><p>TCP smooths RTT samples with EstimatedRTT = 0.875·Est + 0.125·Sample, tracks DevRTT = 0.75·Dev + 0.25·|Sample − Est|, and sets RTO = Est + 4·Dev; Karn&#x27;s algorithm ignores samples from retransmitted segments and doubles the RTO after each timeout.</p></details></li>
+                <li><details><summary><span>TCP Flow Control and the Receive Window</span><small>30 min</small></summary><p>The receiver advertises rwnd = RcvBuffer − (LastByteRcvd − LastByteRead) and the sender keeps unacknowledged data within it, so a slow reader throttles a fast writer; zero-window probes recover from rwnd = 0, Clark&#x27;s and Nagle&#x27;s rules avoid silly window syndrome, and throughput can never exceed rwnd/RTT.</p></details></li>
+                <li><details><summary><span>Nagle&#x27;s Algorithm, Delayed ACKs and Silly Window Syndrome</span><small>25 min</small></summary><p>Tiny segments waste capacity: Nagle&#x27;s algorithm holds new small data while any sent data is unacknowledged, delayed ACKs wait up to 40-200 ms hoping to piggyback, and Clark&#x27;s rule stops a receiver advertising tiny windows; Nagle plus delayed ACK can stall a write-write-read exchange for a whole delayed-ACK timer.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.3</span>Congestion Control and the Bandwidth-Delay Product<small>6 topics</small></h3>
+              <p class="module-desc">Explains why congestion wastes capacity, traces cwnd through slow start, congestion avoidance and fast recovery, sizes windows from the bandwidth-delay product, and compares loss-based, ECN, delay-based and model-based controllers.</p>
+              <ol class="topics">
+                <li><details><summary><span>Causes and Costs of Congestion</span><small>25 min</small></summary><p>Congestion costs more than delay: as offered load nears capacity queues grow without bound, senders retransmit packets that were only delayed, and packets dropped at a downstream hop waste every upstream link they crossed, so goodput can collapse as load rises; control can be end-to-end or network-assisted.</p></details></li>
+                <li><details><summary><span>Slow Start and Congestion Avoidance</span><small>35 min</small></summary><p>TCP probes for capacity with a congestion window: slow start grows cwnd by one MSS per ACK (doubling every RTT) until ssthresh, then congestion avoidance adds about one MSS per RTT; on a timeout ssthresh becomes cwnd/2 and cwnd restarts at one MSS, as in TCP Tahoe.</p></details></li>
+                <li><details><summary><span>Fast Recovery, Reno vs Tahoe and AIMD Fairness</span><small>35 min</small></summary><p>Reno treats three duplicate ACKs as mild congestion: ssthresh = cwnd/2, cwnd = ssthresh + 3, then congestion avoidance, while Tahoe restarts from one MSS. The additive-increase, multiplicative-decrease sawtooth converges competing flows to a fair share, with throughput near 1.22·MSS/(RTT·√p).</p></details></li>
+                <li><details><summary><span>Bandwidth-Delay Product and Long Fat Networks</span><small>30 min</small></summary><p>The bandwidth-delay product R×RTT is the data that must be in flight to keep a path busy; any window (rwnd, cwnd or socket buffer) smaller than the BDP caps throughput at window/RTT. The window-scale option shifts the 16-bit field by up to 14 bits, and router buffers are classically sized near one BDP.</p></details></li>
+                <li><details><summary><span>ECN and Delay-Based Congestion Control</span><small>30 min</small></summary><p>Loss is a late congestion signal: with ECN an AQM router sets the CE codepoint instead of dropping, the receiver echoes ECE and the sender cuts cwnd and answers with CWR, so nothing is lost; delay-based schemes such as TCP Vegas compare expected with actual throughput and back off as RTT climbs above its minimum.</p></details></li>
+                <li><details><summary><span>CUBIC vs BBR: Loss-Based and Model-Based Control</span><small>35 min</small></summary><p>CUBIC grows cwnd as a cubic function of time since the last loss, making growth independent of RTT and fast on high-BDP paths; BBR instead estimates bottleneck bandwidth and minimum RTT, paces at that rate and caps data in flight near the BDP, so it shrugs off random loss but can crowd out loss-based flows in shallow buffers.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.4</span>Transports Beyond TCP and UDP<small>3 topics</small></h3>
+              <p class="module-desc">Examines transport designs for other needs: remote procedure call semantics and marshalling, RTP and RTCP for timed media, and SCTP and Multipath TCP for multiple streams and multiple network paths.</p>
+              <ol class="topics">
+                <li><details><summary><span>Remote Procedure Call: Stubs, Semantics and gRPC</span><small>30 min</small></summary><p>RPC hides a network request behind a local-looking call: stubs marshal arguments into an agreed wire format, the transport carries request and reply, and failures force a choice between at-most-once and at-least-once semantics, made safe with request IDs, timeouts and idempotency; marshalling formats differ in size and schema evolution.</p></details></li>
+                <li><details><summary><span>RTP and RTCP: Transport for Real-Time Media</span><small>30 min</small></summary><p>Real-time media prefers on time to lossless: RTP over UDP adds a payload type, sequence number, timestamp and synchronisation source to each packet so receivers detect loss, reorder and schedule playout, while RTCP reports loss, jitter and round-trip time so senders can adapt their bitrate, using about 5% of session bandwidth.</p></details></li>
+                <li><details><summary><span>SCTP and Multipath TCP</span><small>25 min</small></summary><p>SCTP offers reliable message-oriented delivery with several independent streams and multihoming, avoiding TCP&#x27;s single-stream head-of-line blocking; Multipath TCP splits one connection into subflows over several interfaces with coupled congestion control so it takes no more than one TCP flow&#x27;s share at a shared bottleneck.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-7" aria-labelledby="stage-7-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 7 · 20 topics</span>
+            <h2 id="stage-7-title">Application Layer</h2>
+            <p>Finishes the protocol stack at the layer users see: application architectures and concurrent servers, DNS in depth, email and FTP, HTTP semantics and its evolution to HTTP/3, CDNs, peer-to-peer distribution and DHTs, adaptive video streaming and voice over IP.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">7.1</span>Application Architectures and Sockets<small>3 topics</small></h3>
+              <p class="module-desc">Chooses between client-server and peer-to-peer designs and the transport services each application needs, writes networked programs against the sockets API, and scales servers from thread-per-connection to event loops.</p>
+              <ol class="topics">
+                <li><details><summary><span>Application Architectures and Transport Requirements</span><small>20 min</small></summary><p>Applications are built client-server, with an always-on server at a known address, or peer-to-peer, with peers serving one another; each needs some mix of reliable delivery, throughput, timing and security, and that mix plus firewall traversal decides between TCP, UDP and QUIC.</p></details></li>
+                <li><details><summary><span>Socket Programming with TCP and UDP</span><small>40 min</small></summary><p>The Berkeley sockets API is how applications see the transport layer: socket, bind, listen and accept create a listening socket plus one connected socket per client, connect starts the handshake, and UDP uses sendto/recvfrom without connections. TCP is a byte stream, so applications must frame their own messages.</p></details></li>
+                <li><details><summary><span>Concurrent Servers: Processes, Threads and Event Loops</span><small>35 min</small></summary><p>A server must handle many connections at once: a process or thread per connection is simple but costs memory and context switches, I/O multiplexing with select, poll, epoll or kqueue lets one thread wait on thousands of non-blocking sockets and run handlers as they become ready, and thread pools combine the two.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.2</span>The Domain Name System<small>4 topics</small></h3>
+              <p class="module-desc">Follows DNS end to end: the hierarchy of root, TLD and authoritative servers, the message format and record types, caching with TTLs, and the cache-poisoning attacks that DNSSEC and encrypted DNS respond to.</p>
+              <ol class="topics">
+                <li><details><summary><span>DNS Hierarchy and Name Resolution</span><small>30 min</small></summary><p>DNS is a distributed hierarchy of root, top-level-domain and authoritative servers; a stub resolver asks a recursive resolver, which follows referrals iteratively from the root down. Common records are A, AAAA, CNAME, NS, MX and TXT, carried over UDP 53 with TCP for large answers and zone transfers.</p></details></li>
+                <li><details><summary><span>DNS Message Format, Zone Records and Reverse Lookups</span><small>30 min</small></summary><p>Every DNS message has a 12-byte header (ID, QR, opcode, AA, TC, RD, RA, RCODE and four section counts) followed by question, answer, authority and additional sections with name-compression pointers; zones hold SOA, NS, A, AAAA, CNAME, MX, TXT, SRV and PTR records, and reverse lookups use in-addr.arpa.</p></details></li>
+                <li><details><summary><span>DNS Caching, TTLs and Negative Caching</span><small>25 min</small></summary><p>Answers are cached in browsers, operating systems and recursive resolvers for the record&#x27;s TTL, and NXDOMAIN answers are cached using the SOA minimum (RFC 2308). Long TTLs cut load and latency but slow changes; short TTLs speed failover at the price of more queries and tighter dependence on DNS availability.</p></details></li>
+                <li><details><summary><span>DNS Security: Cache Poisoning, DNSSEC and DNS over HTTPS</span><small>30 min</small></summary><p>Plain DNS is unauthenticated UDP, so an off-path attacker who guesses the 16-bit query ID and source port can poison a resolver&#x27;s cache; DNSSEC signs record sets (RRSIG) and chains keys (DNSKEY, DS) from the root so resolvers can verify answers, while DoT and DoH encrypt the stub-to-resolver hop for privacy.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.3</span>Email and File Transfer<small>3 topics</small></h3>
+              <p class="module-desc">Traces mail from submission through SMTP relays to IMAP or POP3 retrieval, decodes message headers, MIME parts and base64, and contrasts FTP&#x27;s separate control and data connections with single-connection protocols.</p>
+              <ol class="topics">
+                <li><details><summary><span>Email: SMTP, IMAP and POP3</span><small>25 min</small></summary><p>SMTP pushes mail from the sender&#x27;s client to its server (submission on port 587) and from server to server (port 25) after an MX lookup, using HELO, MAIL FROM, RCPT TO and DATA; IMAP keeps mail and folders on the server for many devices, POP3 downloads and usually deletes, and SPF, DKIM and DMARC authenticate senders.</p></details></li>
+                <li><details><summary><span>Email Message Format, MIME and Base64</span><small>25 min</small></summary><p>An email is RFC 5322 text: headers such as From, To, Date, Subject, Message-ID and Received, then a body; MIME adds Content-Type and boundaries so one message carries multipart text, HTML and attachments, and base64 turns 8-bit data into 7-bit-safe text at a 4/3 size cost plus line breaks.</p></details></li>
+                <li><details><summary><span>FTP: Control and Data Connections, Active and Passive Mode</span><small>25 min</small></summary><p>FTP keeps a persistent control connection on port 21 for commands such as USER, PASS, CWD, LIST and RETR with three-digit replies, and opens a separate data connection for each transfer: in active mode the server connects back to the address in the client&#x27;s PORT command, in passive mode the client connects to the port named in the server&#x27;s PASV reply.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.4</span>The Web and Content Delivery<small>6 topics</small></h3>
+              <p class="module-desc">Defines HTTP&#x27;s methods, status codes and headers, compares HTTP/1.1, HTTP/2 and HTTP/3 by round trips and head-of-line blocking, adds state with cookies, and shows how CDNs and Cache-Control move content close to users.</p>
+              <ol class="topics">
+                <li><details><summary><span>HTTP Semantics: Methods, Status Codes and Headers</span><small>25 min</small></summary><p>An HTTP request is a method, a target and headers with an optional body; GET and HEAD are safe, PUT and DELETE idempotent, POST neither; status classes 1xx-5xx tell a client whether to continue, redirect, fix its request or retry later, and headers such as Host, Content-Type, Location and Retry-After carry the rest.</p></details></li>
+                <li><details><summary><span>HTTP/1.1: Requests, Responses and Persistent Connections</span><small>30 min</small></summary><p>HTTP is a stateless request-response protocol of methods, status codes and headers over TCP. Non-persistent connections cost two RTTs per object, persistent connections remove the repeated handshakes, and head-of-line blocking on each connection pushed browsers to open about six parallel connections per host.</p></details></li>
+                <li><details><summary><span>Cookies and HTTP State</span><small>25 min</small></summary><p>HTTP is stateless, so servers set state with Set-Cookie and browsers return it in the Cookie header for matching domain and path; the Secure, HttpOnly, SameSite and Max-Age attributes control exposure, and third-party cookies let trackers follow users across sites.</p></details></li>
+                <li><details><summary><span>HTTP/2: Binary Framing, Streams and HPACK</span><small>30 min</small></summary><p>HTTP/2 splits messages into binary frames on numbered streams multiplexed over one TCP connection, compresses headers with HPACK, and adds per-stream flow control and prioritisation; this removes head-of-line blocking at the HTTP layer but not TCP&#x27;s, since one lost segment stalls every stream.</p></details></li>
+                <li><details><summary><span>HTTP/3 and QUIC</span><small>35 min</small></summary><p>QUIC runs over UDP in user space, folds the TLS 1.3 handshake into connection setup for 1-RTT connections (0-RTT on resumption), delivers streams independently so a loss stalls only its own stream, and uses connection IDs that survive IP address changes; networks that block UDP force a fallback to TCP.</p></details></li>
+                <li><details><summary><span>CDNs, Cache-Control and Conditional GET</span><small>35 min</small></summary><p>CDNs place caches close to users and steer requests to them with DNS redirection or anycast; Cache-Control (max-age, no-cache, private, s-maxage) decides what may be stored and for how long, and a conditional GET with ETag or If-Modified-Since lets a cache revalidate with a cheap 304 Not Modified.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.5</span>Peer-to-Peer, Streaming and Real-Time Media<small>4 topics</small></h3>
+              <p class="module-desc">Computes why peer-to-peer distribution scales, locates content with Chord and Kademlia DHTs, adapts video bitrate segment by segment with DASH, and keeps voice calls intelligible with jitter buffers and loss concealment.</p>
+              <ol class="topics">
+                <li><details><summary><span>Peer-to-Peer File Distribution and BitTorrent</span><small>30 min</small></summary><p>Client-server distribution time grows linearly with the number of peers, max(N·F/u_s, F/d_min), while peer-to-peer time max(F/u_s, F/d_min, N·F/(u_s + Σu_i)) stays nearly flat because each peer adds upload capacity; BitTorrent splits files into pieces, fetches rarest first and reciprocates with tit-for-tat unchoking.</p></details></li>
+                <li><details><summary><span>Distributed Hash Tables: Chord and Kademlia</span><small>35 min</small></summary><p>A DHT spreads key-value pairs across peers with consistent hashing: each key lives on the peer whose ID follows it on the ring (Chord) or is XOR-closest (Kademlia); finger tables or k-buckets give O(log N) lookup hops, and only about K/N keys move when a peer joins or leaves.</p></details></li>
+                <li><details><summary><span>Video Streaming, DASH and Adaptive Bitrate</span><small>30 min</small></summary><p>Streaming video is cut into segments of a few seconds, each encoded at several bitrates listed in a manifest; DASH and HLS clients fetch segments over HTTP and choose the next bitrate from measured throughput and buffer level, trading startup delay, rebuffering and picture quality, while CDNs cache segments like any object.</p></details></li>
+                <li><details><summary><span>VoIP: Jitter Buffers, Playout Delay and Loss Concealment</span><small>30 min</small></summary><p>Voice needs mouth-to-ear delay below about 150 ms; a jitter buffer delays playout so late packets still arrive in time, either fixed or adapted at talk-spurt boundaries from estimated delay and variation, and lost packets are hidden with FEC, interleaving or concealment instead of being retransmitted.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-8" aria-labelledby="stage-8-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 8 · 13 topics</span>
+            <h2 id="stage-8-title">Network Security</h2>
+            <p>Secures every layer against named attackers: symmetric and public-key cryptography, integrity and authentication protocols, TLS and certificates, IPsec and Wi-Fi security, then firewalls, intrusion detection and DDoS defence, closing with one web request traced through the whole stack.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">8.1</span>Cryptographic Building Blocks<small>5 topics</small></h3>
+              <p class="module-desc">Defines attacker models and security goals, then builds the primitives every secure protocol relies on: AES and its modes, RSA and Diffie-Hellman, hashes, MACs and signatures, and nonce-based authentication such as Kerberos.</p>
+              <ol class="topics">
+                <li><details><summary><span>Network Threats and Attacker Models</span><small>25 min</small></summary><p>Security starts by naming the attacker: a passive eavesdropper reads traffic, an active on-path attacker modifies, replays or impersonates, and an off-path attacker can only spoof packets blindly; the goals are confidentiality, integrity, authentication and availability, none of which the Internet&#x27;s core protocols provided by design.</p></details></li>
+                <li><details><summary><span>Symmetric Encryption: Block Ciphers, Modes and AEAD</span><small>30 min</small></summary><p>Symmetric ciphers share one key: AES encrypts 128-bit blocks and the mode handles longer messages; ECB leaks patterns, CBC chains blocks from an IV, CTR turns a block cipher into a stream cipher, and AEAD modes such as AES-GCM and ChaCha20-Poly1305 add integrity, but reusing a nonce is catastrophic.</p></details></li>
+                <li><details><summary><span>Public-Key Cryptography: RSA and Diffie-Hellman</span><small>35 min</small></summary><p>Public-key systems solve key distribution: RSA picks n = pq, e coprime to φ(n) and d = e⁻¹ mod φ(n), encrypting c = m^e mod n; Diffie-Hellman lets two parties derive g^(ab) mod p over a public channel without ever sending it, and elliptic-curve variants give equal security with much shorter keys.</p></details></li>
+                <li><details><summary><span>Hashes, MACs and Digital Signatures</span><small>30 min</small></summary><p>Integrity and origin need different tools: a cryptographic hash such as SHA-256 gives a fixed-size fingerprint that is hard to invert or collide, an HMAC keyed with a shared secret proves the sender knew the key, and a digital signature made with a private key can be checked by anyone holding the public key and gives non-repudiation.</p></details></li>
+                <li><details><summary><span>Authentication Protocols: Nonces, Replay and Kerberos</span><small>30 min</small></summary><p>Proving identity over a network takes more than sending a password: recorded messages can be replayed, so challenge-response protocols use a fresh nonce, mutual authentication blocks reflection attacks, and Kerberos uses a trusted key distribution centre to issue time-limited tickets so users log in once and services never see passwords.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.2</span>Securing Channels at Each Layer<small>4 topics</small></h3>
+              <p class="module-desc">Applies the primitives at different layers: TLS 1.3 for transport connections, certificate chains for server identity, IPsec and WireGuard for network-layer VPNs, and WPA2 and WPA3 for wireless links.</p>
+              <ol class="topics">
+                <li><details><summary><span>TLS 1.3 Handshake and Forward Secrecy</span><small>35 min</small></summary><p>TLS 1.3 completes in one round trip: ClientHello carries an ECDHE key share and SNI, the server replies with its key share and then sends encrypted Certificate, CertificateVerify and Finished messages. Ephemeral keys give forward secrecy, RSA key transport and weak ciphers are gone, and 0-RTT resumption trades replay safety for latency.</p></details></li>
+                <li><details><summary><span>Certificates, Chains of Trust and PKI</span><small>30 min</small></summary><p>An X.509 certificate binds a public key to the names in its Subject Alternative Name, signed by a CA; clients build a chain from the leaf through intermediates to a root in their trust store and check signatures, names, validity dates and revocation (OCSP, stapling, CRLs), while Certificate Transparency logs expose mis-issuance.</p></details></li>
+                <li><details><summary><span>IPsec, VPNs and WireGuard</span><small>30 min</small></summary><p>IPsec secures IP itself: IKE negotiates security associations and keys, ESP encrypts and authenticates payloads, transport mode protects host-to-host traffic and tunnel mode wraps whole packets between gateways; WireGuard does the same job with a small fixed cryptographic design over UDP, and both cost MTU and complicate NAT.</p></details></li>
+                <li><details><summary><span>Wireless LAN Security: WEP, WPA2 and WPA3</span><small>30 min</small></summary><p>802.11 security moved from WEP&#x27;s broken RC4 with 24-bit IVs to WPA2&#x27;s AES-CCMP, whose four-way handshake derives per-session keys from the pairwise master key and both nonces, with 802.1X/EAP for enterprise logins; WPA3&#x27;s SAE handshake resists offline password guessing and adds forward secrecy.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.3</span>Operational Security and the Full Stack<small>4 topics</small></h3>
+              <p class="module-desc">Defends running networks with stateless and stateful firewalls, intrusion detection and flow monitoring, and layered DDoS mitigation, then ties the course together by tracing one web request through every layer.</p>
+              <ol class="topics">
+                <li><details><summary><span>Firewalls: Stateless, Stateful and Application Gateways</span><small>30 min</small></summary><p>Stateless packet filters match each packet on addresses, ports, protocol and flags; stateful firewalls track connections so return traffic is allowed automatically; application gateways and proxies inspect content. Rule order, default deny and DMZ placement decide what actually gets through.</p></details></li>
+                <li><details><summary><span>Intrusion Detection and Flow Monitoring</span><small>25 min</small></summary><p>Intrusion detection systems inspect traffic for attacks: signature-based IDS match known patterns, anomaly-based IDS flag deviations from a learned baseline, inline IPS can block, and flow records (NetFlow, IPFIX) summarise who talked to whom without payloads; encryption pushes detection toward metadata and endpoints.</p></details></li>
+                <li><details><summary><span>DDoS: SYN Floods, Amplification and Mitigation</span><small>30 min</small></summary><p>Denial-of-service attacks exhaust bandwidth, connection state or CPU: SYN floods fill half-open connection tables, reflection attacks spoof the victim&#x27;s address to UDP services whose replies are many times larger than the requests, and botnets flood applications; defences layer ingress filtering, SYN cookies, rate limiting, anycast scrubbing and blackholing.</p></details></li>
+                <li><details><summary><span>Capstone: A Day in the Life of a Web Request</span><small>45 min</small></summary><p>Every layer acts when a laptop joins a network and loads a page: DHCP for an address, ARP for the gateway, DNS to resolve the name, the TCP and TLS handshakes and the HTTP exchange, while switches learn, routers forward by longest prefix match along a BGP-chosen path and congestion control paces the response.</p></details></li>
+              </ol>
+            </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" style="border-top:2px solid var(--line)">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand"><img src="../assets/logo.svg" alt="" width="28" height="28"/>Agentic Learning Studio</div>
+      <p style="margin-top:10px">MIT licensed. Local-first. No telemetry.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#install">Install</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/issues" target="_blank" rel="noopener">Report an issue</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

@@ -3,7 +3,7 @@ name: als-review
 description: Run a 3-5 card SM-2 spaced-repetition warmup from the active project's revisions.json. Use at session start or via /als-review [--count N].
 compatibility: Universal (Antigravity, Claude Code, Cursor, Codex, Gemini CLI)
 metadata:
-  version: 5.0.1
+  version: 5.1.0
 ---
 
 # `/als-review` — Spaced Repetition Warmup

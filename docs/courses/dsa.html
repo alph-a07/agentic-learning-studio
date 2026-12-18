@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Data Structures &amp; Algorithms curriculum · Agentic Learning Studio</title>
+<meta name="description" content="Data Structures &amp; Algorithms: 138 topics in 8 stages. Data structures, then CLRS-style algorithm design and analysis from arrays to NP-completeness, at exam and interview level."/>
+<link rel="canonical" href="https://alph-a07.github.io/agentic-learning-studio/courses/dsa.html"/>
+<meta name="robots" content="index, follow"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Data Structures &amp; Algorithms curriculum · Agentic Learning Studio"/>
+<meta property="og:description" content="Data Structures &amp; Algorithms: 138 topics in 8 stages. Data structures, then CLRS-style algorithm design and analysis from arrays to NP-completeness, at exam and interview level."/>
+<meta property="og:url" content="https://alph-a07.github.io/agentic-learning-studio/courses/dsa.html"/>
+<meta property="og:image" content="https://alph-a07.github.io/agentic-learning-studio/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="theme-color" content="#f6f2ea"/>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"/>
+<link rel="alternate icon" href="../favicon.ico" type="image/x-icon"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../styles.css"/>
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search).get('theme');
+    var stored = localStorage.getItem('theme');
+    var dark = p ? p === 'dark' : stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', dark);
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#syllabus">Skip to the curriculum</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Agentic Learning Studio home">
+      <img src="../assets/logo.svg" alt="" width="32" height="32"/>
+      <span>Agentic Learning Studio</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html#how-it-works">How it works</a>
+      <a href="../index.html#features">Features</a>
+      <a href="../courses.html">Courses</a>
+      <a href="../index.html#install">Install</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <button class="icon-btn" type="button" onclick="toggleDarkMode()" aria-label="Switch light or dark theme" title="Theme (contrast)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" onclick="toggleMenu(this)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" data-open="false" onclick="closeMenu()">
+    <a href="../index.html#how-it-works">How it works</a>
+    <a href="../index.html#features">Features</a>
+    <a href="../courses.html">Courses</a>
+    <a href="../index.html#install">Install</a>
+    <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="page-head course-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../courses.html">Courses</a><span aria-hidden="true">/</span><a href="../courses.html?category=cs-fundamentals">CS fundamentals</a></nav>
+      <h1>Data Structures &amp; Algorithms</h1>
+      <p class="meta course-meta"><span><b>138</b> topics</span><span>~76 h</span><span>Intermediate</span><span>8 stages</span></p>
+      <p class="lead">Data structures, then CLRS-style algorithm design and analysis from arrays to NP-completeness, at exam and interview level.</p>
+      <div class="cmd course-cmd"><code>als init --starter dsa</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start Data Structures &amp; Algorithms">Copy</button></div>
+      <p class="course-note">Run it in an empty folder, then open your coding agent there and type <code>/als-teach</code>. You can reorder, drop or add topics before you start.</p>
+    </div>
+  </section>
+
+  <section class="course-overview">
+    <div class="wrap overview-grid">
+          <div class="overview-block"><h2>Who it is for</h2><p>CS undergraduates preparing for DSA exams, placements and coding interviews, and self-taught engineers filling the gap</p></div>
+          <div class="overview-block"><h2>By the end you can</h2><ul><li>Derive the time and space complexity of iterative and recursive code, including recurrences, amortized and expected bounds</li><li>Implement and hand-trace the standard linear, hash, tree, heap and graph structures, including B-trees and range-query trees</li><li>Choose a data structure or algorithm from the problem constraints and justify it against the alternatives</li><li>Formulate greedy, divide-and-conquer and dynamic-programming solutions and prove or refute them with invariants, exchange arguments and counterexamples</li><li>Apply flow, string, number-theoretic and geometric algorithms and recognise the common interview patterns built on them</li><li>Prove NP-completeness by reduction and respond to hardness with exact exponential methods or approximation algorithms with proven ratios</li></ul></div>
+          <div class="overview-block"><h2>Before you start</h2><ul><li>Comfortable programming in one language (Python, Java, C++ or C): loops, functions, arrays and basic recursion</li><li>School algebra: logarithms, exponents and summing a geometric series</li><li>Basic discrete mathematics: sets, functions and proof by induction</li><li>Elementary probability: events, independence and expected value</li></ul></div>
+          <div class="overview-block overview-wide"><h2>Maps to</h2><p>Maps to a university Data Structures course followed by Design and Analysis of Algorithms at undergraduate depth: CLRS 3rd ed. chapters 2-18, 21-26 and 30-35, with Fibonacci heaps (ch. 19) in passing and van Emde Boas trees, multithreading, matrix operations and linear programming (ch. 20, 27-29) omitted, plus Sedgewick &amp; Wayne&#x27;s Algorithms 4th ed. chapters 1-6. Covers the GATE CS &#x27;Programming and Data Structures&#x27; and &#x27;Algorithms&#x27; syllabus in full (flow, FFT, geometry, NP-completeness and approximation go beyond it) and the standard coding-interview pattern canon, with LeetCode problems cited per topic.</p></div>
+    </div>
+  </section>
+
+  <section class="syllabus" id="syllabus">
+    <div class="wrap syllabus-grid">
+      <aside class="stage-nav" aria-label="Stages">
+        <h2>Stages</h2>
+        <ol>
+            <li><a href="#stage-1">Analysing Algorithms<span>13</span></a></li>
+            <li><a href="#stage-2">Linear Data Structures and Hashing<span>22</span></a></li>
+            <li><a href="#stage-3">Recursion, Sorting, Selection and Searching<span>22</span></a></li>
+            <li><a href="#stage-4">Trees, Heaps and Range-Query Structures<span>20</span></a></li>
+            <li><a href="#stage-5">Graph Algorithms<span>21</span></a></li>
+            <li><a href="#stage-6">Greedy Algorithms and Dynamic Programming<span>19</span></a></li>
+            <li><a href="#stage-7">Strings, Number Theory and Geometry<span>12</span></a></li>
+            <li><a href="#stage-8">Intractability and Coping with Hard Problems<span>9</span></a></li>
+        </ol>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="toggleTopicDetails(this)" aria-pressed="false">Show what each topic covers</button>
+      </aside>
+      <div class="stages">
+        <section class="stage" id="stage-1" aria-labelledby="stage-1-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 1 · 13 topics</span>
+            <h2 id="stage-1-title">Analysing Algorithms</h2>
+            <p>Builds the tools every later topic is judged with: loop-invariant correctness proofs, step counting and asymptotic bounds, recurrences from recursive code, and amortized and expected-cost analysis.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">1.1</span>Correctness, Step Counting and Growth Rates<small>6 topics</small></h3>
+              <p class="module-desc">Proves loops correct with invariants, counts the steps of nested loops with summations, defines O, Θ and Ω, and turns input-size and memory limits into the complexity a solution has to hit.</p>
+              <ol class="topics">
+                <li><details><summary><span>Loop Invariants and Proving Correctness</span><small>30 min</small></summary><p>Stating a loop invariant and proving it in three parts (initialization, maintenance, termination) as CLRS does for insertion sort, combining the invariant with the exit condition to get the postcondition, and separating that partial-correctness argument from a termination proof based on a decreasing variant.</p></details></li>
+                <li><details><summary><span>Counting Steps in Loops with Summations</span><small>30 min</small></summary><p>Turning nested loops into sums and evaluating them: arithmetic series for dependent loops (Σi = n(n+1)/2), geometric series for doubling loops, the harmonic series H_n ≈ ln n behind inner loops that step by the outer index, and why an i *= 2 loop inside a loop to n costs n log n, not n².</p></details></li>
+                <li><details><summary><span>Big-O, Big-Θ and Big-Ω</span><small>30 min</small></summary><p>The formal definitions of O, Θ and Ω as bounds that hold beyond some n0 up to a constant factor, why they describe growth rather than speed, the ordering 1 &lt; log n &lt; √n &lt; n &lt; n log n &lt; n² &lt; 2ⁿ &lt; n!, and why O is an upper bound on a function, not a synonym for worst case.</p></details></li>
+                <li><details><summary><span>Best, Worst and Average Case</span><small>25 min</small></summary><p>Why the same algorithm has different running times on different inputs of size n: insertion sort is Θ(n) on sorted input and Θ(n²) on reversed input; what average case means (an expectation over an input distribution) and why worst case is the default guarantee you quote.</p></details></li>
+                <li><details><summary><span>Space Complexity: Auxiliary Memory and Recursion Depth</span><small>25 min</small></summary><p>Separating input space from auxiliary space, counting the stack frames a recursion holds at its deepest point, why in-place quicksort still needs O(log n) stack when it recurses on the smaller side first, memory limits as hard as time limits, and time-space trade-offs such as memo tables and lookup arrays.</p></details></li>
+                <li><details><summary><span>Choosing an Algorithm from the Constraints</span><small>25 min</small></summary><p>Turning input limits into a target complexity using roughly 10^8 simple operations per second: n ≤ 20 allows O(2ⁿ), n ≤ 500 allows O(n³), n ≤ 5,000 allows O(n²), n ≤ 10^6 needs O(n log n) or O(n), and why constants and memory limits can still break a bound that looks acceptable.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.2</span>Solving Recurrences<small>4 topics</small></h3>
+              <p class="module-desc">Solves the recurrences produced by recursive code with recursion trees, substitution proofs and the Master theorem, and handles square-root and uneven-split recurrences the theorem does not cover.</p>
+              <ol class="topics">
+                <li><details><summary><span>Recurrences: Substitution and Recursion Trees</span><small>35 min</small></summary><p>Writing a recurrence from recursive code, solving it by drawing the recursion tree (work per level times number of levels) and confirming with the substitution method, and spotting recurrences like T(n) = T(n-1) + n that are not divide-and-conquer and sum to Θ(n²).</p></details></li>
+                <li><details><summary><span>Substitution Proofs: Constants, Pitfalls and Strengthening</span><small>30 min</small></summary><p>Guessing a bound and proving it by strong induction with explicit constants, why the hypothesis must be the exact inequality (T(n) ≤ cn, not T(n) = O(n)), strengthening the guess by subtracting a lower-order term when the induction almost closes, and handling floors and base cases.</p></details></li>
+                <li><details><summary><span>The Master Theorem</span><small>30 min</small></summary><p>Solving T(n) = aT(n/b) + Θ(n^d) by comparing d with log_b a: leaf-heavy gives Θ(n^(log_b a)), balanced gives Θ(n^d log n), root-heavy gives Θ(n^d); what a, b and d correspond to in code, and recurrences the theorem cannot handle, such as T(n) = T(n-1) + 1 or uneven splits.</p></details></li>
+                <li><details><summary><span>Recurrences Beyond the Master Theorem</span><small>30 min</small></summary><p>Solving recurrences outside the Master theorem&#x27;s form: change of variables (T(n) = 2T(√n) + log n becomes S(m) = 2S(m/2) + m with n = 2^m), uneven splits such as T(n) = T(n/3) + T(2n/3) + n bounded via the longest root-to-leaf path, and T(n) = T(n/2) + T(n/4) + n, whose level costs shrink geometrically.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.3</span>Amortized and Probabilistic Analysis<small>3 topics</small></h3>
+              <p class="module-desc">Analyses operation sequences whose individual costs vary, such as dynamic-array growth, and the expected cost of randomised algorithms using indicator variables, uniform shuffles and stream sampling.</p>
+              <ol class="topics">
+                <li><details><summary><span>Amortized Analysis and Dynamic Arrays</span><small>30 min</small></summary><p>Why appending to a doubling dynamic array is O(1) amortized though a single append can cost O(n): the aggregate, accounting and potential methods, why geometric growth (×2 or ×1.5) is required while additive growth (+k) makes n appends cost Θ(n²), and how amortized differs from average case.</p></details></li>
+                <li><details><summary><span>Indicator Random Variables and Expected Cost</span><small>35 min</small></summary><p>Expected running time as an average over random choices, the indicator X_i = I{event i} with E[X_i] = Pr[event i], linearity of expectation even for dependent events, and the hiring problem, where a random order of n candidates causes H_n ≈ ln n hires in expectation.</p></details></li>
+                <li><details><summary><span>Random Shuffles and Reservoir Sampling</span><small>30 min</small></summary><p>Generating a uniformly random permutation with the Fisher-Yates shuffle (swap a[i] with a uniform a[j] for j in [i, n−1]) and its invariant, why swapping with any index gives n^n biased outcomes, and reservoir sampling, which keeps a uniform k-sample of a stream of unknown length in O(k) memory.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-2" aria-labelledby="stage-2-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 2 · 22 topics</span>
+            <h2 id="stage-2-title">Linear Data Structures and Hashing</h2>
+            <p>The first half of a data-structures course: arrays, pointers and bits in memory, linear-scan array patterns, hash tables from interface to probing analysis, linked lists, and stack- and queue-based algorithms.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">2.1</span>Arrays, Pointers and Bits in Memory<small>4 topics</small></h3>
+              <p class="module-desc">How arrays, pointers and integers are laid out in memory: address formulas for multidimensional arrays, C pointer semantics and heap allocation, bit-level operations, and sparse-matrix storage.</p>
+              <ol class="topics">
+                <li><details><summary><span>Arrays in Memory and Address Calculation</span><small>25 min</small></summary><p>Arrays as contiguous blocks where element i lives at base + i·w, row-major versus column-major layout for 2D and 3D arrays with arbitrary lower bounds, why row-wise traversal of a C matrix is much faster than column-wise on a cached CPU, and packing a lower-triangular matrix into a 1D array.</p></details></li>
+                <li><details><summary><span>Pointers, Parameter Passing and Dynamic Memory in C</span><small>35 min</small></summary><p>Pointers as addresses, pointer arithmetic scaled by element size, arrays decaying to pointers, pass-by-value versus passing a pointer so a function can modify the caller&#x27;s variable, malloc and free for list nodes, and the bugs they invite: dangling pointers, leaks, double free and returning a local&#x27;s address.</p></details></li>
+                <li><details><summary><span>Bit Manipulation and XOR Tricks</span><small>30 min</small></summary><p>Using integers as bit sets: test, set, clear and toggle bit i, x &amp; (x − 1) to clear the lowest set bit, x &amp; −x to isolate it, popcount, two&#x27;s complement and arithmetic versus logical shifts, and XOR&#x27;s self-inverse property behind single-number and in-place swap tricks.</p></details></li>
+                <li><details><summary><span>Sparse Matrices: Triplet, CSR and Linked Representations</span><small>30 min</small></summary><p>Storing only the non-zero entries of a mostly-zero matrix: the triplet (row, column, value) array, compressed sparse row with row-pointer, column-index and value arrays, and orthogonal linked lists; the density at which each stops saving memory, and transposing in these formats.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.2</span>Array and String Patterns<small>5 topics</small></h3>
+              <p class="module-desc">Replaces quadratic pair and subarray searches with linear scans: two pointers, variable windows, prefix sums, using the array&#x27;s own indices as a hash, and merging sorted intervals.</p>
+              <ol class="topics">
+                <li><details><summary><span>Two Pointers</span><small>35 min</small></summary><p>Using two indices that move monotonically (from both ends of a sorted array, or a slow writer and a fast reader) to replace an O(n²) pair search with O(n), the invariant that justifies discarding candidates when a pointer moves, and why the opposite-ends variant needs sorted input.</p></details></li>
+                <li><details><summary><span>Sliding Window</span><small>35 min</small></summary><p>Maintaining a window [l, r) with an incrementally updated summary (sum, counts, distinct characters) so each element enters and leaves once, fixed-size versus variable-size windows, and the condition that makes shrinking valid: the property must be monotone as the window grows.</p></details></li>
+                <li><details><summary><span>Prefix Sums and Difference Arrays</span><small>30 min</small></summary><p>Precomputing P[i] = a[0] + … + a[i-1] so any range sum is P[r] - P[l] in O(1), extending it to 2D rectangle sums by inclusion-exclusion, combining prefix sums with a hash map to count subarrays summing to K, and difference arrays for O(1) range updates.</p></details></li>
+                <li><details><summary><span>In-Place Index Tricks: Cyclic Sort and Sign Marking</span><small>30 min</small></summary><p>Using the array itself as a hash table when values lie in 1..n: cyclic sort swaps each value to index value − 1 with O(n) swaps in total, and sign marking records &#x27;seen&#x27; without extra memory, answering missing, duplicate and first-missing-positive questions in O(n) time and O(1) space.</p></details></li>
+                <li><details><summary><span>Merging Intervals and Sweep Lines</span><small>30 min</small></summary><p>Sorting intervals by start and merging each into the last output interval when they overlap, inserting one interval into a sorted list, and sweeping over sorted endpoint events to compute union length or free gaps, including the tie rule for intervals that only touch.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.3</span>Hashing<small>6 topics</small></h3>
+              <p class="module-desc">Uses hash maps as a problem-solving tool first, then opens the box: hash functions, chaining versus open addressing, load factor, randomised universal families, Bloom filters and hash-plus-array designs.</p>
+              <ol class="topics">
+                <li><details><summary><span>Hash Maps as a Problem-Solving Tool</span><small>25 min</small></summary><p>Using a hash map or set to trade O(n) memory for O(1) expected lookups: remembering seen values (two-sum), counting frequencies, grouping by a canonical key such as sorted letters for anagrams, and recognising when a sorted array or a fixed counting array is the better choice.</p></details></li>
+                <li><details><summary><span>Hash Functions, Collisions and Separate Chaining</span><small>30 min</small></summary><p>What a hash function must provide (determinism, uniform spread, speed), the division and multiplication methods and why k mod 2^p keeps only the low bits, why collisions are unavoidable by the pigeonhole principle, and separate chaining with expected Θ(1 + α) lookups.</p></details></li>
+                <li><details><summary><span>Open Addressing, Probing and Load Factor</span><small>40 min</small></summary><p>Storing keys in the table itself and probing on collision (linear, quadratic, double hashing), primary versus secondary clustering, why deletion needs tombstones, and how expected linear-probing probes for a miss grow as ½(1 + 1/(1-α)²), forcing a resize well before the table fills.</p></details></li>
+                <li><details><summary><span>Universal Hashing</span><small>30 min</small></summary><p>Choosing the hash function at random from a family such as h(k) = ((ak + b) mod p) mod m so that any two distinct keys collide with probability at most 1/m, giving expected O(1 + α) chains on every input, why any single fixed function has a bad input, and seeding in practice.</p></details></li>
+                <li><details><summary><span>Bloom Filters</span><small>30 min</small></summary><p>A bit array with k hash functions that answers &#x27;possibly present&#x27; or &#x27;definitely absent&#x27;, its false-positive rate ≈ (1 − e^(−kn/m))^k, the optimal k = (m/n)·ln 2, about 9.6 bits per element for 1% false positives, no deletion without counting variants, and using it to skip expensive lookups.</p></details></li>
+                <li><details><summary><span>O(1) Insert, Delete and GetRandom</span><small>25 min</small></summary><p>Pairing a dynamic array of values with a hash map from value to index so insert, delete and uniform random pick are all O(1): delete by swapping the target with the last element and popping, fixing the moved element&#x27;s index, and extending the design to duplicates with a map to index sets.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.4</span>Linked Lists<small>4 topics</small></h3>
+              <p class="module-desc">Pointer manipulation on singly, doubly and circular lists: in-place reversal, Floyd&#x27;s cycle detection, list-based polynomial and Josephus exercises, and the hash-map-plus-list design of an LRU cache.</p>
+              <ol class="topics">
+                <li><details><summary><span>Linked Lists and In-Place Reversal</span><small>35 min</small></summary><p>Singly and doubly linked lists as nodes plus pointers: O(1) insertion and deletion given a node, O(n) indexing, why a sentinel (dummy head) removes edge cases, and reversing a list iteratively with prev, curr and next while keeping the invariant that prev heads the reversed prefix.</p></details></li>
+                <li><details><summary><span>Fast and Slow Pointers</span><small>30 min</small></summary><p>Moving one pointer one step and another two steps to find the middle of a list, detect a cycle in O(1) space (Floyd&#x27;s tortoise and hare), and locate the cycle&#x27;s start by restarting one pointer from the head, with the distance argument for why they meet there.</p></details></li>
+                <li><details><summary><span>Circular Lists, Polynomial Addition and Josephus</span><small>30 min</small></summary><p>Circular singly linked lists kept through a tail pointer so both ends are O(1), doubly linked insertion and deletion by rewiring four pointers, polynomials stored as sorted (coefficient, exponent) term lists and added by a merge, and Josephus elimination simulated on a circular list in O(nk).</p></details></li>
+                <li><details><summary><span>Designing an LRU Cache</span><small>35 min</small></summary><p>Combining a hash map from key to node with a doubly linked list kept in recency order so get and put are both O(1): move a hit to the front and evict from the tail when full, why neither structure works alone, and how LFU extends the design with one list per frequency.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.5</span>Stacks, Queues and Deques<small>3 topics</small></h3>
+              <p class="module-desc">LIFO and FIFO structures with their exam-favourite expression algorithms, then the monotonic stack and monotonic deque patterns that answer next-greater and window-maximum queries in O(n).</p>
+              <ol class="topics">
+                <li><details><summary><span>Stacks, Queues and Expression Evaluation</span><small>35 min</small></summary><p>LIFO and FIFO interfaces with array, circular-buffer and linked-list implementations, a queue built from two stacks with O(1) amortized operations, and the stack algorithms exams favour: balanced brackets, infix-to-postfix conversion with precedence and associativity, and postfix evaluation.</p></details></li>
+                <li><details><summary><span>Monotonic Stack</span><small>35 min</small></summary><p>Keeping a stack whose values are strictly increasing or decreasing so each element is pushed and popped once, answering &#x27;next greater&#x27; or &#x27;previous smaller&#x27; for every index in O(n) total, and why the moment an element is popped is exactly when it learns its answer.</p></details></li>
+                <li><details><summary><span>Deques and Sliding Window Maximum</span><small>30 min</small></summary><p>A double-ended queue with O(1) push and pop at both ends, and the monotonic deque that keeps candidate indices in decreasing value order so the window maximum sits at the front: expired indices leave from the front, dominated ones from the back, giving O(n) for all windows.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-3" aria-labelledby="stage-3-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 3 · 22 topics</span>
+            <h2 id="stage-3-title">Recursion, Sorting, Selection and Searching</h2>
+            <p>Applies recursion to exhaustive search and divide and conquer, analyses every major sorting algorithm against the comparison lower bound, selects order statistics in linear time, and generalises binary search to monotone predicates.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">3.1</span>Recursion and Backtracking<small>4 topics</small></h3>
+              <p class="module-desc">Treats recursion as induction plus a call stack, traces recursive functions the way exams ask, then builds the choose-recurse-undo template for subsets, permutations and constrained searches such as N-Queens.</p>
+              <ol class="topics">
+                <li><details><summary><span>Recursion and the Call Stack</span><small>30 min</small></summary><p>Recursion as a base case plus a smaller subproblem whose correctness follows by induction, how each call pushes a stack frame holding parameters and locals, why maximum depth rather than total calls bounds stack memory, and when deep recursion must become an explicit stack or loop.</p></details></li>
+                <li><details><summary><span>Tracing Recursive Functions: Hanoi and Call Counts</span><small>25 min</small></summary><p>Predicting the output of recursive functions that print before, between or after their calls, counting calls with a recurrence (Towers of Hanoi makes 2ⁿ − 1 moves, naive fib(n) makes 2·F(n+1) − 1 calls), and handling static variables and mutual recursion, the forms exam tracing questions take.</p></details></li>
+                <li><details><summary><span>Backtracking: Subsets, Combinations and Permutations</span><small>40 min</small></summary><p>Backtracking as DFS over a decision tree (choose, recurse, un-choose), generating all 2ⁿ subsets by include/exclude, k-combinations with a start index and n! permutations with a used[] array, and how sorting plus skipping equal siblings removes duplicate outputs.</p></details></li>
+                <li><details><summary><span>N-Queens and Constraint Pruning</span><small>35 min</small></summary><p>Placing one queen per row and pruning any column or diagonal already attacked, using O(1) checks with sets indexed by col, row - col and row + col, and why pruning early cuts the search to a small fraction of the n^n placements while the worst case stays exponential.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.2</span>Comparison Sorting Algorithms<small>5 topics</small></h3>
+              <p class="module-desc">Elementary and divide-and-conquer comparison sorts compared on time, space, stability and adaptivity: insertion, selection, bubble and Shell sort, then merge sort and quicksort with their partition schemes and worst cases.</p>
+              <ol class="topics">
+                <li><details><summary><span>Insertion Sort, Selection Sort and Stability</span><small>30 min</small></summary><p>Insertion sort (shift larger elements right; Θ(n + inversions), adaptive, stable) versus selection sort (repeatedly select the minimum; always Θ(n²) comparisons but only n - 1 swaps, not stable), what stability means for records with equal keys, and why insertion sort wins on small or nearly sorted arrays.</p></details></li>
+                <li><details><summary><span>Bubble Sort and Shell Sort</span><small>30 min</small></summary><p>Bubble sort&#x27;s adjacent swaps with an early-exit flag that makes it Θ(n) on sorted input, the fact that each adjacent swap removes exactly one inversion, and Shell sort&#x27;s insertion sorts over shrinking gaps, whose cost depends on the gaps: Θ(n²) worst case for n/2, n/4, …, 1 and O(n^1.5) for Knuth&#x27;s 1, 4, 13, 40, ….</p></details></li>
+                <li><details><summary><span>Merge Sort and Divide and Conquer</span><small>35 min</small></summary><p>Splitting in half, sorting each half recursively and merging in linear time, giving Θ(n log n) in every case via T(n) = 2T(n/2) + Θ(n); its Θ(n) auxiliary space, why the merge is stable when ties take from the left half, and counting inversions as a by-product of merging.</p></details></li>
+                <li><details><summary><span>Quicksort and Partition Schemes</span><small>40 min</small></summary><p>Quicksort&#x27;s partition step that places smaller keys left of a pivot and larger keys right, the Lomuto scheme (one scan, pivot ends in its final slot) versus Hoare&#x27;s scheme (two indices moving inward, fewer swaps, returns a split point rather than the pivot&#x27;s position), and the loop invariant of each.</p></details></li>
+                <li><details><summary><span>Quicksort Worst Case and Randomised Pivots</span><small>35 min</small></summary><p>Why a pivot that always lands at an end gives T(n) = T(n-1) + Θ(n) = Θ(n²) (sorted input with an end pivot, or all-equal keys under Lomuto), why a random pivot gives expected Θ(n log n) on every input, and how three-way partitioning and introsort&#x27;s fallback to heapsort bound the damage.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.3</span>Lower Bounds, Linear-Time Sorting and Selection<small>6 topics</small></h3>
+              <p class="module-desc">Proves why comparison sorting needs Ω(n log n) comparisons, escapes the bound with counting, radix and bucket sort, and finds minima, maxima and arbitrary order statistics without sorting.</p>
+              <ol class="topics">
+                <li><details><summary><span>Lower Bound for Comparison Sorting</span><small>25 min</small></summary><p>Modelling any comparison sort as a binary decision tree whose leaves are the n! possible orderings, so its height, the worst-case number of comparisons, is at least log2(n!) = Ω(n log n) by Stirling&#x27;s approximation; and what the bound does not cover: algorithms that read key digits.</p></details></li>
+                <li><details><summary><span>Counting Sort and Radix Sort</span><small>35 min</small></summary><p>Counting sort for integer keys in [0, k): count occurrences, prefix-sum the counts into positions, and place elements right to left for stability in Θ(n + k); LSD radix sort applying a stable counting sort per digit in Θ(d(n + b)), and when k or d is too large for either to pay off.</p></details></li>
+                <li><details><summary><span>Bucket Sort and Expected Linear Time</span><small>30 min</small></summary><p>Scattering n keys drawn uniformly from [0, 1) into n buckets, insertion-sorting each bucket and concatenating, with expected Θ(n) time because E[n_i²] = 2 − 1/n for every bucket, and how clustered input collapses into one bucket and costs Θ(n²).</p></details></li>
+                <li><details><summary><span>Minimum, Maximum and Second Largest in Few Comparisons</span><small>25 min</small></summary><p>Finding the minimum with n − 1 comparisons and why no algorithm can use fewer, finding minimum and maximum together in ⌈3n/2⌉ − 2 comparisons by comparing elements in pairs first, and the tournament method that finds the second largest in n + ⌈log2 n⌉ − 2 comparisons.</p></details></li>
+                <li><details><summary><span>Quickselect and Randomised Selection</span><small>30 min</small></summary><p>Finding the k-th smallest element by partitioning once and recursing only into the side that contains rank k, expected Θ(n) with a random pivot because expected subproblem sizes shrink geometrically, the Θ(n²) worst case, and the k-th largest as rank n − k + 1.</p></details></li>
+                <li><details><summary><span>Worst-Case Linear Selection: Median of Medians</span><small>35 min</small></summary><p>The Blum-Floyd-Pratt-Rivest-Tarjan algorithm: split the input into groups of 5, take each group&#x27;s median, recursively select the median of those medians as the pivot, and guarantee at least about 3n/10 elements on each side, so T(n) ≤ T(n/5) + T(7n/10 + 6) + O(n) = O(n).</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.4</span>Divide and Conquer Beyond Sorting<small>3 topics</small></h3>
+              <p class="module-desc">Applies split-solve-combine where the combine step carries the insight: maximum subarray across the midpoint, fewer recursive multiplications in Karatsuba and Strassen, and the strip argument for closest points.</p>
+              <ol class="topics">
+                <li><details><summary><span>Maximum Subarray: Divide and Conquer versus Kadane</span><small>35 min</small></summary><p>The CLRS divide-and-conquer solution that returns the best of the left half, the right half and the best crossing sum found by scanning outward from the midpoint, in Θ(n log n), and Kadane&#x27;s linear scan whose state is the best sum ending at the current index, including the all-negative case.</p></details></li>
+                <li><details><summary><span>Karatsuba Multiplication and Strassen&#x27;s Algorithm</span><small>35 min</small></summary><p>Reducing the number of recursive multiplications: Karatsuba gets three half-size products from a1·b1, a0·b0 and (a1 + a0)(b1 + b0), so T(n) = 3T(n/2) + O(n) = O(n^1.585), and Strassen multiplies 2×2 block matrices with 7 products for O(n^2.81), plus why both switch to the classical method below a cutoff.</p></details></li>
+                <li><details><summary><span>Closest Pair of Points</span><small>35 min</small></summary><p>The O(n log n) divide-and-conquer algorithm: split by median x, solve each half, then check only points within δ of the dividing line in y order, where each point is compared with at most 7 successors, and why presorting by y avoids an O(n log² n) bound.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.5</span>Binary Search<small>4 topics</small></h3>
+              <p class="module-desc">Writes binary search from an explicit invariant, then applies it to first and last occurrences, to monotone answer spaces, to partially sorted arrays, and to a partition across two sorted arrays.</p>
+              <ol class="topics">
+                <li><details><summary><span>Binary Search and Its Invariants</span><small>30 min</small></summary><p>Halving a sorted search range while maintaining an explicit invariant (the answer lies in [lo, hi), or lo is always false and hi always true), writing lower_bound and upper_bound for first and last occurrences, the termination argument, and computing mid without integer overflow.</p></details></li>
+                <li><details><summary><span>Binary Search on the Answer Space</span><small>35 min</small></summary><p>Binary searching over candidate answers rather than array indices when feasibility is monotone (if capacity C works, every larger C works), writing the feasibility check as a greedy O(n) scan, the resulting O(n log range) bound, and searching real-valued answers to a tolerance.</p></details></li>
+                <li><details><summary><span>Binary Search on Rotated Arrays and Peaks</span><small>30 min</small></summary><p>Extending binary search to arrays that are not fully sorted: in a rotated sorted array one half around mid is always sorted, which tells you where the target can be; for peak finding the slope at mid points to a half guaranteed to contain a peak; and duplicates can destroy the O(log n) bound.</p></details></li>
+                <li><details><summary><span>k-th Element and Median of Two Sorted Arrays</span><small>40 min</small></summary><p>Binary searching a cut in the shorter of two sorted arrays so that the left parts together hold k elements and max(left) ≤ min(right), giving the k-th smallest or the median in O(log min(m, n)), with ±∞ sentinels at the edges and separate odd and even totals.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-4" aria-labelledby="stage-4-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 4 · 20 topics</span>
+            <h2 id="stage-4-title">Trees, Heaps and Range-Query Structures</h2>
+            <p>Hierarchical structures from a data-structures course and CLRS chapters 6 and 12-18: binary-tree properties and traversals, balanced and augmented search trees, disk-oriented B-trees, heaps, and range-query trees.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">4.1</span>Binary Trees<small>4 topics</small></h3>
+              <p class="module-desc">Traversal orders and tree reconstruction, node, leaf and height counting results, recursion that returns values from subtrees, and threaded trees that traverse inorder without a stack.</p>
+              <ol class="topics">
+                <li><details><summary><span>Binary Tree Traversals</span><small>35 min</small></summary><p>Preorder, inorder, postorder (DFS) and level-order (BFS with a queue) traversals, iterative inorder with an explicit stack, why inorder of a BST yields sorted keys, and which traversal pairs determine a binary tree uniquely (inorder plus preorder or postorder, but not preorder plus postorder).</p></details></li>
+                <li><details><summary><span>Counting Properties of Binary Trees</span><small>25 min</small></summary><p>The relations exam questions test: at most 2^d nodes at depth d, at most 2^(h+1) − 1 nodes in a tree of height h, minimum height ⌈log2(n+1)⌉ − 1, leaves = nodes with two children + 1, and the differences between full, complete and perfect binary trees and their array storage.</p></details></li>
+                <li><details><summary><span>Recursive Tree Problems: Height, Diameter and LCA</span><small>40 min</small></summary><p>Solving tree problems by deciding what each subtree returns to its parent: height, whether it is balanced, the diameter (longest path through a node = left height + right height) and the lowest common ancestor, and why returning a pair of values avoids O(n²) recomputation.</p></details></li>
+                <li><details><summary><span>Threaded Binary Trees and Morris Traversal</span><small>35 min</small></summary><p>Replacing null right pointers with threads to the inorder successor so inorder traversal needs no stack, and Morris traversal, which creates such threads temporarily from each node&#x27;s inorder predecessor and removes them afterwards, giving O(n) time and O(1) extra space with the tree restored.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.2</span>Balanced and Augmented Search Trees<small>5 topics</small></h3>
+              <p class="module-desc">BST operations, the AVL and red-black rules and fix-up cases that keep height logarithmic under any insertion order, and augmenting nodes with subtree sizes for rank and select queries.</p>
+              <ol class="topics">
+                <li><details><summary><span>Binary Search Tree Operations</span><small>35 min</small></summary><p>The BST invariant (every key in the left subtree &lt; node &lt; every key in the right subtree), search and insert in O(h), deletion&#x27;s three cases (leaf, one child, two children replaced by the inorder successor), floor, ceiling and k-th smallest, and why inserting sorted keys degrades h to n.</p></details></li>
+                <li><details><summary><span>AVL Trees and Rotations</span><small>40 min</small></summary><p>AVL trees keep every node&#x27;s balance factor in {-1, 0, +1}, bounding height at about 1.44·log2 n; after insertion the lowest unbalanced ancestor is fixed by one of four cases (LL and RR single rotations, LR and RL double rotations), while deletion may need rotations all the way up.</p></details></li>
+                <li><details><summary><span>Red-Black Trees (Intuition)</span><small>30 min</small></summary><p>The red-black rules (root and nil leaves black, no red node has a red child, every root-to-leaf path has the same number of black nodes) and why they force height ≤ 2·log2(n+1); their correspondence to 2-3-4 trees, and why they rebalance with fewer rotations than AVL at the cost of slightly taller trees.</p></details></li>
+                <li><details><summary><span>Red-Black Tree Insertion Fix-Up</span><small>40 min</small></summary><p>Inserting a red node and repairing a red-red violation by the uncle&#x27;s colour: recolour parent, uncle and grandparent when the uncle is red and move the problem two levels up, or rotate once or twice and recolour when it is black, so an insertion needs at most two rotations.</p></details></li>
+                <li><details><summary><span>Augmenting Trees: Order Statistics and Rank</span><small>35 min</small></summary><p>Storing the subtree size in each node of a balanced BST so select(k) and rank(x) run in O(log n), keeping sizes correct through insertions and rotations, and the general augmentation rule: a field can be maintained if it depends only on a node and its children.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.3</span>B-Trees and B+ Trees<small>3 topics</small></h3>
+              <p class="module-desc">Multiway trees built for block storage: node occupancy rules and height bounds, splits and merges during insertion and deletion, and sizing a B+ tree index from block, key and pointer sizes.</p>
+              <ol class="topics">
+                <li><details><summary><span>B-Trees: Structure, Height and Search</span><small>30 min</small></summary><p>Multiway search trees designed for disks: a B-tree of minimum degree t keeps t − 1 to 2t − 1 keys per node (the root excepted) with all leaves at one depth, height at most log_t((n+1)/2), and search cost counted in block reads rather than comparisons.</p></details></li>
+                <li><details><summary><span>B-Tree Insertion, Splits and Deletion</span><small>40 min</small></summary><p>Inserting into a leaf and splitting full nodes, either proactively on the way down as CLRS does or after overflow, pushing the median key up so the tree grows only at the root, and deleting by borrowing from a sibling or merging with it when a node would fall below t − 1 keys.</p></details></li>
+                <li><details><summary><span>B+ Trees and Index Sizing</span><small>35 min</small></summary><p>Keeping every record or record pointer in leaves chained left to right, with internal nodes holding only separator keys, so fanout is higher and range scans walk the leaf chain; computing a node&#x27;s order from block, key and pointer sizes, and the tree&#x27;s height from record count and fill factor.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.4</span>Heaps and Priority Queues<small>4 topics</small></h3>
+              <p class="module-desc">Array-backed binary heaps, linear-time build and heapsort, the top-k, k-way merge and running-median patterns, and the decrease-key heap variants that shortest-path and MST algorithms depend on.</p>
+              <ol class="topics">
+                <li><details><summary><span>Binary Heaps</span><small>30 min</small></summary><p>A complete binary tree stored in an array (children of i at 2i+1 and 2i+2) with the heap-order property, insert by sift-up and extract-min by moving the last element to the root and sifting down, both O(log n), and why a heap gives a fast minimum but no fast search or ordered iteration.</p></details></li>
+                <li><details><summary><span>Build-Heap in Linear Time and Heapsort</span><small>35 min</small></summary><p>Why building a heap bottom-up by sifting down from the last internal node costs O(n), not O(n log n) (most nodes sit near the leaves, and Σ h/2^h converges), and heapsort: build a max-heap, then repeatedly swap the root to the end, an in-place O(n log n) worst case but unstable and cache-unfriendly.</p></details></li>
+                <li><details><summary><span>Priority Queue Patterns: Top-k, k-way Merge and Running Median</span><small>35 min</small></summary><p>Recognising heap-shaped problems: keep the k largest items in a min-heap of size k for O(n log k), merge k sorted lists by repeatedly popping the smallest head, and track a running median with a max-heap for the lower half and a min-heap for the upper half balanced within one element.</p></details></li>
+                <li><details><summary><span>Decrease-Key, d-ary Heaps and Fibonacci Heaps</span><small>35 min</small></summary><p>Supporting decrease-key with a position map (an indexed priority queue) so Dijkstra and Prim avoid stale entries, d-ary heaps trading cheaper decrease-key (log_d n) for costlier extract-min (d·log_d n), and Fibonacci heaps&#x27; O(1) amortized decrease-key behind Dijkstra&#x27;s O(E + V log V) bound.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.5</span>Range-Query Structures<small>4 topics</small></h3>
+              <p class="module-desc">Answering range queries faster than recomputation once values change or ranges vary: sparse tables for static minima, segment trees with lazy range updates, and compact Fenwick trees.</p>
+              <ol class="topics">
+                <li><details><summary><span>Sparse Tables for Range Minimum Queries</span><small>30 min</small></summary><p>Precomputing the minimum of every range of length 2^j starting at each index in O(n log n), answering any range-minimum query in O(1) from two overlapping power-of-two blocks because min is idempotent, and why the same overlap fails for sums and for arrays that change.</p></details></li>
+                <li><details><summary><span>Segment Trees</span><small>40 min</small></summary><p>A binary tree over array ranges where each node stores an aggregate (sum, min, max) of its segment, kept in an array of about 4n entries, answering range queries and point updates in O(log n); lazy propagation for range updates, and the associativity the aggregate must have.</p></details></li>
+                <li><details><summary><span>Lazy Propagation for Range Updates</span><small>40 min</small></summary><p>Deferring range updates in a segment tree by storing a pending tag on each fully covered node and pushing it to the children only when a later operation descends further, so range add and range sum both take O(log n); composing tags for assign plus add, and the two-Fenwick alternative.</p></details></li>
+                <li><details><summary><span>Fenwick Trees (Binary Indexed Trees)</span><small>30 min</small></summary><p>Storing partial sums so that index i covers a range of length lowbit(i) = i &amp; -i, giving prefix-sum queries and point updates in O(log n) with an n+1 array and a few lines of code, and why it supports invertible operations like sum but not arbitrary range minimum.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-5" aria-labelledby="stage-5-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 5 · 21 topics</span>
+            <h2 id="stage-5-title">Graph Algorithms</h2>
+            <p>Models problems as graphs and answers the standard questions on them: traversal and ordering, connectivity and its weak points, minimum spanning trees, shortest paths in every weight regime, and maximum flow and matching.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">5.1</span>Representation and Traversal<small>5 topics</small></h3>
+              <p class="module-desc">Chooses between matrix and list representations, then uses BFS and DFS for unweighted distances, edge classification, cycle detection, two-colouring and topological ordering of dependencies.</p>
+              <ol class="topics">
+                <li><details><summary><span>Graph Representations</span><small>25 min</small></summary><p>Adjacency matrix (O(V²) space, O(1) edge test) versus adjacency list (O(V + E) space, O(deg) neighbour scan) versus edge list; directed, undirected and weighted graphs, implicit graphs such as grids, and how the choice changes the cost of BFS, Prim and Floyd-Warshall.</p></details></li>
+                <li><details><summary><span>Breadth-First Search and Unweighted Shortest Paths</span><small>35 min</small></summary><p>BFS explores vertices in order of distance using a FIFO queue, marking each vertex when it is enqueued so it is processed once in O(V + E), yields shortest paths by edge count via a parent array, extends to multi-source BFS on grids, and gives wrong answers on weighted graphs.</p></details></li>
+                <li><details><summary><span>Depth-First Search, Edge Classification and Cycle Detection</span><small>40 min</small></summary><p>DFS with discovery and finish times, classifying edges as tree, back, forward or cross, the white-grey-black colouring that detects a directed cycle exactly when an edge reaches a grey vertex, and why undirected cycle detection must ignore the edge back to the parent.</p></details></li>
+                <li><details><summary><span>Bipartite Graphs and Two-Colouring</span><small>25 min</small></summary><p>Testing whether vertices split into two sides with every edge crossing, by BFS or DFS that colours each neighbour opposite to its parent, the theorem that a graph is bipartite exactly when it has no odd cycle, and recovering that odd cycle as a certificate when colouring fails.</p></details></li>
+                <li><details><summary><span>Topological Sort</span><small>30 min</small></summary><p>Ordering a DAG&#x27;s vertices so every edge points forward, via Kahn&#x27;s algorithm (repeatedly remove in-degree-0 vertices using a queue) or reverse DFS finish order, both O(V + E); detecting a cycle when Kahn&#x27;s output is short, and why a DAG usually has many valid orders.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.2</span>Connectivity, Euler Tours and Union-Find<small>4 topics</small></h3>
+              <p class="module-desc">Finds connected and strongly connected components, single points of failure with low-link values, walks that use every edge once, and maintains merging sets with union-find.</p>
+              <ol class="topics">
+                <li><details><summary><span>Connected Components and Strongly Connected Components</span><small>35 min</small></summary><p>Counting connected components of an undirected graph by starting BFS or DFS from each unvisited vertex, flood fill on grids, and strongly connected components of a directed graph via Kosaraju&#x27;s two passes (DFS finish order, then DFS on the transpose), plus the DAG of SCCs.</p></details></li>
+                <li><details><summary><span>Bridges and Articulation Points</span><small>40 min</small></summary><p>Tarjan&#x27;s low-link values, low[v] = the earliest discovery time reachable from v&#x27;s subtree with one back edge, used in a single DFS to find bridges (low[child] &gt; disc[v]) and articulation points (low[child] ≥ disc[v], with a separate rule for the root) in O(V + E).</p></details></li>
+                <li><details><summary><span>Eulerian Paths and Hierholzer&#x27;s Algorithm</span><small>35 min</small></summary><p>Degree conditions for an Euler circuit (every vertex even, or in-degree equal to out-degree in a digraph, plus connectivity) and an Euler path (zero or two odd vertices), and Hierholzer&#x27;s algorithm that splices sub-circuits by DFS in O(E), contrasted with the NP-complete Hamiltonian cycle.</p></details></li>
+                <li><details><summary><span>Union-Find with Path Compression</span><small>35 min</small></summary><p>The disjoint-set structure with find and union over a parent array, union by rank or size to keep trees shallow, path compression to flatten them during find, the near-constant O(α(n)) amortized bound when both are combined, and why it supports merging but not splitting sets.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.3</span>Minimum Spanning Trees<small>3 topics</small></h3>
+              <p class="module-desc">Builds minimum spanning trees with Kruskal and Prim from the cut property, and uses the cut and cycle properties to answer uniqueness, bottleneck and weight-change questions.</p>
+              <ol class="topics">
+                <li><details><summary><span>Minimum Spanning Trees: Cut Property and Kruskal</span><small>40 min</small></summary><p>Why the lightest edge crossing any cut belongs to some MST (the cut property, proved by exchange), Kruskal&#x27;s algorithm that sorts edges and keeps each edge joining two different union-find sets in O(E log E), the cycle property, and why distinct weights make the MST unique.</p></details></li>
+                <li><details><summary><span>Prim&#x27;s Algorithm</span><small>35 min</small></summary><p>Growing a single tree from a start vertex by repeatedly adding the cheapest edge leaving it, using a min-heap keyed on each vertex&#x27;s best connecting edge for O(E log V), or an O(V²) array version that wins on dense graphs, and how this differs from Kruskal in what it keeps sorted.</p></details></li>
+                <li><details><summary><span>MST Properties, Uniqueness and Borůvka</span><small>30 min</small></summary><p>Facts that follow from the cut and cycle properties: the unique heaviest edge of a cycle is in no MST, distinct weights give a unique MST, adding a constant to every weight keeps the MST, every MST minimises the largest edge (bottleneck), and Borůvka&#x27;s O(E log V) rounds.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.4</span>Shortest Paths<small>5 topics</small></h3>
+              <p class="module-desc">Single-source shortest paths in DAGs, with Dijkstra for non-negative weights and with Bellman-Ford for negative ones, then all-pairs distances with Floyd-Warshall and Johnson&#x27;s reweighting.</p>
+              <ol class="topics">
+                <li><details><summary><span>Shortest and Longest Paths in DAGs</span><small>30 min</small></summary><p>Relaxing edges in topological order so each vertex&#x27;s distance is final when reached, giving single-source shortest paths in O(V + E) even with negative weights, longest paths by maximising instead, and critical-path analysis where the longest path is the minimum project duration.</p></details></li>
+                <li><details><summary><span>Dijkstra&#x27;s Algorithm</span><small>40 min</small></summary><p>Single-source shortest paths with non-negative weights: repeatedly settle the unsettled vertex with the smallest tentative distance and relax its edges, O((V + E) log V) with a binary heap and lazy deletion of stale entries, and the greedy invariant that fails once any edge is negative.</p></details></li>
+                <li><details><summary><span>Bellman-Ford and Negative Cycles</span><small>35 min</small></summary><p>Relaxing every edge V-1 times so shortest paths of up to V-1 edges are found even with negative weights, detecting a reachable negative cycle when a V-th pass still relaxes an edge, its O(VE) cost, and the distributed version behind distance-vector routing and its count-to-infinity problem.</p></details></li>
+                <li><details><summary><span>Floyd-Warshall All-Pairs Shortest Paths</span><small>35 min</small></summary><p>The DP in which dist[i][j] after phase k is the shortest path using only intermediate vertices from {1..k}, updated as min(dist[i][j], dist[i][k] + dist[k][j]) in O(V³) time and O(V²) space, why k must be the outermost loop, and negative-cycle detection from a negative diagonal entry.</p></details></li>
+                <li><details><summary><span>Johnson&#x27;s Algorithm for Sparse All-Pairs Paths</span><small>35 min</small></summary><p>Adding a source joined to every vertex by zero-weight edges, running Bellman-Ford once to get potentials h(v), reweighting w&#x27;(u,v) = w(u,v) + h(u) − h(v) ≥ 0 so every s-to-t path shifts by the same amount, then running Dijkstra from every vertex for O(VE log V) total.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.5</span>Network Flow and Matching<small>4 topics</small></h3>
+              <p class="module-desc">Maximum flow through capacitated networks with augmenting paths in residual graphs, the max-flow min-cut theorem, and bipartite matching solved as a unit-capacity flow problem.</p>
+              <ol class="topics">
+                <li><details><summary><span>Flow Networks and Ford-Fulkerson</span><small>40 min</small></summary><p>Flow networks with capacity and conservation constraints, the residual graph whose backward edges let flow be undone, augmenting paths, and Ford-Fulkerson&#x27;s O(E·|f*|) bound for integer capacities, with the classic example where poor path choices need |f*| iterations.</p></details></li>
+                <li><details><summary><span>Edmonds-Karp and Polynomial-Time Max Flow</span><small>35 min</small></summary><p>Choosing each augmenting path by BFS, the shortest in edges, so residual distances never decrease and each edge becomes critical at most V/2 times, giving O(VE²) regardless of capacities; and Dinic&#x27;s level graphs and blocking flows, O(V²E) in general and much faster on unit networks.</p></details></li>
+                <li><details><summary><span>The Max-Flow Min-Cut Theorem</span><small>35 min</small></summary><p>An s-t cut&#x27;s capacity counts only edges from the source side to the sink side, every flow is bounded by every cut, and when no augmenting path remains the vertices reachable from s in the residual graph form a cut whose capacity equals the flow, so max flow = min cut.</p></details></li>
+                <li><details><summary><span>Bipartite Matching via Max Flow</span><small>35 min</small></summary><p>Reducing maximum bipartite matching to unit-capacity max flow from a source through left vertices and right vertices to a sink, Kuhn&#x27;s augmenting-path algorithm in O(VE), why integral capacities give an integral flow, and König&#x27;s theorem that maximum matching equals minimum vertex cover in bipartite graphs.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-6" aria-labelledby="stage-6-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 6 · 19 topics</span>
+            <h2 id="stage-6-title">Greedy Algorithms and Dynamic Programming</h2>
+            <p>Teaches the two main design paradigms for optimisation problems: when a greedy choice is provably safe, and how to formulate, order and compress a DP across sequence, interval, tree and subset state spaces.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">6.1</span>Greedy Algorithms<small>5 topics</small></h3>
+              <p class="module-desc">Proves greedy choices with exchange and stays-ahead arguments, rejects wrong rules with small counterexamples, and applies the method to interval and deadline scheduling, Huffman coding and cache eviction.</p>
+              <ol class="topics">
+                <li><details><summary><span>Greedy Algorithms and the Exchange Argument</span><small>30 min</small></summary><p>A greedy algorithm commits to the locally best choice and never revisits it; it is correct only with the greedy-choice property and optimal substructure, shown by an exchange argument that swaps an optimal solution&#x27;s choice for the greedy one without making the solution worse.</p></details></li>
+                <li><details><summary><span>Interval Scheduling and Partitioning</span><small>30 min</small></summary><p>Selecting the maximum number of non-overlapping intervals by always taking the one that finishes earliest, why earliest-start and shortest-first fail, the stays-ahead proof, and interval partitioning (minimum rooms) solved by sorting start times and a min-heap of end times.</p></details></li>
+                <li><details><summary><span>Job Sequencing with Deadlines and Minimising Lateness</span><small>30 min</small></summary><p>Scheduling unit-time jobs with deadlines and profits by taking jobs in decreasing profit and placing each in the latest free slot before its deadline, the exchange argument for optimality, union-find to find free slots fast, and earliest-deadline-first for minimising maximum lateness.</p></details></li>
+                <li><details><summary><span>Huffman Coding</span><small>35 min</small></summary><p>Building an optimal prefix-free code by repeatedly merging the two least frequent symbols with a min-heap in O(n log n), why prefix-freeness allows unambiguous decoding, the exchange argument that the two rarest symbols can be deepest siblings, and its limit: optimal only for symbol-by-symbol codes.</p></details></li>
+                <li><details><summary><span>Offline Caching: Belady&#x27;s Farthest-in-Future Rule</span><small>30 min</small></summary><p>Evicting the cached item whose next request lies farthest in the future, the exchange argument that turns any eviction schedule into this one without adding misses, why it needs the entire future request sequence, and why LRU is its practical online stand-in.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.2</span>Dynamic Programming Foundations<small>6 topics</small></h3>
+              <p class="module-desc">Defines states and recurrences, contrasts memoization with tabulation, views every DP as a path problem on a DAG, and works through grid, knapsack and counting DPs with their loop-order details.</p>
+              <ol class="topics">
+                <li><details><summary><span>Dynamic Programming: Memoization versus Tabulation</span><small>40 min</small></summary><p>Recognising overlapping subproblems and optimal substructure, defining a state and recurrence, solving top-down with a memo or bottom-up with a table in dependency order, cutting space when only the last few states are needed, and the trade-off between recursion depth and computing unneeded states.</p></details></li>
+                <li><details><summary><span>Dynamic Programs as Paths in a DAG</span><small>30 min</small></summary><p>Treating DP states as vertices and recurrence dependencies as edges of a DAG, so a DP is a shortest-path, longest-path or path-counting computation in topological order; why cyclic dependencies signal a state that is missing information, and reading running time as states × transitions.</p></details></li>
+                <li><details><summary><span>Grid Path DP</span><small>30 min</small></summary><p>Two-dimensional DP over a grid where dp[i][j] depends on the cells above and to the left: counting paths (C(m+n-2, m-1) without obstacles), blocked cells, minimum path sum, fill order, and rolling a single row to cut space to O(n).</p></details></li>
+                <li><details><summary><span>0/1 Knapsack</span><small>40 min</small></summary><p>The state dp[i][w] = best value using the first i items within capacity w, the take-or-skip recurrence, O(nW) time, compressing to one array by iterating w downward so each item is used at most once, and why O(nW) is pseudo-polynomial: W is exponential in its bit length.</p></details></li>
+                <li><details><summary><span>Unbounded Knapsack and Coin Change</span><small>35 min</small></summary><p>Allowing unlimited copies of each item by iterating capacity upward so dp[w - wt] may already include the item, minimum-coin change, and counting ways where loop order matters: coins in the outer loop counts combinations, amounts in the outer loop counts ordered sequences.</p></details></li>
+                <li><details><summary><span>Counting with DP: Catalan Numbers and Modular Answers</span><small>30 min</small></summary><p>Counting DPs that sum over choices instead of optimising, the Catalan recurrence C(n) = Σ C(i)·C(n−1−i) that counts BST shapes, balanced bracketings and polygon triangulations, the closed form C(2n, n)/(n+1), and keeping answers mod 10^9+7 without overflow.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.3</span>DP on Sequences and Intervals<small>5 topics</small></h3>
+              <p class="module-desc">DPs indexed by positions in one or two sequences or by a range: LIS, LCS and edit distance with traceback, palindromes, and interval DPs for matrix-chain order and optimal BSTs.</p>
+              <ol class="topics">
+                <li><details><summary><span>Longest Increasing Subsequence</span><small>35 min</small></summary><p>The O(n²) DP where dp[i] is the longest increasing subsequence ending at i, the O(n log n) method keeping tails[k] = smallest tail of any increasing subsequence of length k+1 updated by binary search, and reconstructing an actual subsequence with parent pointers.</p></details></li>
+                <li><details><summary><span>LCS and Edit Distance</span><small>40 min</small></summary><p>Two-string DP over prefixes: LCS with dp[i][j] = dp[i-1][j-1] + 1 on a match and otherwise the max of dropping one character, edit distance with insert, delete and substitute, O(mn) time, traceback to recover the alignment, and two-row space reduction when only the value is needed.</p></details></li>
+                <li><details><summary><span>Palindromic Subsequences and Partitioning</span><small>35 min</small></summary><p>Range DPs on one string: dp[i][j] for the longest palindromic subsequence, expanding around 2n − 1 centres for the longest palindromic substring in O(n²) time and O(1) space, and minimum cuts for palindrome partitioning using a precomputed isPalindrome table.</p></details></li>
+                <li><details><summary><span>Interval DP and Matrix-Chain Multiplication</span><small>40 min</small></summary><p>DP over contiguous ranges where dp[i][j] tries every split point k in i..j-1 and combines dp[i][k] with dp[k+1][j], filled in order of increasing interval length; O(n³) for matrix-chain multiplication, and why the split must be optimised rather than chosen greedily.</p></details></li>
+                <li><details><summary><span>Optimal Binary Search Trees</span><small>35 min</small></summary><p>Choosing the BST shape that minimises expected search cost for known access probabilities, the interval DP e[i][j] = min over roots r of e[i][r−1] + e[r+1][j] + w(i, j), O(n³) time, Knuth&#x27;s root-monotonicity speed-up to O(n²), and why picking the most probable key as root fails.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.4</span>DP with Richer State<small>3 topics</small></h3>
+              <p class="module-desc">DPs whose state adds a mode, a tree node or a subset: buy, hold and cooldown state machines, take-or-skip values computed bottom-up over trees, and bitmask states for small exponential problems.</p>
+              <ol class="topics">
+                <li><details><summary><span>State-Machine DP: Stock Trading Problems</span><small>35 min</small></summary><p>Adding a small finite mode to the DP state, such as holding or not holding, cooling down or transactions used, writing the day-to-day transitions between modes, and rolling the table into a few variables, which turns the buy-and-sell problem family into one method.</p></details></li>
+                <li><details><summary><span>Dynamic Programming on Trees</span><small>35 min</small></summary><p>Computing DP values bottom-up over a rooted tree in postorder, where each node combines its children&#x27;s answers: maximum-weight independent set with take and skip states, minimum vertex cover on trees, and rerooting to answer a question for every node as root in two passes, all in O(n).</p></details></li>
+                <li><details><summary><span>Bitmask DP and the Travelling Salesman Problem</span><small>40 min</small></summary><p>Representing a subset of up to about 20 items as the bits of an integer, the Held-Karp DP dp[mask][v] = shortest path that visits exactly the set mask and ends at v, its O(n²·2ⁿ) time against O(n!) brute force, and the bit operations used to test, add and iterate subsets.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-7" aria-labelledby="stage-7-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 7 · 12 topics</span>
+            <h2 id="stage-7-title">Strings, Number Theory and Geometry</h2>
+            <p>Specialised algorithm families from the later CLRS chapters: linear-time pattern matching and suffix structures, the number-theoretic algorithms behind RSA and the FFT, and computational-geometry primitives.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">7.1</span>Tries and String Matching<small>4 topics</small></h3>
+              <p class="module-desc">Prefix trees for dictionaries and autocomplete, finding a pattern in text with Rabin-Karp&#x27;s rolling hash and KMP&#x27;s prefix function, and suffix arrays for repeated-substring queries.</p>
+              <ol class="topics">
+                <li><details><summary><span>Tries</span><small>30 min</small></summary><p>A tree keyed by characters where each root path spells a prefix, giving insert and lookup in O(L) for a key of length L regardless of how many keys are stored; prefix queries and autocomplete, the memory cost of child arrays versus maps, and compressed (radix) tries.</p></details></li>
+                <li><details><summary><span>String Matching and Rabin-Karp</span><small>35 min</small></summary><p>Naive matching in O(nm), and Rabin-Karp&#x27;s rolling hash that updates a window&#x27;s polynomial hash in O(1) per shift and verifies each hash hit to rule out spurious matches, giving expected O(n + m) but O(nm) worst case; choosing base and modulus, and why it extends to multi-pattern search.</p></details></li>
+                <li><details><summary><span>Knuth-Morris-Pratt and the Prefix Function</span><small>40 min</small></summary><p>Computing the prefix (failure) function π[i], the length of the longest proper prefix of P[0..i] that is also its suffix, and using it so the text pointer never moves backward, for an O(n + m) worst case; and why π is built by matching the pattern against itself.</p></details></li>
+                <li><details><summary><span>Suffix Arrays and the LCP Array</span><small>40 min</small></summary><p>Sorting all suffixes of a string into a suffix array, building it in O(n log n) by prefix doubling with rank pairs, computing the LCP array in O(n) with Kasai&#x27;s algorithm, and using them for substring search by binary search, the longest repeated substring and distinct-substring counts.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.2</span>Number-Theoretic and Algebraic Algorithms<small>5 topics</small></h3>
+              <p class="module-desc">Euclid&#x27;s algorithm and modular inverses, fast modular exponentiation, prime sieves, RSA with Miller-Rabin primality testing, and the FFT for multiplying polynomials in O(n log n).</p>
+              <ol class="topics">
+                <li><details><summary><span>Euclid&#x27;s Algorithm and Extended GCD</span><small>30 min</small></summary><p>Why gcd(a, b) = gcd(b, a mod b), why it takes O(log min(a, b)) steps with consecutive Fibonacci numbers as the worst case (Lamé&#x27;s theorem), the extended algorithm that finds x and y with ax + by = gcd(a, b), and using it for linear Diophantine equations and modular inverses.</p></details></li>
+                <li><details><summary><span>Modular Arithmetic and Fast Exponentiation</span><small>30 min</small></summary><p>Reducing sums and products mod m at every step, computing a^b mod m by repeated squaring with O(log b) multiplications driven by the bits of b, Fermat&#x27;s little theorem for inverses modulo a prime, and avoiding 64-bit overflow when multiplying residues near 10^18.</p></details></li>
+                <li><details><summary><span>Primes: Trial Division and the Sieve of Eratosthenes</span><small>30 min</small></summary><p>Testing primality by trial division up to √n in O(√n), the Sieve of Eratosthenes that crosses out multiples starting at p² in O(n log log n), the linear sieve that also records smallest prime factors for O(log n) factorisation, and memory as the practical limit.</p></details></li>
+                <li><details><summary><span>RSA and Miller-Rabin Primality Testing</span><small>40 min</small></summary><p>RSA key generation (primes p and q, n = pq, e coprime to φ(n), d = e⁻¹ mod φ(n)), why decryption works by Euler&#x27;s theorem, finding large primes with Miller-Rabin, whose error is at most 4^(−k) after k random bases, and why security rests on factoring n being hard.</p></details></li>
+                <li><details><summary><span>The Fast Fourier Transform for Polynomial Multiplication</span><small>45 min</small></summary><p>Multiplying degree-n polynomials by evaluating both at 2n points, multiplying pointwise and interpolating back; choosing complex roots of unity so evaluation splits into even and odd halves with T(n) = 2T(n/2) + O(n) = O(n log n), and the number-theoretic transform for exact integer results.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.3</span>Computational Geometry<small>3 topics</small></h3>
+              <p class="module-desc">Builds geometric algorithms on one exact primitive, the cross product: orientation and segment intersection, polygon area and containment, and convex hulls in O(n log n).</p>
+              <ol class="topics">
+                <li><details><summary><span>Cross Products, Orientation and Segment Intersection</span><small>30 min</small></summary><p>The 2D cross product (b − a) × (c − a) whose sign gives the orientation of three points (counter-clockwise, clockwise or collinear) without division or angles, the four-orientation test for segment intersection plus collinear on-segment checks, and why integer arithmetic avoids precision errors.</p></details></li>
+                <li><details><summary><span>Polygon Area and Point-in-Polygon Tests</span><small>30 min</small></summary><p>The shoelace formula, which sums the cross products of consecutive vertices to get a simple polygon&#x27;s signed area with the sign revealing clockwise or counter-clockwise order, and ray-casting and winding-number tests for containment, including the vertex and edge cases that break naive code.</p></details></li>
+                <li><details><summary><span>Convex Hulls: Graham Scan and Monotone Chain</span><small>35 min</small></summary><p>The convex hull as the smallest convex polygon containing a point set, Graham scan sorting by angle around the lowest point and Andrew&#x27;s monotone chain sorting by x, both popping any point that makes a non-left turn, O(n log n) from the sort, and the matching lower bound via sorting.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-8" aria-labelledby="stage-8-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 8 · 9 topics</span>
+            <h2 id="stage-8-title">Intractability and Coping with Hard Problems</h2>
+            <p>Closes the course with the theory that says when no efficient exact algorithm is expected, the reductions that prove it, and the exponential-but-exact and provably approximate methods used instead.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">8.1</span>P, NP and Reductions<small>4 topics</small></h3>
+              <p class="module-desc">Defines P, NP and NP-completeness, proves hardness with polynomial-time reductions to TSP and Subset Sum, and contrasts NP-complete 3-SAT with 2-SAT, which SCCs solve in linear time.</p>
+              <ol class="topics">
+                <li><details><summary><span>P, NP and NP-Completeness</span><small>30 min</small></summary><p>Decision problems, the class P (solvable in polynomial time) and NP (a proposed solution can be checked in polynomial time), NP-hard and NP-complete, the Cook-Levin theorem that SAT is NP-complete, and what such a result means in practice: use approximation, heuristics, solvers or small-n exact methods.</p></details></li>
+                <li><details><summary><span>Polynomial-Time Reductions</span><small>35 min</small></summary><p>Reducing problem A to problem B by a polynomial-time transformation of instances that preserves yes and no answers, why the direction matters (reduce a known NP-complete problem to the new one to prove hardness), and standard chains such as 3-SAT ≤p Independent Set ≤p Vertex Cover, and Clique.</p></details></li>
+                <li><details><summary><span>Reductions to TSP and Subset Sum</span><small>40 min</small></summary><p>Two classic CLRS reductions: Hamiltonian cycle to TSP, giving existing edges cost 0 and missing edges cost 1 and asking for a tour of cost 0, and 3-SAT to Subset Sum, building base-10 numbers with one digit per variable and per clause so a target sum encodes a satisfying assignment.</p></details></li>
+                <li><details><summary><span>2-SAT in Linear Time</span><small>35 min</small></summary><p>Converting each clause (a ∨ b) into the implications ¬a → b and ¬b → a, the theorem that the formula is unsatisfiable exactly when some x and ¬x share a strongly connected component, reading an assignment from the SCC order, and why 2-SAT is in P while 3-SAT is NP-complete.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.2</span>Coping with NP-Hardness<small>5 topics</small></h3>
+              <p class="module-desc">What to do once a problem is NP-hard: halve the exponent with meet in the middle, prune search trees with bounds, and use approximation algorithms with proven ratios for vertex cover, metric TSP and set cover.</p>
+              <ol class="topics">
+                <li><details><summary><span>Meet in the Middle</span><small>30 min</small></summary><p>Splitting a 2ⁿ search into two halves of 2^(n/2) each, enumerating every subset sum of each half, then combining with sorting plus two pointers or binary search, so subset sum with n = 40 drops from about 10^12 states to about 2×10^6 plus an O(2^(n/2)·n) sort.</p></details></li>
+                <li><details><summary><span>Branch and Bound</span><small>35 min</small></summary><p>Exploring a state-space tree while pruning any node whose optimistic bound cannot beat the best solution found so far, using the fractional-knapsack relaxation as the bound for 0/1 knapsack and reduced cost matrices for TSP, and how best-first order and a good initial solution shrink the tree.</p></details></li>
+                <li><details><summary><span>Approximation Ratios and 2-Approximate Vertex Cover</span><small>30 min</small></summary><p>What an α-approximation guarantees (a solution within a factor α of optimal on every input), the maximal-matching algorithm that takes both ends of each chosen edge and is within 2 of the minimum vertex cover because any cover needs one endpoint per matched edge, and why highest-degree greedy is worse.</p></details></li>
+                <li><details><summary><span>Approximating Metric TSP</span><small>35 min</small></summary><p>When distances obey the triangle inequality, walking an MST in preorder and skipping repeated vertices gives a tour at most twice optimal, Christofides&#x27; 1.5-approximation adds a minimum perfect matching on odd-degree vertices, and general TSP has no constant-factor approximation unless P = NP.</p></details></li>
+                <li><details><summary><span>Greedy Set Cover and Logarithmic Approximation</span><small>30 min</small></summary><p>Repeatedly picking the set that covers the most still-uncovered elements, the H(n) ≈ ln n approximation ratio proved by charging each element its share of the set that first covers it, the matching hardness result, and weighted set cover by best cost per newly covered element.</p></details></li>
+              </ol>
+            </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" style="border-top:2px solid var(--line)">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand"><img src="../assets/logo.svg" alt="" width="28" height="28"/>Agentic Learning Studio</div>
+      <p style="margin-top:10px">MIT licensed. Local-first. No telemetry.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#install">Install</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/issues" target="_blank" rel="noopener">Report an issue</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

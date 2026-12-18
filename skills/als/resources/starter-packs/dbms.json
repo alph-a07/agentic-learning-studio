@@ -1,36 +1,36 @@
 {
   "courseTitle": "Database Management Systems",
   "domainPack": "dbms",
-  "summary": "ER modelling, SQL, normalisation, indexing, transactions and recovery, worked the way exam questions are set.",
+  "summary": "ER design, SQL, normalisation, storage, indexing, query optimisation, transactions, recovery and distributed data, exam-style.",
   "category": "cs-fundamentals",
   "level": "intermediate",
   "audience": "CS undergraduates taking a DBMS course or preparing for GATE CS and placements, and developers who write SQL but never learned the theory",
   "outcomes": [
     "Design an ER model from requirements and map it to a minimal set of relations with correct primary and foreign keys",
-    "Write and predict by hand SQL with outer joins, NULLs, correlated subqueries, GROUP BY/HAVING and window functions",
+    "Write and predict by hand SQL with outer joins, NULLs, correlated subqueries, window functions and recursive CTEs, and call it safely from application code",
     "Find candidate keys and canonical covers, determine the highest normal form and decompose losslessly into 3NF or BCNF",
-    "Compute B+ tree order and height, index block accesses, and sort and join costs in block transfers",
-    "Test schedules for conflict and view serializability and recoverability, and trace 2PL, timestamp ordering and log-based recovery",
-    "Choose isolation levels, indexes and NoSQL or sharded designs by naming the anomaly or cost each choice accepts"
+    "Compute disk, B+ tree, hashing, sort and join costs in block transfers and estimate result sizes the way an optimiser does",
+    "Test schedules for conflict and view serializability and recoverability, and trace 2PL, timestamp, optimistic and MVCC protocols and log-based recovery",
+    "Choose isolation levels, indexes, partitioning, NoSQL, distributed-commit and warehouse designs by naming the anomaly or cost each choice accepts"
   ],
   "prerequisites": [
     "Programming in any language",
     "Sets, relations and predicate logic from discrete mathematics",
     "Basic data structures (trees, hashing) and Big-O notation"
   ],
-  "syllabusAlignment": "Core undergraduate DBMS course. Silberschatz-Korth-Sudarshan, Database System Concepts (6th ed.): Ch. 1-8 (introduction, relational model, SQL, formal query languages, E-R model, relational design) and Ch. 10-16 (storage, indexing and hashing, query processing and optimisation, transactions, concurrency control, recovery). Elmasri-Navathe, Fundamentals of Database Systems (7th ed.): Ch. 1-9 (concepts, ER/EER, relational model, SQL, algebra and calculus, ER-to-relational mapping), Ch. 14-15 (normalisation), Ch. 16-22 (files, hashing, indexing, query processing, transactions, concurrency, recovery) and Ch. 24 (NoSQL). Covers the whole GATE CS Databases syllabus: ER model; relational algebra, tuple calculus and SQL; integrity constraints and normal forms; file organisation and indexing (B and B+ trees); transactions and concurrency control. Query optimisation, recovery and NoSQL follow the university syllabus beyond GATE.",
-  "totalEstimatedMinutes": 1970,
+  "syllabusAlignment": "Undergraduate DBMS course end to end. Silberschatz-Korth-Sudarshan, Database System Concepts (7th ed.): Ch. 1-25 plus the online formal relational query languages chapter (relational model, SQL from introductory to advanced, E-R model, relational design, complex data types, application development and security, big data, data analytics, physical storage, storage structures, indexing, query processing and optimisation, transactions, concurrency control, recovery, database architectures, parallel and distributed storage, query processing and transactions, advanced indexing, tuning and benchmarking); only Ch. 26 (blockchain) is left out. Elmasri-Navathe, Fundamentals of Database Systems (7th ed.): Ch. 1-10 and 13-30 (concepts, ER/EER, relational model, SQL, algebra and calculus, ER-to-relational mapping, SQL programming, XML, normalisation, files, hashing and indexing, query processing and optimisation, physical design and tuning, transactions, concurrency, recovery, distributed databases, NoSQL, big data, temporal, spatial and deductive data, information retrieval, data mining, warehousing and security); Ch. 11-12 (PHP, ODMG object databases) are touched only through database APIs and ORMs. Covers the whole GATE CS Databases syllabus (ER model; relational algebra, tuple calculus and SQL; integrity constraints and normal forms; file organisation and indexing with B and B+ trees; transactions and concurrency control), including GATE-style counting drills. Engine internals beyond textbook depth belong to the separate databases-internals course.",
+  "totalEstimatedMinutes": 3945,
   "tiers": [
     {
       "tierNumber": 1,
       "title": "Database Systems and Conceptual Design",
-      "description": "Starts from why organisations move off flat files, then teaches the ER model and the mapping rules that turn an ER diagram into tables, so later tiers have a concrete schema to query and normalise.",
+      "description": "Starts from why organisations move off flat files and how data models evolved, then teaches the ER model and the mapping rules that turn an ER diagram into tables, so later tiers have a concrete schema to query and normalise.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "1.1",
-          "title": "Why a DBMS: Architecture and Data Independence",
-          "description": "Contrasts file-processing systems with a DBMS, then introduces the ANSI/SPARC three-level architecture and the components every query passes through on its way to disk.",
+          "title": "Why a DBMS: Models, Architecture and Data Independence",
+          "description": "Contrasts file-processing systems with a DBMS, traces data models from IMS to relational, and introduces the three-level architecture, the engine's components and the client-server tiers deployed around it.",
           "topics": [
             {
               "topicId": "topic.1.1.file-systems-vs-dbms",
@@ -43,6 +43,20 @@
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "none-calm-reader",
               "prerequisiteTopicIds": []
+            },
+            {
+              "topicId": "topic.1.1.data-models-hierarchical-network-relational",
+              "title": "Data Models: Hierarchical, Network, Relational and Beyond",
+              "understandSpec": "What a data model fixes (structures, operations, constraints); IMS hierarchical trees and CODASYL network sets navigated record by record through pointers; Codd's 1970 proposal of set-at-a-time declarative access; and how document and graph models later reintroduced nesting and pointers for particular access patterns.",
+              "signOffGate": "Model students enrolled in many courses as an IMS-style tree, a CODASYL network and relations, then explain which model duplicates data or forces navigational code for the query 'all students in CS101'.",
+              "misconception": "The relational model won because it was faster. Early relational systems were slower than IMS; it won because declarative queries keep working when schemas and access paths change, which breaks navigational programs.",
+              "realWorldExample": "IBM's IMS, built for the Apollo programme in 1966, still runs core banking workloads; Codd's 1970 CACM paper 'A Relational Model of Data for Large Shared Data Banks' led to System R, Ingres and Oracle.",
+              "estimatedMinutes": 20,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "none-calm-reader",
+              "prerequisiteTopicIds": [
+                "topic.1.1.file-systems-vs-dbms"
+              ]
             },
             {
               "topicId": "topic.1.1.three-schema-architecture",
@@ -71,6 +85,20 @@
               "prerequisiteTopicIds": [
                 "topic.1.1.three-schema-architecture"
               ]
+            },
+            {
+              "topicId": "topic.1.1.client-server-tiers-and-database-roles",
+              "title": "Two-Tier and Three-Tier Architectures and Database Roles",
+              "understandSpec": "Centralised, two-tier client-server and three-tier (browser, application server, database) deployments plus embedded databases; where business logic, credentials and connections live in each; and the people around a database (DBA, designers, application programmers, end users) and what each is responsible for.",
+              "signOffGate": "Draw a college ERP as a two-tier and as a three-tier deployment, mark where SQL is issued and where database credentials are stored, and explain why only the three-tier version is safe to expose to 5,000 students' browsers.",
+              "misconception": "Embedded databases such as SQLite are toys. SQLite is fully transactional and the most widely deployed database engine; it simply runs inside the application process instead of behind a server.",
+              "realWorldExample": "SQLite's developers estimate over a trillion SQLite databases in use, inside every Android and iOS device, while a typical web stack puts PostgreSQL behind an application tier such as Django or Spring.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.1.dbms-components-and-languages"
+              ]
             }
           ]
         },
@@ -78,7 +106,7 @@
           "clusterNumber": 2,
           "code": "1.2",
           "title": "The Entity-Relationship Model",
-          "description": "Builds the vocabulary of ER and EER diagrams: attribute kinds, relationship degree and cardinality, participation, weak entities and class hierarchies, using the university and company case studies.",
+          "description": "Builds the vocabulary of ER and EER diagrams: attribute kinds, relationship degree and cardinality, participation, weak entities and class hierarchies, plus translating between Chen, crow's foot and UML notation.",
           "topics": [
             {
               "topicId": "topic.1.2.entities-attributes-keys",
@@ -106,6 +134,20 @@
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
                 "topic.1.2.entities-attributes-keys"
+              ]
+            },
+            {
+              "topicId": "topic.1.2.alternative-er-notations",
+              "title": "Alternative ER Notations: Crow's Foot and UML Class Diagrams",
+              "understandSpec": "The same design drawn in Chen notation, crow's foot (Information Engineering) and UML class diagrams: how each shows cardinality, participation, weak entities and inheritance, why Chen ratio labels and (min,max) pairs sit on opposite sides, and how to translate between notations without flipping a cardinality.",
+              "signOffGate": "Redraw a Chen diagram of DEPARTMENT 1:N EMPLOYEE with total participation of EMPLOYEE in crow's foot and in UML multiplicities, then read the constraint back from each drawing to confirm none was reversed.",
+              "misconception": "A '1' written next to an entity means the same in every notation. A Chen ratio label describes how many of that entity relate to one on the other side, while (min,max) constrains the entity it sits beside, so copying labels across notations reverses cardinality.",
+              "realWorldExample": "MySQL Workbench, ERwin and dbdiagram.io draw crow's foot, Silberschatz's 7th edition switched to a UML-like style, and GATE questions still use Chen diagrams, so reading all three is a practical skill.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.1.2.relationships-cardinality-participation"
               ]
             },
             {
@@ -142,8 +184,22 @@
           "clusterNumber": 3,
           "code": "1.3",
           "title": "From ER Diagrams to Relations",
-          "description": "Applies the ER-to-relational mapping algorithm step by step, including the minimum-table questions GATE asks and the four ways to store an inheritance hierarchy.",
+          "description": "Settles the design choices an ER diagram leaves open, applies the ER-to-relational mapping algorithm step by step including GATE's minimum-table questions, and ends with a full requirements-to-schema case study.",
           "topics": [
+            {
+              "topicId": "topic.1.3.er-design-issues",
+              "title": "ER Design Issues: Reifying Relationships and Placing Attributes",
+              "understandSpec": "Design choices the ER model leaves open: when a relationship should become an entity of its own (it needs its own identity, history or further relationships), where a relationship attribute may live (on the N side of 1:N, only on the relationship for M:N), and replacing a ternary relationship by an artificial entity with three binary relationships that is truly equivalent.",
+              "signOffGate": "Model 'a supplier supplies a part to a project in a quantity' first as a ternary relationship and then with a SUPPLY entity linked by three binary relationships, and show why three plain binary relationships between the original entities lose information.",
+              "misconception": "Every relationship attribute can be moved onto one of the entities. That is safe for 1:1 and 1:N, but an M:N attribute such as a grade in TAKES describes the pair and has nowhere else to go.",
+              "realWorldExample": "Silberschatz's design-issues section uses the supplier-part-project case; e-commerce schemas reify the customer-product 'buys' relationship into an ORDER_LINE entity because it needs its own price and status.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.2.weak-entity-sets"
+              ]
+            },
             {
               "topicId": "topic.1.3.mapping-entities-and-attributes",
               "title": "Mapping Entities, Weak Entities and Attributes",
@@ -186,6 +242,20 @@
                 "topic.1.2.specialisation-generalisation-aggregation",
                 "topic.1.3.mapping-relationships-by-cardinality"
               ]
+            },
+            {
+              "topicId": "topic.1.3.er-case-study-requirements-to-schema",
+              "title": "Case Study: From Requirements to a Hospital Schema",
+              "understandSpec": "Running a full design cycle on a written brief: extracting entity and relationship candidates from nouns and verbs, recording cardinality assumptions, drawing the ER diagram, mapping it to tables, and checking the schema against sample queries and update scenarios before any normalisation.",
+              "signOffGate": "Draw an ER diagram from a one-page hospital brief (patients, doctors, wards, admissions, prescriptions), map it to a relational schema with keys, and write three queries the schema must answer, listing every assumption you made.",
+              "misconception": "A design is finished once every noun is an entity. The real test is whether the schema answers the required queries and accepts updates without contradiction; many nouns end up as attributes or disappear.",
+              "realWorldExample": "Elmasri-Navathe's COMPANY schema and Silberschatz's university schema were derived this way; the university schema is the running example in db-book.com's SQL exercises and sample data.",
+              "estimatedMinutes": 45,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.1.3.mapping-specialisation-hierarchies"
+              ]
             }
           ]
         }
@@ -194,13 +264,13 @@
     {
       "tierNumber": 2,
       "title": "The Relational Model and Formal Query Languages",
-      "description": "Defines relations, keys and integrity constraints precisely, then covers relational algebra and tuple calculus, the formal languages SQL is compiled into and that exam questions test directly.",
+      "description": "Defines relations, keys and integrity constraints precisely, then covers relational algebra, tuple and domain calculus and Datalog, the formal languages SQL is compiled into and that exam questions test directly.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "2.1",
           "title": "Relations, Keys and Integrity",
-          "description": "Formal definitions of relation, schema and instance, the hierarchy of superkeys, candidate keys and primary keys, and how foreign keys and referential actions keep related tables consistent.",
+          "description": "Formal definitions of relation, schema and instance, the hierarchy of superkeys, candidate keys and primary keys with exam-style superkey counting, and how foreign keys and referential actions keep related tables consistent.",
           "topics": [
             {
               "topicId": "topic.2.1.relations-tuples-domains",
@@ -231,6 +301,20 @@
               ]
             },
             {
+              "topicId": "topic.2.1.counting-superkeys",
+              "title": "Counting Superkeys and Candidate Keys",
+              "understandSpec": "Counting superkeys combinatorially: with n attributes and a single k-attribute candidate key there are 2^(n−k) superkeys; with two candidate keys inclusion–exclusion gives 2^(n−|K1|) + 2^(n−|K2|) − 2^(n−|K1 ∪ K2|); and why every attribute outside all keys doubles the count.",
+              "signOffGate": "For R(A,B,C,D,E) compute the number of superkeys when the only candidate key is {A}, then when the keys are {A} and {B}, then {A,B} and {C,D}, writing out each inclusion–exclusion term.",
+              "misconception": "Superkeys can be counted by adding the supersets of each candidate key. Sets containing both keys are counted twice: keys {A} and {B} in R(A,B,C,D) give 8 + 8 − 4 = 12 superkeys, not 16.",
+              "realWorldExample": "Superkey counting with inclusion–exclusion is a recurring GATE CS question; data-profiling tools such as Metanome face the same exponential space when they enumerate unique column combinations in real tables.",
+              "estimatedMinutes": 20,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "none-calm-reader",
+              "prerequisiteTopicIds": [
+                "topic.2.1.superkeys-candidate-primary-keys"
+              ]
+            },
+            {
               "topicId": "topic.2.1.integrity-constraints-foreign-keys",
               "title": "Integrity Constraints and Referential Actions",
               "understandSpec": "Domain, NOT NULL, key, entity integrity (no NULL in a primary key) and referential integrity; what a foreign key guarantees, how ON DELETE/UPDATE CASCADE, SET NULL, SET DEFAULT and RESTRICT respond to a violating change, and why a foreign key may be NULL while a primary key may not.",
@@ -249,8 +333,8 @@
         {
           "clusterNumber": 2,
           "code": "2.2",
-          "title": "Relational Algebra and Calculus",
-          "description": "The operators σ, π, ρ, set operations, joins and division composed into query trees, and tuple relational calculus as the declarative counterpart with its safety condition.",
+          "title": "Relational Algebra",
+          "description": "The operators σ, π, ρ, set operations and joins composed into query trees, the extended operators for aggregation and bags that SQL depends on, and division for universally quantified questions.",
           "topics": [
             {
               "topicId": "topic.2.2.select-project-rename-set-ops",
@@ -281,6 +365,20 @@
               ]
             },
             {
+              "topicId": "topic.2.2.extended-algebra-aggregation-bags",
+              "title": "Extended Algebra: Aggregation, Generalised Projection and Bags",
+              "understandSpec": "The operators SQL needs that basic algebra lacks: generalised projection with arithmetic, grouping and aggregation (G γ count(x) (r)), duplicate elimination δ, and multiset versions of union, intersection and difference that keep counts the way UNION ALL, INTERSECT ALL and EXCEPT ALL do.",
+              "signOffGate": "Write γ expressions for average salary per department and for departments with more than five instructors, then compute {a,a,b} ∪, ∩ and − {a,b,b} under bag semantics and compare with set semantics.",
+              "misconception": "Bag difference removes every copy of a matching value. It subtracts counts, so {a,a,b} − {a} is {a,b} under bags, which is exactly why EXCEPT and EXCEPT ALL return different results.",
+              "realWorldExample": "PostgreSQL's EXPLAIN shows HashAggregate or GroupAggregate nodes for γ and Unique nodes for δ; PostgreSQL supports INTERSECT ALL and EXCEPT ALL while SQL Server offers only the duplicate-eliminating forms.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.2.2.joins-in-relational-algebra"
+              ]
+            },
+            {
               "topicId": "topic.2.2.division-operator",
               "title": "The Division Operator and 'For All' Queries",
               "understandSpec": "Why r ÷ s answers universally quantified questions such as 'students who took every course in a set', its definition from basic operators, π_{R−S}(r) − π_{R−S}((π_{R−S}(r) × s) − r), and why an empty divisor makes every candidate qualify.",
@@ -293,9 +391,17 @@
               "prerequisiteTopicIds": [
                 "topic.2.2.joins-in-relational-algebra"
               ]
-            },
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "2.3",
+          "title": "Relational Calculus and Datalog",
+          "description": "Declarative counterparts of the algebra: tuple and domain relational calculus with their safety conditions, and Datalog rules whose recursion reaches queries the algebra cannot express.",
+          "topics": [
             {
-              "topicId": "topic.2.2.tuple-relational-calculus",
+              "topicId": "topic.2.3.tuple-relational-calculus",
               "title": "Tuple Relational Calculus and Safe Expressions",
               "understandSpec": "Declarative queries of the form {t | P(t)} with ∃ and ∀ over tuple variables, translating between TRC, relational algebra and SQL, why unsafe expressions such as {t | ¬(t ∈ r)} describe infinite results, and Codd's theorem that safe TRC and relational algebra are equally expressive.",
               "signOffGate": "Write TRC for 'instructors who teach at least one course' and 'instructors who teach every Comp. Sci. course', then translate the second into algebra using ÷ and into SQL using NOT EXISTS with EXCEPT.",
@@ -307,6 +413,34 @@
               "prerequisiteTopicIds": [
                 "topic.2.2.division-operator"
               ]
+            },
+            {
+              "topicId": "topic.2.3.domain-relational-calculus",
+              "title": "Domain Relational Calculus and Query-By-Example",
+              "understandSpec": "Queries of the form {<x1, ..., xn> | P(x1, ..., xn)} whose variables range over attribute values rather than tuples, joins expressed by reusing a variable in two positions, safety defined through the values appearing in the formula, and DRC as the theory behind Query-By-Example's grid interface.",
+              "signOffGate": "Write DRC for 'names of Physics instructors earning over 90000' and 'IDs of students who took every Comp. Sci. course', then convert the first into the equivalent TRC expression.",
+              "misconception": "Domain calculus can express queries tuple calculus cannot. Restricted to safe expressions, DRC, TRC and relational algebra define exactly the same queries; they differ only in whether variables stand for values or tuples.",
+              "realWorldExample": "IBM's Query-By-Example (Zloof, 1977) was built on domain calculus, and the query-design grid in Microsoft Access descends directly from QBE.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "none-calm-reader",
+              "prerequisiteTopicIds": [
+                "topic.2.3.tuple-relational-calculus"
+              ]
+            },
+            {
+              "topicId": "topic.2.3.datalog-and-recursive-queries",
+              "title": "Datalog and Recursive Queries",
+              "understandSpec": "Datalog rules head :- body over stored (EDB) and derived (IDB) relations, why non-recursive Datalog matches relational algebra, why recursion such as ancestor or prerequisite closure adds power the algebra lacks, safety and stratified negation, and naive versus semi-naive fixpoint evaluation.",
+              "signOffGate": "Write Datalog rules for every direct and indirect prerequisite of a course from prereq(course, pre), then trace semi-naive evaluation on a four-course chain to the fixpoint, listing the new facts in each round.",
+              "misconception": "Relational algebra can express anything Datalog can. Transitive closure over paths of unbounded length is not expressible in the algebra; it needs recursion, which SQL later added as WITH RECURSIVE.",
+              "realWorldExample": "GitHub's CodeQL queries code with a Datalog dialect, the Soufflé engine runs Datalog for program analysis, and Datomic's query language is Datalog-based.",
+              "estimatedMinutes": 35,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.2.3.tuple-relational-calculus"
+              ]
             }
           ]
         }
@@ -315,13 +449,13 @@
     {
       "tierNumber": 3,
       "title": "SQL in Depth",
-      "description": "Turns the formal languages into working SQL on a real engine, from DDL and joins to NULL logic, correlated subqueries, window functions and triggers, with the edge cases that decide exam and interview answers.",
+      "description": "Turns the formal languages into working SQL on a real engine, from DDL, joins and NULL logic through aggregation, recursion and procedural SQL to calling SQL safely from application code and controlling who may run it.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "3.1",
-          "title": "Core SQL: Definition, Retrieval and Aggregation",
-          "description": "Schema definition with constraints, the logical evaluation order of SELECT, inner, outer and self joins, three-valued logic and GROUP BY/HAVING, written and run against the university schema.",
+          "title": "Core SQL: Definition, Retrieval and Modification",
+          "description": "Schema definition with constraints, the logical evaluation order of SELECT, upserts and bulk modification, set operations and pagination, joins and three-valued logic, all run against the university schema.",
           "topics": [
             {
               "topicId": "topic.3.1.ddl-types-constraints",
@@ -353,6 +487,34 @@
               ]
             },
             {
+              "topicId": "topic.3.1.insert-select-upsert-merge",
+              "title": "INSERT ... SELECT, Upserts and MERGE",
+              "understandSpec": "Bulk INSERT ... SELECT, UPDATE driven by a subquery or join, the insert-or-update problem and its race under concurrency, PostgreSQL's INSERT ... ON CONFLICT DO UPDATE, MySQL's ON DUPLICATE KEY UPDATE, the standard MERGE statement, and RETURNING to fetch generated keys without a second query.",
+              "signOffGate": "Write an upsert that increments a page-view counter or inserts it at 1, show the duplicate-key race in a 'SELECT then INSERT' version with two concurrent sessions, and explain why ON CONFLICT on a unique key removes it.",
+              "misconception": "Checking for a row with SELECT and inserting when absent is safe inside a transaction. Under READ COMMITTED two sessions can both see no row and both insert; only a unique constraint plus ON CONFLICT or error handling closes the race.",
+              "realWorldExample": "PostgreSQL 9.5 added INSERT ... ON CONFLICT in 2016 after years of hand-written retry loops, and PostgreSQL 15 added the SQL-standard MERGE statement.",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.1.select-semantics-evaluation-order"
+              ]
+            },
+            {
+              "topicId": "topic.3.1.set-operations-sorting-pagination",
+              "title": "SQL Set Operations, Sorting and Pagination",
+              "understandSpec": "UNION versus UNION ALL, INTERSECT and EXCEPT with their duplicate rules, ORDER BY with NULLS FIRST/LAST and non-unique sort keys, LIMIT/OFFSET versus FETCH FIRST, and why OFFSET paging slows down and skips or repeats rows under concurrent inserts while keyset (seek) pagination does not.",
+              "signOffGate": "Write page 3 of courses ordered by credits with OFFSET and again with keyset pagination on (credits, course_id), and explain which version can show a course twice when a new row is inserted between page loads.",
+              "misconception": "ORDER BY credits makes LIMIT results repeatable. Rows tied on credits may come back in any order between runs, so stable pagination needs a unique tiebreaker such as the primary key.",
+              "realWorldExample": "Stripe's and Slack's APIs paginate with cursors rather than offsets; Markus Winand's Use The Index, Luke documents OFFSET's cost growing linearly with the page number.",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.1.select-semantics-evaluation-order"
+              ]
+            },
+            {
               "topicId": "topic.3.1.sql-joins-inner-outer-self",
               "title": "Inner, Outer and Self Joins in SQL",
               "understandSpec": "JOIN ... ON vs USING vs NATURAL JOIN, LEFT, RIGHT and FULL OUTER JOIN and which rows each preserves, self-joins with table aliases for hierarchies, and the trap where a WHERE predicate on the right-hand table turns a LEFT JOIN back into an inner join.",
@@ -380,9 +542,17 @@
               "prerequisiteTopicIds": [
                 "topic.3.1.select-semantics-evaluation-order"
               ]
-            },
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "3.2",
+          "title": "Aggregation and Subqueries",
+          "description": "GROUP BY/HAVING and its ROLLUP, CUBE and GROUPING SETS extensions, nested and correlated subqueries, the EXISTS/IN/NOT IN distinctions, and CTEs with LATERAL joins for readable multi-step queries.",
+          "topics": [
             {
-              "topicId": "topic.3.1.group-by-having",
+              "topicId": "topic.3.2.group-by-having",
               "title": "Aggregation with GROUP BY and HAVING",
               "understandSpec": "How GROUP BY partitions rows, why every non-aggregated SELECT column must be a grouping column, WHERE filtering rows before grouping versus HAVING filtering groups after, COUNT(DISTINCT), and why an aggregate without GROUP BY over an empty table still returns one row.",
               "signOffGate": "Write a query for departments whose average salary exceeds 80000 counting only instructors hired after 2020, then show why moving the hire-date filter into HAVING fails and what SELECT dept, name, AVG(salary) ... GROUP BY dept does in PostgreSQL.",
@@ -394,15 +564,21 @@
               "prerequisiteTopicIds": [
                 "topic.3.1.null-three-valued-logic"
               ]
-            }
-          ]
-        },
-        {
-          "clusterNumber": 2,
-          "code": "3.2",
-          "title": "Advanced SQL: Subqueries, Views, Windows and Triggers",
-          "description": "Nested and correlated subqueries, the EXISTS/IN/NOT IN distinctions, views and materialised views, window functions for ranking and running totals, and cross-table rules enforced with triggers.",
-          "topics": [
+            },
+            {
+              "topicId": "topic.3.2.rollup-cube-grouping-sets",
+              "title": "ROLLUP, CUBE and GROUPING SETS",
+              "understandSpec": "GROUPING SETS, ROLLUP and CUBE as shorthand for a union of GROUP BY queries, the n + 1 groupings ROLLUP and 2^n groupings CUBE produce over n columns, NULLs marking super-aggregate rows, and the GROUPING() function that tells a genuine NULL from a subtotal marker.",
+              "signOffGate": "For sales(region, product, year, amount), write one query giving totals per region and product, per region, and overall; count its grouping sets; and use GROUPING() to label the subtotal rows.",
+              "misconception": "A NULL in a ROLLUP result always marks a subtotal. If the grouped column itself contains NULLs, those groups look identical to subtotal rows, which is why GROUPING() exists.",
+              "realWorldExample": "Excel pivot-table subtotals correspond to ROLLUP; ROLLUP and CUBE come from SQL:1999 and run in PostgreSQL 9.5+, Oracle and SQL Server, while MySQL supports only WITH ROLLUP.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.2.group-by-having"
+              ]
+            },
             {
               "topicId": "topic.3.2.nested-and-correlated-subqueries",
               "title": "Nested and Correlated Subqueries",
@@ -414,7 +590,7 @@
               "epistemicType": "procedural-code",
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.3.1.group-by-having"
+                "topic.3.2.group-by-having"
               ]
             },
             {
@@ -429,11 +605,33 @@
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
                 "topic.3.2.nested-and-correlated-subqueries",
-                "topic.2.2.tuple-relational-calculus"
+                "topic.2.3.tuple-relational-calculus"
               ]
             },
             {
-              "topicId": "topic.3.2.views-and-materialised-views",
+              "topicId": "topic.3.2.ctes-and-lateral-joins",
+              "title": "Common Table Expressions and LATERAL Joins",
+              "understandSpec": "WITH clauses that name intermediate results for readability and reuse, whether an engine inlines or materialises a CTE (PostgreSQL before and after version 12), and LATERAL (CROSS APPLY) subqueries that may reference earlier FROM items, which makes top-N-per-group queries direct.",
+              "signOffGate": "Rewrite a three-level nested query as a chain of CTEs, then write 'the two highest-paid instructors in each department' with LATERAL ... LIMIT 2 and compare it with a correlated-subquery version.",
+              "misconception": "A CTE is always computed once and cached. PostgreSQL 12+ inlines a non-recursive CTE referenced once unless it is marked MATERIALIZED, and SQL Server always inlines, so a CTE is not an optimisation fence by default.",
+              "realWorldExample": "PostgreSQL 12 changed CTEs from an optimisation fence to inlined by default; SQL Server's CROSS APPLY and PostgreSQL's LATERAL (added in 9.3) solve the same top-N-per-group problem.",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.2.exists-in-not-in"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "3.3",
+          "title": "Views, Window Functions, Recursion and Procedural SQL",
+          "description": "Views and materialised views, window functions for ranking and running totals, recursive CTEs for hierarchies, and triggers, functions and stored procedures that run logic inside the engine.",
+          "topics": [
+            {
+              "topicId": "topic.3.3.views-and-materialised-views",
               "title": "Views, Updatable Views and Materialised Views",
               "understandSpec": "Views as stored queries expanded at query time, their role in logical data independence and access control, when a view is updatable (one base table, no aggregates, DISTINCT or GROUP BY), WITH CHECK OPTION, and materialised views that store results and must be refreshed.",
               "signOffGate": "Create a view of CSE students that hides their fees, decide which of three views (a single-table filter, a join, a GROUP BY) accepts an INSERT, and write a row that WITH CHECK OPTION would reject.",
@@ -448,7 +646,7 @@
               ]
             },
             {
-              "topicId": "topic.3.2.window-functions",
+              "topicId": "topic.3.3.window-functions",
               "title": "Window Functions",
               "understandSpec": "OVER (PARTITION BY ... ORDER BY ...) computes a per-row result across related rows without collapsing them: ROW_NUMBER, RANK and DENSE_RANK and how they treat ties, LAG and LEAD, running totals with frame clauses, and why window results cannot be filtered in the same query's WHERE.",
               "signOffGate": "For salaries 90, 80, 80, 70 in one department, write the ROW_NUMBER, RANK and DENSE_RANK columns, then write a query returning the top two distinct salaries per department and one computing a 7-day running sum of daily sales.",
@@ -458,11 +656,26 @@
               "epistemicType": "procedural-code",
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.3.1.group-by-having"
+                "topic.3.2.group-by-having"
               ]
             },
             {
-              "topicId": "topic.3.2.assertions-and-triggers",
+              "topicId": "topic.3.3.recursive-ctes",
+              "title": "Recursive Queries with WITH RECURSIVE",
+              "understandSpec": "WITH RECURSIVE as an anchor query unioned with a recursive step evaluated to a fixpoint; using it for org charts, course prerequisites and bills of materials; UNION versus UNION ALL for termination on cyclic data; depth limits and cycle detection; and why aggregates are restricted inside the recursive part.",
+              "signOffGate": "Write a recursive CTE listing every direct and indirect prerequisite of a course with its depth from prereq(course_id, prereq_id), then add a cycle guard and show what the query does on a cyclic prerequisite without it.",
+              "misconception": "A recursive CTE loops forever only when the query is wrong. A correct query over cyclic data also diverges with UNION ALL; it needs UNION, a visited-path array or the CYCLE clause to stop.",
+              "realWorldExample": "Silberschatz's recursive-query example is the course prerequisite closure; PostgreSQL 14 added the SQL-standard SEARCH and CYCLE clauses for recursive CTEs.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.2.ctes-and-lateral-joins",
+                "topic.2.3.datalog-and-recursive-queries"
+              ]
+            },
+            {
+              "topicId": "topic.3.3.assertions-and-triggers",
               "title": "Assertions and Triggers",
               "understandSpec": "Rules that span rows or tables: SQL assertions (in the standard, rarely implemented), row-level vs statement-level BEFORE and AFTER triggers with OLD and NEW, typical uses such as audit logs and maintaining derived values, and why cascading or recursive triggers make behaviour hard to reason about.",
               "signOffGate": "Write a PostgreSQL trigger that records every salary change in salary_audit(emp_id, old_salary, new_salary, changed_at), then state why 'a department's total salary cannot exceed its budget' needs a trigger rather than a CHECK.",
@@ -474,6 +687,98 @@
               "prerequisiteTopicIds": [
                 "topic.3.1.ddl-types-constraints"
               ]
+            },
+            {
+              "topicId": "topic.3.3.stored-procedures-and-functions",
+              "title": "Stored Procedures, Functions and Procedural SQL",
+              "understandSpec": "SQL/PSM and its dialects such as PL/pgSQL and T-SQL: user-defined functions returning scalars or tables, procedures with IN and OUT parameters, variables, loops, cursors and exception handlers running inside the engine, and the trade-off between fewer round trips and logic kept outside normal version control and tests.",
+              "signOffGate": "Write a PL/pgSQL function enroll(student, section) that checks capacity, inserts into takes and raises an exception when the section is full, then count its network round trips against the same steps issued from application code.",
+              "misconception": "Stored procedures are always faster than application SQL. They save round trips, but their queries go through the same optimiser, and a row-by-row cursor loop in a procedure is still slower than one set-based statement.",
+              "realWorldExample": "Oracle E-Business Suite implements much of its business logic in PL/SQL packages, and Supabase exposes PostgreSQL functions directly as RPC endpoints of its REST API.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.3.assertions-and-triggers"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 4,
+          "code": "3.4",
+          "title": "SQL in Applications and Database Security",
+          "description": "Privileges and roles, calling SQL through JDBC-style APIs, SQL injection and its fix, ORMs and the N+1 problem, and row-level, mandatory and encryption-based protection that goes beyond GRANT.",
+          "topics": [
+            {
+              "topicId": "topic.3.4.authorization-grant-revoke-roles",
+              "title": "Authorisation: GRANT, REVOKE and Roles",
+              "understandSpec": "Privileges on tables, columns and views (SELECT, INSERT, UPDATE, DELETE, REFERENCES), GRANT ... WITH GRANT OPTION, the authorisation graph and cascading REVOKE, roles that bundle privileges, and views that expose only chosen rows or columns to a user.",
+              "signOffGate": "Draw the authorisation graph after the DBA grants SELECT with grant option to U1 and U2, both grant it to U3, and U1 grants it to U4; then determine who loses the privilege when the DBA revokes it from U1 with CASCADE.",
+              "misconception": "Revoking from a user removes the privilege from everyone that user granted it to. A grantee keeps it if another path from the DBA still reaches them in the authorisation graph, as U3 does through U2.",
+              "realWorldExample": "PostgreSQL's REVOKE ... CASCADE follows the grant graph exactly this way; managed services such as Amazon RDS withhold true superuser and give the admin login a restricted rds_superuser role.",
+              "estimatedMinutes": 25,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.3.3.views-and-materialised-views"
+              ]
+            },
+            {
+              "topicId": "topic.3.4.database-apis-jdbc-cursors",
+              "title": "Calling SQL from Code: JDBC, ODBC, Cursors and Batching",
+              "understandSpec": "The impedance mismatch between set-at-a-time SQL and record-at-a-time host languages; embedded SQL versus call-level interfaces (ODBC, JDBC, Python DB-API); connections, statements, result-set cursors and fetch size; prepared statements with bind parameters; batching; and controlling transactions through the autocommit flag.",
+              "signOffGate": "Write a JDBC or Python DB-API program that inserts 10,000 rows with a prepared statement in batches inside one transaction, then measure it against autocommit with one round trip per row and explain the difference.",
+              "misconception": "A result set is fully downloaded when the query returns. Some drivers stream rows by fetch size while others (PostgreSQL JDBC by default) buffer everything in memory, which decides whether a million-row query fits.",
+              "realWorldExample": "JDBC's addBatch/executeBatch and psycopg's execute_values routinely make bulk inserts 10-100x faster than row-at-a-time autocommit loops, largely by cutting round trips and commit flushes.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.1.select-semantics-evaluation-order"
+              ]
+            },
+            {
+              "topicId": "topic.3.4.sql-injection-parameterised-queries",
+              "title": "SQL Injection and Parameterised Queries",
+              "understandSpec": "How concatenating user input into SQL lets an attacker change the query's structure (tautologies, UNION-based extraction, stacked queries, blind injection), why prepared statements with bound parameters stop it, where they cannot help (table names, ORDER BY columns), and defence in depth through least-privilege accounts.",
+              "signOffGate": "Given login code that builds \"... WHERE user='\" + u + \"' AND pw='\" + p + \"'\", craft an input that logs in without the password, then rewrite it as a parameterised query and explain why the same input now fails.",
+              "misconception": "Escaping quotes in user input is enough. Escaping misses numeric contexts, character-set tricks and second-order injection; bound parameters keep data out of the parse tree entirely.",
+              "realWorldExample": "The 2008 Heartland Payment Systems breach, about 130 million card numbers, began with SQL injection; injection is category A03 of the OWASP Top 10 (2021).",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.4.database-apis-jdbc-cursors"
+              ]
+            },
+            {
+              "topicId": "topic.3.4.orms-and-n-plus-one",
+              "title": "ORMs and the N+1 Query Problem",
+              "understandSpec": "How object-relational mappers map classes to tables and associations to foreign keys, lazy versus eager loading, the N+1 query pattern lazy loading produces, fixing it with joins or batched IN queries, and the cases (reports, bulk updates) where dropping to raw SQL is the better tool.",
+              "signOffGate": "Given a Django or Hibernate loop that prints each course's instructor name, count the queries it issues for 200 courses, then fix it with select_related or JOIN FETCH and show the query count fall to one.",
+              "misconception": "Using an ORM means you no longer need SQL. ORMs generate SQL that you must read to catch N+1 patterns, missing indexes and accidental loads of whole tables.",
+              "realWorldExample": "Django's select_related and prefetch_related, Rails' includes and Hibernate's JOIN FETCH exist to fix N+1; the Rails Bullet gem flags N+1 queries during development.",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.4.database-apis-jdbc-cursors"
+              ]
+            },
+            {
+              "topicId": "topic.3.4.row-level-security-mac-encryption",
+              "title": "Beyond GRANT: Row-Level Security, Mandatory Access and Encryption",
+              "understandSpec": "Limits of discretionary GRANT-based control; mandatory access control with security labels and Bell-LaPadula's no-read-up, no-write-down rules; role-based access control; row-level security policies; inference attacks through statistical queries; and encryption at rest, in transit and per column.",
+              "signOffGate": "Write a PostgreSQL row-level security policy so each student sees only their own grades, then explain how an AVG over a group containing one student can still leak that student's grade.",
+              "misconception": "Encrypting the disk protects data from a SQL-level attacker. Encryption at rest defends against stolen media; a compromised application account still reads plaintext through ordinary queries.",
+              "realWorldExample": "Supabase relies on PostgreSQL row-level security so browsers can query the database directly; Oracle Label Security implements mandatory labels, and SQL Server Always Encrypted keeps column keys on the client.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.3.4.authorization-grant-revoke-roles"
+              ]
             }
           ]
         }
@@ -482,7 +787,7 @@
     {
       "tierNumber": 4,
       "title": "Relational Database Design and Normalisation",
-      "description": "Gives the theory for judging a schema: functional dependencies, closures, keys and canonical covers, normal forms from 1NF to 4NF, and decomposition algorithms with their lossless-join and dependency-preservation guarantees.",
+      "description": "Gives the theory for judging a schema: functional dependencies, closures, keys and canonical covers, normal forms from 1NF to 5NF, decomposition algorithms with their guarantees, and design for time-varying data.",
       "clusters": [
         {
           "clusterNumber": 1,
@@ -553,7 +858,7 @@
           "clusterNumber": 2,
           "code": "4.2",
           "title": "Normal Forms",
-          "description": "1NF, 2NF, 3NF, BCNF and 4NF defined precisely, each with the dependency it forbids, the redundancy it removes and the example that separates it from the next form.",
+          "description": "1NF through 5NF defined precisely, each with the dependency it forbids, the redundancy it removes and the example that separates it from the next form, ending with join dependencies.",
           "topics": [
             {
               "topicId": "topic.4.2.first-and-second-normal-form",
@@ -613,14 +918,28 @@
               "prerequisiteTopicIds": [
                 "topic.4.2.boyce-codd-normal-form"
               ]
+            },
+            {
+              "topicId": "topic.4.2.join-dependencies-5nf",
+              "title": "Join Dependencies and Fifth Normal Form",
+              "understandSpec": "A join dependency *(R1, ..., Rn) holds when R always equals the join of its projections; how a cyclic agent–company–product rule creates a JD that no MVD implies; 5NF (project-join normal form) as every JD being implied by candidate keys; and why 5NF violations are rare and hard to spot.",
+              "signOffGate": "For SUPPLY(agent, company, product) under the rule 'if an agent sells a product and represents a company that makes it, the agent sells it for that company', show the three-way decomposition is lossless while each two-way one yields spurious tuples.",
+              "misconception": "A relation in 4NF has no join-related redundancy left. A cyclic constraint over three attributes can leave redundancy that only a three-way decomposition removes, which is exactly what 5NF captures.",
+              "realWorldExample": "Fagin defined PJ/NF (5NF) in 1979; Date and Elmasri-Navathe use the agent-company-product example, and practitioners mainly meet 5NF as the reason some all-key tables split three ways.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.2.multivalued-dependencies-4nf"
+              ]
             }
           ]
         },
         {
           "clusterNumber": 3,
           "code": "4.3",
-          "title": "Decomposition and Design Trade-offs",
-          "description": "Tests for lossless joins and dependency preservation, the 3NF synthesis and BCNF decomposition algorithms, and when to denormalise on purpose for read-heavy workloads.",
+          "title": "Decomposition and Design Practice",
+          "description": "Tests for lossless joins and dependency preservation, projecting FDs onto fragments, the 3NF synthesis and BCNF algorithms, a spreadsheet-to-BCNF case study, and modelling temporal data.",
           "topics": [
             {
               "topicId": "topic.4.3.lossless-join-decomposition",
@@ -651,6 +970,21 @@
               ]
             },
             {
+              "topicId": "topic.4.3.projecting-fds-onto-fragments",
+              "title": "Projecting Dependencies onto Decomposed Relations",
+              "understandSpec": "Computing the FDs that hold on a fragment Ri: take the closure of each subset X of Ri under F and keep X → (X⁺ ∩ Ri); why copying only the original FDs that fit inside Ri misses implied ones; and using the projection to test each fragment's normal form and to check dependency preservation.",
+              "signOffGate": "For R(A,B,C,D) with F = {A → B, B → C, C → D} decomposed into R1(A,C,D) and R2(A,B), compute the FDs holding on R1, find its key, and decide with normal_form whether R1 is in 3NF or BCNF.",
+              "misconception": "A fragment's FDs are the original FDs whose attributes all lie inside it. Implied FDs such as A → C from A → B and B → C must be projected too, or fragments look more normalised than they are.",
+              "realWorldExample": "The BCNF decomposition algorithms in Silberschatz and in Ullman-Widom both test every fragment against projected FDs; design tools that skip this step report false BCNF results on transitive chains.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.4.3.dependency-preservation"
+              ],
+              "calculator": "normal_form"
+            },
+            {
               "topicId": "topic.4.3.3nf-synthesis-bcnf-decomposition-denormalisation",
               "title": "3NF Synthesis, BCNF Decomposition and Denormalisation",
               "understandSpec": "The 3NF synthesis algorithm (one relation per canonical-cover FD plus a key relation if needed), which is always lossless and dependency preserving; the BCNF decomposition algorithm, always lossless but not always preserving; and when deliberate denormalisation for read performance is worth the anomalies.",
@@ -665,6 +999,34 @@
                 "topic.4.2.boyce-codd-normal-form",
                 "topic.4.3.dependency-preservation"
               ]
+            },
+            {
+              "topicId": "topic.4.3.normalisation-case-study",
+              "title": "Case Study: Normalising a Spreadsheet to BCNF",
+              "understandSpec": "The full design-theory workflow on a messy flat file: eliciting FDs from business rules, finding keys, determining the normal form, choosing 3NF synthesis or BCNF decomposition, verifying lossless join and dependency preservation, and deciding which redundancy to keep for reporting.",
+              "signOffGate": "Take a 12-column enrolment spreadsheet (student, advisor, course, instructor, room, grade, ...), state its FDs, normalise it to BCNF or 3NF justifying each step, and name one query that becomes slower and why that is acceptable.",
+              "misconception": "Normalisation is a mechanical algorithm applied to given FDs. Most real errors come from eliciting the wrong FDs; the same table decomposes differently if, say, one instructor may teach a course in several rooms.",
+              "realWorldExample": "Elmasri-Navathe's EMP_PROJ and LOTS examples walk this workflow; teams moving Excel trackers into Airtable or PostgreSQL hit the same update anomalies the textbook predicts.",
+              "estimatedMinutes": 45,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.4.3.3nf-synthesis-bcnf-decomposition-denormalisation"
+              ]
+            },
+            {
+              "topicId": "topic.4.3.temporal-data-modelling",
+              "title": "Modelling Temporal Data: Valid Time and History Tables",
+              "understandSpec": "Why time-varying facts (a salary that changes, a course's instructor per term) break keys and FDs that hold only at an instant; valid-from/valid-to periods; valid time versus transaction time; temporal keys that forbid overlapping periods; and SQL:2011 system-versioned tables.",
+              "signOffGate": "Redesign instructor(ID, name, salary) so past salaries are kept, write the constraint preventing two overlapping salary periods for one ID, and query the salary in effect on 1 March 2023.",
+              "misconception": "An updated_at timestamp keeps history. It records only the latest change; history needs one row per version with a period, the key extended by time and overlaps prohibited.",
+              "realWorldExample": "SQL Server 2016 and MariaDB 10.3 implement SQL:2011 system-versioned temporal tables; PostgreSQL enforces non-overlapping periods with a GiST exclusion constraint.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.4.3.3nf-synthesis-bcnf-decomposition-denormalisation"
+              ]
             }
           ]
         }
@@ -672,15 +1034,44 @@
     },
     {
       "tierNumber": 5,
-      "title": "Storage, Indexing and Query Processing",
-      "description": "Moves below the logical schema to blocks, indexes and execution: how data sits on disk, how B+ trees and hash indexes find it, and how the engine evaluates and optimises a query in terms of block transfers.",
+      "title": "Storage and Indexing",
+      "description": "Moves below the logical schema to devices, pages and indexes: how disks, SSDs and RAID store blocks, how the buffer manager caches them, and how ordered, hashed, bitmap and log-structured indexes find records.",
       "clusters": [
         {
           "clusterNumber": 1,
           "code": "5.1",
-          "title": "File Organisation, Indexes and Hashing",
-          "description": "Blocking factors and file organisations, primary, clustering and secondary indexes, B-tree and B+ tree structure, order and splits, and static versus extendible hashing, all with block-access arithmetic.",
+          "title": "Storage Devices, Files and Buffers",
+          "description": "Disk and SSD access costs, RAID levels, packing records into blocks and file organisations, the buffer manager's replacement policy, and the row-versus-column layout choice that separates OLTP and analytics engines.",
           "topics": [
+            {
+              "topicId": "topic.5.1.storage-media-disks-ssds",
+              "title": "Storage Media: Disks, SSDs and Access Time",
+              "understandSpec": "The hierarchy from registers to tape with cost and latency per level; disk access time as seek + rotational latency + transfer; why random I/O is orders of magnitude slower than sequential; how flash SSDs remove seeks but add erase-before-write, page and erase-block granularity and wear; and why DBMS cost models count block transfers and seeks.",
+              "signOffGate": "For a 7,200 RPM disk with 8 ms average seek and 0.1 ms per 4 KB transfer, compute average access time and random IOPS (check with disk), then compare 100,000 random block reads with reading the same 400 MB sequentially at 150 MB/s.",
+              "misconception": "SSDs make access patterns irrelevant. Random reads are cheap on flash, but small random writes trigger erase cycles and garbage collection, so write patterns still drive throughput and drive lifetime.",
+              "realWorldExample": "A commodity NVMe SSD serves hundreds of thousands of random 4 KB reads per second versus roughly 100-200 for a 7,200 RPM disk, which is why PostgreSQL users lower random_page_cost from its default of 4.0 on SSDs.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.1.1.dbms-components-and-languages"
+              ],
+              "calculator": "disk"
+            },
+            {
+              "topicId": "topic.5.1.raid-levels",
+              "title": "RAID Levels and Reliability",
+              "understandSpec": "Striping for parallel throughput and mirroring or parity for reliability; RAID 0, 1, 5, 6 and 10 compared on usable capacity, read and write performance and failures tolerated; the small-write penalty of parity RAID (four I/Os per update in RAID 5); and why long rebuild windows raise the risk of data loss.",
+              "signOffGate": "For six 4 TB disks, compute usable capacity and guaranteed tolerated failures under RAID 0, 5, 6 and 10, then choose a level for a write-heavy OLTP log volume and justify it against RAID 5's write penalty.",
+              "misconception": "RAID is a backup. RAID survives disk failures, but an accidental DROP TABLE, corruption or ransomware reaches every disk instantly; backups and point-in-time recovery are a separate defence.",
+              "realWorldExample": "Patterson, Gibson and Katz defined the RAID levels in 'A Case for Redundant Arrays of Inexpensive Disks' (1988); day-long RAID 5 rebuilds on multi-terabyte disks pushed arrays toward RAID 6 and erasure coding.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.5.1.storage-media-disks-ssds"
+              ]
+            },
             {
               "topicId": "topic.5.1.records-blocks-file-organisation",
               "title": "Records, Blocks and File Organisation",
@@ -697,7 +1088,44 @@
               "calculator": "bplus_tree"
             },
             {
-              "topicId": "topic.5.1.primary-clustering-secondary-indexes",
+              "topicId": "topic.5.1.buffer-manager-replacement",
+              "title": "Buffer Manager: Pinning, Dirty Pages and Replacement",
+              "understandSpec": "The buffer pool caching disk blocks in memory frames; pin counts and dirty bits; why LRU suits general caching but fails on repeated scans of a relation larger than the pool (sequential flooding); clock and MRU as alternatives; and why a DBMS manages its own buffer instead of trusting the OS page cache.",
+              "signOffGate": "Use page_replacement to count faults for a nested-loop join that rescans a 5-block inner relation with 4 frames under LRU and under OPT, then explain why MRU beats LRU for this access pattern.",
+              "misconception": "LRU is the best replacement policy for a database. When a relation slightly larger than the buffer is scanned repeatedly, LRU evicts exactly the page needed next and misses on every access.",
+              "realWorldExample": "PostgreSQL's shared buffers use clock-sweep replacement plus a small ring buffer for large sequential scans so one scan cannot flush the cache; InnoDB splits its LRU list into young and old sublists for the same reason.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.5.1.records-blocks-file-organisation"
+              ],
+              "calculator": "page_replacement"
+            },
+            {
+              "topicId": "topic.5.1.row-stores-column-stores",
+              "title": "Row Stores, Column Stores and Compression",
+              "understandSpec": "Row (n-ary) layout versus one file per column; why analytic queries touching 3 of 100 columns read far less from a column store; run-length, dictionary and bit-packing compression that works best on a single column's values; vectorised execution; and why single-row lookups and updates favour row stores.",
+              "signOffGate": "For a 1-billion-row, 100-column fact table with 400-byte rows, estimate bytes read by SUM(amount) WHERE year = 2024 in a row store versus a column store reading two 4-byte columns, then name a workload where the row store wins.",
+              "misconception": "A column store is a row store with an index on every column. It changes the physical layout so a query reads only the columns it touches, which also lets similar values compress together.",
+              "realWorldExample": "C-Store (Stonebraker et al., 2005) became Vertica; Amazon Redshift, ClickHouse, Snowflake, DuckDB and the Parquet file format all store data column by column.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.5.1.records-blocks-file-organisation"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "5.2",
+          "title": "Ordered Indexes and B+ Trees",
+          "description": "Primary, clustering and secondary indexes, B-tree and B+ tree structure, order, splits and merges, composite and covering indexes, and B+ tree file organisation with bulk loading, all with block-access arithmetic.",
+          "topics": [
+            {
+              "topicId": "topic.5.2.primary-clustering-secondary-indexes",
               "title": "Primary, Clustering and Secondary Indexes",
               "understandSpec": "Primary indexes on the ordering key (sparse), clustering indexes on a non-key ordering field, secondary indexes on any other field (dense, with an indirection level for duplicates), why a file has at most one primary or clustering index, and how multilevel indexes cut search to about log base fan-out of the index size.",
               "signOffGate": "For the 3,000-block file of the previous topic with 15-byte index entries, compute the blocks of a primary index and the block accesses using binary search on it and using a multilevel index, then repeat for a dense secondary index on a non-ordering key.",
@@ -711,7 +1139,7 @@
               ]
             },
             {
-              "topicId": "topic.5.1.b-trees-and-b-plus-trees",
+              "topicId": "topic.5.2.b-trees-and-b-plus-trees",
               "title": "B-Trees and B+ Trees: Structure, Order and Height",
               "understandSpec": "Balanced multiway search trees with one node per block: B-trees keep record pointers in every node, B+ trees keep them only in leaves, which are linked for range scans; computing the order from block, key and pointer sizes, the half-full occupancy rule, and why height stays small for millions of keys.",
               "signOffGate": "With 512-byte blocks, 10-byte keys and 8-byte pointers, compute the order of a B+ tree internal node and of a leaf (key plus record pointer, plus one next-leaf pointer), then use bplus_tree to find the height for 1,000,000 records at 69% fill.",
@@ -721,12 +1149,12 @@
               "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.5.1.primary-clustering-secondary-indexes"
+                "topic.5.2.primary-clustering-secondary-indexes"
               ],
               "calculator": "bplus_tree"
             },
             {
-              "topicId": "topic.5.1.b-plus-tree-insertion-deletion",
+              "topicId": "topic.5.2.b-plus-tree-insertion-deletion",
               "title": "B+ Tree Insertion, Splits and Deletion",
               "understandSpec": "Insertion that descends to a leaf and splits it when full, copying the middle key up, versus internal-node splits that move the key up; root splits as the only way height grows; and deletion with redistribution from a sibling or merging on underflow.",
               "signOffGate": "Insert 10, 20, 30, 40, 50, 60, 70, 80 into an empty B+ tree whose nodes hold at most 3 keys, drawing the tree after every split and marking keys copied up versus moved up; then delete 40 and show the borrow or merge.",
@@ -736,11 +1164,47 @@
               "epistemicType": "procedural-code",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.5.1.b-trees-and-b-plus-trees"
+                "topic.5.2.b-trees-and-b-plus-trees"
               ]
             },
             {
-              "topicId": "topic.5.1.static-and-extendible-hashing",
+              "topicId": "topic.5.2.composite-covering-partial-indexes",
+              "title": "Composite, Covering and Partial Indexes",
+              "understandSpec": "Multi-attribute indexes on (A, B) sorted lexicographically and the leftmost-prefix rule that decides which predicates can seek on them, index-only scans when the index covers every referenced column (INCLUDE columns), partial indexes on a subset of rows, and expression indexes such as on lower(email).",
+              "signOffGate": "Given an index on takes(course_id, semester, year), decide which of five WHERE clauses can use it for a range scan, then design one covering index that answers 'grades of a student in a given year' with an index-only scan.",
+              "misconception": "An index on (A, B) also serves queries that filter only on B. Entries are ordered by A first, so a predicate on B alone cannot seek; it needs its own index or a skip scan the engine may not support.",
+              "realWorldExample": "PostgreSQL 11 added INCLUDE columns for covering B-tree indexes; Oracle and MySQL 8.0.13+ can skip-scan for the B-only case; partial indexes WHERE deleted_at IS NULL are a common Rails pattern.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.5.2.b-plus-tree-insertion-deletion"
+              ]
+            },
+            {
+              "topicId": "topic.5.2.bplus-tree-files-bulk-loading",
+              "title": "B+ Tree Files, Non-Unique Keys and Bulk Loading",
+              "understandSpec": "B+ tree file organisation storing whole records in the leaves; handling duplicate search keys by appending a record identifier; secondary indexes that point by primary key instead of physical address; and bottom-up bulk loading of sorted input that fills leaves to a chosen factor in one pass.",
+              "signOffGate": "Compare inserting 1,000,000 sorted keys one at a time into an empty B+ tree with bottom-up bulk loading, estimating block writes for each, and explain why bulk loading at 100% fill is a poor choice when inserts will follow.",
+              "misconception": "Building an index by repeated insertion costs about the same as bulk loading. Insertion touches a leaf per key and leaves split nodes half full; sorting and building bottom-up writes each block once at a controlled fill.",
+              "realWorldExample": "InnoDB tables are B+ trees clustered on the primary key, so its secondary indexes store primary-key values rather than row addresses; PostgreSQL's CREATE INDEX sorts the input and builds the B-tree bottom-up.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.5.2.b-plus-tree-insertion-deletion"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "5.3",
+          "title": "Hashing and Specialised Indexes",
+          "description": "Static, extendible and linear hashing for equality lookups, bitmap indexes for low-cardinality analytic predicates, and LSM trees with Bloom filters for write-heavy workloads.",
+          "topics": [
+            {
+              "topicId": "topic.5.3.static-and-extendible-hashing",
               "title": "Static and Extendible Hashing",
               "understandSpec": "Static hashing with a fixed bucket count, overflow chains and degradation as data grows; extendible hashing with a directory of 2^d pointers, global and local depth, splitting only the overflowing bucket and doubling the directory only when its local depth equals the global depth; and why hash indexes cannot answer range queries.",
               "signOffGate": "Trace an extendible hash index with bucket capacity 2, initial global depth 1 and low-order bits as hash values 0001, 0100, 1000, 1100, 0110, 1110 arrive, showing each bucket split, the local depths and every directory doubling.",
@@ -750,19 +1214,70 @@
               "epistemicType": "mechanistic-systems",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.5.1.primary-clustering-secondary-indexes"
+                "topic.5.2.primary-clustering-secondary-indexes"
               ]
+            },
+            {
+              "topicId": "topic.5.3.linear-hashing",
+              "title": "Linear Hashing",
+              "understandSpec": "Growing a hash file one bucket at a time without a directory: a split pointer advances through buckets in order, each split rehashes one bucket with h_{i+1}(k) = k mod 2^(i+1)·N, lookups choose h_i or h_{i+1} by comparing the bucket number with the pointer, and splits are triggered by load factor rather than by the bucket that overflowed.",
+              "signOffGate": "Trace linear hashing from 4 buckets of capacity 2, splitting whenever the load factor exceeds 0.75, as keys 3, 7, 12, 15, 19, 22 and 28 arrive: show the split pointer and bucket contents, and use hash_table to compare expected probes per lookup before and after each split.",
+              "misconception": "Linear hashing splits the bucket that overflowed. It splits the bucket at the split pointer, in order, so an overflowing bucket may sit on an overflow page until the pointer reaches it.",
+              "realWorldExample": "Litwin introduced linear hashing in 1980; PostgreSQL's hash index README describes its bucket splitting as linear hashing, and Berkeley DB's hash access method grows the same incremental way.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.5.3.static-and-extendible-hashing"
+              ],
+              "calculator": "hash_table"
+            },
+            {
+              "topicId": "topic.5.3.bitmap-indexes",
+              "title": "Bitmap Indexes",
+              "understandSpec": "One bit vector per distinct value with a bit per row; answering conjunctions and disjunctions by bitwise AND and OR and counts by popcount; index size versus column cardinality; run-length compression (WAH, Roaring); why bitmaps suit read-mostly low-cardinality columns; and bitmaps built on the fly from B+ tree scans.",
+              "signOffGate": "For 10 million customers with gender (2 values), region (8) and income band (5), compute each uncompressed bitmap index's size, then trace how WHERE region = 3 AND income_band IN (4, 5) is answered with bitwise operations.",
+              "misconception": "Bitmap indexes only work for two- or three-valued columns. Compressed bitmaps stay compact for thousands of values; their real weakness is concurrent updates, because one bitmap segment covers many rows.",
+              "realWorldExample": "Oracle offers persistent bitmap indexes for warehouses, PostgreSQL builds in-memory bitmaps in its Bitmap Heap Scan, and Roaring bitmaps are used inside Lucene, Apache Druid and Apache Pinot.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.5.2.primary-clustering-secondary-indexes"
+              ]
+            },
+            {
+              "topicId": "topic.5.3.lsm-trees-and-bloom-filters",
+              "title": "Log-Structured Merge Trees and Bloom Filters",
+              "understandSpec": "Write-optimised indexing that buffers inserts in an in-memory memtable, flushes sorted immutable runs (SSTables) and merges them by compaction; why writes become sequential while a read may probe several runs; and per-run Bloom filters that skip runs lacking the key at a tunable false-positive rate.",
+              "signOffGate": "Size a Bloom filter for a 10-million-key SSTable at 1% false positives with bloom, then estimate the disk reads a lookup for an absent key costs across 6 runs with and without filters.",
+              "misconception": "LSM trees are simply faster than B+ trees. They trade read cost and compaction write amplification for fast ingest; read-heavy point-lookup workloads often favour B+ trees.",
+              "realWorldExample": "O'Neil et al. proposed the LSM tree in 1996; Bigtable, LevelDB, RocksDB (behind MyRocks at Facebook) and Cassandra are LSM-based and keep a Bloom filter per SSTable.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.5.2.b-trees-and-b-plus-trees"
+              ],
+              "calculator": "bloom"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "tierNumber": 6,
+      "title": "Query Processing, Optimisation and Tuning",
+      "description": "Explains how the engine evaluates and optimises a query in block transfers, from sorting and join algorithms through cost estimation and rewrites to the workload-driven physical design and capacity checks a DBA performs.",
+      "clusters": [
         {
-          "clusterNumber": 2,
-          "code": "5.2",
-          "title": "Query Processing and Optimisation",
-          "description": "Cost models, selection and sorting algorithms, the four join algorithms with their block-transfer formulas, equivalence rules, cost-based join ordering and reading real EXPLAIN plans.",
+          "clusterNumber": 1,
+          "code": "6.1",
+          "title": "Evaluating Relational Operators",
+          "description": "Cost models, selection and sorting algorithms, the four join algorithms with their block-transfer formulas, sort- and hash-based aggregation, and pipelined versus materialised evaluation of a query tree.",
           "topics": [
             {
-              "topicId": "topic.5.2.query-cost-and-selection-algorithms",
+              "topicId": "topic.6.1.query-cost-and-selection-algorithms",
               "title": "Query Cost Model and Selection Algorithms",
               "understandSpec": "The parse, optimise, evaluate pipeline; cost measured in block transfers and seeks; selection algorithms (linear scan, binary search, primary-index equality, secondary-index equality and range, conjunctive selection by intersecting record-pointer sets) with their costs; and why a secondary index can lose to a full scan.",
               "signOffGate": "For a 10,000-block relation with a height-3 secondary B+ tree index, estimate the cost of an equality selection returning 20 records and a range selection returning 20,000 records, via the index and via a linear scan, and pick the cheaper plan for each.",
@@ -772,12 +1287,12 @@
               "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.5.1.primary-clustering-secondary-indexes",
+                "topic.5.2.primary-clustering-secondary-indexes",
                 "topic.2.2.select-project-rename-set-ops"
               ]
             },
             {
-              "topicId": "topic.5.2.external-merge-sort",
+              "topicId": "topic.6.1.external-merge-sort",
               "title": "External Merge Sort",
               "understandSpec": "Sorting data larger than memory with M buffer blocks: create ⌈b/M⌉ sorted runs, then merge M − 1 runs at a time; the pass count ⌈log_{M−1}(b/M)⌉ and the resulting block-transfer cost, and why sorting underlies ORDER BY, GROUP BY, DISTINCT and sort-merge join.",
               "signOffGate": "Sort a 10,000-block relation with M = 101 buffer blocks: compute the number of initial runs, merge passes and total block transfers (excluding the final write), then repeat with M = 11 and explain the difference.",
@@ -787,11 +1302,11 @@
               "epistemicType": "formal-math",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.5.2.query-cost-and-selection-algorithms"
+                "topic.6.1.query-cost-and-selection-algorithms"
               ]
             },
             {
-              "topicId": "topic.5.2.nested-loop-and-block-nested-loop-joins",
+              "topicId": "topic.6.1.nested-loop-and-block-nested-loop-joins",
               "title": "Nested-Loop and Block Nested-Loop Joins",
               "understandSpec": "The tuple nested-loop join with worst-case cost n_r·b_s + b_r block transfers, block nested-loop reading the inner relation once per outer block (b_r·b_s + b_r) or once per M − 2 outer blocks, and why the smaller relation should usually be the outer one.",
               "signOffGate": "For student (5,000 tuples, 100 blocks) and takes (10,000 tuples, 400 blocks), compute worst-case block transfers for nested-loop and block nested-loop joins with each relation as outer, then with M = 12 buffer blocks.",
@@ -801,11 +1316,11 @@
               "epistemicType": "formal-math",
               "recommendedWidget": "parameter-intuition-sandbox",
               "prerequisiteTopicIds": [
-                "topic.5.2.query-cost-and-selection-algorithms"
+                "topic.6.1.query-cost-and-selection-algorithms"
               ]
             },
             {
-              "topicId": "topic.5.2.index-nl-sort-merge-hash-joins",
+              "topicId": "topic.6.1.index-nl-sort-merge-hash-joins",
               "title": "Index Nested-Loop, Sort-Merge and Hash Joins",
               "understandSpec": "Index nested-loop join (b_r + n_r·c, with c the cost of one index lookup), sort-merge join (b_r + b_s once both inputs are sorted, equijoins only), and hash join (partition both inputs on the join key, then build and probe, about 3(b_r + b_s) without recursive partitioning); which conditions and memory each needs.",
               "signOffGate": "For the student-takes join, estimate the cost of index nested-loop with a height-3 B+ tree on takes(ID), sort-merge with both inputs already sorted, and hash join without recursive partitioning, then choose one for a query whose outer input has 10 rows.",
@@ -815,12 +1330,48 @@
               "epistemicType": "formal-math",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.5.2.external-merge-sort",
-                "topic.5.2.nested-loop-and-block-nested-loop-joins"
+                "topic.6.1.external-merge-sort",
+                "topic.6.1.nested-loop-and-block-nested-loop-joins"
               ]
             },
             {
-              "topicId": "topic.5.2.equivalence-rules-heuristic-optimisation",
+              "topicId": "topic.6.1.aggregation-and-duplicate-elimination-algorithms",
+              "title": "Duplicate Elimination, Aggregation and Set-Operation Algorithms",
+              "understandSpec": "Implementing DISTINCT, GROUP BY and set operations by sorting (duplicates become adjacent) or by hashing (partition, then an in-memory table per partition); computing aggregates incrementally from partial state such as (sum, count) for AVG; and the block-transfer costs, which mirror external sort and hash join.",
+              "signOffGate": "Estimate block transfers for SELECT DISTINCT dept over a 20,000-block relation with M = 50 buffers using sort-based and hash-based methods, and explain why AVG computed per partition must carry (sum, count).",
+              "misconception": "AVG can be combined from partial averages. Averaging partition averages is wrong when partitions differ in size; partial aggregates must carry sum and count and divide only at the end.",
+              "realWorldExample": "PostgreSQL chooses between HashAggregate and sort-based GroupAggregate and, since version 13, spills HashAggregate to disk instead of exceeding work_mem.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.6.1.index-nl-sort-merge-hash-joins"
+              ]
+            },
+            {
+              "topicId": "topic.6.1.pipelining-and-iterator-model",
+              "title": "Pipelining, Materialisation and the Iterator Model",
+              "understandSpec": "Evaluating a query tree by writing each intermediate result to disk versus streaming tuples between operators; the open-next-close (Volcano) iterator interface; demand-driven versus producer-driven pipelines; blocking operators such as sort and hash build; and the I/O saved by not materialising.",
+              "signOffGate": "For π_name(σ_{salary>90000}(instructor) ⋈ teaches) evaluated with a hash join, mark which edges can pipeline and which must block, then trace the first three next() calls issued from the root.",
+              "misconception": "Each operator finishes before the next one starts. Most operators stream tuples on demand; only blocking operators such as sort or a hash-table build must consume their whole input first.",
+              "realWorldExample": "Graefe's Volcano iterator model (1994) underlies PostgreSQL's executor; MonetDB/X100 and DuckDB pass vectors of about a thousand values per next() call to cut per-tuple overhead.",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.6.1.aggregation-and-duplicate-elimination-algorithms"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 2,
+          "code": "6.2",
+          "title": "Query Optimisation",
+          "description": "Equivalence rules, result-size estimation from catalog statistics, cost-based join ordering read through EXPLAIN, decorrelation of nested subqueries, and maintaining and matching materialised views.",
+          "topics": [
+            {
+              "topicId": "topic.6.2.equivalence-rules-heuristic-optimisation",
               "title": "Equivalence Rules and Heuristic Optimisation",
               "understandSpec": "The relational algebra equivalences an optimiser relies on (cascading and commuting σ, pushing σ and π below joins, join commutativity and associativity, turning σ over × into a join) and the heuristic plan: select early, project early, do the most restrictive joins first and avoid Cartesian products.",
               "signOffGate": "Rewrite π_name(σ_{dept='CS' ∧ year=2024}(instructor × teaches)) into an efficient equivalent query tree, naming the equivalence rule applied at each step and estimating how much each intermediate result shrinks.",
@@ -830,12 +1381,26 @@
               "epistemicType": "formal-math",
               "recommendedWidget": "diagram-only",
               "prerequisiteTopicIds": [
-                "topic.5.2.query-cost-and-selection-algorithms",
+                "topic.6.1.query-cost-and-selection-algorithms",
                 "topic.2.2.joins-in-relational-algebra"
               ]
             },
             {
-              "topicId": "topic.5.2.join-ordering-and-explain",
+              "topicId": "topic.6.2.result-size-estimation",
+              "title": "Estimating Result Sizes: Selectivity and Histograms",
+              "understandSpec": "Catalog statistics n_r, b_r and V(A, r); size estimates for σ_{A=v} (n_r / V(A, r)), range predicates, conjunctions under the independence assumption and joins (n_r · n_s / max(V(A, r), V(A, s))); equi-width versus equi-depth histograms; and how correlated columns break these formulas.",
+              "signOffGate": "With n_student = 5,000, n_takes = 10,000, V(ID, takes) = 2,500 and V(dept, student) = 20, estimate |σ_{dept='CS'}(student)| and |student ⋈ takes|, then show how a correlated city-and-zip predicate makes the independence estimate 100x too small.",
+              "misconception": "The optimiser knows how many rows each step returns. It estimates them from summary statistics under uniformity and independence assumptions, and errors multiply through every join above.",
+              "realWorldExample": "PostgreSQL's pg_stats stores most-common values and equi-depth histogram bounds per column, and CREATE STATISTICS (version 10) adds multi-column dependency statistics for correlated predicates.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.6.2.equivalence-rules-heuristic-optimisation"
+              ]
+            },
+            {
+              "topicId": "topic.6.2.join-ordering-and-explain",
               "title": "Cost-Based Join Ordering and Reading EXPLAIN",
               "understandSpec": "Why join orders explode ((2(n−1))!/(n−1)! for n relations), System R dynamic programming over left-deep trees, cardinality estimation from statistics and histograms, and reading an EXPLAIN plan: node types, estimated vs actual rows, and spotting the misestimate behind a bad plan.",
               "signOffGate": "Count the join orders for 3 and 5 relations, choose the best left-deep order for r1 ⋈ r2 ⋈ r3 given their sizes and selectivities, then read a PostgreSQL EXPLAIN ANALYZE output and identify the node whose row estimate is off by 100x.",
@@ -845,8 +1410,103 @@
               "epistemicType": "procedural-code",
               "recommendedWidget": "interactive-code-workbench",
               "prerequisiteTopicIds": [
-                "topic.5.2.index-nl-sort-merge-hash-joins",
-                "topic.5.2.equivalence-rules-heuristic-optimisation"
+                "topic.6.1.index-nl-sort-merge-hash-joins",
+                "topic.6.2.equivalence-rules-heuristic-optimisation"
+              ]
+            },
+            {
+              "topicId": "topic.6.2.subquery-decorrelation",
+              "title": "Optimising Nested Subqueries: Decorrelation and Semi-Joins",
+              "understandSpec": "Why naive evaluation reruns a correlated subquery for every outer row; rewriting EXISTS and IN into semi-joins and NOT EXISTS into anti-joins; decorrelating a scalar aggregate subquery into a join with a grouped derived table; and why NOT IN's NULL semantics block the anti-join rewrite.",
+              "signOffGate": "Rewrite 'instructors earning more than their department's average' from a correlated subquery into a join with a grouped derived table, then read EXPLAIN output to confirm the planner used a hash semi-join for an EXISTS query.",
+              "misconception": "Correlated subqueries are always slow and must be hand-rewritten as joins. Modern optimisers decorrelate many automatically; the slow ones are those the rewrite rules cannot prove equivalent, such as NOT IN over a nullable column.",
+              "realWorldExample": "Silberschatz covers decorrelation in its optimisation chapter; Oracle and SQL Server unnest subqueries automatically, and MySQL 8.0 added semi-join and anti-join transformations.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.6.2.join-ordering-and-explain"
+              ]
+            },
+            {
+              "topicId": "topic.6.2.materialised-view-maintenance",
+              "title": "Materialised View Maintenance and Query Rewriting",
+              "understandSpec": "Keeping a materialised view current by full recomputation versus incremental maintenance from deltas (inserted and deleted tuples pushed through joins, counts kept for aggregates); immediate versus deferred refresh; and optimisers answering a query from a matching view instead of the base tables.",
+              "signOffGate": "For a view dept_credits(dept, sum_credits) over course, write the delta updates for inserting and deleting a course, then explain why maintaining MAX incrementally is harder than SUM when a deletion removes the current maximum.",
+              "misconception": "A materialised view is a cached query result refreshed on a timer. Engines can maintain it incrementally per change and transparently route matching queries to it, which is its main value in warehouses.",
+              "realWorldExample": "Oracle's fast refresh and query rewrite rely on materialised view logs; PostgreSQL's REFRESH MATERIALIZED VIEW recomputes in full, while Materialize and the pg_ivm extension maintain views incrementally.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.3.3.views-and-materialised-views",
+                "topic.6.2.equivalence-rules-heuristic-optimisation"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "6.3",
+          "title": "Physical Design, Tuning and Benchmarking",
+          "description": "Choosing indexes and structures from a measured workload, partitioning large tables, sizing connection pools with Little's Law, and reading benchmark results without being misled.",
+          "topics": [
+            {
+              "topicId": "topic.6.3.physical-design-and-tuning",
+              "title": "Physical Design and Tuning from a Workload",
+              "understandSpec": "Turning a workload (query mix, frequencies, update rates) into physical choices: indexes and clustering, precomputed or denormalised tables, and settings such as buffer size; using slow-query logs and statement statistics to find the queries that matter; and why every index taxes writes.",
+              "signOffGate": "Given pg_stat_statements output for six queries and a table with four indexes, propose one index to add and one to drop, estimate the extra work each index adds per INSERT, and describe how you would verify the change.",
+              "misconception": "Tuning means adding indexes until queries are fast. Each index slows every insert and update and takes buffer space; unused and duplicate indexes are among the most common findings in tuning audits.",
+              "realWorldExample": "PostgreSQL's pg_stat_statements and pg_stat_user_indexes and SQL Server's Database Engine Tuning Advisor support this workflow; Elmasri-Navathe devote a chapter section to physical design and tuning.",
+              "estimatedMinutes": 35,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.6.2.join-ordering-and-explain",
+                "topic.5.2.composite-covering-partial-indexes"
+              ]
+            },
+            {
+              "topicId": "topic.6.3.table-partitioning",
+              "title": "Table Partitioning Within One Server",
+              "understandSpec": "Range, list and hash partitioning of one logical table into child tables on a single server, partition pruning at plan and execution time, local versus global indexes, why dropping an old monthly partition beats DELETE for retention, and why unique constraints across partitions become hard.",
+              "signOffGate": "Partition a 2-billion-row events table by month, show which partitions EXPLAIN scans for a one-week query, and compare removing data older than a year by dropping partitions versus a DELETE.",
+              "misconception": "Partitioning always makes queries faster. Queries without a predicate on the partition key scan every partition and pay extra planning cost; the real wins are pruning and cheap bulk removal.",
+              "realWorldExample": "PostgreSQL 10 added declarative partitioning and version 11 added run-time partition pruning; TimescaleDB automates daily or monthly chunks for time-series tables.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.6.3.physical-design-and-tuning"
+              ]
+            },
+            {
+              "topicId": "topic.6.3.connection-pools-littles-law",
+              "title": "Connection Pools and Throughput: Little's Law",
+              "understandSpec": "Little's Law L = λW applied to a database: concurrent transactions equal throughput times latency; why every connection costs memory and scheduling; sizing a pool from core count and query latency; and how lock waits raise W, inflate concurrency and spiral into timeouts.",
+              "signOffGate": "At 2,000 transactions per second and 15 ms average latency, compute the average number of busy connections with littles_law, then show how many are needed when lock waits push latency to 150 ms.",
+              "misconception": "More connections mean more throughput. Beyond a few per CPU core, extra connections only add contention for CPU, locks and buffers; throughput flattens while latency climbs.",
+              "realWorldExample": "PostgreSQL forks one process per connection, so large deployments put PgBouncer in front; HikariCP's pool-sizing guide starts from connections ≈ cores × 2 + effective spindle count.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.6.3.physical-design-and-tuning"
+              ],
+              "calculator": "littles_law"
+            },
+            {
+              "topicId": "topic.6.3.benchmarks-tpc",
+              "title": "Benchmarks: TPC-C, TPC-H and Measuring Fairly",
+              "understandSpec": "What OLTP and decision-support benchmarks model (TPC-C's order-entry transactions measured in tpmC, TPC-H's 22 ad hoc queries at a scale factor), price-performance metrics, and benchmarking pitfalls: warm versus cold caches, unrealistic data distributions and vendors tuning specifically for the benchmark.",
+              "signOffGate": "Design a fair comparison of two databases for your application: name the metric, the dataset size relative to RAM, warm-up and run length, and two ways a published TPC-style number could mislead you.",
+              "misconception": "The database with the higher published benchmark score will be faster for my application. Benchmarks reflect one workload and one tuning effort; your query mix, data skew and hardware can reverse the ranking.",
+              "realWorldExample": "Licence 'DeWitt clauses' forbidding unauthorised benchmark publication are named after David DeWitt's Wisconsin benchmark; TPC-H at scale factor 1 is about 1 GB of data.",
+              "estimatedMinutes": 25,
+              "epistemicType": "empirical-causal",
+              "recommendedWidget": "none-calm-reader",
+              "prerequisiteTopicIds": [
+                "topic.6.3.physical-design-and-tuning"
               ]
             }
           ]
@@ -854,18 +1514,18 @@
       ]
     },
     {
-      "tierNumber": 6,
-      "title": "Transactions, Concurrency, Recovery and Beyond",
-      "description": "Covers how a DBMS keeps data correct under concurrent access and crashes, from serializability theory through locking, timestamps, MVCC and logging to ARIES, and ends with how NoSQL and distributed stores relax those guarantees.",
+      "tierNumber": 7,
+      "title": "Transactions, Concurrency Control and Recovery",
+      "description": "Covers how a DBMS keeps data correct under concurrent access and crashes, from SQL transaction control and serializability theory through locking, timestamps, validation and MVCC to logging, ARIES and backups.",
       "clusters": [
         {
           "clusterNumber": 1,
-          "code": "6.1",
+          "code": "7.1",
           "title": "Transactions and Schedules",
-          "description": "ACID properties and transaction states, then the schedule theory exams test: conflict and view serializability via precedence graphs, and the recoverable, cascadeless and strict hierarchy.",
+          "description": "ACID properties, transaction states and SQL transaction control, then the schedule theory exams test: conflict and view serializability, counting schedules and serial orders, and the recoverable, cascadeless and strict hierarchy.",
           "topics": [
             {
-              "topicId": "topic.6.1.acid-and-transaction-states",
+              "topicId": "topic.7.1.acid-and-transaction-states",
               "title": "Transactions, ACID and Transaction States",
               "understandSpec": "A transaction as a unit of work made of read(X) and write(X) ending in commit or abort; what each ACID property means and which component provides it (recovery manager for atomicity and durability, concurrency control for isolation, constraints plus the programmer for consistency); and the active, partially committed, failed, aborted and committed states.",
               "signOffGate": "For a transfer of 500 from account A to B, inject a crash after write(A) but before write(B): show the state sequence, state which ACID property is at risk, and name the component that restores it on restart.",
@@ -879,7 +1539,21 @@
               ]
             },
             {
-              "topicId": "topic.6.1.conflict-serializability",
+              "topicId": "topic.7.1.sql-transaction-control",
+              "title": "Transactions in SQL: COMMIT, ROLLBACK, Savepoints and Autocommit",
+              "understandSpec": "BEGIN, COMMIT and ROLLBACK; autocommit making each statement its own transaction; savepoints for partial rollback; how an error aborts the whole transaction in PostgreSQL but only the statement in MySQL; implicit commits caused by DDL in some engines; and SET TRANSACTION for isolation level and read-only mode.",
+              "signOffGate": "Write a transfer between two accounts with a savepoint before an optional fee insert, roll back only the fee when it fails, and predict final balances under autocommit versus an explicit transaction when the second UPDATE errors.",
+              "misconception": "A failed statement inside a transaction is skipped and the rest carries on. In PostgreSQL the transaction enters an aborted state and rejects every command until ROLLBACK or ROLLBACK TO SAVEPOINT.",
+              "realWorldExample": "MySQL commits implicitly before CREATE or ALTER TABLE, while PostgreSQL supports transactional DDL, so migration tools such as Flyway can roll back a failed schema change there.",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.7.1.acid-and-transaction-states"
+              ]
+            },
+            {
+              "topicId": "topic.7.1.conflict-serializability",
               "title": "Schedules, Conflict Serializability and Precedence Graphs",
               "understandSpec": "Serial vs interleaved schedules, conflicting operations (same item, different transactions, at least one write), conflict equivalence by swapping adjacent non-conflicting operations, and the precedence-graph test: conflict serializable iff the graph is acyclic, with a topological sort giving the serial order.",
               "signOffGate": "Draw precedence graphs for S1 = r1(A) w1(A) r2(A) w2(A) r1(B) w1(B) r2(B) w2(B) and S2 = r1(A) r2(A) w1(A) w2(A), decide conflict serializability for each, and give the equivalent serial order where one exists.",
@@ -889,11 +1563,25 @@
               "epistemicType": "formal-math",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.6.1.acid-and-transaction-states"
+                "topic.7.1.acid-and-transaction-states"
               ]
             },
             {
-              "topicId": "topic.6.1.view-serializability",
+              "topicId": "topic.7.1.counting-schedules",
+              "title": "Counting Schedules and Equivalent Serial Orders",
+              "understandSpec": "The number of interleavings of transactions with n1, n2, ... operations, (n1 + n2 + ...)! / (n1! · n2! · ...); the k! serial schedules of k transactions; the serial orders a conflict-serializable schedule is equivalent to (topological sorts of its precedence graph); and counting schedules conflict-equivalent to a given one.",
+              "signOffGate": "Count all schedules of T1 with 3 operations and T2 with 2, then count the topological orders of a precedence graph with edges T1 → T2 and T1 → T3 and list the equivalent serial schedules.",
+              "misconception": "A conflict-serializable schedule matches exactly one serial order. Any topological sort of the acyclic precedence graph works, so unrelated transactions give several equivalent serial schedules.",
+              "realWorldExample": "GATE CS has repeatedly asked for the number of possible or conflict-equivalent schedules; the same multinomial blow-up is why model checkers such as TLA+'s TLC fight state explosion on concurrent code.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.7.1.conflict-serializability"
+              ]
+            },
+            {
+              "topicId": "topic.7.1.view-serializability",
               "title": "View Serializability and Blind Writes",
               "understandSpec": "View equivalence (same initial reads, same reads-from pairs, same final writes), why every conflict-serializable schedule is view serializable but not conversely, how blind writes create view-serializable schedules with cyclic precedence graphs, and why testing view serializability is NP-complete.",
               "signOffGate": "For S = r1(A) w2(A) w1(A) w3(A), show that the precedence graph has a cycle, then prove S is view equivalent to the serial order T1, T2, T3 by checking initial reads, reads-from pairs and final writes.",
@@ -903,11 +1591,11 @@
               "epistemicType": "formal-math",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.6.1.conflict-serializability"
+                "topic.7.1.conflict-serializability"
               ]
             },
             {
-              "topicId": "topic.6.1.recoverable-cascadeless-strict-schedules",
+              "topicId": "topic.7.1.recoverable-cascadeless-strict-schedules",
               "title": "Recoverable, Cascadeless and Strict Schedules",
               "understandSpec": "Recoverability (a transaction commits only after every transaction it read from commits), cascading rollback when a reader of uncommitted data must also abort, cascadeless schedules that read only committed data, strict schedules that also forbid overwriting uncommitted writes, and how they nest: strict ⊂ cascadeless ⊂ recoverable.",
               "signOffGate": "Classify each schedule as non-recoverable, recoverable, cascadeless or strict: w1(A) r2(A) c2 c1; w1(A) r2(A) c1 c2; w1(A) c1 r2(A) c2; w1(A) w2(A) c1 c2, and name the abort that triggers a cascade where one exists.",
@@ -917,19 +1605,19 @@
               "epistemicType": "formal-math",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.6.1.conflict-serializability"
+                "topic.7.1.conflict-serializability"
               ]
             }
           ]
         },
         {
           "clusterNumber": 2,
-          "code": "6.2",
-          "title": "Concurrency Control",
-          "description": "Lock-based protocols with 2PL and its strict variants, deadlock prevention and detection, timestamp ordering with the Thomas write rule, MVCC and snapshot isolation, and the SQL isolation levels engines actually ship.",
+          "code": "7.2",
+          "title": "Lock-Based Concurrency Control",
+          "description": "Two-phase locking and its strict variants, deadlock prevention and detection, multiple-granularity intention locks, phantoms with index and predicate locking, and the non-two-phase tree protocol.",
           "topics": [
             {
-              "topicId": "topic.6.2.two-phase-locking",
+              "topicId": "topic.7.2.two-phase-locking",
               "title": "Two-Phase Locking and Its Variants",
               "understandSpec": "Shared and exclusive locks with the compatibility matrix, basic 2PL (a growing then a shrinking phase) guaranteeing conflict serializability, strict 2PL holding exclusive locks until commit for cascadeless recovery, rigorous 2PL holding all locks, lock upgrades, and why 2PL does not prevent deadlock.",
               "signOffGate": "Given T1: X(A) r(A) w(A) U(A) X(B) r(B) w(B) U(B), decide whether it follows 2PL, fix it to be strict 2PL, and trace a concurrent T2 on A and B to show each lock point and the serial order it implies.",
@@ -939,11 +1627,11 @@
               "epistemicType": "mechanistic-systems",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.6.1.recoverable-cascadeless-strict-schedules"
+                "topic.7.1.recoverable-cascadeless-strict-schedules"
               ]
             },
             {
-              "topicId": "topic.6.2.deadlock-handling",
+              "topicId": "topic.7.2.deadlock-handling",
               "title": "Deadlock Prevention, Detection and Recovery",
               "understandSpec": "Deadlock under locking, prevention with timestamps (wait-die: an older requester waits, a younger one aborts; wound-wait: an older requester preempts the holder, a younger one waits), timeouts, detection with a wait-for graph and victim selection, and starvation when the same victim is chosen repeatedly.",
               "signOffGate": "With TS(T1)=5, TS(T2)=10, TS(T3)=15, decide what happens under wait-die and under wound-wait when T1 requests a lock held by T2 and when T3 requests a lock held by T2; then draw a wait-for graph with a cycle and pick a victim.",
@@ -953,11 +1641,61 @@
               "epistemicType": "mechanistic-systems",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.6.2.two-phase-locking"
+                "topic.7.2.two-phase-locking"
               ]
             },
             {
-              "topicId": "topic.6.2.timestamp-ordering-thomas-write-rule",
+              "topicId": "topic.7.2.multiple-granularity-locking",
+              "title": "Multiple-Granularity Locking and Intention Locks",
+              "understandSpec": "Locking at database, table, page and row levels arranged as a tree; intention locks IS, IX and SIX that announce finer locks below; the compatibility matrix among IS, IX, S, SIX and X; acquiring top-down and releasing bottom-up; and lock escalation when a transaction holds too many row locks.",
+              "signOffGate": "Fill in the IS/IX/S/SIX/X compatibility matrix, then decide which locks T1 (updating one row of R) and T2 (reading all of R) request on the database, on R and on the row, and whether they conflict.",
+              "misconception": "Row-level locking means table locks are never needed. A full-table scan or ALTER must know no row below is locked; intention locks let it check once at the table instead of examining every row lock.",
+              "realWorldExample": "SQL Server escalates to a table lock after roughly 5,000 locks on one object; InnoDB takes IS or IX table locks before row locks, visible in performance_schema.data_locks.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.7.2.two-phase-locking"
+              ]
+            },
+            {
+              "topicId": "topic.7.2.phantoms-and-index-locking",
+              "title": "Phantoms, Predicate Locks and Index Locking",
+              "understandSpec": "Why locking existing rows cannot stop another transaction inserting a new row that satisfies a query's predicate (a phantom), predicate locking as the theoretical fix, index locking with next-key or gap locks as the practical one, and their cost in blocked inserts.",
+              "signOffGate": "Trace T1 computing SUM(balance) WHERE branch = 'Delhi' twice while T2 inserts a Delhi account between the reads under row-level strict 2PL, then show which gap or index-range lock would have blocked T2.",
+              "misconception": "Strict 2PL on rows guarantees serializability. It protects rows that exist when locked; serializability also requires locking the ranges or predicates into which new rows could fall.",
+              "realWorldExample": "InnoDB's REPEATABLE READ takes next-key locks (row plus preceding gap) to block phantoms, a frequent cause of surprising insert deadlocks; PostgreSQL's SSI records predicate locks shown as SIReadLock in pg_locks.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.7.2.multiple-granularity-locking"
+              ]
+            },
+            {
+              "topicId": "topic.7.2.tree-protocol",
+              "title": "Graph-Based Locking: The Tree Protocol",
+              "understandSpec": "Non-two-phase locking over a tree of data items using exclusive locks: the first lock may be on any node, later locks only on children of nodes currently held, and a released item may not be relocked; why this ensures conflict serializability and freedom from deadlock but not recoverability.",
+              "signOffGate": "For a tree A → {B, C}, B → {D, E}, decide whether T1: X(B) X(D) U(D) X(E) U(B) U(E) and T2: X(B) X(D) U(B) X(E) follow the tree protocol, and explain why T1 is not two-phase yet still allowed.",
+              "misconception": "Every lock protocol guaranteeing serializability must be two-phase. 2PL is required only when nothing is known about access order; the tree protocol releases locks early and stays serializable by restricting lock order.",
+              "realWorldExample": "B+ tree implementations use the same idea as latch crabbing: take the child's latch, then release the parent once the child is safe, so index traversals never hold the root for a whole operation.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.7.2.deadlock-handling"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "7.3",
+          "title": "Timestamps, Optimism, MVCC and Isolation Levels",
+          "description": "Timestamp ordering with the Thomas write rule, validation-based optimistic control, MVCC and snapshot isolation, the SQL isolation levels engines actually ship, and application-level defences against lost updates.",
+          "topics": [
+            {
+              "topicId": "topic.7.3.timestamp-ordering-thomas-write-rule",
               "title": "Timestamp Ordering and the Thomas Write Rule",
               "understandSpec": "Basic timestamp ordering with R-TS(Q) and W-TS(Q): a read is rejected if a younger transaction already wrote Q, a write if a younger one already read or wrote Q, and the rejected transaction restarts with a new timestamp; the Thomas write rule ignores obsolete writes and so admits some non-conflict-serializable schedules.",
               "signOffGate": "With TS(T1)=1 and TS(T2)=2, trace r1(A) w2(A) w1(A) under basic timestamp ordering and under the Thomas write rule, updating R-TS(A) and W-TS(A) after each step and stating which operation is rejected or ignored.",
@@ -967,11 +1705,25 @@
               "epistemicType": "formal-math",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.6.1.conflict-serializability"
+                "topic.7.1.conflict-serializability"
               ]
             },
             {
-              "topicId": "topic.6.2.mvcc-and-snapshot-isolation",
+              "topicId": "topic.7.3.validation-based-concurrency-control",
+              "title": "Validation-Based (Optimistic) Concurrency Control",
+              "understandSpec": "Running transactions in read, validation and write phases with recorded read and write sets; the validation test that for TS(Ti) < TS(Tj) requires Ti to finish before Tj starts, or Ti's writes to miss Tj's reads with Ti finishing before Tj validates; and why it wins when conflicts are rare and wastes work when they are common.",
+              "signOffGate": "Given T1 and T2 with start, validation and finish times plus read and write sets, apply the validation test to decide whether T2 commits or aborts, then estimate wasted work if 30% of transactions conflict.",
+              "misconception": "Optimistic concurrency control never checks for conflicts. It checks at commit instead of at each access, so a conflicting transaction still aborts, but only after doing all its work.",
+              "realWorldExample": "Kung and Robinson proposed optimistic concurrency control in 1981; Microsoft's Hekaton in-memory engine validates at commit time instead of locking rows.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.7.3.timestamp-ordering-thomas-write-rule"
+              ]
+            },
+            {
+              "topicId": "topic.7.3.mvcc-and-snapshot-isolation",
               "title": "MVCC and Snapshot Isolation",
               "understandSpec": "Multiversion concurrency control keeps old row versions so readers see a consistent snapshot without blocking writers; snapshot isolation's first-committer-wins rule for write-write conflicts; why SI still permits write skew; and the garbage-collection cost of old versions.",
               "signOffGate": "Two doctors are on call and each transaction removes itself after checking that at least two are on call; trace both under snapshot isolation to show write skew, then compare two fixes (SELECT ... FOR UPDATE, SERIALIZABLE) and what each costs.",
@@ -981,11 +1733,11 @@
               "epistemicType": "mechanistic-systems",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.6.2.two-phase-locking"
+                "topic.7.2.two-phase-locking"
               ]
             },
             {
-              "topicId": "topic.6.2.isolation-levels-and-anomalies",
+              "topicId": "topic.7.3.isolation-levels-and-anomalies",
               "title": "SQL Isolation Levels and Read Anomalies",
               "understandSpec": "The ANSI levels READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ and SERIALIZABLE defined by the anomalies they forbid (dirty read, non-repeatable read, phantom), what real engines actually provide at each level, and how to pick a level for a given workload.",
               "signOffGate": "For an inventory app with a 'check stock then decrement' flow and a nightly report, choose an isolation level for each, write one interleaving that produces a non-repeatable read and one that produces a phantom, and name the level that stops each.",
@@ -995,19 +1747,33 @@
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.6.2.mvcc-and-snapshot-isolation"
+                "topic.7.3.mvcc-and-snapshot-isolation"
+              ]
+            },
+            {
+              "topicId": "topic.7.3.application-lost-updates-optimistic-locking",
+              "title": "Lost Updates in Applications: Version Columns and Retries",
+              "understandSpec": "The read-modify-write lost update spread across separate web requests, where database isolation cannot help; optimistic locking with a version column checked by UPDATE ... WHERE version = ?; atomic in-place updates such as SET stock = stock − 1; and retrying on serialization failures (SQLSTATE 40001) and deadlocks with backoff.",
+              "signOffGate": "Two admins edit the same product in forms opened a minute apart: show the lost update, fix it with a version column and the UPDATE that detects the conflict, then write a bounded retry loop for 40001 errors.",
+              "misconception": "Running each request at SERIALIZABLE prevents lost updates between web forms. Each form submission is a separate transaction, so the conflict spans transactions and needs an application-level version check.",
+              "realWorldExample": "JPA's @Version, Rails' lock_version and HTTP ETags with If-Match implement optimistic locking; CockroachDB runs at SERIALIZABLE by default and documents client-side retry loops for that reason.",
+              "estimatedMinutes": 25,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.7.3.isolation-levels-and-anomalies"
               ]
             }
           ]
         },
         {
-          "clusterNumber": 3,
-          "code": "6.3",
-          "title": "Recovery",
-          "description": "Log-based recovery under the write-ahead logging rule, undo and redo with immediate and deferred modification, checkpoints that bound restart work, and the ARIES algorithm used by commercial engines.",
+          "clusterNumber": 4,
+          "code": "7.4",
+          "title": "Recovery and Durability",
+          "description": "Log-based recovery under write-ahead logging, shadow paging, the fsync cost of commit and group commit, checkpoints, the ARIES algorithm, and backups with point-in-time recovery and remote standby sites.",
           "topics": [
             {
-              "topicId": "topic.6.3.log-based-recovery-wal",
+              "topicId": "topic.7.4.log-based-recovery-wal",
               "title": "Log-Based Recovery, WAL and Undo/Redo",
               "understandSpec": "Failure classes (transaction, system crash, media), update log records <T, X, old, new>, the write-ahead logging rule (log record before data page, commit record forced before acknowledging), deferred modification (redo only) vs immediate modification (undo and redo), and the steal/no-force buffer policy that needs both.",
               "signOffGate": "Given the log <T0 start>, <T0, A, 1000, 950>, <T0, B, 2000, 2050>, <T0 commit>, <T1 start>, <T1, C, 700, 600> and a crash, state which transactions are redone and undone, the final values of A, B and C, and what changes under deferred modification.",
@@ -1017,11 +1783,40 @@
               "epistemicType": "mechanistic-systems",
               "recommendedWidget": "fault-injection-simulator",
               "prerequisiteTopicIds": [
-                "topic.6.1.acid-and-transaction-states"
+                "topic.7.1.acid-and-transaction-states"
               ]
             },
             {
-              "topicId": "topic.6.3.checkpoints-and-restart",
+              "topicId": "topic.7.4.shadow-paging",
+              "title": "Shadow Paging and Copy-on-Write Commit",
+              "understandSpec": "Recovery without a log by copy-on-write: updates go to fresh copies of pages listed in a new page table, the shadow table still points to the old pages, and commit is one atomic write of the root pointer; why abort and crash recovery become trivial, and why fragmentation, garbage collection and costly commits limited its use.",
+              "signOffGate": "Trace a transaction updating pages 3 and 7 under shadow paging, drawing both page tables and the root pointer before and after commit, state the database contents after a crash at each point, and list two costs compared with WAL.",
+              "misconception": "Shadow paging needs undo after a crash just like WAL. The old page table is untouched until the root pointer swaps, so a crash before the swap leaves the old consistent state and no undo or redo is required.",
+              "realWorldExample": "System R used shadow pages alongside its log; LMDB's copy-on-write B+ tree commits by writing a new meta page and needs no recovery pass, and ZFS and Btrfs commit with the same atomic root swap.",
+              "estimatedMinutes": 25,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.7.4.log-based-recovery-wal"
+              ]
+            },
+            {
+              "topicId": "topic.7.4.commit-latency-group-commit",
+              "title": "Commit Latency, fsync and Group Commit",
+              "understandSpec": "Durability requires the commit record on stable storage before the client is told, so every commit waits for a log flush; how this caps commits per second at the device's flush rate; group commit batching many transactions' log records into one flush; and the durability trade-off of asynchronous commit.",
+              "signOffGate": "Use disk to find the unbatched fsync commit ceiling of a device with 4 ms flush latency, compute throughput when group commit flushes 50 transactions per fsync, and state what a crash loses under asynchronous commit.",
+              "misconception": "Commit throughput is limited by how fast the queries run. For small transactions the limit is the log flush rate; one flush can make many commits durable at once, so throughput rises with concurrency.",
+              "realWorldExample": "PostgreSQL's synchronous_commit = off acknowledges before the WAL flush and can lose the last fraction of a second of commits on a crash; MySQL's innodb_flush_log_at_trx_commit = 2 makes a similar trade.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.7.4.log-based-recovery-wal"
+              ],
+              "calculator": "disk"
+            },
+            {
+              "topicId": "topic.7.4.checkpoints-and-restart",
               "title": "Checkpoints and Restart Recovery",
               "understandSpec": "Why recovery without checkpoints would scan the whole log, what a checkpoint does (flush log and dirty pages, write <checkpoint L> listing active transactions), how restart then limits redo to work after the checkpoint and undo to transactions active at or after it, and how fuzzy checkpoints avoid pausing updates.",
               "signOffGate": "A log has T1 committing before <checkpoint {T2, T3}>, T2 committing after it, T3 still active, and T4 starting and committing after it, then a crash: list the transactions to ignore, redo and undo, and the point from which the log is scanned.",
@@ -1031,11 +1826,11 @@
               "epistemicType": "mechanistic-systems",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.6.3.log-based-recovery-wal"
+                "topic.7.4.log-based-recovery-wal"
               ]
             },
             {
-              "topicId": "topic.6.3.aries-overview",
+              "topicId": "topic.7.4.aries-overview",
               "title": "ARIES Recovery: An Overview",
               "understandSpec": "ARIES's log sequence numbers and pageLSN, the dirty page and transaction tables, the three restart passes (analysis, redo that repeats history, undo), compensation log records that keep undo correct across repeated crashes, fuzzy checkpoints, and why ARIES supports steal/no-force buffering with fine-grained locking.",
               "signOffGate": "Walk a short log through ARIES restart: build the transaction and dirty page tables in analysis, find the LSN where redo starts, decide whether each update is reapplied by comparing it with the pageLSN, and write the CLRs produced during undo.",
@@ -1045,19 +1840,104 @@
               "epistemicType": "mechanistic-systems",
               "recommendedWidget": "step-through-execution-tracer",
               "prerequisiteTopicIds": [
-                "topic.6.3.checkpoints-and-restart"
+                "topic.7.4.checkpoints-and-restart"
+              ]
+            },
+            {
+              "topicId": "topic.7.4.backups-pitr-remote-backup",
+              "title": "Backups, Point-in-Time Recovery and Remote Backup Sites",
+              "understandSpec": "Recovering from media loss with a base backup plus archived log replay to a target time; physical versus logical (dump) backups; remote backup sites kept current by log shipping; failure detection and takeover; one-safe, two-safe and two-very-safe commit; and recovery point versus recovery time objectives.",
+              "signOffGate": "Plan recovery from a DROP TABLE run at 14:05 when the last base backup was at 02:00 and WAL is archived: list the restore steps and the target time, then choose one-safe or two-safe log shipping for a bank and justify the data-loss window.",
+              "misconception": "A synchronous replica is enough for disaster recovery. A replica applies a mistaken DROP TABLE within milliseconds; recovering from human error needs point-in-time restore from backups and archived logs.",
+              "realWorldExample": "GitLab's January 2017 outage lost about six hours of production data after an engineer deleted the primary's data directory and several backup mechanisms turned out not to be working.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.7.4.checkpoints-and-restart"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tierNumber": 8,
+      "title": "Beyond the Single Relational Server",
+      "description": "Extends the relational core to semi-structured, text and spatial data, NoSQL stores, parallel and distributed databases with their commit and consensus protocols, and warehouses, OLAP and big-data analytics.",
+      "clusters": [
+        {
+          "clusterNumber": 1,
+          "code": "8.1",
+          "title": "Complex Data Types",
+          "description": "JSON and XML inside and alongside relational engines, inverted indexes and ranking for text search, and spatial data with R-tree indexes, each showing what the plain relational model lacks.",
+          "topics": [
+            {
+              "topicId": "topic.8.1.json-in-relational-databases",
+              "title": "Semi-Structured Data: JSON in Relational Databases",
+              "understandSpec": "Why records with optional and nested fields strain fixed schemas; JSON and JSONB column types; path operators and JSON_TABLE for querying and unnesting; GIN indexes on JSONB; and when a JSON column is reasonable versus when it hides attributes that deserve real columns and constraints.",
+              "signOffGate": "Store product specs that vary by category in a JSONB column, write queries for 'laptops with at least 16 GB RAM' and to unnest a tags array into rows, add an index serving the first, and name one field you would promote to a column.",
+              "misconception": "A JSON column makes the data schemaless. The schema moves into application code; without CHECK constraints or JSON Schema validation, a misspelt key silently becomes NULL.",
+              "realWorldExample": "PostgreSQL 9.4 introduced JSONB with GIN indexing, MySQL 5.7 added a native JSON type, and SQL:2016 standardised JSON functions including JSON_TABLE.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.3.1.ddl-types-constraints"
+              ]
+            },
+            {
+              "topicId": "topic.8.1.xml-xpath-xquery",
+              "title": "XML Data: Trees, XPath and XQuery",
+              "understandSpec": "XML documents as ordered labelled trees of elements and attributes, schemas in DTD and XML Schema, XPath path expressions with predicates and axes, XQuery FLWOR expressions that join and restructure documents, and how relational engines shred or natively store XML.",
+              "signOffGate": "For a university XML document of departments containing courses, write an XPath selecting titles of 4-credit Comp. Sci. courses and an XQuery FLWOR that outputs each instructor with their courses nested inside.",
+              "misconception": "XML is just verbose JSON. XML carries document order, mixed content and attributes, and has mature schema and query standards (XSD, XPath, XQuery) that JSON tooling only partly matches.",
+              "realWorldExample": "Office Open XML (.docx, .xlsx) and SOAP messages are XML; SQL Server's xml type supports XQuery methods, and PostgreSQL provides xpath() over its xml type.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.8.1.json-in-relational-databases"
+              ]
+            },
+            {
+              "topicId": "topic.8.1.text-search-inverted-indexes",
+              "title": "Text Search: Inverted Indexes and Ranking",
+              "understandSpec": "Keyword queries over documents instead of exact predicates; tokenisation and stemming; inverted indexes mapping each term to a posting list; TF-IDF scoring and the idea behind BM25; precision and recall; and why LIKE '%word%' cannot use a B+ tree.",
+              "signOffGate": "Build an inverted index for four short course descriptions, compute TF-IDF scores for the query 'database index', rank the documents, and compute precision and recall against a given set of relevant ones.",
+              "misconception": "LIKE '%term%' with an index is a fine search feature. A leading wildcard defeats B+ tree ordering so every row is scanned, and it ignores stemming and relevance ranking.",
+              "realWorldExample": "Elasticsearch and Solr are built on Apache Lucene's inverted index with BM25 as the default ranking; PostgreSQL's tsvector, tsquery and GIN indexes give in-database full-text search.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.5.2.primary-clustering-secondary-indexes"
+              ]
+            },
+            {
+              "topicId": "topic.8.1.spatial-data-r-trees",
+              "title": "Spatial Data and R-Tree Indexes",
+              "understandSpec": "Geometric types (point, line, polygon), spatial predicates such as contains, intersects and within-distance, why one-dimensional B+ tree ordering fails for 2D range and nearest-neighbour queries, and R-trees that group objects by minimum bounding rectangles with a filter-then-refine step.",
+              "signOffGate": "Insert eight restaurant locations into an R-tree with fan-out 3 by drawing the bounding rectangles, then trace a query for restaurants inside a given rectangle, counting nodes visited and candidates rejected in the refine step.",
+              "misconception": "A composite B+ tree on (latitude, longitude) answers 2D range queries efficiently. It narrows only latitude; every point in that latitude band is still scanned regardless of longitude.",
+              "realWorldExample": "Guttman introduced the R-tree in 1984; PostGIS indexes geometries with an R-tree implemented on GiST, and SQLite ships an R*Tree module used by mapping applications.",
+              "estimatedMinutes": 30,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.5.2.b-trees-and-b-plus-trees"
               ]
             }
           ]
         },
         {
-          "clusterNumber": 4,
-          "code": "6.4",
-          "title": "Beyond Relational Databases",
-          "description": "NoSQL data models, the CAP theorem and quorum consistency, and replication and sharding basics, so learners can say what a relational guarantee costs and when giving it up is justified.",
+          "clusterNumber": 2,
+          "code": "8.2",
+          "title": "NoSQL Data Models and CAP",
+          "description": "Key-value, document, wide-column and graph models, designing documents around access patterns, querying property graphs, and the CAP and PACELC trade-offs behind eventual consistency.",
           "topics": [
             {
-              "topicId": "topic.6.4.nosql-data-models",
+              "topicId": "topic.8.2.nosql-data-models",
               "title": "NoSQL Data Models",
               "understandSpec": "Key-value, document, wide-column and graph models, what each gives up from the relational model (joins, enforced schema, multi-row transactions, ad hoc queries) in exchange for scale-out or flexible schemas, and modelling data around access patterns rather than entities.",
               "signOffGate": "For a social app needing user profiles, posts with comments, a follower graph and like counters, choose a store and model for each piece, write the document or key design for one, and state which relational guarantee you give up.",
@@ -1068,11 +1948,40 @@
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
                 "topic.4.3.3nf-synthesis-bcnf-decomposition-denormalisation",
-                "topic.6.1.acid-and-transaction-states"
+                "topic.7.1.acid-and-transaction-states"
               ]
             },
             {
-              "topicId": "topic.6.4.cap-and-consistency",
+              "topicId": "topic.8.2.document-modelling-embed-vs-reference",
+              "title": "Document Modelling: Embedding versus Referencing",
+              "understandSpec": "Designing MongoDB-style documents around access patterns: embedding one-to-few children for single-read access, referencing for one-to-many or many-to-many, the document size limit and the unbounded-array antipattern, duplicating read-hot fields, and what multi-document transactions now cost.",
+              "signOffGate": "Model blog posts, comments and authors for a page showing a post with its latest 20 comments, decide what to embed and what to reference with a reason for each, and write the query that renders the page.",
+              "misconception": "Document databases mean you never design a schema. You design around queries instead of entities, and mistakes such as an ever-growing embedded array eventually hit the 16 MB document limit.",
+              "realWorldExample": "MongoDB caps documents at 16 MB and added multi-document ACID transactions in version 4.0 (2018); its published bucket and subset schema patterns exist to tame unbounded arrays.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.8.2.nosql-data-models"
+              ]
+            },
+            {
+              "topicId": "topic.8.2.graph-databases-cypher",
+              "title": "Graph Databases and Pattern Queries",
+              "understandSpec": "The property-graph model of nodes, edges and properties; pattern-matching queries in Cypher or SQL/PGQ; why variable-length traversals such as friends-of-friends need repeated self-joins in SQL but are adjacency walks in a native graph store; and where graph stores struggle, such as aggregates over all nodes.",
+              "signOffGate": "Write a Cypher query for 'courses taken by students who took Databases, ranked by frequency', then the same query in SQL with self-joins, and explain how cost grows with each extra hop.",
+              "misconception": "Graph-shaped data needs a graph database. Relational engines handle many graph queries with recursive CTEs and indexes; native graph stores pay off for deep, variable-length traversals.",
+              "realWorldExample": "Neo4j's Cypher was the basis for the ISO GQL standard (2024), SQL:2023 added property-graph queries (SQL/PGQ), and Facebook serves its social graph from the TAO graph store.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.8.2.nosql-data-models",
+                "topic.3.3.recursive-ctes"
+              ]
+            },
+            {
+              "topicId": "topic.8.2.cap-and-consistency",
               "title": "CAP Theorem and Consistency Models",
               "understandSpec": "CAP as a statement about network partitions: while one lasts, a replicated store must choose between linearisable consistency and answering every request; PACELC's latency-versus-consistency trade-off when there is no partition; and eventual consistency with tunable quorums where R + W > N.",
               "signOffGate": "For a store with N = 3 replicas, decide which of (R=1, W=1), (R=2, W=2) and (R=1, W=3) guarantee reading the latest write, then choose which side of CAP a shopping cart and a bank balance should favour during a partition.",
@@ -1082,11 +1991,33 @@
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.6.4.nosql-data-models"
+                "topic.8.2.nosql-data-models"
+              ]
+            }
+          ]
+        },
+        {
+          "clusterNumber": 3,
+          "code": "8.3",
+          "title": "Parallel and Distributed Databases",
+          "description": "Shared-nothing parallelism, replication and sharding, consistent hashing, fragmentation and semi-join query processing, and the two-phase commit and Raft protocols that keep distributed data atomic and replicated.",
+          "topics": [
+            {
+              "topicId": "topic.8.3.parallel-database-architectures",
+              "title": "Parallel Architectures: Shared Memory, Shared Disk, Shared Nothing",
+              "understandSpec": "Speedup and scaleup as goals; shared-memory, shared-disk and shared-nothing designs, what each shares and how it scales; interference and skew as limits; and how parallel operators partition data by round-robin, hash or range so each node scans and joins its own slice.",
+              "signOffGate": "For a 16-node shared-nothing cluster joining orders and customers hash-partitioned on different keys, say which table must be repartitioned, estimate the network traffic, and compute the speedup if skew puts 20% of the data on one node.",
+              "misconception": "Doubling the nodes halves query time. Skew, start-up and coordination costs, and data shuffles mean the slowest partition sets the finish time.",
+              "realWorldExample": "Teradata pioneered shared-nothing parallel databases in the 1980s; Oracle RAC is shared-disk, while Amazon Redshift and Greenplum are shared-nothing MPP warehouses.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.6.1.index-nl-sort-merge-hash-joins"
               ]
             },
             {
-              "topicId": "topic.6.4.replication-and-sharding",
+              "topicId": "topic.8.3.replication-and-sharding",
               "title": "Replication and Sharding Basics",
               "understandSpec": "Leader-follower replication (synchronous vs asynchronous, replication lag and read-your-writes) and sharding by range or hash on a shard key: how the key choice decides hot spots, cross-shard queries and rebalancing cost, and why joins and transactions get hard once data is split.",
               "signOffGate": "For a 500-million-row orders table, pick a shard key among order_id, customer_id and created_at, justify it against hot spots and the query 'all orders of one customer', and describe what a user sees when reading a lagging async replica right after a write.",
@@ -1096,7 +2027,146 @@
               "epistemicType": "conceptual-framework",
               "recommendedWidget": "branching-scenario-simulator",
               "prerequisiteTopicIds": [
-                "topic.6.4.cap-and-consistency"
+                "topic.8.2.cap-and-consistency"
+              ]
+            },
+            {
+              "topicId": "topic.8.3.consistent-hashing-partitioning",
+              "title": "Partitioning with Consistent Hashing",
+              "understandSpec": "Why hash(key) mod N remaps nearly every key when N changes; consistent hashing on a ring, where adding a node moves only about 1/N of the keys; virtual nodes that even out load across unequal servers; and fixed hash slots as the alternative used by some stores.",
+              "signOffGate": "For 10 million keys on 10 nodes, use consistent_hash to compare keys moved when an 11th node joins under modulo hashing and under a hash ring, then explain what virtual nodes fix.",
+              "misconception": "Hash partitioning makes adding servers cheap. Plain modulo hashing reshuffles almost every key on any change; only ring-based or fixed-slot schemes bound the movement.",
+              "realWorldExample": "Amazon's 2007 Dynamo paper popularised consistent hashing with virtual nodes; Cassandra assigns token ranges on a ring, while Redis Cluster uses 16,384 fixed hash slots.",
+              "estimatedMinutes": 25,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.8.3.replication-and-sharding"
+              ],
+              "calculator": "consistent_hash"
+            },
+            {
+              "topicId": "topic.8.3.distributed-query-processing-semijoins",
+              "title": "Distributed Query Processing: Fragmentation and Semi-Joins",
+              "understandSpec": "Horizontal, vertical and mixed fragmentation with correctness rules (completeness, reconstruction, disjointness), location transparency, and distributed join strategies that minimise network transfer: shipping the smaller relation, or a semi-join that sends only join-key values first.",
+              "signOffGate": "With EMPLOYEE (10,000 rows of 100 bytes) at site 1, DEPARTMENT (100 rows of 35 bytes) at site 2 and the result needed at site 3, compute bytes shipped for three strategies including a semi-join, and pick the cheapest.",
+              "misconception": "A distributed join must ship one whole table to the other site. A semi-join sends only the join column, filters the other side locally and returns just the matching rows, which wins when few rows match.",
+              "realWorldExample": "Elmasri-Navathe's EMPLOYEE/DEPARTMENT transfer-cost example is the classic semi-join exercise; Spark and Trino pursue the same goal with broadcast joins and runtime filter pushdown.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.8.3.parallel-database-architectures"
+              ]
+            },
+            {
+              "topicId": "topic.8.3.two-phase-commit",
+              "title": "Distributed Transactions: Two-Phase Commit",
+              "understandSpec": "Atomic commit across sites: the coordinator's prepare phase, participants force-writing a prepared record and voting, the decision logged and broadcast, recovery rules for each crash point, and the blocking problem when the coordinator fails after participants have voted yes.",
+              "signOffGate": "Trace 2PC with one coordinator and two participants, then for crashes before prepare, after one yes vote and after the commit decision is logged, state what each participant does on recovery and when it is blocked.",
+              "misconception": "2PC keeps making progress as long as most nodes are up. A prepared participant cannot decide alone; if the coordinator dies holding the decision, participants block with locks held until it returns.",
+              "realWorldExample": "The X/Open XA standard implements 2PC across databases and message queues, PostgreSQL exposes it as PREPARE TRANSACTION, and Google Spanner runs 2PC over Paxos-replicated groups to avoid blocking.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "fault-injection-simulator",
+              "prerequisiteTopicIds": [
+                "topic.7.4.log-based-recovery-wal",
+                "topic.8.3.replication-and-sharding"
+              ]
+            },
+            {
+              "topicId": "topic.8.3.consensus-and-raft",
+              "title": "Replicated Logs and Consensus: Raft",
+              "understandSpec": "Why replicas need consensus to agree on one log order despite crashes; Raft's leader election with terms and majority votes; log entries committed once a majority stores them; why 2f + 1 nodes tolerate f failures; and how distributed SQL databases run one consensus group per data range.",
+              "signOffGate": "Use quorum to find the majority size and tolerated failures for 3, 4 and 5 replicas, then trace a Raft leader crash after an entry reached only a minority and explain whether that entry survives.",
+              "misconception": "Four replicas tolerate more failures than three. A majority of four is three, so both tolerate one failure; the fourth node adds cost and a voter but no extra fault tolerance.",
+              "realWorldExample": "Ongaro and Ousterhout published Raft in 2014; etcd, CockroachDB, TiKV and YugabyteDB replicate each data range with Raft, while Spanner uses Paxos groups.",
+              "estimatedMinutes": 35,
+              "epistemicType": "mechanistic-systems",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.8.3.two-phase-commit"
+              ],
+              "calculator": "quorum"
+            }
+          ]
+        },
+        {
+          "clusterNumber": 4,
+          "code": "8.4",
+          "title": "Data Warehousing, OLAP and Big-Data Analytics",
+          "description": "Star schemas and their grain, OLAP cube operations, ETL with slowly changing dimensions, MapReduce and Spark for large-scale processing, and association-rule mining over transaction data.",
+          "topics": [
+            {
+              "topicId": "topic.8.4.data-warehouse-star-schema",
+              "title": "Data Warehouses: Star and Snowflake Schemas",
+              "understandSpec": "OLTP versus OLAP workloads, why warehouses copy data out of operational systems, fact tables of measures at a declared grain with foreign keys to dimension tables, star versus snowflake dimensions, and why deliberately denormalised dimensions suit analytical queries.",
+              "signOffGate": "Design a star schema for a retail chain's sales at the grain of one receipt line with date, store, product and customer dimensions, then write the SQL for monthly revenue by product category and region.",
+              "misconception": "A warehouse is a bigger copy of the production database. It reorganises data around business processes and history at a declared grain; copying OLTP tables leaves analysts writing fifteen-way joins.",
+              "realWorldExample": "Ralph Kimball's dimensional modelling defines star schemas and grain; Snowflake, BigQuery and Redshift are typical warehouses, and TPC-DS benchmarks a snowflake-style retail schema.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "diagram-only",
+              "prerequisiteTopicIds": [
+                "topic.4.3.3nf-synthesis-bcnf-decomposition-denormalisation",
+                "topic.3.2.rollup-cube-grouping-sets"
+              ]
+            },
+            {
+              "topicId": "topic.8.4.olap-cube-operations",
+              "title": "OLAP Cubes: Roll-Up, Drill-Down, Slice and Dice",
+              "understandSpec": "The data-cube view of a fact table; roll-up, drill-down, slice, dice and pivot expressed as GROUP BY variants; MOLAP versus ROLAP versus HOLAP storage; and precomputing aggregates over the lattice of cuboids, where each cuboid can be computed from a finer ancestor.",
+              "signOffGate": "For a sales cube over (time, store, product), write SQL for a roll-up from day to month, a slice for one store and a dice for two quarters and three categories, then count the cuboids for hierarchies of 3, 2 and 2 levels.",
+              "misconception": "A cube must be precomputed in full. With several dimensions and hierarchies the cuboid count multiplies; engines materialise a chosen subset and compute the rest from the nearest finer cuboid.",
+              "realWorldExample": "SQL Server Analysis Services is a MOLAP engine and Apache Kylin precomputes cuboids; Harinarayan, Rajaraman and Ullman's 1996 paper gave the greedy algorithm for choosing which views to materialise.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "parameter-intuition-sandbox",
+              "prerequisiteTopicIds": [
+                "topic.8.4.data-warehouse-star-schema"
+              ]
+            },
+            {
+              "topicId": "topic.8.4.etl-and-slowly-changing-dimensions",
+              "title": "ETL Pipelines and Slowly Changing Dimensions",
+              "understandSpec": "Extract-transform-load versus ELT, change data capture from the database log, cleaning and matching keys across sources, surrogate keys in dimensions, and slowly changing dimension types 1 (overwrite), 2 (new row with validity dates) and 3 (previous-value column) with the history each keeps.",
+              "signOffGate": "A customer moves from Pune to Bengaluru: show the customer dimension rows after the change under SCD types 1, 2 and 3, and explain which type lets last year's sales still report under Pune.",
+              "misconception": "Overwriting a dimension row is harmless because the facts keep their keys. Under type 1, past sales silently move to the new city in every historical report.",
+              "realWorldExample": "Debezium streams change data capture events from MySQL and PostgreSQL logs into Kafka, and dbt snapshots implement SCD type 2 in modern ELT stacks.",
+              "estimatedMinutes": 30,
+              "epistemicType": "conceptual-framework",
+              "recommendedWidget": "branching-scenario-simulator",
+              "prerequisiteTopicIds": [
+                "topic.8.4.data-warehouse-star-schema",
+                "topic.4.3.temporal-data-modelling"
+              ]
+            },
+            {
+              "topicId": "topic.8.4.mapreduce-and-spark",
+              "title": "Big-Data Processing: MapReduce and Spark",
+              "understandSpec": "Map and reduce functions over key-value pairs with a shuffle that groups by key; how GROUP BY and joins compile into MapReduce jobs; fault tolerance by re-running tasks; why iterative jobs suffered from materialising to disk; and Spark's in-memory datasets with lineage and SQL on top.",
+              "signOffGate": "Write map and reduce functions for word count and for total sales per region, trace the shuffle on a small input, then express the second in Spark SQL and explain how lineage lets Spark recompute a lost partition.",
+              "misconception": "MapReduce made SQL obsolete for big data. Hive, Spark SQL and BigQuery put SQL back on top because declarative queries let the engine optimise, the lesson relational databases learned decades earlier.",
+              "realWorldExample": "Dean and Ghemawat's 2004 MapReduce paper inspired Hadoop; DeWitt and Stonebraker's 2008 critique 'MapReduce: A major step backwards' was followed by Hive and Spark SQL adding SQL layers.",
+              "estimatedMinutes": 30,
+              "epistemicType": "procedural-code",
+              "recommendedWidget": "interactive-code-workbench",
+              "prerequisiteTopicIds": [
+                "topic.8.3.parallel-database-architectures"
+              ]
+            },
+            {
+              "topicId": "topic.8.4.association-rules-apriori",
+              "title": "Data Mining: Association Rules and Apriori",
+              "understandSpec": "Finding frequent itemsets and association rules in transaction data; support, confidence and lift; the Apriori property that every subset of a frequent itemset is frequent; candidate generation and pruning level by level; and a glance at classification and clustering as the other main mining tasks.",
+              "signOffGate": "For six grocery baskets, find every itemset with support of at least 50% using Apriori level by level, then compute support, confidence and lift for {bread} → {butter} and decide whether the rule is interesting.",
+              "misconception": "A rule with high confidence shows a strong association. If the consequent is common anyway, confidence is high by chance; a lift near or below 1 shows no real association.",
+              "realWorldExample": "Agrawal and Srikant's 1994 Apriori paper came out of IBM's Quest project on retail basket data; 'frequently bought together' recommendations grew from the same item-association idea.",
+              "estimatedMinutes": 30,
+              "epistemicType": "formal-math",
+              "recommendedWidget": "step-through-execution-tracer",
+              "prerequisiteTopicIds": [
+                "topic.8.4.data-warehouse-star-schema"
               ]
             }
           ]

@@ -67,8 +67,9 @@ def load_registry(auto_discover=False):
     if "unregisteredPaths" not in data:
         data["unregisteredPaths"] = []
 
+    pruned = _prune_registry(data)
     if auto_discover:
-        data = discover_disk_projects(data)
+        data = discover_disk_projects(data, changed=pruned)
 
     return data
 
@@ -82,13 +83,43 @@ def save_registry(data):
     os.replace(temp_path, reg_path)
 
 
-def discover_disk_projects(reg):
-    projects = reg.get("projects", [])
+def _norm_path(raw_path):
+    if not raw_path:
+        return ""
+    return os.path.realpath(os.path.abspath(os.path.expanduser(raw_path)))
+
+
+def _prune_registry(reg):
+    """Drop entries whose workspace folder is gone and duplicates of the same real path. Returns True if changed."""
+    unregistered = {_norm_path(u) for u in reg.get("unregisteredPaths", []) if u}
+    unregistered = {u for u in unregistered if os.path.isdir(u)}
+    changed = sorted(unregistered) != list(reg.get("unregisteredPaths", []))
+    reg["unregisteredPaths"] = sorted(unregistered)
+
+    projects = []
+    seen_paths = set()
+    for p in reg.get("projects", []):
+        pp = _norm_path(p.get("projectPath", "")) if isinstance(p, dict) else ""
+        has_state = pp and any(os.path.isdir(os.path.join(pp, sdir)) for sdir in STATE_DIRS)
+        if not has_state or pp in seen_paths:
+            changed = True
+            continue
+        seen_paths.add(pp)
+        projects.append(p)
+    reg["projects"] = projects
+
+    active_id = reg.get("activeProjectId")
+    if active_id and not any(p.get("id") == active_id for p in projects):
+        reg["activeProjectId"] = projects[0]["id"] if projects else None
+        changed = True
+    return changed
+
+
+def discover_disk_projects(reg, changed=False):
+    """Register workspaces found in the studio projects folder or the current directory."""
     unregistered = set(reg.get("unregisteredPaths", []))
-    seen_paths = {}
-    for p in projects:
-        pp = os.path.abspath(os.path.expanduser(p.get("projectPath", "")))
-        seen_paths[pp] = p
+    projects = reg.get("projects", [])
+    seen_paths = {_norm_path(p.get("projectPath", "")): p for p in projects}
 
     candidates = []
     studio_projects_dir = os.path.join(get_global_studio_dir(), "projects")
@@ -102,28 +133,18 @@ def discover_disk_projects(reg):
             pass
 
     if not os.environ.get("ALS_GLOBAL_DIR") and not os.environ.get("SDS_GLOBAL_DIR"):
-        cwd = os.path.abspath(os.getcwd())
-        candidates.append(cwd)
-        parent_cwd = os.path.dirname(cwd)
-        if os.path.isdir(parent_cwd) and parent_cwd != cwd:
-            try:
-                for entry in os.listdir(parent_cwd):
-                    cand = os.path.join(parent_cwd, entry)
-                    if os.path.isdir(cand):
-                        candidates.append(cand)
-            except Exception:
-                pass
+        candidates.append(os.path.abspath(os.getcwd()))
 
-    changed = False
     for cand_path in candidates:
         cand_path = os.path.abspath(cand_path)
-        if cand_path in unregistered:
+        cand_norm = _norm_path(cand_path)
+        if cand_norm in unregistered:
             continue
         m_path, _sdir = find_manifest_in_project(cand_path)
         if not m_path:
             continue
 
-        if cand_path not in seen_paths:
+        if cand_norm not in seen_paths:
             m = {}
             try:
                 with open(m_path, "r", encoding="utf-8") as f:
@@ -155,7 +176,7 @@ def discover_disk_projects(reg):
                 "lastActive": now_iso,
             }
             projects.append(new_p)
-            seen_paths[cand_path] = new_p
+            seen_paths[cand_norm] = new_p
             changed = True
 
     reg["projects"] = projects
@@ -613,7 +634,7 @@ def cmd_dashboard(args):
     if getattr(args, "port", None):
         cmd.extend(["--port", str(args.port)])
     if getattr(args, "project", None):
-        cmd.extend(["--project", args.project])
+        cmd.extend(["--project-id", args.project])
     if getattr(args, "instance_dir", None):
         cmd.extend(["--instance-dir", args.instance_dir])
     if getattr(args, "no_browser", False):
@@ -665,7 +686,7 @@ def main():
     p_roll.add_argument("--instance-dir", help="Target .learning-studio directory")
 
     p_dash = subparsers.add_parser("dashboard", aliases=["serve", "tracker"], help="Launch localhost curriculum workbench")
-    p_dash.add_argument("--port", type=int, default=8420, help="HTTP port (default 8420)")
+    p_dash.add_argument("--port", type=int, default=None, help="Preferred HTTP port (default 8420; the next free port is used if it is taken)")
     p_dash.add_argument("--project", help="Target project ID")
     p_dash.add_argument("--instance-dir", help="Target .learning-studio directory")
     p_dash.add_argument("--no-browser", action="store_true", help="Do not open browser automatically")

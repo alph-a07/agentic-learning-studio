@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Frontend Engineering curriculum · Agentic Learning Studio</title>
+<meta name="description" content="Frontend Engineering: 131 topics in 8 stages. Browser and framework internals beneath your components: rendering, reactivity, data, performance, accessibility, shipping."/>
+<link rel="canonical" href="https://alph-a07.github.io/agentic-learning-studio/courses/frontend-engineering.html"/>
+<meta name="robots" content="index, follow"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Frontend Engineering curriculum · Agentic Learning Studio"/>
+<meta property="og:description" content="Frontend Engineering: 131 topics in 8 stages. Browser and framework internals beneath your components: rendering, reactivity, data, performance, accessibility, shipping."/>
+<meta property="og:url" content="https://alph-a07.github.io/agentic-learning-studio/courses/frontend-engineering.html"/>
+<meta property="og:image" content="https://alph-a07.github.io/agentic-learning-studio/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="theme-color" content="#f6f2ea"/>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"/>
+<link rel="alternate icon" href="../favicon.ico" type="image/x-icon"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../styles.css"/>
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search).get('theme');
+    var stored = localStorage.getItem('theme');
+    var dark = p ? p === 'dark' : stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', dark);
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#syllabus">Skip to the curriculum</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Agentic Learning Studio home">
+      <img src="../assets/logo.svg" alt="" width="32" height="32"/>
+      <span>Agentic Learning Studio</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html#how-it-works">How it works</a>
+      <a href="../index.html#features">Features</a>
+      <a href="../courses.html">Courses</a>
+      <a href="../index.html#install">Install</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <button class="icon-btn" type="button" onclick="toggleDarkMode()" aria-label="Switch light or dark theme" title="Theme (contrast)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" onclick="toggleMenu(this)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" data-open="false" onclick="closeMenu()">
+    <a href="../index.html#how-it-works">How it works</a>
+    <a href="../index.html#features">Features</a>
+    <a href="../courses.html">Courses</a>
+    <a href="../index.html#install">Install</a>
+    <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="page-head course-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../courses.html">Courses</a><span aria-hidden="true">/</span><a href="../courses.html?category=software-engineering">Software engineering</a></nav>
+      <h1>Frontend Engineering</h1>
+      <p class="meta course-meta"><span><b>131</b> topics</span><span>~66 h</span><span>Intermediate</span><span>8 stages</span></p>
+      <p class="lead">Browser and framework internals beneath your components: rendering, reactivity, data, performance, accessibility, shipping.</p>
+      <div class="cmd course-cmd"><code>als init --starter frontend-engineering</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start Frontend Engineering">Copy</button></div>
+      <p class="course-note">Run it in an empty folder, then open your coding agent there and type <code>/als-teach</code>. You can reorder, drop or add topics before you start.</p>
+    </div>
+  </section>
+
+  <section class="course-overview">
+    <div class="wrap overview-grid">
+          <div class="overview-block"><h2>Who it is for</h2><p>Web developers who build UIs with a framework and want to master the browser, the framework internals and production practice</p></div>
+          <div class="overview-block"><h2>By the end you can</h2><ul><li>Trace how a byte, a DOM change or a style change flows through network, style, layout, paint and composite, and predict its cost</li><li>Predict execution order across tasks, microtasks, rendering and concurrent framework updates, and keep the main thread responsive</li><li>Explain how virtual-DOM, signal and compiler-based frameworks decide what to re-render, and design reusable, accessible components</li><li>Choose rendering, caching, routing and offline strategies, and diagnose hydration, caching and version-skew bugs</li><li>Diagnose LCP, CLS and INP regressions from attributed field data and enforce performance budgets in CI</li><li>Ship secure, internationalised, tested interfaces and operate them in production with monitoring and feature flags</li></ul></div>
+          <div class="overview-block"><h2>Before you start</h2><ul><li>Working knowledge of HTML, CSS and JavaScript</li><li>Has built at least one app with a component framework such as React, Vue or Svelte</li><li>Basic HTTP: requests, responses, status codes and headers</li></ul></div>
+    </div>
+  </section>
+
+  <section class="syllabus" id="syllabus">
+    <div class="wrap syllabus-grid">
+      <aside class="stage-nav" aria-label="Stages">
+        <h2>Stages</h2>
+        <ol>
+            <li><a href="#stage-1">From Bytes to Pixels<span>16</span></a></li>
+            <li><a href="#stage-2">The DOM, JavaScript and Browser APIs<span>18</span></a></li>
+            <li><a href="#stage-3">CSS for Real Interfaces<span>16</span></a></li>
+            <li><a href="#stage-4">Components and Reactivity<span>13</span></a></li>
+            <li><a href="#stage-5">State, Data and Routing<span>15</span></a></li>
+            <li><a href="#stage-6">Rendering Strategies and Web Performance<span>19</span></a></li>
+            <li><a href="#stage-7">Accessibility, Internationalisation and Design Systems<span>14</span></a></li>
+            <li><a href="#stage-8">Security, Testing and Shipping to Production<span>20</span></a></li>
+        </ol>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="toggleTopicDetails(this)" aria-pressed="false">Show what each topic covers</button>
+      </aside>
+      <div class="stages">
+        <section class="stage" id="stage-1" aria-labelledby="stage-1-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 1 · 16 topics</span>
+            <h2 id="stage-1-title">From Bytes to Pixels</h2>
+            <p>Starts where every frontend problem eventually lands: how bytes reach the browser, and how it parses, styles, lays out, paints and composites a page while one main thread schedules all of it.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">1.1</span>Getting Bytes to the Browser<small>3 topics</small></h3>
+              <p class="module-desc">Counts the round trips and bytes behind a page load: DNS, TCP and TLS setup, what HTTP/2 and HTTP/3 changed, and how compression shrinks the wire size but not the parse cost.</p>
+              <ol class="topics">
+                <li><details><summary><span>From URL to First Byte: DNS, TCP, TLS and TTFB</span><small>30 min</small></summary><p>The round trips a cold navigation pays before any HTML arrives: DNS lookup, the TCP handshake, the TLS 1.3 handshake (one round trip, zero with resumption), the request and server think time, and how the Navigation Timing API exposes each phase so TTFB can be decomposed rather than guessed.</p></details></li>
+                <li><details><summary><span>HTTP/2, HTTP/3 and What They Change for Frontends</span><small>35 min</small></summary><p>How HTTP/2 multiplexes many requests over one TCP connection with header compression, why that made domain sharding and sprite sheets counterproductive, how TCP head-of-line blocking still stalls every stream on packet loss, and how HTTP/3 over QUIC gives each stream independent loss recovery and faster handshakes.</p></details></li>
+                <li><details><summary><span>Compression, Minification and Transfer Size</span><small>25 min</small></summary><p>The difference between transferred bytes, decoded bytes and parsed code; how gzip and Brotli exploit repetition, why high Brotli levels suit static assets compressed at build time but not per-request responses, how Accept-Encoding and Content-Encoding negotiate it, and what minifiers remove that compression cannot.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.2</span>Parsing, the Cascade and the Critical Path<small>5 topics</small></h3>
+              <p class="module-desc">Follows HTML and CSS from the network into the DOM, the CSSOM and computed styles, shows which resources block the first paint, and how hints and style invalidation change the cost.</p>
+              <ol class="topics">
+                <li><details><summary><span>The Rendering Pipeline: Parse, Style, Layout, Paint, Composite</span><small>35 min</small></summary><p>The stages a browser runs to turn HTML and CSS into pixels: DOM and CSSOM construction, style resolution into a layout tree, layout geometry, paint into display lists, and compositing of layers on the GPU, and why a change that re-enters the pipeline at an earlier stage costs more than one that re-enters later.</p></details></li>
+                <li><details><summary><span>HTML Parsing, Render-Blocking CSS and Script Loading</span><small>35 min</small></summary><p>Why a classic &lt;script&gt; blocks the HTML parser, why CSS blocks rendering and also blocks later script execution, how the preload scanner fetches ahead of the parser, and when async, defer, type=module or preload shorten the path to first paint.</p></details></li>
+                <li><details><summary><span>Resource Hints and Fetch Priority</span><small>30 min</small></summary><p>What dns-prefetch, preconnect, preload and modulepreload each warm up, how the browser assigns request priorities by resource type and position, how fetchpriority=&#x27;high&#x27; on the LCP image or &#x27;low&#x27; on below-the-fold carousel slides changes that order, and why over-preloading steals bandwidth from critical resources.</p></details></li>
+                <li><details><summary><span>The Cascade, Specificity and Style Resolution</span><small>30 min</small></summary><p>How the browser picks each element&#x27;s value: origin and importance, cascade layers, specificity compared as an (id, class, type) triple, then source order, followed by inheritance and computed-value resolution, and why :where() and @layer exist to stop specificity escalation.</p></details></li>
+                <li><details><summary><span>Selector Matching and Style Recalculation Cost</span><small>30 min</small></summary><p>How engines match selectors right to left against each element, how a class change invalidates styles for the element, its descendants or its siblings depending on which selectors mention that class, and why large DOMs and broad invalidations such as toggling a class on body turn Recalculate Style into a long task.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.3</span>Layout, Paint and the Frame<small>4 topics</small></h3>
+              <p class="module-desc">Explains what makes geometry and painting expensive, how to keep animation on the compositor, how containment lets the engine skip work, and how much fits in one display refresh.</p>
+              <ol class="topics">
+                <li><details><summary><span>Layout, Reflow and Forced Synchronous Layout</span><small>35 min</small></summary><p>When the browser must recompute geometry, why reading offsetHeight or getBoundingClientRect after a style write forces layout immediately instead of once per frame, and how batching all reads before all writes turns n layouts per frame into one.</p></details></li>
+                <li><details><summary><span>Paint, Layers and Compositor-Only Animation</span><small>35 min</small></summary><p>Why animating transform and opacity can run on the compositor thread without layout or paint, what promotes an element to its own layer (will-change, 3D transforms, video, canvas), and the GPU memory cost of layer explosion on phones.</p></details></li>
+                <li><details><summary><span>The Frame Budget and requestAnimationFrame</span><small>25 min</small></summary><p>What fits in a 16.7 ms frame at 60 Hz (8.3 ms at 120 Hz) once the browser&#x27;s own style, layout and paint work is subtracted, where requestAnimationFrame callbacks run in the frame lifecycle, and why setTimeout-driven animation drifts and drops frames.</p></details></li>
+                <li><details><summary><span>CSS Containment and content-visibility</span><small>25 min</small></summary><p>How contain: layout, paint, size and style promise the engine that a subtree&#x27;s effects stay inside its box, letting it skip work outside it, and how content-visibility: auto skips style, layout and paint for off-screen sections while contain-intrinsic-size reserves their space so the scrollbar stays stable.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.4</span>The Event Loop and the Main Thread<small>4 topics</small></h3>
+              <p class="module-desc">Models the single main thread as tasks, microtasks and rendering steps, then shows how to break up long work or move it to another thread.</p>
+              <ol class="topics">
+                <li><details><summary><span>The Event Loop and Task Queues</span><small>30 min</small></summary><p>The HTML event loop model: one main thread takes a task (script, timer, input event, message), runs it to completion, drains the microtask queue, then may render, and why run-to-completion means one slow handler delays every click, timer and frame queued behind it.</p></details></li>
+                <li><details><summary><span>Microtasks, Promises and Starvation</span><small>30 min</small></summary><p>Why promise reactions, queueMicrotask and MutationObserver callbacks run at a microtask checkpoint after every task and before rendering, how await splits an async function into microtasks, and how microtasks that keep scheduling microtasks starve rendering.</p></details></li>
+                <li><details><summary><span>Long Tasks and Yielding to the Main Thread</span><small>30 min</small></summary><p>Why any task over 50 ms counts as a long task, how chunking work and yielding with setTimeout, scheduler.postTask or scheduler.yield lets input and rendering interleave, and the trade-off between total throughput and responsiveness.</p></details></li>
+                <li><details><summary><span>Web Workers and Off-Main-Thread Work</span><small>30 min</small></summary><p>What a dedicated worker can and cannot do (no DOM access, its own event loop), the cost of postMessage structured cloning versus transferring an ArrayBuffer, and when moving work off the main thread pays back its messaging overhead.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-2" aria-labelledby="stage-2-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 2 · 18 topics</span>
+            <h2 id="stage-2-title">The DOM, JavaScript and Browser APIs</h2>
+            <p>Covers the DOM, the JavaScript semantics and the platform APIs that frameworks wrap but never remove: input events, observers, storage, real-time channels, streams and service workers.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">2.1</span>The DOM and Input Events<small>5 topics</small></h3>
+              <p class="module-desc">Treats the DOM as a live tree with real mutation costs, follows events through capture and bubble, handles pointer and keyboard input, and replaces polling with observers.</p>
+              <ol class="topics">
+                <li><details><summary><span>The DOM, Live Collections and Mutation Cost</span><small>25 min</small></summary><p>The DOM as a mutable tree of nodes exposed to JavaScript, the difference between live HTMLCollections and static NodeLists, why many single insertions cost more than one DocumentFragment insertion, and which DOM reads are cheap and which flush layout.</p></details></li>
+                <li><details><summary><span>Event Dispatch: Capture, Bubble and Delegation</span><small>30 min</small></summary><p>How an event travels from the window down to its target in the capture phase and back up in the bubble phase, the difference between stopPropagation and preventDefault, why focus and mouseenter do not bubble, and how one delegated listener on a parent replaces thousands of per-item listeners.</p></details></li>
+                <li><details><summary><span>Pointer, Touch and Keyboard Input Events</span><small>30 min</small></summary><p>How Pointer Events unify mouse, pen and touch with pointerId and pointer capture, why touch and wheel listeners block scrolling unless marked passive, how touch-action tells the browser which gestures it should handle itself, and how keyboard events differ: key versus code, auto-repeat and IME composition.</p></details></li>
+                <li><details><summary><span>IntersectionObserver, ResizeObserver and MutationObserver</span><small>25 min</small></summary><p>Why polling getBoundingClientRect on scroll forces layout every frame, how IntersectionObserver reports visibility changes asynchronously with rootMargin and thresholds, how ResizeObserver reports element size changes after layout, and what MutationObserver records about DOM changes and when its callbacks run.</p></details></li>
+                <li><details><summary><span>Detached DOM, Listeners and Memory Leaks in SPAs</span><small>35 min</small></summary><p>Why single-page apps leak memory where multi-page sites never did: window listeners that capture component state, timers and subscriptions never cleaned up, and detached DOM subtrees kept alive by a single JavaScript reference, and how heap snapshots reveal them.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.2</span>JavaScript Semantics Frameworks Depend On<small>6 topics</small></h3>
+              <p class="module-desc">Revisits the language features that UI bugs are made of: stale closures, this binding, the module graph, async errors and cancellation, reachability for the garbage collector, and typed UI state.</p>
+              <ol class="topics">
+                <li><details><summary><span>Scope, Closures and Stale Closures</span><small>30 min</small></summary><p>How functions capture variables from their lexical environment by reference, why var in a loop shares one binding while let creates one per iteration, and how a callback created during one render keeps seeing that render&#x27;s values later.</p></details></li>
+                <li><details><summary><span>Prototypes, this Binding and Classes</span><small>30 min</small></summary><p>How property lookup walks the [[Prototype]] chain, why class syntax is sugar over constructor functions and prototypes, how the call site sets this (method call, plain call, new, bind, arrow functions), and how merging untrusted objects can pollute Object.prototype.</p></details></li>
+                <li><details><summary><span>ES Modules: Static Imports, Live Bindings and Cycles</span><small>30 min</small></summary><p>Why ES module imports are static and hoisted, which lets tools build the module graph and tree-shake it, how imports are live read-only bindings rather than copies, how circular imports can hit the temporal dead zone, and how ESM differs from CommonJS require().</p></details></li>
+                <li><details><summary><span>Async Error Handling and Cancellation with AbortController</span><small>30 min</small></summary><p>How rejections propagate through await and promise chains, the differences between Promise.all, allSettled, any and race, why an unhandled rejection is reported but never caught, and how one AbortSignal cancels fetches, timers and listeners together, including AbortSignal.timeout and AbortSignal.any.</p></details></li>
+                <li><details><summary><span>Garbage Collection, Reachability and Weak References</span><small>30 min</small></summary><p>How a tracing collector frees objects unreachable from roots, why V8&#x27;s generational design makes short-lived allocations cheap but large long-lived caches costly, how WeakMap and WeakSet attach data to objects without keeping them alive, and why WeakRef and FinalizationRegistry give no timing guarantees.</p></details></li>
+                <li><details><summary><span>TypeScript for UI Code: Unions, Narrowing and Generic Components</span><small>35 min</small></summary><p>How discriminated unions model UI states (idle, loading, success with data, error with message) so impossible combinations fail to compile, how control-flow narrowing and exhaustive switches with never catch unhandled states, and how generic components keep item and callback types linked.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.3</span>Storage and Communication APIs<small>4 topics</small></h3>
+              <p class="module-desc">Chooses where client data is kept and how a page talks to servers and other contexts: cookies to IndexedDB, WebSockets and server-sent events, postMessage, and streamed responses.</p>
+              <ol class="topics">
+                <li><details><summary><span>Client-Side Storage: Cookies, Web Storage, IndexedDB and Quotas</span><small>30 min</small></summary><p>What each store is for: cookies sent with every request, synchronous string-only localStorage and per-tab sessionStorage, asynchronous transactional IndexedDB for structured data, and the Cache API for responses, plus per-origin quotas, eviction under storage pressure and navigator.storage.persist().</p></details></li>
+                <li><details><summary><span>Real-Time Updates: WebSockets, Server-Sent Events and Polling</span><small>35 min</small></summary><p>How long polling, server-sent events and WebSockets differ in direction, framing, proxy behaviour and reconnection, why SSE&#x27;s automatic reconnect with Last-Event-ID suits one-way feeds, why WebSocket clients need heartbeats and exponential backoff with jitter, and how to merge pushed updates into a client cache.</p></details></li>
+                <li><details><summary><span>postMessage, BroadcastChannel and Cross-Context Communication</span><small>25 min</small></summary><p>How windows, iframes, workers and tabs exchange data via postMessage with structured cloning, why the receiver must check event.origin and the sender must name a target origin, how BroadcastChannel keeps same-origin tabs in sync, and how MessageChannel ports give two contexts a private line.</p></details></li>
+                <li><details><summary><span>The Streams API and Incremental Responses</span><small>30 min</small></summary><p>How fetch exposes response.body as a ReadableStream of byte chunks, how TextDecoderStream and TransformStream process data as it arrives, how backpressure stops a slow consumer from buffering everything, and why rendering partial results early beats awaiting response.json().</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.4</span>Service Workers and Offline Apps<small>3 topics</small></h3>
+              <p class="module-desc">Puts a programmable proxy between the page and the network: the service worker lifecycle and updates, per-resource caching strategies, and syncing data written while offline.</p>
+              <ol class="topics">
+                <li><details><summary><span>Service Worker Registration, Lifecycle and Updates</span><small>35 min</small></summary><p>How a service worker is registered for a scope, installs, waits while old clients are open, activates and starts intercepting fetches, why a new version stays waiting until every tab using the old one closes, and the trade-offs of skipWaiting and clients.claim when old pages meet new code.</p></details></li>
+                <li><details><summary><span>Service Worker Caching Strategies</span><small>35 min</small></summary><p>How a fetch handler implements cache-first for hashed assets, network-first with a timeout for HTML, stale-while-revalidate for avatars and API reads, and network-only for mutations, plus precaching the app shell at install, versioned cache names and deleting old caches on activate.</p></details></li>
+                <li><details><summary><span>Offline-First Data: Outboxes, Background Sync and Conflicts</span><small>40 min</small></summary><p>How an offline-capable app writes changes to IndexedDB first and queues them in an outbox, replays them when connectivity returns (Background Sync where supported, online events elsewhere), uses idempotency keys so retries do not duplicate, and resolves conflicts with last-write-wins, merge rules or CRDTs.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-3" aria-labelledby="stage-3-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 3 · 16 topics</span>
+            <h2 id="stage-3-title">CSS for Real Interfaces</h2>
+            <p>Works through layout algorithms, responsive and international design, styling architecture and motion, so interfaces adapt to any container, language or preference by rule rather than by nudging.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">3.1</span>CSS Layout Models<small>6 topics</small></h3>
+              <p class="module-desc">Works through the layout algorithms themselves, from block flow and margin collapse to flexbox, grid, intrinsic sizes, stacking and positioning, so layouts can be predicted rather than nudged.</p>
+              <ol class="topics">
+                <li><details><summary><span>The Box Model, Formatting Contexts and Margin Collapse</span><small>25 min</small></summary><p>How content-box and border-box change size arithmetic, how block and inline formatting contexts lay out flow content, when adjacent vertical margins collapse, and how a new block formatting context (display: flow-root, overflow other than visible, flex items) contains floats and stops collapse.</p></details></li>
+                <li><details><summary><span>Flexbox: flex-basis, Grow, Shrink and min-width: auto</span><small>35 min</small></summary><p>How the flex algorithm sizes items on the main axis: start from flex-basis, distribute positive free space by flex-grow or overflow by flex-shrink weighted by basis, and why the automatic minimum size (min-width: auto) stops items shrinking below their content.</p></details></li>
+                <li><details><summary><span>CSS Grid: Tracks, fr Units and Placement</span><small>30 min</small></summary><p>How grid defines row and column tracks from the container, how fr shares leftover space after fixed and content-sized tracks, why 1fr means minmax(auto, 1fr) and can overflow, and how auto-fill and auto-fit with minmax() build responsive galleries without media queries.</p></details></li>
+                <li><details><summary><span>Intrinsic Sizing, min-content, max-content and Subgrid</span><small>30 min</small></summary><p>How min-content, max-content and fit-content sizes are computed from content, how width: auto resolves differently for blocks, flex items and grid items, and how subgrid lets nested items align to the parent grid&#x27;s tracks so card titles and footers line up across a row.</p></details></li>
+                <li><details><summary><span>Stacking Contexts and Why z-index: 9999 Fails</span><small>30 min</small></summary><p>How painting order is decided within a stacking context, which properties create a new one (positioned with z-index, opacity below 1, transform, filter, isolation: isolate, will-change), and why a descendant&#x27;s z-index can never escape its ancestor&#x27;s context.</p></details></li>
+                <li><details><summary><span>Positioning, Containing Blocks and position: sticky</span><small>30 min</small></summary><p>How static, relative, absolute, fixed and sticky positioning choose their containing block, why a transform or filter on an ancestor traps position: fixed inside it, and why sticky stops working when an ancestor scrolls or clips with overflow or the parent is no taller than the sticky element.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.2</span>Responsive and International Layout<small>4 topics</small></h3>
+              <p class="module-desc">Adapts layouts to viewports, containers, input types, user preferences and writing directions using relative units, media and container queries, and logical properties.</p>
+              <ol class="topics">
+                <li><details><summary><span>The Viewport, Relative Units and Fluid Sizing</span><small>30 min</small></summary><p>What the meta viewport tag changes on mobile, how CSS pixels relate to device pixels, when to use rem, em, %, ch and viewport units, why 100vh overflows behind mobile browser toolbars and how svh, lvh and dvh fix it, and how clamp() builds fluid type that still respects the user&#x27;s font-size setting.</p></details></li>
+                <li><details><summary><span>Media Queries, Breakpoints and User Preference Queries</span><small>25 min</small></summary><p>How to choose breakpoints where the content breaks rather than at device widths, why mobile-first min-width queries compose better, what the interaction media features (hover, pointer: coarse) describe, and how user preference queries work: prefers-reduced-motion, prefers-color-scheme, prefers-contrast and forced-colors.</p></details></li>
+                <li><details><summary><span>Container Queries and Component-Level Responsiveness</span><small>30 min</small></summary><p>Why a component in a sidebar and the same component in a main column need different layouts at the same viewport width, how container-type: inline-size establishes a query container, how @container rules and cqi units respond to it, and the size containment it imposes on that container.</p></details></li>
+                <li><details><summary><span>Logical Properties, Writing Modes and Right-to-Left Layout</span><small>25 min</small></summary><p>How writing-mode and direction define inline and block axes, how logical properties (margin-inline-start, padding-block, inset-inline-end) follow those axes so one stylesheet serves left-to-right and right-to-left languages, and which icons and animations must mirror in RTL and which must not.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.3</span>Styling Architecture and Theming<small>3 topics</small></h3>
+              <p class="module-desc">Keeps styles maintainable as a codebase grows: runtime theming with custom properties, the trade-offs between scoping approaches, and modern selectors that remove JavaScript workarounds.</p>
+              <ol class="topics">
+                <li><details><summary><span>CSS Custom Properties and Theming</span><small>30 min</small></summary><p>How custom properties inherit and resolve at computed-value time rather than at build time like Sass variables, how var() fallbacks and invalid-at-computed-value-time behave, how @property registers typed properties that can animate, and how to build light and dark themes with color-scheme and light-dark().</p></details></li>
+                <li><details><summary><span>Scoping CSS: BEM, CSS Modules, CSS-in-JS and Utility Classes</span><small>35 min</small></summary><p>The global-namespace problem every CSS architecture solves, and how naming conventions (BEM), build-time scoping (CSS Modules), runtime CSS-in-JS, zero-runtime extraction and utility-first classes trade isolation, runtime cost, server-rendering support and design consistency.</p></details></li>
+                <li><details><summary><span>Modern Selectors: :has(), :is() and Native CSS Nesting</span><small>25 min</small></summary><p>How :has() styles an element based on its descendants or following siblings (the long-missing parent selector), how :is() takes the specificity of its most specific argument while :where() contributes zero, and how native nesting with &amp; differs from Sass nesting.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.4</span>Motion and Transitions<small>3 topics</small></h3>
+              <p class="module-desc">Builds motion that stays smooth and respectful: CSS transitions and easing, animating layout changes with FLIP, and morphing between views with the View Transitions API.</p>
+              <ol class="topics">
+                <li><details><summary><span>CSS Transitions, Keyframe Animations and Easing</span><small>30 min</small></summary><p>How transitions interpolate a property between two states while keyframe animations run their own timeline, how cubic-bezier and steps() easings shape motion, why transitioning to and from height: auto or display: none historically failed, and how interpolate-size and @starting-style now address it.</p></details></li>
+                <li><details><summary><span>FLIP and the Web Animations API</span><small>30 min</small></summary><p>How the FLIP technique (First, Last, Invert, Play) animates layout changes by measuring positions before and after, applying an inverting transform and animating it away, and how the Web Animations API&#x27;s element.animate() gives programmatic control: playback, cancellation, finished promises and composite modes.</p></details></li>
+                <li><details><summary><span>The View Transitions API</span><small>30 min</small></summary><p>How document.startViewTransition snapshots the old view, lets the DOM update, then cross-fades or morphs between snapshots using ::view-transition pseudo-elements, how view-transition-name pairs shared elements across states, and how cross-document view transitions work for multi-page apps.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-4" aria-labelledby="stage-4-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 4 · 13 topics</span>
+            <h2 id="stage-4-title">Components and Reactivity</h2>
+            <p>Opens up the framework layer: how reconciliation, signals and compilers decide what to update, how components are composed and reused, and how concurrent rendering keeps slow updates interruptible.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">4.1</span>Reactivity and Reconciliation<small>5 topics</small></h3>
+              <p class="module-desc">Compares the virtual-DOM diff, fine-grained signals and compile-time approaches, explains what triggers re-renders, and puts effects back in their narrow role of syncing with the outside world.</p>
+              <ol class="topics">
+                <li><details><summary><span>Virtual DOM Reconciliation and Keys</span><small>35 min</small></summary><p>How a virtual-DOM framework renders a new element tree, diffs it against the previous one with O(n) heuristics (a different element type means replace; keys match children across reorders), commits the minimal DOM mutations, and why index keys misassign state when a list reorders.</p></details></li>
+                <li><details><summary><span>Re-render Triggers, Memoization and Referential Equality</span><small>35 min</small></summary><p>What makes a component re-render (its own state change, a parent re-render, a context change), why props compared with Object.is let inline objects and arrow functions defeat React.memo, and when useMemo and useCallback help versus only add cost.</p></details></li>
+                <li><details><summary><span>Signals and Fine-Grained Reactivity</span><small>35 min</small></summary><p>How signals record which computations read which values at runtime so a write re-runs only dependent effects and DOM bindings instead of a whole component, how computed values are cached lazily, and the glitch problem that push-pull propagation solves.</p></details></li>
+                <li><details><summary><span>Effects, Cleanup and Synchronising with External Systems</span><small>30 min</small></summary><p>What effects are for (synchronising with something outside the framework: subscriptions, timers, imperative widgets), why each effect needs a cleanup that undoes its setup, and why deriving state or handling events inside effects causes extra renders and race conditions.</p></details></li>
+                <li><details><summary><span>Compiler-Driven Frameworks: Svelte, Vue&#x27;s Compiler and React Compiler</span><small>30 min</small></summary><p>How a compiler moves work from runtime to build time: Svelte compiles components into direct DOM updates, Vue&#x27;s template compiler hoists static nodes and marks dynamic ones with patch flags, and React Compiler inserts memoisation automatically, plus the rules each one assumes your code follows.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.2</span>Component Design<small>4 topics</small></h3>
+              <p class="module-desc">Designs components other people can use: composition through children and slots, controlled and uncontrolled inputs, reusable hooks and composables, and framework-neutral custom elements.</p>
+              <ol class="topics">
+                <li><details><summary><span>Component Composition: Children, Slots and Compound Components</span><small>30 min</small></summary><p>Why composing components through children, slots and render props beats ever-growing boolean props, how compound components share implicit state through context (Tabs with Tab and Panel), and how composition avoids prop drilling without reaching for a global store.</p></details></li>
+                <li><details><summary><span>Controlled and Uncontrolled Components</span><small>25 min</small></summary><p>The difference between inputs whose value lives in framework state and re-renders on every keystroke and inputs whose value lives in the DOM and is read on submit or through refs, the bugs caused by switching between the two, and how to support both with value, defaultValue and onChange.</p></details></li>
+                <li><details><summary><span>Reusing Logic: Custom Hooks, Composables and Their Rules</span><small>30 min</small></summary><p>How custom hooks in React and composables in Vue package stateful logic for reuse, why React hooks must run unconditionally and in the same order every render (state is stored by call position), and how to design a hook&#x27;s inputs and return value so callers do not trigger re-render loops.</p></details></li>
+                <li><details><summary><span>Web Components: Custom Elements, Shadow DOM and Slots</span><small>35 min</small></summary><p>How custom elements register lifecycle callbacks with the browser, how shadow DOM encapsulates markup and styles, how slots project light-DOM children, how ::part and custom properties cross the boundary for theming, and the friction points: server rendering, form participation and framework interop.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.3</span>Concurrent Rendering and Async UI<small>4 topics</small></h3>
+              <p class="module-desc">Explains render and commit phases, how transitions keep input responsive during heavy updates, and how Suspense and error boundaries declare loading and failure states by region.</p>
+              <ol class="topics">
+                <li><details><summary><span>Render and Commit Phases, Fibers and Interruptible Rendering</span><small>35 min</small></summary><p>How React splits an update into a pure render phase that computes the new tree and can be paused, restarted or discarded, and a synchronous commit phase that mutates the DOM and runs layout effects, and how the fiber tree and priority lanes let urgent updates interrupt slow ones.</p></details></li>
+                <li><details><summary><span>Transitions and Deferred Values</span><small>30 min</small></summary><p>How startTransition and useTransition mark an update as non-urgent so typing stays responsive while an expensive list re-renders in the background, how useDeferredValue lets a slow child lag behind fast input, and why neither makes slow code faster, only interruptible.</p></details></li>
+                <li><details><summary><span>Suspense Boundaries and Loading States on the Client</span><small>30 min</small></summary><p>How a Suspense boundary shows a fallback while lazily loaded code or suspending data below it is pending, how boundary placement decides whether a whole page or one panel shows a spinner, why visible content is not replaced by a fallback during a transition, and how nested boundaries reveal in order.</p></details></li>
+                <li><details><summary><span>Error Boundaries and Designing for Failure</span><small>25 min</small></summary><p>How error boundaries catch exceptions thrown while rendering their subtree and show fallback UI, what they do not catch (event handlers, async callbacks, server errors), where to place them so one broken widget does not blank the page, and how to offer retry and reset.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-5" aria-labelledby="stage-5-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 5 · 15 topics</span>
+            <h2 id="stage-5-title">State, Data and Routing</h2>
+            <p>Decides where each piece of state lives, how server data is fetched, cached and kept fresh, and how the URL, nested routes and the back button drive navigation.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">5.1</span>State Management<small>5 topics</small></h3>
+              <p class="module-desc">Decides where each piece of state belongs, from local component state to global stores, separates server data from UI state, and models flows and forms as explicit states.</p>
+              <ol class="topics">
+                <li><details><summary><span>Where State Lives: Colocation and Lifting State</span><small>25 min</small></summary><p>The rule of keeping state as close as possible to where it is used, lifting it to the nearest common ancestor only when siblings must share it, and the cost of a single global store or context for everything: wider re-renders and harder reasoning.</p></details></li>
+                <li><details><summary><span>Server State vs Client State</span><small>30 min</small></summary><p>Why data owned by a server (product lists, profiles) is really a cache with staleness, ownership and invalidation concerns, unlike client-owned UI state (open panels, form drafts), and why keeping both in one store breeds manual loading flags and stale-data bugs.</p></details></li>
+                <li><details><summary><span>Global Stores: Reducers, Selectors and Tearing</span><small>30 min</small></summary><p>How a Flux-style store keeps state outside the component tree, why reducers must be pure and updates immutable so change detection is a reference check, how memoised selectors limit re-renders, and how useSyncExternalStore prevents tearing under concurrent rendering.</p></details></li>
+                <li><details><summary><span>Finite State Machines and Statecharts for UI</span><small>30 min</small></summary><p>How modelling a component as explicit states and events (idle, submitting, success, error) with allowed transitions removes impossible combinations of booleans, how statecharts add nesting, parallel states and guards, and when a reducer with a status field is already enough.</p></details></li>
+                <li><details><summary><span>Form State, Validation and Submission</span><small>35 min</small></summary><p>How form state splits into values, touched and dirty flags, validation errors and submission status, why the server must validate even when the client does, when to validate (on blur, on submit, then on change), and how a shared schema keeps client and server rules in step.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.2</span>Data Fetching and Caching<small>6 topics</small></h3>
+              <p class="module-desc">Follows server data through HTTP caches and client query caches, handles waterfalls, races and optimistic updates, then pages through long lists and normalises graph-shaped data.</p>
+              <ol class="topics">
+                <li><details><summary><span>HTTP Caching: Cache-Control, ETags and stale-while-revalidate</span><small>35 min</small></summary><p>How browsers and CDNs decide whether to reuse a response: max-age freshness, no-cache (store but revalidate) versus no-store, conditional requests with ETag and If-None-Match returning 304, immutable for content-hashed assets, and stale-while-revalidate for background refresh.</p></details></li>
+                <li><details><summary><span>Client Query Caches: Deduplication, Staleness and Invalidation</span><small>30 min</small></summary><p>How a query cache keys requests, deduplicates concurrent fetches for the same key, shows cached data while refetching once it is stale, garbage-collects unused entries, and why invalidating by key after a mutation beats hand-patching every list.</p></details></li>
+                <li><details><summary><span>Request Waterfalls and Race Conditions</span><small>30 min</small></summary><p>How fetching inside nested components creates sequential waterfalls where each request waits for its parent to render, how to hoist or parallelise fetches, and how out-of-order responses in search-as-you-type show stale results unless earlier requests are aborted or ignored.</p></details></li>
+                <li><details><summary><span>Optimistic Updates and Rollback</span><small>30 min</small></summary><p>Updating the UI before the server confirms a mutation, snapshotting the previous cache so a failure can roll it back, reconciling with the server&#x27;s response, and recognising when optimism is wrong: payments, irreversible actions and operations that often fail.</p></details></li>
+                <li><details><summary><span>Pagination, Infinite Scroll and Scroll Restoration</span><small>30 min</small></summary><p>Why offset pagination skips or repeats items when the list changes underneath it and cursor pagination does not, how infinite queries store and refetch pages, how to keep the footer reachable with an accessible &#x27;Load more&#x27; fallback, and how to restore scroll position when the user comes back.</p></details></li>
+                <li><details><summary><span>GraphQL Clients, Fragments and Normalised Caches</span><small>35 min</small></summary><p>How a normalised cache stores each entity once by type and id so an update to one record refreshes every query showing it, how fragment colocation lets each component declare the fields it needs, and the costs: cache configuration, list updates after mutations and guarding the server against expensive queries.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.3</span>Routing and Navigation<small>4 topics</small></h3>
+              <p class="module-desc">Treats navigation as a performance and correctness problem: the URL as state, nested layouts with parallel loaders, speculative prefetching, and instant Back through the bfcache.</p>
+              <ol class="topics">
+                <li><details><summary><span>The URL as State: Routing and Deep Linking</span><small>30 min</small></summary><p>How client-side routers use the History API (pushState, popstate) to change the URL without a reload, why filters, tabs and pagination belong in the URL so links and the back button work, and why the server must answer every route with the app or a rendered page.</p></details></li>
+                <li><details><summary><span>Nested Routes, Layouts and Route Loaders</span><small>30 min</small></summary><p>How nested route trees map URL segments to persistent layouts and child outlets, how route loaders start each segment&#x27;s data request in parallel before rendering, how actions handle form submissions and then revalidate loaders, and how pending navigation UI keeps the old page visible meanwhile.</p></details></li>
+                <li><details><summary><span>Prefetching, Prerendering and Speculation Rules</span><small>30 min</small></summary><p>How routers prefetch code and data on hover, viewport entry or intent, how the Speculation Rules API asks the browser to prefetch or fully prerender likely next pages at a chosen eagerness, the cost in wasted bytes and server load, and how analytics must treat prerendered pages.</p></details></li>
+                <li><details><summary><span>The Back/Forward Cache and Page Lifecycle Events</span><small>25 min</small></summary><p>How the back/forward cache keeps a whole page frozen in memory so Back is instant, what makes a page ineligible (unload handlers, some Cache-Control: no-store responses, open connections), and how pagehide, pageshow with persisted, visibilitychange and freeze replace unload.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-6" aria-labelledby="stage-6-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 6 · 19 topics</span>
+            <h2 id="stage-6-title">Rendering Strategies and Web Performance</h2>
+            <p>Moves from correctness to speed: where HTML is generated and cached, how hydration and streaming behave, how Core Web Vitals are measured and attributed in the field, and how to ship and run less JavaScript.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">6.1</span>Server Rendering, Hydration and Streaming<small>6 topics</small></h3>
+              <p class="module-desc">Compares client, server, static and edge rendering, then explains hydration, streaming with Suspense, islands and server components, and forms that work before JavaScript arrives.</p>
+              <ol class="topics">
+                <li><details><summary><span>CSR, SSR, SSG and ISR: Choosing Where HTML Is Made</span><small>30 min</small></summary><p>The trade-offs between rendering HTML in the browser, per request on a server, once at build time, or at build time with timed regeneration: time to first byte, time to visible content, freshness, personalisation, hosting cost and crawlability.</p></details></li>
+                <li><details><summary><span>Hydration and Hydration Mismatches</span><small>35 min</small></summary><p>How hydration attaches event handlers and state to server-rendered HTML by re-running components on the client, why the page is visible but inert until it finishes, and why output that differs between server and client (dates, locale, window checks) causes mismatches.</p></details></li>
+                <li><details><summary><span>Streaming HTML and Suspense Boundaries</span><small>35 min</small></summary><p>How a server flushes the page shell immediately and streams slower sections as their Suspense boundaries resolve, using inline scripts to slot them into place, and the edge cases: status code and headers are fixed once streaming starts, and boundary placement decides perceived speed.</p></details></li>
+                <li><details><summary><span>Islands, Partial Hydration and Server Components</span><small>35 min</small></summary><p>Why shipping and hydrating JavaScript for a whole page is wasteful when most of it is static, how islands architecture hydrates only interactive widgets, and how React Server Components render on the server, send serialised output and confine state and effects to &#x27;use client&#x27; modules.</p></details></li>
+                <li><details><summary><span>Edge Rendering and Caching HTML at the CDN</span><small>30 min</small></summary><p>How edge functions render or rewrite HTML in data centres near users, why that helps only when the data is near the edge too, how cache keys, Vary and s-maxage decide what a CDN may share between users, and how to keep personalised fragments out of a cached page.</p></details></li>
+                <li><details><summary><span>Progressive Enhancement, Forms and Server Mutations</span><small>30 min</small></summary><p>Why a server-rendered form with a real action and method works before JavaScript loads or when it fails, how frameworks enhance it into a fetch with pending state and revalidation, how server actions and route actions receive the post, and how to keep the no-JavaScript path working.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.2</span>Core Web Vitals and Performance Budgets<small>6 topics</small></h3>
+              <p class="module-desc">Breaks LCP, CLS and INP into diagnosable parts, separates lab measurements from field data, attributes slow field sessions to causes, and turns targets into budgets a build can enforce.</p>
+              <ol class="topics">
+                <li><details><summary><span>Largest Contentful Paint and Its Four Subparts</span><small>30 min</small></summary><p>What LCP measures (render time of the largest image or text block in the viewport), the 2.5 s &#x27;good&#x27; threshold at the 75th percentile of page loads, and how splitting it into TTFB, resource load delay, load duration and render delay shows which part to fix.</p></details></li>
+                <li><details><summary><span>Cumulative Layout Shift: Sources and Scoring</span><small>30 min</small></summary><p>How each unexpected layout shift is scored as impact fraction times distance fraction, how shifts are grouped into session windows with the worst window reported, why shifts within 500 ms of user input are excluded, and the usual culprits: unsized images, late ads, web fonts and injected banners.</p></details></li>
+                <li><details><summary><span>Interaction to Next Paint</span><small>35 min</small></summary><p>How INP measures the latency from a tap, click or key press to the next frame (input delay, processing time and presentation delay), reports close to the worst interaction of a visit against a 200 ms &#x27;good&#x27; threshold, and why it replaced First Input Delay in March 2024.</p></details></li>
+                <li><details><summary><span>Lab Data vs Field Data: Lighthouse, CrUX and RUM</span><small>25 min</small></summary><p>Why a synthetic Lighthouse run with simulated throttling on one emulated device answers a different question from field data (the Chrome UX Report or your own RUM) aggregated at the 75th percentile, and how to use lab tests to debug and field data to decide.</p></details></li>
+                <li><details><summary><span>Field Attribution: the web-vitals Library and Long Animation Frames</span><small>30 min</small></summary><p>How the web-vitals library&#x27;s attribution build reports which element was the LCP, which elements shifted and which interaction was slowest, how the Long Animation Frames API attributes slow frames to specific scripts, and how to sample, segment by device and route, and send beacons reliably.</p></details></li>
+                <li><details><summary><span>Performance Budgets and Enforcing Them in CI</span><small>30 min</small></summary><p>How to set budgets on quantities you control (JavaScript bytes, request count, lab LCP on a fixed profile) derived from a target device and network, why a kilobyte of JavaScript costs more than a kilobyte of image (parse, compile, execute), and how to fail builds that exceed them.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.3</span>Bundling and Shipping Less Code<small>4 topics</small></h3>
+              <p class="module-desc">Shows what bundlers actually do, why tree shaking fails, how to audit what dependencies cost, how to split code without waterfalls, and how images and fonts drive both LCP and CLS.</p>
+              <ol class="topics">
+                <li><details><summary><span>Bundlers, Tree Shaking and the sideEffects Flag</span><small>30 min</small></summary><p>What a bundler does (resolve the module graph, transform, concatenate, minify, hash), why tree shaking only works on static ESM exports, how the package.json sideEffects flag lets a bundler drop unused modules, and why barrel files and CommonJS defeat it.</p></details></li>
+                <li><details><summary><span>Bundle Analysis and the Cost of Dependencies</span><small>30 min</small></summary><p>How to read a bundle treemap or source-map explorer output, find duplicated packages and accidentally bundled server code, weigh a dependency&#x27;s bundle and parse cost before adding it, and replace heavy libraries with platform APIs such as Intl, structuredClone and native array methods.</p></details></li>
+                <li><details><summary><span>Code Splitting and Lazy Loading</span><small>30 min</small></summary><p>How dynamic import() creates split points that become separate chunks, splitting by route versus by component or interaction, prefetching likely next chunks, and the failure modes: waterfalls from nested lazy chunks and chunk-load errors after a deploy deletes old files.</p></details></li>
+                <li><details><summary><span>Images and Web Fonts</span><small>30 min</small></summary><p>How responsive images (srcset with width descriptors plus sizes) let the browser pick a file for the layout width and device pixel ratio, the savings from AVIF and WebP, why width and height attributes prevent shifts, and how font-display and fallback metric overrides trade invisible text against layout shift.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.4</span>Runtime Performance in Practice<small>3 topics</small></h3>
+              <p class="module-desc">Turns measurement into fixes for running pages: reading flame charts, keeping huge lists cheap with virtualisation, and designing loading states that feel fast.</p>
+              <ol class="topics">
+                <li><details><summary><span>Profiling with the DevTools Performance Panel</span><small>35 min</small></summary><p>How to record a trace with CPU and network throttling, read the main-thread flame chart (tasks, call stacks, self versus total time), find forced reflows and long tasks, correlate them with frames and interactions, and confirm a fix with a before-and-after recording.</p></details></li>
+                <li><details><summary><span>Virtualised Lists and Very Large DOMs</span><small>30 min</small></summary><p>How windowing renders only the rows near the viewport plus an overscan buffer inside a spacer of the full height, how it handles variable and unknown row heights by measuring, and what it costs: find-in-page, screen reader browsing, scroll anchoring and printing.</p></details></li>
+                <li><details><summary><span>Perceived Performance, Skeletons and Loading Thresholds</span><small>25 min</small></summary><p>How response-time thresholds (about 100 ms feels instant, 1 s keeps flow, 10 s loses attention) shape loading design, when to show nothing, a skeleton, a spinner or a progress bar, why a spinner that flashes for 150 ms feels slower, and how delayed and minimum-duration indicators prevent flicker.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-7" aria-labelledby="stage-7-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 7 · 14 topics</span>
+            <h2 id="stage-7-title">Accessibility, Internationalisation and Design Systems</h2>
+            <p>Builds interfaces that work for every user and scale across teams: accessible semantics, keyboard and announcements, locale-aware formatting and routing, and design systems with tokens and accessible primitives.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">7.1</span>Accessibility<small>7 topics</small></h3>
+              <p class="module-desc">Builds from the accessibility tree and native semantics to ARIA widgets, keyboard patterns, focus management, accessible forms and live announcements, and audits against WCAG.</p>
+              <ol class="topics">
+                <li><details><summary><span>Semantic HTML and the Accessibility Tree</span><small>30 min</small></summary><p>How the browser derives an accessibility tree of roles, names, states and relationships from the DOM, how screen readers and other assistive technologies consume it, and why native elements (button, a, label, headings, landmarks) bring keyboard support and semantics a styled div lacks.</p></details></li>
+                <li><details><summary><span>ARIA Roles, States and the First Rule of ARIA</span><small>35 min</small></summary><p>What ARIA can and cannot do (it changes semantics in the accessibility tree, never behaviour), the first rule of ARIA (use a native element when one exists), and how to build a custom widget such as tabs with correct roles, states and keyboard interaction from the ARIA Authoring Practices Guide.</p></details></li>
+                <li><details><summary><span>Keyboard Navigation, Tab Order and Roving tabindex</span><small>30 min</small></summary><p>How the sequential focus order follows the DOM, why positive tabindex values break it, how tabindex=&#x27;0&#x27; and &#x27;-1&#x27; differ, how composite widgets (menus, toolbars, grids) use roving tabindex or aria-activedescendant so Tab enters once and arrow keys move within, and why focus must stay visible.</p></details></li>
+                <li><details><summary><span>Focus Management, Modals and Route Changes</span><small>30 min</small></summary><p>Why client-side navigation leaves keyboard and screen-reader focus on a link that no longer exists, how to move focus to the new view or announce the change, and how modals must contain focus, make the background inert, close on Escape and return focus to the trigger.</p></details></li>
+                <li><details><summary><span>Accessible Forms: Labels, Instructions and Error Messages</span><small>30 min</small></summary><p>How visible labels, programmatic association (label for, aria-describedby), autocomplete tokens, required and invalid states and fieldset with legend reach assistive technology, and how to report validation errors with an error summary, focus movement and inline messages.</p></details></li>
+                <li><details><summary><span>Live Regions and Announcing Dynamic Changes</span><small>25 min</small></summary><p>How aria-live polite and assertive regions, and roles such as status and alert, ask screen readers to announce content changes without moving focus, why the region must exist before its content changes, and how to announce result counts, toasts and saved states without flooding users.</p></details></li>
+                <li><details><summary><span>Auditing Against WCAG: Automated and Manual Testing</span><small>35 min</small></summary><p>How WCAG 2.2 success criteria are organised (perceivable, operable, understandable, robust; levels A, AA, AAA), what automated tools such as axe-core can detect, why keyboard-only and screen-reader passes are still required, and how the 4.5:1 AA contrast ratio is computed.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.2</span>Internationalisation<small>3 topics</small></h3>
+              <p class="module-desc">Prepares an app for many languages and regions: Intl formatting for dates, numbers and currencies, plural-aware messages, and locale negotiation, routing and translation workflow.</p>
+              <ol class="topics">
+                <li><details><summary><span>Formatting Dates, Numbers and Currencies with Intl</span><small>30 min</small></summary><p>How Intl.DateTimeFormat, NumberFormat, RelativeTimeFormat and ListFormat apply locale conventions for order, separators, calendars and currency placement, why time zones must be explicit IANA names rather than offsets, and why storing UTC and formatting at display time avoids daylight-saving bugs.</p></details></li>
+                <li><details><summary><span>Plural Rules and ICU Message Formatting</span><small>25 min</small></summary><p>Why string concatenation and English singular-plural logic break in other languages, how CLDR plural categories (zero, one, two, few, many, other) differ per language, how ICU MessageFormat expresses plurals, selects and placeholders in one translatable string, and how Intl.PluralRules exposes the categories.</p></details></li>
+                <li><details><summary><span>Internationalisation Architecture: Locales, Routing and Translation Workflow</span><small>30 min</small></summary><p>How an app negotiates a locale from the URL, a cookie and Accept-Language, why locale belongs in the URL for crawlable pages with hreflang alternates, how message catalogues are split and lazy-loaded per route, and how layouts absorb text expansion while pseudo-localisation catches hard-coded strings.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.3</span>Design Systems<small>4 topics</small></h3>
+              <p class="module-desc">Scales UI consistency across teams with design tokens, deliberately constrained component APIs, headless accessible primitives and stories that document and test every state.</p>
+              <ol class="topics">
+                <li><details><summary><span>Design Tokens and Theming at Scale</span><small>25 min</small></summary><p>How design tokens store colour, spacing, type and motion decisions as platform-neutral data, how primitive, semantic and component token tiers let a brand change once and propagate everywhere, and how build tools transform tokens into CSS custom properties and iOS and Android resources.</p></details></li>
+                <li><details><summary><span>Designing Component APIs for a Design System</span><small>30 min</small></summary><p>How a shared component&#x27;s API balances constraint and flexibility: variant and size props instead of free-form styles, composition slots, polymorphic &#x27;as&#x27; props, forwarding refs and unknown attributes, and controlled escape hatches, plus how to deprecate props and ship breaking changes with codemods.</p></details></li>
+                <li><details><summary><span>Headless Components and Accessible Primitives</span><small>30 min</small></summary><p>Why separating behaviour (state, keyboard interaction, ARIA wiring, focus management) from styling lets one accessible implementation serve many visual designs, how headless libraries expose hooks or unstyled parts, and what the app still owns: contrast, visible focus, labels and copy.</p></details></li>
+                <li><details><summary><span>Component Workshops, Stories and Documentation</span><small>25 min</small></summary><p>How tools such as Storybook render components in isolation with a story per state, how stories double as fixtures for interaction, accessibility and visual tests, and how generated prop tables and usage guidelines make a component library discoverable to other teams.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-8" aria-labelledby="stage-8-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 8 · 20 topics</span>
+            <h2 id="stage-8-title">Security, Testing and Shipping to Production</h2>
+            <p>Finishes with what attackers, test suites and real deployments check for you if you do not: browser-side security, trustworthy tests, the build toolchain, and releasing and monitoring code in production.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">8.1</span>Frontend Security<small>7 topics</small></h3>
+              <p class="module-desc">Covers attacks on the browser side of an app (XSS, CSRF, token theft, clickjacking, compromised scripts) and the platform defences against each, through to secure sign-in with PKCE.</p>
+              <ol class="topics">
+                <li><details><summary><span>Cross-Site Scripting: Contexts and Output Encoding</span><small>35 min</small></summary><p>How reflected, stored and DOM-based XSS let attacker input run as script in your origin, why escaping must match the output context (HTML text, attribute, URL, JavaScript), what frameworks escape automatically, and the escape hatches: innerHTML, dangerouslySetInnerHTML, v-html and javascript: URLs.</p></details></li>
+                <li><details><summary><span>Content Security Policy and Trusted Types</span><small>35 min</small></summary><p>How a Content Security Policy limits which scripts a page may run, why host allowlists are easily bypassed and nonce- or hash-based strict CSP with &#x27;strict-dynamic&#x27; is recommended, how report-only mode enables safe rollout, and how Trusted Types lock down DOM XSS sinks such as innerHTML.</p></details></li>
+                <li><details><summary><span>CSRF, SameSite Cookies and What CORS Does Not Do</span><small>30 min</small></summary><p>How cross-site request forgery rides on cookies the browser attaches automatically, how SameSite=Lax defaults and CSRF tokens block it, and why CORS controls whether a script may read a cross-origin response, not whether the request is sent.</p></details></li>
+                <li><details><summary><span>Storing Auth Tokens: Cookies, localStorage and the BFF Pattern</span><small>30 min</small></summary><p>The trade-off between tokens in localStorage (readable by any XSS and exfiltrated in one line) and HttpOnly Secure cookies (unreadable by script but sent automatically, so CSRF defences are needed), and why a backend-for-frontend that keeps tokens server-side is the current recommendation.</p></details></li>
+                <li><details><summary><span>Third-Party Scripts and Supply-Chain Risk</span><small>30 min</small></summary><p>Why every third-party script runs with full access to your origin, how Subresource Integrity pins a script to a hash and why it cannot work for scripts that change, and the available controls: self-hosting, CSP, sandboxed iframes, workers and dependency review.</p></details></li>
+                <li><details><summary><span>Clickjacking, Framing Controls and Cross-Origin Isolation</span><small>30 min</small></summary><p>How clickjacking overlays your page in a transparent iframe to steal clicks, how CSP frame-ancestors and X-Frame-Options stop framing, how COOP severs window.opener links to cross-origin popups, and why COOP plus COEP cross-origin isolation is required for SharedArrayBuffer since Spectre.</p></details></li>
+                <li><details><summary><span>Sign-In for Browser Apps: OAuth 2, OIDC and PKCE</span><small>35 min</small></summary><p>How the authorisation code flow with PKCE lets a browser app obtain tokens without a client secret, why the implicit flow is deprecated, how state and nonce block login CSRF and token replay, and how refresh-token rotation and silent renewal behave when third-party cookies are blocked.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.2</span>Testing Frontend Code<small>5 topics</small></h3>
+              <p class="module-desc">Chooses what to test at which level, writes component tests through the accessibility tree, tames timers and async UI, knows when jsdom lies, and keeps end-to-end tests trustworthy.</p>
+              <ol class="topics">
+                <li><details><summary><span>Testing Strategy: Unit, Integration and End-to-End</span><small>25 min</small></summary><p>What each test level buys for a UI (unit tests for pure logic, component and integration tests for behaviour against a real DOM, end-to-end tests for critical journeys in a real browser), the cost and flakiness at each level, and why the testing trophy shifts weight to integration tests.</p></details></li>
+                <li><details><summary><span>Component Tests Through the Accessibility Tree</span><small>30 min</small></summary><p>Why Testing Library queries by role, label and text instead of CSS classes or component internals, how that ties tests to what users and assistive technology perceive, how findBy queries await asynchronous UI, and how MSW mocks the network at the request layer.</p></details></li>
+                <li><details><summary><span>Testing Asynchronous UI: Fake Timers, Network Mocks and act()</span><small>30 min</small></summary><p>How to test debounced inputs, polling and timeouts deterministically with fake timers, why tests must await visible UI updates rather than implementation promises, what React&#x27;s act() warning is telling you, and how mocked network handlers model success, error and slow responses.</p></details></li>
+                <li><details><summary><span>jsdom versus Real Browsers for Component Tests</span><small>25 min</small></summary><p>What jsdom implements (DOM, events) and what it does not (layout, most CSS, IntersectionObserver, real focus behaviour), why tests that depend on geometry, scrolling or styles pass falsely or need mocks, and how browser-mode runners execute component tests in real Chromium, Firefox and WebKit.</p></details></li>
+                <li><details><summary><span>End-to-End Tests, Visual Regression and Flakiness</span><small>30 min</small></summary><p>How browser automation (Playwright, Cypress) drives real pages, why fixed sleeps and shared test data make tests flaky, how auto-waiting and web-first assertions remove timing races, and where screenshot-based visual regression tests catch CSS breakage that functional tests miss.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.3</span>The Build Toolchain<small>4 topics</small></h3>
+              <p class="module-desc">Explains the tools between source and browser: transpilation targets and polyfills, dev servers with hot module replacement, source maps, and keeping the dependency tree lean and safe.</p>
+              <ol class="topics">
+                <li><details><summary><span>Transpilation, Browser Targets and Polyfills</span><small>30 min</small></summary><p>How compilers such as Babel, SWC and esbuild transform modern syntax and JSX for the browsers in a browserslist query, why syntax transforms and API polyfills are separate problems, the bundle cost of over-broad targets, and how Baseline status helps decide which features are safe to ship.</p></details></li>
+                <li><details><summary><span>Dev Servers and Hot Module Replacement</span><small>25 min</small></summary><p>How unbundled dev servers such as Vite serve native ES modules on demand and pre-bundle dependencies, how HMR swaps a changed module and propagates up to the nearest accepting boundary, how framework refresh preserves component state, and why edits to some modules force a full reload.</p></details></li>
+                <li><details><summary><span>Source Maps and Debugging Production Code</span><small>25 min</small></summary><p>How a source map&#x27;s mappings field links each position in minified output back to an original file, line and column, how sourcesContent and names are used, why maps are uploaded to an error tracker rather than served publicly, and how a broken pipeline shows up as wrong line numbers.</p></details></li>
+                <li><details><summary><span>Package Management, Lockfiles and Dependency Hygiene</span><small>30 min</small></summary><p>How semver ranges, lockfiles and deterministic installs (npm ci, pnpm, Yarn) decide which versions ship, why duplicate packages and peer-dependency mismatches bloat bundles and break singletons such as React, and how audits, update bots and install-script restrictions reduce supply-chain risk.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.4</span>Releasing and Operating Frontends<small>4 topics</small></h3>
+              <p class="module-desc">Ships changes safely to users who never reload: cache busting and version skew, error monitoring, feature flags and experiments, and splitting a large frontend across teams.</p>
+              <ol class="topics">
+                <li><details><summary><span>Deploys, Cache Busting and Version Skew</span><small>30 min</small></summary><p>How content-hashed filenames with long-lived immutable caching plus a short-lived HTML document make atomic deploys safe, why open tabs keep running the previous build, and how version skew between an old client and a new API or server components is detected and handled.</p></details></li>
+                <li><details><summary><span>Frontend Error Monitoring and Session Diagnostics</span><small>30 min</small></summary><p>How window.onerror, unhandledrejection, error boundaries and failed resource events feed an error tracker, why &#x27;Script error.&#x27; hides cross-origin details without the crossorigin attribute and CORS headers, and how grouping, breadcrumbs, release tags and sampling turn noise into actionable issues.</p></details></li>
+                <li><details><summary><span>Feature Flags and A/B Experiments in the Client</span><small>30 min</small></summary><p>How flags decouple deploy from release, how flag values reach the client without blocking render or flashing the wrong variant, why server-side or edge evaluation avoids flicker, and the experiment pitfalls: sample ratio mismatch, peeking at results early and stale flags left in code.</p></details></li>
+                <li><details><summary><span>Micro-Frontends and Module Federation</span><small>35 min</small></summary><p>Why large organisations split a frontend by team and domain, the integration options (build-time packages, server-side composition, iframes, runtime module federation), how shared dependencies and the design system are versioned across them, and the cost in payload, consistency and cross-app routing.</p></details></li>
+              </ol>
+            </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" style="border-top:2px solid var(--line)">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand"><img src="../assets/logo.svg" alt="" width="28" height="28"/>Agentic Learning Studio</div>
+      <p style="margin-top:10px">MIT licensed. Local-first. No telemetry.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#install">Install</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/issues" target="_blank" rel="noopener">Report an issue</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

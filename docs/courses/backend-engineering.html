@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Backend Engineering curriculum · Agentic Learning Studio</title>
+<meta name="description" content="Backend Engineering: 134 topics in 8 stages. Owning production services: APIs, auth, data, caching, events, runtime performance, observability and safe releases."/>
+<link rel="canonical" href="https://alph-a07.github.io/agentic-learning-studio/courses/backend-engineering.html"/>
+<meta name="robots" content="index, follow"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Backend Engineering curriculum · Agentic Learning Studio"/>
+<meta property="og:description" content="Backend Engineering: 134 topics in 8 stages. Owning production services: APIs, auth, data, caching, events, runtime performance, observability and safe releases."/>
+<meta property="og:url" content="https://alph-a07.github.io/agentic-learning-studio/courses/backend-engineering.html"/>
+<meta property="og:image" content="https://alph-a07.github.io/agentic-learning-studio/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="theme-color" content="#f6f2ea"/>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"/>
+<link rel="alternate icon" href="../favicon.ico" type="image/x-icon"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../styles.css"/>
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search).get('theme');
+    var stored = localStorage.getItem('theme');
+    var dark = p ? p === 'dark' : stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', dark);
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#syllabus">Skip to the curriculum</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Agentic Learning Studio home">
+      <img src="../assets/logo.svg" alt="" width="32" height="32"/>
+      <span>Agentic Learning Studio</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html#how-it-works">How it works</a>
+      <a href="../index.html#features">Features</a>
+      <a href="../courses.html">Courses</a>
+      <a href="../index.html#install">Install</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <button class="icon-btn" type="button" onclick="toggleDarkMode()" aria-label="Switch light or dark theme" title="Theme (contrast)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" onclick="toggleMenu(this)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" data-open="false" onclick="closeMenu()">
+    <a href="../index.html#how-it-works">How it works</a>
+    <a href="../index.html#features">Features</a>
+    <a href="../courses.html">Courses</a>
+    <a href="../index.html#install">Install</a>
+    <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="page-head course-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../courses.html">Courses</a><span aria-hidden="true">/</span><a href="../courses.html?category=software-engineering">Software engineering</a></nav>
+      <h1>Backend Engineering</h1>
+      <p class="meta course-meta"><span><b>134</b> topics</span><span>~65 h</span><span>Intermediate</span><span>8 stages</span></p>
+      <p class="lead">Owning production services: APIs, auth, data, caching, events, runtime performance, observability and safe releases.</p>
+      <div class="cmd course-cmd"><code>als init --starter backend-engineering</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start Backend Engineering">Copy</button></div>
+      <p class="course-note">Run it in an empty folder, then open your coding agent there and type <code>/als-teach</code>. You can reorder, drop or add topics before you start.</p>
+    </div>
+  </section>
+
+  <section class="course-overview">
+    <div class="wrap overview-grid">
+          <div class="overview-block"><h2>Who it is for</h2><p>Developers who can build endpoints and now need to own, operate and debug production backend services</p></div>
+          <div class="overview-block"><h2>By the end you can</h2><ul><li>Design HTTP APIs whose methods, errors, pagination, versions and async operations let clients retry and upgrade safely</li><li>Authenticate users and machines and enforce object-level, tenant-level and service-to-service authorization</li><li>Use relational databases, caches, replicas and specialised stores without N+1 queries, lost updates or stale reads</li><li>Build queues, event streams and workflows that survive crashes, duplicates and reordering using idempotency and the outbox</li><li>Profile and size a service, instrument it with logs, metrics, traces and SLO alerts, and contain dependency failures</li><li>Ship with integration, contract and fault-injection tests, safe migrations and canaries, and recover from incidents and data loss</li></ul></div>
+          <div class="overview-block"><h2>Before you start</h2><ul><li>Comfortable building a CRUD web service in at least one language and framework</li><li>Basic SQL (SELECT, JOIN, INSERT, UPDATE) and HTTP request/response concepts</li><li>Familiarity with running code in containers or on a cloud VM</li></ul></div>
+    </div>
+  </section>
+
+  <section class="syllabus" id="syllabus">
+    <div class="wrap syllabus-grid">
+      <aside class="stage-nav" aria-label="Stages">
+        <h2>Stages</h2>
+        <ol>
+            <li><a href="#stage-1">HTTP and API Design<span>17</span></a></li>
+            <li><a href="#stage-2">Identity, Access and Application Security<span>16</span></a></li>
+            <li><a href="#stage-3">Server Runtime and Performance<span>13</span></a></li>
+            <li><a href="#stage-4">Relational Data from Application Code<span>16</span></a></li>
+            <li><a href="#stage-5">Caching, Replication and Other Stores<span>16</span></a></li>
+            <li><a href="#stage-6">Asynchronous Work, Events and Concurrency<span>20</span></a></li>
+            <li><a href="#stage-7">Service Architecture, Observability and Resilience<span>18</span></a></li>
+            <li><a href="#stage-8">Testing, Delivery and Production Operations<span>18</span></a></li>
+        </ol>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="toggleTopicDetails(this)" aria-pressed="false">Show what each topic covers</button>
+      </aside>
+      <div class="stages">
+        <section class="stage" id="stage-1" aria-labelledby="stage-1-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 1 · 17 topics</span>
+            <h2 id="stage-1-title">HTTP and API Design</h2>
+            <p>Starts at the wire: what HTTP methods, status codes and headers promise, how request contracts are specified and validated, which protocol suits which client, and how to handle work that is slow, large or streaming.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">1.1</span>Resources and HTTP Semantics<small>6 topics</small></h3>
+              <p class="module-desc">Model resources and map operations onto HTTP methods, status codes, validators and partial updates so that caches, proxies and client retries behave correctly without special knowledge of your service.</p>
+              <ol class="topics">
+                <li><details><summary><span>REST Resource Modelling</span><small>25 min</small></summary><p>Modelling an API as nouns (orders, orders/{id}/items) rather than RPC verbs, when a sub-resource or a state-transition resource (POST /orders/{id}/cancellation) is cleaner than PATCHing a status field, and how URL design leaks or hides your database schema.</p></details></li>
+                <li><details><summary><span>Methods, Safety, Idempotency and Status Codes</span><small>25 min</small></summary><p>What RFC 9110 means by safe (GET, HEAD) and idempotent (PUT, DELETE) methods, why intermediaries may retry idempotent requests on their own, and how to choose between 400, 401, 403, 404, 409, 422, 429 and 503 so clients can tell retryable errors from fatal ones.</p></details></li>
+                <li><details><summary><span>Error Responses with Problem Details</span><small>20 min</small></summary><p>Designing a stable error contract with RFC 9457 Problem Details (type, title, status, detail, instance), machine-readable codes clients can branch on, field-level validation errors, and why error bodies must never leak stack traces, SQL or internal hostnames.</p></details></li>
+                <li><details><summary><span>ETags and Conditional Requests</span><small>25 min</small></summary><p>How ETag and Last-Modified validators let clients revalidate with If-None-Match (a 304 saves the body, not the round trip) and prevent lost updates with If-Match (412 Precondition Failed), and the difference between strong and weak ETags.</p></details></li>
+                <li><details><summary><span>Idempotency Keys for Unsafe Writes</span><small>35 min</small></summary><p>Making POST safe to retry with a client-generated idempotency key: store the key, a request fingerprint and the response atomically with the side effect, replay the stored response on repeats, reject a reused key with a different body, and handle a repeat that arrives while the first is in flight.</p></details></li>
+                <li><details><summary><span>PATCH, JSON Merge Patch and Field Masks</span><small>25 min</small></summary><p>The difference between PUT (full replacement) and PATCH (partial update), RFC 7396 JSON Merge Patch where null means delete, RFC 6902 JSON Patch operations including test for atomic guards, and field masks that state exactly which fields a request intends to change.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.2</span>Request Contracts, Validation and Collections<small>4 topics</small></h3>
+              <p class="module-desc">Pin the contract down before code: an OpenAPI document as the source of truth, strict parsing of untrusted bodies, stable pagination over large collections, and batch endpoints with per-item results.</p>
+              <ol class="topics">
+                <li><details><summary><span>OpenAPI and Contract-First Design</span><small>30 min</small></summary><p>Writing the API as an OpenAPI 3.1 document before code, using it to generate server stubs, client SDKs, mock servers and request validation, linting it for naming and consistency rules, and detecting breaking changes by diffing spec versions in CI.</p></details></li>
+                <li><details><summary><span>Validating Input at the Boundary</span><small>30 min</small></summary><p>Parsing untrusted request bodies into typed domain objects at the edge (parse, don&#x27;t validate), rejecting unknown fields, enforcing body size, string length and array count limits, and how binding a request straight onto a model lets clients set fields such as is_admin (mass assignment).</p></details></li>
+                <li><details><summary><span>Offset versus Cursor Pagination</span><small>30 min</small></summary><p>Why LIMIT/OFFSET pagination slows down with depth and skips or repeats rows as data changes, how keyset (cursor) pagination on an indexed, unique sort key such as (created_at, id) fixes both, and what it gives up: random page access and cheap total counts.</p></details></li>
+                <li><details><summary><span>Batch and Bulk Endpoints</span><small>25 min</small></summary><p>When a batch endpoint pays off (many small writes, fewer round trips), reporting per-item results with partial success rather than all-or-nothing, item-count and payload caps, idempotency for a whole batch, and why large bulk imports often belong in an asynchronous job instead.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.3</span>Protocols and Contract Evolution<small>4 topics</small></h3>
+              <p class="module-desc">Keep integrators working as the API changes, and pick the protocol per client: dated versions and deprecation, gRPC over HTTP/2 for internal calls, connection reuse effects, and GraphQL&#x27;s cost model.</p>
+              <ol class="topics">
+                <li><details><summary><span>API Versioning and Deprecation</span><small>30 min</small></summary><p>Which changes are backward compatible (new optional fields, new endpoints) and which break clients (renames, tighter validation, changed types or enum sets), the options of URL, header and date-based versions, and running a deprecation with Sunset headers, usage telemetry and deadlines.</p></details></li>
+                <li><details><summary><span>gRPC and Protocol Buffers</span><small>35 min</small></summary><p>How gRPC runs typed RPCs over HTTP/2 with Protobuf encoding, its four call types (unary, server, client and bidirectional streaming), deadlines propagated across hops, why field numbers rather than names define the wire format, and when JSON over HTTP remains the better public choice.</p></details></li>
+                <li><details><summary><span>Connection Reuse, HTTP/2 and Load Balancing</span><small>30 min</small></summary><p>Why TCP and TLS handshakes make connection reuse essential, how HTTP/2 multiplexes many streams over one connection, and the consequence that long-lived connections pin traffic to one backend behind an L4 load balancer unless requests are balanced at L7 or by the client.</p></details></li>
+                <li><details><summary><span>GraphQL Schemas, Query Cost and Caching</span><small>35 min</small></summary><p>A GraphQL schema and resolvers serving client-shaped queries from one endpoint, why that moves work onto the server (nested resolver fan-out, no URL-keyed HTTP caching), and the guards production APIs add: depth and cost limits, connection-style pagination and persisted queries.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">1.4</span>Slow, Large and Streaming Requests<small>3 topics</small></h3>
+              <p class="module-desc">Handle requests that do not fit a quick request-response: 202 Accepted with an operation resource, direct-to-storage uploads through presigned URLs, and pushing live updates over SSE or WebSockets.</p>
+              <ol class="topics">
+                <li><details><summary><span>Long-Running Operations and 202 Accepted</span><small>25 min</small></summary><p>Returning 202 Accepted with an operation resource for work that outlasts an HTTP timeout, letting clients poll it with backoff or receive a callback, reporting progress, result and error on the operation itself, and supporting cancellation and expiry of finished operations.</p></details></li>
+                <li><details><summary><span>File Uploads with Presigned URLs</span><small>30 min</small></summary><p>Why streaming large uploads through application servers wastes memory and workers, letting clients upload straight to object storage with short-lived presigned URLs or POST policies, verifying size and type afterwards, multipart uploads for big files, and scanning files before they are served.</p></details></li>
+                <li><details><summary><span>Server-Sent Events, WebSockets and Long Polling</span><small>30 min</small></summary><p>Choosing between polling, long polling, Server-Sent Events (one-way over plain HTTP with automatic reconnect and Last-Event-ID) and WebSockets (bidirectional and stateful), and what long-lived connections cost: memory per connection, sticky routing, reconnect storms after deploys and pub/sub fan-out.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-2" aria-labelledby="stage-2-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 2 · 16 topics</span>
+            <h2 id="stage-2-title">Identity, Access and Application Security</h2>
+            <p>Establish who is calling and what they may touch, then harden the service: sessions, tokens, keys and passkeys; object-level and tenant-level authorization; and defences for injection, CSRF, secrets, dependencies and personal data.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">2.1</span>Authenticating Users and Machines<small>6 topics</small></h3>
+              <p class="module-desc">Prove identity for people and programs: server sessions and password hashing, signed tokens and their pitfalls, OAuth 2.0 and OIDC, API keys for integrations, phishing-resistant MFA and safe account recovery.</p>
+              <ol class="topics">
+                <li><details><summary><span>Sessions, Cookies and Password Storage</span><small>30 min</small></summary><p>Server-side sessions keyed by an opaque random ID in a cookie with HttpOnly, Secure and SameSite flags; why passwords are stored with a slow, salted hash (Argon2id, bcrypt, scrypt) rather than SHA-256; and how session fixation and CSRF arise and are blocked.</p></details></li>
+                <li><details><summary><span>JWTs and Their Pitfalls</span><small>35 min</small></summary><p>What a signed JWT is (base64url header, claims, signature) and is not (encrypted, revocable), why verification must pin the algorithm and check exp, aud and iss, and why stateless tokens force a choice between short lifetimes, refresh tokens and a server-side denylist.</p></details></li>
+                <li><details><summary><span>OAuth 2.0 and OpenID Connect</span><small>40 min</small></summary><p>OAuth 2.0 as delegated authorization (access tokens for APIs) and OIDC as the authentication layer on top (an ID token for the client), the authorization code flow with PKCE, why the implicit flow is deprecated, and how scopes, audiences and refresh tokens fit together.</p></details></li>
+                <li><details><summary><span>API Keys and Machine Credentials</span><small>25 min</small></summary><p>Issuing API keys for programmatic clients: high-entropy keys with a recognisable prefix, storing only a hash, showing the secret once, scoping and expiring keys, overlapping rotation, and when workload identity or OAuth client credentials should replace static keys.</p></details></li>
+                <li><details><summary><span>Multi-Factor Authentication and Passkeys</span><small>35 min</small></summary><p>Why passwords alone fall to credential stuffing and phishing, the factor types (TOTP, SMS, push, hardware keys), how WebAuthn binds a public-key credential to the site&#x27;s origin so phished credentials are useless, and storing TOTP secrets and recovery codes on the server.</p></details></li>
+                <li><details><summary><span>Password Reset and Account Recovery Flows</span><small>25 min</small></summary><p>Designing reset flows that do not become the weakest sign-in path: single-use, short-lived, high-entropy tokens stored hashed, identical responses whether or not an account exists, revoking sessions after a reset, and why security questions and support overrides are common takeover routes.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.2</span>Authorization, Tenancy and Accountability<small>4 topics</small></h3>
+              <p class="module-desc">Decide what an authenticated caller may do: per-object checks against BOLA, centralised policy and relationship-based models, database-enforced tenant isolation, and audit trails of privileged actions.</p>
+              <ol class="topics">
+                <li><details><summary><span>Object-Level Authorization and BOLA</span><small>30 min</small></summary><p>Separating authentication from authorization, enforcing access on every object lookup (tenant and owner scoping in the query, not just a role check on the route), choosing RBAC versus attribute- or relationship-based models, and why UUIDs in URLs do not replace an access check.</p></details></li>
+                <li><details><summary><span>Policy Engines and Relationship-Based Access</span><small>35 min</small></summary><p>Moving authorization out of scattered if-statements into one decision point: role, attribute and relationship models, policy-as-code engines that return allow or deny with an audit trail, relationship tuples (user is editor of doc, doc is in folder), and the hard part, filtering list queries by permission.</p></details></li>
+                <li><details><summary><span>Multi-Tenant Data Isolation</span><small>30 min</small></summary><p>The isolation spectrum for SaaS data (shared tables with tenant_id, schema per tenant, database per tenant), enforcing tenant scoping below application code with Postgres row-level security, keeping caches, queues and search indexes tenant-aware, and containing noisy neighbours.</p></details></li>
+                <li><details><summary><span>Audit Logs for Sensitive Actions</span><small>25 min</small></summary><p>What separates an audit log from application logs: who did what to which object, when, from where and on whose behalf, recorded for every privileged or data-access action, written append-only and tamper-evident, retained by policy and queryable by customers and auditors.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">2.3</span>Hardening the Service and Its Data<small>6 topics</small></h3>
+              <p class="module-desc">Close the paths attackers actually use: injection and SSRF, cross-site request forgery and CORS mistakes, unauthenticated internal hops, unencrypted sensitive columns, poisoned dependencies and personal data kept too long.</p>
+              <ol class="topics">
+                <li><details><summary><span>Injection and SSRF at the Service Boundary</span><small>35 min</small></summary><p>Why parameterised queries stop SQL injection where escaping does not reliably, how server-side request forgery turns a URL-fetching feature into access to internal services and cloud metadata, and the layered defence: allow-lists, checking the resolved IP on every connection, and egress controls.</p></details></li>
+                <li><details><summary><span>CSRF, SameSite Cookies and CORS</span><small>30 min</small></summary><p>Why browsers attach cookies to cross-site requests (enabling CSRF), how SameSite=Lax and anti-CSRF tokens stop it, what CORS really controls (whether a page may read a cross-origin response, not whether the request is sent), preflights, and why reflecting any Origin with credentials is dangerous.</p></details></li>
+                <li><details><summary><span>Service-to-Service Identity and mTLS</span><small>30 min</small></summary><p>Why network location (&#x27;it came from inside the VPC&#x27;) is not identity, how mutual TLS gives each workload a certificate-backed identity, short-lived certificates issued and rotated automatically, authorizing calls by the peer&#x27;s identity, and which of these duties a service mesh takes over.</p></details></li>
+                <li><details><summary><span>Encryption at Rest and Envelope Encryption</span><small>30 min</small></summary><p>What disk-level encryption does and does not protect against, envelope encryption (data keys encrypt records and a KMS key encrypts the data keys), application-level encryption for the most sensitive columns, rotating keys without re-encrypting everything, and the searchability you give up.</p></details></li>
+                <li><details><summary><span>Dependency and Supply-Chain Security</span><small>30 min</small></summary><p>How third-party packages become attack paths (known CVEs, typosquatting, hijacked maintainer accounts, malicious install scripts), lockfiles and digest-pinned images, software composition analysis, triaging advisories by reachability, SBOMs and signed build provenance.</p></details></li>
+                <li><details><summary><span>Personal Data, Retention and Deletion</span><small>30 min</small></summary><p>Mapping where personal data flows (primary tables, replicas, caches, search indexes, logs, analytics, backups), minimising and pseudonymising it, retention enforced by scheduled jobs, honouring erasure across copies, and crypto-shredding for data that cannot be rewritten, such as backups and event logs.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-3" aria-labelledby="stage-3-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 3 · 13 topics</span>
+            <h2 id="stage-3-title">Server Runtime and Performance</h2>
+            <p>What happens between the client&#x27;s socket and your handler, and inside the process while it runs: proxies and balancers, concurrency models and pool sizes, cancellation, and measuring and fixing latency, CPU and memory.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">3.1</span>Getting the Request to Your Code<small>4 topics</small></h3>
+              <p class="module-desc">Follow a request through DNS, TCP and TLS, the reverse proxy that terminates it, the balancing algorithm that picks a backend, and the server-side timeouts and limits that keep slow clients from exhausting it.</p>
+              <ol class="topics">
+                <li><details><summary><span>Anatomy of a Request&#x27;s Latency</span><small>30 min</small></summary><p>Breaking one HTTPS request into DNS lookup, TCP handshake, TLS 1.3 handshake, request upload, server time and response transfer, counting the round trips, why connection reuse and edge termination matter more for distant users than a faster handler, and reading the breakdown from curl and browser timings.</p></details></li>
+                <li><details><summary><span>Reverse Proxies, TLS Termination and Forwarded Headers</span><small>30 min</small></summary><p>What a reverse proxy or ingress in front of the service does (TLS termination, routing, buffering slow clients, header and body limits, retries), how the client IP reaches the app through X-Forwarded-For or Forwarded, and why trusting those headers from any hop lets clients spoof their address.</p></details></li>
+                <li><details><summary><span>Load-Balancing Algorithms and Slow Start</span><small>30 min</small></summary><p>How round robin, random, least connections, least outstanding requests and power-of-two-choices spread load when backends differ in speed, why round robin piles work onto a slow or freshly started instance, slow-start ramps for cold JVMs and caches, and passive outlier ejection.</p></details></li>
+                <li><details><summary><span>Server-Side Timeouts and Request Limits</span><small>25 min</small></summary><p>The timeouts a server must set on its own side (header read, body read, write, idle keep-alive, handler), why defaults are often unbounded, how slowloris-style clients hold connections open by trickling bytes, and limits on header size, body size and concurrent streams.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.2</span>Concurrency Inside the Process<small>4 topics</small></h3>
+              <p class="module-desc">Understand how one process serves many requests at once: threads versus event loops and async tasks, what blocks a loop, sizing worker pools from Little&#x27;s law, and cancelling work the caller has abandoned.</p>
+              <ol class="topics">
+                <li><details><summary><span>Thread-per-Request, Event Loops and Async Runtimes</span><small>30 min</small></summary><p>The main server concurrency models (process per request, thread per request, a single-threaded event loop over non-blocking I/O, and green threads or async tasks multiplexed onto a few OS threads), what each costs per in-flight request, and why I/O-bound and CPU-bound work favour different models.</p></details></li>
+                <li><details><summary><span>Blocking the Event Loop</span><small>25 min</small></summary><p>How one synchronous call on an event-loop thread (a CPU-heavy JSON parse, a bcrypt hash, a sync file read, a backtracking regex) stalls every other request in that process, detecting it from loop-lag metrics, and moving the work to worker threads or another service.</p></details></li>
+                <li><details><summary><span>Sizing Worker Threads and Processes</span><small>30 min</small></summary><p>Choosing thread, process and task counts from the shape of the work: CPU-bound pools near the core count, I/O-bound pools sized with Little&#x27;s law from arrival rate and time spent waiting, bounded queues in front of pools, and how worker counts interact with the database connection pool.</p></details></li>
+                <li><details><summary><span>Cancellation When the Caller Gives Up</span><small>25 min</small></summary><p>Detecting that a client disconnected or a deadline passed and stopping the work it started: passing cancellation tokens or contexts through every call, cancelling in-flight queries and outbound requests, cleaning up safely mid-operation, and shielding work that must finish once begun.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">3.3</span>Measuring and Improving Performance<small>5 topics</small></h3>
+              <p class="module-desc">Find out where time and memory go before changing code: percentile and fan-out arithmetic, flame graphs, heap growth and GC pauses, encoding and compression costs, and scalability laws for sizing a fleet.</p>
+              <ol class="topics">
+                <li><details><summary><span>Tail Latency and Fan-Out Amplification</span><small>25 min</small></summary><p>Why mean latency hides user pain, reading p50, p99 and p99.9 from a distribution, how a request that fans out to many backends waits for the slowest so rare slowness becomes common, and computing that chance as 1 - 0.99^N.</p></details></li>
+                <li><details><summary><span>CPU Profiling and Flame Graphs</span><small>30 min</small></summary><p>Using sampling profilers to find where a service spends CPU, reading flame graphs (width is time, stacks grow upward), on-CPU versus off-CPU time, profiling safely in production, and the usual hotspots: serialisation, logging, regex, allocation and lock contention.</p></details></li>
+                <li><details><summary><span>Memory Growth, Leaks and Garbage Collection Pauses</span><small>30 min</small></summary><p>How garbage-collected runtimes trade CPU and pause time for memory, telling a healthy saw-tooth heap from one whose post-GC baseline climbs, common service leaks (unbounded caches, listeners never removed, request data held in globals), heap dumps, and sizing the heap against container limits.</p></details></li>
+                <li><details><summary><span>Serialisation and Compression Costs</span><small>25 min</small></summary><p>Where encoding time and bytes go in a backend: JSON parse and encode cost, payload bloat from verbose fields, binary formats such as Protobuf, response compression with gzip, Brotli or zstd, the CPU-versus-bandwidth trade, and why tiny or already-compressed responses should not be compressed.</p></details></li>
+                <li><details><summary><span>Capacity Planning and Scalability Laws</span><small>35 min</small></summary><p>Predicting how many instances a service needs from per-instance throughput at the target latency, adding headroom for failures and spikes, Amdahl&#x27;s law for serial fractions, and the Universal Scalability Law&#x27;s coherence term that makes throughput fall past a peak, fitted to load-test data.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-4" aria-labelledby="stage-4-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 4 · 16 topics</span>
+            <h2 id="stage-4-title">Relational Data from Application Code</h2>
+            <p>Most production latency and many outages trace back to the database. This tier covers modelling and types, pooling and query shape, transactions and locking internals, and changing schemas on live tables.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">4.1</span>Modelling Data and Choosing Types<small>4 topics</small></h3>
+              <p class="module-desc">Design tables the database can protect: normalised entities with real constraints, identifiers that index well and leak nothing, correct types for instants, money and text, and deliberate handling of deleted and historical rows.</p>
+              <ol class="topics">
+                <li><details><summary><span>Relational Modelling for Services</span><small>30 min</small></summary><p>Turning a domain into tables: entities and relationships, normalising to avoid update anomalies, foreign keys, unique and check constraints as enforced business rules, and deliberate denormalisation such as counters or price snapshots on order lines where reads demand it.</p></details></li>
+                <li><details><summary><span>Primary Keys and Identifier Design</span><small>25 min</small></summary><p>Choosing between auto-increment integers, random UUIDv4, time-ordered UUIDv7 or ULIDs and Snowflake-style IDs: index locality and B-tree page splits, enumeration and business-volume leakage, generating IDs without a central counter, and separating public IDs from internal keys.</p></details></li>
+                <li><details><summary><span>Storing Time, Money and Text Correctly</span><small>25 min</small></summary><p>Type choices behind slow-burning bugs: instants stored as timestamptz in UTC while future local schedules keep their IANA zone, money as integer minor units or DECIMAL and never floating point, ISO 4217 currency codes, and Unicode normalisation and collation when comparing text.</p></details></li>
+                <li><details><summary><span>Soft Deletes, History Tables and Temporal Data</span><small>25 min</small></summary><p>Ways of keeping deleted and past data: a deleted_at flag and the queries, unique constraints and indexes it complicates, archive tables, append-only history tables filled by triggers or the application, and system-versioned temporal tables that answer as-of queries.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.2</span>Pools, Queries and the ORM<small>4 topics</small></h3>
+              <p class="module-desc">Use the database efficiently from code: connection pools sized from Little&#x27;s law, composite indexes matched to real queries, no hidden N+1 loops, and knowing when to bypass the ORM for set-based SQL.</p>
+              <ol class="topics">
+                <li><details><summary><span>Connection Pools and Pool Sizing</span><small>30 min</small></summary><p>Why opening a database connection per request is expensive, how a pool bounds concurrency into the database, sizing it with Little&#x27;s law (busy connections = queries per second × mean hold time), and why a bigger pool often lowers throughput once the database&#x27;s cores and disks saturate.</p></details></li>
+                <li><details><summary><span>Indexes for the Queries You Actually Run</span><small>35 min</small></summary><p>Reading EXPLAIN ANALYZE for sequential versus index scans and misestimated row counts; designing composite B-tree indexes in leftmost-prefix order to serve both WHERE and ORDER BY; covering indexes; and the write and storage cost each extra index adds.</p></details></li>
+                <li><details><summary><span>N+1 Queries and ORM Loading</span><small>25 min</small></summary><p>How ORM lazy loading turns one list page into 1 + N queries, spotting it from query logs or per-request query counts, and the fixes: eager joins, batched IN queries, or DataLoader-style batching in GraphQL, each with its own over-fetching cost.</p></details></li>
+                <li><details><summary><span>ORMs, Query Builders and Raw SQL</span><small>25 min</small></summary><p>What an ORM does well (mapping rows, unit of work, migrations) and where it hurts (hidden lazy loads, inefficient generated SQL, implicit transactions, identity-map surprises), logging the SQL it emits, and dropping to a query builder or raw SQL for reports and bulk writes.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.3</span>Transactions, Locks and MVCC<small>4 topics</small></h3>
+              <p class="module-desc">Reason about concurrent writers: the anomalies each isolation level allows, optimistic versus pessimistic control, deadlocks from inconsistent lock order, and how old row versions and long transactions bloat Postgres.</p>
+              <ol class="topics">
+                <li><details><summary><span>Transactions and Isolation Levels</span><small>40 min</small></summary><p>What ACID transactions guarantee, the anomalies each isolation level permits (dirty read, non-repeatable read, phantom, lost update, write skew), the defaults in Postgres (Read Committed) and MySQL InnoDB (Repeatable Read), and why Serializable requires retrying aborted transactions.</p></details></li>
+                <li><details><summary><span>Optimistic and Pessimistic Concurrency Control</span><small>30 min</small></summary><p>Preventing lost updates in read-modify-write flows with a version column (UPDATE … WHERE id = ? AND version = ?, zero rows means conflict), with SELECT … FOR UPDATE row locks, or with a single guarded atomic UPDATE, and choosing between them by contention level.</p></details></li>
+                <li><details><summary><span>Deadlocks and Lock Ordering</span><small>25 min</small></summary><p>How two transactions that lock the same rows in opposite orders deadlock, how the database detects this and aborts one, reading deadlock reports, preventing them with a consistent lock order, shorter transactions and sorted batch updates, and retrying the victim safely.</p></details></li>
+                <li><details><summary><span>MVCC, Long Transactions and Vacuum</span><small>30 min</small></summary><p>How multiversion concurrency control keeps old row versions so readers do not block writers, why an open or idle-in-transaction session stops cleanup, table and index bloat, tuning autovacuum, and transaction ID wraparound in Postgres.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.4</span>Schema Changes on Live Systems<small>4 topics</small></h3>
+              <p class="module-desc">Change tables that serve traffic around the clock: the expand-and-contract sequence, lock queues behind DDL, batched backfills that spare replicas, and wiring migrations safely into the deploy pipeline.</p>
+              <ol class="topics">
+                <li><details><summary><span>Expand and Contract Schema Migrations</span><small>30 min</small></summary><p>Splitting a breaking schema change into backward-compatible steps (add the new column, dual-write, backfill, switch reads, stop writing the old column, drop it) so old and new application versions can run side by side during a rolling deploy and each step can be rolled back.</p></details></li>
+                <li><details><summary><span>Lock Queues and Online DDL</span><small>30 min</small></summary><p>Why DDL needing an ACCESS EXCLUSIVE lock in Postgres, even a fast statement, waits behind a long-running transaction and then blocks every query queued after it; using lock_timeout with retries, CREATE INDEX CONCURRENTLY, and knowing which ALTERs rewrite the table.</p></details></li>
+                <li><details><summary><span>Backfills Without Melting the Database</span><small>25 min</small></summary><p>Backfilling a new column across millions of rows in small primary-key-ranged batches, each in its own short transaction, throttled on replica lag and database load, resumable from a checkpoint, and idempotent so a crashed run can simply be restarted.</p></details></li>
+                <li><details><summary><span>Running Migrations in the Deploy Pipeline</span><small>25 min</small></summary><p>Versioned, ordered migration files managed by a tool such as Flyway or Alembic, applying them as a separate step before the code that needs them, preventing many pods from migrating at once on startup, separating long data migrations from schema changes, and what rolling back a migration really means.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-5" aria-labelledby="stage-5-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 5 · 16 topics</span>
+            <h2 id="stage-5-title">Caching, Replication and Other Stores</h2>
+            <p>Scale reads and data beyond one database server: caches in process, in Redis and at the CDN; replicas, failover, partitioning, sharding and quorums; and the right store for blobs, search and key-value access.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">5.1</span>Caching and Invalidation<small>7 topics</small></h3>
+              <p class="module-desc">Put caches in front of slow reads without serving wrong data: cache-aside sizing, local versus shared caches, the stale-set race, hot-key stampedes, negative lookups, resharding a cluster and HTTP caching at the edge.</p>
+              <ol class="topics">
+                <li><details><summary><span>Cache-Aside, TTLs and Cache Sizing</span><small>30 min</small></summary><p>The cache-aside read path (check the cache, on a miss read the database and populate), choosing TTLs from how stale each field may be, sizing memory from the hot working set rather than the whole dataset, and how the hit ratio drives database load.</p></details></li>
+                <li><details><summary><span>In-Process and Distributed Caches</span><small>25 min</small></summary><p>When a local in-memory cache beats a network cache (no round trip, no serialisation) and what it costs (a copy per instance, disagreement between instances, heap pressure), eviction policies such as LRU, LFU and W-TinyLFU, and layering a small local cache over Redis for hot keys.</p></details></li>
+                <li><details><summary><span>Invalidation and the Stale-Set Race</span><small>35 min</small></summary><p>Delete-on-write versus update-on-write versus write-through, the race in which a slow reader repopulates the cache with a value read before a concurrent write committed, and the fixes: TTL as an upper bound, versioned keys, leases, or invalidation driven from the database change log.</p></details></li>
+                <li><details><summary><span>Cache Stampedes on Hot Keys</span><small>30 min</small></summary><p>Why one expiring hot key can send thousands of concurrent misses to the database, the three standard defences (request coalescing, probabilistic early refresh, serving stale while one worker recomputes), and jittered TTLs to avoid many keys expiring together.</p></details></li>
+                <li><details><summary><span>Negative Caching and Bloom Filters</span><small>25 min</small></summary><p>Shielding the database from lookups of keys that do not exist: caching not-found results with short TTLs, the cache-penetration attack that uses random keys, and Bloom filters that answer &#x27;definitely absent&#x27; in a few bits per key, with the false-positive rate set by bits per key and hash count.</p></details></li>
+                <li><details><summary><span>Sharding a Cache Cluster with Consistent Hashing</span><small>30 min</small></summary><p>Spreading keys across many cache nodes: why hash(key) mod N remaps almost every key when a node joins or dies, how consistent hashing with virtual nodes moves only about 1/N of keys, hash slots as an alternative, and hot keys that overload one node regardless of the scheme.</p></details></li>
+                <li><details><summary><span>HTTP Caching, CDNs and Personalised Responses</span><small>25 min</small></summary><p>How Cache-Control directives (public, private, max-age, s-maxage, no-store, stale-while-revalidate) and Vary decide what browsers and CDNs may store, how cache keys are built, and why caching an authenticated response in a shared cache leaks one user&#x27;s data to another.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.2</span>Replication, Partitioning and Sharding<small>5 topics</small></h3>
+              <p class="module-desc">Grow past one primary: read replicas and the lag users notice, failover and the writes it can lose, partitioning big tables, picking a shard key, and the guarantees R + W &gt; N does and does not give.</p>
+              <ol class="topics">
+                <li><details><summary><span>Read Replicas and Replication Lag</span><small>30 min</small></summary><p>How asynchronous streaming replication feeds read replicas, measuring lag, the anomalies it causes (a user not seeing their own write, data moving backwards between replicas), and routing fixes: read-your-writes through the primary for a window, LSN or GTID tracking, and sticky replicas.</p></details></li>
+                <li><details><summary><span>Database Failover and Lost Writes</span><small>30 min</small></summary><p>What happens when the primary dies: detection, promoting a replica, repointing clients through DNS, a proxy or a virtual IP, writes acknowledged by the old primary but never replicated, split-brain when two nodes accept writes, and synchronous replication as the price of zero loss.</p></details></li>
+                <li><details><summary><span>Partitioning Large Tables</span><small>25 min</small></summary><p>Splitting one logical table into partitions by range (usually time), list or hash inside a single database: partition pruning in query plans, dropping old partitions instead of mass DELETEs, the rule that unique keys must include the partition key, and queries partitioning does not help.</p></details></li>
+                <li><details><summary><span>Sharding and Choosing a Shard Key</span><small>35 min</small></summary><p>Spreading data over many databases once one primary cannot take the writes or hold the data: choosing a shard key that matches access patterns (tenant or user ID), hot shards, cross-shard queries and transactions, directory versus hash routing, and resharding online.</p></details></li>
+                <li><details><summary><span>Leaderless Replication and Quorums</span><small>30 min</small></summary><p>How Dynamo-style stores copy each key to N nodes and accept writes and reads at configurable W and R, why R + W &gt; N makes read and write sets overlap, what that still does not guarantee (sloppy quorums, concurrent writes, last-write-wins losses), and read repair.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">5.3</span>Beyond the Relational Database<small>4 topics</small></h3>
+              <p class="module-desc">Pick specialised stores for the jobs Postgres does poorly: Redis data structures, access-pattern-first key-value modelling, object storage for files, and search engines kept in sync with the source of truth.</p>
+              <ol class="topics">
+                <li><details><summary><span>Redis Data Structures Beyond Caching</span><small>30 min</small></summary><p>Using Redis types for backend features (sorted sets for leaderboards and time windows, hashes, streams, HyperLogLog), atomic multi-step operations with Lua or MULTI, persistence modes (RDB snapshots, AOF) and what each loses on a crash, and Redis as primary store versus disposable cache.</p></details></li>
+                <li><details><summary><span>Modelling for Key-Value and Document Stores</span><small>35 min</small></summary><p>Designing for a store such as DynamoDB or MongoDB by listing access patterns first, choosing partition and sort keys, single-table designs with composite keys, secondary indexes and their cost, item size limits, hot partitions, and when the lack of joins and ad hoc queries makes Postgres the better fit.</p></details></li>
+                <li><details><summary><span>Object Storage for Files and Large Blobs</span><small>25 min</small></summary><p>Keeping files and large payloads in object storage rather than database rows: the key-value API, read-after-write consistency, storage classes and lifecycle rules, versioning against accidental deletion, request-rate scaling per prefix, and keeping only the object key and metadata in the database.</p></details></li>
+                <li><details><summary><span>Search Indexes Alongside the Database</span><small>30 min</small></summary><p>When full-text, fuzzy or faceted search outgrows SQL LIKE: Postgres full-text search versus an engine such as Elasticsearch or OpenSearch, inverted indexes and relevance scoring, keeping the index in sync through an outbox or change stream, reindexing behind aliases, and living with index lag.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-6" aria-labelledby="stage-6-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 6 · 20 topics</span>
+            <h2 id="stage-6-title">Asynchronous Work, Events and Concurrency</h2>
+            <p>Move work off the request path and keep it correct: queues with at-least-once delivery, partitioned event logs, multi-step workflows across services, and concurrent requests racing for the same rows, clocks or quotas.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">6.1</span>Queues, Retries and Reliable Messaging<small>6 topics</small></h3>
+              <p class="module-desc">Run background jobs that survive crashes and duplicates: delivery guarantees, idempotent consumers, backoff with jitter, dead-letter queues, the outbox for publishing events, and jobs tables claimed with SKIP LOCKED.</p>
+              <ol class="topics">
+                <li><details><summary><span>Job Queues and Delivery Guarantees</span><small>30 min</small></summary><p>Why work leaves the request path (latency, retries, smoothing spikes), how brokers deliver at-least-once using acknowledgements and visibility timeouts, why exactly-once delivery cannot be guaranteed end to end, and how a job longer than its visibility timeout runs twice.</p></details></li>
+                <li><details><summary><span>Idempotent Consumers</span><small>30 min</small></summary><p>Making a consumer safe under redelivery: naturally idempotent writes (set status = shipped), a processed-message table written in the same transaction as the side effect, conditional writes, and what to do when the side effect is an external call that cannot join your transaction.</p></details></li>
+                <li><details><summary><span>Retries, Exponential Backoff and Jitter</span><small>30 min</small></summary><p>Which failures are worth retrying (timeouts, 503, 429 with Retry-After) and which are not (400, 409), capped exponential backoff, why full jitter spreads synchronised clients, how retries at every layer multiply load, and retry budgets that bound the multiplication.</p></details></li>
+                <li><details><summary><span>Dead-Letter Queues and Poison Messages</span><small>25 min</small></summary><p>How a message that always fails (malformed payload, missing referenced record, a code bug) blocks or burns a queue, moving it to a dead-letter queue after N receives, alerting on DLQ depth, and redriving safely after the fix, including the ordering consequences for FIFO consumers.</p></details></li>
+                <li><details><summary><span>The Transactional Outbox</span><small>35 min</small></summary><p>The dual-write problem (commit to the database, then publish to the broker, crash in between) and how the outbox pattern fixes it: insert the event in the same transaction as the state change and relay it afterwards by polling or change data capture, giving at-least-once publication.</p></details></li>
+                <li><details><summary><span>Database-Backed Job Queues with SKIP LOCKED</span><small>30 min</small></summary><p>Using a jobs table as a queue: claiming work with SELECT ... FOR UPDATE SKIP LOCKED so workers do not block each other, enqueueing in the same transaction as the business write, a locked_until column for visibility, pruning finished rows, and the throughput at which a dedicated broker is warranted.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.2</span>Event Logs and Streams<small>5 topics</small></h3>
+              <p class="module-desc">Work with Kafka-style partitioned logs: consumer groups and replay, where offsets are committed, per-key ordering, change data capture from the database log, and event schemas governed by a registry.</p>
+              <ol class="topics">
+                <li><details><summary><span>Logs, Partitions and Consumer Groups</span><small>30 min</small></summary><p>How a partitioned log differs from a work queue: messages are retained and replayable, each partition is read in order by one member of a consumer group, offsets record progress, parallelism is capped by partition count, and independent groups read the same stream.</p></details></li>
+                <li><details><summary><span>Offset Commits and Consumer Rebalances</span><small>30 min</small></summary><p>When a consumer commits offsets (before processing gives at-most-once, after gives at-least-once), auto-commit pitfalls, what happens to in-flight messages when a rebalance moves partitions, slow handlers exceeding the poll interval, and cooperative rebalancing that avoids stop-the-world pauses.</p></details></li>
+                <li><details><summary><span>Ordering Guarantees and Partition Keys</span><small>25 min</small></summary><p>Why total order across a stream is costly and per-entity order usually suffices, routing every event for one key to one partition, what breaks order (producer retries, parallel processing within a partition, repartitioning), hot keys, and version numbers that let consumers drop stale events.</p></details></li>
+                <li><details><summary><span>Change Data Capture from the Database Log</span><small>30 min</small></summary><p>Streaming every committed insert, update and delete from the database&#x27;s replication log (Postgres logical decoding, MySQL binlog) to consumers, using it to feed search, cache invalidation and analytics without dual writes, initial snapshots, schema changes, and replication-slot risks.</p></details></li>
+                <li><details><summary><span>Event Schemas and Schema Registries</span><small>30 min</small></summary><p>Treating events as a public contract: thin notifications versus full-state events, envelopes carrying ID, type and version, Avro or Protobuf schemas, backward and forward compatibility enforced by a registry, and upcasting old events that remain on the log.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.3</span>Webhooks, Sagas and Long-Running Workflows<small>3 topics</small></h3>
+              <p class="module-desc">Coordinate work that spans systems and time: signed, retried webhooks to and from third parties, sagas with compensating actions, and durable workflow engines that resume after crashes.</p>
+              <ol class="topics">
+                <li><details><summary><span>Sending and Receiving Webhooks</span><small>30 min</small></summary><p>Treating webhooks as at-least-once, possibly out-of-order HTTP callbacks: signing payloads with HMAC and a timestamp against spoofing and replay, retrying with backoff, and on the receiving side acknowledging fast, deduplicating by event ID and re-fetching current state.</p></details></li>
+                <li><details><summary><span>Sagas and Compensating Actions</span><small>35 min</small></summary><p>Coordinating one business transaction across services without distributed locks: a sequence of local transactions each paired with a compensating action, orchestration versus choreography, semantic locks such as PENDING states, and compensations that themselves fail.</p></details></li>
+                <li><details><summary><span>Durable Workflow Engines</span><small>35 min</small></summary><p>How engines such as Temporal persist each workflow step as event history and replay it after a crash, why workflow code must be deterministic, activities with retries and timeouts, timers that sleep for days, and when an engine beats hand-built state machines over queues.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">6.4</span>Concurrency, Locks and Rate Limits<small>6 topics</small></h3>
+              <p class="module-desc">Handle many requests contending for the same resource: check-then-act races, leases and fencing tokens, untrustworthy wall clocks, token buckets, quotas enforced across a fleet, and cron jobs that must not run twice.</p>
+              <ol class="topics">
+                <li><details><summary><span>Check-Then-Act Races in Request Handlers</span><small>25 min</small></summary><p>Why &#x27;if not exists then insert&#x27; and &#x27;if balance &gt;= x then debit&#x27; fail under concurrent requests, and how to make the database enforce the rule instead: unique constraints with INSERT … ON CONFLICT, conditional updates, and serialisable transactions rather than application-level checks.</p></details></li>
+                <li><details><summary><span>Distributed Locks, Leases and Fencing Tokens</span><small>35 min</small></summary><p>What a distributed lock can and cannot guarantee: locks expire as leases, so a process paused by GC or a partition may act after losing the lock; fencing tokens checked by the storage layer close that gap, and many uses are better served by a database constraint.</p></details></li>
+                <li><details><summary><span>Clocks, Time Skew and Ordering Events</span><small>30 min</small></summary><p>Why wall-clock timestamps from different machines cannot order events reliably (NTP skew, leap seconds, clocks stepping backwards), monotonic clocks for measuring durations, logical and hybrid logical clocks for causality, and database sequences or row versions as the ordering source.</p></details></li>
+                <li><details><summary><span>Rate Limiting with Token Buckets</span><small>30 min</small></summary><p>The token bucket (capacity B, refill rate r) allowing bursts up to B while bounding the long-run rate to r, compared with fixed-window, sliding-window and leaky-bucket limiters; keying limits by API key, user or IP; enforcing atomically in Redis; and returning 429 with Retry-After.</p></details></li>
+                <li><details><summary><span>Fleet-Wide Quotas and Per-Tenant Limits</span><small>30 min</small></summary><p>Enforcing limits when one customer&#x27;s requests land on many servers: central counters in Redis versus local buckets holding a share of the quota, approximate sliding windows, the GCRA algorithm, failing open or closed when the limiter is down, and separate concurrency and cost limits per tenant.</p></details></li>
+                <li><details><summary><span>Scheduled Jobs That Run Exactly When Intended</span><small>25 min</small></summary><p>Failure modes of cron in a replicated service: every replica running the job, overlapping runs when a job outlasts its interval, runs missed during deploys, daylight-saving gaps and repeats, and the fixes: one scheduler, a lock row or leader election, and idempotent, catch-up-aware jobs.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-7" aria-labelledby="stage-7-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 7 · 18 topics</span>
+            <h2 id="stage-7-title">Service Architecture, Observability and Resilience</h2>
+            <p>Decide how services split and talk, know what production is doing, and keep it up when dependencies fail: boundaries and discovery, telemetry and SLOs, and timeouts, breakers, hedging and shedding that contain failure.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">7.1</span>Service Boundaries and Communication<small>4 topics</small></h3>
+              <p class="module-desc">Choose between a modular monolith and services, then make calls between them work: discovery and client-side balancing, a thin gateway with per-client backends, and the availability cost of synchronous chains.</p>
+              <ol class="topics">
+                <li><details><summary><span>Modular Monoliths and Service Boundaries</span><small>30 min</small></summary><p>What splitting a system into services buys (independent deploys and scaling, team ownership) and costs (network failures, distributed data, operational load), drawing boundaries around business capabilities that own their data, the modular monolith as a default, and strangler-fig extraction.</p></details></li>
+                <li><details><summary><span>Service Discovery and Client-Side Load Balancing</span><small>25 min</small></summary><p>How a caller finds healthy instances of another service: DNS-based discovery and its TTL caching pitfalls, registries such as Consul or Kubernetes EndpointSlices, server-side load balancers versus client-side balancing with health data, and what happens when discovery itself fails.</p></details></li>
+                <li><details><summary><span>API Gateways and Backends for Frontends</span><small>25 min</small></summary><p>What belongs in an edge gateway (TLS, authentication, rate limits, routing, request IDs) and what does not (business logic), the backend-for-frontend pattern that aggregates calls per client type, and the risk of a gateway becoming a shared bottleneck every team must change.</p></details></li>
+                <li><details><summary><span>Synchronous Call Chains and Availability</span><small>25 min</small></summary><p>Why the availability of a request that calls services in series is the product of their availabilities, how deep synchronous chains turn each dependency&#x27;s outage into yours, and the decoupling options: asynchronous messaging, local copies of dependency data and optional calls.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.2</span>Logs, Metrics, Traces and SLOs<small>7 topics</small></h3>
+              <p class="module-desc">Instrument a service so an on-call engineer can go from an alert to the failing request: structured logs, histogram metrics, distributed traces, an affordable telemetry pipeline, SLO burn alerts and outside-in probes.</p>
+              <ol class="topics">
+                <li><details><summary><span>Structured Logging and Correlation IDs</span><small>25 min</small></summary><p>Emitting logs as key-value events (usually JSON) with a request or trace ID on every line, choosing levels so production logs stay useful, logging the context needed to debug while keeping secrets and personal data out, and the cost of log volume at scale.</p></details></li>
+                <li><details><summary><span>Metrics, Golden Signals and Percentiles</span><small>30 min</small></summary><p>The four golden signals (latency, traffic, errors, saturation) and the RED and USE methods; counters, gauges and histograms; why p99 latency must come from histograms because percentiles cannot be averaged across hosts; and how high-cardinality labels overwhelm a metrics backend.</p></details></li>
+                <li><details><summary><span>Distributed Tracing and Context Propagation</span><small>30 min</small></summary><p>A trace as a tree of spans linked by trace and parent IDs propagated in headers (W3C traceparent), instrumenting with OpenTelemetry, how head sampling misses rare slow requests while tail sampling keeps them at a buffering cost, and carrying context across queues.</p></details></li>
+                <li><details><summary><span>Telemetry Pipelines, Retention and Cost</span><small>25 min</small></summary><p>Routing logs, metrics and traces through a collector that batches, filters, redacts and samples before storage, retention tiers (hot, archive, deleted), estimating volume and bill from events per request, and cutting cost by dropping debug noise and aggregating near the source.</p></details></li>
+                <li><details><summary><span>SLIs, SLOs and Error Budgets</span><small>30 min</small></summary><p>Choosing SLIs that measure user experience (fraction of good requests, latency under a threshold) instead of host health, setting an SLO below 100%, turning it into an error budget (99.9% over 30 days is about 43 minutes), and using the budget to trade release speed against reliability.</p></details></li>
+                <li><details><summary><span>Alerting on Error Budget Burn Rate</span><small>25 min</small></summary><p>Why threshold alerts on CPU or single error spikes cause pager fatigue, how burn rate (budget consumption speed relative to the SLO) captures user impact, and the multiwindow, multi-burn-rate scheme that pages quickly for severe burns and opens tickets for slow leaks.</p></details></li>
+                <li><details><summary><span>Black-Box Probes and Synthetic Monitoring</span><small>25 min</small></summary><p>Why internal metrics miss failures users see (DNS, certificates, CDN, load balancer, a lost region), black-box probes that exercise real endpoints from outside, synthetic transactions for critical journeys, certificate-expiry checks, and keeping probe traffic out of business metrics.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">7.3</span>Containing Failure<small>7 topics</small></h3>
+              <p class="module-desc">Stop one slow or failing dependency from taking the whole service down: deadlines, breakers and bulkheads, designed fallbacks, hedged reads, load shedding, honest probes and shutdown without dropped requests.</p>
+              <ol class="topics">
+                <li><details><summary><span>Timeouts and Deadline Propagation</span><small>30 min</small></summary><p>Why every network call needs a timeout (many clients default to none), setting it from the dependency&#x27;s latency percentiles, propagating one end-to-end deadline so downstream services stop work the caller has abandoned, and fitting retries inside that deadline.</p></details></li>
+                <li><details><summary><span>Circuit Breakers and Bulkheads</span><small>35 min</small></summary><p>The circuit breaker state machine (closed, open, half-open) that fails fast once a dependency&#x27;s error rate crosses a threshold, bulkheads that give each dependency its own bounded pool so one slow call cannot exhaust every thread, and designing the fallback used while the breaker is open.</p></details></li>
+                <li><details><summary><span>Graceful Degradation and Fallbacks</span><small>25 min</small></summary><p>Deciding ahead of time what a service does when a dependency is down: serving stale cached data, default or empty responses, read-only mode, queuing writes for later, switching off expensive features, and testing fallbacks so they work and do not mask a permanent failure.</p></details></li>
+                <li><details><summary><span>Hedged Requests and Tail-Tolerant Calls</span><small>30 min</small></summary><p>Sending a backup request to another replica when the first has not answered by roughly the p95, cancelling the loser, why this trims tail latency for little extra load, which calls are safe to hedge (idempotent reads), and capping hedges so they never amplify an overload.</p></details></li>
+                <li><details><summary><span>Load Shedding and Backpressure</span><small>35 min</small></summary><p>Why an overloaded server that queues everything serves nobody within the deadline, using Little&#x27;s law to see queues grow, rejecting excess early (concurrency limits, queue-age caps, priority-based shedding), and pushing backpressure to callers instead of buffering without bound.</p></details></li>
+                <li><details><summary><span>Liveness, Readiness and Startup Probes</span><small>25 min</small></summary><p>What each Kubernetes probe triggers (liveness restarts the container, readiness removes it from Service endpoints, startup holds the others off during boot), why liveness must not check downstream dependencies, and how readiness can shed load during warm-up or draining.</p></details></li>
+                <li><details><summary><span>Graceful Shutdown and Connection Draining</span><small>25 min</small></summary><p>The shutdown sequence on SIGTERM: fail readiness, wait for load balancers to stop routing, finish in-flight requests, stop consuming from queues and release leases, flush telemetry, then exit within the grace period; and the endpoint-removal race that drops requests without a preStop delay.</p></details></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-8" aria-labelledby="stage-8-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 8 · 18 topics</span>
+            <h2 id="stage-8-title">Testing, Delivery and Production Operations</h2>
+            <p>Ship changes safely and often, then run them: tests that catch integration, timing and failure bugs, pipelines and releases that limit blast radius, and the incident, backup and disaster-recovery practice that production demands.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">8.1</span>Testing Services<small>6 topics</small></h3>
+              <p class="module-desc">Build confidence from the outside in: integration tests on real databases, deterministic tests for time and concurrency, generated inputs, consumer contracts, injected faults and load tests free of coordinated omission.</p>
+              <ol class="topics">
+                <li><details><summary><span>Unit and Integration Tests with Real Dependencies</span><small>30 min</small></summary><p>Where to draw the unit-test boundary in a service, why mocking the database or ORM hides the bugs that matter (constraints, transactions, SQL dialect), running integration tests against disposable real instances, and keeping those suites fast and isolated.</p></details></li>
+                <li><details><summary><span>Testing Time, Concurrency and Asynchronous Code</span><small>25 min</small></summary><p>Making time- and concurrency-dependent code testable: injecting a clock instead of calling now(), fake timers, polling assertions instead of fixed sleeps, deterministic schedulers, running tests in parallel to expose races, and quarantining then fixing flaky tests rather than retrying them.</p></details></li>
+                <li><details><summary><span>Property-Based and Fuzz Testing</span><small>30 min</small></summary><p>Testing with generated inputs instead of hand-picked examples: stating properties (round-trips, invariants, agreement with a simple model), letting the framework shrink failures to minimal cases, coverage-guided fuzzing of parsers and handlers, and keeping found cases as regression tests.</p></details></li>
+                <li><details><summary><span>Consumer-Driven Contract Testing</span><small>30 min</small></summary><p>Catching breaking API changes before deploy: each consumer publishes the requests and response fields it depends on, the provider is verified against every consumer&#x27;s contract in CI, and deploys are gated on compatibility instead of on slow end-to-end suites.</p></details></li>
+                <li><details><summary><span>Testing Failure Paths with Fault Injection</span><small>30 min</small></summary><p>Proving that timeouts, retries, breakers and fallbacks work before production: proxies that add latency, drop connections or return errors between a service and its dependencies, testing slow and partial failures rather than only clean errors, and asserting on behaviour and metrics.</p></details></li>
+                <li><details><summary><span>Load Testing and Coordinated Omission</span><small>30 min</small></summary><p>Designing load tests with open (fixed arrival rate) versus closed (fixed number of users) models, why closed-loop tools that wait for each response under-report latency when the server stalls (coordinated omission), and finding the knee where latency climbs before throughput plateaus.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.2</span>Pipelines, Deployment and Releases<small>7 topics</small></h3>
+              <p class="module-desc">Get code and configuration into production without surprises: immutable artifacts promoted through a pipeline, config and secrets outside the image, resource limits, autoscaling, rollout strategies, flags and N/N-1 compatibility.</p>
+              <ol class="topics">
+                <li><details><summary><span>CI Pipelines and Immutable Build Artifacts</span><small>25 min</small></summary><p>A delivery pipeline that builds once and promotes the same artifact through every environment: reproducible builds, container images referenced by digest, test stages ordered by cost and speed, and gates before production such as migrations, contract checks and approvals.</p></details></li>
+                <li><details><summary><span>Configuration and Secrets Management</span><small>25 min</small></summary><p>Separating config from code (twelve-factor), validating config at startup so bad values fail the deploy rather than the first request, keeping secrets in a manager such as Vault or AWS Secrets Manager with short-lived credentials and rotation, and out of images, repos and logs.</p></details></li>
+                <li><details><summary><span>Container CPU and Memory Limits</span><small>30 min</small></summary><p>How CPU limits are enforced as CFS quota per 100 ms period, so a multithreaded process can exhaust its quota early and stall for the rest of the period; memory limits ending in OOMKill; and making runtimes (JVM heap, Go GOMAXPROCS, worker counts) aware of container limits.</p></details></li>
+                <li><details><summary><span>Autoscaling on the Right Signal</span><small>30 min</small></summary><p>Scaling instance counts on a signal that tracks demand (CPU, concurrency, queue depth or consumer lag) rather than one that trails it, target-tracking arithmetic, scale-up and scale-down delays, cold-start time, minimum capacity for spikes, and why autoscaling cannot outrun a sudden surge.</p></details></li>
+                <li><details><summary><span>Rolling, Blue-Green and Canary Deployments</span><small>30 min</small></summary><p>Trade-offs between rolling updates (cheap, mixed versions during rollout), blue-green (instant switch and rollback, double capacity, shared data still mixed) and canaries (a small traffic slice judged on SLIs before promotion), plus automated rollback on metric regression.</p></details></li>
+                <li><details><summary><span>Feature Flags and Kill Switches</span><small>25 min</small></summary><p>Decoupling deploy from release with flags: release toggles for gradual rollout, kill switches that disable a feature under load, experiment flags, and the flag debt, combinatorial test space and evaluation latency that unmanaged flags create.</p></details></li>
+                <li><details><summary><span>N/N-1 Compatibility Across a Release</span><small>25 min</small></summary><p>Why every boundary a release touches (API responses, queue messages, cache entries, database rows) must be readable by both the old and new versions while they run side by side and during rollback, and sequencing reader changes before writer changes.</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">8.3</span>Incidents, Recovery and Resilience Practice<small>5 topics</small></h3>
+              <p class="module-desc">Operate the service when things go wrong: structured incident response, blameless postmortems, restorable backups with point-in-time recovery, regional disaster recovery plans, and chaos experiments that test them.</p>
+              <ol class="topics">
+                <li><details><summary><span>Incident Response and On-Call</span><small>25 min</small></summary><p>Running an incident: declaring early, assigning roles (incident commander, communications, operations), mitigating before diagnosing (rollback, failover, flag off), posting status updates on a fixed cadence, and on-call practice such as runbooks, escalation paths and sustainable rotations.</p></details></li>
+                <li><details><summary><span>Blameless Postmortems and Learning from Incidents</span><small>25 min</small></summary><p>Writing postmortems that improve the system: a timeline built from evidence, contributing factors rather than a single root cause, asking why each action made sense at the time, action items with owners that change systems rather than people, and sharing the write-up widely.</p></details></li>
+                <li><details><summary><span>Backups, Point-in-Time Recovery and Restore Drills</span><small>30 min</small></summary><p>Base backups plus continuous WAL or binlog archiving for point-in-time recovery, why replicas are not backups (they replay the DROP TABLE too), encrypted off-account copies against ransomware and deleted accounts, and measuring restore time with regular automated restore tests.</p></details></li>
+                <li><details><summary><span>Disaster Recovery, RTO/RPO and Multi-Region</span><small>30 min</small></summary><p>Setting recovery time and recovery point objectives per system, the strategy ladder (backup and restore, pilot light, warm standby, active-active) with its cost and complexity, region evacuation runbooks, and the replication and write-conflict problems that make active-active hard.</p></details></li>
+                <li><details><summary><span>Chaos Engineering and Game Days</span><small>25 min</small></summary><p>Testing resilience deliberately: forming a hypothesis about steady state, injecting a failure (killing instances, adding latency, blocking a dependency) with a limited blast radius and abort conditions, and game days that rehearse failover and incident response.</p></details></li>
+              </ol>
+            </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" style="border-top:2px solid var(--line)">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand"><img src="../assets/logo.svg" alt="" width="28" height="28"/>Agentic Learning Studio</div>
+      <p style="margin-top:10px">MIT licensed. Local-first. No telemetry.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#install">Install</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/issues" target="_blank" rel="noopener">Report an issue</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

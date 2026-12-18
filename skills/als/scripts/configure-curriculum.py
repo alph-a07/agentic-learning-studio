@@ -60,6 +60,34 @@ TRACK_DEFINITIONS = {
         "targetTiers": ["0", "3"],
         "targetClusters": None
     },
+    "system-design-fundamentals": {
+        "id": "system-design-fundamentals",
+        "name": "System Design Fundamentals",
+        "description": "The building blocks every design leans on (APIs, databases, caching, queues, estimation) plus the practice loop.",
+        "targetTiers": ["0", "4"],
+        "targetClusters": None
+    },
+    "low-level-design": {
+        "id": "low-level-design",
+        "name": "Low-Level Design",
+        "description": "Object modelling, patterns in context, state machines, concurrency and the classic LLD problems, plus the practice loop.",
+        "targetTiers": ["1", "4"],
+        "targetClusters": None
+    },
+    "high-level-design": {
+        "id": "high-level-design",
+        "name": "High-Level Design",
+        "description": "Scaling, partitioning, replication, coordination, storage, messaging, reliability and the HLD case studies, plus the practice loop.",
+        "targetTiers": ["2", "4"],
+        "targetClusters": None
+    },
+    "mobile-system-design": {
+        "id": "mobile-system-design",
+        "name": "Mobile System Design",
+        "description": "Offline-first data, sync and conflict resolution, networking, feeds, media, push and the mobile case studies, plus the practice loop.",
+        "targetTiers": ["3", "4"],
+        "targetClusters": None
+    },
     "full-mastery": {
         "id": "full-mastery",
         "name": "Full 50-Cluster Systems Mastery (Comprehensive)",

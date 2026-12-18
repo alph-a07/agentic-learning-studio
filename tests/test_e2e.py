@@ -11,7 +11,7 @@ Validates the entire product end-to-end across:
 7. Safe project deletion, dry-runs, and workspace/home directory protection
 8. Lossless settings migrations across schema versions
 9. On-demand skill updater preserving project progress
-10. Clean uninstallation strictly preserving user workspaces and notes
+10. Uninstall keeps workspaces and notes by default; --purge removes all learning data
 """
 
 import os
@@ -894,7 +894,7 @@ class SystemDesignStudioE2ETest(unittest.TestCase):
         self.assertEqual(shutil.which("als", path=legacy_path), os.path.join(legacy_bin, "als"))
         self.assertEqual(shutil.which("sds", path=legacy_path), os.path.join(legacy_bin, "sds"))
 
-        res = self.run_cmd(["bash", uninstall_script, "-y", "--purge"])
+        res = self.run_cmd(["bash", uninstall_script, "-y"])
         self.assertIn("Uninstallation Complete!", res.stdout)
         with open(profile_path, "r", encoding="utf-8") as profile:
             profile_content = profile.read()
@@ -921,9 +921,30 @@ class SystemDesignStudioE2ETest(unittest.TestCase):
             self.assertFalse(os.path.isdir(os.path.join(agent_path, "als-complete")))
             self.assertFalse(os.path.isdir(os.path.join(agent_path, "als-review")))
 
-        # Invariant: User learning instance state and study notes are strictly kept
+        # Without --purge, learning workspaces, notes and the global studio directory are kept
         self.assertTrue(os.path.isdir(os.path.join(proj2_dir, ".learning-studio")))
         self.assertTrue(os.path.isdir(os.path.join(proj2_dir, "notes")))
+        self.assertTrue(os.path.isfile(os.path.join(self.fake_global, "projects.json")))
+        self.assertFalse(os.path.exists(os.path.join(self.fake_global, "bin", "als")))
+
+        # --purge deletes every registered workspace, its notes and all studio data
+        registry = json.load(open(os.path.join(self.fake_global, "projects.json"), encoding="utf-8"))
+        project_dirs = [p["projectPath"] for p in registry["projects"]]
+        self.assertIn(os.path.realpath(proj2_dir), [os.path.realpath(p) for p in project_dirs])
+        outside_file = os.path.join(proj2_dir, "keep-me.txt")
+        with open(outside_file, "w", encoding="utf-8") as f:
+            f.write("user file\n")
+        legacy_dir = os.path.join(self.fake_home, ".system-design-studio")
+
+        res = self.run_cmd(["bash", uninstall_script, "-y", "--purge"])
+        self.assertIn("Uninstallation Complete!", res.stdout)
+        for project_dir in project_dirs:
+            self.assertFalse(os.path.exists(os.path.join(project_dir, ".learning-studio")), project_dir)
+            self.assertFalse(os.path.exists(os.path.join(project_dir, "notes")), project_dir)
+        self.assertTrue(os.path.isfile(outside_file))
+        self.assertFalse(os.path.exists(self.fake_global))
+        self.assertFalse(os.path.exists(legacy_dir))
+        self.assertTrue(os.path.isdir(self.fake_home))
 
     # =========================================================================
     # SUITE 12: Dummy Project & Dashboard Launchers (Maintainer-Only QA)

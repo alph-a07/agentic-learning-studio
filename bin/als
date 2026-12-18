@@ -24,6 +24,14 @@ RESOURCES_DIR = SKILLS_DIR / "als" / "resources"
 STARTER_PACKS_DIR = RESOURCES_DIR / "starter-packs"
 # Retired starter ids that keep working for existing scripts and docs.
 STARTER_ALIASES = {"algorithms-intuition": "dsa"}
+# Starter id -> (configure-curriculum track, default course title)
+SYSTEM_DESIGN_STARTERS = {
+    "system-design": ("full-mastery", "System Design Mastery"),
+    "system-design-fundamentals": ("system-design-fundamentals", "System Design Fundamentals"),
+    "low-level-design": ("low-level-design", "Low-Level Design"),
+    "high-level-design": ("high-level-design", "High-Level Design"),
+    "mobile-system-design": ("mobile-system-design", "Mobile System Design"),
+}
 
 # When invoked via ~/.learning-studio/bin/als outside the repo tree, resolve
 # installed skills from ~/.learning-studio/skills/als.
@@ -35,7 +43,7 @@ if not SCRIPTS_DIR.exists():
         RESOURCES_DIR = SKILLS_DIR / "als" / "resources"
         STARTER_PACKS_DIR = RESOURCES_DIR / "starter-packs"
 
-VERSION = "5.0.1"
+VERSION = "5.1.0"
 
 
 def _global_dir() -> Path:
@@ -388,17 +396,18 @@ def cmd_init(args: argparse.Namespace) -> int:
         return run_script("ingest_curriculum_source.py", inspect_args)
 
     if args.starter:
-        if args.starter == "system-design":
+        if args.starter in SYSTEM_DESIGN_STARTERS:
             ws_dir = workspace / ".learning-studio"
-            title = args.title or "System Design Mastery"
-            cmd_args = ["--track", "full-mastery", "--output-dir", str(ws_dir), "--title", title]
+            track, default_title = SYSTEM_DESIGN_STARTERS[args.starter]
+            title = args.title or default_title
+            cmd_args = ["--track", track, "--output-dir", str(ws_dir), "--title", title]
             rc = run_script("configure-curriculum.py", cmd_args)
             if rc == 0:
                 _ensure_workspace_skeleton(
                     workspace, course_title=title, domain_pack="system-design",
-                    track="full-mastery", theme_id=theme_id, force=False,
+                    track=track, theme_id=theme_id, force=False,
                 )
-                _register_workspace(workspace, course_title=title, track="system-design")
+                _register_workspace(workspace, course_title=title, track=args.starter)
             return rc
         starter_id = STARTER_ALIASES.get(args.starter, args.starter)
         if starter_id != args.starter:
@@ -480,7 +489,7 @@ def cmd_init(args: argparse.Namespace) -> int:
 
 def cmd_dashboard(args: argparse.Namespace) -> int:
     """Launch localhost workbench."""
-    cmd = ["--port", str(args.port)]
+    cmd = ["--port", str(args.port)] if args.port else []
     if args.instance_dir:
         cmd += ["--instance-dir", str(args.instance_dir)]
     if args.project:
@@ -594,10 +603,10 @@ def main() -> int:
     sub = parser.add_subparsers(dest="command", required=True)
 
     _starter_choices = sorted(p.stem for p in STARTER_PACKS_DIR.glob("*.json")) if STARTER_PACKS_DIR.exists() else []
-    if _starter_choices and "system-design" not in _starter_choices:
-        _starter_choices = ["system-design"] + _starter_choices
+    _starter_choices = list(SYSTEM_DESIGN_STARTERS) + [s for s in _starter_choices if s not in SYSTEM_DESIGN_STARTERS]
     _starter_choices += [a for a, target in STARTER_ALIASES.items() if target in _starter_choices and a not in _starter_choices]
-    _track_choices = ["full-mastery", "interview-sprint", "distributed-systems", "staff-architect", "mobile-offline"]
+    _track_choices = ["full-mastery", "interview-sprint", "distributed-systems", "staff-architect", "mobile-offline",
+                      "system-design-fundamentals", "low-level-design", "high-level-design", "mobile-system-design"]
     _theme_choices = ["slate-clean", "editorial-paper", "midnight-neon", "nordic-frost", "warm-amber", "solarized-ink", "forest-zen"]
 
     # 1. init
@@ -618,7 +627,7 @@ def main() -> int:
 
     # 2. dashboard
     p_dash = sub.add_parser("dashboard", help="Launch localhost workbench")
-    p_dash.add_argument("--port", type=int, default=8420, help="Port (default: 8420)")
+    p_dash.add_argument("--port", type=int, default=None, help="Preferred port (default: 8420; the next free port is used if it is taken)")
     p_dash.add_argument("--instance-dir", type=Path, help="Explicit .learning-studio directory")
     p_dash.add_argument("--project", help="Target project ID")
     p_dash.add_argument("--no-browser", action="store_true", help="Do not auto-open browser")

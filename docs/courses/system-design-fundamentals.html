@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>System Design Fundamentals curriculum · Agentic Learning Studio</title>
+<meta name="description" content="System Design Fundamentals: 50 topics in 2 stages. APIs, databases, caching, queues and back-of-envelope maths: the building blocks every design leans on."/>
+<link rel="canonical" href="https://alph-a07.github.io/agentic-learning-studio/courses/system-design-fundamentals.html"/>
+<meta name="robots" content="index, follow"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="System Design Fundamentals curriculum · Agentic Learning Studio"/>
+<meta property="og:description" content="System Design Fundamentals: 50 topics in 2 stages. APIs, databases, caching, queues and back-of-envelope maths: the building blocks every design leans on."/>
+<meta property="og:url" content="https://alph-a07.github.io/agentic-learning-studio/courses/system-design-fundamentals.html"/>
+<meta property="og:image" content="https://alph-a07.github.io/agentic-learning-studio/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="theme-color" content="#f6f2ea"/>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"/>
+<link rel="alternate icon" href="../favicon.ico" type="image/x-icon"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../styles.css"/>
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search).get('theme');
+    var stored = localStorage.getItem('theme');
+    var dark = p ? p === 'dark' : stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', dark);
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#syllabus">Skip to the curriculum</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Agentic Learning Studio home">
+      <img src="../assets/logo.svg" alt="" width="32" height="32"/>
+      <span>Agentic Learning Studio</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html#how-it-works">How it works</a>
+      <a href="../index.html#features">Features</a>
+      <a href="../courses.html">Courses</a>
+      <a href="../index.html#install">Install</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <button class="icon-btn" type="button" onclick="toggleDarkMode()" aria-label="Switch light or dark theme" title="Theme (contrast)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" onclick="toggleMenu(this)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" data-open="false" onclick="closeMenu()">
+    <a href="../index.html#how-it-works">How it works</a>
+    <a href="../index.html#features">Features</a>
+    <a href="../courses.html">Courses</a>
+    <a href="../index.html#install">Install</a>
+    <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="page-head course-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../courses.html">Courses</a><span aria-hidden="true">/</span><a href="../courses.html?category=software-engineering">Software engineering</a></nav>
+      <h1>System Design Fundamentals</h1>
+      <p class="meta course-meta"><span><b>50</b> topics</span><span>Intermediate</span><span>2 stages</span></p>
+      <p class="lead">APIs, databases, caching, queues and back-of-envelope maths: the building blocks every design leans on.</p>
+      <div class="cmd course-cmd"><code>als init --starter system-design-fundamentals</code><button class="copy" type="button" onclick="copyText(this)" aria-label="Copy command to start System Design Fundamentals">Copy</button></div>
+      <p class="course-note">Run it in an empty folder, then open your coding agent there and type <code>/als-teach</code>. You can reorder, drop or add topics before you start.</p>
+    </div>
+  </section>
+
+  <section class="course-overview">
+    <div class="wrap overview-grid">
+          <div class="overview-block"><h2>Who it is for</h2><p>Engineers new to system design, or anyone about to start High-Level or Mobile System Design</p></div>
+          <div class="overview-block"><h2>By the end you can</h2><ul><li>Pick a transport, API style and pagination scheme for a service and justify it</li><li>Explain indexes, transactions and isolation levels well enough to choose a database</li><li>Place a cache and a queue in a design and state the consistency and delivery guarantees you get</li><li>Estimate QPS, storage and availability from requirements in a few minutes</li></ul></div>
+          <div class="overview-block"><h2>Before you start</h2><ul><li>Comfort writing a small web service in any language</li><li>Basic SQL</li></ul></div>
+          <div class="overview-block overview-wide related-courses"><h2>Part of</h2><ul><li><a href="system-design.html">the full System Design course</a> <span>354 topics</span></li></ul><p>Every stage here comes from the full course, so your progress carries the same topic names.</p></div>
+    </div>
+  </section>
+
+  <section class="syllabus" id="syllabus">
+    <div class="wrap syllabus-grid">
+      <aside class="stage-nav" aria-label="Stages">
+        <h2>Stages</h2>
+        <ol>
+            <li><a href="#stage-1">HLD Building Blocks<span>37</span></a></li>
+            <li><a href="#stage-2">Applying It: Reviews, Decisions &amp; the Practice Loop<span>13</span></a></li>
+        </ol>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="toggleTopicDetails(this)" aria-pressed="false">Show what each topic covers</button>
+      </aside>
+      <div class="stages">
+        <section class="stage" id="stage-1" aria-labelledby="stage-1-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 1 · 37 topics</span>
+            <h2 id="stage-1-title">HLD Building Blocks</h2>
+            <p>The minimum distributed-systems vocabulary LLD problems and everything after it lean on. Concept + contrast depth here; each reappears at full depth in Tier 2.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">0.1</span>APIs &amp; Network Transport for Design<small>8 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>TCP vs UDP</span></summary><p>What reliability costs, and why real-time media often picks UDP</p></details></li>
+                <li><details><summary><span>HTTP/1.1 vs HTTP/2 vs HTTP/3</span></summary><p>Where head-of-line blocking lives at each layer and why QUIC moved to UDP</p></details></li>
+                <li><details><summary><span>TLS handshake cost and session resumption</span></summary><p>Why connection reuse matters on cellular</p></details></li>
+                <li><details><summary><span>REST vs gRPC vs GraphQL</span></summary><p>Payload shape, coupling, cacheability, tooling tradeoffs</p></details></li>
+                <li><details><summary><span>Polling vs long-polling vs SSE vs WebSocket</span></summary><p>Connection cost vs latency</p></details></li>
+                <li><details><summary><span>Pagination: offset vs cursor/keyset</span></summary><p>Why offset skips/duplicates under writes and degrades at depth</p></details></li>
+                <li><details><summary><span>Idempotency</span></summary><p>Which HTTP methods are idempotent, idempotency keys for unsafe operations, why retries make this mandatory</p></details></li>
+                <li><details><summary><span>API versioning and backward compatibility</span></summary><p>Additive changes, tolerant readers</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">0.2</span>Databases: Indexes, Transactions &amp; Isolation<small>9 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>B-tree index</span></summary><p>Why range scans and ordered reads are cheap, and why every extra index taxes writes</p></details></li>
+                <li><details><summary><span>LSM tree</span></summary><p>Why writes are fast, and what compaction and read amplification cost</p></details></li>
+                <li><details><summary><span>Composite indexes</span></summary><p>Leftmost-prefix rule, covering indexes</p></details></li>
+                <li><details><summary><span>Reading a query plan</span></summary><p>Seq scan vs index scan, and why the planner sometimes ignores your index</p></details></li>
+                <li><details><summary><span>ACID</span></summary><p>What each letter actually guarantees, and what &#x27;C&#x27; really depends on</p></details></li>
+                <li><details><summary><span>Isolation levels</span></summary><p>Read committed, repeatable read, snapshot, serializable; dirty / non-repeatable / phantom reads and write skew</p></details></li>
+                <li><div class="topic-plain"><span>Optimistic vs pessimistic concurrency control; version columns; lost updates</span></div></li>
+                <li><details><summary><span>Normalization vs denormalization</span></summary><p>Read/write tradeoff, and when duplication is the right call</p></details></li>
+                <li><details><summary><span>SQL vs NoSQL</span></summary><p>Decided by access pattern, not fashion</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">0.3</span>Caching Fundamentals<small>7 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Cache-aside vs read-through vs write-through vs write-back vs write-around</span></summary><p>Consistency and failure tradeoffs of each</p></details></li>
+                <li><details><summary><span>Eviction</span></summary><p>LRU, LFU, FIFO, TTL — which workload each wins on</p></details></li>
+                <li><details><summary><span>Invalidation</span></summary><p>Why it&#x27;s hard; TTL vs explicit vs versioned keys</p></details></li>
+                <li><details><summary><span>Cache stampede / thundering herd</span></summary><p>Request coalescing, jittered TTLs, locking</p></details></li>
+                <li><details><summary><span>Cache penetration (nonexistent keys)</span></summary><p>Negative caching, bloom-filter guard</p></details></li>
+                <li><details><summary><span>HTTP caching</span></summary><p>Cache-Control, ETag / If-None-Match, max-age vs s-maxage, stale-while-revalidate</p></details></li>
+                <li><details><summary><span>CDN basics</span></summary><p>What&#x27;s cacheable, origin shield, purge</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">0.4</span>Queues, Async Messaging &amp; Delivery Semantics<small>7 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Queue (competing consumers) vs pub/sub (fan-out)</span></summary><p>Who receives each message</p></details></li>
+                <li><details><summary><span>At-most-once vs at-least-once vs exactly-once</span></summary><p>Why exactly-once is really at-least-once plus an idempotent consumer</p></details></li>
+                <li><div class="topic-plain"><span>Acknowledgement, visibility timeout, redelivery, poison messages, dead-letter queues</span></div></li>
+                <li><details><summary><span>Ordering guarantees</span></summary><p>Per-queue vs per-partition vs none, and what you give up when you add consumers</p></details></li>
+                <li><details><summary><span>Backpressure</span></summary><p>Bounded queues, and what happens when producers outpace consumers</p></details></li>
+                <li><details><summary><span>Why async at all</span></summary><p>Decoupling, load leveling, latency hiding — and the cost: eventual consistency and harder debugging</p></details></li>
+                <li><details><summary><span>Outbox pattern (concept level)</span></summary><p>Atomic DB write plus event publish</p></details></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">0.5</span>Estimation, Latency Numbers &amp; Availability Math<small>6 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Latency orders of magnitude</span></summary><p>Memory, SSD, same-DC network, cross-region — and how they drive design choices</p></details></li>
+                <li><details><summary><span>Back-of-envelope method</span></summary><p>DAU to QPS, peak factor, storage growth, bandwidth, read:write ratio</p></details></li>
+                <li><details><summary><span>Powers of two and rounding discipline</span></summary><p>Aim for order of magnitude, state assumptions</p></details></li>
+                <li><details><summary><span>Availability nines</span></summary><p>Downtime per year; serial vs parallel availability composition</p></details></li>
+                <li><details><summary><span>SLI / SLO / SLA / error budget</span></summary><p>Definitions and how they drive decisions</p></details></li>
+                <li><div class="topic-plain"><span>Throughput vs latency; percentiles (p50/p95/p99); tail-latency amplification under fan-out</span></div></li>
+              </ol>
+            </div>
+        </section>
+        <section class="stage" id="stage-2" aria-labelledby="stage-2-title">
+          <header class="stage-head">
+            <span class="stage-num">Stage 2 · 13 topics</span>
+            <h2 id="stage-2-title">Applying It: Reviews, Decisions &amp; the Practice Loop</h2>
+            <p>What turns knowledge into the ability to hold your own in a design discussion. Start the practice loop (4.2) as soon as Tier 1 starts — it runs alongside everything.</p>
+          </header>
+            <div class="module">
+              <h3><span class="module-code">4.1</span>Tradeoff Articulation, ADRs &amp; Design Reviews at Work<small>7 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Decision records</span></summary><p>Context, options, decision, consequences, revisit triggers</p></details></li>
+                <li><div class="topic-plain"><span>Naming constraints and non-goals up front</span></div></li>
+                <li><details><summary><span>Quantifying tradeoffs</span></summary><p>Latency, cost, complexity, team skill, reversibility</p></details></li>
+                <li><div class="topic-plain"><span>Reversible vs irreversible decisions (two-way vs one-way doors)</span></div></li>
+                <li><details><summary><span>Reviewing other people&#x27;s designs</span></summary><p>Questions on failure modes, scale limits, migration path, ownership</p></details></li>
+                <li><details><summary><span>Presenting to different audiences</span></summary><p>Engineers, PMs, leadership</p></details></li>
+                <li><div class="topic-plain"><span>Avoiding resume-driven design; the simplest thing that works, plus the trigger to evolve</span></div></li>
+              </ol>
+            </div>
+            <div class="module">
+              <h3><span class="module-code">4.2</span>Practice Loop, Spaced Review &amp; Gap Tracking<small>6 topics</small></h3>
+              <ol class="topics">
+                <li><details><summary><span>Weekly cadence</span></summary><p>One LLD, one HLD, one mobile design, timed</p></details></li>
+                <li><details><summary><span>Divergence log</span></summary><p>Compare to references and record where your reasoning differed and why</p></details></li>
+                <li><details><summary><span>Spaced re-design</span></summary><p>Redo a past problem cold after 2–4 weeks</p></details></li>
+                <li><details><summary><span>Teach-back</span></summary><p>Explain a cluster to someone, or write it as a short doc</p></details></li>
+                <li><div class="topic-plain"><span>Reading real postmortems and engineering blogs; extract the design lesson</span></div></li>
+                <li><details><summary><span>Gap triage</span></summary><p>Map recurring misses back to the cluster that owns them</p></details></li>
+              </ol>
+            </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" style="border-top:2px solid var(--line)">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand"><img src="../assets/logo.svg" alt="" width="28" height="28"/>Agentic Learning Studio</div>
+      <p style="margin-top:10px">MIT licensed. Local-first. No telemetry.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#install">Install</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/issues" target="_blank" rel="noopener">Report an issue</a>
+      <a href="https://github.com/alph-a07/agentic-learning-studio/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-﻿# Agentic Learning Studio — Universal Windows PowerShell Installer (v5.0.1)
+﻿# Agentic Learning Studio — Universal Windows PowerShell Installer (v5.1.0)
 # Configures global studio preferences ($HOME\.learning-studio\config.json)
 # and installs the als skill, 4 agentic chat commands, 6 specialized subagents,
 # and the 7-command mechanical CLI (`als`) across AI coding agents.
@@ -43,7 +43,7 @@ function Write-Utf8NoBom([string]$Path, [string]$Text) {
 if ($Help) {
     Write-Host @"
 ==========================================================
-  Agentic Learning Studio — Windows Installer (v5.0.1)
+  Agentic Learning Studio — Windows Installer (v5.1.0)
 ==========================================================
 Usage: .\install.ps1 [OPTIONS]
 
@@ -58,7 +58,7 @@ Parameters:
 }
 
 Write-Host "==========================================================" -ForegroundColor Cyan
-Write-Host "  Agentic Learning Studio — Universal Installer (v5.0.1)  " -ForegroundColor Cyan
+Write-Host "  Agentic Learning Studio — Universal Installer (v5.1.0)  " -ForegroundColor Cyan
 Write-Host "==========================================================" -ForegroundColor Cyan
 
 $HomeDir = if ($env:USERPROFILE) { $env:USERPROFILE } else { $HOME }

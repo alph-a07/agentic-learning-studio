@@ -8533,7 +8533,8 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         }
         if (el.classList.contains('mermaid-diagram-box')) {
           const ta = el.querySelector('.mermaid-src-editor');
-          const src = (ta ? ta.value : el.getAttribute('data-mermaid-src') || '').trim();
+          const rawVal = ta ? ta.value : '';
+          const src = (rawVal.trim() ? rawVal : (el.getAttribute('data-mermaid-src') || '')).trim();
           blocks.push('```mermaid\n' + src + '\n```');
           return;
         }
@@ -8639,7 +8640,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         const src = box.getAttribute('data-mermaid-src') || '';
         const ta = document.createElement('textarea');
         ta.className = 'mermaid-src-editor';
-        ta.value = src;
+        ta.textContent = src;
         ta.setAttribute('oninput', 'refreshMermaidEditBlock(this)');
         ta.setAttribute('onkeydown', 'event.stopPropagation()');
         box.appendChild(ta);

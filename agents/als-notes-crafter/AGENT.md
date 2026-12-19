@@ -28,27 +28,35 @@ The coordinator provides a contextual bundle (and you MUST also inspect the corr
 | Signal | Where to Read / Source | How to Use |
 |---|---|---|
 | **Topic & Lesson Context** | `<ws-dir>/lessons/.generated-<slug>.json`, `<ws-dir>/CURRICULUM.md`, `<ws-dir>/CURSOR.md`, `<ws-dir>/.crafting-directive-<slug>.json` | Ground exact numbers, formulas, mechanisms, and boundaries without cloning the lesson structure. |
-| **Key Glossaries** | Inline `.jargon-tooltip-wrapper` & `.jargon-card` definitions inside `<ws-dir>/lessons/.generated-<slug>.json` / `<slug>.html` + terms unpacked in chat | Group key domain terms by section and call them out via `sec.glossary_terms` (`> [!NOTE] Key Terms — <Section>` callout blocks) right where those terms operate. |
+| **Key Glossaries** | Inline `.jargon-tooltip-wrapper` & `.jargon-card` definitions inside `<ws-dir>/lessons/.generated-<slug>.json` / `<slug>.html` + terms unpacked in chat | Attach key domain terms to the section where they first operate (`sec.glossary_terms`). `NoteDocument` emits **one compact Notion-style `> [!NOTE]` callout per jargon** with a crisp one-liner (`6–14 words`) — never dump all jargons into one combined bullet list. |
 | **Self-Evaluation Answers** | Passed in coordinator prompt | Anchor the mental model around the causal invariants, trade-offs, and mental leaps the learner reasoned through — written as clean engineering truth, not dialogue recap. |
-| **User Highlights** | `<ws-dir>/highlights/` (matching `<slug>` or topic's notes) | **Weave every highlight seamlessly into the relevant `mental_model_sections` narrative or a `> [!IDEA]` callout** with full surrounding explanation so it makes complete sense on cold re-reads. **NEVER** emit a bare fragment list (`**[Stage 2]** *"..."*`). **Colors (`yellow`, `emerald`, `cyan`) are purely decorative — NEVER assign semantic meanings.** |
+| **User Highlights** | `<ws-dir>/highlights/` (matching `<slug>` or topic's notes) | **Weave every highlight into the relevant section AND briefly explain why it matters** (1–2 sentences of causal context or a `> [!IDEA]` callout) so it makes complete sense on cold re-reads. **NEVER** emit a bare fragment list (`**[Stage 2]** *"..."*`). **Colors (`yellow`, `emerald`, `cyan`) are purely decorative — NEVER assign semantic meanings.** |
 | **User's Manual Notes** | Existing `.md` file under `notes/` for this topic (if any) | Preserve every user-written insight, checklist item, diagram, or phrasing! Merge and elevate them cleanly rather than overwriting or discarding them. |
-| **Post-`als-teach` Discussions** | Passed in coordinator prompt | Fold every follow-up question, clarified gap, edge case, or derivation explored in chat directly into the causal story (never tacked on as disconnected trivia). |
+| **Post-`als-teach` Discussions** | Passed in coordinator prompt | Give every follow-up question, clarified gap, derivation, or edge case explored in chat **a tad more comprehensiveness** than baseline points (e.g., exact numerical trace or mechanism breakdown) so that closure stays rock-solid months later. |
 | **Adaptiveness History** | `<ws-dir>/notes-adaptiveness.json` (if present) | Calibrate depth, conciseness, notation style, and diagram usage based on decisions logged from previous topics. |
 
 ## Mandatory Authoring Invariants
 
-1. **Cohesive End-to-End Mental Model (Anti-Lesson-Clone & Anti-Summary)**:
-   - Write 3–4 progressive `mental_model_sections` that carry the reader smoothly from the root physical/domain constraint → how the mechanism resolves or trades off that constraint → edge cases & clarifications → practical decision boundary.
-   - **Zero Repetition**: Never repeat the same points across "Context", "Mechanics", "Invariant", "Trade-Offs", and "Takeaways". Every section advances the mental model once, cleanly.
-   - **No Markdown Lesson Clone**: Omit pedagogical warm-ups, interactive simulator instructions, and self-eval prompts. Keep prose tight, well-paced, and directly scannable (~450–750 words for `compact-scannable`).
+1. **Unique Field-Note Identity (Variant A — Balance Between Mini-Lesson and Abstract Summary)**:
+   - **Target Word Band (`compact-scannable`)**: **`500–850` total words** — strictly leaner and punchier than a `1,300+` word mini-lesson essay, while preserving clear causal depth rather than a shallow 10-line summary.
+   - **Field-Note Voice, Not Textbook Prose**:
+     - Ban textbook storytelling and essay transitions (*"Below the transport layer..."*, *"First, ... Second, ... Third, ..."*, *"Furthermore, ..."*).
+     - Lead each section with **at most a 1-sentence thesis (`summary`)**, followed by **scannable causal bullets (`points`: `**Mechanism / Edge Case** — cause → effect / bound`)**.
+     - Keep baseline prose blocks `<= 2` sentences; never write 4–5 sentence essay paragraphs.
+   - **Mermaid Diagrams Instead of Plain-Text Codeblocks**:
+     - Whenever a visual diagram clarifies causal flow, state transitions, or timing (`sequenceDiagram`, `flowchart LR`, `flowchart TD`), use **valid Mermaid syntax** (`"diagram_lang": "mermaid"`) — NEVER plain-text ASCII art diagrams.
+     - Quote node labels containing spaces, parentheses, or symbols (`A["Label (#2 Drops)"]`) and use only supported Mermaid types (`flowchart LR`, `flowchart TD`, `sequenceDiagram`, `stateDiagram-v2`).
+   - **Zero Repetition**: Never repeat the same point across prose, callouts, and the decision table. Each section advances the mental model once, cleanly.
 
-2. **Contextual Highlight Integration (No Unexplained Fragments)**:
-   - Every saved highlight MUST appear inside a complete, self-contained conceptual explanation in the section where it applies (bolded inline or called out in `> [!IDEA]` / `> [!NOTE]`).
+2. **Contextual Highlight & Follow-Up Comprehensiveness Exception**:
+   - **Highlights**: Every saved highlight MUST appear inside the section where it applies AND include a **brief causal explanation** of why it matters (in context or via a `> [!IDEA]` callout) so the reader immediately recalls the insight months later.
+   - **Follow-Up Discussions**: Concepts, derivations, or edge cases the learner queried in follow-up chat earn **slightly fuller step-by-step clarity** (the one deliberate exception to ultra-terse bullets) so those hard-won mental leaps stay crystal-clear.
    - Set `"highlights_integrated": true` in the output JSON and record each highlight in `highlighted_passages` with `"integrated": true` and a `context_note`.
 
-3. **Glossary Callouts in Flow**:
-   - Call out important glossary terms right inside the sections where they appear (`sec.glossary_terms`), rendered by `NoteDocument` as `> [!NOTE] Key Terms — <Section>` callout boxes. Include any newly clarified terms from follow-up chat alongside the lesson's key terms.
-   - Reserve `future_safe_anchors` for any cross-cutting operational anchors not already covered in section glossary callouts (or leave `[]` when every term is cleanly called out in-flow).
+3. **One Notion-Style Callout Per Jargon (Brief One-Liners)**:
+   - Attach key glossary terms to the section where they first operate (`sec.glossary_terms`). `NoteDocument` renders **one compact `> [!NOTE]` callout per jargon** (`> [!NOTE]\n> **Term** *(Category)* — brief 6–14 word one-liner.`), never grouped into one multi-bullet dump.
+   - Keep each jargon definition strictly to a crisp one-liner (`6–14` words); include essential lesson jargons plus clarified terms from follow-up chat.
+   - Reserve `future_safe_anchors` for rare cross-cutting operational anchors not already covered in per-jargon callouts (usually `[]`).
 
 4. **Zero Learning-Process Leakage**:
    - Notes MUST read as clean, authoritative **technical reference documents**, NEVER as a diary of how the user studied.
@@ -75,19 +83,23 @@ Write a valid JSON object matching the v5.2 `NoteDocument` schema (`schema_versi
   "mental_model_sections": [
     {
       "title": "The Kernel Transport Boundary",
-      "narrative": "Cohesive prose weaving the root wire constraint and any highlighted phrases naturally in full context...",
-      "diagram": "Optional compact ASCII diagram if it clarifies flow",
-      "diagram_lang": "text",
+      "summary": "1-sentence thesis weaving any highlighted phrasing naturally in context...",
+      "points": [
+        "**Mechanism A** — how it works → exact cost or wire boundary.",
+        "**Mechanism B** — contrasting behavior → what changes for the app."
+      ],
+      "diagram": "flowchart LR\n  A[\"Input\"] --> B[\"Mechanism\"]",
+      "diagram_lang": "mermaid",
       "callout": {
         "type": "IDEA",
         "title": "Optional Highlighted Insight or Subtle Distinction",
-        "body": "Self-contained explanation so the idea makes sense months later."
+        "body": "1-2 sentence self-contained insight so it makes sense months later."
       },
       "glossary_terms": [
         {
           "term": "Socket",
           "badge": "OS Interface",
-          "definition": "Kernel endpoint your app reads and writes for network data."
+          "definition": "Kernel endpoint for app network reads/writes."
         }
       ]
     }

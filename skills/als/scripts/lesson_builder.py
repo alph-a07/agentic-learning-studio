@@ -2451,8 +2451,8 @@ class NoteDocument:
             return cls.from_dict(json.load(f))
 
     def _format_glossary_callout(self, terms: List[Dict[str, Any]], heading: str = "Key Terms") -> List[str]:
-        """Format glossary terms as a clean GitHub/Obsidian/Dashboard [!NOTE] callout block."""
-        rows: List[str] = []
+        """Format each glossary term as its own compact Notion-style [!NOTE] one-liner callout."""
+        blocks: List[str] = []
         for g in terms:
             if not isinstance(g, dict):
                 continue
@@ -2461,10 +2461,12 @@ class NoteDocument:
             defn = re.sub(r"\s+", " ", str(g.get("definition") or g.get("body") or g.get("desc") or "")).strip()
             if term and defn:
                 badge_str = f" *({badge})*" if badge else ""
-                rows.append(f"> - **{term}**{badge_str}: {defn}")
-        if not rows:
-            return []
-        return [f"> [!NOTE] {heading}", *rows, ""]
+                blocks.extend([
+                    "> [!NOTE]",
+                    f"> **{term}**{badge_str} — {defn}",
+                    "",
+                ])
+        return blocks
 
     def _to_markdown_mental_model(self, domain_pack: str = "system-design") -> str:
         """Render v5.2 cohesive end-to-end mental-model reference note."""
@@ -2497,6 +2499,10 @@ class NoteDocument:
                 lines.append(f"## {sec_title}")
                 lines.append("")
 
+            summary = str(sec.get("summary") or "").strip()
+            if summary:
+                lines.extend([summary, ""])
+
             narrative = sec.get("narrative") or sec.get("body") or sec.get("content") or ""
             if isinstance(narrative, list):
                 for para in narrative:
@@ -2506,9 +2512,17 @@ class NoteDocument:
             elif str(narrative).strip():
                 lines.extend([str(narrative).strip(), ""])
 
+            points = sec.get("points") or sec.get("bullets") or []
+            if points:
+                for pt in points:
+                    p_str = str(pt).strip()
+                    if p_str:
+                        lines.append(p_str if p_str.startswith("- ") else f"- {p_str}")
+                lines.append("")
+
             diagram = str(sec.get("diagram") or "").strip()
             if diagram:
-                lang = str(sec.get("diagram_lang") or "text").strip()
+                lang = str(sec.get("diagram_lang") or "mermaid").strip()
                 lines.extend([f"```{lang}", diagram, "```", ""])
 
             sec_formula = sec.get("formula")
@@ -2552,6 +2566,8 @@ class NoteDocument:
 
         if self.rules_of_thumb:
             lines.extend([
+                "---",
+                "",
                 "## Decision & Sizing Anchor" if _systems else "## Decision Rules & Bounds",
                 "| Choice / Trade-Off | When to Use It | Key Bound / Cost |" if _systems else "| Trade-Off / Constraint | When It Applies | Bound / Validity Condition |",
                 "| :--- | :--- | :--- |",

@@ -544,10 +544,9 @@ a:hover { border-bottom-color: var(--theme-accent); }
    ────────────────────────────────────────────────────────────────────────────── */
 
 .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-th, td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid var(--theme-border); }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; border: 1.5px solid var(--theme-border); }
+th, td { padding: 0.75rem 1rem; text-align: left; border: 1px solid var(--theme-border); }
 th { background: var(--theme-surface); font-weight: 600; color: var(--theme-text); }
-tr:last-child td { border-bottom: none; }
 tr:hover td { background: var(--theme-surface); }
 
 /* ──────────────────────────────────────────────────────────────────────────────

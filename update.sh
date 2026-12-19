@@ -244,6 +244,10 @@ if [ -n "$INSTANCE_DIR" ] && [ -d "$INSTANCE_DIR" ] && command -v python3 >/dev/
   if [ -f "$SETTINGS_FILE" ] && [ -f "$TEMPLATE_SETTINGS" ] && [ -f "$MERGE_SCRIPT" ]; then
     python3 "$MERGE_SCRIPT" --current "$SETTINGS_FILE" --template "$TEMPLATE_SETTINGS" --output "$SETTINGS_FILE" || true
   fi
+  if [ -f "${SOURCE_SKILL}/resources/studio-core.css" ]; then
+    mkdir -p "${INSTANCE_DIR}/assets" 2>/dev/null || true
+    cp "${SOURCE_SKILL}/resources/studio-core.css" "${INSTANCE_DIR}/assets/studio-core.css" 2>/dev/null || true
+  fi
   VERIFY_SCRIPT="${SOURCE_SKILL}/scripts/verify-instance.py"
   if [ -f "$VERIFY_SCRIPT" ]; then
     python3 "$VERIFY_SCRIPT" "$INSTANCE_DIR" || true

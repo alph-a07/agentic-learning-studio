@@ -3085,10 +3085,6 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       padding: 1px 6px;
       outline: none;
     }
-      padding: 20px 24px;
-      background: var(--surface);
-      box-sizing: border-box;
-    }
 
     /* NOTION TABLE & UNIVERSAL MARKDOWN RENDERING */
     .table-responsive-wrapper {
@@ -3099,11 +3095,13 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       box-shadow: 3px 3px 0px var(--shadow-color);
       background: var(--surface-container-lowest);
       -webkit-overflow-scrolling: touch;
+      box-sizing: border-box;
     }
 
     .notion-table {
       width: 100%;
       border-collapse: collapse;
+      border: 1px solid var(--border-color);
       font-size: 13px;
       text-align: left;
       min-width: 520px;
@@ -3117,28 +3115,18 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       text-transform: uppercase;
       letter-spacing: 0.05em;
       padding: 10px 14px;
+      border: 1px solid var(--border-color);
       border-bottom: 2px solid var(--border-color);
-      border-right: 1px solid var(--border-color);
       color: var(--on-surface);
       white-space: nowrap;
     }
 
     .notion-table td {
       padding: 10px 14px;
-      border-bottom: 1px solid var(--border-color);
-      border-right: 1px solid var(--border-color);
+      border: 1px solid var(--border-color);
       color: var(--on-surface);
       line-height: 1.6;
       vertical-align: top;
-    }
-
-    .notion-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    .notion-table th:last-child,
-    .notion-table td:last-child {
-      border-right: none;
     }
 
     .notion-table tbody tr:nth-child(even) td {
@@ -4265,7 +4253,8 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
     .md-rendered code { font-family: var(--font-mono); font-size: 12px; font-weight: 600; background: var(--surface-container-high); padding: 2px 6px; border: 1px solid var(--border-color); }
     .md-rendered pre { background: var(--primary); color: #ffffff; padding: 14px; border: 2px solid var(--border-color); overflow-x: auto; margin: 16px 0; font-family: var(--font-mono); font-size: 12px; box-shadow: 2px 2px 0px var(--shadow-color); }
     .md-rendered pre code { background: transparent; padding: 0; border: none; color: inherit; }
-    .md-rendered table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; }
+    .md-rendered table { width: 100%; border-collapse: collapse; border: 1.5px solid var(--border-color); margin: 16px 0; font-size: 13px; }
+    .md-rendered .table-responsive-wrapper table { margin: 0; border: none; }
     .md-rendered th, .md-rendered td { border: 1px solid var(--border-color); padding: 8px 12px; text-align: left; }
     .md-rendered th { background-color: var(--surface-container-high); font-family: var(--font-headline); font-weight: 700; }
     .md-rendered tr:nth-child(even) td { background-color: var(--surface-container-low); }
@@ -4316,8 +4305,8 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
     .md-rendered .callout-alert {
       border: 2px solid var(--border-color);
-      padding: 14px 18px;
-      margin: 20px 0;
+      padding: 11px 16px;
+      margin: 12px 0;
       box-shadow: 3px 3px 0px var(--shadow-color);
     }
     .md-rendered .callout-alert.alert-important {
@@ -4336,6 +4325,10 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
     .md-rendered .callout-alert.alert-warning {
       border-left: 5px solid #f59e0b;
       background-color: rgba(245, 158, 11, 0.06);
+    }
+    .md-rendered .callout-alert.alert-idea {
+      border-left: 5px solid #8b5cf6;
+      background-color: rgba(139, 92, 246, 0.06);
     }
     .md-rendered .callout-header {
       display: flex;
@@ -6070,6 +6063,9 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         }
       }
       if (typeof closeHighlightsSidebar === 'function') closeHighlightsSidebar();
+      if (modalId === 'note-modal') {
+        refreshData(false);
+      }
     }
 
     // Theme Management (Preset-driven)
@@ -6161,6 +6157,9 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     // Master Refresh
     async function refreshData(manual = false) {
+      const prevActive = document.activeElement;
+      const noteModalEl = document.getElementById('note-modal');
+      const isNoteModalActive = !!(noteModalEl && noteModalEl.classList.contains('active'));
       try {
         const res = await fetch('/api/status');
         if (!res.ok) return;
@@ -6180,14 +6179,18 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         // Load projects data
         loadProjects();
 
-        // Sync theme preset from active project settings on disk if not currently drafting settings
+        // Sync theme preset from active project settings on disk if not currently drafting settings or editing a note
         if (globalStatus.settings && globalStatus.settings.artifactStyle) {
           const diskPreset = globalStatus.settings.artifactStyle;
           const modal = document.getElementById('settings-modal');
           const isModalOpen = modal && modal.classList.contains('active');
-          if (!isModalOpen && diskPreset !== localStorage.getItem('sds_theme_preset')) {
+          if (!isModalOpen && !isNoteModalActive && diskPreset !== localStorage.getItem('sds_theme_preset')) {
             applyThemePreset(diskPreset);
           }
+        }
+
+        if (isNoteModalActive && prevActive && prevActive.closest && prevActive.closest('#note-modal') && document.activeElement !== prevActive) {
+          try { prevActive.focus({ preventScroll: true }); } catch (err) {}
         }
 
         if (manual) {
@@ -9124,6 +9127,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
           return;
         } else if (e.key === 'Escape') {
           e.preventDefault();
+          e.stopPropagation();
           closeNoteSlashMenu();
           return;
         }
@@ -9133,6 +9137,11 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         e.preventDefault();
         document.execCommand('insertText', false, '  ');
         handleRichEditorInput();
+      }
+
+      // Prevent editor typing (/, ?, 1-3, f, space) from bubbling to global dashboard shortcuts
+      if (e.key !== 'Escape') {
+        e.stopPropagation();
       }
     }
 
@@ -9254,8 +9263,8 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
           }
           if (!isAuto) {
             showToast('Note saved to project repository');
+            refreshData();
           }
-          refreshData();
         } else {
           updateNoteSaveStatus('dirty');
           if (!isAuto) showToast('Failed to save note');
@@ -9849,6 +9858,16 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     // Keyboard navigation (Esc, Space, 1, 2, 3, ?, /)
     window.addEventListener('keydown', (e) => {
+      const ae = document.activeElement;
+      const isEditingText = !!(
+        ae && (
+          ['INPUT', 'TEXTAREA', 'SELECT'].includes(ae.tagName) ||
+          ae.isContentEditable ||
+          (typeof ae.closest === 'function' && ae.closest('[contenteditable="true"]'))
+        )
+      );
+      const anyModalOpen = !!document.querySelector('.modal-overlay.active');
+
       if (e.key === 'Escape') {
         const revSearchInp = document.getElementById('revision-search');
         if (document.activeElement === revSearchInp) {
@@ -9869,7 +9888,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         closeModal('settings-modal');
         closeModal('shortcuts-modal');
         closeModal('topic-status-modal');
-      } else if (e.key === '?' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+      } else if (e.key === '?' && !isEditingText && !anyModalOpen) {
         e.preventDefault();
         const scModal = document.getElementById('shortcuts-modal');
         if (scModal && scModal.classList.contains('active')) {
@@ -9877,7 +9896,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         } else {
           openShortcutsModal();
         }
-      } else if (e.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+      } else if (e.key === '/' && !isEditingText && !anyModalOpen) {
         const curPanel = document.getElementById('panel-curriculum');
         const revPanel = document.getElementById('panel-revision');
         if (curPanel && curPanel.classList.contains('active')) {
@@ -9897,19 +9916,15 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         }
       } else if (e.key === 'f' || e.key === 'F') {
         const lessonModal = document.getElementById('lesson-modal');
-        if (lessonModal && lessonModal.classList.contains('active')) {
-          if (!['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
-            toggleLessonFullscreen();
-          }
+        if (lessonModal && lessonModal.classList.contains('active') && !isEditingText) {
+          toggleLessonFullscreen();
         }
       }
 
-      const isInputFocused = ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName);
-      const anyModalOpen = !!document.querySelector('.modal-overlay.active');
       const revPanel = document.getElementById('panel-revision');
       const isRevActive = revPanel && revPanel.classList.contains('active');
 
-      if (isRevActive) {
+      if (isRevActive && !anyModalOpen && !isEditingText) {
         if (e.code === 'Space') {
           e.preventDefault();
           if (!revisionRevealed) {
@@ -9922,10 +9937,8 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
           e.preventDefault();
           navigateRevision(1);
         } else if (e.key === 't' || e.key === 'T') {
-          if (!['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
-            e.preventDefault();
-            toggleTrap();
-          }
+          e.preventDefault();
+          toggleTrap();
         } else if (revisionRevealed) {
           if (e.key === '1') {
             e.preventDefault();
@@ -9938,7 +9951,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
             rateRevision('mastered');
           }
         }
-      } else if (!isInputFocused && !anyModalOpen) {
+      } else if (!isEditingText && !anyModalOpen) {
         if (e.key === '1') { switchTab('projects'); }
         else if (e.key === '2') { switchTab('curriculum'); }
         else if (e.key === '3') { switchTab('revision'); }
@@ -10407,6 +10420,23 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
 </html>
 """
 
+def sync_workspace_shared_css(inst_dir):
+    """Ensure <inst_dir>/assets/studio-core.css is up-to-date for offline & delivered HTML lessons."""
+    if not inst_dir or not os.path.isdir(inst_dir):
+        return
+    src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "resources", "studio-core.css")
+    if not os.path.isfile(src):
+        return
+    assets_dir = os.path.join(inst_dir, "assets")
+    dst = os.path.join(assets_dir, "studio-core.css")
+    try:
+        os.makedirs(assets_dir, exist_ok=True)
+        if not os.path.isfile(dst) or os.path.getmtime(src) > os.path.getmtime(dst) or os.path.getsize(src) != os.path.getsize(dst):
+            shutil.copy2(src, dst)
+    except Exception:
+        pass
+
+
 class StudioDashboardHandler(BaseHTTPRequestHandler):
     inst_dir = None
     base_dir = None
@@ -10440,6 +10470,7 @@ class StudioDashboardHandler(BaseHTTPRequestHandler):
                             if StudioDashboardHandler.inst_dir != expected_inst:
                                 StudioDashboardHandler.inst_dir = expected_inst
                                 StudioDashboardHandler.base_dir = get_base_dir_from_inst(expected_inst)
+                                sync_workspace_shared_css(expected_inst)
                         break
         except Exception:
             pass
@@ -10918,6 +10949,26 @@ html:not(.dark) ::-webkit-scrollbar-thumb {{
 ::selection {{
   background-color: rgba(0, 229, 255, 0.28) !important;
   color: inherit !important;
+}}
+
+/* Ensure complete 4-sided borders on rendered tables across already-delivered & upcoming lessons */
+table {{
+  border-collapse: collapse;
+  border: 1.5px solid var(--border, #475569) !important;
+}}
+table th,
+table td {{
+  border: 1px solid var(--border, #475569) !important;
+}}
+.tradeoff-table {{
+  border: 1px solid var(--card-border, var(--border, #475569)) !important;
+}}
+.tradeoff-table tr:last-child td {{
+  border-bottom: none !important;
+}}
+.tradeoff-table th:last-child,
+.tradeoff-table td:last-child {{
+  border-right: none !important;
 }}
 html.dark ::selection {{
   background-color: rgba(0, 229, 255, 0.32) !important;
@@ -11850,6 +11901,7 @@ def main():
     StudioDashboardHandler.inst_dir = inst_dir
     StudioDashboardHandler.base_dir = base_dir
     StudioDashboardHandler.pinned_instance = bool(args.instance_dir or args.project_id)
+    sync_workspace_shared_css(inst_dir)
 
     host = "0.0.0.0" if args.network else "127.0.0.1"
     server, running_port = bind_dashboard_server(

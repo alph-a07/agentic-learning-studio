@@ -754,7 +754,7 @@ def main():
 
     # Incorporate key glossary terms from lesson context (unless already integrated/callouted by agentic v5.2 JSON)
     has_glossary_callout = bool(
-        re.search(r"^>\s*\[!NOTE\]\s*(?:Key Terms|Key Glossary|Glossary)", note_body, re.MULTILINE)
+        re.search(r"^>\s*\[!NOTE\]", note_body, re.MULTILINE)
         or "## Key Glossary" in note_body
     )
     if not is_v52_mental_model and not has_glossary_callout:

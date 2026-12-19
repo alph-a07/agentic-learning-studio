@@ -624,7 +624,11 @@ class TestLessonBuilderAndTooltips(unittest.TestCase):
             "mental_model_sections": [
                 {
                     "title": "Two Contrasting Kernel Engines",
-                    "narrative": "TCP and UDP are **two contrasting kernel engines** sitting **between your app's Socket and the IP card**, wrapping raw IP packets with different state machines.",
+                    "summary": "TCP and UDP are **two contrasting kernel engines** sitting **between your app's Socket and the IP card**.",
+                    "points": [
+                        "**TCP (`SOCK_STREAM`)** — buffers bytes into an ordered stream → merges `send()` boundaries.",
+                        "**UDP (`SOCK_DGRAM`)** — stateless pass-through → preserves exact datagram boundaries."
+                    ],
                     "glossary_terms": [
                         {"term": "Socket", "badge": "OS Interface", "definition": "Kernel endpoint your app reads and writes."}
                     ],
@@ -641,8 +645,7 @@ class TestLessonBuilderAndTooltips(unittest.TestCase):
         md = NoteDocument.from_dict(payload).to_markdown()
         self.assertIn("> [!INVARIANT] Core Mental Model", md)
         self.assertIn("## Two Contrasting Kernel Engines", md)
-        self.assertIn("> [!NOTE] Key Terms — Two Contrasting Kernel Engines", md)
-        self.assertIn("**Socket** *(OS Interface)*: Kernel endpoint your app reads and writes.", md)
+        self.assertIn("> [!NOTE]\n> **Socket** *(OS Interface)* — Kernel endpoint your app reads and writes.", md)
         self.assertNotIn("## Highlighted Passages", md)
         self.assertNotIn("## Key Glossary", md)
 
@@ -668,7 +671,7 @@ class TestLessonBuilderAndTooltips(unittest.TestCase):
             with open(out_md, "r", encoding="utf-8") as rf:
                 rendered = rf.read()
             self.assertNotIn("## Highlighted Passages", rendered)
-            self.assertIn("> [!NOTE] Key Terms — Two Contrasting Kernel Engines", rendered)
+            self.assertIn("> [!NOTE]\n> **Socket** *(OS Interface)* — Kernel endpoint your app reads and writes.", rendered)
 
 
 if __name__ == "__main__":

@@ -78,13 +78,16 @@ You eliminate authoring confirmation bias by enforcing the 8 Hard Pre-Flight Che
 
 Check #0 (custom instructions, including `INSTRUCTIONS.md ## Study Notes`) runs first. Then evaluate these 7 Hard Notes Checks:
 
-1. **Cohesive End-to-End Mental Model (Anti-Clone & Anti-Abstract Check)**:
-   - Verify the note reads as a **unified, flowing conceptual mental model** derived from what the learner understood (lesson + self-evaluation + follow-up discussions) — retaining the exact closure achieved without copying the full lesson structure or compressing into redundant bullet summaries across multiple sections.
-2. **Topic Context, Key Glossaries (In-Flow Callouts) & Technical Accuracy**:
-   - Cross-check against `<ws-dir>/lessons/.generated-<slug>.json` and `<ws-dir>/CURRICULUM.md`. Verify numbers, formulas, failure boundaries, and key glossary terms (including terms clarified in follow-up chat) are accurate without unhedged absolutes, and called out cleanly via `> [!NOTE]` glossary callouts inside the relevant sections (`sec.glossary_terms`).
-3. **Contextual Highlight Integration & User Context Completeness**:
-   - Verify the draft integrates the user's **self-evaluation answers**, **saved highlights** (`<ws-dir>/highlights/`), **existing manual notes** (no user-written content dropped), and **additional post-`als-teach` discussions**.
-   - **FAIL** if saved highlights are dumped as unexplained fragment bullets (`**[Stage N]** *"..."*`). Every highlight MUST be woven into a self-contained conceptual explanation (`highlights_integrated: true`).
+1. **Field-Note Identity & Anti-Mini-Lesson Balance Check**:
+   - Verify the note follows the **Structured Field-Note format (`500–850` words under `compact-scannable`)**, balanced between a mini-lesson and an abstract summary — NOT a `1,000+` word mini-lesson essay and NOT a shallow abstract.
+   - **FAIL** if the note uses multi-sentence textbook prose paragraphs (except brief 1–2 sentence causal clarifications for follow-up discussions/highlights) or essay transitions like *"First, ... Second, ... Third, ... Furthermore, ..."*, or repeats the same points across sections and the decision table.
+   - **Mermaid Visuals Check**: Verify any diagrams use valid **Mermaid** (````mermaid`, e.g., `flowchart LR`, `flowchart TD`, `sequenceDiagram`) rather than plain-text ASCII art codeblocks.
+2. **Topic Context, Per-Jargon Notion Callouts & Technical Accuracy**:
+   - Cross-check against `<ws-dir>/lessons/.generated-<slug>.json` and `<ws-dir>/CURRICULUM.md`. Verify numbers, formulas, failure boundaries, and key glossary terms (including terms clarified in follow-up chat) are accurate without unhedged absolutes.
+   - Verify each key jargon is emitted as **its own compact `> [!NOTE]` Notion-like callout** (`sec.glossary_terms`, `6–14` words per one-liner) in the section where it first operates — NOT dumped together into one giant glossary list.
+3. **Contextual Highlight & Follow-Up Comprehensiveness**:
+   - Verify the draft integrates the user's **self-evaluation answers**, **saved highlights** (`<ws-dir>/highlights/`), **existing manual notes** (no user-written content dropped), and **additional post-`als-teach` discussions** — giving highlights and follow-up discussions slightly fuller causal explanation so why they matter stays clear months later.
+   - **FAIL** if saved highlights are dumped as unexplained fragment bullets (`**[Stage N]** *"..."*`) or included without explaining *why* they matter (`highlights_integrated: true`).
 4. **Adaptiveness Continuity**:
    - Read `<ws-dir>/notes-adaptiveness.json` (both prior topic entries and the newly logged entry for this topic). Verify the note's granularity, formatting, and scaffolding honor the learner's logged adaptiveness preferences.
 5. **Zero Learning-Process Leakage**:

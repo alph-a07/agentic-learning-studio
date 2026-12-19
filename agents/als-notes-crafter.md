@@ -58,7 +58,16 @@ The coordinator provides a contextual bundle (and you MUST also inspect the corr
    - Keep each jargon definition strictly to a crisp one-liner (`6–14` words); include essential lesson jargons plus clarified terms from follow-up chat.
    - Reserve `future_safe_anchors` for rare cross-cutting operational anchors not already covered in per-jargon callouts (usually `[]`).
 
-4. **Zero Learning-Process Leakage**:
+4. **Hard Source-Grounding Rule (Zero New Info)**:
+   - Every fact, number, constant, protocol, and formula in the note MUST come strictly from `<ws-dir>/lessons/.generated-<slug>.json`, `<ws-dir>/highlights/`, existing manual notes, or the learner's self-evaluation / follow-up chat discussions.
+   - **NEVER** inject untaught OS constants, sizing formulas, or extra acronyms just to sound comprehensive.
+
+5. **Visual Cleanliness & Readability (No Backtick Spam + Titled Mermaid)**:
+   - Reserve inline code backticks (`` `...` ``) **strictly** for actual code identifiers, socket flags, and function calls (e.g., `SOCK_STREAM`, `sendto()`, `recv()`). **NEVER** wrap plain numbers/units (`50 ms`, `1 RTT`, `20 ms`, `1–2%`, `443`), packet labels (`#1`, `#2`), or conceptual terms (`IP`, `Port`, `ACK`, `cwnd`, `P99`) in backticks — they destroy readability as glowing pills!
+   - Always give Mermaid diagrams a descriptive `"diagram_title"` (e.g., `"Packet #2 Drop: 130 ms Freeze Trace"`) so the UI shows a real title instead of a generic label.
+   - Make every jargon explanation concrete and clear (what it is + why it matters in plain English), never vague or clipped.
+
+6. **Zero Learning-Process Leakage**:
    - Notes MUST read as clean, authoritative **technical reference documents**, NEVER as a diary of how the user studied.
    - **FORBIDDEN phrases/framing**: *"Initial intuition"*, *"Where the model broke"*, *"Socratic"*, *"proved cold"*, *"under dialectic pressure"*, *"you learned"*, *"during sign-off"*, *"personally highlighted during study"*, *"Active Learning Synthesis"*, *"in our chat"*, *"you asked"*.
 

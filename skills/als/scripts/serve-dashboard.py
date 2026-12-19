@@ -4247,8 +4247,9 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
     .md-rendered h1 { font-family: var(--font-headline); font-size: 26px; font-weight: 800; margin: 24px 0 12px 0; padding-bottom: 8px; border-bottom: 2px solid var(--border-color); }
     .md-rendered h2 { font-family: var(--font-headline); font-size: 20px; font-weight: 700; margin: 20px 0 10px 0; padding-bottom: 6px; border-bottom: 1px solid var(--border-color); }
     .md-rendered h3 { font-family: var(--font-headline); font-size: 16px; font-weight: 700; margin: 16px 0 8px 0; }
-    .md-rendered p { margin: 12px 0; font-size: 14px; line-height: 1.7; }
-    .md-rendered ul, .md-rendered ol { margin: 12px 0 12px 24px; font-size: 14px; line-height: 1.7; }
+    .md-rendered p { margin: 14px 0; font-size: 14px; line-height: 1.85; }
+    .md-rendered ul, .md-rendered ol { margin: 12px 0 14px 24px; font-size: 14px; line-height: 1.85; }
+    .md-rendered li { margin-bottom: 8px; line-height: 1.85; }
     .md-rendered blockquote { border-left: 4px solid var(--primary-container); background: var(--surface-container-low); padding: 10px 16px; margin: 16px 0; font-style: italic; }
     .md-rendered code { font-family: var(--font-mono); font-size: 12px; font-weight: 600; background: var(--surface-container-high); padding: 2px 6px; border: 1px solid var(--border-color); }
     .md-rendered pre { background: var(--primary); color: #ffffff; padding: 14px; border: 2px solid var(--border-color); overflow-x: auto; margin: 16px 0; font-family: var(--font-mono); font-size: 12px; box-shadow: 2px 2px 0px var(--shadow-color); }
@@ -5818,11 +5819,17 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         const rawTrimmed = cb.code.trim();
         const attrSrc = rawTrimmed.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
         if (cb.lang === 'mermaid') {
+          let mmdTitle = 'DIAGRAM';
+          const titleMatch = rawTrimmed.match(/^(?:%%\s*title:\s*|accTitle:\s*)(.+)$/im);
+          if (titleMatch && titleMatch[1].trim()) {
+            mmdTitle = titleMatch[1].trim();
+          }
+          const escMmdTitle = mmdTitle.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
           blockHtml = `<div class="mermaid-diagram-box" contenteditable="false" data-lang="mermaid" data-mermaid-src="${attrSrc}">
             <div class="diagram-header">
               <span style="display:flex; align-items:center; gap:6px;">
                 <span class="material-symbols-outlined" style="font-size:14px;">account_tree</span>
-                <span>MERMAID FLOWCHART</span>
+                <span>${escMmdTitle}</span>
               </span>
               <div style="display:flex; align-items:center; gap:6px;">
                 <button type="button" class="code-copy-btn" onclick="copyMermaidSource(this)" title="Copy Mermaid source">

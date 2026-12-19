@@ -2523,6 +2523,9 @@ class NoteDocument:
             diagram = str(sec.get("diagram") or "").strip()
             if diagram:
                 lang = str(sec.get("diagram_lang") or "mermaid").strip()
+                diagram_title = str(sec.get("diagram_title") or "").strip()
+                if lang == "mermaid" and diagram_title and not re.search(r"^(?:%%\s*title:|accTitle:)", diagram, re.IGNORECASE | re.MULTILINE):
+                    diagram = f"%% title: {diagram_title}\n{diagram}"
                 lines.extend([f"```{lang}", diagram, "```", ""])
 
             sec_formula = sec.get("formula")

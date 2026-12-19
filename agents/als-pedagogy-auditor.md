@@ -95,7 +95,11 @@ Check #0 (custom instructions, including `INSTRUCTIONS.md ## Study Notes`) runs 
 6. **Decorative-Only Highlight Colors**:
    - FAIL if highlight colors (`yellow`, `emerald`, `cyan`) are assigned semantic meanings like *"Key Concept"*, *"Invariant"*, or *"Question"*.
 7. **Frictionless & Future-Safe (Temporal Distance Check)**:
-   - Evaluate whether a reader returning **3–12 months later** (with faded memory of the lesson) can re-grasp every mechanism, formula variable, highlighted insight, and trade-off without external lookups. Ensure in-flow glossary callouts or `future_safe_anchors` cover non-obvious terms cleanly.
+   - Evaluate whether a reader returning **3–12 months later** (with faded memory of the lesson) can re-grasp every mechanism, formula variable, highlighted insight, and trade-off without external lookups. Ensure jargon explanations are concrete and clear (never vague fragments).
+8. **Strict Source Grounding & Readability Check (No Backtick Spam)**:
+   - **FAIL** if the note introduces untaught facts, OS constants, or formulas that did NOT appear in the lesson AST, highlights, manual notes, or chat discussions.
+   - **FAIL** if prose overuses inline code backticks on plain numbers, units, packet labels, or normal conceptual terms (reserve backticks strictly for actual code identifiers/functions/flags).
+   - Verify Mermaid diagrams include a descriptive `%% title: ...` title.
 
 For Notes Audit Mode, return:
 ```markdown

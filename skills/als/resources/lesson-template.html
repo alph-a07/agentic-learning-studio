@@ -4,10 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{PAGE_TITLE}}</title>
+  {{SHARED_CORE_CSS_LINK}}
   <style id="als-standalone-theme-vars">
 {{THEME_CSS_VARS}}
   </style>
-  <style id="studio-core-css">
+  <style id="studio-core-css-fallback">
 {{INLINE_STUDIO_CORE_CSS}}
   </style>
   <style>
@@ -25,8 +26,8 @@
       --background: #0f172a;
       --foreground: #f8fafc;
       --card: #1e293b;
-      --card-border: #334155;
-      --border: #334155;
+      --card-border: #475569;
+      --border: #475569;
       --muted-foreground: #94a3b8;
       --primary: #3b82f6;
       --primary-hover: #2563eb;
@@ -730,6 +731,57 @@
     html[data-theme="solarized-ink"] .text-rose-400,
     html:not(.dark) .text-rose-300,
     html:not(.dark) .text-rose-400 { color: #be123c !important; }
+
+    /* Light mode surface overrides for high contrast */
+    html:not(.dark) .bg-stone-900,
+    html:not(.dark) .bg-stone-900\/80,
+    html:not(.dark) .bg-stone-950 {
+      background-color: var(--card, #f8fafc) !important;
+      color: var(--foreground, #0f172a) !important;
+      border-color: var(--border, #d4d0c4) !important;
+    }
+    html:not(.dark) .bg-stone-800 {
+      background-color: var(--theme-surface-elevated, #f0ede6) !important;
+      color: var(--foreground, #334155) !important;
+      border-color: var(--border, #d4d0c4) !important;
+    }
+    html:not(.dark) .border-stone-800,
+    html:not(.dark) .border-stone-700 {
+      border-color: var(--border, #d4d0c4) !important;
+    }
+    html:not(.dark) .text-stone-300,
+    html:not(.dark) .text-stone-400 {
+      color: var(--muted-foreground, #5a5650) !important;
+    }
+    html:not(.dark) .jargon-card {
+      background: #fffbeb !important;
+      border-color: #fcd34d !important;
+    }
+    html:not(.dark) .jargon-title {
+      color: #b45309 !important;
+    }
+    html:not(.dark) .jargon-pill {
+      background: #fef3c7 !important;
+      color: #92400e !important;
+    }
+    html:not(.dark) .jargon-inline-cue,
+    html:not(.dark) .jargon-pill-cue {
+      background: #fef3c7 !important;
+      border-color: #f59e0b !important;
+      color: #b45309 !important;
+    }
+    html:not(.dark) .jargon-popover-card {
+      background: #ffffff !important;
+      border-color: #f59e0b !important;
+      box-shadow: 0 16px 40px -4px rgba(0, 0, 0, 0.15), 0 0 15px rgba(245, 158, 11, 0.1) !important;
+    }
+    html:not(.dark) .jargon-popover-title {
+      color: #b45309 !important;
+    }
+    html:not(.dark) .jargon-popover-badge {
+      background: #fef3c7 !important;
+      color: #92400e !important;
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] font-sans antialiased">

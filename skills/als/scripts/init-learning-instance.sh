@@ -1,5 +1,5 @@
 #!/bin/sh
-# Agentic Learning Studio — Learning Instance Initializer (v5.1.0)
+# Agentic Learning Studio — Learning Instance Initializer (v5.2.0)
 # Scaffolds an isolated .learning-studio/ workspace with starter-pack curricula,
 # curated Systems tracks, BYO markdown syllabi, or an empty studio skeleton,
 # and registers it in ~/.learning-studio/projects.json.

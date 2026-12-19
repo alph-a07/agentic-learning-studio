@@ -1,5 +1,5 @@
 #!/bin/sh
-# Agentic Learning Studio — Universal Uninstaller (v5.1.0)
+# Agentic Learning Studio — Universal Uninstaller (v5.2.0)
 # Removes Agentic Learning Studio (and legacy System Design Studio) skills,
 # subagents, chat commands, CLI wrappers and PATH entries across AI coding agents.
 # Learning workspaces are kept unless --purge is passed.
@@ -8,7 +8,7 @@ set -e
 (set -o pipefail) 2>/dev/null && set -o pipefail || true
 
 echo "=========================================================="
-echo "  Agentic Learning Studio — Skill Uninstaller (v5.1.0)    "
+echo "  Agentic Learning Studio — Skill Uninstaller (v5.2.0)    "
 echo "=========================================================="
 
 HOME_DIR="${HOME:-}"

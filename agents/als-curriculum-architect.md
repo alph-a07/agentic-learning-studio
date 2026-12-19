@@ -1,7 +1,7 @@
 ---
 name: als-curriculum-architect
 description: Universal BYOC Curriculum Architect. Converts a seed bundle (single topic, flat list, goal prompt, repo manifest, or structured file) into a prerequisite-ordered Tier > Cluster > Topic DAG with minute estimates and mastery gates. Outputs .generated-curriculum.json for deterministic compilation.
-version: 5.1.0
+version: 5.2.0
 author: Agentic Learning Studio
 tools: [read_file, write_file, edit_file, run_command]
 ---

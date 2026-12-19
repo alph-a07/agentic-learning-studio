@@ -681,11 +681,24 @@ def main():
                 except Exception:
                     pass
 
+    is_v52_mental_model = False
     if explicit_payload and NoteDocument:
         try:
-            note_keys = ("rules_of_thumb", "rulesOfThumb", "derived_invariant", "core_invariant", "core_context", "mechanics_and_failures", "future_safe_anchors")
+            note_keys = (
+                "mental_model_sections",
+                "mentalModelSections",
+                "sections",
+                "rules_of_thumb",
+                "rulesOfThumb",
+                "derived_invariant",
+                "core_invariant",
+                "core_context",
+                "mechanics_and_failures",
+                "future_safe_anchors",
+            )
             if any(k in explicit_payload for k in note_keys):
                 doc = NoteDocument.from_dict(explicit_payload)
+                is_v52_mental_model = bool(doc.mental_model_sections)
             else:
                 doc = NoteDocument.from_lesson(
                     explicit_payload,
@@ -693,11 +706,11 @@ def main():
                     friction=args.discussion_summary or "",
                     evidence=args.evidence or ""
                 )
-            if not doc.rules_of_thumb:
+            if not doc.rules_of_thumb and not is_v52_mental_model:
                 domain_rules = build_rules_of_thumb(args.topic_id, doc.title or topic.get("title", ""), domain_pack=domain_pack)
                 for r in domain_rules:
                     doc.add_rule(r[0], r[1], r[2])
-            note_body = doc.to_markdown()
+            note_body = doc.to_markdown(domain_pack=domain_pack)
         except Exception:
             note_body = None
 
@@ -739,16 +752,25 @@ def main():
     if not note_body:
         note_body = build_note_markdown(tier, cluster, topic, args.evidence, args.discussion_summary, args.hypothesis, today_str, domain_pack=domain_pack)
 
-    # Incorporate key glossary terms from lesson context (unless already rendered by agentic JSON)
-    if "## Key Glossary" not in note_body:
+    # Incorporate key glossary terms from lesson context (unless already integrated/callouted by agentic v5.2 JSON)
+    has_glossary_callout = bool(
+        re.search(r"^>\s*\[!NOTE\]\s*(?:Key Terms|Key Glossary|Glossary)", note_body, re.MULTILINE)
+        or "## Key Glossary" in note_body
+    )
+    if not is_v52_mental_model and not has_glossary_callout:
         glossary_terms = extract_lesson_glossary_terms(instance_dir, args.topic_id, topic)
         if glossary_terms:
             gl_section = format_glossary_markdown_section(glossary_terms)
             if gl_section:
                 note_body = note_body.rstrip() + "\n\n" + gl_section
 
-    # Incorporate learner highlights persisted on disk for this topic (unless already rendered by agentic JSON)
-    if "## Highlighted Passages" not in note_body:
+    # Incorporate learner highlights persisted on disk (unless already woven contextually by v5.2 crafter)
+    highlights_already_integrated = bool(
+        is_v52_mental_model
+        or (isinstance(explicit_payload, dict) and explicit_payload.get("highlights_integrated"))
+        or "## Highlighted Passages" in note_body
+    )
+    if not highlights_already_integrated:
         topic_highlights = load_topic_highlights(instance_dir, args.topic_id, topic)
         if topic_highlights:
             hl_section = format_highlights_markdown_section(topic_highlights)

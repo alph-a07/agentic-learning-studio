@@ -5,7 +5,7 @@ tools: [read_file, write_file, edit_file, run_command]
 subagent: true
 mainAgent: false
 metadata:
-  version: 5.1.0
+  version: 5.2.0
   author: Jeel Patel
   role: Adversarial Pedagogy Auditor
 ---
@@ -76,20 +76,23 @@ You eliminate authoring confirmation bias by enforcing the 8 Hard Pre-Flight Che
 
 ## Notes Audit Mode (Invoked on `/als-complete` for `<ws-dir>/.generated-note-<slug>.json`)
 
-Check #0 (custom instructions, including `INSTRUCTIONS.md ## Study Notes`) runs first. Then evaluate these 6 Hard Notes Checks:
+Check #0 (custom instructions, including `INSTRUCTIONS.md ## Study Notes`) runs first. Then evaluate these 7 Hard Notes Checks:
 
-1. **Topic Context, Key Glossaries & Technical Accuracy**:
-   - Cross-check against `<ws-dir>/lessons/.generated-<slug>.json` and `<ws-dir>/CURRICULUM.md`. Verify numbers, formulas, failure boundaries, and key glossary terms (`glossary_terms` / `future_safe_anchors`) match the topic's mechanics without unhedged absolutes.
-2. **User Context Completeness**:
+1. **Cohesive End-to-End Mental Model (Anti-Clone & Anti-Abstract Check)**:
+   - Verify the note reads as a **unified, flowing conceptual mental model** derived from what the learner understood (lesson + self-evaluation + follow-up discussions) — retaining the exact closure achieved without copying the full lesson structure or compressing into redundant bullet summaries across multiple sections.
+2. **Topic Context, Key Glossaries (In-Flow Callouts) & Technical Accuracy**:
+   - Cross-check against `<ws-dir>/lessons/.generated-<slug>.json` and `<ws-dir>/CURRICULUM.md`. Verify numbers, formulas, failure boundaries, and key glossary terms (including terms clarified in follow-up chat) are accurate without unhedged absolutes, and called out cleanly via `> [!NOTE]` glossary callouts inside the relevant sections (`sec.glossary_terms`).
+3. **Contextual Highlight Integration & User Context Completeness**:
    - Verify the draft integrates the user's **self-evaluation answers**, **saved highlights** (`<ws-dir>/highlights/`), **existing manual notes** (no user-written content dropped), and **additional post-`als-teach` discussions**.
-3. **Adaptiveness Continuity**:
+   - **FAIL** if saved highlights are dumped as unexplained fragment bullets (`**[Stage N]** *"..."*`). Every highlight MUST be woven into a self-contained conceptual explanation (`highlights_integrated: true`).
+4. **Adaptiveness Continuity**:
    - Read `<ws-dir>/notes-adaptiveness.json` (both prior topic entries and the newly logged entry for this topic). Verify the note's granularity, formatting, and scaffolding honor the learner's logged adaptiveness preferences.
-4. **Zero Learning-Process Leakage**:
-   - FAIL if the draft contains meta-commentary about studying/learning (*"Initial intuition"*, *"Where the model broke"*, *"Socratic"*, *"proved cold"*, *"under dialectic pressure"*, *"you learned"*, *"during sign-off"*, *"personally highlighted"*).
-5. **Decorative-Only Highlight Colors**:
+5. **Zero Learning-Process Leakage**:
+   - FAIL if the draft contains meta-commentary about studying/learning (*"Initial intuition"*, *"Where the model broke"*, *"Socratic"*, *"proved cold"*, *"under dialectic pressure"*, *"you learned"*, *"during sign-off"*, *"personally highlighted"*, *"in our chat"*, *"you asked"*).
+6. **Decorative-Only Highlight Colors**:
    - FAIL if highlight colors (`yellow`, `emerald`, `cyan`) are assigned semantic meanings like *"Key Concept"*, *"Invariant"*, or *"Question"*.
-6. **Frictionless & Future-Safe (Temporal Distance Check)**:
-   - Evaluate whether a reader returning **3–12 months later** (with faded memory of the lesson) can re-grasp every mechanism, formula variable, and trade-off without external lookups. Ensure `future_safe_anchors` or inline definitions cover non-obvious terms cleanly.
+7. **Frictionless & Future-Safe (Temporal Distance Check)**:
+   - Evaluate whether a reader returning **3–12 months later** (with faded memory of the lesson) can re-grasp every mechanism, formula variable, highlighted insight, and trade-off without external lookups. Ensure in-flow glossary callouts or `future_safe_anchors` cover non-obvious terms cleanly.
 
 For Notes Audit Mode, return:
 ```markdown

@@ -196,6 +196,133 @@ html:not(.dark) .jargon-popover-badge {
   --theme-focus: #7ec994;
 }
 
+
+
+/* ──────────────────────────────────────────────────────────────────────────────
+   HIGH-SPECIFICITY THEME OVERRIDES
+   These use html[data-theme="..."] (specificity 0,1,1) to override the
+   stamped :root variables (specificity 0,0,1) in already-delivered lessons.
+   When this shared CSS is updated, ALL lessons (old and new) get the fixes.
+   ────────────────────────────────────────────────────────────────────────────── */
+
+html[data-theme="slate-clean"] {
+  --theme-bg: #0f172a;
+  --theme-surface: #1e293b;
+  --theme-surface-elevated: #334155;
+  --theme-border: #475569;
+  --theme-text: #f1f5f9;
+  --theme-text-muted: #94a3b8;
+  --theme-accent: #3b82f6;
+  --theme-accent-hover: #2563eb;
+  --theme-accent-soft: #1e3a5f;
+  --theme-success: #10b981;
+  --theme-warning: #f59e0b;
+  --theme-danger: #ef4444;
+  --theme-code-bg: #08101a;
+  --theme-focus: #3b82f6;
+}
+
+html[data-theme="editorial-paper"] {
+  --theme-bg: #faf9f6;
+  --theme-surface: #ffffff;
+  --theme-surface-elevated: #f0ede6;
+  --theme-border: #d4d0c4;
+  --theme-text: #1c1b18;
+  --theme-text-muted: #5a5650;
+  --theme-accent: #1e40af;
+  --theme-accent-hover: #1d4ed8;
+  --theme-accent-soft: #dbeafe;
+  --theme-success: #059669;
+  --theme-warning: #b45309;
+  --theme-danger: #b91c1c;
+  --theme-code-bg: #f0ede6;
+  --theme-focus: #1e40af;
+}
+
+html[data-theme="midnight-neon"] {
+  --theme-bg: #050814;
+  --theme-surface: #0d1117;
+  --theme-surface-elevated: #1a202c;
+  --theme-border: #3d4451;
+  --theme-text: #e6edf3;
+  --theme-text-muted: #9aa3ad;
+  --theme-accent: #58a6ff;
+  --theme-accent-hover: #79c0ff;
+  --theme-accent-soft: #1f3a5f;
+  --theme-success: #3fb950;
+  --theme-warning: #d29922;
+  --theme-danger: #f85149;
+  --theme-code-bg: #02050a;
+  --theme-focus: #58a6ff;
+}
+
+html[data-theme="nordic-frost"] {
+  --theme-bg: #2e3440;
+  --theme-surface: #3b4252;
+  --theme-surface-elevated: #454f63;
+  --theme-border: #5a647a;
+  --theme-text: #eceff4;
+  --theme-text-muted: #b3bcc8;
+  --theme-accent: #88c0d0;
+  --theme-accent-hover: #8fbcbb;
+  --theme-accent-soft: #3b4c5e;
+  --theme-success: #a3be8c;
+  --theme-warning: #ebcb8b;
+  --theme-danger: #bf616a;
+  --theme-code-bg: #242933;
+  --theme-focus: #88c0d0;
+}
+
+html[data-theme="warm-amber"] {
+  --theme-bg: #1c1917;
+  --theme-surface: #292524;
+  --theme-surface-elevated: #403a33;
+  --theme-border: #68615a;
+  --theme-text: #fafaf9;
+  --theme-text-muted: #b8b0a8;
+  --theme-accent: #fbbf24;
+  --theme-accent-hover: #fcd34d;
+  --theme-accent-soft: #403a33;
+  --theme-success: #84cc16;
+  --theme-warning: #f97316;
+  --theme-danger: #f87171;
+  --theme-code-bg: #141211;
+  --theme-focus: #fbbf24;
+}
+
+html[data-theme="solarized-ink"] {
+  --theme-bg: #fdf6e3;
+  --theme-surface: #eee8d5;
+  --theme-surface-elevated: #e0d8c0;
+  --theme-border: #c8bb9e;
+  --theme-text: #073642;
+  --theme-text-muted: #4a5d66;
+  --theme-accent: #268bd2;
+  --theme-accent-hover: #1f6fa5;
+  --theme-accent-soft: #e2dcc5;
+  --theme-success: #859900;
+  --theme-warning: #b58900;
+  --theme-danger: #dc322f;
+  --theme-code-bg: #f0e4d0;
+  --theme-focus: #268bd2;
+}
+
+html[data-theme="forest-zen"] {
+  --theme-bg: #111c18;
+  --theme-surface: #1a2a22;
+  --theme-surface-elevated: #253d32;
+  --theme-border: #3d5a48;
+  --theme-text: #e8f0e9;
+  --theme-text-muted: #9ab8a4;
+  --theme-accent: #7ec994;
+  --theme-accent-hover: #9de3a8;
+  --theme-accent-soft: #1e3a2a;
+  --theme-success: #8cc97e;
+  --theme-warning: #e6b86b;
+  --theme-danger: #e87d7d;
+  --theme-code-bg: #0a140e;
+  --theme-focus: #7ec994;
+}
 /* ──────────────────────────────────────────────────────────────────────────────
    Typography Presets
    ────────────────────────────────────────────────────────────────────────────── */

@@ -3,7 +3,7 @@ name: als-onboard
 description: Guided agentic onboarding for Agentic Learning Studio. Performs 1-turn gap-aware intake, invokes als-curriculum-architect, confirms scope preview, compiles .learning-studio/, and calibrates pedagogy-profile.json.
 compatibility: Universal (Antigravity, Claude Code, Cursor, Codex, Gemini CLI)
 metadata:
-  version: 5.1.0
+  version: 5.2.0
   author: Jeel Patel
 ---
 

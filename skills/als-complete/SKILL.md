@@ -4,7 +4,7 @@ description: Verify mastery per verificationMode (als-sounding-board), author fu
 argument-hint: "[evidence]"
 compatibility: Universal (Antigravity, Claude Code, Cursor, Codex, Gemini CLI)
 metadata:
-  version: 5.1.0
+  version: 5.2.0
 ---
 
 # `/als-complete` — Mastery Verification, Telemetry & Note Synthesis
@@ -21,9 +21,9 @@ Close the active topic on the learner's terms once they reach conceptual clarity
 
 ### Step 2: Agentic Study Notes Pipeline (when `autoGenerateNotes` is enabled)
 1. **Invoke `als-notes-crafter`**:
-   Read `<ws-dir>/lessons/.generated-<slug>.json`, `<ws-dir>/highlights/`, existing notes in `notes/`, `<ws-dir>/INSTRUCTIONS.md` (`## Study Notes`), `<ws-dir>/notes-adaptiveness.json`, plus self-evaluation answers and post-lesson discussions from chat. Write `<ws-dir>/.generated-note-<slug>.json` and update `<ws-dir>/notes-adaptiveness.json`.
+   Read `<ws-dir>/lessons/.generated-<slug>.json`, `<ws-dir>/highlights/`, existing notes in `notes/`, `<ws-dir>/INSTRUCTIONS.md` (`## Study Notes`), `<ws-dir>/notes-adaptiveness.json`, plus self-evaluation answers and post-lesson discussions from chat. Author a cohesive v5.2 end-to-end conceptual mental model (`schema_version: "5.2"`, `mental_model_sections`) that weaves every highlight seamlessly with surrounding explanation (`highlights_integrated: true`) and calls out key glossary terms in-flow via `> [!NOTE]` callouts. Write `<ws-dir>/.generated-note-<slug>.json` and update `<ws-dir>/notes-adaptiveness.json`.
 2. **Invoke `als-pedagogy-auditor` (Notes Audit Mode)**:
-   Check #0 (`INSTRUCTIONS.md ## Study Notes`), technical/math parity, integration of highlights + manual notes + discussions, zero learning-process leakage, decorative-only highlight colors, and future-safety. Iterate until `APPROVED`.
+   Check #0 (`INSTRUCTIONS.md ## Study Notes`), mental-model cohesion (neither a lesson clone nor a disconnected bullet summary), technical/math parity, contextual highlight weaving, in-flow glossary callouts, zero learning-process leakage, decorative-only highlight colors, and future-safety. Iterate until `APPROVED`.
 
 ### Step 3: Idempotent State Advance & Compilation
 Run `advance-cursor.py` (which updates `manifest.json`, `CURRICULUM.md`, `CURSOR.md`, `MASTERY-LOG.md` / `DECISIONS.md`, `experience-telemetry.json`, invokes `generate-notes.py`, syncs `revisions.json`, and creates an atomic Git checkpoint):

@@ -606,6 +606,70 @@ class TestLessonBuilderAndTooltips(unittest.TestCase):
             self.assertIn("## Key Glossary", gl_md)
             self.assertIn("Round-Trip Time (RTT)", gl_md)
 
+    def test_v52_mental_model_notes_and_contextual_highlights(self):
+        """Verify v5.2 mental-model NoteDocument renders in-flow glossary callouts and skips bare highlight fragment lists."""
+        import importlib.util
+        import subprocess
+        import tempfile
+
+        from lesson_builder import NoteDocument
+
+        payload = {
+            "schema_version": "5.2",
+            "topic_id": "topic.0.1.tcp-vs-udp",
+            "title": "TCP vs UDP",
+            "tier": {"code": "0", "name": "Tier 0"},
+            "cluster": {"code": "0.1", "title": "Transport"},
+            "core_invariant": "TCP trades tail latency for ordered completeness; UDP trades completeness for immediacy.",
+            "mental_model_sections": [
+                {
+                    "title": "Two Contrasting Kernel Engines",
+                    "narrative": "TCP and UDP are **two contrasting kernel engines** sitting **between your app's Socket and the IP card**, wrapping raw IP packets with different state machines.",
+                    "glossary_terms": [
+                        {"term": "Socket", "badge": "OS Interface", "definition": "Kernel endpoint your app reads and writes."}
+                    ],
+                }
+            ],
+            "rules_of_thumb": [
+                {"tradeoff": "Order vs Freshness", "decision_rule": "Pick TCP for state, UDP for live media", "production_bound": "130 ms HOL stall at 50 ms RTT"}
+            ],
+            "highlights_integrated": True,
+            "highlighted_passages": [
+                {"text": "two contrasting kernel engines", "paneId": "pane-section-2", "integrated": True}
+            ],
+        }
+        md = NoteDocument.from_dict(payload).to_markdown()
+        self.assertIn("> [!INVARIANT] Core Mental Model", md)
+        self.assertIn("## Two Contrasting Kernel Engines", md)
+        self.assertIn("> [!NOTE] Key Terms — Two Contrasting Kernel Engines", md)
+        self.assertIn("**Socket** *(OS Interface)*: Kernel endpoint your app reads and writes.", md)
+        self.assertNotIn("## Highlighted Passages", md)
+        self.assertNotIn("## Key Glossary", md)
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            inst_dir = os.path.join(tmpdir, ".learning-studio")
+            os.makedirs(os.path.join(inst_dir, "highlights"), exist_ok=True)
+            os.makedirs(os.path.join(inst_dir, "lessons"), exist_ok=True)
+            with open(os.path.join(inst_dir, "manifest.json"), "w", encoding="utf-8") as mf:
+                json.dump({"domainPack": "system-design", "tiers": []}, mf)
+            with open(os.path.join(inst_dir, "highlights", "lessons--0-1-tcp-vs-udp.html.json"), "w", encoding="utf-8") as hf:
+                json.dump([{"id": "hl_1", "color": "yellow", "text": "two contrasting kernel engines", "paneId": "pane-section-2"}], hf)
+            note_json = os.path.join(inst_dir, ".generated-note-0-1-tcp-vs-udp.json")
+            with open(note_json, "w", encoding="utf-8") as nf:
+                json.dump(payload, nf)
+
+            res = subprocess.run(
+                [sys.executable, os.path.join(SCRIPTS_DIR, "generate-notes.py"), "--instance-dir", inst_dir, "--topic-id", "topic.0.1.tcp-vs-udp", "--data-file", note_json],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(res.returncode, 0, res.stderr)
+            out_md = os.path.join(tmpdir, "notes", "tier-0", "cluster-0-1-general", "0-1-tcp-vs-udp.md")
+            self.assertTrue(os.path.isfile(out_md))
+            with open(out_md, "r", encoding="utf-8") as rf:
+                rendered = rf.read()
+            self.assertNotIn("## Highlighted Passages", rendered)
+            self.assertIn("> [!NOTE] Key Terms — Two Contrasting Kernel Engines", rendered)
+
 
 if __name__ == "__main__":
     unittest.main()

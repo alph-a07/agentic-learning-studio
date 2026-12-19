@@ -2336,6 +2336,9 @@ class NoteDocument:
         future_safe_anchors: Optional[List[str]] = None,
         highlighted_passages: Optional[List[Any]] = None,
         glossary_terms: Optional[List[Dict[str, str]]] = None,
+        mental_model_sections: Optional[List[Dict[str, Any]]] = None,
+        highlights_integrated: bool = False,
+        schema_version: str = "",
     ):
         self.topic_id = topic_id
         self.title = title
@@ -2352,6 +2355,9 @@ class NoteDocument:
         self.future_safe_anchors = future_safe_anchors or []
         self.highlighted_passages = highlighted_passages or []
         self.glossary_terms = glossary_terms or []
+        self.mental_model_sections = mental_model_sections or []
+        self.highlights_integrated = bool(highlights_integrated)
+        self.schema_version = schema_version or ("5.2" if self.mental_model_sections else "5.1")
 
     def add_rule(self, tradeoff: str, decision_rule: str, production_bound: str) -> "NoteDocument":
         self.rules_of_thumb.append({
@@ -2381,7 +2387,8 @@ class NoteDocument:
         return self
 
     def to_dict(self) -> Dict[str, Any]:
-        return {
+        payload = {
+            "schema_version": self.schema_version,
             "topic_id": self.topic_id,
             "title": self.title,
             "tier": self.tier,
@@ -2398,9 +2405,20 @@ class NoteDocument:
             "highlighted_passages": self.highlighted_passages,
             "glossary_terms": self.glossary_terms,
         }
+        if self.mental_model_sections:
+            payload["mental_model_sections"] = self.mental_model_sections
+            payload["highlights_integrated"] = self.highlights_integrated
+        return payload
 
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> "NoteDocument":
+        sections = data.get("mental_model_sections") or data.get("mentalModelSections") or data.get("sections") or []
+        hl_list = data.get("highlighted_passages") or data.get("highlightedPassages", [])
+        hl_integrated = bool(
+            data.get("highlights_integrated")
+            or data.get("highlightsIntegrated")
+            or (sections and (not hl_list or all(isinstance(h, dict) and h.get("integrated") for h in hl_list)))
+        )
         return cls(
             topic_id=data.get("topic_id") or data.get("topicId", ""),
             title=data.get("title", ""),
@@ -2415,8 +2433,11 @@ class NoteDocument:
             formulas=data.get("formulas", []),
             takeaways=data.get("takeaways", []),
             future_safe_anchors=data.get("future_safe_anchors") or data.get("futureSafeAnchors", []),
-            highlighted_passages=data.get("highlighted_passages") or data.get("highlightedPassages", []),
+            highlighted_passages=hl_list,
             glossary_terms=data.get("glossary_terms") or data.get("glossaryTerms", []),
+            mental_model_sections=sections,
+            highlights_integrated=hl_integrated,
+            schema_version=data.get("schema_version") or data.get("schemaVersion") or "",
         )
 
     def save(self, path: str):
@@ -2429,7 +2450,172 @@ class NoteDocument:
         with open(path, "r", encoding="utf-8") as f:
             return cls.from_dict(json.load(f))
 
+    def _format_glossary_callout(self, terms: List[Dict[str, Any]], heading: str = "Key Terms") -> List[str]:
+        """Format glossary terms as a clean GitHub/Obsidian/Dashboard [!NOTE] callout block."""
+        rows: List[str] = []
+        for g in terms:
+            if not isinstance(g, dict):
+                continue
+            term = str(g.get("term") or g.get("title") or "").strip()
+            badge = str(g.get("badge") or "").strip()
+            defn = re.sub(r"\s+", " ", str(g.get("definition") or g.get("body") or g.get("desc") or "")).strip()
+            if term and defn:
+                badge_str = f" *({badge})*" if badge else ""
+                rows.append(f"> - **{term}**{badge_str}: {defn}")
+        if not rows:
+            return []
+        return [f"> [!NOTE] {heading}", *rows, ""]
+
+    def _to_markdown_mental_model(self, domain_pack: str = "system-design") -> str:
+        """Render v5.2 cohesive end-to-end mental-model reference note."""
+        _systems = (domain_pack or "system-design") == "system-design"
+        tier_title = self.tier.get("name", f"Tier {self.tier.get('code', '0')}") if isinstance(self.tier, dict) else str(self.tier)
+        cluster_title = self.cluster.get("title", self.cluster.get("code", "General")) if isinstance(self.cluster, dict) else str(self.cluster)
+
+        lines = [
+            f"# {self.title}",
+            f"**Track**: {tier_title} ➔ {cluster_title} · **Updated**: {self.verified_date}",
+            "",
+        ]
+
+        if self.derived_invariant:
+            lines.extend([
+                "> [!INVARIANT] Core Mental Model",
+                f"> {self.derived_invariant.strip()}",
+                "",
+            ])
+
+        if self.hypothesis:
+            lines.extend([self.hypothesis.strip(), ""])
+
+        section_glossary_rendered = False
+        for sec in self.mental_model_sections:
+            if not isinstance(sec, dict):
+                continue
+            sec_title = str(sec.get("title") or "").strip()
+            if sec_title:
+                lines.append(f"## {sec_title}")
+                lines.append("")
+
+            narrative = sec.get("narrative") or sec.get("body") or sec.get("content") or ""
+            if isinstance(narrative, list):
+                for para in narrative:
+                    p_str = str(para).strip()
+                    if p_str:
+                        lines.extend([p_str, ""])
+            elif str(narrative).strip():
+                lines.extend([str(narrative).strip(), ""])
+
+            diagram = str(sec.get("diagram") or "").strip()
+            if diagram:
+                lang = str(sec.get("diagram_lang") or "text").strip()
+                lines.extend([f"```{lang}", diagram, "```", ""])
+
+            sec_formula = sec.get("formula")
+            if isinstance(sec_formula, dict) and sec_formula.get("formula"):
+                f_name = str(sec_formula.get("name") or "").strip()
+                if f_name:
+                    lines.append(f"**{f_name}:**")
+                lines.extend(["$$", str(sec_formula["formula"]).strip(), "$$", ""])
+                vars_dict = sec_formula.get("variables") or {}
+                if vars_dict:
+                    for k, v in vars_dict.items():
+                        lines.append(f"- `{k}`: {v}")
+                    lines.append("")
+                if sec_formula.get("implication"):
+                    lines.extend([f"> {sec_formula['implication'].strip()}", ""])
+
+            sec_callout = sec.get("callout")
+            if isinstance(sec_callout, dict) and sec_callout.get("body"):
+                c_type = str(sec_callout.get("type") or "IDEA").strip().upper()
+                c_title = str(sec_callout.get("title") or "").strip()
+                header = f"> [!{c_type}] {c_title}".strip()
+                body_lines = [f"> {bl.strip()}" for bl in str(sec_callout["body"]).strip().splitlines() if bl.strip()]
+                lines.extend([header, *body_lines, ""])
+
+            sec_callouts = sec.get("callouts") or []
+            for sc in sec_callouts:
+                if isinstance(sc, dict) and sc.get("body"):
+                    c_type = str(sc.get("type") or "NOTE").strip().upper()
+                    c_title = str(sc.get("title") or "").strip()
+                    header = f"> [!{c_type}] {c_title}".strip()
+                    body_lines = [f"> {bl.strip()}" for bl in str(sc["body"]).strip().splitlines() if bl.strip()]
+                    lines.extend([header, *body_lines, ""])
+
+            sec_glossary = sec.get("glossary_terms") or sec.get("glossary") or []
+            if sec_glossary:
+                g_heading = f"Key Terms — {sec_title}" if sec_title else "Key Terms"
+                g_block = self._format_glossary_callout(sec_glossary, heading=g_heading)
+                if g_block:
+                    lines.extend(g_block)
+                    section_glossary_rendered = True
+
+        if self.rules_of_thumb:
+            lines.extend([
+                "## Decision & Sizing Anchor" if _systems else "## Decision Rules & Bounds",
+                "| Choice / Trade-Off | When to Use It | Key Bound / Cost |" if _systems else "| Trade-Off / Constraint | When It Applies | Bound / Validity Condition |",
+                "| :--- | :--- | :--- |",
+            ])
+            for r in self.rules_of_thumb:
+                lines.append(f"| **{r.get('tradeoff', '')}** | {r.get('decision_rule', '')} | {r.get('production_bound', '')} |")
+            lines.append("")
+
+        if self.formulas:
+            lines.append("## Quantitative Bounds" if _systems else "## Formal Bounds")
+            for f in self.formulas:
+                name = f.get("name", "Physical Law")
+                formula = f.get("formula", "")
+                implication = f.get("implication", "")
+                vars_dict = f.get("variables", {})
+                lines.append(f"### {name}")
+                if formula:
+                    lines.extend(["$$", formula, "$$", ""])
+                if vars_dict:
+                    for k, v in vars_dict.items():
+                        lines.append(f"- `{k}`: {v}")
+                    lines.append("")
+                if implication:
+                    lines.extend([f"> {implication}", ""])
+
+        if self.takeaways:
+            lines.append("## Key Takeaways")
+            for t in self.takeaways:
+                lines.append(f"- {t}")
+            lines.append("")
+
+        if self.future_safe_anchors:
+            lines.extend(["> [!TIP] Quick Refresh Anchors"])
+            for anchor in self.future_safe_anchors:
+                lines.append(f"> - {anchor}")
+            lines.append("")
+
+        if self.glossary_terms and not section_glossary_rendered:
+            lines.extend(self._format_glossary_callout(self.glossary_terms, heading="Key Glossary"))
+
+        if self.highlighted_passages and not self.highlights_integrated:
+            unintegrated = [
+                h for h in self.highlighted_passages
+                if not (isinstance(h, dict) and h.get("integrated"))
+            ]
+            if unintegrated:
+                lines.append("> [!IDEA] Highlighted Insights")
+                for hl in unintegrated:
+                    if isinstance(hl, dict):
+                        txt = re.sub(r"\s+", " ", str(hl.get("text") or "")).strip()
+                        ctx = re.sub(r"\s+", " ", str(hl.get("context_note") or hl.get("explanation") or "")).strip()
+                        if txt and ctx:
+                            lines.append(f"> - **\"{txt}\"** — {ctx}")
+                        elif txt:
+                            lines.append(f"> - *\"{txt}\"*")
+                    elif str(hl).strip():
+                        lines.append(f"> - *\"{str(hl).strip()}\"*")
+                lines.append("")
+
+        return "\n".join(lines).strip() + "\n"
+
     def to_markdown(self, domain_pack: str = "system-design") -> str:
+        if self.mental_model_sections:
+            return self._to_markdown_mental_model(domain_pack=domain_pack)
         # Domain-adaptive headings (v5.0): systems packs keep the classic
         # architectural wording; every other pack gets neutral headings so
         # BYOC notes never read like networking postmortems.

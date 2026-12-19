@@ -3,7 +3,7 @@ name: als
 description: Agentic Learning Studio (als) — Universal adaptive learning studio for any domain. Purely agentic teaching backed by 6 specialized cognitive subagents, 6-level custom instructions, offline interactive HTML lessons, spaced repetition, and 7 strictly mechanical CLI utilities.
 compatibility: Universal (Antigravity, Claude Code, Cursor, Codex, Gemini CLI)
 metadata:
-  version: 5.1.0
+  version: 5.2.0
   author: Jeel Patel
   license: MIT
 ---

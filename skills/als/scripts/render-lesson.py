@@ -45,8 +45,8 @@ STYLE_THEMES = {
       --background: #0f172a;
       --foreground: #f8fafc;
       --card: #1e293b;
-      --card-border: #334155;
-      --border: #334155;
+      --card-border: #475569;
+      --border: #475569;
       --muted-foreground: #94a3b8;
       --primary: #3b82f6;
       --primary-hover: #2563eb;
@@ -64,18 +64,18 @@ STYLE_THEMES = {
         "theme_type": "light",
         "css_vars": r"""
     :root {
-      --background: #fbfbfa;
-      --foreground: #18181b;
+      --background: #faf9f6;
+      --foreground: #1c1b18;
       --card: #ffffff;
-      --card-border: #e4e4e7;
-      --border: #e4e4e7;
-      --muted-foreground: #71717a;
-      --primary: #2563eb;
+      --card-border: #d4d0c4;
+      --border: #d4d0c4;
+      --muted-foreground: #5a5650;
+      --primary: #1e40af;
       --primary-hover: #1d4ed8;
       --primary-fg: #ffffff;
       --theme-primary-fg: #ffffff;
-      --accent-badge: #eff6ff;
-      --accent-badge-text: #1d4ed8;
+      --accent-badge: #dbeafe;
+      --accent-badge-text: #1e40af;
     }
 """,
         "badge_class": "bg-blue-700 text-white",
@@ -86,18 +86,18 @@ STYLE_THEMES = {
         "theme_type": "dark",
         "css_vars": r"""
     :root {
-      --background: #05070c;
-      --foreground: #f1f5f9;
+      --background: #050814;
+      --foreground: #e6edf3;
       --card: #0d1117;
-      --card-border: #21262d;
-      --border: #21262d;
-      --muted-foreground: #8b949e;
-      --primary: #06b6d4;
-      --primary-hover: #0891b2;
-      --primary-fg: #05070c;
-      --theme-primary-fg: #05070c;
-      --accent-badge: #083344;
-      --accent-badge-text: #67e8f9;
+      --card-border: #3d4451;
+      --border: #3d4451;
+      --muted-foreground: #9aa3ad;
+      --primary: #58a6ff;
+      --primary-hover: #79c0ff;
+      --primary-fg: #050814;
+      --theme-primary-fg: #050814;
+      --accent-badge: #1f3a5f;
+      --accent-badge-text: #58a6ff;
     }
 """,
         "badge_class": "bg-cyan-500 text-black font-bold",
@@ -111,14 +111,14 @@ STYLE_THEMES = {
       --background: #2e3440;
       --foreground: #eceff4;
       --card: #3b4252;
-      --card-border: #4c566a;
-      --border: #434c5e;
-      --muted-foreground: #d8dee9;
+      --card-border: #5a647a;
+      --border: #5a647a;
+      --muted-foreground: #b3bcc8;
       --primary: #88c0d0;
-      --primary-hover: #81a1c1;
+      --primary-hover: #8fbcbb;
       --primary-fg: #2e3440;
       --theme-primary-fg: #2e3440;
-      --accent-badge: #434c5e;
+      --accent-badge: #3b4c5e;
       --accent-badge-text: #88c0d0;
     }
 """,
@@ -133,15 +133,15 @@ STYLE_THEMES = {
       --background: #1c1917;
       --foreground: #fafaf9;
       --card: #292524;
-      --card-border: #44403c;
-      --border: #44403c;
-      --muted-foreground: #a8a29e;
-      --primary: #f59e0b;
-      --primary-hover: #d97706;
+      --card-border: #68615a;
+      --border: #68615a;
+      --muted-foreground: #b8b0a8;
+      --primary: #fbbf24;
+      --primary-hover: #fcd34d;
       --primary-fg: #1c1917;
       --theme-primary-fg: #1c1917;
-      --accent-badge: #451a03;
-      --accent-badge-text: #fcd34d;
+      --accent-badge: #403a33;
+      --accent-badge-text: #fbbf24;
     }
 """,
         "badge_class": "bg-amber-500 text-stone-900 font-bold",
@@ -155,14 +155,14 @@ STYLE_THEMES = {
       --background: #fdf6e3;
       --foreground: #073642;
       --card: #eee8d5;
-      --card-border: #ded5ba;
-      --border: #ded5ba;
-      --muted-foreground: #657b83;
+      --card-border: #c8bb9e;
+      --border: #c8bb9e;
+      --muted-foreground: #4a5d66;
       --primary: #268bd2;
       --primary-hover: #1f6fa5;
       --primary-fg: #ffffff;
       --theme-primary-fg: #ffffff;
-      --accent-badge: #eee8d5;
+      --accent-badge: #e2dcc5;
       --accent-badge-text: #b58900;
     }
 """,
@@ -175,17 +175,17 @@ STYLE_THEMES = {
         "css_vars": r"""
     :root {
       --background: #111c18;
-      --foreground: #e6f2ea;
-      --card: #1b2b23;
-      --card-border: #2d4436;
-      --border: #2d4436;
-      --muted-foreground: #93b3a0;
-      --primary: #7fb685;
-      --primary-hover: #68a06f;
-      --primary-fg: #0b1713;
-      --theme-primary-fg: #0b1713;
+      --foreground: #e8f0e9;
+      --card: #1a2a22;
+      --card-border: #3d5a48;
+      --border: #3d5a48;
+      --muted-foreground: #9ab8a4;
+      --primary: #7ec994;
+      --primary-hover: #9de3a8;
+      --primary-fg: #111c18;
+      --theme-primary-fg: #111c18;
       --accent-badge: #1e3a2a;
-      --accent-badge-text: #b7e4c7;
+      --accent-badge-text: #7ec994;
     }
 """,
         "badge_class": "bg-emerald-700 text-white",
@@ -216,6 +216,44 @@ def locate_studio_core_css():
             except Exception as e:
                 print(f"⚠️ Warning: Could not read studio-core.css at {norm}: {e}")
     return ""
+
+def locate_studio_core_css_path():
+    """Locate the studio-core.css file path (for copying to project assets)."""
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    env_global = os.path.expanduser(os.environ["ALS_GLOBAL_DIR"]) if os.environ.get("ALS_GLOBAL_DIR") else ""
+    candidates = [
+        os.path.join(script_dir, "..", "resources", "studio-core.css"),
+        os.path.join(os.getcwd(), "skills", "als", "resources", "studio-core.css"),
+        os.path.join(env_global, "skills", "als", "resources", "studio-core.css") if env_global else "",
+        os.path.expanduser("~/.agents/skills/als/resources/studio-core.css"),
+        os.path.expanduser("~/.claude/skills/als/resources/studio-core.css"),
+        os.path.expanduser("~/.cursor/skills/als/resources/studio-core.css"),
+        os.path.expanduser("~/.learning-studio/skills/als/resources/studio-core.css"),
+    ]
+    for c in candidates:
+        if not c:
+            continue
+        norm = os.path.normpath(c)
+        if os.path.exists(norm):
+            return norm
+    return None
+
+def ensure_shared_core_css(inst_dir):
+    """Copy studio-core.css to project's shared assets directory for live updates across all lessons."""
+    if not inst_dir:
+        return None
+    src = locate_studio_core_css_path()
+    if not src:
+        return None
+    assets_dir = os.path.join(inst_dir, "assets")
+    os.makedirs(assets_dir, exist_ok=True)
+    dst = os.path.join(assets_dir, "studio-core.css")
+    try:
+        shutil.copy2(src, dst)
+        return dst
+    except Exception as e:
+        print(f"⚠️ Warning: Could not copy studio-core.css to {dst}: {e}")
+        return None
 
 
 def locate_resource_template():
@@ -2380,6 +2418,34 @@ def main():
         html_data["EMBEDDED_JAVASCRIPT"] = doc.embedded_javascript
     elif "EMBEDDED_JAVASCRIPT" not in html_data:
         html_data["EMBEDDED_JAVASCRIPT"] = ""
+
+    # Ensure shared core CSS exists in project assets for live updates across all lessons
+    # Determine instance directory early
+    inst_dir = None
+    if loaded_settings_path:
+        inst_dir = os.path.dirname(os.path.abspath(loaded_settings_path))
+    elif os.path.isdir(".learning-studio"):
+        inst_dir = os.path.abspath(".learning-studio")
+    elif os.path.isdir(".system-design"):
+        inst_dir = os.path.abspath(".system-design")
+    elif os.path.isdir(os.path.join(target_output_dir, "..")):
+        parent_cand = os.path.abspath(os.path.join(target_output_dir, ".."))
+        if os.path.isfile(os.path.join(parent_cand, "manifest.json")):
+            inst_dir = parent_cand
+    
+    ensure_shared_core_css(inst_dir)
+    
+    # Compute relative path from lesson output to shared assets
+    shared_css_rel = ""
+    if inst_dir:
+        assets_path = os.path.join(inst_dir, "assets", "studio-core.css")
+        if os.path.exists(assets_path):
+            # Calculate relative path from target_output_dir to assets_path
+            shared_css_rel = os.path.relpath(assets_path, target_output_dir)
+    html_data["SHARED_CORE_CSS_PATH"] = shared_css_rel
+    html_data["SHARED_CORE_CSS_LINK"] = (
+        f'<link rel="stylesheet" href="{shared_css_rel}">' if shared_css_rel else ""
+    )
 
     # 3. Render Interactive HTML edition (vertically tabbed sidebar with live simulators)
     html_filename = f"{slug}.html"

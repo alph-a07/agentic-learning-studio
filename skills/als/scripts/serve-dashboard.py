@@ -4331,6 +4331,32 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       border-left: 5px solid #8b5cf6;
       background-color: rgba(139, 92, 246, 0.06);
     }
+    .md-rendered details.callout-alert {
+      padding: 8px 14px;
+      margin: 8px 0;
+    }
+    .md-rendered details.callout-alert > summary.callout-header {
+      cursor: pointer;
+      list-style: none;
+      margin-bottom: 0;
+      user-select: none;
+    }
+    .md-rendered details.callout-alert > summary.callout-header::-webkit-details-marker {
+      display: none;
+    }
+    .md-rendered details.callout-alert > summary.callout-header::after {
+      content: '▸';
+      margin-left: auto;
+      font-size: 12px;
+      opacity: 0.65;
+      transition: transform 0.15s ease;
+    }
+    .md-rendered details.callout-alert[open] > summary.callout-header {
+      margin-bottom: 6px;
+    }
+    .md-rendered details.callout-alert[open] > summary.callout-header::after {
+      transform: rotate(90deg);
+    }
     .md-rendered .callout-header {
       display: flex;
       align-items: center;
@@ -5693,10 +5719,15 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
           else if (alertType === 'IDEA') { icon = 'lightbulb'; cls = 'alert-idea'; }
 
           const escTitleAttr = alertTitle.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          const headerHtml = alertTitle
-            ? '<div class="callout-header"><span class="material-symbols-outlined" style="font-size:16px;">' + icon + '</span><span>' + formatInline(alertTitle) + '</span></div>'
-            : '';
-          out.push('<div class="callout-alert ' + cls + '" data-alert-type="' + alertType + '" data-alert-title="' + escTitleAttr + '">' + headerHtml + '<div class="callout-content" style="font-size:13px; line-height:1.65;">' + alertContent.map(l => formatInline(l)).join('<br />') + '</div></div>');
+          const contentHtml = '<div class="callout-content" style="font-size:13px; line-height:1.8;">' + alertContent.map(l => formatInline(l)).join('<br />') + '</div>';
+          if (alertType === 'NOTE' && alertTitle) {
+            out.push('<details class="callout-alert ' + cls + '" data-alert-type="' + alertType + '" data-alert-title="' + escTitleAttr + '"><summary class="callout-header"><span class="material-symbols-outlined" style="font-size:16px;">' + icon + '</span><span>' + formatInline(alertTitle) + '</span></summary>' + contentHtml + '</details>');
+          } else {
+            const headerHtml = alertTitle
+              ? '<div class="callout-header"><span class="material-symbols-outlined" style="font-size:16px;">' + icon + '</span><span>' + formatInline(alertTitle) + '</span></div>'
+              : '';
+            out.push('<div class="callout-alert ' + cls + '" data-alert-type="' + alertType + '" data-alert-title="' + escTitleAttr + '">' + headerHtml + contentHtml + '</div>');
+          }
           continue;
         }
 

@@ -645,7 +645,7 @@ class TestLessonBuilderAndTooltips(unittest.TestCase):
         md = NoteDocument.from_dict(payload).to_markdown()
         self.assertIn("> [!INVARIANT] Core Mental Model", md)
         self.assertIn("## Two Contrasting Kernel Engines", md)
-        self.assertIn("> [!NOTE]\n> **Socket** *(OS Interface)* — Kernel endpoint your app reads and writes.", md)
+        self.assertIn("> [!NOTE] **Socket** *(OS Interface)*\n> Kernel endpoint your app reads and writes.", md)
         self.assertNotIn("## Highlighted Passages", md)
         self.assertNotIn("## Key Glossary", md)
 
@@ -671,7 +671,7 @@ class TestLessonBuilderAndTooltips(unittest.TestCase):
             with open(out_md, "r", encoding="utf-8") as rf:
                 rendered = rf.read()
             self.assertNotIn("## Highlighted Passages", rendered)
-            self.assertIn("> [!NOTE]\n> **Socket** *(OS Interface)* — Kernel endpoint your app reads and writes.", rendered)
+            self.assertIn("> [!NOTE] **Socket** *(OS Interface)*\n> Kernel endpoint your app reads and writes.", rendered)
 
 
 if __name__ == "__main__":

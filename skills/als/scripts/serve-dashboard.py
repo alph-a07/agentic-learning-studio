@@ -5677,7 +5677,8 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         if (/^>\s*\[!(IMPORTANT|NOTE|WARNING|TIP|CAUTION|DANGER|INVARIANT|MECHANISM|IDEA)\]/i.test(trimmed)) {
           const alertMatch = trimmed.match(/^>\s*\[!(IMPORTANT|NOTE|WARNING|TIP|CAUTION|DANGER|INVARIANT|MECHANISM|IDEA)\]\s*(.*)$/i);
           const alertType = (alertMatch[1] || 'NOTE').toUpperCase();
-          let alertContent = alertMatch[2] ? [alertMatch[2]] : [];
+          const alertTitle = (alertMatch[2] || '').trim();
+          let alertContent = [];
           i++;
           while (i < lines.length && /^>/.test(lines[i].trim())) {
             alertContent.push(lines[i].trim().replace(/^>\s?/, ''));
@@ -5690,7 +5691,11 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
           else if (['TIP', 'INVARIANT', 'MECHANISM'].includes(alertType)) { icon = 'verified'; cls = 'alert-tip'; }
           else if (alertType === 'IDEA') { icon = 'lightbulb'; cls = 'alert-idea'; }
 
-          out.push('<div class="callout-alert ' + cls + '"><div class="callout-header"><span class="material-symbols-outlined" style="font-size:16px;">' + icon + '</span><span>' + alertType + '</span></div><div class="callout-content" style="font-size:13px; line-height:1.65;">' + alertContent.map(l => formatInline(l)).join('<br />') + '</div></div>');
+          const escTitleAttr = alertTitle.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          const headerHtml = alertTitle
+            ? '<div class="callout-header"><span class="material-symbols-outlined" style="font-size:16px;">' + icon + '</span><span>' + formatInline(alertTitle) + '</span></div>'
+            : '';
+          out.push('<div class="callout-alert ' + cls + '" data-alert-type="' + alertType + '" data-alert-title="' + escTitleAttr + '">' + headerHtml + '<div class="callout-content" style="font-size:13px; line-height:1.65;">' + alertContent.map(l => formatInline(l)).join('<br />') + '</div></div>');
           continue;
         }
 
@@ -8542,11 +8547,12 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         }
         if (el.classList.contains('callout-alert')) {
           const headerSpan = el.querySelector('.callout-header span:last-child');
-          const type = (headerSpan ? headerSpan.innerText : 'NOTE').trim().toUpperCase();
+          const type = (el.getAttribute('data-alert-type') || 'NOTE').trim().toUpperCase();
+          const title = (el.getAttribute('data-alert-title') ?? (headerSpan ? headerSpan.innerText : '')).trim();
           const contentEl = el.querySelector('.callout-content');
           const raw = (contentEl ? Array.from(contentEl.childNodes).map(inlineHtmlToMarkdown).join('') : '').trim();
           const qLines = raw.split('\n').map(l => `> ${l.trim()}`).join('\n');
-          blocks.push(`> [!${type}]\n${qLines}`);
+          blocks.push(`> [!${type}]${title ? ' ' + title : ''}\n${qLines}`);
           return;
         }
         if (tag === 'blockquote') {

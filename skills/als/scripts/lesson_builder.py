@@ -2462,8 +2462,8 @@ class NoteDocument:
             if term and defn:
                 badge_str = f" *({badge})*" if badge else ""
                 blocks.extend([
-                    "> [!NOTE]",
-                    f"> **{term}**{badge_str} — {defn}",
+                    f"> [!NOTE] **{term}**{badge_str}",
+                    f"> {defn}",
                     "",
                 ])
         return blocks

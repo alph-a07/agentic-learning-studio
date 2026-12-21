@@ -5,7 +5,7 @@ tools: [read_file, write_file, edit_file, run_command]
 subagent: true
 mainAgent: false
 metadata:
-  version: 5.2.0
+  version: 5.2.2
   author: Jeel Patel
   role: Adversarial Pedagogy Auditor
 ---
@@ -84,7 +84,7 @@ Check #0 (custom instructions, including `INSTRUCTIONS.md ## Study Notes`) runs 
    - **Mermaid Visuals Check**: Verify any diagrams use valid **Mermaid** (````mermaid`, e.g., `flowchart LR`, `flowchart TD`, `sequenceDiagram`) rather than plain-text ASCII art codeblocks.
 2. **Topic Context, Per-Jargon Notion Callouts & Technical Accuracy**:
    - Cross-check against `<ws-dir>/lessons/.generated-<slug>.json` and `<ws-dir>/CURRICULUM.md`. Verify numbers, formulas, failure boundaries, and key glossary terms (including terms clarified in follow-up chat) are accurate without unhedged absolutes.
-   - Verify each key jargon is emitted as **its own compact `> [!NOTE]` Notion-like callout** (`sec.glossary_terms`, `6–14` words per one-liner) in the section where it first operates — NOT dumped together into one giant glossary list.
+   - Verify glossary callouts are **selective** — only terms that truly deserve a standalone `> [!NOTE]` callout (unfamiliar, easily confused, or clarified in follow-up chat; typically 0–3 per note) are included, each emitted individually (`sec.glossary_terms`, `6–14` words). **FAIL** if the note dumps all/most lesson tooltip terms or obvious vocabulary as glossary noise.
 3. **Contextual Highlight & Follow-Up Comprehensiveness**:
    - Verify the draft integrates the user's **self-evaluation answers**, **saved highlights** (`<ws-dir>/highlights/`), **existing manual notes** (no user-written content dropped), and **additional post-`als-teach` discussions** — giving highlights and follow-up discussions slightly fuller causal explanation so why they matter stays clear months later.
    - **FAIL** if saved highlights are dumped as unexplained fragment bullets (`**[Stage N]** *"..."*`) or included without explaining *why* they matter (`highlights_integrated: true`).

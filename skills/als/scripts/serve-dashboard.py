@@ -4649,7 +4649,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         <!-- Studio Version Badge (Click to check updates) -->
         <button type="button" class="version-tag-pill" id="nav-version-pill" onclick="openSettingsModal('updates')" title="Agentic Learning Studio Version (Click to check for updates)">
           <span class="status-dot green" style="width:6px; height:6px;"></span>
-          <span id="nav-version-label">v5.2.0</span>
+          <span id="nav-version-label">v5.2.2</span>
         </button>
 
         <button aria-label="Refresh data" class="icon-action-btn" onclick="refreshData(true)" type="button" title="Refresh local data">
@@ -5364,7 +5364,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
                 Studio Updates &amp; Version
               </div>
               <div style="font-family:var(--font-mono); font-size:11px; color:var(--on-surface-variant); margin-top:2px;">
-                Installed Version: <strong id="settings-installed-version" style="color:var(--on-primary-container); background:var(--primary-container); border:1px solid var(--border-color); padding:1px 6px; border-radius:3px; font-weight:700;">v5.2.0</strong>
+                Installed Version: <strong id="settings-installed-version" style="color:var(--on-primary-container); background:var(--primary-container); border:1px solid var(--border-color); padding:1px 6px; border-radius:3px; font-weight:700;">v5.2.2</strong>
               </div>
             </div>
             <button type="button" class="btn-ghost" id="btn-check-updates" onclick="checkForUpdates(true)" style="padding:4px 8px; font-size:10px; display:inline-flex; align-items:center; gap:4px;">
@@ -7835,8 +7835,9 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
               if (!node.nodeValue) return NodeFilter.FILTER_REJECT;
               const p = node.parentElement;
               if (!p) return NodeFilter.FILTER_REJECT;
-              // Skip script, style, inputs, popover cards, and delete buttons
-              if (p.closest('.jargon-popover-card, .als-hl-del-btn, script, style, textarea, input, select, noscript')) {
+              // Skip script, style, inputs, popover cards, delete buttons, and SVG/animation elements
+              // (wrapping SVG text nodes in HTML <mark> hides them from the browser renderer).
+              if (p.namespaceURI === 'http://www.w3.org/2000/svg' || p.closest('svg, .jargon-popover-card, .als-hl-del-btn, script, style, textarea, input, select, noscript')) {
                 return NodeFilter.FILTER_REJECT;
               }
               return NodeFilter.FILTER_ACCEPT;
@@ -7992,7 +7993,9 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
 
         const markElements = [];
         nodeMap.forEach((range, tNode) => {
-          if (!tNode.parentNode) return;
+          const parentEl = tNode.parentElement;
+          if (!tNode.parentNode || !parentEl) return;
+          if (parentEl.namespaceURI === 'http://www.w3.org/2000/svg' || parentEl.closest('svg')) return;
           const nodeLen = tNode.nodeValue.length;
           const start = Math.max(0, Math.min(range.minOffset, nodeLen));
           const end = Math.max(start, Math.min(range.maxOffset + 1, nodeLen));
@@ -8187,12 +8190,21 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
       const range = selObj.getRangeAt(0);
       const startNode = range.startContainer;
       const startEl = startNode.nodeType === Node.ELEMENT_NODE ? startNode : startNode.parentElement;
+      const endNode = range.endContainer;
+      const endEl = endNode.nodeType === Node.ELEMENT_NODE ? endNode : endNode.parentElement;
+      const startInSvg = !!(startEl && (startEl.namespaceURI === 'http://www.w3.org/2000/svg' || startEl.closest('svg')));
+      const endInSvg = !!(endEl && (endEl.namespaceURI === 'http://www.w3.org/2000/svg' || endEl.closest('svg')));
+      if (startInSvg && endInSvg) {
+        clearAllSelectionArtifacts();
+        showToast('SVG diagram labels cannot be highlighted');
+        return;
+      }
       const paneEl = startEl ? startEl.closest('.section-pane, [id^="pane-"]') : null;
       paneId = paneEl ? paneEl.id : null;
 
-      // Extract cleaned text without tooltips, scripts, delete buttons, etc.
+      // Extract cleaned text without tooltips, scripts, delete buttons, or SVG internals
       const cloned = range.cloneContents();
-      cloned.querySelectorAll('.jargon-popover-card, .als-hl-del-btn, script, style').forEach(el => el.remove());
+      cloned.querySelectorAll('.jargon-popover-card, .als-hl-del-btn, script, style, svg').forEach(el => el.remove());
       selectedText = (cloned.textContent || selObj.toString()).replace(/[\r\n\t]+/g, ' ').replace(/[\s\u00A0]+/g, ' ').trim();
 
       if (!selectedText) {
@@ -8207,7 +8219,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         preRange.selectNodeContents(rootContainer);
         preRange.setEnd(range.startContainer, range.startOffset);
         const preCloned = preRange.cloneContents();
-        preCloned.querySelectorAll('.jargon-popover-card, .als-hl-del-btn, script, style').forEach(el => el.remove());
+        preCloned.querySelectorAll('.jargon-popover-card, .als-hl-del-btn, script, style, svg').forEach(el => el.remove());
         const preText = (preCloned.textContent || '').replace(/[\r\n\t]+/g, ' ').replace(/[\s\u00A0]+/g, ' ');
         prefix = preText.slice(-40);
 
@@ -8215,7 +8227,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         postRange.selectNodeContents(rootContainer);
         postRange.setStart(range.endContainer, range.endOffset);
         const postCloned = postRange.cloneContents();
-        postCloned.querySelectorAll('.jargon-popover-card, .als-hl-del-btn, script, style').forEach(el => el.remove());
+        postCloned.querySelectorAll('.jargon-popover-card, .als-hl-del-btn, script, style, svg').forEach(el => el.remove());
         const postText = (postCloned.textContent || '').replace(/[\r\n\t]+/g, ' ').replace(/[\s\u00A0]+/g, ' ');
         suffix = postText.slice(0, 40);
       } catch (e) {
@@ -10187,7 +10199,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         const res = await fetch(`/api/update?force=${force}`);
         if (res.ok) {
           const data = await res.json();
-          const curr = data.currentVersion || 'v5.2.0';
+          const curr = data.currentVersion || 'v5.2.2';
           const remote = data.remoteVersion || curr;
           const isAvail = (data.updateAvailable === true);
 
@@ -10223,7 +10235,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         const res = await fetch('/api/update?force=false');
         if (res.ok) {
           const data = await res.json();
-          const curr = data.currentVersion || 'v5.2.0';
+          const curr = data.currentVersion || 'v5.2.2';
           const remote = data.remoteVersion || curr;
           const formattedCurr = curr.startsWith('v') ? curr : `v${curr}`;
           const formattedRemote = remote.startsWith('v') ? remote : `v${remote}`;
@@ -10466,18 +10478,26 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
 """
 
 def sync_workspace_shared_css(inst_dir):
-    """Ensure <inst_dir>/assets/studio-core.css is up-to-date for offline & delivered HTML lessons."""
+    """Ensure <inst_dir>/assets/ shared CSS and bundled highlight.js assets are up-to-date."""
     if not inst_dir or not os.path.isdir(inst_dir):
         return
-    src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "resources", "studio-core.css")
-    if not os.path.isfile(src):
-        return
+    res_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "resources")
     assets_dir = os.path.join(inst_dir, "assets")
-    dst = os.path.join(assets_dir, "studio-core.css")
     try:
         os.makedirs(assets_dir, exist_ok=True)
-        if not os.path.isfile(dst) or os.path.getmtime(src) > os.path.getmtime(dst) or os.path.getsize(src) != os.path.getsize(dst):
-            shutil.copy2(src, dst)
+        for name in ("studio-core.css", "highlight.min.js", "highlight.js.LICENSE", "studio-highlight.js"):
+            src = os.path.join(res_dir, name)
+            if not os.path.isfile(src):
+                continue
+            dst = os.path.join(assets_dir, name)
+            with open(src, "rb") as f:
+                src_bytes = f.read()
+            dst_bytes = None
+            if os.path.isfile(dst):
+                with open(dst, "rb") as f:
+                    dst_bytes = f.read()
+            if dst_bytes != src_bytes:
+                shutil.copy2(src, dst)
     except Exception:
         pass
 
@@ -10662,7 +10682,7 @@ class StudioDashboardHandler(BaseHTTPRequestHandler):
             except Exception as e:
                 update_info = {
                     "status": "error",
-                    "currentVersion": "5.2.0",
+                    "currentVersion": "5.2.2",
                     "remoteVersion": None,
                     "updateAvailable": False,
                     "error": str(e)
@@ -10719,7 +10739,33 @@ class StudioDashboardHandler(BaseHTTPRequestHandler):
             self.wfile.write(json.dumps(data).encode("utf-8"))
             return
 
+        elif path in ("/assets/studio-core.css", "/assets/highlight.min.js", "/assets/studio-highlight.js"):
+            asset_name = os.path.basename(path)
+            sync_workspace_shared_css(self.inst_dir)
+            asset_candidates = [
+                os.path.join(self.inst_dir, "assets", asset_name) if self.inst_dir else "",
+                os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "resources", asset_name),
+            ]
+            asset_file = next((c for c in asset_candidates if c and os.path.isfile(c)), None)
+            if asset_file:
+                with open(asset_file, "rb") as af:
+                    asset_bytes = af.read()
+                ctype = "text/css; charset=utf-8" if asset_name.endswith(".css") else "application/javascript; charset=utf-8"
+                self.send_response(200)
+                self.send_header("Content-Type", ctype)
+                self.send_header("Cache-Control", "no-cache")
+                self.send_cors()
+                self.end_headers()
+                self.wfile.write(asset_bytes)
+            else:
+                self.send_response(404)
+                self.send_cors()
+                self.end_headers()
+                self.wfile.write(b"Asset not found")
+            return
+
         elif path == "/api/lesson":
+            sync_workspace_shared_css(self.inst_dir)
             raw_target = query.get("path", [""])[0]
             clean_rel = raw_target.replace("\\", "/")
             if ".." in clean_rel.split("/") or clean_rel.startswith("/") or "\x00" in clean_rel:
@@ -10912,6 +10958,11 @@ html:not(.dark) .border-stone-700 {{
   border-color: #e2e8f0 !important;
 }}
 
+html:not(.dark) .text-stone-100,
+html:not(.dark) .text-stone-200 {{
+  color: #0f172a !important;
+}}
+
 html:not(.dark) .text-stone-300,
 html:not(.dark) .text-stone-400 {{
   color: #475569 !important;
@@ -11015,6 +11066,198 @@ table td {{
 .tradeoff-table td:last-child {{
   border-right: none !important;
 }}
+/* Prevent inline-code styles (.narrative-prose code) from leaking into fenced/workbench code blocks across already-rendered & upcoming lessons */
+.narrative-prose pre code,
+.code-workbench pre code,
+.code-workbench-code code {{
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+  color: inherit !important;
+  display: block;
+}}
+.code-workbench .code-workbench-code {{
+  margin: 0;
+  padding: 1rem 1.25rem;
+  background: var(--theme-code-bg);
+  border: 1px solid var(--theme-border);
+  border-radius: 8px;
+  overflow-x: auto;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: var(--theme-text);
+  tab-size: 4;
+}}
+.code-workbench .code-workbench-code.has-line-numbers {{
+  padding-left: 0;
+  padding-right: 1.25rem;
+}}
+.code-workbench .code-workbench-code.has-line-numbers code {{
+  display: table !important;
+  width: 100%;
+}}
+.code-workbench .code-workbench-panel {{
+  padding: 1rem 1.25rem;
+}}
+.code-workbench .code-workbench-panel.is-active {{
+  display: block;
+}}
+.code-workbench .code-workbench-tab {{
+  margin-bottom: -1px;
+}}
+.code-workbench .code-workbench-annotations,
+.code-workbench > .code-workbench-annotations {{
+  margin-top: 0;
+  padding: 1rem 1.25rem 1.25rem;
+  border-top: 1px solid var(--theme-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}}
+.code-workbench .code-workbench-annotation {{
+  padding: 0;
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+}}
+.code-workbench .code-workbench-annotation-line {{
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--theme-accent);
+  background: var(--theme-accent-soft);
+  border: 1px solid color-mix(in srgb, var(--theme-accent) 28%, transparent);
+  border-radius: 5px;
+  padding: 0.1rem 0.45rem;
+  min-width: 0;
+  margin-top: 0.12rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-weight: 600;
+}}
+.code-workbench .code-workbench-annotation-text {{
+  color: var(--theme-text);
+  min-width: 0;
+}}
+.code-workbench .code-workbench-annotation-text code,
+.narrative-prose .code-workbench-annotation-text code:not(pre code) {{
+  background: var(--theme-code-bg);
+  border: 1px solid var(--theme-border);
+  padding: 0.08em 0.35em;
+  border-radius: 4px;
+  font-size: 0.84em;
+  line-height: 1.3;
+}}
+/* Theme-aware syntax highlighting tokens (already-rendered & upcoming lessons) */
+:root,
+html.dark,
+[data-theme="slate-clean"],
+[data-theme="midnight-neon"],
+[data-theme="nordic-frost"],
+[data-theme="warm-amber"],
+[data-theme="forest-zen"] {{
+  --syn-kw: #c084fc;
+  --syn-type: #fbbf24;
+  --syn-str: #86efac;
+  --syn-cmt: #7e8ea3;
+  --syn-num: #fb923c;
+  --syn-fn: #60a5fa;
+  --syn-ann: #f472b6;
+  --syn-op: #38bdf8;
+  --syn-lit: #f472b6;
+}}
+html[data-theme="editorial-paper"],
+html[data-theme="solarized-ink"],
+html[data-theme-preset="editorial-paper"],
+html[data-theme-preset="solarized-ink"],
+html:not(.dark) {{
+  --syn-kw: #7c3aed;
+  --syn-type: #a16207;
+  --syn-str: #047857;
+  --syn-cmt: #64748b;
+  --syn-num: #c2410c;
+  --syn-fn: #1d4ed8;
+  --syn-ann: #be185d;
+  --syn-op: #0369a1;
+  --syn-lit: #be185d;
+}}
+html.dark[data-theme="nordic-frost"],
+html.dark[data-theme-preset="nordic-frost"] {{
+  --syn-kw: #b48ead;
+  --syn-type: #ebcb8b;
+  --syn-str: #a3be8c;
+  --syn-cmt: #818fa3;
+  --syn-num: #d08770;
+  --syn-fn: #88c0d0;
+  --syn-ann: #bf616a;
+  --syn-op: #81a1c1;
+  --syn-lit: #b48ead;
+}}
+html.dark[data-theme="warm-amber"],
+html.dark[data-theme-preset="warm-amber"] {{
+  --syn-kw: #f0abfc;
+  --syn-type: #fcd34d;
+  --syn-str: #bef264;
+  --syn-cmt: #a8a29e;
+  --syn-num: #fb923c;
+  --syn-fn: #7dd3fc;
+  --syn-ann: #fda4af;
+  --syn-op: #fde047;
+  --syn-lit: #f9a8d4;
+}}
+html.dark[data-theme="forest-zen"],
+html.dark[data-theme-preset="forest-zen"] {{
+  --syn-kw: #d8b4fe;
+  --syn-type: #e6b86b;
+  --syn-str: #86efac;
+  --syn-cmt: #7fa08b;
+  --syn-num: #f4a261;
+  --syn-fn: #7dd3fc;
+  --syn-ann: #f9a8d4;
+  --syn-op: #6ee7b7;
+  --syn-lit: #f472b6;
+}}
+.hljs {{ background: transparent; color: inherit; padding: 0; }}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-meta .hljs-keyword {{ color: var(--syn-kw); font-weight: 500; }}
+.hljs-type,
+.hljs-title.class_,
+.hljs-title.class_.inherited__,
+.hljs-class .hljs-title,
+.hljs-built_in {{ color: var(--syn-type); }}
+.hljs-string,
+.hljs-regexp,
+.hljs-template-tag,
+.hljs-addition {{ color: var(--syn-str); }}
+.hljs-comment,
+.hljs-quote {{ color: var(--syn-cmt); font-style: italic; }}
+.hljs-number,
+.hljs-attr,
+.hljs-variable.constant_ {{ color: var(--syn-num); }}
+.hljs-title,
+.hljs-title.function_,
+.hljs-section,
+.hljs-name {{ color: var(--syn-fn); }}
+.hljs-meta,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-attribute {{ color: var(--syn-ann); }}
+.hljs-operator {{ color: var(--syn-op); }}
+.hljs-literal,
+.hljs-variable.language_,
+.hljs-deletion {{ color: var(--syn-lit); font-weight: 500; }}
+.hljs-subst {{ color: var(--theme-text); }}
+.hljs-emphasis {{ font-style: italic; }}
+.hljs-strong {{ font-weight: 700; }}
 html.dark ::selection {{
   background-color: rgba(0, 229, 255, 0.32) !important;
   color: inherit !important;
@@ -11076,6 +11319,11 @@ p, .editorial-lead, h1, h2, h3, h4, h5, h6, li, blockquote,
   }});
 }})();
 </script>"""
+                        if "studio-highlight.js" not in html_str:
+                            theme_injection += (
+                                '\n<script src="/assets/highlight.min.js"></script>'
+                                '\n<script src="/assets/studio-highlight.js"></script>'
+                            )
                         if "</head>" in html_str:
                             html_str = html_str.replace("</head>", theme_injection + "</head>", 1)
                         else:

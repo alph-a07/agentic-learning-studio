@@ -1228,15 +1228,27 @@ class CodeWorkbenchNode(Node):
         for idx, stage in enumerate(self.stages):
             is_active = idx == 0
             stage_name = html.escape(str(stage.get("name", f"Stage {idx + 1}")))
-            code = html.escape(str(stage.get("code", "")))
+            language = str(stage.get("language", "") or "").strip()
+            lang_slug = re.sub(r"[^a-zA-Z0-9_+#-]", "", language.lower())
+            lang_label = html.escape(language) if language else "code"
+            lang_attr = f' data-lang="{html.escape(lang_slug)}"' if lang_slug else ""
+            code_cls = f' class="language-{html.escape(lang_slug)}"' if lang_slug else ""
+            raw_code = str(stage.get("code", "")).replace("\r\n", "\n").replace("\r", "\n")
+            if raw_code.endswith("\n"):
+                raw_code = raw_code[:-1]
+            escaped_code = html.escape(raw_code)
             active_class = " is-active" if is_active else ""
             panel_id = f"cwb-{uid}-{idx}"
             tabs.append(
-                f'<button type="button" class="code-workbench-tab{active_class}" data-panel="{panel_id}" onclick="switchCodeWorkbenchTab(this)">{stage_name}</button>'
+                f'<button type="button" class="code-workbench-tab cwb-stage-btn{active_class}" data-panel="{panel_id}" onclick="switchCodeWorkbenchTab(this)">{stage_name}</button>'
             )
             panels.append(
                 f'<div id="{panel_id}" class="code-workbench-panel{active_class}">'
-                f'<pre class="code-workbench-code"><code>{code}</code></pre></div>'
+                f'<div class="code-workbench-stage-header">'
+                f'<span class="code-workbench-lang">{lang_label}</span>'
+                f'<button type="button" class="code-workbench-copy" onclick="copyCodeWorkbenchCode(this)">Copy</button>'
+                f'</div>'
+                f'<pre class="code-workbench-code"{lang_attr}><code{code_cls}>{escaped_code}</code></pre></div>'
             )
         annotations_html = ""
         if self.annotations:
@@ -1247,17 +1259,27 @@ class CodeWorkbenchNode(Node):
                     note = html.escape(note)
                 ann_rows.append(
                     '<div class="code-workbench-annotation">'
-                    f'<span class="code-workbench-annotation-line">Line {html.escape(str(ann.get("line", "?")))}:</span>'
+                    f'<span class="code-workbench-annotation-line">Line {html.escape(str(ann.get("line", "?")))}</span>'
                     f'<span class="code-workbench-annotation-text">{note}</span></div>'
                 )
             annotations_html = '<div class="code-workbench-annotations">' + "".join(ann_rows) + '</div>'
         helper = (
-            "<script>window.switchCodeWorkbenchTab=window.switchCodeWorkbenchTab||function(btn){" 
+            "<script>"
+            "window.switchCodeWorkbenchTab=window.switchCodeWorkbenchTab||function(btn){"
             "var root=btn.closest('.code-workbench');if(!root)return;"
             "var id=btn.getAttribute('data-panel');"
             "root.querySelectorAll('.code-workbench-tab').forEach(function(b){b.classList.toggle('is-active',b===btn);});"
             "root.querySelectorAll('.code-workbench-panel').forEach(function(p){p.classList.toggle('is-active',p.id===id);});"
-            "};</script>"
+            "};"
+            "window.copyCodeWorkbenchCode=window.copyCodeWorkbenchCode||function(btn){"
+            "var panel=btn.closest('.code-workbench-panel');if(!panel)return;"
+            "var codeEl=panel.querySelector('pre code');if(!codeEl)return;"
+            "var text=codeEl.textContent||'';"
+            "function done(){btn.textContent='Copied';btn.classList.add('is-copied');setTimeout(function(){btn.textContent='Copy';btn.classList.remove('is-copied');},1500);}"
+            "if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(function(){fallback();});}else{fallback();}"
+            "function fallback(){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(ta);}"
+            "};"
+            "</script>"
         )
         return (
             '<div class="code-workbench">'

@@ -207,6 +207,28 @@ class TestCrossDomainRendering(unittest.TestCase):
         _tabs, panes = doc.to_html_components()
         for cls in ("worked-example", "code-workbench", "parameter-sandbox", "case-study"):
             self.assertIn(cls, panes)
+        # Code workbench v5.2.2 rendering & bundled highlight.js guards
+        self.assertIn("cwb-stage-btn", panes)
+        self.assertIn("code-workbench-stage-header", panes)
+        self.assertIn("code-workbench-copy", panes)
+        self.assertIn("data-lang=", panes)
+        self.assertIn('class="language-', panes)
+        res_dir = REPO_ROOT / "skills" / "als" / "resources"
+        self.assertTrue((res_dir / "highlight.min.js").is_file())
+        self.assertTrue((res_dir / "highlight.js.LICENSE").is_file())
+        self.assertTrue((res_dir / "studio-highlight.js").is_file())
+        tpl = (res_dir / "lesson-template.html").read_text(encoding="utf-8")
+        css = (res_dir / "studio-core.css").read_text(encoding="utf-8")
+        srv = (REPO_ROOT / "skills" / "als" / "scripts" / "serve-dashboard.py").read_text(encoding="utf-8")
+        self.assertIn(".narrative-prose code:not(pre code)", tpl)
+        self.assertIn(".narrative-prose pre code", tpl)
+        self.assertIn("{{SHARED_HLJS_SCRIPT}}", tpl)
+        self.assertIn(".narrative-prose pre code", css)
+        self.assertIn(".code-workbench .code-workbench-annotation-line", css)
+        self.assertIn(".hljs-keyword", css)
+        self.assertIn('"/assets/highlight.min.js"', srv)
+        self.assertIn('"/assets/studio-highlight.js"', srv)
+        self.assertIn(".narrative-prose pre code", srv)
 
 
 if __name__ == "__main__":

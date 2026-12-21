@@ -140,13 +140,22 @@
       color: var(--foreground);
       font-weight: 700;
     }
-    .narrative-prose code {
+    .narrative-prose code:not(pre code) {
       background: var(--card);
       border: 1px solid var(--card-border);
-      padding: 0.2rem 0.4rem;
+      padding: 0.15rem 0.38rem;
       border-radius: 0.375rem;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.85em;
+    }
+    .narrative-prose pre code {
+      background: transparent;
+      border: none;
+      padding: 0;
+      border-radius: 0;
+      font-size: inherit;
+      color: inherit;
+      display: block;
     }
 
     /* Editorial Lead Paragraph */
@@ -1277,5 +1286,6 @@
 
     {{EMBEDDED_JAVASCRIPT}}
   </script>
+  {{SHARED_HLJS_SCRIPT}}
 </body>
 </html>

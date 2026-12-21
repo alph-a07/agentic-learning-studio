@@ -5,7 +5,7 @@ tools: [read_file, write_file, edit_file, run_command]
 subagent: true
 mainAgent: false
 metadata:
-  version: 5.2.0
+  version: 5.2.2
   author: Jeel Patel
   role: Contextual Notes Crafter
 ---
@@ -28,7 +28,7 @@ The coordinator provides a contextual bundle (and you MUST also inspect the corr
 | Signal | Where to Read / Source | How to Use |
 |---|---|---|
 | **Topic & Lesson Context** | `<ws-dir>/lessons/.generated-<slug>.json`, `<ws-dir>/CURRICULUM.md`, `<ws-dir>/CURSOR.md`, `<ws-dir>/.crafting-directive-<slug>.json` | Ground exact numbers, formulas, mechanisms, and boundaries without cloning the lesson structure. |
-| **Key Glossaries** | Inline `.jargon-tooltip-wrapper` & `.jargon-card` definitions inside `<ws-dir>/lessons/.generated-<slug>.json` / `<slug>.html` + terms unpacked in chat | Attach key domain terms to the section where they first operate (`sec.glossary_terms`). `NoteDocument` emits **one compact Notion-style `> [!NOTE]` callout per jargon** with a crisp one-liner (`6–14 words`) — never dump all jargons into one combined bullet list. |
+| **Key Glossaries** | Inline `.jargon-tooltip-wrapper` & `.jargon-card` definitions inside `<ws-dir>/lessons/.generated-<slug>.json` / `<slug>.html` + terms unpacked in chat | **Be highly selective — do NOT dump all lesson glossary words.** Attach **only** terms that truly deserve a standalone callout (unfamiliar, easily confused, or clarified in follow-up chat; typically 0–3 per note) to the section where they first operate (`sec.glossary_terms`). `NoteDocument` emits one compact `> [!NOTE]` callout per selected term (`6–14 words`). |
 | **Self-Evaluation Answers** | Passed in coordinator prompt | Anchor the mental model around the causal invariants, trade-offs, and mental leaps the learner reasoned through — written as clean engineering truth, not dialogue recap. |
 | **User Highlights** | `<ws-dir>/highlights/` (matching `<slug>` or topic's notes) | **Weave every highlight into the relevant section AND briefly explain why it matters** (1–2 sentences of causal context or a `> [!IDEA]` callout) so it makes complete sense on cold re-reads. **NEVER** emit a bare fragment list (`**[Stage 2]** *"..."*`). **Colors (`yellow`, `emerald`, `cyan`) are purely decorative — NEVER assign semantic meanings.** |
 | **User's Manual Notes** | Existing `.md` file under `notes/` for this topic (if any) | Preserve every user-written insight, checklist item, diagram, or phrasing! Merge and elevate them cleanly rather than overwriting or discarding them. |
@@ -53,9 +53,10 @@ The coordinator provides a contextual bundle (and you MUST also inspect the corr
    - **Follow-Up Discussions**: Concepts, derivations, or edge cases the learner queried in follow-up chat earn **slightly fuller step-by-step clarity** (the one deliberate exception to ultra-terse bullets) so those hard-won mental leaps stay crystal-clear.
    - Set `"highlights_integrated": true` in the output JSON and record each highlight in `highlighted_passages` with `"integrated": true` and a `context_note`.
 
-3. **One Notion-Style Callout Per Jargon (Brief One-Liners)**:
-   - Attach key glossary terms to the section where they first operate (`sec.glossary_terms`). `NoteDocument` renders **one compact `> [!NOTE]` callout per jargon** (`> [!NOTE]\n> **Term** *(Category)* — brief 6–14 word one-liner.`), never grouped into one multi-bullet dump.
-   - Keep each jargon definition strictly to a crisp one-liner (`6–14` words); include essential lesson jargons plus clarified terms from follow-up chat.
+3. **Selective Per-Jargon Callouts (Only Terms That Truly Deserve One)**:
+   - **Never copy every `.jargon-tooltip-wrapper` from the lesson into notes.** Only attach terms to `sec.glossary_terms` when a reader returning 3–12 months later would genuinely benefit from a quick definition — typically **0–3 terms per note** (unfamiliar, easily confused, or clarified in follow-up chat).
+   - Skip obvious, baseline, or self-explanatory terms and terms already explained clearly inline. Empty `glossary_terms: []` is completely valid when nothing needs a callout.
+   - `NoteDocument` renders **one compact `> [!NOTE]` callout per selected term** (`> [!NOTE]\n> **Term** *(Category)* — brief 6–14 word one-liner.`), never grouped into one multi-bullet dump.
    - Reserve `future_safe_anchors` for rare cross-cutting operational anchors not already covered in per-jargon callouts (usually `[]`).
 
 4. **Hard Source-Grounding Rule (Zero New Info)**:

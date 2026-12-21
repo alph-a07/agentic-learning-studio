@@ -1,5 +1,5 @@
 #!/bin/sh
-# Agentic Learning Studio — Universal Skill & Workspace Updater (v5.2.0)
+# Agentic Learning Studio — Universal Skill & Workspace Updater (v5.2.2)
 # Updates skills, subagents, and the `als` CLI while preserving learner progress,
 # lessons, custom instructions, and notes.
 
@@ -10,7 +10,7 @@ SKILL_NAME="als"
 ARCHIVE_URL="${ALS_ARCHIVE_URL:-https://github.com/alph-a07/agentic-learning-studio/archive/refs/heads/main.tar.gz}"
 
 echo "=========================================================="
-echo "   Agentic Learning Studio — Universal Updater (v5.2.0)   "
+echo "   Agentic Learning Studio — Universal Updater (v5.2.2)   "
 echo "=========================================================="
 
 OS_TYPE="$(uname -s 2>/dev/null || echo "Unknown")"
@@ -235,6 +235,59 @@ chmod +x "$GLOBAL_STUDIO_DIR/update.sh" 2>/dev/null || true
 rm -f "$GLOBAL_STUDIO_DIR/.update-check.json" 2>/dev/null || true
 [ -n "$INSTANCE_DIR" ] && rm -f "${INSTANCE_DIR}/.update-check.json" 2>/dev/null || true
 
+if [ -f "${SOURCE_SKILL}/resources/studio-core.css" ] && command -v python3 >/dev/null 2>&1; then
+  ALS_SRC_RES="${SOURCE_SKILL}/resources" ALS_GLOBAL_DIR="$GLOBAL_STUDIO_DIR" ALS_INSTANCE_DIR="$INSTANCE_DIR" python3 - <<'PYEOF' || true
+import json, os, shutil
+
+res_dir = os.environ["ALS_SRC_RES"]
+global_dir = os.environ.get("ALS_GLOBAL_DIR", "")
+inst_override = os.environ.get("ALS_INSTANCE_DIR", "")
+SHARED_ASSETS = ("studio-core.css", "highlight.min.js", "highlight.js.LICENSE", "studio-highlight.js")
+
+targets = set()
+if inst_override and os.path.isdir(inst_override):
+    targets.add(os.path.abspath(inst_override))
+
+def add_project_path(proj_path):
+    if not proj_path or not os.path.isdir(proj_path):
+        return
+    for name in (".learning-studio", ".system-design"):
+        cand = os.path.join(proj_path, name)
+        if os.path.isdir(cand):
+            targets.add(os.path.abspath(cand))
+
+reg_file = os.path.join(global_dir, "projects.json") if global_dir else ""
+if reg_file and os.path.isfile(reg_file):
+    try:
+        reg = json.load(open(reg_file, encoding="utf-8"))
+        for p in reg.get("projects", []) or []:
+            if isinstance(p, dict):
+                add_project_path(p.get("projectPath", ""))
+    except Exception:
+        pass
+
+projects_root = os.path.join(global_dir, "projects") if global_dir else ""
+if projects_root and os.path.isdir(projects_root):
+    for entry in os.listdir(projects_root):
+        add_project_path(os.path.join(projects_root, entry))
+
+synced = 0
+for inst in sorted(targets):
+    try:
+        assets_dir = os.path.join(inst, "assets")
+        os.makedirs(assets_dir, exist_ok=True)
+        for asset_name in SHARED_ASSETS:
+            src_asset = os.path.join(res_dir, asset_name)
+            if os.path.isfile(src_asset):
+                shutil.copy2(src_asset, os.path.join(assets_dir, asset_name))
+        synced += 1
+    except Exception:
+        pass
+if synced:
+    print(f"🎨 Synced studio-core.css & highlight.js assets across {synced} learning project(s)")
+PYEOF
+fi
+
 if [ -n "$INSTANCE_DIR" ] && [ -d "$INSTANCE_DIR" ] && command -v python3 >/dev/null 2>&1; then
   echo ""
   echo "🔧 Local project instance found at '${INSTANCE_DIR}/':"
@@ -243,10 +296,6 @@ if [ -n "$INSTANCE_DIR" ] && [ -d "$INSTANCE_DIR" ] && command -v python3 >/dev/
   MERGE_SCRIPT="${SOURCE_SKILL}/scripts/merge-settings.py"
   if [ -f "$SETTINGS_FILE" ] && [ -f "$TEMPLATE_SETTINGS" ] && [ -f "$MERGE_SCRIPT" ]; then
     python3 "$MERGE_SCRIPT" --current "$SETTINGS_FILE" --template "$TEMPLATE_SETTINGS" --output "$SETTINGS_FILE" || true
-  fi
-  if [ -f "${SOURCE_SKILL}/resources/studio-core.css" ]; then
-    mkdir -p "${INSTANCE_DIR}/assets" 2>/dev/null || true
-    cp "${SOURCE_SKILL}/resources/studio-core.css" "${INSTANCE_DIR}/assets/studio-core.css" 2>/dev/null || true
   fi
   VERIFY_SCRIPT="${SOURCE_SKILL}/scripts/verify-instance.py"
   if [ -f "$VERIFY_SCRIPT" ]; then

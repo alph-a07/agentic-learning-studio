@@ -1,4 +1,4 @@
-﻿# Agentic Learning Studio — Universal Windows PowerShell Updater (v5.2.0)
+﻿# Agentic Learning Studio — Universal Windows PowerShell Updater (v5.2.2)
 [CmdletBinding()]
 param(
     [Parameter()]
@@ -7,7 +7,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 Write-Host "==========================================================" -ForegroundColor Cyan
-Write-Host "   Agentic Learning Studio — Universal Updater (v5.2.0)   " -ForegroundColor Cyan
+Write-Host "   Agentic Learning Studio — Universal Updater (v5.2.2)   " -ForegroundColor Cyan
 Write-Host "==========================================================" -ForegroundColor Cyan
 
 $HomeDir = if ($env:USERPROFILE) { $env:USERPROFILE } else { $HOME }
@@ -140,6 +140,54 @@ try {
     }
 
     Remove-Item -Path (Join-Path $GlobalStudioDir ".update-check.json") -Force -ErrorAction SilentlyContinue
+    $SourceResDir = Join-Path $SourceMainSkill "resources"
+    $SharedAssets = @("studio-core.css", "highlight.min.js", "highlight.js.LICENSE", "studio-highlight.js")
+    if (Test-Path (Join-Path $SourceResDir "studio-core.css")) {
+        $CssTargets = New-Object System.Collections.Generic.HashSet[string]([System.StringComparer]::OrdinalIgnoreCase)
+        if (-not [string]::IsNullOrWhiteSpace($InstanceDir) -and (Test-Path $InstanceDir)) {
+            [void]$CssTargets.Add([System.IO.Path]::GetFullPath($InstanceDir))
+        }
+        $RegFile = Join-Path $GlobalStudioDir "projects.json"
+        if (Test-Path $RegFile) {
+            try {
+                $RegObj = Get-Content -Path $RegFile -Raw -Encoding UTF8 | ConvertFrom-Json
+                foreach ($proj in $RegObj.projects) {
+                    if ($proj.projectPath -and (Test-Path $proj.projectPath)) {
+                        foreach ($candName in @(".learning-studio", ".system-design")) {
+                            $cand = Join-Path $proj.projectPath $candName
+                            if (Test-Path $cand) { [void]$CssTargets.Add([System.IO.Path]::GetFullPath($cand)) }
+                        }
+                    }
+                }
+            } catch {}
+        }
+        $ProjectsRoot = Join-Path $GlobalStudioDir "projects"
+        if (Test-Path $ProjectsRoot) {
+            Get-ChildItem -Path $ProjectsRoot -Directory -ErrorAction SilentlyContinue | ForEach-Object {
+                foreach ($candName in @(".learning-studio", ".system-design")) {
+                    $cand = Join-Path $_.FullName $candName
+                    if (Test-Path $cand) { [void]$CssTargets.Add([System.IO.Path]::GetFullPath($cand)) }
+                }
+            }
+        }
+        $SyncedCss = 0
+        foreach ($inst in $CssTargets) {
+            try {
+                $AssetsDir = Join-Path $inst "assets"
+                New-Item -ItemType Directory -Path $AssetsDir -Force | Out-Null
+                foreach ($assetName in $SharedAssets) {
+                    $SrcAsset = Join-Path $SourceResDir $assetName
+                    if (Test-Path $SrcAsset) {
+                        Copy-Item -Path $SrcAsset -Destination (Join-Path $AssetsDir $assetName) -Force
+                    }
+                }
+                $SyncedCss++
+            } catch {}
+        }
+        if ($SyncedCss -gt 0) {
+            Write-Host "🎨 Synced studio-core.css & highlight.js assets across $SyncedCss learning project(s)" -ForegroundColor Cyan
+        }
+    }
     if (-not [string]::IsNullOrWhiteSpace($InstanceDir) -and (Test-Path $InstanceDir)) {
         Remove-Item -Path (Join-Path $InstanceDir ".update-check.json") -Force -ErrorAction SilentlyContinue
         $PyCmd = if (Get-Command python3 -ErrorAction SilentlyContinue) { "python3" } elseif (Get-Command python -ErrorAction SilentlyContinue) { "python" } else { $null }

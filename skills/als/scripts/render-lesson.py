@@ -239,20 +239,25 @@ def locate_studio_core_css_path():
     return None
 
 def ensure_shared_core_css(inst_dir):
-    """Copy studio-core.css to project's shared assets directory for live updates across all lessons."""
+    """Copy studio-core.css and bundled highlight.js assets to project's shared assets directory."""
     if not inst_dir:
         return None
     src = locate_studio_core_css_path()
     if not src:
         return None
+    res_dir = os.path.dirname(src)
     assets_dir = os.path.join(inst_dir, "assets")
     os.makedirs(assets_dir, exist_ok=True)
     dst = os.path.join(assets_dir, "studio-core.css")
     try:
         shutil.copy2(src, dst)
+        for asset_name in ("highlight.min.js", "highlight.js.LICENSE", "studio-highlight.js"):
+            asset_src = os.path.join(res_dir, asset_name)
+            if os.path.isfile(asset_src):
+                shutil.copy2(asset_src, os.path.join(assets_dir, asset_name))
         return dst
     except Exception as e:
-        print(f"⚠️ Warning: Could not copy studio-core.css to {dst}: {e}")
+        print(f"⚠️ Warning: Could not copy shared assets to {assets_dir}: {e}")
         return None
 
 
@@ -1987,7 +1992,7 @@ def audit_lesson_payload(data, topic_id=None, inst_dir=None, full_depth=False, p
         else:
             # Check for failure injection toggle
             has_failure_toggle = bool(re.search(
-                r'(?:drop|fail|corrupt|partition|stall|expire|timeout|break|kill|cut|loss|lossy|stalling|latency|jitter|drift|overflow|exhaust|panic|sever|reorder)',
+                r'(?<![a-zA-Z])(?:drop|fail|corrupt|partition|stall|expire|timeout|break|kill|cut|loss|lossy|stalling|latency|jitter|drift|overflow|exhaust|panic|sever|reorder)(?![a-zA-Z])',
                 combined_html,
                 re.IGNORECASE
             ))
@@ -2446,6 +2451,14 @@ def main():
     html_data["SHARED_CORE_CSS_LINK"] = (
         f'<link rel="stylesheet" href="{shared_css_rel}">' if shared_css_rel else ""
     )
+    shared_hljs_tags = []
+    if inst_dir:
+        for asset_name in ("highlight.min.js", "studio-highlight.js"):
+            asset_path = os.path.join(inst_dir, "assets", asset_name)
+            if os.path.exists(asset_path):
+                rel = os.path.relpath(asset_path, target_output_dir)
+                shared_hljs_tags.append(f'<script src="{rel}"></script>')
+    html_data["SHARED_HLJS_SCRIPT"] = "\n  ".join(shared_hljs_tags)
 
     # 3. Render Interactive HTML edition (vertically tabbed sidebar with live simulators)
     html_filename = f"{slug}.html"

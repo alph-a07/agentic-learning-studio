@@ -5,7 +5,7 @@ tools: [read_file]
 subagent: true
 mainAgent: false
 metadata:
-  version: 5.2.2
+  version: 5.2.3
   author: Jeel Patel
   role: Adaptive Sounding Board
 ---

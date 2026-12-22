@@ -207,7 +207,7 @@ class TestCrossDomainRendering(unittest.TestCase):
         _tabs, panes = doc.to_html_components()
         for cls in ("worked-example", "code-workbench", "parameter-sandbox", "case-study"):
             self.assertIn(cls, panes)
-        # Code workbench v5.2.2 rendering & bundled highlight.js guards
+        # Code workbench v5.2.3 rendering & bundled highlight.js guards
         self.assertIn("cwb-stage-btn", panes)
         self.assertIn("code-workbench-stage-header", panes)
         self.assertIn("code-workbench-copy", panes)

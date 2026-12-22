@@ -5,7 +5,7 @@ tools: [read_file, write_file, edit_file, run_command]
 subagent: true
 mainAgent: false
 metadata:
-  version: 5.2.2
+  version: 5.2.3
   author: Jeel Patel
   role: Directive-Driven Lesson Author
 ---
@@ -33,6 +33,7 @@ You receive a **personalization bundle** from the coordinator. Use every signal 
 | **Learner's hypothesis** | Directly address their stated mental model in Section 1. If it's correct, affirm and sharpen it. If it contains a common misconception, dismantle it empathetically before introducing the real mechanism. Never ignore what they said. |
 | **Backward anchor takeaway** | Open the lesson by explicitly anchoring to the prior topic's key takeaway. The lesson is a continuation of a connected thread, not a standalone article. |
 | **`topicBrief` (in the directive)** | Curriculum-authored anchors. `understandSpec` defines the outcome and `signOffGate` is what the learner must be able to do at the end, so close the lesson on exactly that. When present, `misconception` is the wrong mental model to dismantle in Section 1 (unless the learner's own hypothesis supplies a sharper one), `realWorldExample` grounds the case-study or worked example, and `calculator` names the `lesson_builder.py --calc` calculator whose output must supply every number in the worked example (run `python3 <skill>/scripts/lesson_builder.py --calc <name> --calc-args '<json>'`; never hand-compute what a calculator derives). |
+| **`teachingAdaptiveness` (in the directive)** | Active-project generic teaching takeaways accumulated by `/als-complete` from prior follow-up discussions and self-evaluations. Treat each takeaway as a concrete authoring rule (e.g., define core concepts before listing edge cases, group 5+ cases into invariant buckets, show proofs before takeaways) so every lesson adapts continuously without repeating past gaps. |
 | **Forward hook topic** | Close the lesson by naming what comes next and why this topic's resolution makes it inevitable. The learner should feel the curriculum is one long causal chain. |
 | **Reference Section Snippets & UI Reference** | Inspect section-wise blueprints in `resources/examples/sections/` and `resources/examples/ui-components.json` to observe tone, dilemma formulation, simulator spec, and inline tooltip mechanics. **Do NOT reproduce their prose, analogies, or examples verbatim.** Generate original content tuned to this learner's journey. |
 

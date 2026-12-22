@@ -246,7 +246,26 @@ def compile_directive(
         **directive,
         'topicBrief': _topic_brief(topic_meta),
         'resolvedCustomInstructions': resolved_instructions.for_crafting_directive(),
+        'teachingAdaptiveness': _load_teaching_adaptiveness(workspace_root),
         'driftFlags': [asdict(f) for f in drift_flags],
+    }
+
+
+def _load_teaching_adaptiveness(workspace_root: Path) -> dict:
+    """Load active-project generic teaching takeaways logged by /als-complete."""
+    ta_path = workspace_root / "teaching-adaptiveness.json"
+    if not ta_path.exists():
+        return {'genericTakeaways': [], 'recentHistory': []}
+    data = load_json(ta_path)
+    takeaways = data.get('genericTakeaways') or []
+    if not isinstance(takeaways, list):
+        takeaways = []
+    history = data.get('history') or []
+    if not isinstance(history, list):
+        history = []
+    return {
+        'genericTakeaways': [str(t).strip() for t in takeaways if str(t).strip()][-15:],
+        'recentHistory': history[-5:],
     }
 
 
@@ -367,6 +386,9 @@ def main() -> int:
     print(f"  Word count: {directive['wordCountBand']}")
     print(f"  Widget: {directive['widgetClass']}")
     print(f"  Drift flags: {len(directive['driftFlags'])}")
+    ta_count = len((directive.get('teachingAdaptiveness') or {}).get('genericTakeaways') or [])
+    if ta_count:
+        print(f"  Teaching takeaways: {ta_count}")
 
     return 0
 

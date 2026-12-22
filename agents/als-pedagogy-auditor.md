@@ -5,7 +5,7 @@ tools: [read_file, write_file, edit_file, run_command]
 subagent: true
 mainAgent: false
 metadata:
-  version: 5.2.2
+  version: 5.2.3
   author: Jeel Patel
   role: Adversarial Pedagogy Auditor
 ---
@@ -63,6 +63,7 @@ You eliminate authoring confirmation bias by enforcing the 8 Hard Pre-Flight Che
 
 8. **Focused Simulator Budget, Animation Kinematics & Visual/DOM Integrity Audit**:
    - **Mandatory Automated Pre-Flight Gate**: Run `python3 ~/.learning-studio/skills/als/scripts/render-lesson.py --topic-id <topic-id> --data-file <json> --directive-file <ws-dir>/lessons/.crafting-directive-<slug>.json --audit-only` (or repo-local `skills/als/scripts/render-lesson.py`). If `--audit-only` exits non-zero or reports any warning, you MUST return `REVISIONS_REQUIRED` with the exact fixes.
+   - **Check #0**: 100% adherence to `resolvedCustomInstructions` (language, word bounds, tone, code language, widget class) AND `teachingAdaptiveness.genericTakeaways` accumulated from prior topics in this project.
    - Verify **1–2 focused simulators max** (do NOT allow noisy sliders, logs, or mini-quizzes crammed into every section).
    - Verify direct manipulation controls appropriate to the directive's `widgetClass`: `fault-injection-simulator` requires Action Trigger + genuine **Failure Injection Toggle** + `Reset`; code workbenches require stage tabs with exactly one active panel; parameter sandboxes require uniquely-id'd sliders with live value readouts, a working reset, and a canvas the compute function actually updates; case studies require selectable options with a single-select group. A failure toggle is NEVER required outside the system-design pack.
    - Verify 100% DOM-to-JS identifier coherence across BOTH simulator and animated diagram scripts, and verify headless JS syntax (`node -e`) passes with zero errors.

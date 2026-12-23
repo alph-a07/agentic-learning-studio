@@ -5,7 +5,7 @@ tools: [read_file, write_file, edit_file, run_command]
 subagent: true
 mainAgent: false
 metadata:
-  version: 5.2.3
+  version: 5.3.0
   author: Jeel Patel
   role: Directive-Driven Lesson Author
 ---

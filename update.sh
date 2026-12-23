@@ -1,5 +1,5 @@
 #!/bin/sh
-# Agentic Learning Studio — Universal Skill & Workspace Updater (v5.2.3)
+# Agentic Learning Studio — Universal Skill & Workspace Updater (v5.3.0)
 # Updates skills, subagents, and the `als` CLI while preserving learner progress,
 # lessons, custom instructions, and notes.
 
@@ -10,7 +10,7 @@ SKILL_NAME="als"
 ARCHIVE_URL="${ALS_ARCHIVE_URL:-https://github.com/alph-a07/agentic-learning-studio/archive/refs/heads/main.tar.gz}"
 
 echo "=========================================================="
-echo "   Agentic Learning Studio — Universal Updater (v5.2.3)   "
+echo "   Agentic Learning Studio — Universal Updater (v5.3.0)   "
 echo "=========================================================="
 
 OS_TYPE="$(uname -s 2>/dev/null || echo "Unknown")"

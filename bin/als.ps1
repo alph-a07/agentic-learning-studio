@@ -1,7 +1,7 @@
 <#
 .SYNOPSIS
 Agentic Learning Studio CLI for Windows PowerShell (als.ps1)
-Thin forwarding shim to the canonical 7-command bin/als Python entrypoint (v5.2.3).
+Thin forwarding shim to the canonical 7-command bin/als Python entrypoint (v5.3.0).
 #>
 param(
     [Parameter(Position=0)]

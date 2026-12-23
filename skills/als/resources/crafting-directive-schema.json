@@ -15,7 +15,7 @@
     },
     "persona": {
       "type": "string",
-      "enum": ["pragmatic-staff-mentor", "patient-professor", "senior-peer", "rigorous-examiner", "concise-architect"]
+      "enum": ["side-by-side-mentor", "pragmatic-staff-mentor", "patient-professor", "senior-peer", "rigorous-examiner", "concise-architect"]
     },
     "wordCountBand": {
       "type": "array",
@@ -28,6 +28,28 @@
     "widgetClass": {
       "type": "string",
       "enum": ["fault-injection-simulator", "interactive-code-workbench", "parameter-intuition-sandbox", "step-through-execution-tracer", "branching-scenario-simulator", "diagram-only", "none-calm-reader"]
+    },
+    "recommendedWidget": {
+      "type": "string",
+      "enum": ["fault-injection-simulator", "interactive-code-workbench", "parameter-intuition-sandbox", "step-through-execution-tracer", "branching-scenario-simulator", "diagram-only", "none-calm-reader"],
+      "description": "Per-topic suggestion carried from the curriculum/starter pack; treated as contextual unless widgetPolicy requires it."
+    },
+    "widgetPolicy": {
+      "type": "string",
+      "enum": ["contextual-only", "minimal-paper", "require-recommended", "interactive-preferred"]
+    },
+    "explanationFlow": {
+      "type": "string",
+      "enum": ["adaptive-per-topic", "top-down-code-first", "bottom-up-first-principles", "worked-example-first"]
+    },
+    "depthPhilosophy": {
+      "type": "string",
+      "enum": ["pretext-first-clarity", "concise-intuition", "internals-first", "practical-applied"]
+    },
+    "learnerContext": {
+      "type": "object",
+      "description": "Snapshot of learner goal, background, anchors, friction points, and anti-preferences forwarded from learner-profile.json.",
+      "additionalProperties": true
     },
     "jargonTooltipPolicy": {
       "type": "string",

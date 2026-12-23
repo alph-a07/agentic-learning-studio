@@ -33,7 +33,7 @@
         },
         "persona": {
           "type": "string",
-          "enum": ["pragmatic-staff-mentor", "patient-professor", "senior-peer", "rigorous-examiner", "concise-architect"]
+          "enum": ["side-by-side-mentor", "pragmatic-staff-mentor", "patient-professor", "senior-peer", "rigorous-examiner", "concise-architect"]
         },
         "analogyAnchorDomains": {
           "type": "array",
@@ -86,6 +86,19 @@
         "notesDensity": {
           "type": "string",
           "enum": ["compact-scannable", "comprehensive-narrative", "visual-heavy"]
+        },
+        "widgetPolicy": {
+          "type": "string",
+          "enum": ["contextual-only", "minimal-paper", "require-recommended", "interactive-preferred"],
+          "description": "Controls how aggressively interactive widgets/simulators are selected vs calm paper explanations."
+        },
+        "explanationFlow": {
+          "type": "string",
+          "enum": ["adaptive-per-topic", "top-down-code-first", "bottom-up-first-principles", "worked-example-first"]
+        },
+        "depthPhilosophy": {
+          "type": "string",
+          "enum": ["pretext-first-clarity", "concise-intuition", "internals-first", "practical-applied"]
         }
       }
     },

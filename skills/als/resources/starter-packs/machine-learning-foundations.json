@@ -20,6 +20,46 @@
   ],
   "syllabusAlignment": "Maps to Stanford CS229 plus the core of a first deep learning course (CS231n/CS224n level); readings from Bishop, Pattern Recognition and Machine Learning (ch. 1-9, 12-14), Hastie, Tibshirani & Friedman, The Elements of Statistical Learning (ch. 2-5, 7-10, 12, 14-16), Goodfellow, Bengio & Courville, Deep Learning (ch. 2-12, 14, 20), Murphy, Probabilistic Machine Learning: An Introduction (ch. 2-8, 20-22), Shalev-Shwartz & Ben-David, Understanding Machine Learning (ch. 2-6) and Sutton & Barto, Reinforcement Learning (ch. 3, 4, 6, 13).",
   "totalEstimatedMinutes": 3840,
+  "projectDefaults": {
+    "pedagogy": {
+      "pedagogicalArchetype": "feynman-intuitive",
+      "persona": "side-by-side-mentor",
+      "explanationFlow": "worked-example-first",
+      "depthPhilosophy": "pretext-first-clarity",
+      "jargonTooltipPolicy": "unpack-everything",
+      "wordCountBand": [
+        1200,
+        2100
+      ],
+      "maxParagraphWords": 95,
+      "minVisualBlocks": 2,
+      "defaultWidgetClass": "diagram-only",
+      "widgetPolicy": "contextual-only",
+      "recommendedThemeId": "solarized-ink",
+      "typographyPreset": "editorial-serif",
+      "verificationMode": "socratic-probe",
+      "masteryLogFormat": "derivation-card",
+      "notesDensity": "compact-scannable",
+      "analogyAnchorDomains": [
+        "2d-scatter-plots",
+        "tiny-numeric-examples",
+        "fitting-a-line-by-eye"
+      ]
+    },
+    "instructions": {
+      "Global": "Never ambush the learner with matrix calculus or Greek notation. Build geometric intuition and run a tiny 2-3 data-point example by hand first so every derivative or loss term already means something.",
+      "Curriculum & Pacing": "Link theory directly to honest practice — why leakage fools metrics, why regularization shifts bias/variance, why architectures make specific inductive assumptions.",
+      "Lesson Crafter": "Translate every formula into plain English right beneath it ('what does each term pull up or push down?'). Explain the failure mode before introducing the fix.",
+      "Visuals & Formatting": "Favor clean geometric sketches (decision boundaries, loss bowls, bias-variance curves) and tiny worked tables. Use parameter sandboxes only where moving a knob (learning rate, lambda, threshold) visibly changes the curve.",
+      "Verification & Sounding Board": "Check intuition before algebra: predict how the curve, loss, or test metric changes if data is noisy, imbalanced, or shifted — then confirm with the math.",
+      "Study Notes": "Capture the plain-English intuition, key formula with term-by-term meaning, assumption that breaks it, and practical diagnostic sign."
+    },
+    "onboardingQuestions": [
+      "How comfortable are you right now with derivatives/chain rule, matrix multiplication, and conditional probability?",
+      "Are you aiming for deep math/course mastery (CS229-style derivations), applied Python/ML intuition, or interview prep?",
+      "Should we lean on gentle NumPy intuition first before full symbolic derivations?"
+    ]
+  },
   "tiers": [
     {
       "tierNumber": 1,

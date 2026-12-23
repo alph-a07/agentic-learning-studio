@@ -179,10 +179,21 @@ def load_analyzer_profile_layer(profile_path: Path) -> InstructionLayer:
 
     defaults = profile.get("defaults", {})
     content = {
-        "Global": f"Pedagogical archetype: {defaults.get('pedagogicalArchetype', 'unset')}. Persona: {defaults.get('persona', 'unset')}.",
+        "Global": (
+            f"Pedagogical archetype: {defaults.get('pedagogicalArchetype', 'unset')}. "
+            f"Persona: {defaults.get('persona', 'unset')}. "
+            f"Flow: {defaults.get('explanationFlow', 'adaptive-per-topic')}. "
+            f"Depth: {defaults.get('depthPhilosophy', 'pretext-first-clarity')}."
+        ),
         "Curriculum & Pacing": f"Word count band: {defaults.get('wordCountBand', 'unset')}. Verification: {defaults.get('verificationMode', 'unset')}.",
         "Lesson Crafter": f"Jargon policy: {defaults.get('jargonTooltipPolicy', 'unset')}. Code language from learner profile. Analogy anchors: {', '.join(defaults.get('analogyAnchorDomains', []))}.",
-        "Visuals & Formatting": f"Theme: {defaults.get('recommendedThemeId', 'unset')}. Typography: {defaults.get('typographyPreset', 'unset')}. Min visuals: {defaults.get('minVisualBlocks', 'unset')}. Widget: {defaults.get('defaultWidgetClass', 'unset')}. Max paragraph words: {defaults.get('maxParagraphWords', 'unset')}.",
+        "Visuals & Formatting": (
+            f"Theme: {defaults.get('recommendedThemeId', 'unset')}. "
+            f"Typography: {defaults.get('typographyPreset', 'unset')}. "
+            f"Min visuals: {defaults.get('minVisualBlocks', 'unset')}. "
+            f"Widget: {defaults.get('defaultWidgetClass', 'unset')} (policy: {defaults.get('widgetPolicy', 'contextual-only')}). "
+            f"Max paragraph words: {defaults.get('maxParagraphWords', 'unset')}."
+        ),
         "Verification & Sounding Board": f"Mode: {defaults.get('verificationMode', 'unset')}. Mastery log format: {defaults.get('masteryLogFormat', 'unset')}.",
         "Study Notes": f"Density: {defaults.get('notesDensity', 'unset')}.",
     }
@@ -196,12 +207,12 @@ def load_analyzer_profile_layer(profile_path: Path) -> InstructionLayer:
 def load_studio_defaults_layer() -> InstructionLayer:
     """Built-in studio defaults (lowest precedence)."""
     content = {
-        "Global": "Default studio behavior. No project-specific rules.",
-        "Curriculum & Pacing": "Standard topic granularity (~30-45 min). Balanced prerequisite ordering.",
-        "Lesson Crafter": "Clear causal explanations. Code examples in learner's preferred language. Practical analogies.",
-        "Visuals & Formatting": "Slate-clean theme. Technical-sans typography. 1-2 visual blocks per section. Calm ambient animations (~10s cycle).",
-        "Verification & Sounding Board": "Practical micro-task verification. ADR-style mastery log. Compact scannable notes.",
-        "Study Notes": "Per-topic Markdown files with highlights, takeaways, and open questions.",
+        "Global": "Warm, direct, side-by-side mentoring. Pick top-down or bottom-up order per topic — never force a single lesson template.",
+        "Curriculum & Pacing": "Standard topic granularity (~30-45 min). Balanced prerequisite ordering adapted to learner background.",
+        "Lesson Crafter": "Pretext and plain-English intuition before lower-level mechanics. Code examples in learner's preferred language. Ground analogies in what the learner already knows.",
+        "Visuals & Formatting": "Slate-clean theme. Technical-sans typography. Contextual visuals only: default to clear prose, code, and simple static sketches; add simulators, workbenches, or animated SVGs only where they genuinely clarify.",
+        "Verification & Sounding Board": "Practical micro-task or causal-reasoning verification. ADR-style mastery log. Compact scannable notes.",
+        "Study Notes": "Per-topic Markdown files with highlights, mental models, takeaways, and open questions.",
     }
     return InstructionLayer(
         name="Studio Defaults",

@@ -19,6 +19,46 @@
     "Familiarity with running code in containers or on a cloud VM"
   ],
   "totalEstimatedMinutes": 3875,
+  "projectDefaults": {
+    "pedagogy": {
+      "pedagogicalArchetype": "first-principles-mechanistic",
+      "persona": "side-by-side-mentor",
+      "explanationFlow": "top-down-code-first",
+      "depthPhilosophy": "pretext-first-clarity",
+      "jargonTooltipPolicy": "domain-novelties-only",
+      "wordCountBand": [
+        1100,
+        1950
+      ],
+      "maxParagraphWords": 95,
+      "minVisualBlocks": 2,
+      "defaultWidgetClass": "diagram-only",
+      "widgetPolicy": "contextual-only",
+      "recommendedThemeId": "slate-clean",
+      "typographyPreset": "technical-sans",
+      "verificationMode": "practical-micro-task",
+      "masteryLogFormat": "adr",
+      "notesDensity": "compact-scannable",
+      "analogyAnchorDomains": [
+        "http-api-lifecycle",
+        "production-incidents",
+        "database-transactions"
+      ]
+    },
+    "instructions": {
+      "Global": "Walk through backend concepts like two engineers looking at a real service request and a failing production log together — pragmatic, grounded, zero textbook fluff.",
+      "Curriculum & Pacing": "Connect API contracts, persistence, caching, queues, and observability back to concrete failure modes (duplicate writes, thundering herds, cascading retries, partial deploys).",
+      "Lesson Crafter": "Start with the naive working endpoint, show how traffic/concurrency/retries break it in production, then evolve to the resilient pattern and explain its operational cost.",
+      "Visuals & Formatting": "Favor clean before/after code diffs, request-flow sketches, and concise trade-off tables. Reserve fault-injection or tracer widgets for retries, timeouts, and async failure cascades.",
+      "Verification & Sounding Board": "Pose a realistic production bug, PR review snippet, or design choice and ask the learner to spot the invariant violation and propose the minimal fix.",
+      "Study Notes": "Capture the failure mode, root invariant, minimal production-safe pattern, trade-off paid, and the metric/log that reveals it in the wild."
+    },
+    "onboardingQuestions": [
+      "What backend stack and database do you build with right now (e.g., Go/Postgres, Node/TS, Python/FastAPI, Java/Kotlin/Spring)?",
+      "Are you aiming to level up day-to-day production engineering, prepare for backend interviews, or both?",
+      "What kind of backend pain bites you most often right now — concurrency, DB performance, distributed reliability, or API/service design?"
+    ]
+  },
   "tiers": [
     {
       "tierNumber": 1,

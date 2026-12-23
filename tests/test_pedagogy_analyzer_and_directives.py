@@ -122,6 +122,59 @@ class TestPedagogyAnalyzer(unittest.TestCase):
         self.assertEqual(d["domainPack"], "system-design")
         self.assertEqual(d["epistemicType"], "mechanistic-systems")
 
+    def test_contextual_recommended_widget_and_learner_context(self):
+        ws = Path(self.tmp) / "ws-ctx"
+        inst = ws / ".learning-studio"
+        (inst / "lessons").mkdir(parents=True)
+        manifest = v5_manifest(epistemic="mechanistic-systems", minutes=30)
+        manifest["tiers"][0]["clusters"][0]["topics"][0]["recommendedWidget"] = "diagram-only"
+        (inst / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+        (inst / "pedagogy-profile.json").write_text(json.dumps({
+            "schemaVersion": "5.0",
+            "defaults": {
+                **PEDAGOGY_DEFAULTS,
+                "persona": "side-by-side-mentor",
+                "defaultWidgetClass": "fault-injection-simulator",
+                "widgetPolicy": "contextual-only",
+            },
+        }), encoding="utf-8")
+        (inst / "INSTRUCTIONS.md").write_text("# Studio Custom Instructions\n\n## Global\nWarm mentor.\n", encoding="utf-8")
+        (inst / "learner-profile.json").write_text(json.dumps({
+            "schemaVersion": "5.0",
+            "immediateGoal": "deep-mastery",
+            "goalContext": "Preparing for backend architecture reviews",
+            "learnerBaseline": {
+                "familiarityLevel": "intermediate-gaps",
+                "knownAnchors": ["PostgreSQL MVCC", "Go channels"],
+                "explicitSkips": ["basic SQL syntax"],
+            },
+            "learnerContext": {
+                "currentWorkOrProjects": "Building an event ingestion pipeline",
+                "antiPreferences": ["no forced simulators", "no unmotivated bytecode"],
+            },
+            "learningPreferences": {
+                "preferredCodeLanguage": "go",
+                "explanationFlow": "adaptive-per-topic",
+                "depthPhilosophy": "pretext-first-clarity",
+                "visualPolicy": "contextual-only",
+            },
+        }), encoding="utf-8")
+        res = subprocess.run(
+            [sys.executable, str(ANALYZE), "--topic-id", "topic.1.1.eigenvalues", "--workspace", str(ws)],
+            capture_output=True, text=True, cwd=str(REPO_ROOT))
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        d = json.loads((inst / "lessons" / ".crafting-directive-1-1-eigenvalues.json").read_text(encoding="utf-8"))
+        self.assertEqual(d["widgetClass"], "diagram-only")
+        self.assertEqual(d["recommendedWidget"], "diagram-only")
+        self.assertEqual(d["widgetPolicy"], "contextual-only")
+        self.assertEqual(d["persona"], "side-by-side-mentor")
+        self.assertEqual(d["codeLanguage"], "go")
+        self.assertEqual(d["explanationFlow"], "adaptive-per-topic")
+        self.assertEqual(d["depthPhilosophy"], "pretext-first-clarity")
+        self.assertEqual(d["analogyAnchors"], ["PostgreSQL MVCC", "Go channels"])
+        self.assertEqual(d["learnerContext"]["currentWorkOrProjects"], "Building an event ingestion pipeline")
+        self.assertIn("no forced simulators", d["learnerContext"]["antiPreferences"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

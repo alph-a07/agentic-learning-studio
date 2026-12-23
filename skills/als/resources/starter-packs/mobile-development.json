@@ -19,6 +19,46 @@
     "Basic HTTP and JSON APIs"
   ],
   "totalEstimatedMinutes": 3885,
+  "projectDefaults": {
+    "pedagogy": {
+      "pedagogicalArchetype": "first-principles-mechanistic",
+      "persona": "side-by-side-mentor",
+      "explanationFlow": "top-down-code-first",
+      "depthPhilosophy": "pretext-first-clarity",
+      "jargonTooltipPolicy": "domain-novelties-only",
+      "wordCountBand": [
+        1100,
+        1950
+      ],
+      "maxParagraphWords": 95,
+      "minVisualBlocks": 2,
+      "defaultWidgetClass": "diagram-only",
+      "widgetPolicy": "contextual-only",
+      "recommendedThemeId": "slate-clean",
+      "typographyPreset": "technical-sans",
+      "verificationMode": "socratic-probe",
+      "masteryLogFormat": "mechanism-card",
+      "notesDensity": "compact-scannable",
+      "analogyAnchorDomains": [
+        "device-frame-budget",
+        "os-lifecycle-and-kills",
+        "offline-first-sync"
+      ]
+    },
+    "instructions": {
+      "Global": "Ground every mobile concept in real device constraints (16ms/8ms frame budget, process death, rotation, flaky cellular, battery) before dropping into runtime or framework internals.",
+      "Curriculum & Pacing": "Keep cross-platform mobile invariants clear (main thread, lifecycle, unidirectional state, offline sync) while using idiomatic code in the learner's chosen platform.",
+      "Lesson Crafter": "Start with the real user-facing glitch (lost state, dropped frame, ANR, duplicate sync, leaked screen), build the mental model plainly, and only peek under the hood when it explains the exact why.",
+      "Visuals & Formatting": "Use calm lifecycle timelines, thread/state sketches, and concise before/after snippets. Reserve interactive tracers for state survival, recomposition/rendering, or offline conflict flows.",
+      "Verification & Sounding Board": "Walk through realistic mobile scenarios (backgrounded app killed by OS, flaky network retry, rapid scroll) and verify the learner can predict what breaks and why.",
+      "Study Notes": "Record the device constraint, lifecycle/thread invariant, real bug signature, and durable architectural pattern."
+    },
+    "onboardingQuestions": [
+      "Which platform is your home base (Android/Kotlin/Compose, iOS/Swift/SwiftUI, Flutter, or React Native)?",
+      "What scale of app are you building or targeting (solo app, large team product, offline-heavy, media/realtime)?",
+      "Which area do you want the deepest pretext on — concurrency, UI rendering/jank, architecture/state, or offline/networking?"
+    ]
+  },
   "tiers": [
     {
       "tierNumber": 1,

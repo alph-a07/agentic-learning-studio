@@ -19,6 +19,46 @@
     "Exposure to message queues or distributed systems concepts such as replication and eventual consistency"
   ],
   "totalEstimatedMinutes": 3625,
+  "projectDefaults": {
+    "pedagogy": {
+      "pedagogicalArchetype": "case-method-adversarial",
+      "persona": "side-by-side-mentor",
+      "explanationFlow": "top-down-code-first",
+      "depthPhilosophy": "pretext-first-clarity",
+      "jargonTooltipPolicy": "domain-novelties-only",
+      "wordCountBand": [
+        1100,
+        1900
+      ],
+      "maxParagraphWords": 100,
+      "minVisualBlocks": 1,
+      "defaultWidgetClass": "none-calm-reader",
+      "widgetPolicy": "minimal-paper",
+      "recommendedThemeId": "editorial-paper",
+      "typographyPreset": "editorial-serif",
+      "verificationMode": "socratic-probe",
+      "masteryLogFormat": "adr",
+      "notesDensity": "compact-scannable",
+      "analogyAnchorDomains": [
+        "real-team-boundaries",
+        "monolith-to-service-friction",
+        "architecture-decision-records"
+      ]
+    },
+    "instructions": {
+      "Global": "Write like two senior peers sketching boundaries and trade-offs on a notepad over coffee — calm, nuanced, honest about what gets worse with every pattern you choose.",
+      "Curriculum & Pacing": "Lead with architectural forces (change rate, team topology, blast radius, latency, compliance) rather than pattern catalogs or hype.",
+      "Lesson Crafter": "Every style or decomposition tactic needs a realistic constraint that forces it, the simpler option that *stopped* working, and the exact maintenance tax you accept in return.",
+      "Visuals & Formatting": "Favor calm editorial prose, simple boundary/C4-style sketches, and crisp trade-off tables. Do NOT force code workbenches or fake simulators on design-judgment topics.",
+      "Verification & Sounding Board": "Stress-test decisions with an ADR-style prompt: what force dominates, what alternative was rejected, what would make you reverse this decision in 12 months?",
+      "Study Notes": "Format notes around context, dominant quality attribute, chosen tactic, sacrificed attribute, and early warning signs of erosion."
+    },
+    "onboardingQuestions": [
+      "What kind of system and team size are you working in (early startup, growing modular monolith, multi-team services)?",
+      "Are you prepping for staff/architect reviews and interviews, or guiding a real migration right now?",
+      "What architectural headache is most alive for you — boundaries/DDD, distributed workflows, tech debt, or influencing teams?"
+    ]
+  },
   "tiers": [
     {
       "tierNumber": 1,

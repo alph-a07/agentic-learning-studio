@@ -15,6 +15,46 @@
   ],
   "prerequisites": [],
   "totalEstimatedMinutes": 3845,
+  "projectDefaults": {
+    "pedagogy": {
+      "pedagogicalArchetype": "case-method-adversarial",
+      "persona": "side-by-side-mentor",
+      "explanationFlow": "worked-example-first",
+      "depthPhilosophy": "practical-applied",
+      "jargonTooltipPolicy": "unpack-everything",
+      "wordCountBand": [
+        1000,
+        1750
+      ],
+      "maxParagraphWords": 100,
+      "minVisualBlocks": 1,
+      "defaultWidgetClass": "none-calm-reader",
+      "widgetPolicy": "minimal-paper",
+      "recommendedThemeId": "warm-amber",
+      "typographyPreset": "editorial-serif",
+      "verificationMode": "autonomous-reflection",
+      "masteryLogFormat": "case-rubric",
+      "notesDensity": "compact-scannable",
+      "analogyAnchorDomains": [
+        "real-product-decisions",
+        "user-interviews",
+        "pricing-and-retention-cases"
+      ]
+    },
+    "instructions": {
+      "Global": "Keep it conversational, sharp, and grounded in messy real product decisions — like a thoughtful PM/founder mentor talking through a real bet, never a sterile framework checklist.",
+      "Curriculum & Pacing": "Earn frameworks (RICE, Jobs-to-be-Done, North Star, A/B sizing) from the exact decision mistake that happens without them.",
+      "Lesson Crafter": "Open with a concrete product scenario (feature request vs problem, misleading metric, failed launch), compare weak vs strong judgment, and show where popular frameworks backfire.",
+      "Visuals & Formatting": "Write as calm, crisp editorial prose with occasional compact tables or funnel/matrix sketches. Never force simulators or code blocks unless SQL/experimentation is explicitly the topic.",
+      "Verification & Sounding Board": "Use realistic product case prompts asking what assumption is riskiest, which guardrail metric could break, or how the learner would push back on a stakeholder.",
+      "Study Notes": "Distill the decision context, key assumption to test, metric/guardrail pair, and classic failure trap."
+    },
+    "onboardingQuestions": [
+      "What role are you coming from (engineer, designer, aspiring PM, current PM, or founder)?",
+      "Which context fits best for examples — B2B SaaS, consumer apps, marketplace, or developer tools?",
+      "How hands-on do you want to go on metrics/SQL/experimentation math versus discovery, positioning, and strategy?"
+    ]
+  },
   "tiers": [
     {
       "tierNumber": 1,

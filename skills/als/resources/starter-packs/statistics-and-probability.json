@@ -20,6 +20,46 @@
   ],
   "syllabusAlignment": "A two-semester probability and statistics sequence plus applied modelling: Blitzstein & Hwang, Introduction to Probability (ch. 1-13: counting through Markov chains, MCMC and Poisson processes); Wasserman, All of Statistics (ch. 1-11, 13, 16-17, 23-24); OpenIntro Statistics (ch. 1-2, 7-9) for data summaries, ANOVA and regression; Agresti, Foundations of Linear and Generalized Linear Models (ch. 1-5, 7, 9); Gelman et al., Bayesian Data Analysis (ch. 1-6, 11); Hernan & Robins, Causal Inference: What If (ch. 1-8, 12, 15-16) and Angrist & Pischke, Mastering 'Metrics; Kohavi, Tang & Xu, Trustworthy Online Controlled Experiments (ch. 1-3, 17-23).",
   "totalEstimatedMinutes": 3855,
+  "projectDefaults": {
+    "pedagogy": {
+      "pedagogicalArchetype": "feynman-intuitive",
+      "persona": "side-by-side-mentor",
+      "explanationFlow": "worked-example-first",
+      "depthPhilosophy": "pretext-first-clarity",
+      "jargonTooltipPolicy": "unpack-everything",
+      "wordCountBand": [
+        1050,
+        1850
+      ],
+      "maxParagraphWords": 95,
+      "minVisualBlocks": 2,
+      "defaultWidgetClass": "diagram-only",
+      "widgetPolicy": "contextual-only",
+      "recommendedThemeId": "editorial-paper",
+      "typographyPreset": "editorial-serif",
+      "verificationMode": "socratic-probe",
+      "masteryLogFormat": "derivation-card",
+      "notesDensity": "compact-scannable",
+      "analogyAnchorDomains": [
+        "coins-dice-and-cards",
+        "medical-tests-and-base-rates",
+        "small-sample-stories"
+      ]
+    },
+    "instructions": {
+      "Global": "Start with a concrete story or intuition trap (base-rate fallacy, noisy A/B test, small sample swing) and simple counts out of 100 or 1,000 before writing formal symbols or distributions.",
+      "Curriculum & Pacing": "Make the link between probability (data-generating story) and statistics (inferring the hidden world from noisy samples) unmistakable at every step.",
+      "Lesson Crafter": "Walk one tiny numerical calculation cleanly, state every independence/normality assumption explicitly, and show what goes hilariously wrong when that assumption fails.",
+      "Visuals & Formatting": "Prefer clean frequency trees, distribution sketches, and plain arithmetic tables. Use parameter sandboxes only when shifting p, n, or variance genuinely builds feel for shape and uncertainty.",
+      "Verification & Sounding Board": "Test with a fresh story problem where the intuitive gut answer is slightly wrong, asking the learner to check assumptions and sanity-check the magnitude before plugging into formulas.",
+      "Study Notes": "Save the intuition trap, plain-English story of the distribution/test, exact assumptions, and a tiny worked sanity-check example."
+    },
+    "onboardingQuestions": [
+      "What are you using stats & probability for most (A/B testing & analytics, ML foundations, quant/interviews, or a university course)?",
+      "How comfortable are you with calculus (integrals/sums) vs preferring discrete intuition and simulation first?",
+      "Would you like short Python sanity-check snippets alongside the math, or pure paper-and-pencil reasoning?"
+    ]
+  },
   "tiers": [
     {
       "tierNumber": 1,

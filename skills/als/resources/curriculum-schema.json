@@ -106,7 +106,12 @@
           "type": "array",
           "items": { "type": "string" }
         },
-        "syllabusAlignment": { "type": "string" }
+        "syllabusAlignment": { "type": "string" },
+        "projectDefaults": {
+          "type": "object",
+          "description": "Course-specific default pedagogy config, starter INSTRUCTIONS sections, and onboarding intake questions — overridable during onboarding.",
+          "additionalProperties": true
+        }
       }
     }
   }

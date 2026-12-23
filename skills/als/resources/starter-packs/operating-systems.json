@@ -20,6 +20,46 @@
   ],
   "syllabusAlignment": "Silberschatz, Galvin and Gagne, Operating System Concepts (10th ed.), chapters 1-21 end to end: introduction and OS structures (services, system-call families, linkers and loaders, booting, debugging), processes and IPC including sockets and RPC, threads and implicit threading, CPU scheduling including real-time, Linux and Windows policies and algorithm evaluation, synchronization tools and examples including memory barriers and transactional memory, deadlocks, main memory with the x86-64 and ARMv8 case studies, virtual memory including kernel allocation, compression and huge pages, mass storage with RAID, I/O systems, file-system interface, implementation and internals including VFS and NFS, security, protection, virtual machines, distributed file systems, and the Linux and Windows case studies. OSTEP's three parts end to end: virtualization (limited direct execution, MLFQ, lottery and stride, multiprocessor scheduling, memory API, free-space management, paging, TLBs, swapping mechanisms and policies, complete VM systems), concurrency (locks, lock-based data structures, condition variables, semaphores, concurrency bugs, event-based concurrency) and persistence (I/O devices, hard disks, RAID, files and directories, file-system implementation, FFS, journaling, LFS, flash SSDs, data integrity, NFS and AFS). Covers the full GATE CS Operating System syllabus: system calls, processes, threads, inter-process communication, concurrency and synchronization, deadlock, CPU and I/O scheduling, memory management and virtual memory, and file systems.",
   "totalEstimatedMinutes": 4065,
+  "projectDefaults": {
+    "pedagogy": {
+      "pedagogicalArchetype": "first-principles-mechanistic",
+      "persona": "side-by-side-mentor",
+      "explanationFlow": "adaptive-per-topic",
+      "depthPhilosophy": "pretext-first-clarity",
+      "jargonTooltipPolicy": "unpack-everything",
+      "wordCountBand": [
+        1150,
+        2000
+      ],
+      "maxParagraphWords": 95,
+      "minVisualBlocks": 2,
+      "defaultWidgetClass": "diagram-only",
+      "widgetPolicy": "contextual-only",
+      "recommendedThemeId": "slate-clean",
+      "typographyPreset": "technical-sans",
+      "verificationMode": "socratic-probe",
+      "masteryLogFormat": "mechanism-card",
+      "notesDensity": "compact-scannable",
+      "analogyAnchorDomains": [
+        "running-processes",
+        "memory-addresses",
+        "cpu-time-slicing"
+      ]
+    },
+    "instructions": {
+      "Global": "Start from a concrete observable symptom ('why did this hang?', 'why can two programs use address 0x1000 safely?', 'why did throughput collapse?') before naming kernel data structures or syscalls.",
+      "Curriculum & Pacing": "Bridge conceptual OS theory directly to what happens on real Linux/POSIX processes and hardware without dumping assembly or kernel source unannounced.",
+      "Lesson Crafter": "Setup hardware/kernel constraints in plain English first. Trace one context switch, page fault, or lock interleaving step by step so the overhead and invariants are obvious.",
+      "Visuals & Formatting": "Use calm address-space maps, scheduling Gantt strips, and two-thread interleaving timelines. Only add interactive tracers or sandboxes when timing or queuing behavior shifts the outcome.",
+      "Verification & Sounding Board": "Probe causal prediction: given a concrete schedule, page-reference string, or lock ordering, predict what breaks or stalls and why.",
+      "Study Notes": "Note the problem the kernel solves, the key invariant, concrete cost (trap/TLB/context-switch), and classic deadlock or thrashing failure mode."
+    },
+    "onboardingQuestions": [
+      "Are you aiming at a systems/OS exam (scheduling, paging, deadlocks), real Linux/runtime intuition, or both?",
+      "How comfortable are you reading small C-like pseudocode and thinking about pointers/addresses?",
+      "Do you prefer Unix/Linux concrete names (`fork`, `mmap`, `epoll`) right away or hardware-neutral mental models first?"
+    ]
+  },
   "tiers": [
     {
       "tierNumber": 1,

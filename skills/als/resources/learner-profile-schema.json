@@ -32,7 +32,42 @@
     },
     "goalContext": {
       "type": "string",
-      "description": "Free-form context about the specific goal (e.g., 'Building a low-latency WebSocket multiplexer in Tokio')"
+      "description": "Free-form context about the specific goal, role, project, or deadline (e.g., 'Building a low-latency WebSocket multiplexer in Tokio')"
+    },
+    "learnerContext": {
+      "type": "object",
+      "description": "Deeper situational context collected during onboarding so lessons stay grounded in the learner's reality instead of generic templates.",
+      "additionalProperties": false,
+      "properties": {
+        "currentWorkOrProjects": {
+          "type": "string",
+          "description": "What the learner actually builds or studies day-to-day so examples stay relatable."
+        },
+        "whyNow": {
+          "type": "string",
+          "description": "Concrete trigger for learning this right now (e.g., production bug, redesign, interview loop, exam, curiosity)."
+        },
+        "recurringFriction": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Concepts or past learning habits that usually feel murky, rushed, or frustrating."
+        },
+        "antiPreferences": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Explicit delivery patterns to avoid (e.g., 'no forced simulators', 'no unmotivated bytecode dumps', 'no trivia scripts')."
+        },
+        "preferredAnalogies": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Familiar domains or mental models that click well for this learner."
+        },
+        "environmentOrStack": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Languages, frameworks, runtimes, or tools in the learner's real environment."
+        }
+      }
     },
     "timeEnvelope": {
       "type": "object",
@@ -99,6 +134,26 @@
         "preferredCodeLanguage": {
           "type": "string",
           "description": "Preferred language for code examples (e.g., 'rust', 'python', 'go', 'typescript')"
+        },
+        "mentorVoice": {
+          "type": "string",
+          "enum": ["side-by-side-mentor", "pragmatic-staff-mentor", "patient-professor", "senior-peer", "rigorous-examiner", "concise-architect"],
+          "description": "Preferred teaching voice and warmth."
+        },
+        "explanationFlow": {
+          "type": "string",
+          "enum": ["adaptive-per-topic", "top-down-code-first", "bottom-up-first-principles", "worked-example-first"],
+          "description": "Default conceptual ordering; adaptive-per-topic picks top-down or bottom-up based on what makes each concept click."
+        },
+        "depthPhilosophy": {
+          "type": "string",
+          "enum": ["pretext-first-clarity", "concise-intuition", "internals-first", "practical-applied"],
+          "description": "How deep technical details should be earned and framed before showing internals."
+        },
+        "visualPolicy": {
+          "type": "string",
+          "enum": ["contextual-only", "minimal-paper", "visual-forward", "interactive-when-helpful"],
+          "description": "Governs whether interactive simulators, code workbenches, and SVGs are used sparingly/contextually or eagerly."
         }
       }
     }

@@ -21,6 +21,46 @@
   ],
   "syllabusAlignment": "CMU 15-445/645 Intro to Database Systems end to end (storage, buffer pools, hash and B+ tree indexes, sorting, joins, execution, optimisation, concurrency control, logging, recovery, distributed databases), core CMU 15-721 Advanced Database Systems topics (MVCC design, OLAP formats and compression, vectorisation, compilation, morsel scheduling, Cascades, unnesting), and Petrov's Database Internals Parts I and II.",
   "totalEstimatedMinutes": 4190,
+  "projectDefaults": {
+    "pedagogy": {
+      "pedagogicalArchetype": "first-principles-mechanistic",
+      "persona": "side-by-side-mentor",
+      "explanationFlow": "bottom-up-first-principles",
+      "depthPhilosophy": "pretext-first-clarity",
+      "jargonTooltipPolicy": "unpack-everything",
+      "wordCountBand": [
+        1200,
+        2100
+      ],
+      "maxParagraphWords": 95,
+      "minVisualBlocks": 2,
+      "defaultWidgetClass": "diagram-only",
+      "widgetPolicy": "contextual-only",
+      "recommendedThemeId": "nordic-frost",
+      "typographyPreset": "technical-sans",
+      "verificationMode": "socratic-probe",
+      "masteryLogFormat": "mechanism-card",
+      "notesDensity": "compact-scannable",
+      "analogyAnchorDomains": [
+        "append-only-notebooks",
+        "disk-vs-ram-gap",
+        "crash-at-any-byte"
+      ]
+    },
+    "instructions": {
+      "Global": "Think like we are designing a tiny crash-safe database on paper from scratch: one file, one page buffer, and a power cord that can be yanked at any instant.",
+      "Curriculum & Pacing": "Build storage engines and distributed DB ideas from physical constraints (random vs sequential I/O, fsync, partial writes, clock skew) so every design choice feels inevitable.",
+      "Lesson Crafter": "Introduce each mechanism by showing the exact crash, tail-latency spike, or write amplification it fixes — never jump straight into LSM compaction math or Raft RPC fields without setup.",
+      "Visuals & Formatting": "Use crisp page/log/memtable layouts and crash-recovery step traces. Add interactive stepping only when compaction, MVCC visibility, or replication ordering changes step by step.",
+      "Verification & Sounding Board": "Pull the power plug mid-operation or delay a message and ask the learner to trace what survives, what becomes stale, and how recovery restores consistency.",
+      "Study Notes": "Capture the physical bottleneck, crash/concurrency invariant, read/write/space amplification trade-off, and which real engine uses it (Postgres, RocksDB, SQLite, etc.)."
+    },
+    "onboardingQuestions": [
+      "Are you studying this out of curiosity, to build a storage engine, or to reason deeply about Postgres/MySQL/distributed DBs in production?",
+      "Which real database do you already know best so we can anchor comparisons there?",
+      "How comfortable are you with basic OS ideas like RAM vs SSD/fsync, threads, and byte offsets?"
+    ]
+  },
   "tiers": [
     {
       "tierNumber": 1,

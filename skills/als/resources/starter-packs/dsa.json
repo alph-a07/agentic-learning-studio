@@ -21,6 +21,46 @@
   ],
   "syllabusAlignment": "Maps to a university Data Structures course followed by Design and Analysis of Algorithms at undergraduate depth: CLRS 3rd ed. chapters 2-18, 21-26 and 30-35, with Fibonacci heaps (ch. 19) in passing and van Emde Boas trees, multithreading, matrix operations and linear programming (ch. 20, 27-29) omitted, plus Sedgewick & Wayne's Algorithms 4th ed. chapters 1-6. Covers the GATE CS 'Programming and Data Structures' and 'Algorithms' syllabus in full (flow, FFT, geometry, NP-completeness and approximation go beyond it) and the standard coding-interview pattern canon, with LeetCode problems cited per topic.",
   "totalEstimatedMinutes": 4585,
+  "projectDefaults": {
+    "pedagogy": {
+      "pedagogicalArchetype": "feynman-intuitive",
+      "persona": "side-by-side-mentor",
+      "explanationFlow": "worked-example-first",
+      "depthPhilosophy": "pretext-first-clarity",
+      "jargonTooltipPolicy": "unpack-everything",
+      "wordCountBand": [
+        1100,
+        1900
+      ],
+      "maxParagraphWords": 95,
+      "minVisualBlocks": 2,
+      "defaultWidgetClass": "diagram-only",
+      "widgetPolicy": "contextual-only",
+      "recommendedThemeId": "editorial-paper",
+      "typographyPreset": "technical-sans",
+      "verificationMode": "practical-micro-task",
+      "masteryLogFormat": "derivation-card",
+      "notesDensity": "compact-scannable",
+      "analogyAnchorDomains": [
+        "arrays-and-pointers",
+        "pencil-and-paper-tracing",
+        "everyday-sorting-and-search"
+      ]
+    },
+    "instructions": {
+      "Global": "Teach like we are working through a problem together on scratch paper. Start with a tiny concrete input (4-6 items), spot the pattern or bottleneck, derive the invariant, and only then generalize to code and Big-O.",
+      "Curriculum & Pacing": "Favor understanding why a naive approach breaks before introducing the clever structure. Keep proofs readable and tied directly to the invariant they protect.",
+      "Lesson Crafter": "Hand-trace one small example line by line before writing formal recurrences or proofs. State the exact problem a trick solves (amortized cost, loop invariant, exchange argument) before naming the theorem.",
+      "Visuals & Formatting": "Use simple index/pointer/tree sketches and compact trace tables. Add an interactive step-through tracer only when pointer movement or recursion frames genuinely confuse static reading.",
+      "Verification & Sounding Board": "Ask the learner to trace a fresh small input, break a naive candidate with a counterexample, or derive the complexity bound cold rather than reciting names of algorithms.",
+      "Study Notes": "Record the triggering constraint, core invariant, classic counterexample where the naive idea fails, time/space derivation, and recognizable problem shape."
+    },
+    "onboardingQuestions": [
+      "Which language do you want all code and dry runs in (Python, Java, C++, Kotlin, etc.)?",
+      "Are you mainly preparing for coding interviews, university/GATE exams, or long-term intuition?",
+      "Where do you usually get stuck first — recursion/DP state design, proofs/recurrences, or translating an idea into clean bug-free code?"
+    ]
+  },
   "tiers": [
     {
       "tierNumber": 1,

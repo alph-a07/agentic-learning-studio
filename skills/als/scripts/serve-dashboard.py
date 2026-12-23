@@ -12105,7 +12105,7 @@ p, .editorial-lead, h1, h2, h3, h4, h5, h6, li, blockquote,
                     profile = {}
             if not isinstance(profile, dict):
                 profile = {}
-            allowed = {"pedagogicalArchetype", "persona", "analogyAnchorDomains", "jargonTooltipPolicy", "wordCountBand", "maxParagraphWords", "minVisualBlocks", "defaultWidgetClass", "deliveryChannel", "recommendedThemeId", "typographyPreset", "verificationMode", "masteryLogFormat", "notesDensity"}
+            allowed = {"pedagogicalArchetype", "persona", "explanationFlow", "depthPhilosophy", "analogyAnchorDomains", "jargonTooltipPolicy", "wordCountBand", "maxParagraphWords", "minVisualBlocks", "defaultWidgetClass", "widgetPolicy", "deliveryChannel", "recommendedThemeId", "typographyPreset", "verificationMode", "masteryLogFormat", "notesDensity"}
             defaults = profile.get("defaults") if isinstance(profile.get("defaults"), dict) else {}
             for key, value in (payload.get("defaults") or {}).items():
                 if key in allowed:

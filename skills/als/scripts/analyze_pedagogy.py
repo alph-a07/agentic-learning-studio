@@ -173,22 +173,88 @@ def compile_directive(
     epistemic_type = topic_meta.get('epistemicType', 'mechanistic-systems')
     override = epistemic_overrides.get(epistemic_type, {})
 
+    # Valid v5 widget classes (starter-pack suggestions & learner policies)
+    valid_widgets = {
+        'fault-injection-simulator', 'interactive-code-workbench', 'parameter-intuition-sandbox',
+        'step-through-execution-tracer', 'branching-scenario-simulator', 'diagram-only', 'none-calm-reader',
+    }
+    recommended_widget = topic_meta.get('recommendedWidget')
+    if recommended_widget not in valid_widgets:
+        recommended_widget = None
+
+    # Load learner profile early so onboarding context feeds the entire directive
+    learner = {}
+    learner_profile_path = workspace_root / "learner-profile.json"
+    if not learner_profile_path.exists():
+        learner_profile_path = workspace_root / ".learning-studio" / "learner-profile.json"
+    if learner_profile_path.exists():
+        learner = load_json(learner_profile_path)
+    learner_prefs = learner.get('learningPreferences') or {}
+    learner_baseline = learner.get('learnerBaseline') or {}
+
+    # Resolve contextual visual policy (learner profile overrides profile default)
+    visual_policy_to_widget_policy = {
+        'contextual-only': 'contextual-only',
+        'minimal-paper': 'minimal-paper',
+        'visual-forward': 'require-recommended',
+        'interactive-when-helpful': 'interactive-preferred',
+    }
+    widget_policy = (
+        visual_policy_to_widget_policy.get(learner_prefs.get('visualPolicy'))
+        or defaults.get('widgetPolicy')
+        or 'contextual-only'
+    )
+
+    # Resolve widget class contextually:
+    # - minimal-paper keeps calm reader/diagram-only baseline unless no fallback exists
+    # - contextual-only / require-recommended respects per-topic recommendedWidget when present
+    # - interactive-preferred favors override/default interactive widget when topic is only diagram/none
+    base_widget = override.get('defaultWidgetClass', defaults.get('defaultWidgetClass', 'diagram-only'))
+    if widget_policy == 'minimal-paper':
+        resolved_widget = 'none-calm-reader' if recommended_widget == 'none-calm-reader' else 'diagram-only'
+    elif widget_policy in ('contextual-only', 'require-recommended'):
+        resolved_widget = recommended_widget or base_widget
+    elif widget_policy == 'interactive-preferred':
+        resolved_widget = (
+            base_widget
+            if recommended_widget in (None, 'diagram-only', 'none-calm-reader')
+            else recommended_widget
+        )
+    else:
+        resolved_widget = recommended_widget or base_widget
+
+    analogy_anchors = list(defaults.get('analogyAnchorDomains') or [])
+    if not analogy_anchors:
+        analogy_anchors = list((learner.get('learnerContext') or {}).get('preferredAnalogies') or []) or list(learner_baseline.get('knownAnchors') or [])
+
+    persona = defaults.get('persona', 'side-by-side-mentor')
+    if learner_prefs.get('mentorVoice') and persona in ('', 'pragmatic-staff-mentor', 'side-by-side-mentor'):
+        persona = learner_prefs['mentorVoice']
+
+    explanation_flow = learner_prefs.get('explanationFlow') or defaults.get('explanationFlow') or 'adaptive-per-topic'
+    depth_philosophy = learner_prefs.get('depthPhilosophy') or defaults.get('depthPhilosophy') or 'pretext-first-clarity'
+
     # Start with workspace defaults
     directive = {
         'domainPack': domain_pack,
         'epistemicType': epistemic_type,
         'pedagogicalArchetype': override.get('pedagogicalArchetype', defaults.get('pedagogicalArchetype', 'first-principles-mechanistic')),
-        'persona': defaults.get('persona', 'pragmatic-staff-mentor'),
+        'persona': persona,
+        'explanationFlow': explanation_flow,
+        'depthPhilosophy': depth_philosophy,
         'wordCountBand': list(override.get('wordCountBand', defaults.get('wordCountBand', [800, 1500]))),
         'maxParagraphWords': defaults.get('maxParagraphWords', 120),
         'minVisualBlocks': override.get('minVisualBlocks', defaults.get('minVisualBlocks', 2)),
-        'widgetClass': override.get('defaultWidgetClass', defaults.get('defaultWidgetClass', 'diagram-only')),
+        'widgetClass': resolved_widget,
+        'widgetPolicy': widget_policy,
         'jargonTooltipPolicy': defaults.get('jargonTooltipPolicy', 'unpack-everything'),
-        'analogyAnchors': defaults.get('analogyAnchorDomains', []),
-        'codeLanguage': 'python',  # Will be overridden by learner profile
+        'analogyAnchors': analogy_anchors,
+        'codeLanguage': learner_prefs.get('preferredCodeLanguage') or 'python',
         'verificationMode': defaults.get('verificationMode', 'practical-micro-task'),
         'masteryLogFormat': defaults.get('masteryLogFormat', 'adr'),
     }
+    if recommended_widget:
+        directive['recommendedWidget'] = recommended_widget
 
     # Apply topic-specific adjustments
     estimated_minutes = topic_meta.get('estimatedMinutes', 30)
@@ -228,18 +294,14 @@ def compile_directive(
         directive['wordCountBand'] = [max(1400, int(directive['wordCountBand'][0] * 1.35)), max(2400, int(directive['wordCountBand'][1] * 1.4))]
         directive['minVisualBlocks'] = max(2, directive['minVisualBlocks'])
 
-    # Resolve code language from learner profile
-    learner_profile_path = workspace_root / "learner-profile.json"
-    if not learner_profile_path.exists():
-        learner_profile_path = workspace_root / ".learning-studio" / "learner-profile.json"
-    if learner_profile_path.exists():
-        learner = load_json(learner_profile_path)
-        pref_lang = learner.get('learningPreferences', {}).get('preferredCodeLanguage')
-        if pref_lang:
-            directive['codeLanguage'] = pref_lang
+    if widget_policy == 'minimal-paper':
+        directive['minVisualBlocks'] = min(1, directive['minVisualBlocks'])
+
+    # Build optional learner-context snapshot so crafter/auditor always have real pretext
+    learner_context_snapshot = _learner_context_snapshot(learner)
 
     # Build final directive with metadata
-    return {
+    result = {
         'schemaVersion': '5.0',
         'topicId': topic_meta.get('topicId', 'unknown'),
         'generatedAt': _utc_now_iso(),
@@ -249,6 +311,31 @@ def compile_directive(
         'teachingAdaptiveness': _load_teaching_adaptiveness(workspace_root),
         'driftFlags': [asdict(f) for f in drift_flags],
     }
+    if learner_context_snapshot:
+        result['learnerContext'] = learner_context_snapshot
+    return result
+
+
+def _learner_context_snapshot(learner: dict) -> dict:
+    """Compact situational context forwarded from learner-profile.json into every directive."""
+    if not learner or not isinstance(learner, dict):
+        return {}
+    snap: dict[str, Any] = {}
+    for key in ('immediateGoal', 'goalContext'):
+        val = learner.get(key)
+        if val:
+            snap[key] = val
+    baseline = learner.get('learnerBaseline') or {}
+    for key in ('familiarityLevel', 'knownAnchors', 'explicitSkips'):
+        val = baseline.get(key)
+        if val:
+            snap[key] = val
+    ctx = learner.get('learnerContext') or {}
+    if isinstance(ctx, dict):
+        for key, val in ctx.items():
+            if val:
+                snap[key] = val
+    return snap
 
 
 def _load_teaching_adaptiveness(workspace_root: Path) -> dict:

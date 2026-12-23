@@ -19,6 +19,46 @@
     "Basic HTTP: requests, responses, status codes and headers"
   ],
   "totalEstimatedMinutes": 3975,
+  "projectDefaults": {
+    "pedagogy": {
+      "pedagogicalArchetype": "code-craft-iterative",
+      "persona": "side-by-side-mentor",
+      "explanationFlow": "top-down-code-first",
+      "depthPhilosophy": "pretext-first-clarity",
+      "jargonTooltipPolicy": "domain-novelties-only",
+      "wordCountBand": [
+        1050,
+        1850
+      ],
+      "maxParagraphWords": 90,
+      "minVisualBlocks": 2,
+      "defaultWidgetClass": "diagram-only",
+      "widgetPolicy": "contextual-only",
+      "recommendedThemeId": "slate-clean",
+      "typographyPreset": "technical-sans",
+      "verificationMode": "practical-micro-task",
+      "masteryLogFormat": "pattern-card",
+      "notesDensity": "compact-scannable",
+      "analogyAnchorDomains": [
+        "dom-render-pipeline",
+        "browser-event-loop",
+        "component-state-flow"
+      ]
+    },
+    "instructions": {
+      "Global": "Always start from what the user actually sees or clicks in the browser (flicker, stale UI, janky scroll, layout shift) before tracing the event loop, reconciliation, or CSS layout rules.",
+      "Curriculum & Pacing": "Pair framework-agnostic browser fundamentals with idiomatic modern UI patterns so knowledge outlives any single library release.",
+      "Lesson Crafter": "Contrast a small broken UI snippet with the fixed version first, then trace render/commit/paint timing only as deeply as needed to explain why the bug happened.",
+      "Visuals & Formatting": "Use crisp side-by-side code diffs, DOM/tree sketches, and frame-budget timelines. Add interactive workbenches or step-through traces only when event ordering, closures, or re-renders surprise the eye.",
+      "Verification & Sounding Board": "Give a tiny component or layout snippet and ask the learner to predict what renders, when effects fire, or what accessibility/performance bug appears.",
+      "Study Notes": "Save the visible symptom, underlying browser/render rule, clean fix pattern, and when NOT to over-optimize."
+    },
+    "onboardingQuestions": [
+      "Which stack are you closest to (vanilla JS/TS, React, Vue, Svelte, Next.js) and what kind of apps do you ship?",
+      "What feels murkiest — browser rendering/performance, async/state bugs, CSS layout, or accessibility/architecture?",
+      "Do you want framework-neutral browser examples first or examples in your main framework?"
+    ]
+  },
   "tiers": [
     {
       "tierNumber": 1,

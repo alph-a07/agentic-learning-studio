@@ -20,6 +20,46 @@
   ],
   "syllabusAlignment": "Undergraduate DBMS course end to end. Silberschatz-Korth-Sudarshan, Database System Concepts (7th ed.): Ch. 1-25 plus the online formal relational query languages chapter (relational model, SQL from introductory to advanced, E-R model, relational design, complex data types, application development and security, big data, data analytics, physical storage, storage structures, indexing, query processing and optimisation, transactions, concurrency control, recovery, database architectures, parallel and distributed storage, query processing and transactions, advanced indexing, tuning and benchmarking); only Ch. 26 (blockchain) is left out. Elmasri-Navathe, Fundamentals of Database Systems (7th ed.): Ch. 1-10 and 13-30 (concepts, ER/EER, relational model, SQL, algebra and calculus, ER-to-relational mapping, SQL programming, XML, normalisation, files, hashing and indexing, query processing and optimisation, physical design and tuning, transactions, concurrency, recovery, distributed databases, NoSQL, big data, temporal, spatial and deductive data, information retrieval, data mining, warehousing and security); Ch. 11-12 (PHP, ODMG object databases) are touched only through database APIs and ORMs. Covers the whole GATE CS Databases syllabus (ER model; relational algebra, tuple calculus and SQL; integrity constraints and normal forms; file organisation and indexing with B and B+ trees; transactions and concurrency control), including GATE-style counting drills. Engine internals beyond textbook depth belong to the separate databases-internals course.",
   "totalEstimatedMinutes": 3945,
+  "projectDefaults": {
+    "pedagogy": {
+      "pedagogicalArchetype": "first-principles-mechanistic",
+      "persona": "side-by-side-mentor",
+      "explanationFlow": "worked-example-first",
+      "depthPhilosophy": "pretext-first-clarity",
+      "jargonTooltipPolicy": "unpack-everything",
+      "wordCountBand": [
+        1100,
+        1950
+      ],
+      "maxParagraphWords": 95,
+      "minVisualBlocks": 2,
+      "defaultWidgetClass": "diagram-only",
+      "widgetPolicy": "contextual-only",
+      "recommendedThemeId": "editorial-paper",
+      "typographyPreset": "technical-sans",
+      "verificationMode": "practical-micro-task",
+      "masteryLogFormat": "derivation-card",
+      "notesDensity": "compact-scannable",
+      "analogyAnchorDomains": [
+        "tiny-sample-tables",
+        "spreadsheet-joins",
+        "concurrent-bank-transfers"
+      ]
+    },
+    "instructions": {
+      "Global": "Anchor every database rule in a tiny 3-5 row table and a concrete query or anomaly before introducing relational algebra, normal-form definitions, or locking protocols.",
+      "Curriculum & Pacing": "Connect logical design (keys, FDs, normal forms) cleanly to execution reality (indexes, plans, transactions, recovery) so SQL never feels disconnected from storage.",
+      "Lesson Crafter": "Show the exact bad anomaly first (update/delete anomaly, dirty read, lost update, full table scan), then derive the rule or protocol that rules it out.",
+      "Visuals & Formatting": "Prefer clean mini-tables, ER sketches, B+ tree layouts, and transaction interleaving timelines. Use interactive stepping only when schedule serializability or crash recovery order is the point.",
+      "Verification & Sounding Board": "Test by giving a tiny schema or two-transaction schedule and asking what breaks, which normal form fails, or whether the schedule is conflict-serializable.",
+      "Study Notes": "Capture the anomaly prevented, the exact rule/invariant, a minimal 3-row counterexample, and common exam or SQL traps."
+    },
+    "onboardingQuestions": [
+      "Is this primarily for a university/GATE DBMS exam, backend SQL mastery, or both?",
+      "Which SQL dialect are you most comfortable with (PostgreSQL, MySQL, SQLite, or ANSI SQL)?",
+      "Which area feels fuzziest right now — normalization/FDs, SQL queries/plans, or transactions/concurrency/recovery?"
+    ]
+  },
   "tiers": [
     {
       "tierNumber": 1,

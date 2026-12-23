@@ -20,6 +20,46 @@
     "Comfort reading set notation, inference rules and simple proofs by induction"
   ],
   "totalEstimatedMinutes": 4545,
+  "projectDefaults": {
+    "pedagogy": {
+      "pedagogicalArchetype": "first-principles-mechanistic",
+      "persona": "side-by-side-mentor",
+      "explanationFlow": "top-down-code-first",
+      "depthPhilosophy": "pretext-first-clarity",
+      "jargonTooltipPolicy": "unpack-everything",
+      "wordCountBand": [
+        1150,
+        2000
+      ],
+      "maxParagraphWords": 95,
+      "minVisualBlocks": 2,
+      "defaultWidgetClass": "diagram-only",
+      "widgetPolicy": "contextual-only",
+      "recommendedThemeId": "editorial-paper",
+      "typographyPreset": "technical-sans",
+      "verificationMode": "socratic-probe",
+      "masteryLogFormat": "pattern-card",
+      "notesDensity": "compact-scannable",
+      "analogyAnchorDomains": [
+        "tiny-source-snippets",
+        "tokens-and-trees",
+        "memory-layout"
+      ]
+    },
+    "instructions": {
+      "Global": "Start with a surprising 3-line program or compiler error, ask why the language behaves that way, and only then unfold the lexer/AST/type/IR/VM layer that answers that exact question.",
+      "Curriculum & Pacing": "Treat compiler and runtime phases as clean transformations from text to behavior — never dump grammar theory or bytecode tables without a concrete snippet driving them.",
+      "Lesson Crafter": "Introduce every term (first/follow, unification, SSA, closure capture, GC root) with a one-sentence plain-English gloss and a tiny worked example right next to it.",
+      "Visuals & Formatting": "Prefer clean AST/stack-frame/heap sketches and step-by-step lowering diffs. Add interactive code workbenches or tracers only when watching a transform stage-by-stage makes the mechanism snap.",
+      "Verification & Sounding Board": "Hand a tiny snippet and ask what AST/type/lowering/GC decision the compiler or runtime must make — and what breaks if a rule were relaxed.",
+      "Study Notes": "Capture the language puzzle, phase responsible, minimal lowering diagram/example, and trade-off against alternative designs."
+    },
+    "onboardingQuestions": [
+      "Which language do you want primary examples in (Python, Rust, Kotlin/JVM, TypeScript, Go, or C)?",
+      "Are you building a toy compiler/interpreter, sharpening daily language mastery, or studying a PL/compilers course?",
+      "How comfortable are you with grammars/recursion and peeking at lowered code (IR/bytecode/assembly) when motivated?"
+    ]
+  },
   "tiers": [
     {
       "tierNumber": 1,

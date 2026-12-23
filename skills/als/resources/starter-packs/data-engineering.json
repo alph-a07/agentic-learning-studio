@@ -20,6 +20,46 @@
     "Familiarity with a command line, Git and at least one cloud provider"
   ],
   "totalEstimatedMinutes": 3330,
+  "projectDefaults": {
+    "pedagogy": {
+      "pedagogicalArchetype": "first-principles-mechanistic",
+      "persona": "side-by-side-mentor",
+      "explanationFlow": "worked-example-first",
+      "depthPhilosophy": "pretext-first-clarity",
+      "jargonTooltipPolicy": "domain-novelties-only",
+      "wordCountBand": [
+        1100,
+        1900
+      ],
+      "maxParagraphWords": 95,
+      "minVisualBlocks": 2,
+      "defaultWidgetClass": "diagram-only",
+      "widgetPolicy": "contextual-only",
+      "recommendedThemeId": "slate-clean",
+      "typographyPreset": "technical-sans",
+      "verificationMode": "practical-micro-task",
+      "masteryLogFormat": "adr",
+      "notesDensity": "compact-scannable",
+      "analogyAnchorDomains": [
+        "messy-csv-and-sql-jobs",
+        "late-arriving-events",
+        "backfills-and-replays"
+      ]
+    },
+    "instructions": {
+      "Global": "Start with real messy data (late events, duplicates, schema drift, partial retries, skewed keys) and a small batch of sample rows before discussing distributed engines or lakehouse formats.",
+      "Curriculum & Pacing": "Make data shape, grain, and idempotency crystal clear at every stage — tools change quickly, but correctness under replay never does.",
+      "Lesson Crafter": "Walk a handful of concrete rows through the pipeline, break it with one retry or late record, and then show how partitioning, watermarks, or upserts keep output trustworthy.",
+      "Visuals & Formatting": "Use concise row-transformation tables, pipeline sketches showing grain/format at each hop, and simple timeline diagrams for event time vs processing time.",
+      "Verification & Sounding Board": "Give a pipeline failure (duplicate job run, late mobile event, sudden skew) and ask what silent corruption appears and how to make the job safe to rerun.",
+      "Study Notes": "Note the data shape/grain, silent failure mode, idempotency strategy, and storage/compute cost trade-off."
+    },
+    "onboardingQuestions": [
+      "Which stack are you closest to (SQL/dbt/warehouse, Spark/PySpark, Kafka/streaming, Airflow/Dagster, or starting fresh)?",
+      "Are your workloads mostly batch analytics, near-real-time streaming, or operational ETL/CDC?",
+      "What hurts most in your mental model right now — distributed execution/skew, streaming semantics, or data modeling?"
+    ]
+  },
   "tiers": [
     {
       "tierNumber": 1,

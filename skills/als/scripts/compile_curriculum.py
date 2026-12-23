@@ -91,7 +91,10 @@ _CLUSTER_FIELDS = set(Cluster.__dataclass_fields__)
 _TIER_FIELDS = set(Tier.__dataclass_fields__)
 # Catalogue metadata a starter pack may declare at its top level; carried into
 # manifest.courseMeta so the dashboard and agents can show course context.
-COURSE_META_KEYS = ("summary", "category", "audience", "level", "outcomes", "prerequisites", "syllabusAlignment")
+COURSE_META_KEYS = (
+    "summary", "category", "audience", "level", "outcomes",
+    "prerequisites", "syllabusAlignment", "projectDefaults",
+)
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -327,30 +330,88 @@ def default_mastery_format(manifest: "CurriculumManifest") -> str:
     return max(counts, key=counts.get) if counts else "pattern-card"
 
 
-def write_pedagogy_profile_placeholder(output_path: Path, mastery_format: str = "adr"):
-    """Write placeholder pedagogy-profile.json (will be filled by als-pedagogy-analyzer)."""
+def write_pedagogy_profile_placeholder(
+    output_path: Path,
+    mastery_format: str = "adr",
+    learner_profile: Optional[dict] = None,
+    course_meta: Optional[dict] = None,
+    course_title: str = "",
+):
+    """Write starter pedagogy-profile.json layering: studio baseline < starter-pack projectDefaults < learner-profile."""
+    lp = learner_profile or {}
+    prefs = lp.get("learningPreferences") or {}
+    baseline = lp.get("learnerBaseline") or {}
+    ctx = lp.get("learnerContext") or {}
+    pack_defaults = ((course_meta or {}).get("projectDefaults") or {}).get("pedagogy") or {}
+    visual_policy_map = {
+        "contextual-only": "contextual-only",
+        "minimal-paper": "minimal-paper",
+        "visual-forward": "require-recommended",
+        "interactive-when-helpful": "interactive-preferred",
+    }
+
+    defaults = {
+        "pedagogicalArchetype": "first-principles-mechanistic",
+        "persona": "side-by-side-mentor",
+        "explanationFlow": "adaptive-per-topic",
+        "depthPhilosophy": "pretext-first-clarity",
+        "analogyAnchorDomains": [],
+        "jargonTooltipPolicy": "unpack-everything",
+        "wordCountBand": [800, 1500],
+        "maxParagraphWords": 110,
+        "minVisualBlocks": 2,
+        "defaultWidgetClass": "diagram-only",
+        "widgetPolicy": "contextual-only",
+        "deliveryChannel": "artifact-first-html",
+        "recommendedThemeId": "slate-clean",
+        "typographyPreset": "technical-sans",
+        "verificationMode": "practical-micro-task",
+        "masteryLogFormat": mastery_format,
+        "notesDensity": "compact-scannable",
+    }
+    # Layer 2: course-specific starter pack defaults
+    allowed_keys = set(defaults.keys())
+    for k, v in pack_defaults.items():
+        if k in allowed_keys and v is not None:
+            defaults[k] = list(v) if isinstance(v, list) else v
+
+    # Layer 3: learner onboarding overrides (highest precedence among defaults)
+    if prefs.get("mentorVoice"):
+        defaults["persona"] = prefs["mentorVoice"]
+    if prefs.get("explanationFlow"):
+        defaults["explanationFlow"] = prefs["explanationFlow"]
+    if prefs.get("depthPhilosophy"):
+        defaults["depthPhilosophy"] = prefs["depthPhilosophy"]
+    if prefs.get("visualPolicy") in visual_policy_map:
+        defaults["widgetPolicy"] = visual_policy_map[prefs["visualPolicy"]]
+        if prefs["visualPolicy"] == "minimal-paper":
+            defaults["minVisualBlocks"] = min(1, defaults["minVisualBlocks"])
+            defaults["defaultWidgetClass"] = "none-calm-reader"
+    learner_anchors = list(ctx.get("preferredAnalogies") or []) or list(baseline.get("knownAnchors") or [])
+    if learner_anchors:
+        # Put learner's own anchors first, keeping distinct course anchors as secondary context
+        seen = set()
+        merged_anchors = []
+        for a in [*learner_anchors, *(defaults.get("analogyAnchorDomains") or [])]:
+            key = str(a).strip().lower()
+            if key and key not in seen:
+                seen.add(key)
+                merged_anchors.append(a)
+        defaults["analogyAnchorDomains"] = merged_anchors
+
+    rationale = (
+        f"Seeded from {course_title or 'course'} projectDefaults and learner-profile overrides; "
+        "refine further via als-pedagogy-analyzer as onboarding completes."
+        if pack_defaults
+        else "Contextual baseline awaiting calibration by als-pedagogy-analyzer after onboarding."
+    )
     data = {
         "schemaVersion": "5.0",
         "computedBy": "als-pedagogy-analyzer",
         "lastCalibratedAt": _utc_now_iso(),
-        "calibrationRationale": "Awaiting calibration by als-pedagogy-analyzer after onboarding.",
-        "defaults": {
-            "pedagogicalArchetype": "first-principles-mechanistic",
-            "persona": "pragmatic-staff-mentor",
-            "analogyAnchorDomains": [],
-            "jargonTooltipPolicy": "unpack-everything",
-            "wordCountBand": [800, 1500],
-            "maxParagraphWords": 120,
-            "minVisualBlocks": 2,
-            "defaultWidgetClass": "diagram-only",
-            "deliveryChannel": "artifact-first-html",
-            "recommendedThemeId": "slate-clean",
-            "typographyPreset": "technical-sans",
-            "verificationMode": "practical-micro-task",
-            "masteryLogFormat": mastery_format,
-            "notesDensity": "compact-scannable"
-        },
-        "epistemicOverrides": {}
+        "calibrationRationale": rationale,
+        "defaults": defaults,
+        "epistemicOverrides": {},
     }
     output_path.write_text(json.dumps(data, indent=2), encoding='utf-8')
 
@@ -372,8 +433,12 @@ def write_experience_telemetry(output_path: Path):
     output_path.write_text(json.dumps(data, indent=2), encoding='utf-8')
 
 
-def write_instructions_md(output_path: Path):
-    """Write INSTRUCTIONS.md from template."""
+def write_instructions_md(
+    output_path: Path,
+    manifest: Optional["CurriculumManifest"] = None,
+    learner_profile: Optional[dict] = None,
+):
+    """Write INSTRUCTIONS.md from template, appending starter-pack & learner context when present."""
     template_path = Path(__file__).parent.parent / "resources" / "INSTRUCTIONS-template.md"
     if template_path.exists():
         content = template_path.read_text(encoding='utf-8')
@@ -402,6 +467,56 @@ def write_instructions_md(output_path: Path):
 ## Study Notes
 <!-- Controls personal note sections, checklists, language, and takeaways -->
 """
+    meta = (manifest.courseMeta or {}) if manifest else {}
+    pack_sections = ((meta.get("projectDefaults") or {}).get("instructions")) or {}
+    if isinstance(pack_sections, dict) and pack_sections:
+        for sec, sec_text in pack_sections.items():
+            if not sec_text or not str(sec_text).strip():
+                continue
+            pattern = rf"(^## {re.escape(sec)}\s*$\n(?:<!--.*?-->\s*\n)?)(.*?)(?=^##\s|\Z)"
+            if re.search(pattern, content, flags=re.MULTILINE | re.DOTALL):
+                body = str(sec_text).strip()
+                content = re.sub(
+                    pattern,
+                    lambda m, b=body: f"{m.group(1)}{b}\n\n",
+                    content,
+                    count=1,
+                    flags=re.MULTILINE | re.DOTALL,
+                )
+
+    context_lines: list[str] = []
+    if manifest and manifest.courseTitle:
+        context_lines.append(f"- **Course**: {manifest.courseTitle} (`{manifest.domainPack}`)")
+    if meta.get("audience"):
+        context_lines.append(f"- **Audience**: {meta['audience']}")
+    if meta.get("level"):
+        context_lines.append(f"- **Target Level**: {meta['level']}")
+    if meta.get("prerequisites"):
+        prereqs = ", ".join(str(p) for p in meta["prerequisites"])
+        context_lines.append(f"- **Expected Background**: {prereqs}")
+
+    lp = learner_profile or {}
+    if lp.get("goalContext"):
+        context_lines.append(f"- **Goal Context**: {lp['goalContext']}")
+    lctx = lp.get("learnerContext") or {}
+    if lctx.get("currentWorkOrProjects"):
+        context_lines.append(f"- **Current Work / Projects**: {lctx['currentWorkOrProjects']}")
+    if lctx.get("whyNow"):
+        context_lines.append(f"- **Why Now**: {lctx['whyNow']}")
+    if lctx.get("antiPreferences"):
+        context_lines.append(f"- **Avoid**: {'; '.join(str(a) for a in lctx['antiPreferences'])}")
+
+    if context_lines:
+        marker = "\n## Global"
+        block = (
+            "\n> **Seeded Course & Learner Context** *(edit freely)*\n"
+            + "\n".join(f"> {line}" for line in context_lines)
+            + "\n"
+        )
+        if marker in content:
+            content = content.replace(marker, block + marker, 1)
+        else:
+            content = block + "\n" + content
     output_path.write_text(content, encoding='utf-8')
 
 
@@ -607,7 +722,13 @@ def compile_curriculum(
 
     if force or not (ws_dir / "pedagogy-profile.json").exists():
         print("  Writing pedagogy-profile.json (placeholder)...")
-        write_pedagogy_profile_placeholder(ws_dir / "pedagogy-profile.json", default_mastery_format(manifest))
+        write_pedagogy_profile_placeholder(
+            ws_dir / "pedagogy-profile.json",
+            default_mastery_format(manifest),
+            learner_profile=learner_profile,
+            course_meta=manifest.courseMeta,
+            course_title=manifest.courseTitle,
+        )
 
     if force or not (ws_dir / "experience-telemetry.json").exists():
         print("  Writing experience-telemetry.json...")
@@ -615,7 +736,11 @@ def compile_curriculum(
 
     if force or not (ws_dir / "INSTRUCTIONS.md").exists():
         print("  Writing INSTRUCTIONS.md...")
-        write_instructions_md(ws_dir / "INSTRUCTIONS.md")
+        write_instructions_md(
+            ws_dir / "INSTRUCTIONS.md",
+            manifest=manifest,
+            learner_profile=learner_profile,
+        )
 
     # Git commit
     commit_msg = f"als(init): initialize {manifest.courseTitle} curriculum"

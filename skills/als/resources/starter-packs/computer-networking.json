@@ -22,6 +22,46 @@
   ],
   "syllabusAlignment": "Taught bottom-up in Tanenbaum & Wetherall order and mapped chapter by chapter to Kurose & Ross. Tier 1 covers T&W Ch 1 and K&R Ch 1 (network types, switching, layering, delay, queueing, measurement); Tier 2 T&W Ch 2-3 (physical layer, modulation, DSL, cable, PON and satellite access, framing, CRC, Hamming and Reed-Solomon codes, sliding-window ARQ, HDLC and PPP); Tier 3 T&W Ch 4 with K&R Ch 6 and 7.1-7.3 (channel partitioning, CDMA, ALOHA, CSMA, CSMA/CD, token passing, Ethernet, ARP, switches, STP, VLANs, 802.11); Tier 4 T&W Ch 5.1 and 5.4-5.7 with K&R Ch 4 (router internals, IPv4, fragmentation, CIDR, DHCP, NAT, ICMP, IPv6, scheduling, token bucket, IntServ and DiffServ, AQM, tunnels, MPLS, generalised forwarding); Tier 5 T&W Ch 5.2 with K&R Ch 5 and 7.4-7.7 (flooding, link-state, distance-vector and hierarchical routing, RIP, OSPF, BGP, anycast, broadcast and multicast, SDN, data-centre fabrics, SNMP and NETCONF, cellular networks, mobility and handover); Tier 6 T&W Ch 6 with K&R Ch 3 (UDP, TCP, flow and congestion control, ECN, RPC, RTP, SCTP and MPTCP); Tier 7 T&W Ch 7 with K&R Ch 2 and 9 (sockets, DNS and DNSSEC, SMTP, MIME, FTP, HTTP/1.1 to HTTP/3, CDNs, P2P and DHTs, DASH, VoIP); Tier 8 T&W Ch 8 with K&R Ch 8 (symmetric and public-key cryptography, RSA, MACs and signatures, authentication, TLS, PKI, IPsec, WPA, firewalls, IDS, DDoS) and K&R 6.7's day in the life of a web request. Covers the full GATE CS Computer Networks syllabus: OSI and TCP/IP layering; packet, circuit and virtual-circuit switching; framing, error detection, MAC and Ethernet bridging; shortest-path, flooding, distance-vector and link-state routing; fragmentation, IPv4, CIDR, ARP, DHCP, ICMP and NAT; UDP, TCP, sockets, flow and congestion control; DNS, SMTP, HTTP, FTP and email.",
   "totalEstimatedMinutes": 4000,
+  "projectDefaults": {
+    "pedagogy": {
+      "pedagogicalArchetype": "causal-pathway-explorer",
+      "persona": "side-by-side-mentor",
+      "explanationFlow": "top-down-code-first",
+      "depthPhilosophy": "pretext-first-clarity",
+      "jargonTooltipPolicy": "unpack-everything",
+      "wordCountBand": [
+        1100,
+        1950
+      ],
+      "maxParagraphWords": 95,
+      "minVisualBlocks": 2,
+      "defaultWidgetClass": "diagram-only",
+      "widgetPolicy": "contextual-only",
+      "recommendedThemeId": "slate-clean",
+      "typographyPreset": "technical-sans",
+      "verificationMode": "socratic-probe",
+      "masteryLogFormat": "mechanism-card",
+      "notesDensity": "compact-scannable",
+      "analogyAnchorDomains": [
+        "http-request-journey",
+        "postal-routing",
+        "lossy-pipes"
+      ]
+    },
+    "instructions": {
+      "Global": "Follow one real request or packet end to end before listing header fields or RFC numbers. Every header bit or timer must answer 'what broke on the wire without this?'",
+      "Curriculum & Pacing": "Weave top-down intuition (browser -> DNS -> TLS -> TCP -> IP -> link) with bottom-up mechanics only when a layer's guarantees explain a quirk above it.",
+      "Lesson Crafter": "Setup the wire reality first (packets drop, duplicate, reorder, take different paths). Never dump raw bit-layouts or equations before the learner sees the failure they prevent.",
+      "Visuals & Formatting": "Prefer clean sequence diagrams (client <-> server), hop-by-hop packet sketches, and congestion-window curves. Reach for interactive packet-loss/delay demos only when timers or retransmits drive the insight.",
+      "Verification & Sounding Board": "Ask what happens to an active request when a specific packet drops, stalls, or hits a NAT/MTU limit — explain the exact recovery path.",
+      "Study Notes": "Record the layer boundary, failure on the wire it handles, header/state invariant, and real latency or throughput consequence."
+    },
+    "onboardingQuestions": [
+      "Is your main goal a networking exam (subnetting, TCP math, routing algorithms) or debugging real web/backend latency?",
+      "Which real tools or workloads do you already touch (curl, HTTP APIs, WebSockets, gRPC, Kubernetes networking)?",
+      "How deep into derivations (window formulas, CIDR math, queueing) do you want each lesson to go?"
+    ]
+  },
   "tiers": [
     {
       "tierNumber": 1,

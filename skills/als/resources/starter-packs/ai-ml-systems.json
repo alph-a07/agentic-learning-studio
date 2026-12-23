@@ -21,6 +21,46 @@
     "Basic probability and statistics (distributions, sampling, confidence intervals)"
   ],
   "totalEstimatedMinutes": 3965,
+  "projectDefaults": {
+    "pedagogy": {
+      "pedagogicalArchetype": "first-principles-mechanistic",
+      "persona": "side-by-side-mentor",
+      "explanationFlow": "top-down-code-first",
+      "depthPhilosophy": "pretext-first-clarity",
+      "jargonTooltipPolicy": "domain-novelties-only",
+      "wordCountBand": [
+        1150,
+        2000
+      ],
+      "maxParagraphWords": 95,
+      "minVisualBlocks": 2,
+      "defaultWidgetClass": "diagram-only",
+      "widgetPolicy": "contextual-only",
+      "recommendedThemeId": "slate-clean",
+      "typographyPreset": "technical-sans",
+      "verificationMode": "socratic-probe",
+      "masteryLogFormat": "mechanism-card",
+      "notesDensity": "compact-scannable",
+      "analogyAnchorDomains": [
+        "memory-bandwidth-vs-compute",
+        "request-batching",
+        "production-serving-slos"
+      ]
+    },
+    "instructions": {
+      "Global": "Frame every ML systems topic around real serving or training constraints (GPU memory wall, latency vs throughput, cost per token, silent quality drift) before deriving equations or kernel jargon.",
+      "Curriculum & Pacing": "Connect model behavior to systems bottlenecks cleanly — e.g., why KV cache dominates LLM decoding memory or why data loading starves GPUs.",
+      "Lesson Crafter": "Always give units and rough order-of-magnitude numbers with pretext (e.g., parameter bytes, batch size, memory bandwidth) so bottlenecks are felt intuitively before formalizing.",
+      "Visuals & Formatting": "Prefer clean memory/pipeline sketches and tiny back-of-the-envelope calculations. Use parameter sandboxes only when tuning knobs (batch size, quantization, context length) shift the bottleneck visibly.",
+      "Verification & Sounding Board": "Present a concrete OOM, latency spike, or utilization drop and ask whether it is compute-bound, memory-bound, or I/O-bound — and what lever actually fixes it.",
+      "Study Notes": "Record the bottleneck resource, napkin-math formula with units, dominant lever, and quality/cost/latency trade-off."
+    },
+    "onboardingQuestions": [
+      "Are you leaning more toward LLM serving/inference, distributed training, or end-to-end MLOps/RAG production systems?",
+      "What is your current comfort level with ML basics (transformers, batching, FP16/BF16, VRAM) vs backend systems?",
+      "Do you want Python/PyTorch code sketches, napkin-math capacity sizing, or architectural trade-offs weighted most heavily?"
+    ]
+  },
   "tiers": [
     {
       "tierNumber": 1,

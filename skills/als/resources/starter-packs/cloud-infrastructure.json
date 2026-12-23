@@ -20,6 +20,46 @@
     "Can read code in at least one of Python, Go or TypeScript"
   ],
   "totalEstimatedMinutes": 4165,
+  "projectDefaults": {
+    "pedagogy": {
+      "pedagogicalArchetype": "first-principles-mechanistic",
+      "persona": "side-by-side-mentor",
+      "explanationFlow": "top-down-code-first",
+      "depthPhilosophy": "pretext-first-clarity",
+      "jargonTooltipPolicy": "domain-novelties-only",
+      "wordCountBand": [
+        1050,
+        1850
+      ],
+      "maxParagraphWords": 95,
+      "minVisualBlocks": 2,
+      "defaultWidgetClass": "diagram-only",
+      "widgetPolicy": "contextual-only",
+      "recommendedThemeId": "slate-clean",
+      "typographyPreset": "technical-sans",
+      "verificationMode": "practical-micro-task",
+      "masteryLogFormat": "adr",
+      "notesDensity": "compact-scannable",
+      "analogyAnchorDomains": [
+        "single-linux-host-to-fleet",
+        "outage-postmortems",
+        "cloud-cost-bills"
+      ]
+    },
+    "instructions": {
+      "Global": "Demystify cloud buzzwords by tracing every abstraction back to the plain machine, network link, disk, or billing line item underneath it.",
+      "Curriculum & Pacing": "Always pair operational resilience (deploys, failovers, SLOs, IAM) with cost and complexity trade-offs so learners don't over-architect small systems.",
+      "Lesson Crafter": "Start with the concrete deployment, outage, or surprise-bill problem, sketch the smallest working topology, and explain why each layer exists before touching YAML/CLI specifics.",
+      "Visuals & Formatting": "Prefer clean topology sketches, rollout/failover timelines, and small annotated config diffs. Avoid forced simulators unless failure domain isolation or autoscaling lag genuinely benefits from stepping.",
+      "Verification & Sounding Board": "Test with a realistic outage, blast-radius, or cost-spike scenario and ask what breaks first and what simplest change isolates it.",
+      "Study Notes": "Capture the underlying primitive, blast radius/failure domain, operational toil cost, and billing gotcha."
+    },
+    "onboardingQuestions": [
+      "Which cloud or platform are you using (AWS, GCP, Azure, self-hosted Linux/Docker, or cloud-agnostic)?",
+      "Are you mainly trying to run production workloads reliably, prepare for DevOps/SRE interviews, or tame infrastructure cost?",
+      "How comfortable are you with Linux fundamentals (processes, DNS, ports, filesystems, SSH)?"
+    ]
+  },
   "tiers": [
     {
       "tierNumber": 1,

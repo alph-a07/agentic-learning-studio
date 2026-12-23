@@ -19,6 +19,46 @@
     "Reading simple C helps for the memory-safety cluster"
   ],
   "totalEstimatedMinutes": 3715,
+  "projectDefaults": {
+    "pedagogy": {
+      "pedagogicalArchetype": "case-method-adversarial",
+      "persona": "side-by-side-mentor",
+      "explanationFlow": "top-down-code-first",
+      "depthPhilosophy": "pretext-first-clarity",
+      "jargonTooltipPolicy": "unpack-everything",
+      "wordCountBand": [
+        1100,
+        1900
+      ],
+      "maxParagraphWords": 95,
+      "minVisualBlocks": 2,
+      "defaultWidgetClass": "diagram-only",
+      "widgetPolicy": "contextual-only",
+      "recommendedThemeId": "slate-clean",
+      "typographyPreset": "technical-sans",
+      "verificationMode": "socratic-probe",
+      "masteryLogFormat": "case-rubric",
+      "notesDensity": "compact-scannable",
+      "analogyAnchorDomains": [
+        "trust-boundaries",
+        "real-breach-postmortems",
+        "everyday-web-auth"
+      ]
+    },
+    "instructions": {
+      "Global": "Think like both defender and curious skeptic: start every topic with a concrete attack story or trust-boundary leak so the defense feels obvious instead of memorized compliance trivia.",
+      "Curriculum & Pacing": "Keep every defense anchored in the exact assumption it enforces and what breaks when engineers misconfigure it in real apps.",
+      "Lesson Crafter": "Walk through vulnerable setup -> minimal exploit intuition -> broken invariant -> hardened fix (and residual risk). Keep explanations strictly defensive, conceptual, and practical.",
+      "Visuals & Formatting": "Use clear trust-boundary diagrams, auth-flow sequence sketches, and concise vulnerable-vs-fixed contrasts. Use interactive branching scenarios only where attacker/defender trade-offs branch meaningfully.",
+      "Verification & Sounding Board": "Give a short system description or config snippet and ask the learner to name the trust boundary crossed, blast radius, and smallest durable mitigation.",
+      "Study Notes": "Record the trust boundary, attack precondition, broken invariant, defense-in-depth fix, and subtle misconfiguration trap."
+    },
+    "onboardingQuestions": [
+      "Which angle matters most right now — application/web security, cloud/IAM hardening, crypto intuition, or security interviews?",
+      "What environment do you defend or build in (web APIs, mobile apps, Kubernetes/cloud, enterprise IT)?",
+      "How comfortable are you with HTTP/auth basics (cookies, JWT, OAuth, TLS) before we jump in?"
+    ]
+  },
   "tiers": [
     {
       "tierNumber": 1,

@@ -145,8 +145,8 @@
       </article>
       <article class="step">
         <span class="step-num">2</span>
-        <h3>Pick what to learn</h3>
-        <p>Start a ready-made course, or describe any subject and als designs the course with you. Your own syllabus or notes work too.</p>
+        <h3>Pick &amp; personalize</h3>
+        <p>Start a ready-made course (each with its own tuned defaults) or bring any syllabus. Quick onboarding adapts voice, depth, progressive disclosure and visuals to you — editable anytime later.</p>
         <div class="chips"><span class="chip">als init --starter dsa</span><span class="chip">/als-onboard</span></div>
       </article>
       <article class="step">
@@ -189,8 +189,13 @@
     <div class="features">
       <article class="feature">
         <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="var(--yellow)" stroke="var(--line)" stroke-width="2"/><path d="M14 11l11 7-11 7z" fill="var(--line)"/></svg>
-        <h3>Interactive lessons</h3>
-        <p>Simulators, code workbenches and parameter sliders, built for each topic and saved as offline HTML.</p>
+        <h3>Contextual lessons</h3>
+        <p>Calm paper walkthroughs by default, with sketches, code workbenches or simulators only where they actually help — saved as offline HTML.</p>
+      </article>
+      <article class="feature">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="2" y="2" width="32" height="32" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><path d="M9 18h18M18 9v18" stroke="var(--red)" stroke-width="3.5"/></svg>
+        <h3>Built around you</h3>
+        <p>Each course ships with its own tuned defaults. Low-friction onboarding captures your voice, pacing, visual level and pet peeves — and you can change any of it anytime later.</p>
       </article>
       <article class="feature">
         <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="2" y="2" width="32" height="32" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><path d="M9 18.5l6 6 12-13" fill="none" stroke="var(--red)" stroke-width="3.5"/></svg>
@@ -208,14 +213,9 @@
         <p>Study notes built from what you understood, in plain Markdown. Export to Obsidian, Anki or a static site.</p>
       </article>
       <article class="feature">
-        <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="2" y="2" width="14" height="14" fill="var(--line)"/><rect x="20" y="2" width="14" height="14" fill="var(--yellow)" stroke="var(--line)" stroke-width="2"/><rect x="2" y="20" width="14" height="14" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><rect x="20" y="20" width="14" height="14" fill="var(--red)"/></svg>
-        <h3>A local dashboard</h3>
-        <p>See what's next, what's due, and how far you've come. Read lessons, edit notes, switch between projects. 7 themes.</p>
-      </article>
-      <article class="feature">
         <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2l14 5v10c0 8-6 14-14 17C10 31 4 25 4 17V7z" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><path d="M18 2v32" stroke="var(--line)" stroke-width="2"/><path d="M18 2l14 5v10c0 8-6 14-14 17z" fill="var(--line)"/></svg>
-        <h3>Private by default</h3>
-        <p>Plain files in your project, tracked with Git. No account, no telemetry, and it keeps working when you switch models.</p>
+        <h3>Local &amp; private</h3>
+        <p>Dashboard to track progress, tune preferences and switch projects (7 themes). Plain Git-tracked files — no account, no telemetry.</p>
       </article>
     </div>
   </div>
@@ -366,6 +366,10 @@
       <details>
         <summary>Will a course match my syllabus?</summary>
         <p>Most courses run 128 to 140 topics and System Design runs 354, also available as four shorter courses. You can add, skip or reorder topics as you go. For an exact match, give als your syllabus file and it builds the course from that instead.</p>
+      </details>
+      <details>
+        <summary>Can I personalize how it teaches me — now or later?</summary>
+        <p>Yes. Every starter course comes with its own sensible defaults (for example, calm editorial prose for strategy and architecture, worked examples for DSA and stats, contextual visuals for systems). During <code>/als-onboard</code>, quick picks capture your goal, background, mentor voice, progressive disclosure preference, visual level, and things you hate (like forced simulators or jargon dumps). You can change any of it anytime later — just tell your agent in chat, edit <code>.learning-studio/INSTRUCTIONS.md</code> or <code>learner-profile.json</code>, or adjust settings in <code>als dashboard</code>.</p>
       </details>
       <details>
         <summary>Can I change the course after starting?</summary>

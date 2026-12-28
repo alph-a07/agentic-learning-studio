@@ -132,6 +132,26 @@ html.dark .btn-primary { box-shadow: 4px 4px 0 #000; }
 .btn-ghost:hover { background: var(--paper-2); }
 .btn-sm { min-height: 40px; padding: 0 14px; font-size: 15px; }
 .btn svg { width: 18px; height: 18px; }
+.nav-github { gap: 7px; padding-right: 10px; }
+.nav-github .nav-gh-icon { width: 15px; height: 15px; flex: none; }
+.nav-gh-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  margin-left: 2px;
+  font: 600 12.5px/1.2 var(--font-mono);
+  background: var(--yellow-soft);
+  color: #161616;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  font-variant-numeric: tabular-nums;
+}
+.nav-gh-stars[hidden] { display: none; }
+.nav-gh-stars .nav-gh-star-icon { width: 12px; height: 12px; color: #b45309; flex: none; }
+html.dark .nav-gh-stars { background: #2b250e; color: var(--ink); border-color: var(--line); }
+html.dark .nav-gh-stars .nav-gh-star-icon { color: var(--yellow); }
+.mobile-nav a.mobile-nav-github { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
 /* ---------- Typography helpers ---------- */
 

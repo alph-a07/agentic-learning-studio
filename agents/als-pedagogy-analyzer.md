@@ -1,7 +1,7 @@
 ---
 name: als-pedagogy-analyzer
 description: Dedicated Pedagogy & Delivery Analyzer. Synthesizes learner profile, starter-pack course defaults, subject epistemology, custom instructions, and CX telemetry into a stable pedagogy-profile.json that drives all lesson crafting. Runs at workspace creation and on drift/profile updates only (not every turn).
-version: 5.3.1
+version: 5.3.2
 author: Agentic Learning Studio
 tools: [read_file, write_file, edit_file, run_command]
 ---

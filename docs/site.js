@@ -80,6 +80,50 @@
     btn.textContent = open ? 'Hide topic details' : 'Show what each topic covers';
   };
 
+  // Live GitHub star count on navbar button (cached briefly in sessionStorage).
+  (function loadGitHubStars() {
+    var badges = document.querySelectorAll('[data-gh-stars]');
+    if (!badges.length) return;
+    var CACHE_KEY = 'als_gh_stars_v1';
+    var CACHE_TTL_MS = 10 * 60 * 1000;
+    function formatCount(n) {
+      if (n >= 10000) return (n / 1000).toFixed(0) + 'k';
+      if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
+      return String(n);
+    }
+    function applyCount(n) {
+      if (typeof n !== 'number' || !isFinite(n) || n < 0) return;
+      var label = formatCount(n);
+      badges.forEach(function (badge) {
+        var out = badge.querySelector('[data-gh-stars-count]');
+        if (out) out.textContent = label;
+        badge.hidden = false;
+        var link = badge.closest('[data-gh-stars-link]');
+        if (link) link.setAttribute('aria-label', 'GitHub repository (' + n.toLocaleString() + (n === 1 ? ' star' : ' stars') + ')');
+      });
+    }
+    try {
+      var cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
+      if (cached && typeof cached.count === 'number' && (Date.now() - cached.ts) < CACHE_TTL_MS) {
+        applyCount(cached.count);
+        return;
+      }
+    } catch (e) { /* storage unavailable */ }
+    if (!window.fetch) return;
+    fetch('https://api.github.com/repos/alph-a07/agentic-learning-studio', {
+      headers: { Accept: 'application/vnd.github+json' }
+    })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data || typeof data.stargazers_count !== 'number') return;
+        applyCount(data.stargazers_count);
+        try {
+          sessionStorage.setItem(CACHE_KEY, JSON.stringify({ count: data.stargazers_count, ts: Date.now() }));
+        } catch (e) { /* storage unavailable */ }
+      })
+      .catch(function () { /* offline or rate-limited; leave badge hidden */ });
+  })();
+
   // Course catalogue: search + category filter, state mirrored in the URL.
   var catalog = document.getElementById('catalog');
   if (!catalog) return;

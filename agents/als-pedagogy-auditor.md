@@ -5,7 +5,7 @@ tools: [read_file, write_file, edit_file, run_command]
 subagent: true
 mainAgent: false
 metadata:
-  version: 5.3.1
+  version: 5.3.2
   author: Jeel Patel
   role: Adversarial Pedagogy Auditor
 ---

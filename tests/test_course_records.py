@@ -67,7 +67,7 @@ class StarterCourseRecordsTest(unittest.TestCase):
         return topic, card
 
     def test_mastery_format_follows_the_course(self):
-        expected = {"dsa": "pattern-card", "dbms": "derivation-card", "product-strategy": "case-rubric"}
+        expected = {"dsa": "derivation-card", "frontend-engineering": "pattern-card", "product-strategy": "case-rubric"}
         for starter, fmt in expected.items():
             with self.subTest(starter=starter):
                 ws = self.init_course(starter)

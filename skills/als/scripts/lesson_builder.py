@@ -920,7 +920,7 @@ class DefenseChallengeNode(Node):
                 f'{snippet_html}'
                 f'      <p class="defense-card-question">{html.escape(question)}</p>\n'
                 f'      <div class="defense-card-actions">\n'
-                f'        <button type="button" class="defense-pick-btn" onclick="toggleDefenseCardPick(this.closest(\'.defense-card\'), event)">Pick Q{idx}</button>\n'
+                f'        <button type="button" class="defense-pick-btn">Pick Q{idx}</button>\n'
                 f'      </div>\n'
                 f'    </div>'
             )
@@ -936,7 +936,7 @@ class DefenseChallengeNode(Node):
         helper = (
             "<script>"
             "window.toggleDefenseCardPick=window.toggleDefenseCardPick||function(card,ev){"
-            "if(ev&&ev.target&&ev.target.closest('.defense-copy-btn'))return;"
+            "if(ev&&ev.target&&ev.target.closest('.defense-copy-btn,.defense-card-snippet'))return;"
             "if(!card)return;"
             "var picked=card.classList.toggle('is-picked');"
             "var btn=card.querySelector('.defense-pick-btn');"

@@ -574,8 +574,14 @@ a:hover { border-bottom-color: var(--theme-accent); }
 
 .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
 table { width: 100%; border-collapse: collapse; font-size: 0.9rem; border: 1.5px solid var(--theme-border); }
-th, td { padding: 0.75rem 1rem; text-align: left; border: 1px solid var(--theme-border); }
+th, td { padding: 0.75rem 1rem; text-align: left; vertical-align: top; border: 1px solid var(--theme-border); }
 th { background: var(--theme-surface); font-weight: 600; color: var(--theme-text); }
+.table-wrap table th:first-child,
+.table-wrap table td:first-child,
+.overflow-x-auto > table th:first-child,
+.overflow-x-auto > table td:first-child {
+  white-space: nowrap;
+}
 tr:hover td { background: var(--theme-surface); }
 
 /* ──────────────────────────────────────────────────────────────────────────────
@@ -1568,17 +1574,31 @@ html[data-typography="focus-readable"] .lesson-main-viewport { max-width: 60ch; 
 }
 .defense-card-snippet {
   margin: 0;
-  padding: 0.65rem 0.8rem;
-  border-radius: 0.5rem;
+  padding: 0.8rem 0.95rem;
+  border-radius: 0.55rem;
   background: var(--theme-code-bg, #0d1117);
   border: 1px solid var(--border, var(--theme-border));
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.78rem;
-  line-height: 1.5;
-  color: #fbbf24;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: var(--foreground, var(--theme-text));
+  tab-size: 4;
   overflow-x: auto;
-  white-space: pre-wrap;
-  word-break: break-word;
+  white-space: pre;
+  word-break: normal;
+}
+.defense-card-snippet code,
+.narrative-prose .defense-card-snippet code {
+  display: block;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  background: transparent;
+  border: none;
+  padding: 0;
+  border-radius: 0;
+  color: inherit;
+  white-space: pre;
 }
 .defense-card-question {
   font-size: 0.84rem;
@@ -1707,7 +1727,7 @@ html[data-typography="focus-readable"] .lesson-main-viewport { max-width: 60ch; 
 @media (min-width: 768px) {
   .svg-code-compare {
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    align-items: center;
+    align-items: stretch;
   }
 }
 .svg-code-card {
@@ -1744,15 +1764,25 @@ html[data-typography="focus-readable"] .lesson-main-viewport { max-width: 60ch; 
   border: none;
   border-radius: 0;
   background: transparent;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
   font-size: 0.8rem;
   line-height: 1.6;
+  tab-size: 4;
   overflow-x: auto;
+  white-space: pre;
   flex: 1;
 }
-.svg-code-card pre code {
+.svg-code-card pre code,
+.narrative-prose .svg-code-card pre code {
+  display: block;
   padding: 0;
   background: transparent;
   border: none;
+  border-radius: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  white-space: pre;
 }
 .svg-code-card-foot {
   padding: 0.45rem 0.85rem;
@@ -1765,6 +1795,7 @@ html[data-typography="focus-readable"] .lesson-main-viewport { max-width: 60ch; 
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  align-self: center;
   gap: 0.15rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.66rem;

@@ -4649,7 +4649,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         <!-- Studio Version Badge (Click to check updates) -->
         <button type="button" class="version-tag-pill" id="nav-version-pill" onclick="openSettingsModal('updates')" title="Agentic Learning Studio Version (Click to check for updates)">
           <span class="status-dot green" style="width:6px; height:6px;"></span>
-          <span id="nav-version-label">v5.3.2</span>
+          <span id="nav-version-label">v5.3.3</span>
         </button>
 
         <button aria-label="Refresh data" class="icon-action-btn" onclick="refreshData(true)" type="button" title="Refresh local data">
@@ -5364,7 +5364,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
                 Studio Updates &amp; Version
               </div>
               <div style="font-family:var(--font-mono); font-size:11px; color:var(--on-surface-variant); margin-top:2px;">
-                Installed Version: <strong id="settings-installed-version" style="color:var(--on-primary-container); background:var(--primary-container); border:1px solid var(--border-color); padding:1px 6px; border-radius:3px; font-weight:700;">v5.3.2</strong>
+                Installed Version: <strong id="settings-installed-version" style="color:var(--on-primary-container); background:var(--primary-container); border:1px solid var(--border-color); padding:1px 6px; border-radius:3px; font-weight:700;">v5.3.3</strong>
               </div>
             </div>
             <button type="button" class="btn-ghost" id="btn-check-updates" onclick="checkForUpdates(true)" style="padding:4px 8px; font-size:10px; display:inline-flex; align-items:center; gap:4px;">
@@ -10199,7 +10199,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         const res = await fetch(`/api/update?force=${force}`);
         if (res.ok) {
           const data = await res.json();
-          const curr = data.currentVersion || 'v5.3.2';
+          const curr = data.currentVersion || 'v5.3.3';
           const remote = data.remoteVersion || curr;
           const isAvail = (data.updateAvailable === true);
 
@@ -10235,7 +10235,7 @@ DASHBOARD_HTML_TEMPLATE = r"""<!DOCTYPE html>
         const res = await fetch('/api/update?force=false');
         if (res.ok) {
           const data = await res.json();
-          const curr = data.currentVersion || 'v5.3.2';
+          const curr = data.currentVersion || 'v5.3.3';
           const remote = data.remoteVersion || curr;
           const formattedCurr = curr.startsWith('v') ? curr : `v${curr}`;
           const formattedRemote = remote.startsWith('v') ? remote : `v${remote}`;
@@ -10498,6 +10498,26 @@ def sync_workspace_shared_css(inst_dir):
                     dst_bytes = f.read()
             if dst_bytes != src_bytes:
                 shutil.copy2(src, dst)
+        # Keep inline fallback CSS inside already-delivered HTML lessons synced with studio-core.css
+        src_css_path = os.path.join(res_dir, "studio-core.css")
+        lessons_dir = os.path.join(inst_dir, "lessons")
+        if os.path.isfile(src_css_path) and os.path.isdir(lessons_dir):
+            with open(src_css_path, "r", encoding="utf-8") as cf:
+                src_css_text = cf.read()
+            fallback_re = re.compile(r'(<style\s+id="studio-core-css-fallback">)([\s\S]*?)(</style>)')
+            for fn in os.listdir(lessons_dir):
+                if not fn.endswith(".html"):
+                    continue
+                hp = os.path.join(lessons_dir, fn)
+                if not os.path.isfile(hp):
+                    continue
+                with open(hp, "r", encoding="utf-8") as hf:
+                    content = hf.read()
+                m = fallback_re.search(content)
+                if m and m.group(2).strip() != src_css_text.strip():
+                    updated = content[:m.start(2)] + "\n" + src_css_text + "\n  " + content[m.end(2):]
+                    with open(hp, "w", encoding="utf-8") as hf:
+                        hf.write(updated)
     except Exception:
         pass
 
@@ -10682,7 +10702,7 @@ class StudioDashboardHandler(BaseHTTPRequestHandler):
             except Exception as e:
                 update_info = {
                     "status": "error",
-                    "currentVersion": "5.3.2",
+                    "currentVersion": "5.3.3",
                     "remoteVersion": None,
                     "updateAvailable": False,
                     "error": str(e)

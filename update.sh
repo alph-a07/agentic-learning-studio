@@ -1,5 +1,5 @@
 #!/bin/sh
-# Agentic Learning Studio — Universal Skill & Workspace Updater (v5.3.2)
+# Agentic Learning Studio — Universal Skill & Workspace Updater (v5.3.3)
 # Updates skills, subagents, and the `als` CLI while preserving learner progress,
 # lessons, custom instructions, and notes.
 
@@ -10,7 +10,7 @@ SKILL_NAME="als"
 ARCHIVE_URL="${ALS_ARCHIVE_URL:-https://github.com/alph-a07/agentic-learning-studio/archive/refs/heads/main.tar.gz}"
 
 echo "=========================================================="
-echo "   Agentic Learning Studio — Universal Updater (v5.3.2)   "
+echo "   Agentic Learning Studio — Universal Updater (v5.3.3)   "
 echo "=========================================================="
 
 OS_TYPE="$(uname -s 2>/dev/null || echo "Unknown")"
@@ -272,6 +272,16 @@ if projects_root and os.path.isdir(projects_root):
         add_project_path(os.path.join(projects_root, entry))
 
 synced = 0
+refreshed_lessons = 0
+src_css_text = ""
+src_css_path = os.path.join(res_dir, "studio-core.css")
+if os.path.isfile(src_css_path):
+    with open(src_css_path, "r", encoding="utf-8") as cf:
+        src_css_text = cf.read()
+
+import re as _re
+fallback_re = _re.compile(r'(<style\s+id="studio-core-css-fallback">)([\s\S]*?)(</style>)')
+
 for inst in sorted(targets):
     try:
         assets_dir = os.path.join(inst, "assets")
@@ -281,10 +291,28 @@ for inst in sorted(targets):
             if os.path.isfile(src_asset):
                 shutil.copy2(src_asset, os.path.join(assets_dir, asset_name))
         synced += 1
+        # Refresh inline fallback CSS in already-delivered HTML lessons (preserves all content/JS/progress)
+        lessons_dir = os.path.join(inst, "lessons")
+        if src_css_text and os.path.isdir(lessons_dir):
+            for fn in os.listdir(lessons_dir):
+                if not fn.endswith(".html"):
+                    continue
+                hp = os.path.join(lessons_dir, fn)
+                if not os.path.isfile(hp):
+                    continue
+                with open(hp, "r", encoding="utf-8") as hf:
+                    content = hf.read()
+                m = fallback_re.search(content)
+                if m and m.group(2).strip() != src_css_text.strip():
+                    updated = content[:m.start(2)] + "\n" + src_css_text + "\n  " + content[m.end(2):]
+                    with open(hp, "w", encoding="utf-8") as hf:
+                        hf.write(updated)
+                    refreshed_lessons += 1
     except Exception:
         pass
 if synced:
-    print(f"🎨 Synced studio-core.css & highlight.js assets across {synced} learning project(s)")
+    extra = f" & refreshed inline CSS in {refreshed_lessons} delivered lesson(s)" if refreshed_lessons else ""
+    print(f"🎨 Synced studio-core.css & highlight.js assets across {synced} learning project(s){extra}")
 PYEOF
 fi
 

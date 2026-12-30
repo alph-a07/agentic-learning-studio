@@ -876,33 +876,102 @@ class DefenseChallengeNode(Node):
         return "\n".join(lines) + "\n\n"
 
     def render_html(self, context: Dict[str, Any]) -> str:
-        prompts_html = []
-        for p in self.prompts:
-            prompts_html.append(
-                f'      <li>\n'
-                f'        <strong>{html.escape(p.get("label",""))}:</strong> {html.escape(p.get("question",""))}\n'
-                f'      </li>'
+        # Pair constraints with prompts when they match by explicit snippet/label
+        # or 1:1 count so every card is self-contained and directly pickable.
+        unmatched_constraints: List[str] = []
+        paired_snippets: List[Optional[str]] = [p.get("snippet") for p in self.prompts]
+        remaining_constraints = list(self.constraints)
+
+        if self.constraints and not any(paired_snippets):
+            used = set()
+            for idx, p in enumerate(self.prompts):
+                lbl = str(p.get("label", ""))
+                m_lbl = re.search(r'\b(Snippet\s+[A-Z0-9]+|Case\s+[A-Z0-9]+|Q\d+|Check\s+\d+)\b', lbl, re.IGNORECASE)
+                if m_lbl:
+                    tok = m_lbl.group(1).lower()
+                    for ci, c in enumerate(remaining_constraints):
+                        if ci not in used and tok in str(c).lower():
+                            paired_snippets[idx] = c
+                            used.add(ci)
+                            break
+            unmatched_constraints = [c for ci, c in enumerate(remaining_constraints) if ci not in used]
+            remaining_constraints = []
+
+        if remaining_constraints:
+            unmatched_constraints = remaining_constraints
+
+        cards_html = []
+        for idx, p in enumerate(self.prompts, 1):
+            label = str(p.get("label", "")).strip()
+            question = str(p.get("question", "")).strip()
+            snippet = paired_snippets[idx - 1]
+            snippet_html = (
+                f'      <pre class="defense-card-snippet"><code>{html.escape(str(snippet))}</code></pre>\n'
+                if snippet else ""
             )
-        prompts_block = "\n".join(prompts_html)
-        constraints_html = "".join([f'<li>{html.escape(c)}</li>' for c in self.constraints])
-        constraints_block = f'<div class="my-2 p-2.5 rounded bg-[var(--background)] border border-[var(--border)] text-xs font-mono text-amber-400"><div class="font-bold uppercase text-[10px] text-[var(--muted-foreground)] mb-1">Constraints:</div><ul class="list-disc pl-4 space-y-0.5">{constraints_html}</ul></div>' if constraints_html else ""
+            title_html = f'      <h4 class="defense-card-title">{html.escape(label)}</h4>\n' if label else ""
+            cards_html.append(
+                f'    <div class="defense-card" data-q-index="{idx}" onclick="toggleDefenseCardPick(this, event)">\n'
+                f'      <div class="defense-card-header">\n'
+                f'        <span class="defense-card-badge">Q{idx}</span>\n'
+                f'        <button type="button" class="defense-copy-btn" onclick="copyDefenseCard(this, event)">Copy Q{idx}</button>\n'
+                f'      </div>\n'
+                f'{title_html}'
+                f'{snippet_html}'
+                f'      <p class="defense-card-question">{html.escape(question)}</p>\n'
+                f'      <div class="defense-card-actions">\n'
+                f'        <button type="button" class="defense-pick-btn" onclick="toggleDefenseCardPick(this.closest(\'.defense-card\'), event)">Pick Q{idx}</button>\n'
+                f'      </div>\n'
+                f'    </div>'
+            )
+
+        grid_cls = "defense-grid defense-grid-2" if len(self.prompts) >= 2 else "defense-grid"
+        constraints_html = "".join([f'<li>{html.escape(c)}</li>' for c in unmatched_constraints])
+        constraints_block = (
+            f'  <div class="my-1 p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-mono text-amber-400">'
+            f'<div class="font-bold uppercase text-[10px] text-[var(--muted-foreground)] mb-1">Shared Context / Constraints:</div>'
+            f'<ul class="list-disc pl-4 space-y-1 m-0">{constraints_html}</ul></div>\n'
+            if constraints_html else ""
+        )
+        helper = (
+            "<script>"
+            "window.toggleDefenseCardPick=window.toggleDefenseCardPick||function(card,ev){"
+            "if(ev&&ev.target&&ev.target.closest('.defense-copy-btn'))return;"
+            "if(!card)return;"
+            "var picked=card.classList.toggle('is-picked');"
+            "var btn=card.querySelector('.defense-pick-btn');"
+            "var q=card.getAttribute('data-q-index')||'';"
+            "if(btn)btn.textContent=picked?('Picked Q'+q+' \\u2713'):('Pick Q'+q);"
+            "};"
+            "window.copyDefenseCard=window.copyDefenseCard||function(btn,ev){"
+            "if(ev)ev.stopPropagation();"
+            "var card=btn.closest('.defense-card');if(!card)return;"
+            "var q=card.getAttribute('data-q-index')||'';"
+            "var title=(card.querySelector('.defense-card-title')||{}).textContent||'';"
+            "var snip=(card.querySelector('.defense-card-snippet')||{}).textContent||'';"
+            "var body=(card.querySelector('.defense-card-question')||{}).textContent||'';"
+            "var text=('Q'+q+(title?': '+title:'')+(snip?'\\n'+snip:'')+'\\n'+body).trim();"
+            "function done(){var old=btn.textContent;btn.textContent='Copied';btn.classList.add('is-copied');setTimeout(function(){btn.textContent='Copy Q'+q;btn.classList.remove('is-copied');},1500);}"
+            "if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(function(){fallback();});}else{fallback();}"
+            "function fallback(){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(ta);}"
+            "};"
+            "</script>"
+        )
 
         return (
-            f'<div class="p-5 rounded-2xl bg-[var(--card)] border border-amber-500/40 my-6 space-y-4">\n'
-            f'  <div class="flex items-center gap-2">\n'
+            f'<div class="defense-shell">\n'
+            f'  <div class="flex items-center justify-between gap-2 flex-wrap">\n'
             f'    <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-400 border border-amber-500/30">SELF EVALUATION SCENARIO</span>\n'
+            f'    <span class="text-[11px] font-mono text-[var(--muted-foreground)]">{len(self.prompts)} question card{"s" if len(self.prompts) != 1 else ""} · click any card to pick or copy</span>\n'
             f'  </div>\n'
             f'  <p class="text-sm text-[var(--foreground)] leading-relaxed m-0">\n'
             f'    {html.escape(self.scenario)}\n'
             f'  </p>\n'
-            f'  {constraints_block}\n'
-            f'  <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-3">\n'
-            f'    <div class="text-xs font-mono font-bold text-amber-400 uppercase">Self Evaluation Prompts (Conclude on Your Terms):</div>\n'
-            f'    <ol class="text-xs text-[var(--foreground)] space-y-2.5 list-decimal pl-4 m-0 leading-relaxed">\n'
-            f'{prompts_block}\n'
-            f'    </ol>\n'
+            f'{constraints_block}'
+            f'  <div class="{grid_cls}">\n'
+            + "\n".join(cards_html) + "\n"
             f'  </div>\n'
-            f'</div>\n'
+            f'{helper}</div>\n'
         )
 
 
@@ -1104,7 +1173,7 @@ class ContrastGridNode(Node):
             svg_block = f'  <div class="my-2 svg-scroll">{c_svg}</div>\n' if c_svg else ""
             c_text = _expand_jargons_html(str(c.get("text", "")), jargons)
             cards_html.append(
-                f'  <div class="picture-frame my-0 min-w-0 {border_cls} space-y-1.5">\n'
+                f'  <div class="picture-frame text-left my-0 min-w-0 {border_cls} space-y-1.5">\n'
                 f'    <div class="text-xs font-mono font-bold {title_col}">{c_title}{sub_html}</div>\n'
                 f'{svg_block}'
                 f'    <p class="text-xs text-[var(--muted-foreground)] m-0 leading-relaxed">{c_text}</p>\n'
@@ -1221,13 +1290,61 @@ class CodeWorkbenchNode(Node):
                 lines.append(f"- Line {ann.get('line', '?')}: {ann.get('note', '')}")
         return "\n".join(lines) + "\n\n"
 
+    def _render_annotations_block(self, anns: List[Dict[str, Any]], scope_label: str = "") -> str:
+        if not anns:
+            return ""
+        ann_rows = []
+        for ann in anns:
+            note = str(ann.get("note", ""))
+            if not re.search(r"<[a-zA-Z][^>]*>", note):
+                note = html.escape(note)
+            line_lbl = str(ann.get("line", "?"))
+            ann_rows.append(
+                '<div class="code-workbench-annotation">'
+                f'<span class="code-workbench-annotation-line">Line {html.escape(line_lbl)}</span>'
+                f'<span class="code-workbench-annotation-text">{note}</span></div>'
+            )
+        scope_html = (
+            f'<div class="code-workbench-annotations-scope">{html.escape(scope_label)}</div>'
+            if scope_label else ""
+        )
+        return f'<div class="code-workbench-annotations">{scope_html}' + "".join(ann_rows) + '</div>'
+
     def render_html(self, context: Dict[str, Any]) -> str:
         uid = self._uid
         tabs = []
         panels = []
+
+        # Partition annotations: per-stage annotations live inside their own panel;
+        # top-level annotations with an explicit `stage` index (0-based) or name route
+        # into that stage; truly unlinked annotations render below with a clear header.
+        shared_annotations: List[Dict[str, Any]] = []
+        routed_annotations: Dict[int, List[Dict[str, Any]]] = {i: [] for i in range(len(self.stages))}
+        for idx, stage in enumerate(self.stages):
+            stage_anns = stage.get("annotations") or []
+            if isinstance(stage_anns, list):
+                routed_annotations[idx].extend(stage_anns)
+        for ann in (self.annotations or []):
+            target = ann.get("stage")
+            if isinstance(target, int) and 0 <= target < len(self.stages):
+                routed_annotations[target].append(ann)
+            elif isinstance(target, str) and target.strip():
+                t_low = target.strip().lower()
+                matched = next(
+                    (i for i, st in enumerate(self.stages) if str(st.get("name", "")).strip().lower() == t_low),
+                    None,
+                )
+                if matched is not None:
+                    routed_annotations[matched].append(ann)
+                else:
+                    shared_annotations.append(ann)
+            else:
+                shared_annotations.append(ann)
+
         for idx, stage in enumerate(self.stages):
             is_active = idx == 0
-            stage_name = html.escape(str(stage.get("name", f"Stage {idx + 1}")))
+            stage_name_raw = str(stage.get("name", f"Stage {idx + 1}"))
+            stage_name = html.escape(stage_name_raw)
             language = str(stage.get("language", "") or "").strip()
             lang_slug = re.sub(r"[^a-zA-Z0-9_+#-]", "", language.lower())
             lang_label = html.escape(language) if language else "code"
@@ -1239,6 +1356,10 @@ class CodeWorkbenchNode(Node):
             escaped_code = html.escape(raw_code)
             active_class = " is-active" if is_active else ""
             panel_id = f"cwb-{uid}-{idx}"
+            stage_ann_html = self._render_annotations_block(
+                routed_annotations.get(idx, []),
+                scope_label=f"Line notes · {stage_name_raw}",
+            )
             tabs.append(
                 f'<button type="button" class="code-workbench-tab cwb-stage-btn{active_class}" data-panel="{panel_id}" onclick="switchCodeWorkbenchTab(this)">{stage_name}</button>'
             )
@@ -1248,21 +1369,13 @@ class CodeWorkbenchNode(Node):
                 f'<span class="code-workbench-lang">{lang_label}</span>'
                 f'<button type="button" class="code-workbench-copy" onclick="copyCodeWorkbenchCode(this)">Copy</button>'
                 f'</div>'
-                f'<pre class="code-workbench-code"{lang_attr}><code{code_cls}>{escaped_code}</code></pre></div>'
+                f'<pre class="code-workbench-code"{lang_attr}><code{code_cls}>{escaped_code}</code></pre>'
+                f'{stage_ann_html}</div>'
             )
-        annotations_html = ""
-        if self.annotations:
-            ann_rows = []
-            for ann in self.annotations:
-                note = str(ann.get("note", ""))
-                if not re.search(r"<[a-zA-Z][^>]*>", note):
-                    note = html.escape(note)
-                ann_rows.append(
-                    '<div class="code-workbench-annotation">'
-                    f'<span class="code-workbench-annotation-line">Line {html.escape(str(ann.get("line", "?")))}</span>'
-                    f'<span class="code-workbench-annotation-text">{note}</span></div>'
-                )
-            annotations_html = '<div class="code-workbench-annotations">' + "".join(ann_rows) + '</div>'
+        annotations_html = self._render_annotations_block(
+            shared_annotations,
+            scope_label="Shared workbench notes" if shared_annotations else "",
+        )
         helper = (
             "<script>"
             "window.switchCodeWorkbenchTab=window.switchCodeWorkbenchTab||function(btn){"

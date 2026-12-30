@@ -71,7 +71,7 @@ def get_local_version(script_dir):
         found_versions.sort(key=lambda v: parse_semver(v), reverse=True)
         return found_versions[0]
 
-    return "5.3.2"
+    return "5.3.3"
 
 
 def get_cache_path(instance_dir=None):

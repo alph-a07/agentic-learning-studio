@@ -5,7 +5,7 @@ tools: [read_file, write_file, edit_file, run_command]
 subagent: true
 mainAgent: false
 metadata:
-  version: 5.3.2
+  version: 5.3.3
   author: Jeel Patel
   role: Adversarial Pedagogy Auditor
 ---
@@ -58,8 +58,9 @@ You eliminate authoring confirmation bias by enforcing the 8 Hard Pre-Flight Che
    - Ensure no untaught, out-of-scope prerequisite knowledge is required for the learner to reach closure and conclude on their terms.
 
 7. **Contextual Visual Coverage & Prose Breathability Gate**:
-   - **Contextual Visuals (Never Forced)**: Verify at least `minVisualBlocks` visual blocks from the directive (static sketches, contrast grids, worked examples, tables, or widgets — **zero** animated SVGs or simulators required when `widgetPolicy` is `contextual-only` or `minimal-paper`). Reject gratuitous animations, `code_workbench` widgets, or `editorial_lead`/`breakthrough` chrome when a calm paper explanation fits better.
-   - **Prose Breathability & Directive Band**: Verify word count inside `wordCountBand` (legacy: `>= 550` standard / `>= 1,000` full-depth) and no paragraph above `maxParagraphWords` (legacy: `180`). FAIL on band overruns >15% or unbroken walls of text. Jargon density follows `jargonTooltipPolicy` (`unpack-everything` keeps the legacy `>= 3` floor; `domain-novelties-only`/`none-minimalist` lower it to `1`).
+   - **Contextual Visuals (Never Naive Overuse)**: Check that every SVG, table, callout, code block, and animation earns its place by clearly illuminating something prose or code alone cannot. Reject redundant/stacked visuals added just to inflate visual count. `minVisualBlocks` is a lightweight floor, NOT a mandate to force animated SVGs or simulators when `widgetPolicy` is `contextual-only` or `minimal-paper`.
+   - **Code-in-SVG & Cross-Tab Annotation Gate**: FAIL if a `<svg>` renders a multi-line code listing (3+ monospace code lines hand-positioned with `<text x= y=>` instead of HTML `<pre><code>` / `.svg-code-compare` cards). FAIL if a multi-tab `code_workbench` uses a single un-scoped `annotations` list referring to other tabs (`"On tab 2"`, `"On tab 4"`, etc.) instead of per-stage `annotations`.
+   - **Prose Breathability & Directive Band**: Respect Check #0 custom instructions first (when custom instructions specify per-topic sizing, do NOT fail solely on numeric `wordCountBand` placeholders). Otherwise verify word count inside `wordCountBand` (legacy: `>= 550` standard / `>= 1,000` full-depth) and no unbroken walls of text. Jargon density follows `jargonTooltipPolicy` (`unpack-everything` keeps the legacy `>= 3` floor; `domain-novelties-only`/`none-minimalist` lower it to `1`).
 
 8. **Focused Simulator Budget, Animation Kinematics & Visual/DOM Integrity Audit**:
    - **Mandatory Automated Pre-Flight Gate**: Run `python3 ~/.learning-studio/skills/als/scripts/render-lesson.py --topic-id <topic-id> --data-file <json> --directive-file <ws-dir>/lessons/.crafting-directive-<slug>.json --audit-only` (or repo-local `skills/als/scripts/render-lesson.py`). If `--audit-only` exits non-zero or reports any warning, you MUST return `REVISIONS_REQUIRED` with the exact fixes.

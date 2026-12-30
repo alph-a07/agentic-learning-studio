@@ -5,7 +5,7 @@ tools: [read_file, write_file, edit_file, run_command]
 subagent: true
 mainAgent: false
 metadata:
-  version: 5.3.2
+  version: 5.3.3
   author: Jeel Patel
   role: Directive-Driven Lesson Author
 ---
@@ -67,7 +67,10 @@ The reader must experience *getting explained → understanding*, never *read ra
 ## The Mandatory Pedagogical & Visual Design Invariants
 
 1. **Contextual Visuals & Calm Pacing (Never Force a Template)**:
-   - **Earn Every Visual**: Match the directive's `widgetPolicy` (`contextual-only` / `minimal-paper` = calm prose, clean code, and simple static sketches/tables by default). Do **NOT** force simulators, `code_workbench` widgets, `editorial_lead` banners, or animated SVGs into lessons where a clear side-by-side explanation on paper works better.
+   - **Earn Every Visual (Contextual, Never Quota-Driven)**: Match the directive's `widgetPolicy` (`contextual-only` / `minimal-paper` = calm prose, clean code, and simple static sketches/tables by default). Never stack SVGs, callouts, tables, code blocks, or animations just to look "rich" — every visual element must explain something clearly better than prose or code alone. Do **NOT** force simulators, `code_workbench` widgets, `editorial_lead` banners, or animated SVGs where a cleaner explanation works better.
+   - **NEVER Draw Multi-Line Code Blocks Inside `<svg>`**: SVGs are for architecture boxes, arrows, memory slots, timelines, and short labels — **not** multi-line source code. For before/after code comparisons, use `code_workbench` or real HTML `.svg-code-compare` / `.svg-code-card` `<pre><code>` cards (with crisp monospace alignment, syntax highlighting, and copyability).
+   - **Per-Stage `code_workbench` Annotations (Never Cross-Tab Shared Notes)**: Always attach `"annotations": [{"line": "...", "note": "..."}]` **inside each `stage` dict** (or set `"stage": <0-based index>` on each annotation) so line explanations switch cleanly with the active tab. NEVER write `"On tab 4, ..."` in a shared list below all tabs.
+   - **Self-Contained Pickable `defense_challenge` Cards**: Put each scenario snippet inside its prompt dict as `"snippet"` (or match constraint prefixes like `"Snippet A:"` to `"(Snippet A)"`) so every question renders as its own pickable, copyable card.
    - **Ambient Animated Diagrams (ONLY When Motion Clarifies)**: Add an ambiently animated SVG with **one simple 2–3 state switcher** *only* when motion genuinely explains something a static sketch cannot (packet ordering, queue buildup, state transitions). Keep them calm—no telemetry grids, sliders, or log boxes on ambient diagrams.
    - **SVG Responsiveness, Layering & Zero-Overflow Sizing**:
      - Always give `<svg>` a clean `viewBox="0 0 W H"` with `class="w-full max-w-full h-auto block"`, `fill="currentColor"` for primary labels, and render animated packets/tokens in a `<g>` layer **behind** opaque node shapes (or outside wire labels).
@@ -104,6 +107,7 @@ The reader must experience *getting explained → understanding*, never *read ra
 5. **Focused Tactile Simulator Budget (1–2 Calm Simulators Max)**:
    - Keep the lesson calm and low-attention-demanding: author **1 flagship interactive simulator** in Section 3 (and at most **1** other lightweight interactive view), rather than turning every section into a noisy control panel with sliders and mini-quizzes.
    - Use `builder.set_javascript(js)` or `builder.add_simulator_html(html, script=...)` (paired with `add_diagram(..., modes=[...], script=...)` for lighter ambient animations).
+   - **Simulator UI Polish & Offline CSS Contract**: Because offline lessons ship a curated `studio-core.css` subset (no Tailwind CDN), ONLY use semantic component classes or utility classes actually defined in `studio-core.css` (e.g., `grid`, `grid-cols-1`, `grid-cols-2`, `md:grid-cols-3`, `md:grid-cols-4`, `lg:grid-cols-3`, `p-2`, `p-3`, `gap-2`, `border-[var(--primary)]`). Give every stack/heap frame box comfortable inner padding, clearly mark the active code line and step counter, and keep controls predictable (`Prev`, `Next`, `Play/Pause`, `Reset`).
    - **Direct Manipulation Invariant (widget-class relative)**: Build the interactive widget named by the directive's `widgetClass`. `fault-injection-simulator` (mechanistic-systems / system-design pack) MUST include Action Trigger + Failure Injection Toggle + Reset. `interactive-code-workbench`, `parameter-intuition-sandbox`, `branching-scenario-simulator`, and `step-through-execution-tracer` instead require their own direct manipulation (stage tabs, sliders with live readouts, option branches, step controls) — never bolt on a packet-drop toggle they don't need. `diagram-only` / `none-calm-reader` may omit controls entirely when the directive says so.
    - **Calm Spatial Canvas & Single-Line Narrator**: Show physical entity movements cleanly; prefer a crisp single-line status narrator or compact `#sim-log` with live metric counters (`tel-...`) without visual clutter.
    - **DOM & Script Coherence**:

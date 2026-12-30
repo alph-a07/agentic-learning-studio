@@ -409,7 +409,7 @@ for p in ["skills/als/resources/crafting-directive-schema.json", "skills/als/res
     except Exception:
         ok = False
     check(f"L5 json valid {Path(p).name}", ok)
-check("L6 plugin version 5.3.2", json.load(open(REPO / "plugin.json")).get("version") == "5.3.2")
+check("L6 plugin version 5.3.3", json.load(open(REPO / "plugin.json")).get("version") == "5.3.3")
 docs_text = ""
 for p in ["docs/index.html", "docs/styles.css", "README.md", "PRODUCT.md"]:
     docs_text += (REPO / p).read_text(errors="ignore")

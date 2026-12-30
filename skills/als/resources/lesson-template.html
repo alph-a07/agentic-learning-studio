@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{PAGE_TITLE}}</title>
-  {{SHARED_CORE_CSS_LINK}}
   <style id="als-standalone-theme-vars">
 {{THEME_CSS_VARS}}
   </style>
   <style id="studio-core-css-fallback">
 {{INLINE_STUDIO_CORE_CSS}}
   </style>
+  {{SHARED_CORE_CSS_LINK}}
   <style>
     @keyframes pulse-subtle {
       0%, 100% { opacity: 1; transform: scale(1); }
@@ -135,6 +135,17 @@
     }
     .narrative-prose p {
       margin-bottom: 1.35rem;
+    }
+    .narrative-prose p.m-0,
+    .narrative-prose .callout-box p:last-child,
+    .narrative-prose .analogy-card p:last-child,
+    .narrative-prose .aha-card p:last-child,
+    .narrative-prose .picture-frame p:last-child,
+    .narrative-prose .defense-card p:last-child {
+      margin-bottom: 0;
+    }
+    .narrative-prose .callout-box p.m-0:first-of-type {
+      margin-top: 0;
     }
     .narrative-prose strong {
       color: var(--foreground);
@@ -821,15 +832,15 @@
         <div class="sidebar-header space-y-2.5 pb-4 border-b border-[var(--border)]">
           <!-- Top Row: Tier Chip & Glossary + Mobile Sections Toggle -->
           <div class="flex items-center justify-between gap-2">
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider whitespace-nowrap flex-shrink-0 bg-[var(--primary)]/15 text-[var(--primary)] border border-[var(--primary)]/30">
+            <span class="sidebar-tier-chip inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider whitespace-nowrap flex-shrink-0 bg-[var(--primary)]/15 text-[var(--primary)] border border-[var(--primary)]/30">
               {{CLEAN_TIER_BADGE}}
             </span>
             <div class="flex items-center gap-1.5 flex-shrink-0">
-              <button type="button" onclick="toggleGlossaryDrawer()" class="glossary-toggle-btn text-[10px] font-mono px-2.5 py-0.5 rounded-full border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors flex items-center gap-1.5 flex-shrink-0 cursor-pointer shadow-sm" title="Open Key Terms Glossary">
-                <span>📖</span>
+              <button type="button" onclick="toggleGlossaryDrawer()" class="glossary-toggle-btn inline-flex items-center gap-1.5 text-[10px] font-mono px-2.5 py-0.5 rounded-full border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors flex-shrink-0 cursor-pointer shadow-sm" title="Open Key Terms Glossary">
+                <span class="glossary-btn-icon" aria-hidden="true">📖</span>
                 <span id="glossary-pill-count">Terms</span>
               </button>
-              <button type="button" onclick="toggleMobileSidebarNav()" class="lesson-mobile-toggle text-[10px] font-mono px-2.5 py-0.5 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] items-center gap-1 cursor-pointer" title="Toggle Lesson Sections">
+              <button type="button" onclick="toggleMobileSidebarNav()" class="lesson-mobile-toggle inline-flex items-center gap-1 text-[10px] font-mono px-2.5 py-0.5 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer" title="Toggle Lesson Sections">
                 <span>☰</span>
                 <span>Sections</span>
               </button>
@@ -904,12 +915,12 @@
   <!-- SLIDE-OVER GLOSSARY DRAWER -->
   <div id="glossary-drawer" class="fixed inset-y-0 right-0 w-80 md:w-96 bg-[var(--card)] border-l border-[var(--border)] p-5 shadow-2xl z-50 flex flex-col justify-between overflow-y-auto">
     <div class="space-y-4">
-      <div class="flex items-center justify-between border-b border-[var(--border)] pb-3">
-        <div class="flex items-center gap-2">
-          <span class="text-base">💡</span>
-          <h3 class="font-bold text-sm text-[var(--foreground)] uppercase tracking-wider font-mono">Key Terms Glossary</h3>
+      <div class="glossary-drawer-header flex items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="glossary-header-icon" aria-hidden="true">💡</span>
+          <h3 class="glossary-drawer-title font-bold text-sm text-[var(--foreground)] uppercase tracking-wider font-mono m-0">Key Terms Glossary</h3>
         </div>
-        <button type="button" class="p-1 rounded text-[var(--muted-foreground)] hover:text-[var(--foreground)]" onclick="closeGlossaryDrawer()">✕</button>
+        <button type="button" class="glossary-close-btn rounded text-[var(--muted-foreground)] hover:text-[var(--foreground)]" onclick="closeGlossaryDrawer()" aria-label="Close Key Terms Glossary">✕</button>
       </div>
       <div id="glossary-terms-list" class="space-y-3">
         <!-- Dynamically populated from unpacked jargons -->

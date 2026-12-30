@@ -345,10 +345,10 @@ def clean_tier_badge(raw):
     return str(raw).strip()
 
 def clean_cluster_badge(raw):
-    """Strips leading numerical indexing like '1. [0.1]' from cluster badge for editorial elegance."""
+    """Strips leading list numbering like '1. [0.1]' while preserving decimal IDs like '0.2 · ...'."""
     if not raw:
         return "System Design"
-    s = re.sub(r"^\d+\.\s*(?:\[\d+(?:\.\d+)*\]\s*)?", "", str(raw)).strip()
+    s = re.sub(r"^\d+\.\s+(?:\[\d+(?:\.\d+)*\]\s*)?", "", str(raw)).strip()
     s = re.sub(r"\s+for Design\b", "", s, flags=re.IGNORECASE)
     return s
 
